@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { lireFlux } from './lib/rss.mjs';
 import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from './lib/texte.mjs';
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
-import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises } from './lib/ia.mjs';
+import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas } from './lib/ia.mjs';
 import { lirePage } from './lib/page.mjs';
 import { generationDisponible, genererImage, candidatsCommons, nettoyerImages } from './lib/images.mjs';
 
@@ -63,6 +63,7 @@ async function principal() {
   const reglages = await lireJSON(join(RACINE, 'config/reglages.json'), {});
   const etat = await lireJSON(FICHIER_ETAT, { vus: {} });
   const sante = etat.sante || {}; // nombre d'echecs consecutifs par source
+  chargerQuotas(etat.quotas);
   let publies = await lireJSON(join(DOSSIER, 'articles.json'), []);
   let attente = await lireJSON(join(DOSSIER, 'en-attente.json'), []);
   publies = publies.filter(p => !estHorsSujet({ titre: p.titreOriginal || p.titre }, reglages));
@@ -220,10 +221,12 @@ async function principal() {
       lexique: Array.isArray(r?.lexique) ? r.lexique.filter(l => l && l.terme && l.definition).slice(0, 6) : null,
       videos: r ? (videosParSujet.get(s.id) || []) : [],
       image: null,
-      details: r ? {
+      details: r && (r.fonctionnement || r.applications) ? {
         fonctionnement: r.fonctionnement, innovation: r.innovation,
         applications: r.applications, limites: r.limites
       } : null,
+      format: r?.format || 'extrait',
+      modeleIA: r?.modele || null,
       maturite: r?.maturite || 'non précisé',
       redaction: r ? 'ia' : 'extrait',
       langueOrigine: premier.source.langue,
@@ -289,7 +292,7 @@ async function principal() {
     let image = null;
     try {
       const candidats = await candidatsCommons(r.motsCles);
-      const i = await choisirImage(article, candidats, reglages);
+      const i = await choisirImage(article, candidats, reglages, r.motsCles, r.format === 'complet');
       if (i >= 0) image = candidats[i];
     } catch (e) { journal.push(`Choix d'image : ${e.message}`); }
     if (image) delete image.description;
@@ -334,7 +337,7 @@ async function principal() {
     imagesGenerees: nbGenerees,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas() });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);

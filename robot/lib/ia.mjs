@@ -1,163 +1,301 @@
-// Redaction des articles en francais avec l'API Mistral (offre gratuite).
-// La cle se range dans les "Secrets" GitHub sous le nom MISTRAL_API_KEY.
-// Le modele le plus puissant est utilise en premier ; en cas de limite atteinte,
-// le robot passe au modele suivant de la liste, puis revient au premier au passage suivant.
+// Redaction des articles en francais avec des IA GRATUITES, reparties par etages.
+//
+//  - Etage "fort"   : articles importants, longs et detailles  -> Groq openai/gpt-oss-120b
+//  - Etage "moyen"  : articles normaux                          -> Groq qwen/qwen3.8-27b
+//  - Etage "bref"   : petites nouvelles, ecrites par lots        -> Groq openai/gpt-oss-20b
+//  - Appoint        : quand un modele a epuise son quota du jour -> OpenRouter (modeles :free)
+//
+// Chaque modele a un quota gratuit par jour (requetes et tokens). Le robot compte ce qu'il
+// consomme, passe au modele suivant quand l'un est epuise, et reprend le lendemain.
+// Les cles se rangent dans les Secrets GitHub : GROQ_API_KEY (obligatoire),
+// OPENROUTER_API_KEY (facultatif), MISTRAL_API_KEY (facultatif, payant).
 
-const CONSIGNES = `Tu es le rédacteur en chef de Radar Futur, un média francophone sur les technologies du futur.
-Tu reçois pour un sujet le texte d'une ou plusieurs sources (souvent en anglais). Tu écris un article ORIGINAL en français.
-Règles absolues :
-- Utilise UNIQUEMENT les informations présentes dans les sources. N'invente aucun chiffre, date, nom, prix, performance ou citation.
-- Si une information manque, écris exactement "non précisé".
-- Écris avec tes propres mots : ne recopie jamais de phrases des sources, ne traduis pas mot à mot.
-- Style : clair, vivant, accessible à un lycéen curieux, sans exagération ni ton publicitaire. Explique les mots techniques.
-- Le titre est accrocheur mais fidèle (90 caractères maximum).
-- "corps" contient 3 à 6 paragraphes qui racontent la nouvelle, expliquent le contexte et pourquoi c'est important, uniquement à partir des sources.
-- "lexique" explique 2 à 4 termes techniques de l'article.
-- "motsCles" : 2 à 4 mots-clés en anglais décrivant l'objet principal (pour chercher une image).
-- "promptImage" : une description en anglais d'une illustration réaliste et futuriste du sujet, sans texte, sans logo, sans personne réelle identifiable.
-- Mets "doute": true si les sources se contredisent, si l'annonce paraît invérifiable ou exagérée, ou si le sujet n'est pas technologique.
-Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["paragraphe 1","paragraphe 2"],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","doute":false,"raisonDoute":""}`;
-
-let rangModele = 0;
-let listeModeles = null;
 export const modelesUtilises = new Set();
 
-// Classe les modeles disponibles sur le compte : le plus puissant et le plus recent d'abord.
-// Ordre : Large (version la plus recente) > Medium > Small. Les modeles specialises (code, OCR, voix) sont ignores.
-export function classerModeles(ids) {
-  const famille = id => /^mistral-large/.test(id) ? 3 : /^mistral-medium/.test(id) ? 2 : /^mistral-small/.test(id) ? 1 : 0;
-  const version = id => { const m = id.match(/-(\d{4})$/); return m ? Number(m[1]) : (/latest$/.test(id) ? 1 : 0); };
-  return [...new Set(ids)].filter(id => famille(id) > 0 && !/vision|embed|ocr|moderation|creative/.test(id))
-    .sort((a, b) => famille(b) - famille(a) || version(b) - version(a));
+/* ---------- Fournisseurs et modeles ---------- */
+function fournisseurs(reglages) {
+  const f = reglages.ia.fournisseurs || {};
+  const liste = [];
+  if (process.env.GROQ_API_KEY) liste.push({
+    nom: 'groq', cle: process.env.GROQ_API_KEY,
+    adresse: process.env.RADAR_IA_ADRESSE || f.groq?.adresse || 'https://api.groq.com/openai/v1/chat/completions',
+    modeles: f.groq?.modeles || {
+      fort: { id: 'openai/gpt-oss-120b', rpd: 1000, tpd: 200000, tpm: 8000 },
+      moyen: { id: 'qwen/qwen3.8-27b', rpd: 1000, tpd: 200000, tpm: 8000 },
+      leger: { id: 'openai/gpt-oss-20b', rpd: 1000, tpd: 200000, tpm: 8000 }
+    }
+  });
+  if (process.env.OPENROUTER_API_KEY) liste.push({
+    nom: 'openrouter', cle: process.env.OPENROUTER_API_KEY,
+    adresse: f.openrouter?.adresse || 'https://openrouter.ai/api/v1/chat/completions',
+    modeles: f.openrouter?.modeles || { appoint: { id: 'openrouter/free', rpd: 50, tpd: 2000000, tpm: 100000 } }
+  });
+  if (process.env.MISTRAL_API_KEY) liste.push({
+    nom: 'mistral', cle: process.env.MISTRAL_API_KEY,
+    adresse: f.mistral?.adresse || 'https://api.mistral.ai/v1/chat/completions',
+    modeles: f.mistral?.modeles || { fortPayant: { id: 'mistral-large-latest', rpd: 100000, tpd: 1e9, tpm: 250000 } }
+  });
+  return liste;
 }
 
-async function modelesDisponibles(reglages) {
-  if (listeModeles) return listeModeles;
-  const secours = [reglages.ia.modele, ...(reglages.ia.modelesSecours || [])].filter(m => m && m !== 'auto');
-  if (reglages.ia.modele !== 'auto') return (listeModeles = secours);
-  try {
-    const rep = await fetch((process.env.RADAR_IA_MODELES || reglages.ia.adresseModeles), {
-      headers: { 'Authorization': `Bearer ${process.env.MISTRAL_API_KEY}` }, signal: AbortSignal.timeout(20000)
-    });
-    const json = await rep.json();
-    const ids = (json.data || []).filter(m => m.capabilities?.completion_chat !== false).map(m => m.id);
-    const classes = classerModeles(ids);
-    listeModeles = classes.length ? [...classes, ...secours.filter(m => !classes.includes(m))] : secours;
-  } catch {
-    listeModeles = secours;
-  }
-  return listeModeles;
-}
+// Ordre d'essai selon l'etage demande.
+const CHAINES = {
+  fort: ['fortPayant', 'fort', 'moyen', 'leger', 'appoint'],
+  moyen: ['fortPayant', 'moyen', 'fort', 'leger', 'appoint'],
+  bref: ['leger', 'appoint', 'moyen', 'fortPayant'],
+  outil: ['leger', 'appoint', 'moyen']
+};
 
 export function iaDisponible(reglages) {
-  return reglages.ia.active && Boolean(process.env.MISTRAL_API_KEY);
+  return reglages.ia.active !== false && fournisseurs(reglages).length > 0;
 }
 
+/* ---------- Quotas du jour (sauvegardes par le robot dans data/etat.json) ---------- */
+let quotas = { jour: '', modeles: {}, dernierGroupage: 0 };
+const aujourdhui = () => new Date().toISOString().slice(0, 10);   // les quotas gratuits repartent a minuit UTC
+export function chargerQuotas(q) { if (q && typeof q === 'object') quotas = { dernierGroupage: 0, ...q, modeles: q.modeles || {} }; }
+export function lireQuotas() { return quotas; }
+function compteur(id) {
+  if (quotas.jour !== aujourdhui()) quotas = { jour: aujourdhui(), modeles: {}, dernierGroupage: quotas.dernierGroupage || 0 };
+  return (quotas.modeles[id] ||= { requetes: 0, tokens: 0, epuise: false });
+}
+const estimerTokens = (...textes) => Math.ceil(textes.reduce((n, t) => n + String(t).length, 0) / 3.2);
+
+/* ---------- Appel d'un modele ---------- */
 const pause = ms => new Promise(r => setTimeout(r, ms));
-// Offre gratuite Mistral : 1 requete par seconde. Plusieurs redactions tournent en meme temps,
-// mais leurs envois sont espaces d'au moins 1,1 s grace a ce "guichet" partage.
-let prochainEnvoi = 0;
-async function attendreGuichet() {
-  const maintenant = Date.now(), moment = Math.max(maintenant, prochainEnvoi);
-  prochainEnvoi = moment + 1100;
-  if (moment > maintenant) await pause(moment - maintenant);
+const minuteParModele = new Map();      // tokens consommes dans la minute en cours, par modele
+
+async function attendreMinute(id, besoin, tpm) {
+  for (;;) {
+    const m = minuteParModele.get(id) || { debut: Date.now(), tokens: 0 };
+    if (Date.now() - m.debut > 60000) { m.debut = Date.now(); m.tokens = 0; }
+    if (m.tokens + besoin <= tpm || m.tokens === 0) { m.tokens += besoin; minuteParModele.set(id, m); return; }
+    await pause(Math.max(500, 60000 - (Date.now() - m.debut)));
+  }
 }
 
-async function appeler(reglages, systeme, utilisateur, maxTokens = 2500) {
-  const modeles = await modelesDisponibles(reglages);
-  let derniereErreur, essais429 = 0;
-  while (rangModele < modeles.length) {
-    const modele = modeles[rangModele];
-    await attendreGuichet();
-    const rep = await fetch(process.env.RADAR_IA_ADRESSE || reglages.ia.adresse, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${process.env.MISTRAL_API_KEY}`, 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        model: modele,
-        temperature: 0.3,
-        max_tokens: maxTokens,
-        response_format: { type: 'json_object' },
-        messages: [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }]
-      }),
-      signal: AbortSignal.timeout(120000)
-    });
-    const brut = await rep.text();
-    // 429 passager (trop de requetes en meme temps) : on patiente et on reessaie le meme modele
-    if (rep.status === 429 && essais429 < 4 && !/quota|monthly|mensuel|exceeded your/i.test(brut)) {
-      essais429++; await pause(2000 * essais429); continue;
-    }
-    if (rep.status === 429 || rep.status === 403 || (rep.status === 400 && /model/i.test(brut))) {
-      essais429 = 0;
-      derniereErreur = new Error(`${modele} indisponible (${rep.status}) : ${brut.slice(0, 120)}`);
-      rangModele++; // on passe au modele suivant pour la suite de ce passage
+function extraireJSON(texte) {
+  const t = String(texte || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^```(?:json)?|```$/gm, '').trim();
+  try { return JSON.parse(t); } catch { /* on cherche l'objet dans le texte */ }
+  const debut = t.indexOf('{'), fin = t.lastIndexOf('}');
+  if (debut >= 0 && fin > debut) return JSON.parse(t.slice(debut, fin + 1));
+  throw new Error('réponse sans JSON');
+}
+
+async function appelerModele(fournisseur, modele, systeme, utilisateur, maxTokens) {
+  const c = compteur(modele.id);
+  const besoin = estimerTokens(systeme, utilisateur) + maxTokens;
+  if (c.epuise || c.requetes + 1 > modele.rpd || c.tokens + besoin > modele.tpd) { c.epuise = true; return { saute: true }; }
+  await attendreMinute(modele.id, besoin, modele.tpm);
+  for (let essai = 0; essai < 4; essai++) {
+    const corps = {
+      model: modele.id, temperature: 0.4, max_tokens: maxTokens,
+      messages: [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }]
+    };
+    if (fournisseur.nom !== 'openrouter') corps.response_format = { type: 'json_object' };
+    // reflexion reduite au minimum : les tokens du quota servent a ecrire (documentation Groq, decembre 2026)
+    if (fournisseur.nom === 'groq' && /gpt-oss/.test(modele.id)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
+    if (fournisseur.nom === 'groq' && /qwen/.test(modele.id)) corps.reasoning_effort = 'none';
+    let rep, brut;
+    try {
+      rep = await fetch(fournisseur.adresse, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${fournisseur.cle}`, 'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://poulainnolanntech-lang.github.io/radar-futur/', 'X-Title': 'Radar Futur' },
+        body: JSON.stringify(corps), signal: AbortSignal.timeout(120000)
+      });
+      brut = await rep.text();
+    } catch (e) { if (essai < 3) { await pause(3000); continue; } return { erreur: `réseau : ${e.message}` }; }
+    c.requetes++;
+    if (rep.status === 429) {
+      // quota du jour epuise : on n'insiste pas ; limite a la minute : on attend
+      if (/per day|daily|TPD|RPD|quota/i.test(brut)) { c.epuise = true; return { saute: true }; }
+      const attente = Number(rep.headers.get('retry-after')) || 8;
+      await pause(Math.min(60, attente) * 1000);
       continue;
     }
-    if (!rep.ok) throw new Error(`erreur ${rep.status} : ${brut.slice(0, 200)}`);
+    if (rep.status === 401 || rep.status === 402 || rep.status === 403 || rep.status === 404) {
+      c.epuise = true; return { erreur: `${fournisseur.nom} ${modele.id} : ${rep.status} ${brut.slice(0, 140)}` };
+    }
+    if (!rep.ok) { if (essai < 3 && rep.status >= 500) { await pause(4000); continue; } return { erreur: `${modele.id} : ${rep.status} ${brut.slice(0, 140)}` }; }
     let donnees;
-    try { donnees = JSON.parse(brut); } catch { throw new Error(`réponse inattendue (${rep.status}) : ${brut.slice(0, 150)}`); }
-    modelesUtilises.add(modele);
-    const texte = donnees.choices?.[0]?.message?.content || '{}';
-    return JSON.parse(texte.replace(/^```(?:json)?|```$/g, '').trim());
+    try { donnees = JSON.parse(brut); } catch { return { erreur: `${modele.id} : réponse illisible` }; }
+    c.tokens += donnees.usage?.total_tokens || besoin;
+    const entete = rep.headers.get('x-ratelimit-remaining-requests');
+    if (entete !== null && entete !== '' && Number(entete) <= 0) c.epuise = true;
+    try {
+      const json = extraireJSON(donnees.choices?.[0]?.message?.content);
+      modelesUtilises.add(modele.id);
+      return { json };
+    } catch {
+      if (essai < 1) continue;          // une seconde chance si le JSON est abime
+      return { erreur: `${modele.id} : JSON invalide` };
+    }
   }
-  throw derniereErreur || new Error('aucun modèle disponible');
+  return { erreur: `${modele.id} : trop de tentatives` };
 }
 
-export const appelerIA = (reglages, systeme, utilisateur, maxTokens) => appeler(reglages, systeme, utilisateur, maxTokens);
+// Essaie les modeles dans l'ordre de l'etage jusqu'a obtenir une reponse.
+async function appeler(reglages, etage, systeme, utilisateur, maxTokens) {
+  const liste = fournisseurs(reglages);
+  const erreurs = [];
+  for (const role of CHAINES[etage] || CHAINES.moyen) {
+    for (const f of liste) {
+      const modele = f.modeles[role];
+      if (!modele) continue;
+      const r = await appelerModele(f, modele, systeme, utilisateur, maxTokens);
+      if (r.json) return { json: r.json, modele: modele.id, role };
+      if (r.erreur) erreurs.push(r.erreur);
+    }
+  }
+  const e = new Error(erreurs.length ? erreurs.slice(-2).join(' | ') : 'quotas gratuits du jour épuisés');
+  e.quota = !erreurs.length;
+  throw e;
+}
 
-// Repere les sujets identiques ecrits dans des langues differentes (un seul appel).
+export async function appelerIA(reglages, systeme, utilisateur, maxTokens = 3000) {
+  return (await appeler(reglages, 'moyen', systeme, utilisateur, maxTokens)).json;
+}
+
+/* ---------- Consignes ---------- */
+const REGLES = `Tu es le rédacteur en chef de Radar Futur, un média francophone sur les technologies du futur.
+Règles absolues :
+- Utilise UNIQUEMENT les informations des sources fournies. N'invente aucun chiffre, date, nom, prix, performance ou citation.
+- Si une information manque, écris exactement "non précisé".
+- Écris en français, avec tes propres mots : ne recopie pas de phrases, ne traduis pas mot à mot.
+- Style clair et vivant, accessible à un lycéen curieux, sans exagération ni ton publicitaire.
+- "motsCles" : 2 à 4 mots-clés en anglais qui décrivent l'objet principal (pour chercher une photo).
+- "promptImage" : description en anglais d'une illustration réaliste et futuriste du sujet, sans texte ni logo ni personne réelle.
+- "doute": true si les sources se contredisent, si l'annonce paraît invérifiable ou exagérée, ou si le sujet n'est pas technologique.`;
+
+const CONSIGNES_COMPLET = `${REGLES}
+Tu écris un article COMPLET et détaillé. Titre accrocheur mais fidèle (90 caractères maximum).
+"corps" : 4 à 6 paragraphes (la nouvelle, le contexte, pourquoi c'est important, la suite possible).
+"lexique" : 2 à 4 termes techniques expliqués.
+Réponds uniquement avec un objet JSON :
+{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","doute":false,"raisonDoute":""}`;
+
+const CONSIGNES_MOYEN = `${REGLES}
+Tu écris un article de taille moyenne. Titre accrocheur mais fidèle (90 caractères maximum).
+"corps" : 2 ou 3 paragraphes. "lexique" : 1 ou 2 termes techniques expliqués (ou liste vide).
+Réponds uniquement avec un objet JSON :
+{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","doute":false,"raisonDoute":""}`;
+
+const CONSIGNES_BREFS = `${REGLES}
+Tu reçois plusieurs petites actualités. Pour CHACUNE, écris une brève en français : un titre (80 caractères maximum),
+un résumé de 2 phrases et un court paragraphe d'explication.
+Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"promptImage":"","doute":false}]}`;
+
+/* ---------- Choix de l'etage selon l'importance ---------- */
+function etageDe(s, reglages) {
+  const seuils = reglages.ia.etages || { fort: 60, moyen: 42 };
+  if (s.score >= seuils.fort || (s.nbSources >= 3 && s.score >= seuils.moyen)) return 'fort';
+  if (s.score >= seuils.moyen || s.nbSources >= 2) return 'moyen';
+  return 'bref';
+}
+
+function sourcesDe(s, max, longueur) {
+  return s.articles.slice(0, max).map(a => ({
+    media: a.source.nom, langue: a.source.langue, titre: a.titre,
+    texte: (a.texteComplet && a.texteComplet.length > (a.extrait || '').length ? a.texteComplet : a.extrait || '').slice(0, longueur)
+  }));
+}
+
+/* ---------- Redaction ---------- */
+export async function rediger(sujets, reglages, journal, echeance = Infinity) {
+  const resultats = new Map();
+  const etages = { fort: [], moyen: [], bref: [] };
+  for (const s of sujets) etages[etageDe(s, reglages)].push(s);
+  let quotaFini = false;
+  const noter = (s, r, modele, format) => {
+    if (r && typeof r.titre === 'string' && r.titre.trim() && typeof r.resume === 'string') {
+      resultats.set(s.id, { ...r, format, modele });
+    }
+  };
+
+  // Articles complets et moyens : un appel par sujet, plusieurs en parallele.
+  const fileLongs = [...etages.fort.map(s => ['fort', s]), ...etages.moyen.map(s => ['moyen', s])];
+  const ouvrier = async () => {
+    while (fileLongs.length && !quotaFini && Date.now() < echeance) {
+      const [etage, s] = fileLongs.shift();
+      const complet = etage === 'fort';
+      try {
+        const r = await appeler(reglages, etage, complet ? CONSIGNES_COMPLET : CONSIGNES_MOYEN,
+          JSON.stringify({ sources: sourcesDe(s, complet ? 3 : 2, complet ? 5000 : 3000) }), complet ? 2600 : 1500);
+        noter(s, r.json, r.modele, complet ? 'complet' : 'moyen');
+      } catch (e) {
+        if (e.quota) { quotaFini = true; journal.push('IA : quotas gratuits du jour épuisés, la suite sera écrite au prochain passage ou demain.'); }
+        else journal.push(`IA : ${e.message}`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, reglages.ia.redactionsSimultanees ?? 3) }, ouvrier));
+
+  // Breves : par lots (un seul appel pour plusieurs petites nouvelles).
+  const lot = reglages.ia.brevesParLot ?? 6;
+  for (let i = 0; i < etages.bref.length && !quotaFini && Date.now() < echeance; i += lot) {
+    const groupe = etages.bref.slice(i, i + lot);
+    const donnees = groupe.map(s => ({ id: s.id, ...sourcesDe(s, 1, 900)[0] }));
+    try {
+      const r = await appeler(reglages, 'bref', CONSIGNES_BREFS, JSON.stringify({ actualites: donnees }), 380 * groupe.length + 200);
+      for (const b of (r.json.breves || [])) {
+        const s = groupe.find(x => x.id === b.id);
+        if (s) noter(s, b, r.modele, 'breve');
+      }
+    } catch (e) {
+      if (e.quota) { quotaFini = true; journal.push('IA : quotas gratuits du jour épuisés pour les brèves.'); }
+      else journal.push(`IA (brèves) : ${e.message}`);
+    }
+  }
+  const reste = sujets.length - resultats.size;
+  if (reste > 0) journal.push(`${reste} article(s) seront écrits au prochain passage (les plus importants d'abord).`);
+  return resultats;
+}
+
+/* ---------- Doublons entre langues (au plus une fois par heure, petit modele) ---------- */
 export async function grouper(candidats, recents, journal, reglages) {
-  const systeme = `Tu repères les doublons dans une liste de titres d'actualités technologiques (en français et en anglais).
+  const vide = { groupes: [], dejaPublies: {} };
+  if (candidats.length < 2 && !recents.length) return vide;
+  if (Date.now() - (quotas.dernierGroupage || 0) < (reglages.ia.groupageMinutes ?? 60) * 60000) return vide;
+  quotas.dernierGroupage = Date.now();
+  const systeme = `Tu repères les doublons dans une liste de titres d'actualités technologiques (français et anglais).
 Deux titres sont des doublons seulement s'ils décrivent exactement la même annonce ou découverte.
-Réponds en JSON : {"groupes":[["id1","id2"]],"dejaPublies":{"idNouveau":"idPublie"}}.
-"groupes" : nouveaux titres identiques entre eux. "dejaPublies" : nouveau titre identique à un titre déjà publié. En cas de doute, ne regroupe pas.`;
+Réponds en JSON : {"groupes":[["id1","id2"]],"dejaPublies":{"idNouveau":"idPublie"}}. En cas de doute, ne regroupe pas.`;
   const utilisateur = JSON.stringify({
-    nouveaux: candidats.slice(0, 80).map(s => ({ id: s.id, titre: s.articles[0].titre })),
-    publies: recents.slice(0, 120).map(p => ({ id: p.id, titre: p.titreOriginal || p.titre }))
+    nouveaux: candidats.slice(0, 50).map(s => ({ id: s.id, titre: s.articles[0].titre })),
+    publies: recents.slice(0, 50).map(p => ({ id: p.id, titre: p.titreOriginal || p.titre }))
   });
   try {
-    const r = await appeler(reglages, systeme, utilisateur, 1500);
+    const r = (await appeler(reglages, 'outil', systeme, utilisateur, 800)).json;
     return { groupes: Array.isArray(r.groupes) ? r.groupes : [], dejaPublies: r.dejaPublies || {} };
   } catch (e) {
     journal.push(`IA (doublons) : ${e.message}`);
-    return { groupes: [], dejaPublies: {} };
+    return vide;
   }
 }
 
-// Choisit parmi des images libres celle qui correspond vraiment a l'article (ou aucune).
-export async function choisirImage(article, candidats, reglages) {
-  if (!candidats.length) return -1;
-  const systeme = `Tu choisis l'illustration d'un article. Note de 0 à 10 la correspondance de chaque image avec le sujet précis de l'article
-(10 = montre exactement l'objet ou l'événement dont parle l'article ; 5 = même domaine mais pas le même objet ; 0 = sans rapport).
-Réponds en JSON : {"meilleure": numéro, "note": nombre}.`;
-  const utilisateur = JSON.stringify({ article: { titre: article.titre, resume: article.resume }, images: candidats.map((c, i) => ({ numero: i, description: c.description })) });
-  const r = await appeler(reglages, systeme, utilisateur, 200);
-  const i = Number(r.meilleure), note = Number(r.note);
-  return Number.isInteger(i) && i >= 0 && i < candidats.length && note >= (reglages.images?.noteMinimale ?? 7) ? i : -1;
+/* ---------- Choix d'une image libre de droits ---------- */
+// Sans IA : on garde une image seulement si sa description contient vraiment les mots-cles.
+function noteSansIA(motsCles, description) {
+  const d = String(description || '').toLowerCase();
+  const mots = (motsCles || []).flatMap(m => String(m).toLowerCase().split(/\s+/)).filter(m => m.length > 2);
+  if (!mots.length) return 0;
+  return mots.filter(m => d.includes(m)).length / mots.length;
 }
-
-// Ecrit un article complet par sujet.
-export async function rediger(sujets, reglages, journal, echeance = Infinity) {
-  const resultats = new Map();
-  const file = [...sujets];
-  let arret = false, temps = false;
-  const ouvrier = async () => { while (!arret && file.length) {
-    if (Date.now() > echeance) { temps = true; break; }
-    const s = file.shift();
-    const sources = s.articles.slice(0, 3).map(a => ({
-      media: a.source.nom, langue: a.source.langue, titre: a.titre,
-      texte: (a.texteComplet && a.texteComplet.length > a.extrait.length ? a.texteComplet : a.extrait).slice(0, 6000)
-    }));
+export async function choisirImage(article, candidats, reglages, motsCles, avecIA = false) {
+  if (!candidats.length) return -1;
+  if (avecIA) {
+    const systeme = `Tu choisis l'illustration d'un article. Note de 0 à 10 la correspondance de chaque image avec le sujet PRÉCIS de l'article
+(10 = montre exactement l'objet ou l'événement ; 5 = même domaine mais pas le même objet ; 0 = sans rapport).
+Réponds en JSON : {"meilleure": numéro, "note": nombre}.`;
     try {
-      const r = await appeler(reglages, CONSIGNES, JSON.stringify({ sources }));
-      if (r && typeof r.titre === 'string' && typeof r.resume === 'string') resultats.set(s.id, r);
-    } catch (e) {
-      if (!arret) journal.push(`IA : ${e.message}, les articles non écrits attendront le prochain passage.`);
-      arret = true;
-    }
-  } };
-  // plusieurs redactions en parallele (4 par defaut) : environ 4 fois plus rapide
-  await Promise.all(Array.from({ length: Math.max(1, reglages.ia.redactionsSimultanees ?? 4) }, ouvrier));
-  if (temps) journal.push(`Temps de passage écoulé : ${file.length} article(s) seront écrits au prochain passage (les plus importants passent toujours en premier).`);
-  return resultats;
+      const r = (await appeler(reglages, 'outil', systeme, JSON.stringify({ article: { titre: article.titre, resume: article.resume },
+        images: candidats.map((c, i) => ({ numero: i, description: String(c.description).slice(0, 200) })) }), 200)).json;
+      const i = Number(r.meilleure), note = Number(r.note);
+      return Number.isInteger(i) && i >= 0 && i < candidats.length && note >= (reglages.images?.noteMinimale ?? 7) ? i : -1;
+    } catch { /* repli sans IA */ }
+  }
+  let meilleure = -1, max = 0;
+  candidats.forEach((c, i) => { const n = noteSansIA(motsCles, c.description); if (n > max) { max = n; meilleure = i; } });
+  return max >= (reglages.images?.correspondanceMinimale ?? 0.75) ? meilleure : -1;
 }

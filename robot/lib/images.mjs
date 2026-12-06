@@ -11,10 +11,34 @@ import { texteBrut } from './texte.mjs';
 const exec = promisify(execFile);
 
 export function generationDisponible() {
-  return Boolean(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN);
+  return true;   // Cloudflare si ses cles existent, sinon Pollinations (gratuit, sans compte)
+}
+
+const pause = ms => new Promise(r => setTimeout(r, ms));
+let dernierPollinations = 0;
+// Pollinations : point d'acces anonyme et gratuit, limite a environ une image toutes les 15 secondes.
+async function genererPollinations(article, prompt, dossierImages) {
+  const attente = dernierPollinations + 16000 - Date.now();
+  if (attente > 0) await pause(attente);
+  dernierPollinations = Date.now();
+  const texte = `${prompt}. Cinematic lighting, high detail, futuristic, no text, no watermark`.slice(0, 600);
+  const seed = Math.abs([...article.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) % 100000;
+  const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(texte)}?width=1024&height=576&model=flux&nologo=true&seed=${seed}`;
+  const rep = await fetch(url, { headers: { 'User-Agent': 'RadarFuturBot/2.0' }, signal: AbortSignal.timeout(120000) });
+  const type = rep.headers.get('content-type') || '';
+  if (!rep.ok || !/^image\//.test(type)) throw new Error(`Pollinations : réponse ${rep.status} ${type}`);
+  const octets = Buffer.from(await rep.arrayBuffer());
+  if (octets.length < 5000) throw new Error('Pollinations : image vide');
+  await mkdir(dossierImages, { recursive: true });
+  const brut = join(dossierImages, `${article.id}-brut`), final = join(dossierImages, `${article.id}.jpg`);
+  await writeFile(brut, octets);
+  try { await exec('convert', [brut, '-resize', '1024x576^', '-gravity', 'center', '-extent', '1024x576', '-quality', '72', '-strip', final]); await unlink(brut); }
+  catch { await writeFile(final, octets); await unlink(brut).catch(() => {}); }
+  return { url: `images/${article.id}.jpg`, credit: 'Illustration générée par IA (Pollinations, FLUX)', ia: true };
 }
 
 export async function genererImage(article, prompt, dossierImages, reglages) {
+  if (!(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN)) return genererPollinations(article, prompt, dossierImages);
   const modele = reglages.images?.modele || '@cf/black-forest-labs/flux-1-schnell';
   const url = `https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT_ID}/ai/run/${modele}`;
   const rep = await fetch(url, {

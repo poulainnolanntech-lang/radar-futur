@@ -115,7 +115,7 @@
     "quiz"
   ],
   "images": {
-    "_aide": "Pour chaque article : image libre de droits (Wikimedia Commons) si elle correspond vraiment au sujet, sinon image generee par IA (Cloudflare si ses cles existent, sinon Pollinations, gratuit et sans compte).",
+    "_aide": "Pour chaque article : image libre de droits (Wikimedia Commons) si l'IA juge qu'elle correspond vraiment (note >= noteMinimale sur 10), sinon image generee par IA avec Cloudflare (gratuit : 10 000 neurones par jour, environ 60 par image).",
     "modele": "@cf/black-forest-labs/flux-1-schnell",
     "maxGenereesParPassage": 4,
     "noteMinimale": 7,
