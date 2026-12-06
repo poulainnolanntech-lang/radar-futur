@@ -1,15 +1,14 @@
-# Robot Radar Futur : collecte les actualites puis met le site en ligne.
-# Frequence : la ligne "cron" ci-dessous. "17 */3 * * *" = toutes les 3 heures, a la minute 17 (heure UTC).
-# Exemples : "17 */6 * * *" = toutes les 6 heures ; "17 7,19 * * *" = deux fois par jour.
+# Robot Radar Futur : collecte les actualites, les fait ecrire par l'IA, puis met le site en ligne.
+# Frequence : toutes les 20 minutes (minutes 7, 27 et 47), en evitant le debut de l'heure ou GitHub est le plus charge.
 name: Robot Radar Futur
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:        # bouton "Run workflow" dans l'onglet Actions
   push:
     branches: [main]
-    paths: ["site/**", "config/**", "robot/**", ".github/workflows/robot.yml"]
+    paths: ["site/**", ".github/workflows/robot.yml"]
 
 permissions:
   contents: write           # enregistrer les nouveaux articles
@@ -23,7 +22,7 @@ concurrency:
 jobs:
   robot:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
@@ -38,25 +37,35 @@ jobs:
         if: github.event_name != 'push'
         run: node robot/lancer.mjs
         env:
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}   # cle de l'IA Mistral (facultative)
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}   # cle de l'IA Mistral
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}       # Cloudflare : images IA (facultatif)
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
 
       - name: Enregistrer les nouveaux articles
+        id: enregistrer
         if: github.event_name != 'push'
         run: |
           git config user.name "robot-radar-futur"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data data
-          if git diff --staged --quiet; then
-            echo "Aucune nouveaute."
+          git add site/data site/images data
+          if git diff --staged --quiet -- site; then
+            echo "Rien de nouveau a publier."
+            # la memoire du robot est quand meme enregistree, sans republier le site
+            git diff --staged --quiet || (git commit -q -m "Robot : memoire" && git pull --rebase -q && git push -q)
+            echo "publier=non" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Robot : mise a jour des actualites"
-            git pull --rebase
-            git push
+            git commit -q -m "Robot : nouvelles actualites"
+            git pull --rebase -q
+            git push -q
+            echo "publier=oui" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/configure-pages@v5
+        if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
         with:
           path: site
       - id: deploiement
+        if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
         uses: actions/deploy-pages@v4
