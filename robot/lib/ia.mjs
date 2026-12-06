@@ -1,4 +1,5 @@
-// Redaction des titres et resumes en francais avec GitHub Models.
+// Redaction des titres et resumes en francais avec l'API Mistral (offre gratuite).
+// La cle se range dans les "Secrets" GitHub sous le nom MISTRAL_API_KEY.
 // L'IA ne recoit que les extraits des sources : elle ne doit rien inventer.
 
 const CONSIGNES = `Tu es le rédacteur du site Radar Futur, un média francophone sur les technologies.
@@ -13,14 +14,15 @@ Réponds uniquement avec un objet JSON de la forme :
 {"sujets":[{"id":"...","titre":"...","resume":"...","fonctionnement":"...","innovation":"...","applications":"...","limites":"...","maturite":"concept|prototype|experimentation|commercialise|non précisé","doute":false,"raisonDoute":""}]}`;
 
 export function iaDisponible(reglages) {
-  return reglages.ia.active && Boolean(process.env.GITHUB_TOKEN || process.env.MODELS_TOKEN);
+  return reglages.ia.active && Boolean(process.env.MISTRAL_API_KEY);
 }
 
 async function appeler(reglages, systeme, utilisateur) {
-  const jeton = process.env.MODELS_TOKEN || process.env.GITHUB_TOKEN;
+  const jeton = process.env.MISTRAL_API_KEY;
+  await new Promise(r => setTimeout(r, 1500)); // l'offre gratuite limite le nombre d'appels par seconde
   const rep = await fetch(process.env.RADAR_IA_ADRESSE || reglages.ia.adresse, {
     method: 'POST',
-    headers: { 'Authorization': `Bearer ${jeton}`, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+    headers: { 'Authorization': `Bearer ${jeton}`, 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
       model: reglages.ia.modele,
       temperature: 0.1,
