@@ -10,20 +10,17 @@
   },
   "ia": {
     "active": true,
-    "modele": "auto",
-    "adresse": "https://api.mistral.ai/v1/chat/completions",
-    "modelesSecours": [
-      "mistral-large-latest",
-      "mistral-medium-latest",
-      "mistral-small-latest"
-    ],
-    "rattrapageParPassage": 10,
-    "adresseModeles": "https://api.mistral.ai/v1/models",
-    "_aide": "modele 'auto' : le robot demande a Mistral la liste des modeles de votre compte et prend toujours le plus puissant (Large le plus recent), avec repli automatique sur les suivants en cas de limite.",
-    "dureeMaxMinutes": 18,
+    "rattrapageParPassage": 0,
+    "dureeMaxMinutes": 12,
     "publierSansIA": false,
-    "redactionsSimultanees": 15,
-    "_aide_redactions": "Nombre d'articles ecrits en meme temps. La limite gratuite de Mistral (1 requete par seconde, 500 000 tokens par minute) est respectee automatiquement."
+    "redactionsSimultanees": 3,
+    "_aide": "IA gratuites par etages : fort = Groq gpt-oss-120b (articles importants, complets), moyen = Groq qwen3.8-27b, bref = Groq gpt-oss-20b (breves par lots), appoint = OpenRouter :free. Quotas gratuits comptes chaque jour ; quand un modele est epuise, le suivant prend le relais.",
+    "etages": {
+      "fort": 60,
+      "moyen": 42
+    },
+    "brevesParLot": 6,
+    "groupageMinutes": 60
   },
   "motsAVerifier": [
     "revolutionnaire",
@@ -118,10 +115,11 @@
     "quiz"
   ],
   "images": {
-    "_aide": "Pour chaque article : image libre de droits (Wikimedia Commons) si l'IA juge qu'elle correspond vraiment (note >= noteMinimale sur 10), sinon image generee par IA avec Cloudflare (gratuit : 10 000 neurones par jour, environ 60 par image).",
+    "_aide": "Pour chaque article : image libre de droits (Wikimedia Commons) si elle correspond vraiment au sujet, sinon image generee par IA (Cloudflare si ses cles existent, sinon Pollinations, gratuit et sans compte).",
     "modele": "@cf/black-forest-labs/flux-1-schnell",
-    "maxGenereesParPassage": 5,
-    "noteMinimale": 7
+    "maxGenereesParPassage": 4,
+    "noteMinimale": 7,
+    "correspondanceMinimale": 0.75
   },
   "sources": {
     "_aide": "Regles du choix automatique des sources (robot/sources.mjs, chaque semaine). Pas de nombre fixe : tous les sites qui passent ces seuils sont gardes, les meilleurs d'abord.",
