@@ -53,7 +53,8 @@ jobs:
 
       - name: Fermer la consigne
         if: always()
-        run: gh issue close "$NUMERO" --repo "$DEPOT" --comment "Consigne traitée (statut : ${{ job.status }})."
+        run: |
+          gh issue close "$NUMERO" --repo "$DEPOT" --comment "Consigne traitée (statut : ${{ job.status }})."
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NUMERO: ${{ github.event.issue.number }}
