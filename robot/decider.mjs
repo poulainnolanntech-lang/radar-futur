@@ -25,6 +25,7 @@ if (action === 'valider' || action === 'rejeter') {
   if (action === 'valider') {
     const { aVerifier, recuLe, ...propre } = art;
     propre.valideLe = new Date().toISOString();
+    propre.date = propre.valideLe; // date de mise en ligne sur le site
     publies.push(propre);
     publies.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   }

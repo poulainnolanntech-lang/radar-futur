@@ -1,0 +1,85 @@
+// Illustration des articles :
+// 1. image generee par IA (FLUX sur Cloudflare Workers AI, gratuit) si les cles Cloudflare sont presentes ;
+// (l'ordre est decide par le robot : image libre de droits si elle correspond vraiment, sinon image IA)
+// 3. sinon, le site affiche son illustration automatique.
+import { writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { join } from 'node:path';
+import { texteBrut } from './texte.mjs';
+
+const exec = promisify(execFile);
+
+export function generationDisponible() {
+  return Boolean(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN);
+}
+
+export async function genererImage(article, prompt, dossierImages, reglages) {
+  const modele = reglages.images?.modele || '@cf/black-forest-labs/flux-1-schnell';
+  const url = `https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT_ID}/ai/run/${modele}`;
+  const rep = await fetch(url, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${process.env.CF_API_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt: `${prompt}. Cinematic lighting, high detail, futuristic, no text, no watermark.`, steps: 4 }),
+    signal: AbortSignal.timeout(90000)
+  });
+  const json = await rep.json().catch(() => null);
+  const b64 = json?.result?.image;
+  if (!rep.ok || !b64) throw new Error(`génération d'image impossible (${rep.status}) ${JSON.stringify(json?.errors || '').slice(0, 120)}`);
+  await mkdir(dossierImages, { recursive: true });
+  const brut = join(dossierImages, `${article.id}-brut.jpg`);
+  const final = join(dossierImages, `${article.id}.jpg`);
+  await writeFile(brut, Buffer.from(b64, 'base64'));
+  try {
+    // Reduit le poids de l'image (ImageMagick est present sur les machines GitHub).
+    await exec('convert', [brut, '-resize', '1024x576^', '-gravity', 'center', '-extent', '1024x576', '-quality', '72', '-strip', final]);
+    await unlink(brut);
+  } catch {
+    await writeFile(final, Buffer.from(b64, 'base64'));
+    await unlink(brut).catch(() => {});
+  }
+  return { url: `images/${article.id}.jpg`, credit: 'Illustration générée par IA (FLUX)', ia: true };
+}
+
+export async function candidatsCommons(motsCles) {
+  const requete = (motsCles || []).filter(Boolean).slice(0, 3).join(' ');
+  if (!requete) return [];
+  const params = new URLSearchParams({
+    action: 'query', format: 'json', generator: 'search', gsrnamespace: '6', gsrlimit: '8',
+    gsrsearch: `${requete} filetype:bitmap`, prop: 'imageinfo', iiprop: 'url|extmetadata|mime', iiurlwidth: '1024', origin: '*'
+  });
+  try {
+    const rep = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`, {
+      headers: { 'User-Agent': 'RadarFuturBot/2.0 (site d\'actualite technologique)' },
+      signal: AbortSignal.timeout(15000)
+    });
+    const json = await rep.json();
+    const pages = Object.values(json?.query?.pages || {}).sort((x, y) => (x.index || 0) - (y.index || 0));
+    const liste = [];
+    for (const p of pages) {
+      const info = p.imageinfo?.[0];
+      const meta = info?.extmetadata || {};
+      if (!info || !/image\/(jpeg|png|webp)/.test(info.mime || '')) continue;
+      if (info.thumbwidth && info.thumbwidth < 600) continue;
+      const licence = texteBrut(meta.LicenseShortName?.value || '');
+      if (!licence) continue;
+      const auteur = texteBrut(meta.Artist?.value || '').slice(0, 80) || 'Auteur inconnu';
+      liste.push({
+        url: info.thumburl || info.url, lien: info.descriptionurl, ia: false,
+        credit: `${auteur} — ${licence}, via Wikimedia Commons`,
+        description: `${(p.title || '').replace(/^File:/, '')} — ${texteBrut(meta.ImageDescription?.value || '').slice(0, 200)}`
+      });
+    }
+    return liste.slice(0, 6);
+  } catch { return []; }
+}
+
+// Supprime les images generees des articles qui ne sont plus sur le site.
+export async function nettoyerImages(dossierImages, idsGardes) {
+  try {
+    for (const f of await readdir(dossierImages)) {
+      const id = f.replace(/\.jpg$/, '');
+      if (!idsGardes.has(id)) await unlink(join(dossierImages, f));
+    }
+  } catch { /* dossier absent */ }
+}

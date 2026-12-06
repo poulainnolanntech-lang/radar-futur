@@ -15,7 +15,9 @@ import { fileURLToPath } from 'node:url';
 import { lireFlux } from './lib/rss.mjs';
 import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from './lib/texte.mjs';
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
-import { iaDisponible, rediger, grouper } from './lib/ia.mjs';
+import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises } from './lib/ia.mjs';
+import { lirePage } from './lib/page.mjs';
+import { generationDisponible, genererImage, candidatsCommons, nettoyerImages } from './lib/images.mjs';
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -26,6 +28,7 @@ const DOSSIER = resolve(option('--donnees', join(RACINE, 'site/data')));
 const FICHIER_ETAT = resolve(option('--etat', join(RACINE, 'data/etat.json')));
 const SANS_IA = args.includes('--sans-ia');
 const MAINTENANT = option('--maintenant') ? new Date(option('--maintenant')).getTime() : Date.now();
+const DEBUT = Date.now();
 
 async function lireJSON(f, defaut) {
   try { return JSON.parse(await readFile(f, 'utf8')); } catch { return defaut; }
@@ -47,19 +50,31 @@ async function telecharger(source) {
 
 async function principal() {
   const journal = [];
-  const { sources } = await lireJSON(FICHIER_SOURCES, { sources: [] });
+  // Sources : la liste choisie automatiquement chaque semaine si elle existe, sinon le socle.
+  let { sources } = await lireJSON(FICHIER_SOURCES, { sources: [] });
+  if (!option('--sources')) {
+    const auto = await lireJSON(join(RACINE, 'config/sources-auto.json'), null);
+    if (auto && Array.isArray(auto.sources) && auto.sources.length >= 10) {
+      const connues = new Set(auto.sources.map(x => x.url));
+      sources = [...auto.sources, ...sources.filter(x => !connues.has(x.url))]; // le socle reste toujours lu
+    }
+  }
   const { rubriques } = await lireJSON(join(RACINE, 'config/rubriques.json'), { rubriques: [] });
   const reglages = await lireJSON(join(RACINE, 'config/reglages.json'), {});
   const etat = await lireJSON(FICHIER_ETAT, { vus: {} });
+  const sante = etat.sante || {}; // nombre d'echecs consecutifs par source
   let publies = await lireJSON(join(DOSSIER, 'articles.json'), []);
   let attente = await lireJSON(join(DOSSIER, 'en-attente.json'), []);
   publies = publies.filter(p => !estHorsSujet({ titre: p.titreOriginal || p.titre }, reglages));
 
   const vus = new Map(Object.entries(etat.vus || {}));
   const ageMax = reglages.ageMaxJours * 864e5;
+  // File des articles deja reperes mais pas encore ecrits par l'IA : ils ne sont jamais abandonnes,
+  // quel que soit leur age, et passent avant les autres au passage suivant.
+  const fileAttente = (etat.file || []).map(x => ({ ...x, date: new Date(x.date) }));
 
   // 1. Collecte (6 flux en parallele au maximum)
-  const actives = sources.filter(s => s.actif !== false);
+  const actives = sources.filter(s => s.actif !== false && (sante[s.nom] || 0) < (reglages.sources?.echecsAvantPause ?? 12));
   const erreurs = [];
   const bruts = [];
   for (let i = 0; i < actives.length; i += 6) {
@@ -68,8 +83,10 @@ async function principal() {
         const items = lireFlux(await telecharger(source)).slice(0, reglages.articlesMaxParSource);
         if (!items.length) throw new Error('flux vide ou illisible');
         for (const it of items) bruts.push({ ...it, source });
+        sante[source.nom] = 0;
       } catch (e) {
         erreurs.push({ source: source.nom, erreur: e.message });
+        sante[source.nom] = (sante[source.nom] || 0) + 1;
       }
     }));
   }
@@ -77,6 +94,13 @@ async function principal() {
   // 2. Filtrage : trop ancien, deja vu, hors sujet
   const nouveaux = [];
   const vusCeTour = new Set();
+  for (const a of fileAttente) {
+    a.canon = urlCanonique(a.lien);
+    if (vusCeTour.has(a.canon)) continue;
+    vusCeTour.add(a.canon); a.enFile = true;
+    a.mots = motsSignificatifs(a.titre);
+    nouveaux.push(a);
+  }
   for (const a of bruts) {
     a.canon = urlCanonique(a.lien);
     if (vus.has(a.canon) || vusCeTour.has(a.canon)) continue;
@@ -152,26 +176,50 @@ async function principal() {
     candidats.length = 0;
     candidats.push(...parId.values());
   }
-  candidats.sort((a, b) => b.score - a.score);
+  // les sujets deja en file passent en premier, puis les plus importants
+  candidats.sort((a, b) => (b.articles.some(x => x.enFile) - a.articles.some(x => x.enFile)) || b.score - a.score);
 
   // 6. Redaction par l'IA (les meilleurs sujets d'abord)
   let redactions = new Map();
+  const videosParSujet = new Map();
   if (avecIA && candidats.length) {
-    redactions = await rediger(candidats.slice(0, reglages.ia.sujetsMaxParPassage), reglages, journal);
-  } else if (!SANS_IA) {
-    journal.push('IA non disponible : publication des extraits des sources.');
+    const aRediger = candidats.slice(0, reglages.ia.sujetsMaxParPassage ?? 500);
+    const echeance = DEBUT + (reglages.ia.dureeMaxMinutes ?? 14) * 60000;
+    // Lecture des articles complets (2 sources par sujet au maximum, 4 pages a la fois)
+    const aLire = aRediger.flatMap(s => s.articles.slice(0, 2).map(a => ({ s, a })));
+    for (let i = 0; i < aLire.length; i += 4) {
+      await Promise.all(aLire.slice(i, i + 4).map(async ({ s, a }) => {
+        const page = await lirePage(a.lien);
+        if (!page) return;
+        a.texteComplet = page.texte;
+        if (page.videos.length) videosParSujet.set(s.id, [...new Set([...(videosParSujet.get(s.id) || []), ...page.videos])].slice(0, 2));
+      }));
+    }
+    redactions = await rediger(aRediger, reglages, journal, echeance);
+  } else if (!avecIA && !SANS_IA) {
+    journal.push(reglages.ia.publierSansIA ? 'IA non disponible : publication des extraits des sources.' : 'IA non disponible (clé MISTRAL_API_KEY absente ?) : les nouveaux articles attendent qu’elle le soit.');
   }
 
-  // 7. Decision : publier, mettre en attente
+  // 7. Decision : publier, mettre en attente.
+  // Sans redaction par l'IA, un sujet n'est pas publie : il est reporte au passage suivant
+  // (sauf si le reglage publierSansIA est active).
+  const reportes = new Set();
   let nbPublies = 0, nbAttente = 0;
+  const aIllustrer = [];
   for (const s of candidats) {
     const r = redactions.get(s.id);
+    if (!r && !reglages.ia.publierSansIA) { for (const a of s.articles) reportes.add(a.canon); continue; }
     const premier = s.articles[0];
     const article = {
       id: s.id,
       titre: r ? couper(r.titre, 110) : premier.titre,
       titreOriginal: premier.titre,
+      chapo: r?.chapo || null,
       resume: r ? r.resume : couper(premier.extrait || premier.titre, 280),
+      corps: Array.isArray(r?.corps) ? r.corps.filter(p => typeof p === 'string' && p.trim()).slice(0, 8) : null,
+      lexique: Array.isArray(r?.lexique) ? r.lexique.filter(l => l && l.terme && l.definition).slice(0, 6) : null,
+      videos: r ? (videosParSujet.get(s.id) || []) : [],
+      image: null,
       details: r ? {
         fonctionnement: r.fonctionnement, innovation: r.innovation,
         applications: r.applications, limites: r.limites
@@ -184,7 +232,8 @@ async function principal() {
       niveau: 'standard',
       meconnue: s.nbSources === 1 && !s.officiel && s.signaux >= 2 && s.score >= 45 && s.score < reglages.seuils.exceptionnel,
       nbSources: s.nbSources,
-      date: s.date.toISOString(),
+      date: new Date(MAINTENANT).toISOString(),      // date de mise en ligne sur Radar Futur
+      dateOriginale: s.date.toISOString(),           // date de l'article d'origine (information)
       majLe: null,
       sources: s.articles.map(versSource)
     };
@@ -192,6 +241,8 @@ async function principal() {
     const raisons = [];
     if (r?.doute) raisons.push(`Doute signalé par l'IA : ${r.raisonDoute || 'non précisé'}`);
     if (s.motsAVerifier.length && s.nbSources === 1 && !s.officiel) raisons.push(`Formulation forte à vérifier (${s.motsAVerifier.join(', ')}) avec une seule source`);
+
+    if (r) aIllustrer.push({ article, r });
 
     if (raisons.length) {
       attente = attente.filter(x => x.id !== article.id);
@@ -205,8 +256,55 @@ async function principal() {
     }
   }
 
+  // 7 bis. Rattrapage : l'IA reecrit les articles publies avant qu'elle soit disponible
+  let nbRattrapes = 0;
+  if (avecIA && (reglages.ia.rattrapageParPassage ?? 0) > 0 && Date.now() < DEBUT + (reglages.ia.dureeMaxMinutes ?? 14) * 60000) {
+    const anciens = publies.filter(p => p.redaction === 'extrait' && p.sources?.length).slice(0, reglages.ia.rattrapageParPassage);
+    for (const p of anciens) {
+      const sujet = { id: p.id, articles: p.sources.slice(0, 2).map(src => ({ titre: src.titre, extrait: p.resume, lien: src.url, source: { nom: src.nom, langue: src.langue } })) };
+      for (const a of sujet.articles) { const page = await lirePage(a.lien); if (page) { a.texteComplet = page.texte; if (page.videos.length && !p.videos?.length) p.videos = page.videos; } }
+      const r = (await rediger([sujet], reglages, journal)).get(p.id);
+      if (!r) break;
+      Object.assign(p, {
+        titre: couper(r.titre, 110), chapo: r.chapo || null, resume: r.resume,
+        corps: Array.isArray(r.corps) ? r.corps.filter(x => typeof x === 'string' && x.trim()).slice(0, 8) : null,
+        lexique: Array.isArray(r.lexique) ? r.lexique.filter(l => l && l.terme && l.definition).slice(0, 6) : null,
+        details: { fonctionnement: r.fonctionnement, innovation: r.innovation, applications: r.applications, limites: r.limites },
+        maturite: r.maturite || 'non précisé', redaction: 'ia', majLe: new Date(MAINTENANT).toISOString(), videos: p.videos || []
+      });
+      if (r.doute) {
+        publies = publies.filter(x => x.id !== p.id);
+        attente.push({ ...p, aVerifier: [`Doute signalé par l'IA : ${r.raisonDoute || 'non précisé'}`], recuLe: new Date(MAINTENANT).toISOString() });
+      }
+      if (!p.image) aIllustrer.push({ article: p, r });
+      nbRattrapes++;
+    }
+  }
+
+  // 7 ter. Illustrations : image libre de droits si elle correspond vraiment, sinon image generee par IA
+  const dossierImages = join(DOSSIER, '..', 'images');
+  let generation = generationDisponible();
+  let nbImages = 0, nbGenerees = 0;
+  for (const { article, r } of aIllustrer) {
+    let image = null;
+    try {
+      const candidats = await candidatsCommons(r.motsCles);
+      const i = await choisirImage(article, candidats, reglages);
+      if (i >= 0) image = candidats[i];
+    } catch (e) { journal.push(`Choix d'image : ${e.message}`); }
+    if (image) delete image.description;
+    if (!image && generation && r.promptImage && nbGenerees < (reglages.images?.maxGenereesParPassage ?? 5)) {
+      try { image = await genererImage(article, r.promptImage, dossierImages, reglages); nbGenerees++; }
+      catch (e) { journal.push(`Images IA : ${e.message}`); generation = false; }
+    }
+    if (image) { article.image = image; nbImages++; }
+  }
+
   // 8. Memoire du robot : on retient les adresses vues pendant 30 jours
   for (const a of bruts) vus.set(urlCanonique(a.lien), MAINTENANT);
+  const file = nouveaux.filter(a => reportes.has(a.canon)).map(a => ({
+    titre: a.titre, lien: a.lien, extrait: a.extrait, date: a.date.toISOString(), source: a.source
+  }));
   for (const [u, t] of vus) if (MAINTENANT - t > 30 * 864e5) vus.delete(u);
 
   // 9. Tri, archivage et ecriture
@@ -220,6 +318,7 @@ async function principal() {
   }
   attente = attente.filter(x => MAINTENANT - Date.parse(x.recuLe) < 14 * 864e5);
 
+  await nettoyerImages(dossierImages, new Set([...garder, ...attente].map(a => a.id)));
   await ecrireJSON(join(DOSSIER, 'articles.json'), garder);
   await ecrireJSON(join(DOSSIER, 'en-attente.json'), attente);
   await ecrireJSON(join(DOSSIER, 'rubriques.json'), rubriques.map(({ id, nom, court }) => ({ id, nom, court })));
@@ -229,15 +328,20 @@ async function principal() {
     enAttente: attente.length,
     sourcesLues: actives.length - erreurs.length,
     sourcesEnErreur: erreurs,
-    iaUtilisee: redactions.size > 0
+    iaUtilisee: redactions.size > 0 || nbRattrapes > 0,
+    modelesIA: [...modelesUtilises],
+    imagesAjoutees: nbImages,
+    imagesGenerees: nbGenerees,
+    articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus) });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);
   console.log(`Articles récupérés : ${bruts.length}, nouveaux : ${nouveaux.length}, sujets : ${sujets.length}`);
-  console.log(`Publiés : ${nbPublies}, en attente : ${nbAttente}, articles complétés par une nouvelle source : ${misAJour}`);
-  console.log(`Rédaction IA : ${redactions.size} sujet(s)`);
+  console.log(`Publiés : ${nbPublies}, en attente : ${nbAttente}, reportés au prochain passage : ${new Set([...reportes]).size}, articles complétés par une nouvelle source : ${misAJour}`);
+  console.log(`Rédaction IA : ${redactions.size} nouveau(x) sujet(s), ${nbRattrapes} ancien(s) réécrit(s), avec ${[...modelesUtilises].join(', ') || 'aucun modèle'}`);
+  console.log(`Images : ${nbImages} (dont ${nbGenerees} générée(s) par IA)`);
   for (const l of journal) console.log(`  ${l}`);
 }
 

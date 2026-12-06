@@ -19,6 +19,8 @@
     ['experimentation', 'Expérimentation'], ['commercialise', 'Commercialisé']
   ];
   const PAR_PAGE = 12;
+  const COULEURS = { ia: '#8b5cff', robotique: '#3ee6ff', informatique: '#4d8bff', electronique: '#ff4fd8', automobile: '#ff9a3c', automatisation: '#3cffa0', spatial: '#a98bff', emergentes: '#ffd23c', telecom: '#2ce5c4' };
+  const couleur = id => COULEURS[id] || '#3ee6ff';
 
   const etat = { articles: [], rubriques: RUBRIQUES_PAR_DEFAUT, meta: null, filtres: { periode: 'tout', tri: 'date' }, affiches: PAR_PAGE };
   const $ = sel => document.querySelector(sel);
@@ -56,6 +58,9 @@
     telecom: '<path d="M12 20v-7"/><circle cx="12" cy="11" r="1.5"/><path d="M8.5 7.5a5 5 0 0 0 0 7M15.5 7.5a5 5 0 0 1 0 7M5.5 4.5a9 9 0 0 0 0 13M18.5 4.5a9 9 0 0 1 0 13"/>'
   };
   function visuel(a, compact) {
+    if (a.image && a.image.url && /^(https:\/\/|images\/)/.test(a.image.url)) {
+      return `<div class="visuel"><img src="${esc(a.image.url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">${a.image.ia && !compact ? '<span class="badge-ia">Image IA</span>' : ''}</div>`;
+    }
     const [h1, h2] = TEINTES[a.rubrique] || [200, 240];
     const g = hash(a.id), id = 'g' + a.id;
     let points = '';
@@ -85,11 +90,11 @@
   const nbSources = a => (a.sources || []).length;
 
   function carte(a) {
-    return `<a class="carte" href="${lienArticle(a)}">${visuel(a)}<h3>${esc(a.titre)}</h3><p>${esc(a.resume)}</p>
+    return `<a class="carte verre liquide revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a)}<h3>${esc(a.titre)}</h3><p>${esc(a.resume)}</p>
       <div class="meta">${etiquettes(a)}<span>${dateRelative(a.date)}</span><span>${nbSources(a)} source${nbSources(a) > 1 ? 's' : ''}</span></div></a>`;
   }
   function carteCompacte(a) {
-    return `<a class="carte carte-compacte" href="${lienArticle(a)}">${visuel(a, true)}<div><h3>${esc(a.titre)}</h3>
+    return `<a class="carte carte-compacte verre liquide revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a, true)}<div><h3>${esc(a.titre)}</h3>
       <div class="meta">${etiquettes(a)}<span>${dateRelative(a.date)}</span></div></div></a>`;
   }
   const vide = (titre, texte) => `<div class="vide"><strong>${esc(titre)}</strong>${texte}</div>`;
@@ -152,7 +157,12 @@
   function pageAccueil(garderDefilement) {
     document.title = 'Radar Futur — les technologies qui arrivent';
     if (!etat.articles.length) {
-      main.innerHTML = vide('Le radar démarre', 'Aucune actualité publiée pour l’instant. Le robot ajoutera les premiers articles lors de son prochain passage.');
+      main.innerHTML = `<section class="hero">
+        <div class="revele"><h1>Le radar s’allume.</h1>
+          <p class="intro">Aucun article pour l’instant : toutes les 20 minutes, l’IA lit les meilleurs sites high-tech du monde et ajoute ici les nouveautés, traduites et expliquées en français. Revenez dans un moment.</p>
+          <div class="idees">${etat.rubriques.slice(0, 6).map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}">${esc(r.nom)}</a>`).join('')}</div></div>
+        ${radarHTML()}</section>`;
+      brancherRadar();
       return;
     }
     const une = selectionUne();
@@ -163,18 +173,34 @@
     const y = window.scrollY;
 
     main.innerHTML = `${banniereDemo()}
+      <section class="hero">
+        <div class="revele">
+          <h1>Ce qui arrive demain, repéré aujourd’hui.</h1>
+          <p class="intro">Intelligence artificielle, robots, espace, puces quantiques : toutes les 20 minutes, Radar Futur lit les meilleures sources du monde entier et vous explique en français ce qui vient de changer.</p>
+          <form class="demande" id="demande-hero"><label class="cache" for="question-hero">Votre question à l’IA</label>
+            <input id="question-hero" placeholder="Demandez à l’IA : quoi de neuf sur Mars ?" autocomplete="off">
+            <button type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Demander</button></form>
+          <div class="idees">${['Les robots humanoïdes', 'Les nouveautés en IA', 'L’exploration de Mars', 'Les ordinateurs quantiques'].map(t => `<button type="button">${t}</button>`).join('')}</div>
+        </div>
+        ${radarHTML()}
+      </section>
       <section class="une" aria-labelledby="t-une">
         <h2 class="cache" id="t-une">À la une</h2>
-        <a class="une-principale" href="${lienArticle(principal)}">${visuel(principal)}
+        <a class="une-principale verre liquide" style="--c:${couleur(principal.rubrique)}" href="${lienArticle(principal)}">${visuel(principal)}
           <h3>${esc(principal.titre)}</h3><p>${esc(principal.resume)}</p>
           <div class="meta" style="margin:10px 4px 2px">${etiquettes(principal)}<span>${dateRelative(principal.date)}</span><span>${nbSources(principal)} source${nbSources(principal) > 1 ? 's' : ''}</span></div></a>
         <div class="une-liste">${autres.map(carteCompacte).join('')}</div>
       </section>
+      <section class="section"><div class="section-titre"><h2>Explorer par rubrique</h2><p>${etat.articles.length} articles sur le radar</p></div>
+        <div class="mosaique">${etat.rubriques.map(r => `<a class="tuile verre liquide revele" style="--c:${couleur(r.id)}" href="#/rubrique/${esc(r.id)}">${icone(r.id)}<div><strong>${esc(r.nom)}</strong><small>${etat.articles.filter(a => a.rubrique === r.id).length} articles</small></div></a>`).join('')}</div></section>
       ${meconnues.length ? `<section class="section"><div class="section-titre"><h2>Pépites méconnues</h2><p>Des avancées prometteuses encore peu relayées</p></div>
         <div class="grille">${meconnues.map(carte).join('')}</div></section>` : ''}
       <section class="section"><div class="section-titre"><h2>Toutes les actualités</h2></div>
         ${barreFiltres(liste.length)}${listeAvecPlus(liste)}</section>`;
     brancherFiltres(g => { pageAccueil(g); });
+    brancherRadar();
+    $('#demande-hero').addEventListener('submit', e => { e.preventDefault(); const q = $('#question-hero').value.trim(); if (q) { $('#question-hero').value = ''; ouvrirAssistant(); demander(q); } });
+    main.querySelector('.idees').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ouvrirAssistant(); demander(b.textContent); } });
     if (garderDefilement) window.scrollTo(0, y);
   }
 
@@ -216,19 +242,32 @@
       ? 'Résumé rédigé automatiquement par une IA à partir des sources ci-dessous, sans ajout d’informations. En cas de doute, les sources font foi.'
       : 'Extrait de la source originale, en attendant un résumé en français.';
     const autres = recommandations(a);
+    const corps = Array.isArray(a.corps) && a.corps.length ? `<div class="corps">${a.corps.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '';
+    const lexique = Array.isArray(a.lexique) && a.lexique.length
+      ? `<h2 class="titre-bloc" style="margin-top:28px">Les mots à connaître</h2><div class="lexique">${a.lexique.map(l => `<details><summary>${esc(l.terme)}</summary><p>${esc(l.definition)}</p></details>`).join('')}</div>` : '';
+    const videos = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v))
+      .map(v => `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v}" title="Vidéo liée à l'article" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`).join('');
+    const credit = a.image && a.image.credit
+      ? `<p class="credit">${a.image.lien ? `<a href="${esc(lienSur(a.image.lien))}" target="_blank" rel="noopener noreferrer">${esc(a.image.credit)}</a>` : esc(a.image.credit)}</p>`
+      : '<p class="credit">Illustration générée automatiquement par le site.</p>';
 
-    main.innerHTML = `<article class="article">
+    main.innerHTML = `<article class="article verre" style="--c:${couleur(a.rubrique)}">
       <div class="fil"><a href="#/">Accueil</a> › <a href="#/rubrique/${esc(a.rubrique)}">${esc(r.nom)}</a></div>
       ${etiquettes(a)}
       <h1>${esc(a.titre)}</h1>
       <div class="meta">Publié ${dateLongue(a.date)}${a.majLe ? ` · mis à jour ${dateLongue(a.majLe)}` : ''} · ${nbSources(a)} source${nbSources(a) > 1 ? 's' : ''}${a.langueOrigine === 'en' ? ' · sources en anglais' : ''}</div>
       ${visuel(a)}
-      <p class="chapeau">${esc(a.resume)}</p>
+      ${credit}
+      ${a.chapo ? `<p class="chapo">${esc(a.chapo)}</p>` : ''}
+      <p class="${a.chapo ? 'resume' : 'chapo'}">${esc(a.resume)}</p>
+      ${corps}
+      ${videos ? `<h2 class="titre-bloc">En vidéo</h2>${videos}` : ''}
       ${fiche ? `<div class="fiche">${fiche}</div>` : ''}
       ${maturite}
+      ${lexique}
       <h2 style="font-size:1rem;margin:32px 0 0">Sources</h2>
       <ul class="sources">${(a.sources || []).map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)} · ${dateLongue(s.date)} ↗</small></a></li>`).join('')}</ul>
-      <p class="avertissement" style="margin-top:16px">${redaction} Illustration générée automatiquement par le site.</p>
+      <p class="avertissement" style="margin-top:16px">${redaction}</p>
     </article>
     ${autres.length ? `<section class="section"><div class="section-titre"><h2>À lire aussi</h2></div><div class="grille">${autres.map(carte).join('')}</div></section>` : ''}`;
   }
@@ -237,10 +276,334 @@
     return window.RADAR_DEMO ? '<p class="bandeau">Aperçu de démonstration : ces articles sont des exemples fictifs. Sur le vrai site, le robot les remplace par de vraies actualités avec leurs sources.</p>' : '';
   }
 
+  /* ---------- Le radar ---------- */
+  const icone = id => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[id] || ''}</svg>`;
+  let radarAngle = 0, radarFiltre = null, radarJours = 10;
+  const radarCaches = new Set();
+  function radarHTML() {
+    const C = 250, rubs = etat.rubriques, n = rubs.length, pas = 360 / n;
+    const recents = etat.articles.filter(a => age(a) < 24 * 10).slice(0, 120);
+    const pol = (r, deg) => { const t = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)]; };
+    let axes = '', noms = '', points = '', secteurs = '';
+    rubs.forEach((r, i) => {
+      const [x, y] = pol(222, i * pas); axes += `<line class="axe" x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+      const [x2, y2] = pol(222, (i + 1) * pas);
+      secteurs += `<path class="secteur" data-rub="${esc(r.id)}" style="--c:${couleur(r.id)}" d="M${C} ${C} L${x.toFixed(1)} ${y.toFixed(1)} A222 222 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z"><title>${esc(r.nom)} : cliquer pour filtrer</title></path>`;
+      const [lx, ly] = pol(240, i * pas + pas / 2);
+      noms += `<text class="secteur-nom" data-rub="${esc(r.id)}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" style="fill:${couleur(r.id)}">${esc(r.court)}</text>`;
+    });
+    recents.forEach(a => {
+      const i = Math.max(0, rubs.findIndex(r => r.id === a.rubrique));
+      const angle = i * pas + 6 + (hash(a.id) % 1000) / 1000 * (pas - 12);
+      const rayon = 34 + Math.min(age(a) / 240, 1) * 180;
+      const [x, y] = pol(rayon, angle), c = couleur(a.rubrique), taille = 3.5 + a.score / 30;
+      points += `<g class="cible" data-rub="${esc(a.rubrique)}" data-age="${Math.round(age(a))}">${a.niveau === 'exceptionnel' ? `<circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${taille}" fill="${c}"/>` : ''}<circle class="point" tabindex="0" role="link" aria-label="${esc(a.titre)}" data-id="${esc(a.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${taille.toFixed(1)}" fill="${c}" style="filter:drop-shadow(0 0 6px ${c})"/></g>`;
+    });
+    return `<div class="radar verre liquide revele" id="radar">
+      <svg viewBox="0 0 500 500" role="group" aria-label="Radar des actualités : chaque point est un article, plus il est près du centre, plus il est récent. Cliquez une zone pour filtrer, faites glisser pour tourner.">
+        <defs><radialGradient id="radar-fond"><stop offset="0" stop-color="#8b5cff" stop-opacity=".25"/><stop offset="1" stop-color="#04050d" stop-opacity="0"/></radialGradient>
+          <linearGradient id="radar-balai" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ee6ff" stop-opacity="0"/><stop offset="1" stop-color="#3ee6ff" stop-opacity=".55"/></linearGradient></defs>
+        <circle cx="${C}" cy="${C}" r="222" fill="url(#radar-fond)"/>
+        <g class="tournant">${secteurs}
+        ${[60, 110, 165, 222].map(r => `<circle class="anneau" cx="${C}" cy="${C}" r="${r}"/>`).join('')}${axes}${noms}${points}</g>
+        <g class="balayage"><path d="M${C} ${C} L${C} ${C - 222} A222 222 0 0 1 ${(C + 222 * Math.sin(Math.PI / 4)).toFixed(1)} ${(C - 222 * Math.cos(Math.PI / 4)).toFixed(1)} Z" fill="url(#radar-balai)" opacity=".7"/><line x1="${C}" y1="${C}" x2="${C}" y2="${C - 222}" stroke="#3ee6ff" stroke-width="2" style="filter:drop-shadow(0 0 6px #3ee6ff)"/></g>
+        <g class="pings"></g>
+        <circle class="centre" cx="${C}" cy="${C}" r="14"><title>Accélérer le balayage</title></circle><circle cx="${C}" cy="${C}" r="5" fill="#fff" pointer-events="none"/>
+      </svg>
+      <button type="button" class="radar-agrandir" aria-label="Ouvrir le radar en grand" title="Ouvrir en grand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="radar-bulle verre" id="radar-bulle" hidden></div>
+      <div class="radar-panneau verre" id="radar-panneau" hidden></div>
+      <div class="radar-commandes" hidden>
+        <div class="legende-bascules">${rubs.map(r => `<button type="button" aria-pressed="true" data-rub="${esc(r.id)}" style="--c:${couleur(r.id)}">${esc(r.court)}</button>`).join('')}</div>
+        <label class="periode">Période : <input type="range" min="1" max="10" value="10" step="1"> <output>10 jours</output></label>
+        <p>Glissez pour faire tourner · cliquez une zone pour la filtrer · cliquez le centre pour accélérer</p>
+      </div>
+    </div>`;
+  }
+  function brancherRadar() {
+    const radar = $('#radar'); if (!radar) return;
+    const svg = radar.querySelector('svg'), tournant = svg.querySelector('.tournant'), pings = svg.querySelector('.pings');
+    const bulle = $('#radar-bulle'), panneau = $('#radar-panneau'), commandes = radar.querySelector('.radar-commandes');
+    const C = 250;
+    const versSVG = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 500, (e.clientY - r.top) / r.height * 500]; };
+    const appliquerRotation = () => {
+      tournant.setAttribute('transform', `rotate(${radarAngle.toFixed(2)} ${C} ${C})`);
+      tournant.querySelectorAll('.secteur-nom').forEach(t => t.setAttribute('transform', `rotate(${(-radarAngle).toFixed(2)} ${t.getAttribute('x')} ${t.getAttribute('y')})`));
+    };
+    const appliquerFiltres = () => {
+      tournant.querySelectorAll('.cible').forEach(g => {
+        const cache = radarCaches.has(g.dataset.rub) || Number(g.dataset.age) > radarJours * 24;
+        g.classList.toggle('masque', cache);
+        g.classList.toggle('eteint', !cache && radarFiltre && g.dataset.rub !== radarFiltre);
+      });
+      tournant.querySelectorAll('.secteur, .secteur-nom').forEach(el => el.classList.toggle('actif', el.dataset.rub === radarFiltre));
+    };
+    const ping = (x, y, c = '#3ee6ff') => {
+      if (mouvementReduit) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      for (let k = 0; k < 3; k++) {
+        const o = document.createElementNS(ns, 'circle');
+        o.setAttribute('cx', x); o.setAttribute('cy', y); o.setAttribute('r', 4);
+        o.setAttribute('class', 'onde-ping'); o.style.stroke = c; o.style.animationDelay = `${k * 160}ms`;
+        pings.appendChild(o); setTimeout(() => o.remove(), 1400 + k * 160);
+      }
+    };
+    const montrerPanneau = (rub, x, y) => {
+      const pts = [...tournant.querySelectorAll('.cible:not(.masque)')].filter(g => g.dataset.rub === rub).map(g => {
+        const p = g.querySelector('.point'), b = p.getBoundingClientRect(), r = svg.getBoundingClientRect();
+        const px = (b.left + b.width / 2 - r.left) / r.width * 500, py = (b.top + b.height / 2 - r.top) / r.height * 500;
+        return [Math.hypot(px - x, py - y), p.dataset.id];
+      }).sort((m, n) => m[0] - n[0]).slice(0, 4);
+      const R = rubrique(rub), arts = pts.map(([, id]) => etat.articles.find(a => a.id === id)).filter(Boolean);
+      panneau.style.setProperty('--c', couleur(rub));
+      panneau.innerHTML = `<div class="panneau-tete"><span class="pastille">${icone(rub)}</span><b>${esc(R.nom)}</b><button type="button" class="fermer-panneau" aria-label="Fermer">×</button></div>
+        ${arts.length ? `<p class="panneau-aide">Les plus proches de votre clic :</p>${arts.map(a => `<a href="${lienArticle(a)}"><i style="background:${couleur(a.rubrique)}"></i>${esc(a.titre)}<small>${dateRelative(a.date)}</small></a>`).join('')}` : '<p class="panneau-aide">Rien dans cette zone pour la période choisie. Le robot passe toutes les 20 minutes.</p>'}
+        <a class="panneau-tout" href="#/rubrique/${esc(rub)}">Toute la rubrique ${esc(R.nom)}</a>`;
+      panneau.hidden = false;
+    };
+    const fermerPanneau = () => { panneau.hidden = true; radarFiltre = null; appliquerFiltres(); };
+    const montrerBulle = el => {
+      const a = etat.articles.find(x => x.id === el.dataset.id); if (!a) return;
+      const r = radar.getBoundingClientRect(), p = el.getBoundingClientRect();
+      bulle.style.setProperty('--c', couleur(a.rubrique));
+      bulle.innerHTML = `<b>${esc(rubrique(a.rubrique).nom)} · ${dateRelative(a.date)}</b>${esc(a.titre)}`;
+      bulle.style.left = `${p.left - r.left + p.width / 2}px`; bulle.style.top = `${p.top - r.top}px`;
+      bulle.hidden = false;
+    };
+    radar.addEventListener('pointerover', e => { if (e.target.matches('.point')) montrerBulle(e.target); });
+    radar.addEventListener('focusin', e => { if (e.target.matches('.point')) montrerBulle(e.target); });
+    radar.addEventListener('pointerout', e => { if (e.target.matches('.point')) bulle.hidden = true; });
+    radar.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.point')) location.hash = `#/article/${encodeURIComponent(e.target.dataset.id)}`; });
+
+    // Glisser pour tourner, cliquer pour filtrer
+    let glisse = null;
+    svg.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      const [x, y] = versSVG(e);
+      glisse = { depart: Math.atan2(y - C, x - C) * 180 / Math.PI, angle0: radarAngle, bouge: false };
+    });
+    svg.addEventListener('pointermove', e => {
+      if (!glisse) return;
+      const [x, y] = versSVG(e);
+      let d = Math.atan2(y - C, x - C) * 180 / Math.PI - glisse.depart;
+      if (!glisse.bouge && Math.abs(d) > 4) { glisse.bouge = true; svg.setPointerCapture(e.pointerId); radar.classList.add('glisse'); bulle.hidden = true; }
+      if (glisse.bouge) { radarAngle = glisse.angle0 + d; appliquerRotation(); }
+    });
+    const lacher = e => {
+      if (!glisse) return;
+      const g = glisse; glisse = null; radar.classList.remove('glisse');
+      if (g.bouge || e.type === 'pointercancel') return;
+      const [x, y] = versSVG(e), t = e.target;
+      if (t.matches('.point')) { location.hash = `#/article/${encodeURIComponent(t.dataset.id)}`; return; }
+      if (t.matches('.centre')) {
+        ping(C, C, '#ff4fd8'); radar.classList.remove('turbo'); void radar.offsetWidth; radar.classList.add('turbo');
+        setTimeout(() => radar.classList.remove('turbo'), 2600); return;
+      }
+      const secteur = t.closest('.secteur');
+      if (!secteur) { fermerPanneau(); return; }
+      const rub = secteur.dataset.rub;
+      ping(x, y, couleur(rub));
+      if (radarFiltre === rub && !panneau.hidden) { fermerPanneau(); return; }
+      radarFiltre = rub; appliquerFiltres(); montrerPanneau(rub, x, y);
+    };
+    svg.addEventListener('pointerup', lacher);
+    svg.addEventListener('pointercancel', lacher);
+    panneau.addEventListener('click', e => { if (e.target.closest('.fermer-panneau')) fermerPanneau(); });
+
+    // Mode exploration en grand
+    const agrandir = radar.querySelector('.radar-agrandir');
+    const basculerPlein = vis => {
+      radar.classList.toggle('plein', vis); document.body.classList.toggle('sans-defilement', vis);
+      commandes.hidden = !vis; agrandir.setAttribute('aria-label', vis ? 'Fermer le radar en grand' : 'Ouvrir le radar en grand');
+      if (vis) ping(C, C, '#8b5cff');
+    };
+    agrandir.addEventListener('click', () => basculerPlein(!radar.classList.contains('plein')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && radar.classList.contains('plein')) basculerPlein(false); });
+    commandes.querySelector('.legende-bascules').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const actif = b.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', String(!actif));
+      if (actif) radarCaches.add(b.dataset.rub); else radarCaches.delete(b.dataset.rub);
+      appliquerFiltres();
+    });
+    const curseur = commandes.querySelector('input'), sortie = commandes.querySelector('output');
+    curseur.value = radarJours;
+    curseur.addEventListener('input', () => { radarJours = Number(curseur.value); sortie.textContent = `${radarJours} jour${radarJours > 1 ? 's' : ''}`; appliquerFiltres(); });
+    commandes.querySelectorAll('.legende-bascules button').forEach(b => b.setAttribute('aria-pressed', String(!radarCaches.has(b.dataset.rub))));
+    appliquerRotation(); appliquerFiltres();
+  }
+
+  /* ---------- Menus : mega-menu et fil d'infos ---------- */
+  function installerMenus() {
+    const compte = id => etat.articles.filter(a => a.rubrique === id).length;
+    const exceptionnels = etat.articles.filter(a => a.niveau === 'exceptionnel').length;
+    const pepites = etat.articles.filter(a => a.meconnue).length;
+    $('#mega').innerHTML = `<div><h2>Rubriques</h2><div class="mega-rubriques">${etat.rubriques.map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}"><span class="pastille">${icone(r.id)}</span><span>${esc(r.nom)}<small>${compte(r.id)} articles</small></span></a>`).join('')}</div></div>
+      <div><h2>Raccourcis</h2><div class="mega-liens">
+        <a href="#/" style="--c:#ffd23c">Les innovations exceptionnelles<small>${exceptionnels} en ce moment</small></a>
+        <a href="#/" style="--c:#3cffa0">Les pépites méconnues<small>${pepites} découvertes peu relayées</small></a>
+        <a href="#/recherche/IA" style="--c:#8b5cff">Tout sur l’intelligence artificielle<small>Recherche dans tous les articles</small></a>
+        <a href="mentions-legales.html" style="--c:#3ee6ff">Comment fonctionne le site<small>Sources, IA et vérifications</small></a></div></div>`;
+    const bouton = $('#bouton-explorer'), mega = $('#mega');
+    const basculer = vis => { mega.hidden = !vis; bouton.setAttribute('aria-expanded', String(vis)); };
+    bouton.onclick = () => basculer(mega.hidden);
+    mega.addEventListener('click', e => { if (e.target.closest('a')) basculer(false); });
+    document.addEventListener('click', e => { if (!mega.hidden && !mega.contains(e.target) && !bouton.contains(e.target)) basculer(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') basculer(false); });
+    const derniers = [...etat.articles].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 12);
+    if (derniers.length) {
+      const liens = derniers.map(a => `<a href="${lienArticle(a)}" style="--c:${couleur(a.rubrique)}"><b>${esc(rubrique(a.rubrique).court)}</b>${esc(a.titre)}</a>`).join('');
+      $('#fil-direct').innerHTML = `<span class="direct">En direct</span><div class="piste"><div class="defile">${liens}${liens.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ')}</div></div>`;
+      $('#fil-direct').hidden = false;
+    }
+  }
+
+  /* ---------- Effets vivants ---------- */
+  const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pointeurFin = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const observateur = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entrees => entrees.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observateur.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' })
+    : null;
+  function animer() {
+    document.querySelectorAll('.revele:not(.visible)').forEach((el, i) => {
+      if (!observateur || mouvementReduit) { el.classList.add('visible'); return; }
+      el.style.transitionDelay = `${Math.min(i % 8, 7) * 45}ms`;
+      observateur.observe(el);
+    });
+  }
+  document.addEventListener('pointermove', e => {
+    const fond = document.querySelector('.fond-anime');
+    if (fond) { fond.style.setProperty('--cx', e.clientX + 'px'); fond.style.setProperty('--cy', e.clientY + 'px'); }
+    const v = e.target.closest && e.target.closest('.verre');
+    if (!v) return;
+    const r = v.getBoundingClientRect();
+    v.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    v.style.setProperty('--my', `${e.clientY - r.top}px`);
+    if (pointeurFin && !mouvementReduit && v.matches('.carte, .une-principale')) {
+      const rx = ((e.clientY - r.top) / r.height - .5) * -6, ry = ((e.clientX - r.left) / r.width - .5) * 6;
+      v.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    }
+  }, { passive: true });
+  const ECLATS = ['#8b5cff', '#3ee6ff', '#ff4fd8', '#ff9a3c', '#3cffa0', '#ffd23c'];
+  // Onde de choc et particules a chaque clic, ondulation liquide dans les surfaces de verre
+  document.addEventListener('pointerdown', e => {
+    if (mouvementReduit || e.button !== 0) return;
+    const onde = document.createElement('span');
+    onde.className = 'onde-clic'; onde.style.left = `${e.clientX}px`; onde.style.top = `${e.clientY}px`;
+    document.body.appendChild(onde); setTimeout(() => onde.remove(), 800);
+    for (let k = 0; k < 12; k++) {
+      const p = document.createElement('span'), ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 60;
+      p.className = 'particule';
+      p.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--dx:${(Math.cos(ang) * dist).toFixed(0)}px;--dy:${(Math.sin(ang) * dist).toFixed(0)}px;background:${ECLATS[k % ECLATS.length]}`;
+      document.body.appendChild(p); setTimeout(() => p.remove(), 900);
+    }
+    const v = e.target.closest && e.target.closest('.verre:not(.radar):not(.assistant)');
+    if (v) {
+      const r = v.getBoundingClientRect(), o = document.createElement('span');
+      o.className = 'ondulation'; o.style.left = `${e.clientX - r.left}px`; o.style.top = `${e.clientY - r.top}px`;
+      o.style.setProperty('--taille', `${Math.max(r.width, r.height) * 2.2}px`);
+      v.appendChild(o); setTimeout(() => o.remove(), 900);
+      v.classList.remove('presse'); void v.offsetWidth; v.classList.add('presse');
+    }
+  }, { passive: true });
+  // Le logo : un clic accelere le balayage
+  document.addEventListener('click', e => {
+    const logo = e.target.closest && e.target.closest('.logo');
+    if (!logo) return;
+    [logo, document.getElementById('radar')].forEach(el => { if (!el) return; el.classList.remove('turbo'); void el.offsetWidth; el.classList.add('turbo'); setTimeout(() => el.classList.remove('turbo'), 2600); });
+  });
+  document.addEventListener('pointerout', e => {
+    const v = e.target.closest && e.target.closest('.carte, .une-principale');
+    if (v && !v.contains(e.relatedTarget)) v.style.transform = '';
+  });
+
+  /* ---------- Assistant ---------- */
+  const assistantURL = (window.RADAR_CONFIG && window.RADAR_CONFIG.assistant) || '';
+  const historique = [];
+  function rechercheLocale(q) {
+    const termes = norm(q).split(/\W+/).filter(m => m.length > 2);
+    return etat.articles.map(a => {
+      const t = norm([a.titre, a.titreOriginal, a.resume, (a.corps || []).join(' '), rubrique(a.rubrique).nom].join(' '));
+      let s = 0; for (const m of termes) if (t.includes(m)) s += 1;
+      return [s + (s ? importance(a) / 200 : 0), a];
+    }).filter(x => x[0] >= 1).sort((x, y) => y[0] - x[0]).slice(0, 5).map(x => x[1]);
+  }
+  function bulle(classe, html) {
+    const d = document.createElement('div');
+    d.className = `bulle ${classe}`;
+    d.innerHTML = html;
+    $('#assistant-messages').appendChild(d);
+    $('#assistant-messages').scrollTop = 1e9;
+    return d;
+  }
+  async function ecrire(cible, texte, apres) {
+    const paragraphes = texte.split(/\n+/).filter(Boolean);
+    if (mouvementReduit) { cible.innerHTML = paragraphes.map(p => `<p>${esc(p)}</p>`).join('') + apres; return; }
+    cible.innerHTML = '';
+    for (const p of paragraphes) {
+      const el = document.createElement('p'); cible.appendChild(el);
+      for (let i = 0; i <= p.length; i += 3) { el.textContent = p.slice(0, i); $('#assistant-messages').scrollTop = 1e9; await new Promise(r => setTimeout(r, 12)); }
+    }
+    cible.insertAdjacentHTML('beforeend', apres);
+  }
+  const liensArticles = liste => liste.length ? `<p>${liste.map(a => `<a href="${lienArticle(a)}">→ ${esc(a.titre)}</a>`).join('<br>')}</p>` : '';
+  async function demander(q) {
+    bulle('moi', esc(q));
+    const attente = bulle('ia', '<span class="points"><span></span><span></span><span></span></span>');
+    const trouves = rechercheLocale(q);
+    try {
+      if (!assistantURL) throw new Error('local');
+      const rep = await fetch(assistantURL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) })
+      });
+      const json = await rep.json();
+      if (!rep.ok) throw new Error(json.erreur || 'indisponible');
+      const lies = (json.articles || []).map(id => etat.articles.find(a => a.id === id)).filter(Boolean);
+      await ecrire(attente, String(json.reponse || ''), liensArticles(lies.length ? lies : trouves.slice(0, 3)));
+      historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
+    } catch (e) {
+      attente.innerHTML = (trouves.length
+        ? `<p>${e.message === 'local' ? 'Voici les articles du site qui en parlent :' : 'L’assistant IA est indisponible pour le moment, mais voici les articles du site qui en parlent :'}</p>`
+        : '<p>Je n’ai pas trouvé d’article sur ce sujet. Essayez avec un autre mot, par exemple « robot », « Mars » ou « quantique ».</p>') + liensArticles(trouves);
+    }
+  }
+  function ouvrirAssistant() { const p = $('#assistant'); if (p && p.hidden) $('#assistant-ouvrir').click(); }
+  function installerAssistant() {
+    document.body.insertAdjacentHTML('beforeend', `
+      <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant IA">
+        <span class="onde"></span><span class="onde"></span><span class="coeur"></span><span class="etiquette-orbe">Demander à l’IA</span></button>
+      <section class="assistant verre liquide" id="assistant" hidden aria-label="Assistant Radar Futur">
+        <div class="assistant-tete"><span class="mini-orbe" aria-hidden="true"></span><div><strong>Assistant Radar Futur</strong><small>${assistantURL ? 'Propulsé par Mistral Large, répond à partir des articles' : 'Recherche dans les articles du site'}</small></div>
+          <button class="fermer" id="assistant-fermer" type="button" aria-label="Fermer l’assistant">✕</button></div>
+        <div class="assistant-messages" id="assistant-messages" aria-live="polite">
+          <div class="bulle ia"><p>Bonjour ! Je connais tous les articles du radar. Posez-moi une question ou demandez-moi de retrouver un sujet.</p>
+          <div class="suggestions"><button type="button">Quoi de neuf en IA ?</button><button type="button">Les dernières nouvelles de l’espace</button><button type="button">Des robots humanoïdes ?</button></div></div>
+        </div>
+        <form class="assistant-saisie" id="assistant-form"><label class="cache" for="assistant-question">Votre question</label>
+          <textarea id="assistant-question" placeholder="Votre question…" maxlength="500"></textarea>
+          <button class="bouton plein" type="submit">Envoyer</button></form>
+      </section>`);
+    const panneau = $('#assistant'), ouvrir = $('#assistant-ouvrir');
+    const basculer = vis => { panneau.hidden = !vis; ouvrir.setAttribute('aria-expanded', String(vis)); if (vis) $('#assistant-question').focus(); };
+    ouvrir.onclick = () => basculer(panneau.hidden);
+    $('#assistant-fermer').onclick = () => basculer(false);
+    $('#assistant-messages').addEventListener('click', e => { const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent); });
+    $('#assistant-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const q = $('#assistant-question').value.trim();
+      if (!q) return;
+      $('#assistant-question').value = '';
+      demander(q);
+    });
+    $('#assistant-question').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#assistant-form').requestSubmit(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panneau.hidden) basculer(false); });
+  }
+
   /* ---------- Navigation ---------- */
   function navigation(courant) {
-    $('#nav').innerHTML = `<a href="#/"${courant === '' ? ' aria-current="page"' : ''}>À la une</a>` +
-      etat.rubriques.map(r => `<a href="#/rubrique/${esc(r.id)}"${courant === r.id ? ' aria-current="page"' : ''}>${esc(r.court)}</a>`).join('');
+    $('#nav').innerHTML = `<a href="#/" style="--c:#ffffff"${courant === '' ? ' aria-current="page"' : ''}>À la une</a>` +
+      etat.rubriques.map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}"${courant === r.id ? ' aria-current="page"' : ''}>${esc(r.court)}</a>`).join('');
   }
 
   function router(garderDefilement) {
@@ -252,6 +615,7 @@
     else if (page === 'recherche') pageRecherche(p);
     else pageAccueil(garderDefilement);
     if (!garderDefilement) window.scrollTo(0, 0);
+    animer();
   }
 
   /* ---------- Demarrage ---------- */
@@ -269,6 +633,8 @@
       etat.meta = meta;
     }
     if (etat.meta && etat.meta.derniereMiseAJour) $('#maj').textContent = `Dernière mise à jour : ${dateLongue(etat.meta.derniereMiseAJour)}.`;
+    installerMenus();
+    installerAssistant();
     window.addEventListener('hashchange', () => { etat.affiches = PAR_PAGE; router(false); });
     router(false);
   }
@@ -278,11 +644,5 @@
     const q = $('#champ-recherche').value.trim();
     if (q) location.hash = `#/recherche/${encodeURIComponent(q)}`;
   });
-  $('#bouton-theme').addEventListener('click', () => {
-    const t = document.documentElement.dataset.theme === 'clair' ? 'sombre' : 'clair';
-    document.documentElement.dataset.theme = t;
-    try { localStorage.setItem('radar-theme', t); } catch (e) {}
-  });
-
   demarrer();
 })();
