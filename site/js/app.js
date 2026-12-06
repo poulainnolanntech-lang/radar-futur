@@ -90,11 +90,11 @@
   const nbSources = a => (a.sources || []).length;
 
   function carte(a) {
-    return `<a class="carte verre liquide revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a)}<h3>${esc(a.titre)}</h3><p>${esc(a.resume)}</p>
+    return `<a class="carte verre revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a)}<h3>${esc(a.titre)}</h3><p>${esc(a.resume)}</p>
       <div class="meta">${etiquettes(a)}<span>${dateRelative(a.date)}</span><span>${nbSources(a)} source${nbSources(a) > 1 ? 's' : ''}</span></div></a>`;
   }
   function carteCompacte(a) {
-    return `<a class="carte carte-compacte verre liquide revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a, true)}<div><h3>${esc(a.titre)}</h3>
+    return `<a class="carte carte-compacte verre revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a, true)}<div><h3>${esc(a.titre)}</h3>
       <div class="meta">${etiquettes(a)}<span>${dateRelative(a.date)}</span></div></div></a>`;
   }
   const vide = (titre, texte) => `<div class="vide"><strong>${esc(titre)}</strong>${texte}</div>`;
@@ -186,13 +186,13 @@
       </section>
       <section class="une" aria-labelledby="t-une">
         <h2 class="cache" id="t-une">À la une</h2>
-        <a class="une-principale verre liquide" style="--c:${couleur(principal.rubrique)}" href="${lienArticle(principal)}">${visuel(principal)}
+        <a class="une-principale verre" style="--c:${couleur(principal.rubrique)}" href="${lienArticle(principal)}">${visuel(principal)}
           <h3>${esc(principal.titre)}</h3><p>${esc(principal.resume)}</p>
           <div class="meta" style="margin:10px 4px 2px">${etiquettes(principal)}<span>${dateRelative(principal.date)}</span><span>${nbSources(principal)} source${nbSources(principal) > 1 ? 's' : ''}</span></div></a>
         <div class="une-liste">${autres.map(carteCompacte).join('')}</div>
       </section>
       <section class="section"><div class="section-titre"><h2>Explorer par rubrique</h2><p>${etat.articles.length} articles sur le radar</p></div>
-        <div class="mosaique">${etat.rubriques.map(r => `<a class="tuile verre liquide revele" style="--c:${couleur(r.id)}" href="#/rubrique/${esc(r.id)}">${icone(r.id)}<div><strong>${esc(r.nom)}</strong><small>${etat.articles.filter(a => a.rubrique === r.id).length} articles</small></div></a>`).join('')}</div></section>
+        <div class="mosaique">${etat.rubriques.map(r => `<a class="tuile verre revele" style="--c:${couleur(r.id)}" href="#/rubrique/${esc(r.id)}">${icone(r.id)}<div><strong>${esc(r.nom)}</strong><small>${etat.articles.filter(a => a.rubrique === r.id).length} articles</small></div></a>`).join('')}</div></section>
       ${meconnues.length ? `<section class="section"><div class="section-titre"><h2>Pépites méconnues</h2><p>Des avancées prometteuses encore peu relayées</p></div>
         <div class="grille">${meconnues.map(carte).join('')}</div></section>` : ''}
       <section class="section"><div class="section-titre"><h2>Toutes les actualités</h2></div>
@@ -299,7 +299,7 @@
       const [x, y] = pol(rayon, angle), c = couleur(a.rubrique), taille = 3.5 + a.score / 30;
       points += `<g class="cible" data-rub="${esc(a.rubrique)}" data-age="${Math.round(age(a))}">${a.niveau === 'exceptionnel' ? `<circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${taille}" fill="${c}"/>` : ''}<circle class="point" tabindex="0" role="link" aria-label="${esc(a.titre)}" data-id="${esc(a.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${taille.toFixed(1)}" fill="${c}" style="filter:drop-shadow(0 0 6px ${c})"/></g>`;
     });
-    return `<div class="radar verre liquide revele" id="radar">
+    return `<div class="radar verre revele" id="radar">
       <svg viewBox="0 0 500 500" role="group" aria-label="Radar des actualités : chaque point est un article, plus il est près du centre, plus il est récent. Cliquez une zone pour filtrer, faites glisser pour tourner.">
         <defs><radialGradient id="radar-fond"><stop offset="0" stop-color="#8b5cff" stop-opacity=".25"/><stop offset="1" stop-color="#04050d" stop-opacity="0"/></radialGradient>
           <linearGradient id="radar-balai" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ee6ff" stop-opacity="0"/><stop offset="1" stop-color="#3ee6ff" stop-opacity=".55"/></linearGradient></defs>
@@ -310,11 +310,11 @@
         <g class="pings"></g>
         <circle class="centre" cx="${C}" cy="${C}" r="14"><title>Accélérer le balayage</title></circle><circle cx="${C}" cy="${C}" r="5" fill="#fff" pointer-events="none"/>
       </svg>
-      <button type="button" class="radar-agrandir" aria-label="Ouvrir le radar en grand" title="Ouvrir en grand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button type="button" class="radar-agrandir lentille lentille-claire" aria-label="Ouvrir le radar en grand" title="Ouvrir en grand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <div class="radar-bulle verre" id="radar-bulle" hidden></div>
       <div class="radar-panneau verre" id="radar-panneau" hidden></div>
       <div class="radar-commandes" hidden>
-        <div class="legende-bascules">${rubs.map(r => `<button type="button" aria-pressed="true" data-rub="${esc(r.id)}" style="--c:${couleur(r.id)}">${esc(r.court)}</button>`).join('')}</div>
+        <div class="legende-bascules">${rubs.map(r => `<button type="button" class="lentille lentille-claire" aria-pressed="true" data-rub="${esc(r.id)}" style="--c:${couleur(r.id)}">${esc(r.court)}</button>`).join('')}</div>
         <label class="periode">Période : <input type="range" min="1" max="10" value="10" step="1"> <output>10 jours</output></label>
         <p>Glissez pour faire tourner · cliquez une zone pour la filtrer · cliquez le centre pour accélérer</p>
       </div>
@@ -396,8 +396,7 @@
       const [x, y] = versSVG(e), t = e.target;
       if (t.matches('.point')) { location.hash = `#/article/${encodeURIComponent(t.dataset.id)}`; return; }
       if (t.matches('.centre')) {
-        ping(C, C, '#ff4fd8'); radar.classList.remove('turbo'); void radar.offsetWidth; radar.classList.add('turbo');
-        setTimeout(() => radar.classList.remove('turbo'), 2600); return;
+        ping(C, C, '#ff4fd8'); accelererBalayage(); return;
       }
       const secteur = t.closest('.secteur');
       if (!secteur) { fermerPanneau(); return; }
@@ -484,6 +483,89 @@
       v.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
     }
   }, { passive: true });
+  /* ---------- Balayage du radar et du logo ----------
+     Un seul moteur : l'angle avance en continu, un clic donne un elan qui retombe
+     doucement. Aucune remise a zero, donc aucun saut quand l'acceleration s'arrete. */
+  const balayage = { angle: 0, elan: 0, dernier: 0 };
+  function accelererBalayage() { balayage.elan = Math.min(balayage.elan + 900, 1800); }
+  function tourner(t) {
+    const dt = balayage.dernier ? Math.min((t - balayage.dernier) / 1000, .1) : 0;
+    balayage.dernier = t;
+    balayage.angle = (balayage.angle + (60 + balayage.elan) * dt) % 360;   // 60 degres par seconde au repos
+    balayage.elan *= Math.pow(.25, dt);                                    // l'elan retombe en douceur
+    if (balayage.elan < 1) balayage.elan = 0;
+    document.querySelectorAll('.balai').forEach(g => g.setAttribute('transform', `rotate(${balayage.angle.toFixed(2)} 16 16)`));
+    const b = document.querySelector('#radar .balayage');
+    if (b) b.setAttribute('transform', `rotate(${balayage.angle.toFixed(2)} 250 250)`);
+    requestAnimationFrame(tourner);
+  }
+  if (!mouvementReduit) requestAnimationFrame(tourner);
+
+  /* ---------- Verre liquide : vraie lentille ----------
+     Pour chaque surface, une carte de deplacement est calculee selon sa forme exacte
+     (rectangle arrondi) : le fond est courbe pres des bords comme a travers un verre epais.
+     Navigateurs Chromium seulement ; ailleurs, simple verre depoli. */
+  const lentilleOK = !mouvementReduit && !!navigator.userAgentData && CSS.supports('backdrop-filter', 'url(#x)');
+  const cartesLentille = new Map();
+  let numLentille = 0;
+  function carteLentille(L, H, R, bord) {
+    const cle = `${L}x${H}x${R}x${bord}`;
+    if (cartesLentille.has(cle)) return cartesLentille.get(cle);
+    const k = L * H > 120000 ? .35 : .5;                    // calcul en basse definition, lisse a l'agrandissement
+    const w = Math.max(8, Math.round(L * k)), h = Math.max(8, Math.round(H * k)), r = R * k, b = bord * k;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
+    const cx = w / 2, cy = h / 2, ax = cx - r, ay = cy - r;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const px = x + .5 - cx, py = y + .5 - cy, qx = Math.abs(px) - ax, qy = Math.abs(py) - ay;
+      let dist, nx, ny;
+      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; dist = r - l; nx = qx / l; ny = qy / l; }
+      else if (qx > qy) { dist = r - qx; nx = 1; ny = 0; } else { dist = r - qy; nx = 0; ny = 1; }
+      nx *= Math.sign(px) || 1; ny *= Math.sign(py) || 1;
+      const t = dist <= 0 ? 0 : Math.max(0, 1 - dist / b), f = t * t * (3 - 2 * t);   // courbe douce vers le bord
+      const i = (y * w + x) * 4;
+      d[i] = 128 - nx * f * 127; d[i + 1] = 128 - ny * f * 127; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const url = cv.toDataURL();
+    cartesLentille.set(cle, url);
+    return url;
+  }
+  function poserLentille(el) {
+    const L = Math.round(el.offsetWidth), H = Math.round(el.offsetHeight);
+    if (!L || !H) return;
+    const rayon = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, L / 2, H / 2);
+    const bord = Math.max(6, Math.min(28, Math.min(L, H) * .32));
+    const cle = `${L}x${H}x${Math.round(rayon)}`;
+    if (el.dataset.lentille === cle) return;
+    el.dataset.lentille = cle;
+    let id = el.dataset.lentilleId;
+    if (!id) { id = `lentille-${++numLentille}`; el.dataset.lentilleId = id; }
+    let defs = document.getElementById('defs-lentilles');
+    if (!defs) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'filtres-svg'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = '<defs id="defs-lentilles"></defs>';
+      document.body.appendChild(svg); defs = document.getElementById('defs-lentilles');
+    }
+    let f = document.getElementById(id);
+    if (!f) { f = document.createElementNS('http://www.w3.org/2000/svg', 'filter'); f.id = id; defs.appendChild(f); }
+    const force = Math.min(42, bord * 1.5);
+    f.setAttribute('x', 0); f.setAttribute('y', 0); f.setAttribute('width', L); f.setAttribute('height', H);
+    f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('primitiveUnits', 'userSpaceOnUse');
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    f.innerHTML = `<feImage href="${carteLentille(L, H, Math.round(rayon), Math.round(bord))}" x="0" y="0" width="${L}" height="${H}" preserveAspectRatio="none" result="carte"/>
+      <feDisplacementMap in="SourceGraphic" in2="carte" scale="${force.toFixed(1)}" xChannelSelector="R" yChannelSelector="G"/>`;
+    el.style.backdropFilter = `url(#${id}) blur(${el.classList.contains('lentille-claire') ? 1.5 : 6}px) saturate(185%) brightness(1.12)`;
+  }
+  const surveillanceLentilles = lentilleOK && 'ResizeObserver' in window ? new ResizeObserver(e => e.forEach(x => poserLentille(x.target))) : null;
+  function lentilles() {
+    if (!surveillanceLentilles) return;
+    document.querySelectorAll('.lentille:not([data-lentille-suivi])').forEach(el => { el.dataset.lentilleSuivi = '1'; surveillanceLentilles.observe(el); });
+  }
+  new MutationObserver(lentilles).observe(document.body, { childList: true, subtree: true });
+  lentilles();
+
   const ECLATS = ['#8b5cff', '#3ee6ff', '#ff4fd8', '#ff9a3c', '#3cffa0', '#ffd23c'];
   // Onde de choc et particules a chaque clic, ondulation liquide dans les surfaces de verre
   document.addEventListener('pointerdown', e => {
@@ -491,7 +573,7 @@
     const onde = document.createElement('span');
     onde.className = 'onde-clic'; onde.style.left = `${e.clientX}px`; onde.style.top = `${e.clientY}px`;
     document.body.appendChild(onde); setTimeout(() => onde.remove(), 800);
-    for (let k = 0; k < 12; k++) {
+    for (let k = 0; k < 9; k++) {
       const p = document.createElement('span'), ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 60;
       p.className = 'particule';
       p.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--dx:${(Math.cos(ang) * dist).toFixed(0)}px;--dy:${(Math.sin(ang) * dist).toFixed(0)}px;background:${ECLATS[k % ECLATS.length]}`;
@@ -510,7 +592,7 @@
   document.addEventListener('click', e => {
     const logo = e.target.closest && e.target.closest('.logo');
     if (!logo) return;
-    [logo, document.getElementById('radar')].forEach(el => { if (!el) return; el.classList.remove('turbo'); void el.offsetWidth; el.classList.add('turbo'); setTimeout(() => el.classList.remove('turbo'), 2600); });
+    accelererBalayage();
   });
   document.addEventListener('pointerout', e => {
     const v = e.target.closest && e.target.closest('.carte, .une-principale');
@@ -573,7 +655,7 @@
     document.body.insertAdjacentHTML('beforeend', `
       <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant IA">
         <span class="onde"></span><span class="onde"></span><span class="coeur"></span><span class="etiquette-orbe">Demander à l’IA</span></button>
-      <section class="assistant verre liquide" id="assistant" hidden aria-label="Assistant Radar Futur">
+      <section class="assistant verre lentille" id="assistant" hidden aria-label="Assistant Radar Futur">
         <div class="assistant-tete"><span class="mini-orbe" aria-hidden="true"></span><div><strong>Assistant Radar Futur</strong><small>${assistantURL ? 'Propulsé par Mistral Large, répond à partir des articles' : 'Recherche dans les articles du site'}</small></div>
           <button class="fermer" id="assistant-fermer" type="button" aria-label="Fermer l’assistant">✕</button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
@@ -602,8 +684,8 @@
 
   /* ---------- Navigation ---------- */
   function navigation(courant) {
-    $('#nav').innerHTML = `<a href="#/" style="--c:#ffffff"${courant === '' ? ' aria-current="page"' : ''}>À la une</a>` +
-      etat.rubriques.map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}"${courant === r.id ? ' aria-current="page"' : ''}>${esc(r.court)}</a>`).join('');
+    $('#nav').innerHTML = `<a class="lentille lentille-claire" href="#/" style="--c:#ffffff"${courant === '' ? ' aria-current="page"' : ''}>À la une</a>` +
+      etat.rubriques.map(r => `<a class="lentille lentille-claire" href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}"${courant === r.id ? ' aria-current="page"' : ''}>${esc(r.court)}</a>`).join('');
   }
 
   function router(garderDefilement) {

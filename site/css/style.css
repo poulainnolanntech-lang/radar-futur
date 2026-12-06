@@ -37,7 +37,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* =========== Fond : nebuleuse vivante =========== */
 .fond-anime { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(1400px 900px at 80% -20%, #17123a, transparent 60%), radial-gradient(1000px 700px at -10% 110%, #0b2a3d, transparent 60%), var(--encre); }
-.fond-anime .aurore { position: absolute; border-radius: 50%; filter: blur(80px); mix-blend-mode: screen; animation: derive 26s ease-in-out infinite alternate; }
+.fond-anime .aurore { position: absolute; border-radius: 50%; will-change: transform; animation: derive 26s ease-in-out infinite alternate; }
 .fond-anime .a1 { width: 55vmax; height: 55vmax; top: -22vmax; left: -12vmax; background: radial-gradient(circle, var(--plasma), transparent 65%); opacity: .55; }
 .fond-anime .a2 { width: 50vmax; height: 50vmax; bottom: -24vmax; right: -14vmax; background: radial-gradient(circle, var(--hologramme), transparent 65%); opacity: .4; animation-delay: -9s; animation-duration: 32s; }
 .fond-anime .a3 { width: 38vmax; height: 38vmax; top: 35%; left: 42%; background: radial-gradient(circle, var(--solaire), transparent 65%); opacity: .28; animation-delay: -15s; }
@@ -51,8 +51,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* =========== Verre liquide =========== */
 .verre { position: relative; isolation: isolate; border-radius: var(--rayon); background: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .02) 38%, rgba(255, 255, 255, .05)), var(--verre); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .35), inset 0 -10px 30px rgba(255, 255, 255, .03), 0 24px 60px rgba(2, 3, 12, .55); backdrop-filter: blur(20px) saturate(190%) brightness(1.08); -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.08); }
-@supports (backdrop-filter: url(#liquide)) {
-  .liquide { backdrop-filter: url(#liquide) blur(18px) saturate(200%) brightness(1.1); }
+@supports (backdrop-filter: url(#x)) {
 }
 /* rebord irise : degrade qui tourne, masque pour ne garder que le contour */
 .verre::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.2px; background: conic-gradient(from var(--angle, 0deg), rgba(255, 255, 255, .5), color-mix(in srgb, var(--c) 80%, transparent), rgba(255, 255, 255, .08), color-mix(in srgb, var(--c) 50%, var(--solaire)), rgba(255, 255, 255, .5)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .7; transition: opacity .4s; }
@@ -66,7 +65,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* =========== En-tete =========== */
 .entete { position: sticky; top: 14px; z-index: 40; width: min(100% - 24px, var(--largeur)); margin: 14px auto 0; padding: 10px 12px 10px 20px; border-radius: 999px; display: flex; align-items: center; gap: 12px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.05rem/1 var(--titre); letter-spacing: -.01em; white-space: nowrap; }
-.logo .balai { transform-origin: 16px 16px; animation: tourne 5s linear infinite; }
 .bouton-explorer { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rebord); background: rgba(255, 255, 255, .06); cursor: pointer; font-weight: 700; }
 .bouton-explorer:hover, .bouton-explorer[aria-expanded="true"] { background: rgba(255, 255, 255, .12); }
 .bouton-explorer svg { width: 16px; height: 16px; transition: transform .3s; }
@@ -121,7 +119,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .radar .anneau { fill: none; stroke: rgba(255, 255, 255, .12); }
 .radar .axe { stroke: rgba(255, 255, 255, .07); }
 .radar .secteur-nom { fill: var(--texte-doux); font: 600 11px var(--police); }
-.radar .balayage { transform-origin: 250px 250px; animation: tourne 6s linear infinite; }
 .radar .point { cursor: pointer; transition: r .2s; }
 .radar .point:hover, .radar .point:focus { r: 9; outline: none; }
 .radar .halo { animation: pulsation 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -327,7 +324,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .radar .cible.masque { display: none; }
 .radar .centre { fill: rgba(255, 255, 255, .08); stroke: rgba(255, 255, 255, .45); cursor: pointer; transition: r .2s, fill .2s; }
 .radar .centre:hover { r: 18; fill: rgba(255, 79, 216, .25); }
-.radar.turbo .balayage, .logo.turbo .balai { animation-duration: .6s; }
 .radar .onde-ping { fill: none; stroke-width: 2; animation: ping 1.2s cubic-bezier(.2, .7, .3, 1) forwards; }
 @keyframes ping { from { r: 4; opacity: 1; stroke-width: 3; } to { r: 120; opacity: 0; stroke-width: .5; } }
 .radar-agrandir { position: absolute; top: 6%; right: 6%; z-index: 4; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--rebord); background: rgba(255, 255, 255, .08); color: var(--texte); cursor: pointer; backdrop-filter: blur(10px); transition: transform .3s, background .3s; }
@@ -376,3 +372,54 @@ body.sans-defilement { overflow: hidden; }
 @keyframes gelee { 30% { scale: .97 1.02; } 60% { scale: 1.015 .985; } }
 @media (prefers-reduced-motion: reduce) { .onde-clic, .particule, .ondulation { display: none; } .verre.presse { animation: none; } }
 .fil-direct[hidden] { display: none; }
+
+/* =========== Verre liquide (lentille) ===========
+   Un verre epais : bord lumineux regulier tout autour, fond courbe pres des bords
+   (calcule en JavaScript), leger relief interieur. */
+.lentille {
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 55%, rgba(255, 255, 255, .07));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .7),
+    inset 0 -1px 0 rgba(255, 255, 255, .18),
+    inset 0 0 0 1px rgba(255, 255, 255, .16),
+    inset 3px 4px 10px -4px rgba(255, 255, 255, .45),
+    inset -3px -6px 12px -6px rgba(0, 0, 0, .45),
+    0 10px 30px -8px rgba(0, 0, 0, .55);
+  backdrop-filter: blur(14px) saturate(185%) brightness(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.1);
+  border-color: transparent !important;
+}
+.lentille.verre::before { display: none; }           /* plus d'anneau tournant irregulier */
+.lentille.verre::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .14), transparent 60%); }
+.lentille-claire { transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), box-shadow .3s, background .3s; }
+.lentille-claire:hover { transform: translateY(-1px) scale(1.04); }
+.lentille-claire:active { transform: scale(.96); }
+.puces { padding: 8px 4px 16px; }
+.puces a.lentille { color: var(--texte); border: 0; }
+.puces a.lentille[aria-current="page"] { color: #070816; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 92%, #fff), var(--c)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 6px rgba(0, 0, 0, .25), 0 0 22px color-mix(in srgb, var(--c) 55%, transparent); }
+.bouton-explorer.lentille { background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .05)); }
+.legende-bascules button.lentille { border: 0; }
+.legende-bascules button.lentille[aria-pressed="true"] { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 45%, rgba(255,255,255,.2)), color-mix(in srgb, var(--c) 20%, transparent)); }
+.filtres-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* =========== Mobile =========== */
+.radar svg { touch-action: pan-y; }                    /* le doigt fait defiler la page sur le radar */
+.radar.plein svg { touch-action: none; }               /* en grand : le doigt fait tourner le radar */
+@media (max-width: 760px) {
+  .entete { top: 8px; margin-top: 8px; padding: 8px 8px 8px 12px; gap: 8px; width: calc(100% - 16px); }
+  .bouton-explorer { height: 40px; padding: 0 12px; }
+  .recherche input { height: 40px; font-size: 16px; }   /* evite le zoom automatique sur iPhone */
+  .mega { top: 64px; max-height: calc(100dvh - 80px); overflow-y: auto; padding: 16px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .radar { max-width: 100%; }
+  .radar-panneau { position: relative; left: auto; bottom: auto; transform: none; width: 100%; margin-top: 12px; animation: none; }
+  .radar.plein { padding: 64px 12px 12px; gap: 12px; }
+  .radar.plein svg { max-height: 60vh; }
+  .assistant { left: 8px; right: 8px; width: auto; bottom: 88px; max-height: calc(100dvh - 120px); }
+  .carte:hover, .une-principale:hover { transform: none; }
+}
+@media (hover: none) {
+  .verre::after { display: none; }
+  .lentille-claire:hover { transform: none; }
+}
