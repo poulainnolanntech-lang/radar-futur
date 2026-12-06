@@ -1,5 +1,5 @@
 # Robot Radar Futur : collecte les actualites, les fait ecrire par l'IA, puis met le site en ligne.
-# Frequence : toutes les 20 minutes (minutes 7, 27 et 47), en evitant le debut de l'heure ou GitHub est le plus charge.
+# Frequence : en continu (relais toutes les 4 minutes apres chaque passage) ; le passage programme toutes les 20 minutes sert de filet de securite.
 name: Robot Radar Futur
 
 on:
@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write           # enregistrer les nouveaux articles
+  actions: write            # relancer le robot (relais)
   pages: write              # publier le site
   id-token: write
 
@@ -69,3 +70,20 @@ jobs:
       - id: deploiement
         if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
         uses: actions/deploy-pages@v4
+
+  # Relais : GitHub declenche mal les passages programmes sur certains depots.
+  # Apres chaque passage, on attend 4 minutes puis on relance le robot (environ toutes les 5 a 8 minutes),
+  # sauf si un autre passage est deja prevu ou en cours (une seule chaine a la fois).
+  relais:
+    needs: robot
+    if: always() && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Attendre puis relancer
+        run: |
+          sleep 240
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow robot.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$n" -le 1 ]; then gh workflow run robot.yml --repo "$GITHUB_REPOSITORY" --ref main; else echo "Un passage est deja prevu."; fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
