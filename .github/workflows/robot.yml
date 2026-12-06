@@ -1,0 +1,63 @@
+# Robot Radar Futur : collecte les actualites puis met le site en ligne.
+# Frequence : la ligne "cron" ci-dessous. "17 */3 * * *" = toutes les 3 heures, a la minute 17 (heure UTC).
+# Exemples : "17 */6 * * *" = toutes les 6 heures ; "17 7,19 * * *" = deux fois par jour.
+name: Robot Radar Futur
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:        # bouton "Run workflow" dans l'onglet Actions
+  push:
+    branches: [main]
+    paths: ["site/**", "config/**", "robot/**", ".github/workflows/robot.yml"]
+
+permissions:
+  contents: write           # enregistrer les nouveaux articles
+  models: read              # utiliser l'IA GitHub Models (gratuite, avec quotas)
+  pages: write              # publier le site
+  id-token: write
+
+concurrency:
+  group: radar-futur
+  cancel-in-progress: false
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lancer le robot
+        if: github.event_name != 'push'
+        run: node robot/lancer.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enregistrer les nouveaux articles
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "robot-radar-futur"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data data
+          if git diff --staged --quiet; then
+            echo "Aucune nouveaute."
+          else
+            git commit -m "Robot : mise a jour des actualites"
+            git pull --rebase
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
