@@ -53,6 +53,7 @@ async function principal() {
   const etat = await lireJSON(FICHIER_ETAT, { vus: {} });
   let publies = await lireJSON(join(DOSSIER, 'articles.json'), []);
   let attente = await lireJSON(join(DOSSIER, 'en-attente.json'), []);
+  publies = publies.filter(p => !estHorsSujet({ titre: p.titreOriginal || p.titre }, reglages));
 
   const vus = new Map(Object.entries(etat.vus || {}));
   const ageMax = reglages.ageMaxJours * 864e5;
