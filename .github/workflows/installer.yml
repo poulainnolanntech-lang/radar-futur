@@ -1,4 +1,5 @@
 # Mise a jour du site : deposer un fichier projet.zip (ou projet (1).zip, etc.) a la racine ; il est decompresse, supprime, puis le site est republie.
+# Pas de groupe d'attente commun avec le robot : sinon le relais du robot annule l'installation en attente.
 name: Installation
 on:
   push:
@@ -9,7 +10,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: radar-futur
+  group: installation
   cancel-in-progress: false
 jobs:
   installer:
@@ -27,8 +28,7 @@ jobs:
             for f in projet*.zip; do unzip -o "$f" -d . && git rm -q "$f"; done
             git add -A
             git commit -m "Installation de la mise a jour"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
