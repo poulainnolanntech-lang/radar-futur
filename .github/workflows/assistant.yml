@@ -19,14 +19,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Installer sur Cloudflare
+      - name: Installer sur Cloudflare (programme + cle Groq en une seule fois)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          npx --yes wrangler@4 deploy assistant/worker.js --name radar-futur-assistant --compatibility-date 2026-12-01 --var SITE:https://poulainnolanntech-lang.github.io/radar-futur/ --var LIMITE_JOUR:150
-          printf '%s' "$GROQ_API_KEY" | npx --yes wrangler@4 secret put GROQ_API_KEY --name radar-futur-assistant
+          test -n "$GROQ_API_KEY" || { echo "Secret GROQ_API_KEY vide"; exit 1; }
+          node -e 'require("fs").writeFileSync("/tmp/secrets.json", JSON.stringify({ GROQ_API_KEY: process.env.GROQ_API_KEY }))'
+          npx --yes wrangler@4 deploy assistant/worker.js --name radar-futur-assistant --compatibility-date 2026-12-01 --var SITE:https://poulainnolanntech-lang.github.io/radar-futur/ --var LIMITE_JOUR:150 --secrets-file /tmp/secrets.json
+          rm -f /tmp/secrets.json
+          npx --yes wrangler@4 secret list --name radar-futur-assistant
       - name: Tester l'assistant
         run: |
           sleep 15
