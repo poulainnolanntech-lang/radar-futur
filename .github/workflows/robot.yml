@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: write           # enregistrer les nouveaux articles
-  models: read              # utiliser l'IA GitHub Models (gratuite, avec quotas)
   pages: write              # publier le site
   id-token: write
 
@@ -39,7 +38,7 @@ jobs:
         if: github.event_name != 'push'
         run: node robot/lancer.mjs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}   # cle de l'IA Mistral (facultative)
 
       - name: Enregistrer les nouveaux articles
         if: github.event_name != 'push'
