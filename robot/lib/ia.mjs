@@ -20,7 +20,7 @@ async function appeler(reglages, systeme, utilisateur) {
   const jeton = process.env.MODELS_TOKEN || process.env.GITHUB_TOKEN;
   const rep = await fetch(process.env.RADAR_IA_ADRESSE || reglages.ia.adresse, {
     method: 'POST',
-    headers: { 'Authorization': `Bearer ${jeton}`, 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    headers: { 'Authorization': `Bearer ${jeton}`, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
     body: JSON.stringify({
       model: reglages.ia.modele,
       temperature: 0.1,
@@ -31,7 +31,9 @@ async function appeler(reglages, systeme, utilisateur) {
   });
   if (rep.status === 429) throw Object.assign(new Error('quota atteint'), { quota: true });
   if (!rep.ok) throw new Error(`erreur ${rep.status} ${(await rep.text()).slice(0, 200)}`);
-  const donnees = await rep.json();
+  const brut = await rep.text();
+  let donnees;
+  try { donnees = JSON.parse(brut); } catch { throw new Error(`réponse inattendue (${rep.status}, ${rep.headers.get('content-type')}) : ${brut.slice(0, 150)}`); }
   const texte = donnees.choices?.[0]?.message?.content || '{}';
   return JSON.parse(texte.replace(/^```(?:json)?|```$/g, '').trim());
 }
