@@ -1,8 +1,8 @@
-# Mise a jour du site : deposer un fichier projet.zip a la racine ; il est decompresse puis supprime.
+# Mise a jour du site : deposer un fichier projet.zip (ou projet (1).zip, etc.) a la racine ; il est decompresse puis supprime.
 name: Installation
 on:
   push:
-    paths: ["projet.zip"]
+    paths: ["projet*.zip"]
 permissions:
   contents: write
   actions: write
@@ -13,12 +13,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Decompresser
         run: |
-          unzip -o projet.zip -d .
-          git rm -q projet.zip
+          for f in projet*.zip; do unzip -o "$f" -d . && git rm -q "$f"; done
           git config user.name "robot-radar-futur"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Installation de la mise a jour"
+          git pull --rebase
           git push
       - name: Republier le site
         run: gh workflow run robot.yml --repo "$GITHUB_REPOSITORY" --ref main
