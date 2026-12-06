@@ -1,0 +1,21 @@
+{
+  "_aide": "Reglages du robot. La frequence de passage se regle dans .github/workflows/robot.yml (ligne cron).",
+  "ageMaxJours": 7,
+  "articlesMaxParSource": 15,
+  "articlesMaxDansLeFichier": 1000,
+  "seuils": {
+    "publication": 30,
+    "exceptionnel": 70,
+    "fiabiliteMinimale": 3
+  },
+  "ia": {
+    "active": true,
+    "modele": "openai/gpt-4o-mini",
+    "adresse": "https://models.github.ai/inference/chat/completions",
+    "sujetsMaxParPassage": 20,
+    "sujetsParRequete": 5
+  },
+  "motsAVerifier": ["revolutionnaire", "revolutionary", "record", "premiere mondiale", "world's first", "world first", "breakthrough", "percee", "historique", "historic", "miracle", "change tout", "game changer", "game-changer"],
+  "motsSignauxInnovation": ["premier", "premiere", "first", "nouveau", "new", "inedit", "unveil", "unveils", "devoile", "presente", "announce", "announces", "annonce", "prototype", "decouverte", "discovery", "breakthrough", "percee", "record", "launch", "lance", "lancement", "demonstrates", "demontre", "invente", "invention", "researchers", "chercheurs", "develop", "developpe"],
+  "motsHorsSujet": ["bon plan", "promo", "promotion", "code promo", "soldes", "black friday", "cyber monday", "deal", "deals", "% off", "reduction", "prix casse", "meilleur prix", "coupon", "giveaway", "concours", "podcast", "newsletter", "horoscope", "recette"]
+}
