@@ -1,0 +1,24 @@
+{
+  "_aide": "Liste des flux RSS lus par le robot. fiabilite : de 1 (faible) a 5 (excellente). officiel : true pour une source primaire (agence spatiale, laboratoire, constructeur). rubrique : rubrique par defaut si les mots-cles ne suffisent pas (ou null). Pour retirer une source, passez actif a false.",
+  "sources": [
+    { "nom": "Numerama", "url": "https://www.numerama.com/feed/", "langue": "fr", "fiabilite": 4, "officiel": false, "rubrique": null, "actif": true },
+    { "nom": "Frandroid", "url": "https://www.frandroid.com/feed", "langue": "fr", "fiabilite": 3, "officiel": false, "rubrique": "electronique", "actif": true },
+    { "nom": "Futura Tech", "url": "https://www.futura-sciences.com/rss/actualites.xml", "langue": "fr", "fiabilite": 3, "officiel": false, "rubrique": null, "actif": true },
+    { "nom": "01net", "url": "https://www.01net.com/actualites/feed/", "langue": "fr", "fiabilite": 3, "officiel": false, "rubrique": null, "actif": true },
+    { "nom": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index", "langue": "en", "fiabilite": 5, "officiel": false, "rubrique": null, "actif": true },
+    { "nom": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "langue": "en", "fiabilite": 4, "officiel": false, "rubrique": null, "actif": true },
+    { "nom": "TechCrunch", "url": "https://techcrunch.com/feed/", "langue": "en", "fiabilite": 4, "officiel": false, "rubrique": null, "actif": true },
+    { "nom": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss", "langue": "en", "fiabilite": 5, "officiel": false, "rubrique": null, "actif": true },
+    { "nom": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/", "langue": "en", "fiabilite": 5, "officiel": false, "rubrique": null, "actif": true },
+    { "nom": "MIT News", "url": "https://news.mit.edu/rss/feed", "langue": "en", "fiabilite": 5, "officiel": true, "rubrique": null, "actif": true },
+    { "nom": "ScienceDaily IA", "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml", "langue": "en", "fiabilite": 4, "officiel": false, "rubrique": "ia", "actif": true },
+    { "nom": "ScienceDaily Robotique", "url": "https://www.sciencedaily.com/rss/computers_math/robotics.xml", "langue": "en", "fiabilite": 4, "officiel": false, "rubrique": "robotique", "actif": true },
+    { "nom": "The Robot Report", "url": "https://www.therobotreport.com/feed/", "langue": "en", "fiabilite": 4, "officiel": false, "rubrique": "robotique", "actif": true },
+    { "nom": "NASA", "url": "https://www.nasa.gov/news-release/feed/", "langue": "en", "fiabilite": 5, "officiel": true, "rubrique": "spatial", "actif": true },
+    { "nom": "Space.com", "url": "https://www.space.com/feeds/all", "langue": "en", "fiabilite": 4, "officiel": false, "rubrique": "spatial", "actif": true },
+    { "nom": "Electrek", "url": "https://electrek.co/feed/", "langue": "en", "fiabilite": 3, "officiel": false, "rubrique": "automobile", "actif": true },
+    { "nom": "Google AI Blog", "url": "https://blog.google/technology/ai/rss/", "langue": "en", "fiabilite": 4, "officiel": true, "rubrique": "ia", "actif": true },
+    { "nom": "OpenAI News", "url": "https://openai.com/news/rss.xml", "langue": "en", "fiabilite": 4, "officiel": true, "rubrique": "ia", "actif": true },
+    { "nom": "Quanta Magazine", "url": "https://www.quantamagazine.org/feed/", "langue": "en", "fiabilite": 5, "officiel": false, "rubrique": null, "actif": true }
+  ]
+}
