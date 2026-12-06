@@ -210,6 +210,7 @@ async function principal() {
   for (const s of candidats) {
     const r = redactions.get(s.id);
     if (!r && !reglages.ia.publierSansIA) { for (const a of s.articles) reportes.add(a.canon); continue; }
+    if (r && r.horsSujet) continue;   // refuse par l'IA : hors du theme du site (marque comme vu, jamais publie)
     const premier = s.articles[0];
     const article = {
       id: s.id,
@@ -292,7 +293,7 @@ async function principal() {
     let image = null;
     try {
       const candidats = await candidatsCommons(r.motsCles);
-      const i = await choisirImage(article, candidats, reglages, r.motsCles, r.format === 'complet');
+      const i = await choisirImage(article, candidats, reglages, r.motsCles, r.format !== 'breve');
       if (i >= 0) image = candidats[i];
     } catch (e) { journal.push(`Choix d'image : ${e.message}`); }
     if (image) delete image.description;

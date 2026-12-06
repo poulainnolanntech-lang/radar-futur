@@ -158,7 +158,18 @@ export async function appelerIA(reglages, systeme, utilisateur, maxTokens = 3000
 }
 
 /* ---------- Consignes ---------- */
+const THEME = `LIGNE ÉDITORIALE (très stricte) : Radar Futur ne parle QUE de technologie, d'innovation et de science appliquée :
+intelligence artificielle, robotique, informatique et logiciels, électronique et puces, automobile high-tech (électrique, autonome),
+automatisation et industrie du futur, espace et satellites, technologies émergentes (quantique, énergie, biotechnologies, matériaux),
+télécoms et réseaux, recherche scientifique tournée vers la technologie. Le domaine est large : une découverte scientifique ou un
+satellite en panne est accepté si l'article parle de la technologie ou de la science.
+REFUSE ("horsSujet": true) : films, séries, livres, jeux vidéo vus comme divertissement (sorties, critiques, anniversaires, bandes-annonces),
+promotions, bons plans, baisses de prix, codes promo, guides d'achat, comparatifs et tests de produits du commerce,
+people et célébrités, sport, politique ou économie sans contenu technologique, faits divers, horoscope, cuisine.
+En cas de doute, refuse.`;
+
 const REGLES = `Tu es le rédacteur en chef de Radar Futur, un média francophone sur les technologies du futur.
+${THEME}
 Règles absolues :
 - Utilise UNIQUEMENT les informations des sources fournies. N'invente aucun chiffre, date, nom, prix, performance ou citation.
 - Si une information manque, écris exactement "non précisé".
@@ -173,18 +184,19 @@ Tu écris un article COMPLET et détaillé. Titre accrocheur mais fidèle (90 ca
 "corps" : 4 à 6 paragraphes (la nouvelle, le contexte, pourquoi c'est important, la suite possible).
 "lexique" : 2 à 4 termes techniques expliqués.
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","doute":false,"raisonDoute":""}`;
+{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_MOYEN = `${REGLES}
 Tu écris un article de taille moyenne. Titre accrocheur mais fidèle (90 caractères maximum).
 "corps" : 2 ou 3 paragraphes. "lexique" : 1 ou 2 termes techniques expliqués (ou liste vide).
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","doute":false,"raisonDoute":""}`;
+{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_BREFS = `${REGLES}
 Tu reçois plusieurs petites actualités. Pour CHACUNE, écris une brève en français : un titre (80 caractères maximum),
 un résumé de 2 phrases et un court paragraphe d'explication.
-Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"promptImage":"","doute":false}]}`;
+Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"promptImage":"","doute":false}]}
+Pour une actualité hors sujet, renvoie seulement {"id":"...","horsSujet":true}.`;
 
 /* ---------- Choix de l'etage selon l'importance ---------- */
 function etageDe(s, reglages) {
@@ -208,6 +220,7 @@ export async function rediger(sujets, reglages, journal, echeance = Infinity) {
   for (const s of sujets) etages[etageDe(s, reglages)].push(s);
   let quotaFini = false;
   const noter = (s, r, modele, format) => {
+    if (r && r.horsSujet === true) { resultats.set(s.id, { horsSujet: true, modele }); return; }
     if (r && typeof r.titre === 'string' && r.titre.trim() && typeof r.resume === 'string') {
       resultats.set(s.id, { ...r, format, modele });
     }
@@ -247,6 +260,8 @@ export async function rediger(sujets, reglages, journal, echeance = Infinity) {
       else journal.push(`IA (brèves) : ${e.message}`);
     }
   }
+  const refuses = [...resultats.values()].filter(r => r.horsSujet).length;
+  if (refuses) journal.push(`IA : ${refuses} actualité(s) refusée(s) car hors du thème du site.`);
   const reste = sujets.length - resultats.size;
   if (reste > 0) journal.push(`${reste} article(s) seront écrits au prochain passage (les plus importants d'abord).`);
   return resultats;
