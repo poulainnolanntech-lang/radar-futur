@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration — Radar Futur</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try { var t = localStorage.getItem('radar-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <main class="conteneur page">
+    <p><a href="./">← Retour au site</a></p>
+    <h1>Administration</h1>
+    <div class="bloc">
+      <p style="margin-top:0">Chaque bouton ouvre une page GitHub avec une consigne déjà écrite. Cliquez sur <strong>« Submit new issue »</strong> : le robot applique la décision en une à deux minutes. Seul le propriétaire du dépôt peut donner des consignes ; les autres sont ignorées.</p>
+      <label for="depot"><strong>Dépôt GitHub</strong> (rempli automatiquement, sous la forme <code>pseudo/radar-futur</code>)</label>
+      <input type="text" id="depot" placeholder="pseudo/radar-futur">
+    </div>
+    <div id="etat-robot" class="bloc"></div>
+    <h2>En attente de validation</h2>
+    <div id="attente"></div>
+    <h2>Articles publiés récemment</h2>
+    <div id="publies"></div>
+  </main>
+  <script src="js/admin.js"></script>
+</body>
+</html>
