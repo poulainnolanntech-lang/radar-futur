@@ -98,6 +98,26 @@ export async function candidatsCommons(motsCles) {
   } catch { return []; }
 }
 
+// Openverse : moteur d'images libres (Flickr, Wikimedia et d'autres), gratuit et sans cle.
+// On ne garde que les licences qui autorisent la reutilisation sur un site.
+export async function candidatsOpenverse(motsCles) {
+  const requete = (motsCles || []).filter(Boolean).slice(0, 3).join(' ');
+  if (!requete) return [];
+  const params = new URLSearchParams({ q: requete, page_size: '8', license_type: 'commercial,modification', mature: 'false' });
+  try {
+    const rep = await fetch(`https://api.openverse.org/v1/images/?${params}`, {
+      headers: { 'User-Agent': 'RadarFuturBot/2.0 (site d\'actualite technologique)' }, signal: AbortSignal.timeout(15000)
+    });
+    if (!rep.ok) return [];
+    const json = await rep.json();
+    return (json.results || []).filter(r => r.url && (!r.width || r.width >= 600)).slice(0, 6).map(r => ({
+      url: r.url, lien: r.foreign_landing_url || r.url, ia: false,
+      credit: `${(r.creator || 'Auteur inconnu').slice(0, 80)} — CC ${String(r.license || '').toUpperCase()} ${r.license_version || ''}, via ${r.source || 'Openverse'}`.trim(),
+      description: `${r.title || ''} — ${(r.tags || []).map(t => t.name).slice(0, 12).join(', ')}`
+    }));
+  } catch { return []; }
+}
+
 // Supprime les images generees des articles qui ne sont plus sur le site.
 export async function nettoyerImages(dossierImages, idsGardes) {
   try {

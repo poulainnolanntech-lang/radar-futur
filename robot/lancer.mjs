@@ -17,7 +17,7 @@ import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from 
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
 import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas } from './lib/ia.mjs';
 import { lirePage } from './lib/page.mjs';
-import { generationDisponible, genererImage, candidatsCommons, nettoyerImages } from './lib/images.mjs';
+import { generationDisponible, genererImage, candidatsCommons, candidatsOpenverse, nettoyerImages } from './lib/images.mjs';
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -292,7 +292,8 @@ async function principal() {
   for (const { article, r } of aIllustrer) {
     let image = null;
     try {
-      const candidats = await candidatsCommons(r.motsCles);
+      const [commons, openverse] = await Promise.all([candidatsCommons(r.motsCles), candidatsOpenverse(r.motsCles)]);
+      const candidats = [...commons, ...openverse.filter(o => !commons.some(c => c.url === o.url))].slice(0, 10);
       const i = await choisirImage(article, candidats, reglages, r.motsCles, r.format !== 'breve');
       if (i >= 0) image = candidats[i];
     } catch (e) { journal.push(`Choix d'image : ${e.message}`); }
