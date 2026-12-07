@@ -14,7 +14,7 @@
   --rebord: rgba(255, 255, 255, .14);
   --une: #ffd23c;
   --danger: #ff6b8a;
-  --arc: linear-gradient(120deg, var(--hologramme), var(--plasma) 35%, var(--solaire) 65%, var(--ion));
+  --arc: linear-gradient(90deg, var(--hologramme), var(--plasma) 25%, var(--solaire) 50%, var(--ion) 75%, var(--hologramme));   /* boucle sans couture : finit sur sa couleur de depart */
   --rayon: 28px;
   --largeur: 1280px;
   --police: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -422,4 +422,19 @@ body.sans-defilement { overflow: hidden; }
 @media (hover: none) {
   .verre::after { display: none; }
   .lentille-claire:hover { transform: none; }
+}
+
+/* Correctifs : halo des puces non coupe en carre, degrade de la barre IA fondu */
+.puces { padding: 18px 22px 24px; margin: -10px -22px -10px; scroll-padding-inline: 22px; }
+.puces a.lentille[aria-current="page"] { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 6px rgba(0, 0, 0, .25), 0 0 16px color-mix(in srgb, var(--c) 45%, transparent); }
+.puces a.lentille { isolation: isolate; }
+.demande::before { inset: -1.5px; filter: none; }
+.demande::after { inset: -10px; filter: blur(22px); opacity: .35; }
+.demande input, .demande input:focus { background: transparent; }
+
+/* Verre liquide facon Apple : reflet qui suit le pointeur, repli propre, transparence reduite */
+.lentille::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(120% 140% at var(--mx, 30%) var(--my, 0%), rgba(255, 255, 255, .22), transparent 55%); mix-blend-mode: soft-light; }
+@media (prefers-reduced-transparency: reduce) {
+  .lentille, .verre { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(18, 20, 42, .96) !important; }
 }

@@ -17,6 +17,7 @@ import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from 
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
 import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas } from './lib/ia.mjs';
 import { lirePage } from './lib/page.mjs';
+import { chercherVideo } from './lib/videos.mjs';
 import { generationDisponible, genererImage, candidatsCommons, candidatsOpenverse, nettoyerImages } from './lib/images.mjs';
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -66,7 +67,7 @@ async function principal() {
   chargerQuotas(etat.quotas);
   let publies = await lireJSON(join(DOSSIER, 'articles.json'), []);
   let attente = await lireJSON(join(DOSSIER, 'en-attente.json'), []);
-  publies = publies.filter(p => !estHorsSujet({ titre: p.titreOriginal || p.titre }, reglages));
+  publies = publies.filter(p => !estHorsSujet({ titre: p.titreOriginal || p.titre }, reglages) && !(reglages.retires || []).includes(p.id));
 
   const vus = new Map(Object.entries(etat.vus || {}));
   const ageMax = reglages.ageMaxJours * 864e5;
@@ -305,6 +306,20 @@ async function principal() {
     if (image) { article.image = image; nbImages++; }
   }
 
+  // 7 quater. Video YouTube explicative (si la source n'en a pas) : 100 recherches gratuites par jour
+  let nbVideos = 0;
+  const jourVideo = new Date(MAINTENANT).toISOString().slice(0, 10);
+  if (!etat.youtube || etat.youtube.jour !== jourVideo) etat.youtube = { jour: jourVideo, n: 0 };
+  for (const { article, r } of aIllustrer) {
+    if (!process.env.YOUTUBE_API_KEY || article.videos?.length || r.format === 'breve') continue;
+    if (etat.youtube.n >= (reglages.videos?.maxParJour ?? 90) || nbVideos >= (reglages.videos?.maxParPassage ?? 4)) break;
+    try {
+      etat.youtube.n++;
+      const v = await chercherVideo(article, r.motsCles);
+      if (v) { article.videos = [v]; nbVideos++; }
+    } catch (e) { journal.push(`Vidéo YouTube : ${e.message}`); break; }
+  }
+
   // 8. Memoire du robot : on retient les adresses vues pendant 30 jours
   for (const a of bruts) vus.set(urlCanonique(a.lien), MAINTENANT);
   const file = nouveaux.filter(a => reportes.has(a.canon)).map(a => ({
@@ -339,7 +354,7 @@ async function principal() {
     imagesGenerees: nbGenerees,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas() });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);

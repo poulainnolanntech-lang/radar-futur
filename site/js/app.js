@@ -505,37 +505,51 @@
      Pour chaque surface, une carte de deplacement est calculee selon sa forme exacte
      (rectangle arrondi) : le fond est courbe pres des bords comme a travers un verre epais.
      Navigateurs Chromium seulement ; ailleurs, simple verre depoli. */
-  const lentilleOK = !mouvementReduit && !!navigator.userAgentData && CSS.supports('backdrop-filter', 'url(#x)');
+  // Garde officieuse Chromium : backdrop-filter: url() n'est rendu que par Chromium (Safari/Firefox l'ignorent et perdent meme le flou).
+  const lentilleOK = !mouvementReduit && CSS.supports('-webkit-app-region', 'inherit') && CSS.supports('backdrop-filter', 'url(#x)')
+    && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
   const cartesLentille = new Map();
   let numLentille = 0;
+  const sdfArrondi = (px, py, dx, dy, r) => { const qx = Math.abs(px) - dx + r, qy = Math.abs(py) - dy + r; return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - r; };
+  const profilSquircle = x => Math.sqrt(Math.max(0, 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 4)));   // biseau "squircle" d'Apple
+  // Carte de deplacement physique : profil squircle du biseau + loi de Snell-Descartes (indice 1,5), R = axe X, G = axe Y, 128 = neutre
   function carteLentille(L, H, R, bord) {
     const cle = `${L}x${H}x${R}x${bord}`;
     if (cartesLentille.has(cle)) return cartesLentille.get(cle);
-    const k = L * H > 120000 ? .35 : .5;                    // calcul en basse definition, lisse a l'agrandissement
-    const w = Math.max(8, Math.round(L * k)), h = Math.max(8, Math.round(H * k)), r = R * k, b = bord * k;
-    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
-    const cx = w / 2, cy = h / 2, ax = cx - r, ay = cy - r;
+    const k = Math.min(1, Math.sqrt(90000 / (L * H)));          // au plus ~90 000 pixels calcules, lisse a l'agrandissement
+    const w = Math.max(8, Math.round(L * k)), h = Math.max(8, Math.round(H * k)), r = Math.min(R * k, w / 2, h / 2), b = Math.max(2, bord * k);
+    const dx = w / 2, dy = h / 2, ior = 1.5, pas = .001;
+    const v = new Float32Array(w * h * 2); let max = 1e-4;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const px = x + .5 - cx, py = y + .5 - cy, qx = Math.abs(px) - ax, qy = Math.abs(py) - ay;
-      let dist, nx, ny;
-      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; dist = r - l; nx = qx / l; ny = qy / l; }
-      else if (qx > qy) { dist = r - qx; nx = 1; ny = 0; } else { dist = r - qy; nx = 0; ny = 1; }
-      nx *= Math.sign(px) || 1; ny *= Math.sign(py) || 1;
-      const t = dist <= 0 ? 0 : Math.max(0, 1 - dist / b), f = t * t * (3 - 2 * t);   // courbe douce vers le bord
-      const i = (y * w + x) * 4;
-      d[i] = 128 - nx * f * 127; d[i + 1] = 128 - ny * f * 127; d[i + 2] = 128; d[i + 3] = 255;
+      const cx = x + .5 - dx, cy = y + .5 - dy, d = sdfArrondi(cx, cy, dx, dy, r);
+      const t = -d / b; if (d > 0 || t >= 1) continue;
+      const gx = sdfArrondi(cx + .5, cy, dx, dy, r) - sdfArrondi(cx - .5, cy, dx, dy, r);
+      const gy = sdfArrondi(cx, cy + .5, dx, dy, r) - sdfArrondi(cx, cy - .5, dx, dy, r);
+      const gl = Math.hypot(gx, gy) || 1;
+      const pente = (profilSquircle(t + pas) - profilSquircle(t - pas)) / (2 * pas);
+      const t1 = Math.atan(Math.abs(pente)), t2 = Math.asin(Math.sin(t1) / ior), dev = Math.sin(t1 - t2);
+      const i = (y * w + x) * 2;
+      v[i] = -(gx / gl) * dev; v[i + 1] = -(gy / gl) * dev;     // la lumiere est ramenee vers l'interieur, comme dans un verre bombe
+      max = Math.max(max, Math.hypot(v[i], v[i + 1]));
     }
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), px = img.data;
+    for (let i = 0; i < w * h; i++) { px[i * 4] = 128 + v[i * 2] / max * 127; px[i * 4 + 1] = 128 + v[i * 2 + 1] / max * 127; px[i * 4 + 2] = 128; px[i * 4 + 3] = 255; }
     ctx.putImageData(img, 0, 0);
-    const url = cv.toDataURL();
-    cartesLentille.set(cle, url);
-    return url;
+    const res = cv.toDataURL();
+    cartesLentille.set(cle, res);
+    return res;
+  }
+  // Liseré speculaire : lumiere venant du haut a gauche, plus sombre en bas a droite
+  function lisere(L, H, R) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs><rect x="1" y="1" width="${L - 2}" height="${H - 2}" rx="${Math.max(0, R - 1)}" fill="none" stroke="url(#g)" stroke-width="2"/></svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
   function poserLentille(el) {
     const L = Math.round(el.offsetWidth), H = Math.round(el.offsetHeight);
     if (!L || !H) return;
     const rayon = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, L / 2, H / 2);
-    const bord = Math.max(6, Math.min(28, Math.min(L, H) * .32));
+    const bord = Math.max(8, Math.min(32, Math.min(L, H) * .42));
     const cle = `${L}x${H}x${Math.round(rayon)}`;
     if (el.dataset.lentille === cle) return;
     el.dataset.lentille = cle;
@@ -550,14 +564,33 @@
     }
     let f = document.getElementById(id);
     if (!f) { f = document.createElementNS('http://www.w3.org/2000/svg', 'filter'); f.id = id; defs.appendChild(f); }
-    const force = Math.min(42, bord * 1.5);
+    const force = Math.min(48, bord * 1.25), claire = el.classList.contains('lentille-claire');
     f.setAttribute('x', 0); f.setAttribute('y', 0); f.setAttribute('width', L); f.setAttribute('height', H);
     f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('primitiveUnits', 'userSpaceOnUse');
     f.setAttribute('color-interpolation-filters', 'sRGB');
-    f.innerHTML = `<feImage href="${carteLentille(L, H, Math.round(rayon), Math.round(bord))}" x="0" y="0" width="${L}" height="${H}" preserveAspectRatio="none" result="carte"/>
-      <feDisplacementMap in="SourceGraphic" in2="carte" scale="${force.toFixed(1)}" xChannelSelector="R" yChannelSelector="G"/>`;
-    el.style.backdropFilter = `url(#${id}) blur(${el.classList.contains('lentille-claire') ? 1.5 : 6}px) saturate(185%) brightness(1.12)`;
+    // Refraction avec aberration chromatique (rouge et bleu devies un peu differemment), puis liseré speculaire en mode "ecran"
+    f.innerHTML = `<feGaussianBlur in="SourceGraphic" stdDeviation="${claire ? .4 : 1.2}" result="fond"/>
+      <feImage href="${carteLentille(L, H, Math.round(rayon), Math.round(bord))}" x="0" y="0" width="${L}" height="${H}" preserveAspectRatio="none" result="carte"/>
+      <feDisplacementMap in="fond" in2="carte" scale="${(force * 1.08).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+      <feDisplacementMap in="fond" in2="carte" scale="${force.toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="dv"/>
+      <feDisplacementMap in="fond" in2="carte" scale="${(force * .92).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="db"/>
+      <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+      <feColorMatrix in="dv" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="v"/>
+      <feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>
+      <feBlend in="r" in2="v" mode="screen" result="rv"/><feBlend in="rv" in2="b" mode="screen" result="refracte"/>
+      <feColorMatrix in="refracte" type="saturate" values="1.5" result="vif"/>
+      <feImage href="${lisere(L, H, Math.round(rayon))}" x="0" y="0" width="${L}" height="${H}" result="bordure"/>
+      <feGaussianBlur in="bordure" stdDeviation="1" result="bordure-douce"/>
+      <feBlend in="vif" in2="bordure-douce" mode="screen"/>`;
+    el.style.backdropFilter = `url(#${id}) blur(${claire ? 1 : 4}px) brightness(1.08)`;
   }
+  // Reflet qui suit le pointeur (amplitude limitee, desactive si mouvement reduit)
+  if (!mouvementReduit) document.addEventListener('pointermove', e => {
+    const el = e.target.closest?.('.lentille'); if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+    el.style.setProperty('--my', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+  }, { passive: true });
   const surveillanceLentilles = lentilleOK && 'ResizeObserver' in window ? new ResizeObserver(e => e.forEach(x => poserLentille(x.target))) : null;
   function lentilles() {
     if (!surveillanceLentilles) return;
