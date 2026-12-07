@@ -1,9 +1,9 @@
-# Mise a jour du site : deposer un fichier projet.zip (ou projet (1).zip, etc.) a la racine ; il est decompresse, supprime, puis le site est republie.
+# Mise a jour du site : deposer un fichier .zip (projet.zip, radar-futur-complet.zip...) a la racine ; il est decompresse, supprime, puis le site est republie.
 # Pas de groupe d'attente commun avec le robot : sinon le relais du robot annule l'installation en attente.
 name: Installation
 on:
   push:
-    paths: ["projet*.zip"]
+    paths: ["*.zip"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,12 +24,16 @@ jobs:
         run: |
           git config user.name "robot-radar-futur"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ls projet*.zip >/dev/null 2>&1; then
-            for f in projet*.zip; do unzip -o "$f" -d . && git rm -q "$f"; done
+          if ls *.zip >/dev/null 2>&1; then
+            for f in *.zip; do unzip -o "$f" -d . && git rm -q "$f"; done
             git add -A
             git commit -m "Installation de la mise a jour"
             for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
           fi
+      - name: Ajouter les voix des articles
+        run: |
+          mkdir -p site/audio
+          if git fetch --depth=1 origin audio 2>/dev/null; then git archive FETCH_HEAD | tar -x -C site/audio; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
