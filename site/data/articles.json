@@ -1,43 +1,373 @@
 [
  {
-  "id": "d256ccd119",
-  "titre": "MI6 met en garde contre les risques catastrophiques de l’IA",
-  "titreOriginal": "British Spy Chief Warns of AI’s ‘Catastrophic Risks’ and Cyber Disruption Ahead",
-  "chapo": null,
-  "resume": "Le chef du MI6 avertit que l’IA peut accélérer les conflits et créer des menaces cybernétiques majeures. Il souligne la nécessité de surveiller les risques liés aux armes chimiques, biologiques ou autonomes.",
+  "id": "73dc732888",
+  "titre": "Alphabrand : une plateforme IA pour exploiter les données marketing",
+  "titreOriginal": "Alphabrand veut accélérer l'IA dans le marketing",
+  "chapo": "La startup française Alphabrand propose une solution logicielle qui structure les données internes des entreprises et les enrichit d'informations externes pour alimenter des agents d'intelligence artificielle spécialisés en marketing.",
+  "resume": "Alphabrand développe une plateforme qui transforme les données marketing brutes en actifs exploitables par l'IA. Elle combine une architecture de données structurée avec des agents IA capables d'analyser les comportements consommateurs et les actions concurrentielles.",
   "corps": [
-   "Le directeur de la MI6, Blaise Metreweli, a déclaré lors du Doha Forum que l’intelligence artificielle représente un danger potentiel « catastrophique » en accélérant les conflits et en alimentant la méfiance. Il a mis en garde contre l’utilisation de l’IA par des acteurs malveillants pour développer des armes chimiques, biologiques ou autonomes, ainsi que pour attaquer les infrastructures critiques et la cryptographie qui soutient l’économie mondiale."
+   "Face à la difficulté des entreprises à exploiter efficacement leurs bases de données, Alphabrand a conçu une solution qui organise et corrige les informations existantes (ventes, distribution, médias) avant de les connecter à des sources externes. Cette approche permet de créer une base cohérente où les données internes sont enrichies par des informations sur les comportements des consommateurs, leurs recherches sur les réseaux sociaux et les campagnes publicitaires des concurrents, rendant l'ensemble directement accessible aux algorithmes.",
+   "La technologie repose sur trois piliers : des agents d'IA spécialisés dans l'analyse marketing, une architecture de données basée sur une ontologie et un modèle sémantique, et l'expertise métier. Contrairement à un simple agent qui consulte le web, cette plateforme rapproche des millions de données externes des informations propres à l'entreprise, permettant une analyse plus fine et documentée des opportunités de croissance.",
+   "Selon les cofondateurs, cette exploitation intelligente des données représente un enjeu économique majeur, estimant que chaque milliard d'euros de chiffre d'affaires pourrait générer entre 15 et 18 millions d'euros d'opportunités supplémentaires. La solution vise ainsi à combler le fossé entre la simple collecte de données et leur transformation en décisions stratégiques concrètes pour le marketing."
+  ],
+  "lexique": [
+   {
+    "terme": "Ontologie",
+    "definition": "Structure logique qui définit les concepts et les relations entre les données pour permettre une interprétation cohérente par les machines."
+   },
+   {
+    "terme": "Modèle sémantique",
+    "definition": "Représentation formelle du sens des données qui facilite leur interopérabilité et leur analyse par les systèmes d'intelligence artificielle."
+   }
+  ],
+  "videos": [
+   "42tQgPBtxW0"
+  ],
+  "image": {
+   "url": "images/73dc732888.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "La plateforme collecte et structure les données internes de l'entreprise, puis les enrichit avec des données externes (réseaux sociaux, prix, concurrents) via une architecture sémantique. Des agents d'IA analysent ensuite cette base unifiée pour fournir des insights marketing.",
+   "applications": "Optimisation des stratégies marketing, analyse des comportements consommateurs, veille concurrentielle et identification des opportunités de croissance."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T09:56:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/alphabrand-veut-accelerer-l-ia-dans-le-marketing",
+    "titre": "Alphabrand veut accélérer l'IA dans le marketing",
+    "date": "2026-12-07T09:56:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "64e88a95b1",
+  "titre": "L'IA fragilise la cryptographie : la NSA impose l'hybridation post-quantique",
+  "titreOriginal": "L’IA mathématicienne fragilise aussi la cryptographie classique",
+  "chapo": "Face aux avancées de l'intelligence artificielle en mathématiques, les standards de sécurité évoluent. La NSA recommande désormais une combinaison d'algorithmes classiques et post-quantiques pour protéger les échanges de clés.",
+  "resume": "La NSA modifie ses recommandations en invitant à l'implémentation de l'hybride X25519 + ML-KEM-768, signalant une fragilisation des courbes elliptiques de 256 bits par l'IA. Des acteurs majeurs comme Mozilla et Google accélèrent leur migration vers des standards plus robustes ou post-quantiques.",
+  "corps": [
+   "La National Security Agency (NSA) opère un revirement stratégique majeur en recommandant explicitement l'usage de la cryptographie hybride, combinant l'algorithme classique X25519 et le standard post-quantique ML-KEM-768. Cette décision s'inscrit dans un contexte d'inquiétude croissante concernant l'impact de l'intelligence artificielle mathématique sur la sécurité des systèmes actuels. Selon des experts comme Filippo Valsoria, cette recommandation sous-entend que les courbes elliptiques de 256 bits, telles que P-256 et Ed25519, ne sont plus considérées comme suffisamment sûres à long terme, bien qu'aucune faille immédiate permettant de casser les systèmes opérationnels n'ait été confirmée.",
+   "Des cryptographes comme Bruce Schneier et Alfred Menezes suggèrent que l'IA a pu découvrir des méthodes réduisant la complexité des calculs nécessaires pour casser ces algorithmes, rendant les attaques « faisables, mais de justesse » pour des acteurs étatiques. En réaction, Mozilla accélère son calendrier de déploiement post-quantique dans Firefox, envisageant de remplacer P-256 par P-384 ou des solutions hybrides. Google adopte une posture plus radicale : à partir de mars 2027, Chrome refusera les certificats utilisant P-256, forçant une migration massive vers des standards plus résistants pour garantir la sécurité du web.",
+   "fonctionnement",
+   ":",
+   "La cryptographie hybride combine un algorithme classique (comme X25519) et un algorithme post-quantique (comme ML-KEM-768) pour l'échange de clés. Cette double couche assure que même si l'un des deux systèmes est compromis par une future avancée (quantique ou IA), l'autre maintient la sécurité de la connexion.",
+   "applications",
+   ":",
+   "Sécurisation des connexions TLS/SSL sur le web, protection des échanges de données sensibles entre serveurs et navigateurs, et renforcement de la sécurité des infrastructures critiques face aux menaces étatiques et aux progrès de l'IA mathématique."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:04:45.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cybersecurite-1371/ia-cryptographie-ecc-256-230897",
+    "titre": "L’IA mathématicienne fragilise aussi la cryptographie classique",
+    "date": "2026-12-07T10:04:45.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "87c7e4d633",
+  "titre": "Chiffrement post-quantique : les VPN accélèrent la migration face aux menaces",
+  "titreOriginal": "« Nous ne reviendrons jamais au chiffrement pré-quantique » : pourquoi les VPN accélèrent-ils sur le chiffrement post-quantique ?",
+  "chapo": "Face à l'alerte conjointe de la NSA et des géants de la tech, les fournisseurs de VPN généralisent le chiffrement post-quantique pour sécuriser les données contre les futures capacités des ordinateurs quantiques.",
+  "resume": "Une alerte conjointe de la NSA et de grandes entreprises technologiques a déclenché une urgence pour migrer vers la cryptographie post-quantique. Des fournisseurs comme NordVPN et IPVanish déploient déjà ces nouvelles protections pour contrer la stratégie de « récolter maintenant, déchiffrer plus tard ».",
+  "corps": [
+   "Jusqu'à récemment, le chiffrement post-quantique était perçu comme une fonctionnalité marginale, l'informatique quantique étant encore loin de la maturité. La situation a basculé le 2 décembre dernier avec une alerte conjointe de la NSA, du NCSC britannique et de poids lourds de la tech américaine (Google, Microsoft, Apple, etc.), appelant à accélérer la transition. La Commission européenne avait déjà fixé une feuille de route demandant aux États membres de commencer la migration d'ici fin 2025.",
+   "Cette urgence découle de la stratégie dite « Harvest now, decrypt later » (récolter maintenant, déchiffrer plus tard). Des acteurs malveillants interceptent et stockent déjà le trafic chiffré actuel, espérant le décrypter une fois que les ordinateurs quantiques seront suffisamment puissants. Pour y faire face, IPVanish et NordVPN ont annoncé la généralisation du chiffrement post-quantique pour tous leurs utilisateurs, rejoignant Mullvad, ExpressVPN et Surfshark. Proton VPN prévoit également de lancer son déploiement en décembre via sa nouvelle architecture Proton Protocols."
+  ],
+  "lexique": [
+   {
+    "terme": "Chiffrement post-quantique",
+    "definition": "Ensemble d'algorithmes de cryptographie conçus pour être sécurisés même face à la puissance de calcul des futurs ordinateurs quantiques."
+   },
+   {
+    "terme": "Harvest now, decrypt later",
+    "definition": "Stratégie d'attaque où des données chiffrées sont interceptées et stockées aujourd'hui pour être déchiffrées plus tard, lorsque la technologie quantique le permettra."
+   }
+  ],
+  "videos": [
+   "NUmkba7aR1U"
+  ],
+  "image": {
+   "url": "images/87c7e4d633.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "Le chiffrement post-quantique utilise des algorithmes mathématiques conçus pour résister aux attaques des futurs ordinateurs quantiques, contrairement aux standards actuels comme RSA qui pourraient être vulnérables.",
+   "applications": "Sécurisation des connexions VPN, protection des données sensibles contre l'interception différée, conformité aux nouvelles directives de cybersécurité internationales."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:08:03.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/services/vpn/3354741_nous-ne-reviendrons-jamais-au-chiffrement-pre-quantique-pourquoi-les-vpn-accelerent-ils-sur-le-chiffrement-post-quantique",
+    "titre": "« Nous ne reviendrons jamais au chiffrement pré-quantique » : pourquoi les VPN accélèrent-ils sur le chiffrement post-quantique ?",
+    "date": "2026-12-07T10:08:03.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "7fce6bb283",
+  "titre": "GM veut chauffer ses électriques avec la chaleur des freins",
+  "titreOriginal": "General Motors veut chauffer ses voitures électriques en utilisant des freins presque inutiles",
+  "chapo": "Le constructeur américain a déposé un brevet pour récupérer la chaleur des freins afin de chauffer l'habitacle, une solution qui pourrait limiter la perte d'autonomie par grand froid.",
+  "resume": "General Motors propose un système de récupération de chaleur des freins pour chauffer les voitures électriques. Cette innovation vise à réduire la consommation de batterie en hiver, notamment lors des fortes gelées.",
+  "corps": [
+   "General Motors a déposé une demande de brevet auprès de l'office américain des brevets (USPTO) pour un dispositif innovant : chauffer l'habitacle de ses véhicules électriques en récupérant la chaleur dégagée par les freins. Le système, décrit dans le document publié le 19 novembre 2026, utilise un ventilateur pour aspirer l'air chaud autour des disques et le diriger vers le circuit de chauffage via des tuyaux isolés. Des filtres sont intégrés pour retenir la poussière de frein, particule nocive, avant qu'elle ne pénètre dans l'habitacle. Ce mécanisme se déclencherait automatiquement lorsque la température extérieure descend sous un seuil de 5 °C et que le chauffage est activé.",
+   "Cependant, cette solution présente des inconvénients énergétiques notables. Sur les véhicules électriques, les freins mécaniques sont peu sollicités car le freinage régénératif (qui recharge la batterie) prend le relais la plupart du temps. Pour générer de la chaleur, le système de GM devrait désactiver ce freinage régénératif, forçant les plaquettes à travailler et dissipant ainsi l'énergie qui aurait pu recharger la batterie. Bien que les pompes à chaleur actuelles soient plus efficaces (produisant 3 à 4 unités de chaleur pour 1 unité d'électricité), l'approche de GM pourrait s'avérer pertinente par grand froid (sous 0 °C), période où les batteries, notamment celles à chimie LFP, acceptent difficilement la recharge au freinage."
+  ],
+  "lexique": [
+   {
+    "terme": "Freinage régénératif",
+    "definition": "Technique qui transforme l'énergie cinétique du véhicule en électricité lors du ralentissement, rechargeant ainsi la batterie."
+   },
+   {
+    "terme": "Pompe à chaleur",
+    "definition": "Système de chauffage qui transfère la chaleur d'un milieu froid à un milieu chaud, offrant un rendement supérieur à un simple résistif électrique."
+   }
+  ],
+  "videos": [
+   "88K5aoRYBgg"
+  ],
+  "image": {
+   "url": "images/7fce6bb283.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "Un ventilateur aspire l'air chauffé par les freins, le filtre pour éliminer la poussière, puis l'achemine vers le système de chauffage de l'habitacle en désactivant temporairement le freinage régénératif.",
+   "applications": "Chauffage des habitacles des voitures électriques par temps très froid, réduction de la sollicitation de la batterie pour le chauffage."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:05:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/vroom/2394057-general-motors-veut-chauffer-ses-voitures-electriques-en-utilisant-des-freins-presque-inutiles.html",
+    "titre": "General Motors veut chauffer ses voitures électriques en utilisant des freins presque inutiles",
+    "date": "2026-12-07T10:05:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "d0eefe7016",
+  "titre": "WhatsApp ouvre ses groupes aux applications tierces en Europe",
+  "titreOriginal": "Des années plus tard, WhatsApp ouvre enfin ses groupes aux applis tierces, mais un seul rival répond à l’appel",
+  "chapo": null,
+  "resume": "Depuis le 4 décembre, les utilisateurs européens peuvent créer ou rejoindre des groupes WhatsApp incluant des membres d’une autre messagerie, Balsio. Cette première étape d’interopérabilité est prévue par le DMA, tandis que les appels vocaux et vidéo resteront fermés jusqu’en 2027.",
+  "corps": [
+   "WhatsApp a étendu ses groupes à une seule application tierce, Balsio, permettant aux utilisateurs européens de mélanger des contacts de différentes plateformes. Les groupes mixtes sont limités à 20 participants et exigent que tous activent les discussions tierces. Cette évolution répond au deuxième palier d’interopérabilité du Digital Markets Act, et l’ouverture des appels vocaux et vidéo est attendue d’ici à l’automne 2027."
   ],
   "lexique": null,
   "videos": [],
   "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Symposium_Cisco_Ecole_Polytechnique_9-10_April_2018_Artificial_Intelligence_%26_Cybersecurity_%2840466247895%29.jpg/1280px-Symposium_Cisco_Ecole_Polytechnique_9-10_April_2018_Artificial_Intelligence_%26_Cybersecurity_%2840466247895%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lien": "https://commons.wikimedia.org/wiki/File:Symposium_Cisco_Ecole_Polytechnique_9-10_April_2018_Artificial_Intelligence_%26_Cybersecurity_(40466247895).jpg",
-   "ia": false,
-   "credit": "Ecole polytechnique from Paris — CC BY-SA 2.0, via Wikimedia Commons"
+   "url": "images/d0eefe7016.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
   },
   "details": null,
   "format": "breve",
   "modeleIA": "openai/gpt-oss-20b",
   "maturite": "non précisé",
   "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
   "verifieWeb": false,
-  "score": 33,
+  "score": 41,
   "niveau": "standard",
   "meconnue": false,
   "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-05T18:48:22.000Z",
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:10:00.000Z",
   "majLe": null,
   "sources": [
    {
-    "nom": "SecurityWeek",
-    "url": "https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/",
-    "titre": "British Spy Chief Warns of AI’s ‘Catastrophic Risks’ and Cyber Disruption Ahead",
-    "date": "2026-12-05T18:48:22.000Z",
-    "langue": "en"
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2394169-des-annees-plus-tard-whatsapp-ouvre-enfin-ses-groupes-aux-applis-tierces-mais-un-seul-rival-repond-a-lappel.html",
+    "titre": "Des années plus tard, WhatsApp ouvre enfin ses groupes aux applis tierces, mais un seul rival répond à l’appel",
+    "date": "2026-12-07T10:10:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "e21181d1e7",
+  "titre": "DAISY transforme les jeux Windows en natifs ARM64 pour Mac",
+  "titreOriginal": "C’est quoi DAISY, cet outil gratuit qui convertit les jeux Windows en natif sur Mac ?",
+  "chapo": null,
+  "resume": "NullMoth Systems a lancé DAISY, un outil gratuit qui réécrit les exécutables Windows en code ARM64 pour les puces Apple Silicon. La version 1.2 relie désormais les jeux convertis à Steam.",
+  "corps": [
+   "DAISY permet de convertir un jeu Windows en une application Mac native sans émulation, en réécrivant l’exécutable en code ARM64. Les utilisateurs peuvent ainsi lancer des titres comme Chocolate Doom directement sur un MacBook Pro M1 Pro. La version 1.2, sortie le 4 décembre, intègre une connexion à Steam pour faciliter l’installation et la mise à jour des jeux."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "breve",
+  "modeleIA": "openai/gpt-oss-20b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 40,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:11:59.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/produits-android/console/3354899_cest-quoi-daisy-cet-outil-gratuit-qui-convertit-les-jeux-windows-en-natif-sur-mac",
+    "titre": "C’est quoi DAISY, cet outil gratuit qui convertit les jeux Windows en natif sur Mac ?",
+    "date": "2026-12-07T10:11:59.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "23b4078f5d",
+  "titre": "Xiaomi annonce que les prix des smartphones vont continuer d’augmenter",
+  "titreOriginal": "« Les prix des smartphones continueront donc d’augmenter » : Xiaomi prépare les esprits à un Xiaomi 18 bien plus cher",
+  "chapo": null,
+  "resume": "Le président de Xiaomi, Lu Weibing, a déclaré que le prix des smartphones continuerait de grimper, citant une hausse de 400 % du coût de la mémoire. Aucun prix précis n’a été communiqué pour le Xiaomi 18, mais le modèle de base devrait être plus cher que le Xiaomi 17.",
+  "corps": [
+   "Xiaomi a annoncé que le prix des smartphones allait continuer de grimper, en partie à cause d’une hausse de 400 % du coût de la mémoire. Le Xiaomi 18 Pro et Pro Max ont déjà été lancés en Chine, mais le modèle de base reste à confirmer. Le président Lu Weibing a précisé que les prix en Europe devraient dépasser ceux du Xiaomi 17, qui débutait à 999 €."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "breve",
+  "modeleIA": "openai/gpt-oss-20b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 39,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:07:21.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/3354753_les-prix-des-smartphones-continueront-donc-daugmenter-xiaomi-prepare-les-esprits-a-un-xiaomi-18-bien-plus-cher",
+    "titre": "« Les prix des smartphones continueront donc d’augmenter » : Xiaomi prépare les esprits à un Xiaomi 18 bien plus cher",
+    "date": "2026-12-07T10:07:21.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "a1f2014cff",
+  "titre": "ZenHook, l’outil gratuit qui booste les performances de Windows 10 et 11",
+  "titreOriginal": "Jeu vidéo PC : boostez les performances de Windows 10 et 11 avec ce programme gratuit",
+  "chapo": null,
+  "resume": "ZenHook est un utilitaire open-source qui termine les processus inutiles en arrière‑plan pour libérer de la mémoire RAM. Il est régulièrement mis à jour via GitHub et peut améliorer les performances en jeu sur Windows 10 et 11.",
+  "corps": [
+   "ZenHook permet de terminer automatiquement les processus en arrière-plan qui ne sont pas nécessaires, ce qui libère de la RAM et améliore les performances. Disponible sur GitHub, il est régulièrement mis à jour et fonctionne sur Windows 10 et 11, notamment pour les jeux vidéo. L’utilitaire cible les processus qui consomment de la mémoire sans apporter de valeur ajoutée au système."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "breve",
+  "modeleIA": "openai/gpt-oss-20b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 39,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:10:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/jeu-video-pc-boostez-les-performances-de-windows-10-et-11-avec-ce-programme-gratuit.html",
+    "titre": "Jeu vidéo PC : boostez les performances de Windows 10 et 11 avec ce programme gratuit",
+    "date": "2026-12-07T10:10:01.000Z",
+    "langue": "fr"
    }
   ],
   "sourcesRedigees": 1
@@ -84,7 +414,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "25ccf90f4c",
@@ -127,133 +458,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
- },
- {
-  "id": "e3f9a723b6",
-  "titre": "Système de divertissement en vol s’arrête à mi‑trajet",
-  "titreOriginal": "In-flight entertainment chickens out halfway to Doha",
-  "chapo": null,
-  "resume": "Un jeu d’avion, « Chicken Jump », s’est interrompu en plein vol, provoquant l’arrêt de l’application sur le siège. Les développeurs n’ont pas fourni de mise à jour, laissant les passagers sans divertissement.",
-  "corps": [
-   "Sur un vol Istanbul‑Doha, l’application de divertissement à bord a cessé de fonctionner lorsqu’un jeu appelé « Chicken Jump » a planté. L’application a affiché le message « Unfortunately, Chicken Jump has stopped. » sans proposer de redémarrage. Les passagers ont dû se tourner vers d’autres moyens de passer le temps, comme la carte interactive de l’avion."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "images/e3f9a723b6.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-05T12:33:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "The Register",
-    "url": "https://www.theregister.com/offbeat/2026/12/05/in-flight-entertainment-chickens-out-halfway-to-doha/5314332",
-    "titre": "In-flight entertainment chickens out halfway to Doha",
-    "date": "2026-12-05T12:33:00.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1
- },
- {
-  "id": "227fd4bfb9",
-  "titre": "Champion du monde Excel remporte le titre en moins d’une minute",
-  "titreOriginal": "Excel world title changes hands with less than a minute on the clock",
-  "chapo": null,
-  "resume": "Zhang Yunyi de Chine a remporté le championnat mondial d’Excel en un temps record, surpassant le champion précédent. L’événement a mis en lumière les compétences avancées en manipulation de données.",
-  "corps": [
-   "Lors d’un événement à Las Vegas, Zhang Yunyi de Chine a été couronné champion du monde d’Excel en 2026. La finale, qui a duré 40 minutes, a vu Zhang surpasser le champion en titre, Diarmuid Early, grâce à des compétences exceptionnelles en manipulation de feuilles de calcul. L’événement a souligné l’importance de l’efficacité et de l’IA dans l’analyse de données."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "images/227fd4bfb9.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-05T14:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "The Register",
-    "url": "https://www.theregister.com/offbeat/2026/12/05/excel-world-title-changes-hands-with-less-than-a-minute-on-the-clock/5314686",
-    "titre": "Excel world title changes hands with less than a minute on the clock",
-    "date": "2026-12-05T14:00:00.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1
- },
- {
-  "id": "e237119b58",
-  "titre": "Scam de casino via fausses pages App Store",
-  "titreOriginal": "CTM360: Fake Google Play and App Store pages push casino scams",
-  "chapo": null,
-  "resume": "CTM360 a découvert un réseau de pages web imitant Google Play et l’App Store pour promouvoir des casinos en ligne frauduleux. Les publicités utilisent des images d’IA de célébrités pour attirer les utilisateurs.",
-  "corps": [
-   "CTM360 a identifié une campagne de fraude appelée FameBait, exploitant plus de 36 000 pages web factices qui imitent l’apparence de Google Play et de l’App Store. Les publicités, générées par IA, présentent des célébrités comme MrBeast, Jake Paul et Post Malone pour inciter les utilisateurs à télécharger des applications de casino en ligne frauduleuses. Les escrocs promettent des bonus de bienvenue de 450 $ sans aucune affiliation réelle avec les célébrités."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "images/e237119b58.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-05T14:10:19.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
-    "titre": "CTM360: Fake Google Play and App Store pages push casino scams",
-    "date": "2026-12-05T14:10:19.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "e12224da60",
@@ -306,7 +512,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "b91ab094ff",
@@ -360,7 +567,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "ea0d27623e",
@@ -413,7 +621,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "b7d42d166c",
@@ -451,7 +660,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "beb5460132",
@@ -489,7 +699,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "e215f4bea8",
@@ -527,7 +738,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "b1c9b2bbb0",
@@ -565,7 +777,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "5336b3a767",
@@ -603,7 +816,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "3901f185e1",
@@ -641,7 +855,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "ccb482b6b2",
@@ -953,48 +1168,55 @@
  },
  {
   "id": "f8e56bf17d",
-  "titre": "Anthropic et OpenAI accélèrent leur migration vers la cryptographie post‑quantique après des failles…",
+  "titre": "Anthropic et OpenAI accélèrent la migration vers la cryptographie post‑quantique après des failles…",
   "titreOriginal": "Anthropic et OpenAI accélèrent leur migration post-quantique après des découvertes cryptographiques",
-  "chapo": "Les deux géants de l'IA annoncent une transition anticipée vers des algorithmes résistants aux ordinateurs quantiques, suite à des vulnérabilités cryptographiques identifiées en interne.",
-  "resume": "Anthropic et OpenAI ont confirmé avoir découvert des faiblesses dans certains mécanismes cryptographiques grâce à leurs modèles d'IA. Ils prévoient de migrer leurs systèmes vers la cryptographie post‑quantique dès le premier semestre 2027, en réponse aux alertes de la NSA.",
+  "chapo": "Les deux géants de l'IA annoncent une transition anticipée de leurs systèmes vers des algorithmes résistants aux ordinateurs quantiques, suite à la découverte de vulnérabilités cryptographiques internes.",
+  "resume": "Anthropic et OpenAI ont identifié des faiblesses dans certains mécanismes cryptographiques grâce à leurs modèles d'IA. Bien que non détaillées, ces failles ne menacent pas les standards post‑quantique du NIST. Les deux entreprises prévoient donc de migrer leurs infrastructures vers la cryptographie post‑quantique dès le premier semestre 2027.",
   "corps": [
-   "Dans une déclaration commune du 5 décembre 2026, Anthropic et OpenAI ont levé le voile sur des faiblesses cryptographiques détectées par leurs modèles d’intelligence artificielle. Les chercheurs des deux laboratoires ont, lors de tests internes, mis en évidence des vulnérabilités mathématiques affectant des algorithmes classiques, sans préciser lesquels ni les conditions d’exploitation. Ces découvertes, déjà signalées aux autorités américaines, n’impactent pas les standards post‑quantiques du NIST, mais justifient une accélération de la transition vers des schémas résistants aux futurs ordinateurs quantiques.",
-   "Ces failles ont conduit les deux entreprises à avancer la modernisation de leurs infrastructures cryptographiques. Alors que la migration post‑quantique était initialement prévue sur plusieurs années, elles prévoient désormais de la réaliser au premier semestre 2027 pour leurs systèmes critiques. Cette décision s’aligne sur les recommandations de la NSA, qui incite les acteurs de la sécurité nationale à identifier et remplacer rapidement les dépendances vulnérables.",
-   "L’importance de cette annonce réside dans le fait que les modèles d’IA, désormais capables d’analyser des structures mathématiques complexes, deviennent des outils de découverte de failles inédites. Cette capacité pourrait transformer la manière dont la communauté de la cybersécurité détecte et corrige les vulnérabilités, mais elle soulève aussi des questions de transparence, les entreprises ne divulguant pas les algorithmes concernés ni les modalités d’exploitation possibles.",
-   "À l’avenir, la migration vers la cryptographie post‑quantique pourrait s’étendre au-delà des laboratoires d’IA, influençant les fournisseurs de cloud, les services en ligne et les appareils connectés. Les travaux d’Anthropic et d’OpenAI montrent que l’IA peut accélérer la transition sécuritaire, mais ils soulignent également la nécessité de cadres de divulgation plus clairs pour permettre aux experts de mesurer les risques réels."
+   "Dans une déclaration conjointe du 5 décembre 2026, Anthropic et OpenAI ont confirmé que leurs chercheurs, en testant des modèles d'IA non commercialisés, ont mis en évidence des faiblesses mathématiques dans certains algorithmes de chiffrement actuellement utilisés sur Internet. Les détails techniques (algorithmes concernés, conditions d’exploitation) restent confidentiels, mais les entreprises assurent que ces vulnérabilités ne concernent pas les nouveaux standards post‑quantiques définis par le NIST.",
+   "Ces révélations font suite aux alertes de la NSA du 2 décembre, qui incitaient les acteurs du secteur à accélérer la transition vers des schémas cryptographiques résistants aux futurs ordinateurs quantiques. Anthropic et OpenAI, déjà engagés dans la recherche sur la cryptographie à base de réseaux euclidiens, précisent que les failles découvertes sont distinctes de ces travaux et n’affectent pas les standards en cours d’adoption.",
+   "Conscients de l’impact potentiel sur la sécurité des communications, les deux laboratoires ont annoncé qu’ils migreront leurs systèmes critiques vers la cryptographie post‑quantique au premier semestre 2027, bien avant les échéances initiales prévues sur plusieurs années. Cette accélération implique la mise à jour de signatures de micrologiciels et de racines de confiance matérielles, des opérations complexes qui pourraient nécessiter le renouvellement d’équipements.",
+   "Parallèlement, Anthropic et OpenAI renforcent les restrictions d’accès à leurs modèles et aux découvertes associées, limitant la diffusion des méthodes de recherche. Cette politique de divulgation contrôlée laisse toutefois la communauté de la cybersécurité dans l’attente d’informations plus précises pour évaluer l’ampleur du risque.",
+   "La décision d’avancer la migration post‑quantique montre comment l’intelligence artificielle devient un outil de découverte de vulnérabilités, mais aussi un facteur de précipitation des stratégies de défense. Si les failles restent confidentielles, elles soulignent l’urgence d’adopter des algorithmes résistants aux attaques quantiques avant que les ordinateurs quantiques ne deviennent opérationnels."
   ],
   "lexique": [
    {
     "terme": "Cryptographie post‑quantique",
-    "definition": "Ensemble d’algorithmes de chiffrement conçus pour résister aux attaques d’ordinateurs quantiques, basés sur des problèmes mathématiques différents de ceux des schémas classiques."
+    "definition": "Ensemble d'algorithmes de chiffrement conçus pour résister aux attaques d'ordinateurs quantiques, basés sur des problèmes mathématiques jugés difficiles même pour ces machines."
    },
    {
-    "terme": "Modèle d’IA générative",
-    "definition": "Système d’apprentissage profond capable de produire du texte, du code ou d’analyser des structures complexes, utilisé ici pour explorer les propriétés mathématiques de protocoles cryptographiques."
+    "terme": "Racine de confiance matérielle (Root of Trust)",
+    "definition": "Composant matériel intégré dans un dispositif qui stocke de manière sécurisée des clés cryptographiques et assure l’intégrité du démarrage et des mises à jour."
+   },
+   {
+    "terme": "Cryptographie à base de réseaux euclidiens (lattice‑based)",
+    "definition": "Famille d'algorithmes de chiffrement reposant sur la difficulté de résoudre des problèmes liés aux réseaux (lattices) dans des espaces multidimensionnels, considérée comme résistante aux ordinateurs quantiques."
    }
   ],
-  "videos": [],
+  "videos": [
+   "CXuEI6m9NNc"
+  ],
   "image": null,
   "details": {
-   "fonctionnement": "Les modèles d’IA ont été employés pour analyser les propriétés mathématiques des algorithmes cryptographiques, identifiant des faiblesses théoriques dans leurs fondements avant même que les attaques pratiques ne soient possibles.",
-   "innovation": "Utilisation de l’intelligence artificielle comme outil de recherche cryptographique, permettant de détecter des vulnérabilités au niveau mathématique que les méthodes traditionnelles peinent à révéler.",
-   "applications": "Renforcement de la sécurité des communications internes des laboratoires, accélération de la migration vers des algorithmes post‑quantiques, influence potentielle sur les standards industriels et les pratiques de cybersécurité des entreprises.",
-   "limites": "Les détails techniques restent confidentiels : aucun algorithme précis n’est nommé, ni les conditions d’exploitation. L’impact réel sur les systèmes externes reste donc difficile à évaluer."
+   "fonctionnement": "Les modèles d'IA ont été employés pour analyser de grandes quantités de données cryptographiques et identifier des patterns faibles dans les mathématiques sous‑jacentes de certains algorithmes classiques, révélant ainsi des points d’exploitation théoriques.",
+   "innovation": "Utilisation de l’intelligence artificielle comme laboratoire de test cryptographique, capable de découvrir des faiblesses que les méthodes traditionnelles n’avaient pas détectées.",
+   "applications": "Renforcement des protocoles de chiffrement des services cloud, des communications internes et des API publiques des deux entreprises ; incitation du secteur à adopter plus rapidement les standards post‑quantiques du NIST.",
+   "limites": "Absence de détails sur les algorithmes affectés et sur les conditions d’exploitation, ce qui empêche une évaluation précise du risque ; la migration nécessite des mises à jour matérielles lourdes et peut entraîner des incompatibilités temporaires."
   },
   "format": "complet",
   "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "non précisé",
+  "maturite": "prototype",
   "redaction": "ia",
   "langueOrigine": "fr",
-  "rubrique": "ia",
+  "rubrique": "informatique",
   "verifieWeb": true,
   "score": 68,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 4,
+  "nbSources": 5,
   "date": "2026-12-07T09:46:27.735Z",
   "dateOriginale": "2026-12-07T08:00:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-07T10:14:01.953Z",
   "sources": [
    {
     "nom": "Le Monde Informatique",
@@ -1029,9 +1251,16 @@
     "langue": "fr",
     "extrait": "OpenAI et Anthropic : faiblesses cryptographiques confirmées. OpenAI et Anthropic : faiblesses cryptographiques confirmées FinanceFeeds",
     "verification": true
+   },
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2394107-ces-failles-ont-toujours-existe-openai-et-anthropic-en-disent-plus-sur-leurs-decouvertes-qui-inquietent-la-nsa.html",
+    "titre": "Ces failles ont « toujours existé » : OpenAI et Anthropic en disent plus sur leurs découvertes qui inquiètent la NSA",
+    "date": "2026-12-07T10:07:45.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 4,
+  "sourcesRedigees": 5,
   "themeOK": true
  },
  {
