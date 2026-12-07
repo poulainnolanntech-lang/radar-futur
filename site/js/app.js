@@ -695,6 +695,20 @@
     return res;
   }
   // Liseré speculaire : lumiere venant du haut a gauche, plus sombre en bas a droite
+  // Carte d'« aspiration » : une bulle qui grossit ce qu'il y a sous le doigt ou la souris (verre qui se deforme)
+  let carteBulleURL = null;
+  function carteBulle() {
+    if (carteBulleURL) return carteBulleURL;
+    const n = 96, cv = document.createElement('canvas'); cv.width = cv.height = n;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(n, n), d = img.data, c = n / 2;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const dx = (x + .5 - c) / c, dy = (y + .5 - c) / c, r = Math.hypot(dx, dy), i = (y * n + x) * 4;
+      const f = r >= 1 ? 0 : Math.sin(Math.PI * r) * (1 - r);      // nul au centre et au bord : loupe douce
+      d[i] = 128 - (r ? dx / r : 0) * f * 127 * 1.6; d[i + 1] = 128 - (r ? dy / r : 0) * f * 127 * 1.6; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return (carteBulleURL = cv.toDataURL());
+  }
   function lisere(L, H, R) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs><rect x="1" y="1" width="${L - 2}" height="${H - 2}" rx="${Math.max(0, R - 1)}" fill="none" stroke="url(#g)" stroke-width="2"/></svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -702,6 +716,8 @@
   function poserLentille(el) {
     const L = Math.round(el.offsetWidth), H = Math.round(el.offsetHeight);
     if (!L || !H) return;
+    // tres grands panneaux (assistant, menu) : verre depoli simple, la refraction des bords y est invisible et couteuse
+    if (L * H > 160000) { el.style.backdropFilter = 'blur(18px) saturate(170%)'; el.dataset.lentille = 'simple'; return; }
     const rayon = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, L / 2, H / 2);
     const bord = Math.max(8, Math.min(36, Math.min(L, H) * .5));
     const cle = `${L}x${H}x${Math.round(rayon)}`;
@@ -735,16 +751,53 @@
       <feColorMatrix in="refracte" type="saturate" values="1.5" result="vif"/>
       <feImage href="${lisere(L, H, Math.round(rayon))}" x="0" y="0" width="${L}" height="${H}" result="bordure"/>
       <feGaussianBlur in="bordure" stdDeviation="1" result="bordure-douce"/>
-      <feBlend in="vif" in2="bordure-douce" mode="screen"/>`;
+      <feFlood flood-color="rgb(128,128,128)" result="neutre"/>
+      <feImage class="bulle" href="${carteBulle()}" x="-9999" y="-9999" width="${Math.round(Math.min(L, H) * 1.6)}" height="${Math.round(Math.min(L, H) * 1.6)}" preserveAspectRatio="none" result="bulle-img"/>
+      <feComposite in="bulle-img" in2="neutre" operator="over" result="carte-bulle"/>
+      <feDisplacementMap class="aspiration" in="vif" in2="carte-bulle" scale="0" xChannelSelector="R" yChannelSelector="G" result="aspire"/>
+      <feBlend in="aspire" in2="bordure-douce" mode="screen"/>`;
     el.style.backdropFilter = `url(#${id}) blur(${claire ? .6 : 3}px) saturate(160%) brightness(1.06)`;
   }
-  // Reflet qui suit le pointeur (amplitude limitee, desactive si mouvement reduit)
-  if (!mouvementReduit) document.addEventListener('pointermove', e => {
-    const el = e.target.closest?.('.lentille'); if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
-    el.style.setProperty('--my', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
-  }, { passive: true });
+  // Reflet qui suit le pointeur et verre qui « aspire » ce qu'il y a dessous (loupe liquide sous le doigt ou la souris)
+  const aspirations = new Map();   // element -> { force, cible, x, y }
+  let boucleAspiration = 0;
+  function animerAspiration() {
+    boucleAspiration = 0;
+    for (const [el, a] of aspirations) {
+      a.force += (a.cible - a.force) * .18;
+      const f = document.getElementById(el.dataset.lentilleId);
+      if (f) {
+        const img = f.querySelector('.bulle'), dep = f.querySelector('.aspiration'), t = Number(img.getAttribute('width'));
+        img.setAttribute('x', (a.x - t / 2).toFixed(1)); img.setAttribute('y', (a.y - t / 2).toFixed(1));
+        dep.setAttribute('scale', a.force.toFixed(1));
+      }
+      if (a.cible === 0 && a.force < .3) { if (f) f.querySelector('.aspiration').setAttribute('scale', '0'); aspirations.delete(el); }
+    }
+    if (aspirations.size) boucleAspiration = requestAnimationFrame(animerAspiration);
+  }
+  function viser(el, e, force) {
+    const r = el.getBoundingClientRect(), a = aspirations.get(el) || { force: 0, cible: 0, x: 0, y: 0 };
+    a.x = e.clientX - r.left; a.y = e.clientY - r.top; a.cible = force;
+    aspirations.set(el, a);
+    if (!boucleAspiration) boucleAspiration = requestAnimationFrame(animerAspiration);
+  }
+  if (!mouvementReduit) {
+    let survole = null;
+    document.addEventListener('pointermove', e => {
+      const el = e.target.closest?.('.lentille');
+      if (survole && survole !== el) { const a = aspirations.get(survole); if (a) a.cible = 0; if (!boucleAspiration) boucleAspiration = requestAnimationFrame(animerAspiration); }
+      survole = el;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+      if (lentilleOK && el.dataset.lentilleId) viser(el, e, Math.min(30, Math.min(r.width, r.height) * .45) * (e.buttons ? 1.6 : 1));
+    }, { passive: true });
+    document.addEventListener('pointerdown', e => { const el = e.target.closest?.('.lentille'); if (el && lentilleOK && el.dataset.lentilleId) { const r = el.getBoundingClientRect(); viser(el, e, Math.min(44, Math.min(r.width, r.height) * .7)); } }, { passive: true });
+    document.addEventListener('pointerup', e => { for (const a of aspirations.values()) a.cible = e.pointerType === 'mouse' ? a.cible * .55 : 0; if (!boucleAspiration) boucleAspiration = requestAnimationFrame(animerAspiration); }, { passive: true });
+    document.addEventListener('pointercancel', () => { for (const a of aspirations.values()) a.cible = 0; }, { passive: true });
+    document.addEventListener('pointerleave', () => { for (const a of aspirations.values()) a.cible = 0; }, { passive: true });
+  }
   const surveillanceLentilles = lentilleOK && 'ResizeObserver' in window ? new ResizeObserver(e => e.forEach(x => poserLentille(x.target))) : null;
   function lentilles() {
     if (!surveillanceLentilles) return;
@@ -819,6 +872,7 @@
   async function demander(q) {
     bulle('moi', esc(q));
     const attente = bulle('ia', '<span class="points"><span></span><span></span><span></span></span>');
+    document.body.classList.add('ia-reflechit');
     const trouves = rechercheLocale(q);
     try {
       if (!assistantURL) throw new Error('local');
@@ -835,26 +889,44 @@
       attente.innerHTML = (trouves.length
         ? `<p>${e.message === 'local' ? 'Voici les articles du site qui en parlent :' : 'L’assistant IA est indisponible pour le moment, mais voici les articles du site qui en parlent :'}</p>`
         : '<p>Je n’ai pas trouvé d’article sur ce sujet. Essayez avec un autre mot, par exemple « robot », « Mars » ou « quantique ».</p>') + liensArticles(trouves);
+    } finally { document.body.classList.remove('ia-reflechit'); }
+  }
+  // Lueur colorée sur les bords de l'écran quand l'IA s'ouvre (inspirée des assistants vocaux récents)
+  function lueurIA() {
+    let l = $('#lueur-ia');
+    if (!l) {
+      l = document.createElement('div'); l.id = 'lueur-ia'; l.setAttribute('aria-hidden', 'true');
+      l.innerHTML = '<i class="haut"></i><i class="droite"></i><i class="bas"></i><i class="gauche"></i>';
+      document.body.appendChild(l);
     }
+    l.classList.remove('allume'); void l.offsetWidth; l.classList.add('allume');
+    if (mouvementReduit) return;
+    // l'ecran « respire » comme quand on appelle un assistant vocal, et une grande orbe jaillit du bouton
+    document.body.classList.remove('ia-appel'); void document.body.offsetWidth; document.body.classList.add('ia-appel');
+    setTimeout(() => document.body.classList.remove('ia-appel'), 900);
+    const o = $('#assistant-ouvrir'), r = o.getBoundingClientRect();
+    const g = document.createElement('img'); g.src = 'images-site/orbe-ia-grande.webp'; g.alt = ''; g.className = 'orbe-jaillit';
+    g.style.left = `${r.left + r.width / 2}px`; g.style.top = `${r.top + r.height / 2}px`;
+    document.body.appendChild(g); setTimeout(() => g.remove(), 1100);
   }
   function ouvrirAssistant() { const p = $('#assistant'); if (p && p.hidden) $('#assistant-ouvrir').click(); }
   function installerAssistant() {
     document.body.insertAdjacentHTML('beforeend', `
       <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant IA">
-        <span class="onde"></span><span class="onde"></span><span class="coeur"></span><span class="etiquette-orbe">Demander à l’IA</span></button>
+        <span class="orbe-halo" aria-hidden="true"></span><img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="128" height="128"><span class="etiquette-orbe">Demander à l’IA</span></button>
       <section class="assistant verre lentille" id="assistant" hidden aria-label="Assistant Radar Futur">
-        <div class="assistant-tete"><span class="mini-orbe" aria-hidden="true"></span><div><strong>Assistant Radar Futur</strong><small>${assistantURL ? 'IA gratuite, répond à partir des articles du site' : 'Recherche dans les articles du site'}</small></div>
+        <div class="assistant-tete"><span class="mini-orbe"><img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="34" height="34"></span><div><strong>Assistant Radar Futur</strong><small>${assistantURL ? 'IA gratuite, répond à partir des articles du site' : 'Recherche dans les articles du site'}</small></div>
           <button class="fermer" id="assistant-fermer" type="button" aria-label="Fermer l’assistant">✕</button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
           <div class="bulle ia"><p>Bonjour ! Je connais tous les articles du radar. Posez-moi une question ou demandez-moi de retrouver un sujet.</p>
-          <div class="suggestions"><button type="button">Quoi de neuf en IA ?</button><button type="button">Les dernières nouvelles de l’espace</button><button type="button">Des robots humanoïdes ?</button></div></div>
+          <div class="suggestions"><button type="button">Quoi de neuf en IA ?</button><button type="button">Les nouveaux smartphones</button><button type="button">Des robots humanoïdes ?</button></div></div>
         </div>
         <form class="assistant-saisie" id="assistant-form"><label class="cache" for="assistant-question">Votre question</label>
           <textarea id="assistant-question" placeholder="Votre question…" maxlength="500"></textarea>
           <button class="bouton plein" type="submit">Envoyer</button></form>
       </section>`);
     const panneau = $('#assistant'), ouvrir = $('#assistant-ouvrir');
-    const basculer = vis => { panneau.hidden = !vis; ouvrir.setAttribute('aria-expanded', String(vis)); if (vis) $('#assistant-question').focus(); };
+    const basculer = vis => { panneau.hidden = !vis; ouvrir.setAttribute('aria-expanded', String(vis)); if (vis) { lueurIA(); $('#assistant-question').focus(); } };
     ouvrir.onclick = () => basculer(panneau.hidden);
     $('#assistant-fermer').onclick = () => basculer(false);
     $('#assistant-messages').addEventListener('click', e => { const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent); });
@@ -909,12 +981,35 @@
     if (!garderDefilement) window.scrollTo(0, 0);
     if ('speechSynthesis' in window && page !== 'article') speechSynthesis.cancel();
     document.body.classList.toggle('page-article', page === 'article');
+    const actifBarre = page === 'test' ? 'tests' : page === 'comparatif' ? 'comparatifs' : (['tests', 'comparatifs', 'favoris'].includes(page) ? page : (!page ? '' : null));
+    document.querySelectorAll('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === actifBarre));
     animer();
   }
 
   /* ---------- Demarrage ---------- */
   async function charger(f, defaut) {
     try { const r = await fetch(`data/${f}?v=${Date.now() / 6e4 | 0}`); return r.ok ? await r.json() : defaut; } catch { return defaut; }
+  }
+
+  /* ---------- Ecran de demarrage anime ---------- */
+  const debutDemarrage = performance.now();
+  function finirDemarrage() {
+    const d = $('#demarrage'); if (!d || racine.classList.contains('sans-demarrage')) { d?.remove(); return; }
+    const attente = Math.max(0, (racine.classList.contains('mode-app') ? 1500 : 1100) - (performance.now() - debutDemarrage));
+    setTimeout(() => { d.classList.add('fini'); setTimeout(() => d.remove(), 900); }, attente);
+  }
+  setTimeout(() => { const d = $('#demarrage'); if (d && !d.classList.contains('fini')) { d.classList.add('fini'); setTimeout(() => d.remove(), 900); } }, 5000);   // jamais bloque
+
+  /* ---------- Hors ligne : les articles deja recus restent lisibles sans connexion ---------- */
+  function preparerHorsLigne() {
+    const bandeau = () => document.body.classList.toggle('hors-ligne', !navigator.onLine);
+    window.addEventListener('online', bandeau); window.addEventListener('offline', bandeau); bandeau();
+    if (!('serviceWorker' in navigator) || !navigator.onLine) return;
+    // en tache de fond : on met en memoire les illustrations des articles les plus recents
+    const lancer = () => etat.articles.slice(0, 40).map(a => a.image?.url).filter(Boolean).forEach((u, i) => setTimeout(() => fetch(u, { mode: /^https?:/.test(u) ? 'no-cors' : 'same-origin' }).catch(() => {}), i * 250));
+    ('requestIdleCallback' in window ? requestIdleCallback : f => setTimeout(f, 3000))(lancer);
+    // mise a jour en arriere-plan (Android, application installee) : les nouveaux articles arrivent meme sans ouvrir l'appli
+    navigator.serviceWorker.ready.then(reg => reg.periodicSync?.register('articles', { minInterval: 4 * 3600e3 })).catch(() => {});
   }
 
   async function demarrer() {
@@ -933,7 +1028,40 @@
     installerAssistant();
     window.addEventListener('hashchange', () => { etat.affiches = PAR_PAGE; router(false); });
     router(false);
+    finirDemarrage();
+    preparerHorsLigne();
   }
+
+  /* ---------- Application installable (PWA) ---------- */
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  racine.classList.toggle('mode-app', standalone);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  const bandeau = $('#installer'), boutonReglageInstaller = $('#reglages-installer');
+  let invitation = null;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  const montrerInstaller = () => {
+    if (standalone) return;
+    if (boutonReglageInstaller) boutonReglageInstaller.hidden = false;
+    if (memoire.lire('installer-refuse', 0) > Date.now() - 14 * 864e5) return;   // pas plus d'une proposition tous les 15 jours
+    if (ios) $('#installer-texte').textContent = 'Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».';
+    bandeau.hidden = false;
+  };
+  const installer = async () => {
+    if (invitation) { invitation.prompt(); const r = await invitation.userChoice; invitation = null; bandeau.hidden = true; if (r.outcome !== 'accepted') memoire.ecrire('installer-refuse', Date.now()); }
+    else if (ios) alert('Sur iPhone ou iPad : touchez le bouton Partager de Safari (carré avec une flèche), puis « Sur l’écran d’accueil ».');
+    else alert('Ouvrez le menu de votre navigateur puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».');
+  };
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); invitation = e; setTimeout(montrerInstaller, 8000); });
+  if (ios && !standalone) setTimeout(montrerInstaller, 12000);
+  $('#installer-oui')?.addEventListener('click', installer);
+  boutonReglageInstaller?.addEventListener('click', installer);
+  $('#installer-non')?.addEventListener('click', () => { bandeau.hidden = true; memoire.ecrire('installer-refuse', Date.now()); });
+  window.addEventListener('appinstalled', () => { bandeau.hidden = true; if (boutonReglageInstaller) boutonReglageInstaller.hidden = true; });
+  // Bouton « Chercher » de la barre du bas : remonte et ouvre la recherche
+  $('#barre-recherche')?.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('#champ-recherche').focus(), 250); });
+  // La barre du bas se range quand on descend dans la page et revient quand on remonte (comme sur iPhone)
+  let dernierY = scrollY;
+  window.addEventListener('scroll', () => { const y = scrollY; document.body.classList.toggle('barre-rangee', y > dernierY + 4 && y > 200); if (y < dernierY - 4) document.body.classList.remove('barre-rangee'); dernierY = y; }, { passive: true });
 
   $('#form-recherche').addEventListener('submit', e => {
     e.preventDefault();

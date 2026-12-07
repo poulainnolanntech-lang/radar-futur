@@ -602,3 +602,164 @@ body:not(.page-article) .progression { display: none; }
 .note-bloc { display: grid; justify-items: center; gap: 6px; text-align: center; }
 .note-bloc small { color: var(--texte-doux); font-size: .78rem; line-height: 1.3; }
 .note-bloc .note-ia { color: #c9c3ff; }
+
+/* ================= Application (telephone et version installee) ================= */
+.barre-app { display: none; }
+@media (max-width: 720px) {
+  /* barre d'onglets flottante en verre, en bas de l'ecran, comme sur iPhone */
+  .barre-app { position: fixed; z-index: 44; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(440px, calc(100vw - 20px));
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; border-radius: 999px; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1), opacity .3s; }
+  body.barre-rangee .barre-app { transform: translate(-50%, calc(100% + 30px)); opacity: 0; }
+  .barre-app a, .barre-app button { display: grid; justify-items: center; gap: 2px; padding: 7px 2px 5px; border: 0; border-radius: 999px; background: none; color: var(--texte-doux);
+    font: 600 .66rem var(--police); text-decoration: none; cursor: pointer; transition: color .25s, background .3s; -webkit-tap-highlight-color: transparent; }
+  .barre-app svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .barre-app [aria-current] { color: #fff; background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .35); }
+  .barre-app [aria-current] svg { stroke: #fff; filter: drop-shadow(0 0 6px rgba(139, 92, 255, .8)); }
+  .barre-app a:active, .barre-app button:active { transform: scale(.92); }
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .orbe { bottom: calc(86px + env(safe-area-inset-bottom)); width: 56px; height: 56px; }
+  body.barre-rangee .orbe { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .assistant { bottom: calc(150px + env(safe-area-inset-bottom)); right: 10px; height: min(600px, calc(100vh - 200px)); }
+  /* les onglets du haut deviennent les rubriques seulement : Tests, Comparatifs et Favoris sont en bas */
+  .puces .nav-dossier, .puces .nav-separateur, .puces a[href="#/favoris"] { display: none; }
+}
+
+/* Version installee : pas de pied de page web, haut d'ecran adapte a l'encoche */
+html.mode-app .entete { top: calc(8px + env(safe-area-inset-top)); margin-top: calc(8px + env(safe-area-inset-top)); }
+html.mode-app .pied-ligne a[href="admin.html"] { display: none; }
+
+/* Bandeau « Installer l'application » */
+.installer { position: fixed; z-index: 51; left: 10px; right: 10px; margin: 0 auto; bottom: calc(150px + env(safe-area-inset-bottom)); max-width: 520px;
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 22px; background: rgba(16, 16, 38, .92);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .7), inset 0 0 0 .5px rgba(255, 255, 255, .3); animation: apparait-reglages .4s cubic-bezier(.2, .9, .3, 1.2); }
+.installer[hidden] { display: none; }
+.installer img { border-radius: 12px; flex-shrink: 0; }
+.installer div { flex: 1; display: grid; min-width: 0; }
+.installer small { color: var(--texte-doux); font-size: .8rem; line-height: 1.3; }
+.installer .bouton { height: 38px; padding: 0 16px; flex-shrink: 0; }
+.installer-fermer { border: 0; background: none; color: var(--texte-doux); font-size: 1.4rem; cursor: pointer; padding: 0 4px; }
+@media (min-width: 721px) { .installer { bottom: 24px; left: 24px; right: auto; width: 460px; margin: 0; } }
+button.reglages-lien { width: 100%; border: 0; color: var(--texte); font: 700 1rem var(--police); text-align: left; cursor: pointer; }
+
+/* ================= Assistant IA : sphere fluide et lueur des bords de l'ecran ================= */
+.orbe .coeur, .orbe .onde { display: none; }
+.sphere { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; isolation: isolate;
+  background: radial-gradient(circle at 50% 55%, #1a1240, #07061a 72%);
+  box-shadow: 0 10px 30px -6px rgba(139, 92, 255, .65), 0 0 0 .5px rgba(255, 255, 255, .45) inset, 0 0 24px rgba(62, 230, 255, .25); }
+.sphere i { position: absolute; border-radius: 50%; filter: blur(7px); mix-blend-mode: screen; }
+.sphere .b1 { width: 70%; height: 70%; left: 2%; top: 8%; background: radial-gradient(circle, #ff4fd8 0%, rgba(255, 79, 216, 0) 70%); animation: flotte1 6s ease-in-out infinite; }
+.sphere .b2 { width: 72%; height: 72%; right: 0; top: 20%; background: radial-gradient(circle, #3ee6ff 0%, rgba(62, 230, 255, 0) 70%); animation: flotte2 7.5s ease-in-out infinite; }
+.sphere .b3 { width: 66%; height: 66%; left: 18%; bottom: -4%; background: radial-gradient(circle, #ff9a3c 0%, rgba(255, 154, 60, 0) 70%); animation: flotte3 8.5s ease-in-out infinite; }
+.sphere .reflet { inset: 0; filter: none; mix-blend-mode: normal; border-radius: 50%;
+  background: radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 45%), radial-gradient(60% 40% at 50% 105%, rgba(255, 255, 255, .25), transparent 70%); }
+@keyframes flotte1 { 50% { transform: translate(28%, 18%) scale(1.15); } }
+@keyframes flotte2 { 50% { transform: translate(-30%, -8%) scale(.9); } }
+@keyframes flotte3 { 50% { transform: translate(10%, -30%) scale(1.2); } }
+.orbe { transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
+.orbe:hover { transform: scale(1.08); }
+.orbe:active { transform: scale(.94); }
+.orbe:hover .sphere i, body.ia-reflechit .sphere i { animation-duration: 2.2s, 2.2s; }
+.orbe[aria-expanded="true"] .sphere { box-shadow: 0 0 0 3px rgba(255, 255, 255, .25), 0 10px 40px -4px rgba(255, 79, 216, .7), 0 0 40px rgba(62, 230, 255, .45); }
+.mini-orbe { position: relative; width: 34px; height: 34px; border-radius: 50%; background: none; box-shadow: none; animation: none; }
+.mini-orbe .sphere i { filter: blur(4px); }
+
+#lueur-ia { position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0;
+  padding: 7px; border-radius: 0; background: conic-gradient(from var(--angle-lueur, 0deg), #ff4fd8, #ff9a3c, #ffd23c, #3ee6ff, #8b5cff, #ff4fd8);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: blur(10px); }
+#lueur-ia.allume { animation: lueur 1.9s cubic-bezier(.3, .7, .3, 1) forwards, tourne-lueur 1.9s linear; }
+body.ia-reflechit #lueur-ia { opacity: .55; animation: tourne-lueur 2.4s linear infinite; }
+@property --angle-lueur { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes tourne-lueur { to { --angle-lueur: 360deg; } }
+@keyframes lueur { 0% { opacity: 0; padding: 0; } 25% { opacity: 1; padding: 14px; } 100% { opacity: 0; padding: 6px; } }
+@media (prefers-reduced-motion: reduce) { #lueur-ia { display: none; } .sphere i { animation: none !important; } }
+html[data-effets="reduits"] #lueur-ia { display: none; }
+
+/* ================= Verre liquide unifie : partout le meme verre que la barre du bas ================= */
+.verre.lentille { background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .025) 55%, rgba(255, 255, 255, .06)) !important; }
+.verre.lentille::before { display: none; }
+.lentille { box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .42), inset 0 1px 1px rgba(255, 255, 255, .4), inset 0 -1px 1px rgba(255, 255, 255, .1), 0 10px 30px -12px rgba(0, 0, 0, .6); }
+/* grands panneaux : un peu plus teintes pour rester lisibles au-dessus du texte */
+.assistant.lentille, .mega.lentille { background: linear-gradient(180deg, rgba(40, 36, 90, .55), rgba(10, 10, 30, .72)) !important; }
+.entete.lentille { background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03)) !important; }
+.barre-app:active, .fil-direct:active { animation: gelee .5s cubic-bezier(.3, 1.6, .5, 1); }
+.lentille-claire:active { animation: none; }
+
+/* ================= Identite visuelle (images de la marque) ================= */
+.logo-img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .4), 0 4px 14px -4px rgba(139, 92, 255, .8); }
+/* lueur coloree derriere l'accroche, aux couleurs de l'orbe */
+.hero { isolation: isolate; }
+.hero::before { content: ""; position: absolute; z-index: -1; left: -10%; top: -30%; width: 70%; aspect-ratio: 1; pointer-events: none;
+  background: url("../images-site/orbe-ia-grande.webp") center / contain no-repeat; filter: blur(90px) saturate(1.4); opacity: .35; animation: tourne 60s linear infinite; }
+.hero h1 { background: linear-gradient(100deg, #fff 25%, #ffb8f2 48%, #ffc27a 62%, #8ff0ff 82%); -webkit-background-clip: text; background-clip: text; }
+
+/* ================= Orbe de l'assistant (image animee : liquide qui ondule) ================= */
+.orbe .sphere, .orbe .coeur, .orbe .onde { display: none; }
+.orbe-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: url(#tourbillon) drop-shadow(0 6px 18px rgba(139, 92, 255, .55));
+  animation: orbe-tourne 14s linear infinite, orbe-respire 4.5s ease-in-out infinite; }
+.orbe-halo { position: absolute; inset: -14%; border-radius: 50%; background: conic-gradient(from 0deg, #ff4fd8, #ff9a3c, #3ee6ff, #8b5cff, #ff4fd8); filter: blur(16px); opacity: .45; animation: orbe-tourne 6s linear infinite reverse; }
+@keyframes orbe-tourne { to { rotate: 360deg; } }
+@keyframes orbe-respire { 50% { scale: 1.05; } }
+.orbe:hover .orbe-img, body.ia-reflechit .orbe-img, .orbe[aria-expanded="true"] .orbe-img { filter: url(#tourbillon-fort) drop-shadow(0 6px 22px rgba(255, 79, 216, .6)); animation-duration: 5s, 1.6s; }
+.orbe:hover .orbe-halo, body.ia-reflechit .orbe-halo { opacity: .8; animation-duration: 2s; }
+.orbe:active { transform: scale(.88); }
+.mini-orbe { position: relative; overflow: visible; }
+.mini-orbe .orbe-img { filter: url(#tourbillon); animation: orbe-tourne 10s linear infinite; }
+body.ia-reflechit .mini-orbe .orbe-img { filter: url(#tourbillon-fort); animation-duration: 2.5s; }
+
+/* ================= Appel de l'IA (facon assistant vocal) ================= */
+/* 1. les bords de l'ecran s'illuminent */
+#lueur-ia { position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0; padding: 0; background: none; filter: none; -webkit-mask: none; mask: none; }
+#lueur-ia i { position: absolute; display: block; background: linear-gradient(90deg, #ff4fd8, #ff9a3c, #ffd23c, #3ee6ff, #8b5cff, #ff4fd8); background-size: 300% 100%; filter: blur(8px); animation: lueur-coule 2.4s linear infinite; }
+#lueur-ia .haut { left: 0; right: 0; top: -6px; height: 16px; }
+#lueur-ia .bas { left: 0; right: 0; bottom: -6px; height: 16px; animation-direction: reverse; }
+#lueur-ia .gauche, #lueur-ia .droite { top: 0; bottom: 0; width: 16px; background: linear-gradient(180deg, #ff4fd8, #ff9a3c, #ffd23c, #3ee6ff, #8b5cff, #ff4fd8); background-size: 100% 300%; animation-name: lueur-coule-v; }
+#lueur-ia .gauche { left: -6px; animation-direction: reverse; }
+#lueur-ia .droite { right: -6px; }
+#lueur-ia.allume { animation: lueur-apparait 1.8s cubic-bezier(.3, .7, .3, 1) forwards; }
+body.ia-reflechit #lueur-ia { animation: none; opacity: .75; }
+@keyframes lueur-coule { to { background-position: 300% 0; } }
+@keyframes lueur-coule-v { to { background-position: 0 300%; } }
+@keyframes lueur-apparait { 0% { opacity: 0; } 18% { opacity: 1; } 70% { opacity: .8; } 100% { opacity: 0; } }
+/* 2. l'ecran se comprime puis rebondit, comme si on le pressait */
+body.ia-appel #contenu, body.ia-appel .entete, body.ia-appel .puces, body.ia-appel .fil-direct { animation: ecran-presse .85s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes ecran-presse { 20% { scale: .975; filter: brightness(.85) saturate(1.2); } 55% { scale: 1.006; } }
+/* 3. une grande orbe jaillit du bouton */
+.orbe-jaillit { position: fixed; z-index: 69; width: 70px; height: 70px; translate: -50% -50%; pointer-events: none; filter: url(#tourbillon-fort) drop-shadow(0 0 30px rgba(255, 79, 216, .8));
+  animation: orbe-jaillit 1.05s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes orbe-jaillit { 0% { scale: .6; opacity: 0; rotate: 0deg; } 25% { opacity: 1; } 55% { scale: 3.2; opacity: .9; rotate: 120deg; } 100% { scale: 4.5; opacity: 0; rotate: 200deg; } }
+@media (prefers-reduced-motion: reduce) { .orbe-img, .orbe-halo, .mini-orbe .orbe-img { animation: none; filter: none; } .orbe-jaillit { display: none; } }
+html[data-effets="reduits"] .orbe-img, html[data-effets="reduits"] .orbe-halo { animation: none; filter: none; }
+
+/* ================= Ecran de demarrage ================= */
+.demarrage { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center;
+  background: radial-gradient(120% 80% at 50% 40%, #1d1352, #04050d 70%); transition: opacity .8s ease, visibility .8s; }
+html.sans-demarrage .demarrage { display: none; }
+.demarrage-lueur { position: absolute; inset: 0; background: conic-gradient(from 0deg at 50% 42%, rgba(255, 79, 216, .25), rgba(62, 230, 255, .22), rgba(255, 154, 60, .2), rgba(139, 92, 255, .25), rgba(255, 79, 216, .25)); filter: blur(60px); animation: orbe-tourne 6s linear infinite; }
+.demarrage-orbe { position: relative; width: min(46vw, 240px); height: auto; filter: url(#tourbillon-fort) drop-shadow(0 0 40px rgba(139, 92, 255, .8));
+  animation: demarrage-orbe 1.2s cubic-bezier(.2, .9, .3, 1.2) both, orbe-tourne 10s linear infinite; }
+.demarrage-titre { position: relative; margin-top: 18px; font: 800 clamp(2rem, 8vw, 3rem)/1 var(--titre); letter-spacing: -.03em;
+  background: linear-gradient(100deg, #fff 20%, #ffb8f2, #8ff0ff, #fff 80%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: demarrage-texte .9s .35s cubic-bezier(.2, .9, .3, 1) both, brille 2.2s 1s linear infinite; }
+.demarrage-sous { position: relative; color: var(--texte-doux); font-size: .95rem; animation: demarrage-texte .9s .55s cubic-bezier(.2, .9, .3, 1) both; }
+.demarrage-barre { position: relative; width: 120px; height: 3px; margin-top: 18px; border-radius: 3px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.demarrage-barre i { position: absolute; inset: 0; width: 40%; border-radius: 3px; background: linear-gradient(90deg, #ff4fd8, #3ee6ff); animation: barre-charge 1s ease-in-out infinite; }
+.demarrage.fini { opacity: 0; visibility: hidden; }
+.demarrage.fini .demarrage-orbe { animation: demarrage-sortie .8s cubic-bezier(.5, 0, .3, 1) forwards; }
+@keyframes demarrage-orbe { from { scale: .3; opacity: 0; rotate: -90deg; } }
+@keyframes demarrage-texte { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
+@keyframes demarrage-sortie { to { scale: 6; opacity: 0; } }
+@keyframes brille { to { background-position: -200% 0; } }
+@keyframes barre-charge { 0% { translate: -100% 0; } 100% { translate: 260% 0; } }
+@media (prefers-reduced-motion: reduce) { .demarrage { display: none; } }
+
+/* ================= Hors ligne ================= */
+body.hors-ligne::after { content: "Hors connexion · articles enregistrés"; position: fixed; z-index: 60; top: calc(8px + env(safe-area-inset-top)); left: 50%; translate: -50% 0;
+  padding: 6px 14px; border-radius: 999px; font: 700 .78rem var(--police); color: #1a1300; background: linear-gradient(120deg, #ffe27a, #ffb84d); box-shadow: 0 6px 20px -6px rgba(0, 0, 0, .6); }
+
+/* Correctif : la classe « lentille » ne doit jamais changer la position des elements fixes, colles ou absolus */
+.entete.lentille { position: sticky; }
+.assistant.lentille, .mega.lentille { position: fixed; }
+.radar-agrandir.lentille, .puces .loupe.lentille { position: absolute; }
+@media (max-width: 720px) { .barre-app.lentille { position: fixed; } }
+@media (hover: none) { .orbe .etiquette-orbe { display: none; } }

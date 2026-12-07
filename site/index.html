@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Radar Futur</title>
   <meta name="description" content="Radar Futur repère chaque jour les innovations en intelligence artificielle, robotique, informatique, espace et technologies émergentes, et les explique simplement.">
   <meta name="theme-color" content="#04050d">
@@ -14,21 +14,42 @@
   <meta property="og:description" content="L'actualité high-tech du monde entier, traduite et expliquée en français par l'IA : intelligence artificielle, robots, espace, puces, voitures du futur.">
   <meta property="og:url" content="https://poulainnolanntech-lang.github.io/radar-futur/">
   <meta property="og:locale" content="fr_FR">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://poulainnolanntech-lang.github.io/radar-futur/images-site/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://poulainnolanntech-lang.github.io/radar-futur/images-site/partage.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Radar Futur","url":"https://poulainnolanntech-lang.github.io/radar-futur/","inLanguage":"fr","description":"Actualité high-tech traduite et expliquée en français."}</script>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/favicon-64.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Radar Futur">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <script>try { const r = document.documentElement; r.dataset.taille = JSON.parse(localStorage.getItem('rf-taille')) || 'normal'; r.dataset.effets = JSON.parse(localStorage.getItem('rf-effets')) || 'complets'; if (JSON.parse(localStorage.getItem('rf-transparence')) === 'reduite') r.dataset.reducedTransparency = 'true'; } catch (e) {}</script>
+  <script>try { const r = document.documentElement; const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; if (!app && sessionStorage.getItem('rf-vu')) r.classList.add('sans-demarrage'); sessionStorage.setItem('rf-vu', '1'); r.dataset.taille = JSON.parse(localStorage.getItem('rf-taille')) || 'normal'; r.dataset.effets = JSON.parse(localStorage.getItem('rf-effets')) || 'complets'; if (JSON.parse(localStorage.getItem('rf-transparence')) === 'reduite') r.dataset.reducedTransparency = 'true'; } catch (e) {}</script>
 </head>
 <body>
+  <div class="demarrage" id="demarrage" aria-hidden="true">
+    <div class="demarrage-lueur"></div>
+    <img class="demarrage-orbe" src="images-site/orbe-ia-grande.webp" alt="" width="240" height="240">
+    <div class="demarrage-titre">Radar Futur</div>
+    <div class="demarrage-sous">L’actualité high-tech expliquée par l’IA</div>
+    <div class="demarrage-barre"><i></i></div>
+  </div>
+  <svg class="filtres-svg" aria-hidden="true" width="0" height="0"><defs>
+    <filter id="tourbillon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="4" result="bruit"><animate attributeName="baseFrequency" dur="9s" values="0.009;0.017;0.009" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="bruit" scale="16" xChannelSelector="R" yChannelSelector="B"/></filter>
+    <filter id="tourbillon-fort" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="9" result="bruit"><animate attributeName="baseFrequency" dur="3s" values="0.010;0.024;0.010" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="bruit" scale="34" xChannelSelector="R" yChannelSelector="B"/></filter>
+  </defs></svg>
   <div class="fond-anime" aria-hidden="true"><div class="aurore a1"></div><div class="aurore a2"></div><div class="aurore a3"></div><div class="aurore a4"></div><div class="etoiles"></div><div class="curseur"></div></div>
   <a class="cache" href="#contenu">Aller au contenu</a>
   <header class="entete verre lentille">
     <a class="logo" href="#/" aria-label="Radar Futur, accueil">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="logo-arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee6ff"/><stop offset=".5" stop-color="#8b5cff"/><stop offset="1" stop-color="#ff4fd8"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="none" stroke="url(#logo-arc)" stroke-width="2"/><circle cx="16" cy="16" r="8" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/><g class="balai"><path d="M16 16 L27 8" stroke="url(#logo-arc)" stroke-width="2.5" stroke-linecap="round"/></g><circle cx="22" cy="20" r="2.4" fill="#ff4fd8"/></svg>
+      <img class="logo-img" src="icones/favicon-64.png" width="32" height="32" alt="">
       <span class="texte-logo">Radar Futur</span>
     </a>
     <button class="bouton-explorer lentille lentille-claire" id="bouton-explorer" type="button" aria-expanded="false" aria-controls="mega">
@@ -49,15 +70,30 @@
     <div class="reglage"><span>Effets visuels</span><div class="choix" data-reglage="effets"><button type="button" data-valeur="complets">Complets</button><button type="button" data-valeur="reduits">Sobres</button></div></div>
     <div class="reglage"><span>Transparence</span><div class="choix" data-reglage="transparence"><button type="button" data-valeur="normale">Verre</button><button type="button" data-valeur="reduite">Opaque</button></div></div>
     <a class="reglages-lien" href="#/favoris">♥ Mes favoris</a>
+    <button type="button" class="reglages-lien" id="reglages-installer" hidden>📲 Installer l’application</button>
   </div>
   <div class="progression" id="progression" aria-hidden="true"></div>
   <nav class="mega verre lentille" id="mega" hidden aria-label="Toutes les rubriques"></nav>
-  <div class="fil-direct verre" id="fil-direct" hidden></div>
+  <div class="fil-direct verre lentille" id="fil-direct" hidden></div>
   <nav class="puces conteneur" id="nav" aria-label="Rubriques"></nav>
 
   <main id="contenu" class="conteneur" tabindex="-1">
     <div class="vide" style="margin-top:32px"><strong>Chargement…</strong>Les dernières actualités arrivent.</div>
   </main>
+
+  <nav class="barre-app lentille" id="barre-app" aria-label="Navigation principale">
+    <a href="#/" data-page=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>À la une</span></a>
+    <a href="#/tests" data-page="tests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Tests</span></a>
+    <a href="#/comparatifs" data-page="comparatifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg><span>Comparer</span></a>
+    <a href="#/favoris" data-page="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.4 5c2 0 3.2 1.1 3.9 2.2h3.4C14.4 6.1 15.6 5 17.6 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/></svg><span>Favoris</span></a>
+    <button type="button" id="barre-recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Chercher</span></button>
+  </nav>
+  <div class="installer verre" id="installer" hidden>
+    <img src="icones/icone-192.png" alt="" width="44" height="44">
+    <div><strong>Installer l’application</strong><small id="installer-texte">Radar Futur sur votre écran d’accueil, même sans connexion.</small></div>
+    <button type="button" class="bouton plein" id="installer-oui">Installer</button>
+    <button type="button" class="installer-fermer" id="installer-non" aria-label="Plus tard">×</button>
+  </div>
 
   <footer class="pied">
     <div class="conteneur pied-ligne">
