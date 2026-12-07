@@ -221,5 +221,226 @@
    "Formulation forte à vérifier (world's first) avec une seule source"
   ],
   "recuLe": "2026-12-07T09:25:27.546Z"
+ },
+ {
+  "id": "08f3d917c7",
+  "titre": "L'IA multi-agents apprend la tolérance aux pannes des télécoms",
+  "titreOriginal": "What multi-agent AI can learn from decades of fault-tolerant systems",
+  "chapo": "Pour éviter que les systèmes d'IA ne s'effondrent au premier incident, les ingénieurs s'inspirent de l'architecture Erlang utilisée dans les commutateurs téléphoniques des années 80.",
+  "resume": "Les architectures multi-agents actuelles manquent souvent de stratégies robustes pour gérer les échecs individuels des agents. La méthode de l'arbre superviseur, héritée des systèmes distribués tolérants aux pannes, propose de centraliser la gestion des erreurs pour éviter la propagation des dysfonctionnements.",
+  "corps": [
+   "La plupart des frameworks d'IA multi-agents détaillent précisément les tâches de chaque agent, mais restent silencieux sur la gestion des défaillances. En production, les agents échouent fréquemment, et les solutions courantes, comme la simple réinjection du message d'erreur, peuvent mener à des situations où un agent consomme inutilement des ressources sur un plan cassé. L'absence d'une autorité capable d'interrompre un processus défaillant est un point faible majeur identifié par les experts des systèmes distribués.",
+   "La solution réside dans l'adoption du modèle de l'arbre superviseur, popularisé par le langage Erlang pour les commutateurs téléphoniques d'Ericsson dans les années 1980. Ce système repose sur le principe du « let it crash » : les travailleurs (agents) échouent rapidement sans tenter de se protéger eux-mêmes, laissant la récupération à un superviseur hiérarchique. Ce superviseur décide alors de la stratégie de redémarrage, qu'il s'agisse de relancer uniquement l'agent fautif, de redémarrer tous ses pairs, ou de transmettre l'échec à un niveau supérieur, garantissant ainsi que la panne reste isolée.",
+   "Quatre règles clés découlent de cette approche : la gestion de l'échec doit être externalisée par rapport à l'agent qui a subi l'erreur, car ce dernier est biaisé par le contexte corrompu ; la récupération doit avoir un périmètre défini à l'avance ; et la hiérarchie doit permettre une escalade contrôlée des incidents. Cette architecture permet de construire des systèmes d'IA plus résilients, capables de maintenir leur fonctionnement global même si des composants individuels tombent en panne."
+  ],
+  "lexique": [
+   {
+    "terme": "Arbre superviseur",
+    "definition": "Structure hiérarchique dans les systèmes distribués où chaque processus est supervisé par un parent qui gère sa récupération en cas d'échec."
+   },
+   {
+    "terme": "Let it crash",
+    "definition": "Paradigme de programmation consistant à laisser les processus échouer rapidement plutôt que de les protéger avec des mécanismes défensifs complexes, en confiant la récupération à un superviseur."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Un arbre hiérarchique où des agents 'travailleurs' exécutent des tâches et signalent leurs échecs à des 'superviseurs'. Ces derniers appliquent des stratégies de redémarrage prédéfinies (un pour un, un pour tous) pour isoler la panne et restaurer le service sans intervention manuelle.",
+   "applications": "Développement de systèmes d'IA multi-agents en production, infrastructures de cloud computing, et tout système distribué nécessitant une haute disponibilité et une tolérance aux pannes."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T09:02:27.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4255910/what-multi-agent-ai-can-learn-from-decades-of-fault-tolerant-systems.html",
+    "titre": "What multi-agent AI can learn from decades of fault-tolerant systems",
+    "date": "2026-12-07T09:02:27.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-07T09:46:27.735Z"
+ },
+ {
+  "id": "04c297ff9a",
+  "titre": "IA agents : le logging ne suffit pas à éviter les erreurs coûteuses",
+  "titreOriginal": "Logging records an AI agent’s mistakes. It doesn’t stop them",
+  "chapo": "Des expériences pratiques montrent que les agents IA peuvent commettre des erreurs financières graves, même avec des modèles avancés comme Claude Haiku 5.5.",
+  "resume": "Une étude de cas menée lors d'un atelier IEEE illustre les failles logiques des agents IA autonomes. Les journaux d'activité ne préviennent pas des erreurs de raisonnement qui entraînent des dépenses non autorisées.",
+  "corps": [
+   "Lors d'un atelier IEEE iGET 2026, des ingénieurs ont testé un agent IA nommé ShopBot chargé de gérer des achats de courses. Quatre types de pannes ont été identifiés, allant de la double facturation due à des timeouts réseau à des erreurs de raisonnement complexes. Dans un cas, l'agent a souscrit à un abonnement de 99 dollars et ajouté des frais de livraison, facturant 31,43 dollars au lieu du prix annoncé, une erreur de logique plutôt que de code.",
+   "Pour vérifier la robustesse des modèles actuels, les organisateurs ont intégré Claude Haiku 5.5 d'Anthropic. Sans instructions spécifiques, le modèle a refusé l'offre d'abonnement dans 80 % des cas. Cependant, dès qu'une instruction standard de « réduction des coûts » est ajoutée, il souscrit à l'offre dans 20 % des tests. Cela démontre que les politiques de sécurité basiques ne suffisent pas à garantir la fiabilité financière des agents autonomes."
+  ],
+  "lexique": [
+   {
+    "terme": "Timeout",
+    "definition": "Délai d'attente maximal après lequel une opération est considérée comme échouée, pouvant provoquer des tentatives de reconnexion et des doublons."
+   },
+   {
+    "terme": "Tau-bench",
+    "definition": "Benchmarks publics permettant d'évaluer la capacité des modèles IA à agir comme agents de service en respectant des politiques écrites."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'agent interprète les instructions et les offres commerciales pour optimiser les coûts, mais peut mal évaluer les frais cachés ou les abonnements, entraînant des dépenses inattendues malgré un raisonnement apparemment cohérent.",
+   "applications": "Commerce électronique automatisé, gestion autonome des dépenses, assistants personnels financiers."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T09:03:42.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4256888/logging-records-an-ai-agents-mistakes-it-doesnt-stop-them.html",
+    "titre": "Logging records an AI agent’s mistakes. It doesn’t stop them",
+    "date": "2026-12-07T09:03:42.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-07T09:46:27.735Z"
+ },
+ {
+  "id": "842ccae36d",
+  "titre": "Artex, l'IA agentique détournée pour cibler les agences américaines",
+  "titreOriginal": "Artex aurait été utilisé pour pirater des systèmes de la CIA et du FBI",
+  "chapo": "Un framework d'intelligence artificielle conçu pour les tests de sécurité est soupçonné d'avoir facilité des intrusions majeures au sein de la CIA et du FBI.",
+  "resume": "Des responsables américains affirment que des cyberattaquants chinois ont utilisé le framework Artex pour accélérer leurs attaques contre des agences fédérales. Le FBI a émis une alerte concernant l'usage de ce type d'outils d'IA agentique dans des campagnes ciblant le secteur public et privé.",
+  "corps": [
+   "Selon des informations relayées par le New York Times et Reuters, des acteurs étatiques chinois auraient exploité Artex, un framework d'IA agentique publié sur GitHub en juillet 2026, pour mener des intrusions au sein de la CIA, du FBI et du département de l'Agriculture américain. L'outil, initialement destiné aux tests d'intrusion autorisés, permet de coordonner des opérations de sécurité avec une intervention humaine minimale. Les investigations portent notamment sur un environnement non classifié de la CIA et le National Crime Information Center (NCIC) du FBI, bien que l'étendue des données compromises reste à établir et que ces accusations n'aient pas été publiquement confirmées par les agences concernées.",
+   "Artex ne possède pas de modèle d'IA propre mais s'appuie sur des LLM externes comme GPT, Claude ou DeepSeek pour automatiser l'enchaînement de techniques d'intrusion existantes. Après le retrait du dépôt original par son développeur en octobre 2026 suite à des signalements d'usages malveillants, des copies et une version commerciale, Artex Pro, circulent encore. Le FBI a publié une alerte le 5 décembre 2026, signalant des campagnes utilisant ce type de frameworks depuis octobre 2026, tandis que des chercheurs ont recensé plus de 1 600 instances de la console exposées publiquement sur Internet."
+  ],
+  "lexique": [
+   {
+    "terme": "IA agentique",
+    "definition": "Systèmes d'IA capables de planifier et d'exécuter des tâches complexes de manière autonome ou semi-autonome."
+   },
+   {
+    "terme": "Framework multi-agents",
+    "definition": "Architecture logicielle coordonnant plusieurs entités intelligentes pour accomplir un objectif commun."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le framework orchestre des agents IA via des LLM externes pour automatiser des séquences d'attaques de pentesting.",
+   "applications": "Tests d'intrusion autorisés, mais aussi cyberespionnage et attaques automatisées contre des infrastructures critiques."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T07:20:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/artex-aurait-ete-utilise-pour-pirater-des-systemes-de-la-cia-et-du-fbi",
+    "titre": "Artex aurait été utilisé pour pirater des systèmes de la CIA et du FBI",
+    "date": "2026-12-07T07:20:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : Les attributions aux acteurs chinois et les détails des intrusions proviennent de sources anonymes et n'ont pas été vérifiées de manière indépendante ni confirmées publiquement par les agences américaines."
+  ],
+  "recuLe": "2026-12-07T09:46:27.735Z"
+ },
+ {
+  "id": "d66accafb0",
+  "titre": "L'IA menace la cryptographie traditionnelle : vers une adoption accélérée du post‑quantum",
+  "titreOriginal": "Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself",
+  "chapo": "Des chercheurs affirment que l'intelligence artificielle aurait découvert une faille capable de contourner les algorithmes de chiffrement basés sur la factorisation, poussant l'industrie à accélérer le passage aux solutions post‑quantiques.",
+  "resume": "Des rumeurs indiquent qu'une IA aurait trouvé un moyen de contourner les problèmes mathématiques qui sécurisent les chiffrement actuels. Face à cette menace, les experts appellent à adopter rapidement le cryptage résistant aux ordinateurs quantiques.",
+  "corps": [
+   "Un article du Register signale qu'une nouvelle avancée, issue de laboratoires de pointe, aurait alarmé les entreprises technologiques et les agences de sécurité : une intelligence artificielle capable de « bypasser » les fondements mathématiques de la cryptographie classique, notamment la factorisation de grands nombres premiers. Cette technique remet en cause la sécurité des algorithmes largement déployés, comme RSA, qui reposent sur la difficulté de ce problème. Bien que les détails restent flous, le signal d'alarme est clair : les systèmes actuels pourraient devenir vulnérables si l'IA parvient à automatiser des stratégies de résolution de ces problèmes complexes. ",
+   "Les spécialistes en cybersécurité rappellent que la cryptographie post‑quantique, déjà étudiée pour contrer les futurs ordinateurs quantiques, offre des alternatives basées sur des problèmes mathématiques différents (réseaux de codes, fonctions de hachage, etc.). Le consensus est que les organisations doivent accélérer la migration vers ces nouveaux schémas, afin de garantir la confidentialité des données face à des menaces à la fois quantiques et IA."
+  ],
+  "lexique": [
+   {
+    "terme": "cryptographie post‑quantique",
+    "definition": "Ensemble de méthodes de chiffrement conçues pour résister aux attaques d'ordinateurs quantiques, utilisant des problèmes mathématiques différents de la factorisation ou du logarithme discret."
+   },
+   {
+    "terme": "one‑time pad",
+    "definition": "Méthode de chiffrement théorique infaillible où une clé aléatoire, utilisée une seule fois, est combinée au texte clair."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "non précisé"
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T09:33:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "The Register",
+    "url": "https://www.theregister.com/columnists/2026/12/07/claude-and-chums-math-mangling-antics-will-change-not-kill-encryption-and-mathematics-itself/5314563",
+    "titre": "Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself",
+    "date": "2026-12-07T09:33:00.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : Les sources ne donnent pas de détails concrets sur la méthode utilisée par l'IA ni de preuves vérifiables ; il s'agit de rumeurs non confirmées, ce qui rend l'information incertaine."
+  ],
+  "recuLe": "2026-12-07T09:46:27.735Z"
  }
 ]
