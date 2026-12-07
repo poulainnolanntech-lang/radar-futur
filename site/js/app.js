@@ -155,7 +155,7 @@
   }
 
   function pageAccueil(garderDefilement) {
-    document.title = 'Radar Futur — les technologies qui arrivent';
+    document.title = 'Radar Futur';
     if (!etat.articles.length) {
       main.innerHTML = `<section class="hero">
         <div class="revele"><h1>Le radar s’allume.</h1>
