@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: radar-futur
+  group: audit-sources       # file d attente separee : le robot ne peut pas annuler l audit
   cancel-in-progress: false
 
 jobs:
