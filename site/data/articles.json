@@ -1,5 +1,148 @@
 [
  {
+  "id": "6042e3e2be",
+  "titre": "Cloudflare accélère sa migration vers le chiffrement post‑quantique d’ici fin 2027",
+  "titreOriginal": "Post-quantique : Cloudflare avance sa migration complète à 2027",
+  "chapo": "Le géant du réseau annonce que tous ses services seront protégés contre les ordinateurs quantiques dès 2027, deux ans avant le délai initialement prévu.",
+  "resume": "Cloudflare prévoit de rendre l’ensemble de son infrastructure et de ses produits post‑quantiques d’ici fin 2027, au lieu de 2029. Cette avancée est motivée par les progrès de la recherche assistée par IA et les recommandations de la NSA, de la CISA et de l’ONCD. 73 % des connexions déjà chiffrées utilisent aujourd’hui des algorithmes post‑quantiques, mais avec des certificats classiques.",
+  "corps": [
+   "Le 3 décembre 2026, Cloudflare a annoncé un nouveau calendrier pour sa transition vers la cryptographie post‑quantique. Tous les produits et l’infrastructure interne seront sécurisés contre les futures menaces quantiques d’ici la fin de l’année 2027, contre 2029 initialement prévu. Cette décision s’appuie sur les avancées rapides de la recherche en IA, qui accélèrent la découverte d’algorithmes résistants aux ordinateurs quantiques, ainsi que sur une déclaration conjointe de la NSA, de la CISA et de l’Office of the National Cyber Director (ONCD).",
+   "Concrètement, 73 % des connexions provenant de navigateurs vers le réseau Cloudflare sont déjà chiffrées avec des algorithmes post‑quantiques, bien que l’authentification repose encore sur des certificats classiques. Le plan prévoit que fin 2026 les composants clés – dont l’autorité de certification interne – supporteront le post‑quantique, que le premier trimestre 2027 verra l’émission de certificats Merkle Tree Certificates (MTC) gratuits, et que le second trimestre 2027 les protocoles TLS, SSH et les jetons JWT seront compatibles post‑quantique.",
+   "Cette migration touche l’ensemble de la chaîne de services de Cloudflare : le chiffrement entre visiteurs et réseau, le tunnel Cloudflare Tunnel, la plateforme SASE Cloudflare One, ainsi que l’accès SSH via Access for Infrastructure. En parallèle, les fournisseurs critiques devront, d’ici fin 2027, protéger leurs données avec la même cryptographie, renforçant ainsi la sécurité de l’écosystème web mondial.",
+   "L’importance de ce virage réside dans la protection des données à long terme. Un trafic chiffré aujourd’hui peut être déchiffré plus tard si les algorithmes classiques sont cassés par un ordinateur quantique. En adoptant le post‑quantique dès maintenant, Cloudflare évite le risque de rétro‑décryptage et prépare le web à la prochaine génération de menaces. Cette initiative pourrait inciter d’autres acteurs du cloud à suivre le même cap, accélérant la normalisation du post‑quantique au niveau global.",
+   "Les prochains jalons incluent le lancement de l’autorité de certification post‑quantique début 2027 et la généralisation de l’authentification post‑quantique. Cloudflare mise sur la coopération avec les organismes de normalisation, les projets open‑source et les éditeurs tiers pour assurer une transition fluide. Le défi restant est de garantir l’interopérabilité avec les systèmes clients qui ne sont pas encore prêts, tout en maintenant les performances réseau attendues par les utilisateurs."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptographie post‑quantique",
+    "definition": "Ensemble d’algorithmes de chiffrement et de signature conçus pour résister aux attaques d’ordinateurs quantiques, contrairement aux algorithmes classiques comme RSA ou ECC."
+   },
+   {
+    "terme": "Merkle Tree Certificate (MTC)",
+    "definition": "Format de certificat basé sur des arbres de Merkle, permettant de signer de façon sécurisée de nombreux noms d’hôte avec une seule signature post‑quantique, facilitant le déploiement à grande échelle."
+   }
+  ],
+  "videos": [
+   "zV5MBhORFK0"
+  ],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cloudflare_Post-Quantum_Key_Agreement_on_Firefox_135.0_screenshot.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "lien": "https://commons.wikimedia.org/wiki/File:Cloudflare_Post-Quantum_Key_Agreement_on_Firefox_135.0_screenshot.webp",
+   "ia": false,
+   "credit": "Website and contents: Cloudflare Screenshot: VulcanSphere — Public domain, via Wikimedia Commons"
+  },
+  "details": {
+   "fonctionnement": "Le chiffrement post‑quantique repose sur des algorithmes (ex. lattice‑based, hash‑based) qui résistent aux attaques d’un ordinateur quantique. Cloudflare intègre ces algorithmes dans le protocole TLS et dans les certificats MTC, qui remplacent les signatures RSA ou ECC par des signatures basées sur des structures de type Merkle Tree, assurant ainsi l’intégrité et l’authenticité des sites web.",
+   "innovation": "Première grande plateforme de services web à proposer, dès 2027, une infrastructure entièrement post‑quantique, incluant le chiffrement des connexions, l’émission de certificats MTC gratuits et le support d’authentification post‑quantique pour TLS, SSH et JWT.",
+   "applications": "Protection des sites web, des API et des services cloud contre le futur décodage quantique, sécurisation des tunnels VPN, renforcement des solutions SASE, conformité aux exigences de sécurité nationales et internationales.",
+   "limites": "La transition dépend de la disponibilité et de la maturité des algorithmes post‑quantiques standardisés, ainsi que de la capacité des clients à adopter les nouveaux certificats. Les performances réseau peuvent être impactées par la taille des clés et les temps de calcul plus élevés. L’authentification post‑quantique reste à déployer pleinement."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": true,
+  "score": 75,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-07T11:16:26.415Z",
+  "dateOriginale": "2026-12-07T11:05:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cybersecurite-1371/post-quantique-cloudflare-avance-sa-migration-complete-a-230900",
+    "titre": "Post-quantique : Cloudflare avance sa migration complète à 2027",
+    "date": "2026-12-07T11:05:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Brief IA",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQVThKcjVMNnJoNTJseUdHOUZYLWJTMHhfZ0xLcVlQRWZhSzc4eUhxTmtzNnkxUTlRVTdUMnhqT0MtZC1JSFIwQXBiUTJIUmp4Z3BqUzkwcTN4U0ttV1JWWXZVSzFnWU1yZHZMWUpIMTBYMU1BWUhvdGt3ZENJdk9DN29mb0lOb3J3QnQ4?oc=5",
+    "titre": "Cloudflare avance à 2027 sa migration post-quantique",
+    "date": "2026-12-04T18:15:09.000Z",
+    "langue": "fr",
+    "extrait": "Cloudflare avance à 2027 sa migration post-quantique. Cloudflare avance à 2027 sa migration post-quantique Brief IA",
+    "verification": true
+   },
+   {
+    "nom": "NeoTeo",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdDFZa3p4VE90dDNNajVTS0VtdzNkaHpyZlJpRUlCelljSGNqOG9hcE1ibXZCQUpBaVBaY0FsdlJ2NnFwTlB2X2NuWnpfRnl0V1V1eEFNMVNFLU8xemo4SDdoVFA1anY5YmhmMnprN3lZcjNhQm5pV1luelBJdUtPZVFzZ1BXbTRnaW44cGdQcXFYTmxIWTlLZA?oc=5",
+    "titre": "Migration post-quantique : calendrier Cloudflare 2027",
+    "date": "2026-12-03T18:41:25.000Z",
+    "langue": "fr",
+    "extrait": "Migration post-quantique : calendrier Cloudflare 2027. Migration post-quantique : calendrier Cloudflare 2027 NeoTeo",
+    "verification": true
+   },
+   {
+    "nom": "Meteora Web",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeGR5MlRxVUFPc0h6VjNGc05VWnNKbGRGdFRKd1ZXVl9FMENYY0dHY05VWkZjSHR3MmpzWDVlQTVpWVh5OGdPc2RKcUxEcHlrU1ZtSXFDYnktd0dFMkItUHAwbHdEWFhkbm44QVlCeUg3TEk1MzFfalI2dEI2a0RPVm9FMVRacDZadUo1VVNEYmYzVzZIYzNQTl9wcDg?oc=5",
+    "titre": "Cloudflare post-quantique d'ici 2027, ce qui change",
+    "date": "2026-12-03T14:56:20.000Z",
+    "langue": "fr",
+    "extrait": "Cloudflare post-quantique d'ici 2027, ce qui change. Cloudflare post-quantique d'ici 2027, ce qui change Meteora Web",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4
+ },
+ {
+  "id": "490b405e7c",
+  "titre": "Ibou, le moteur de recherche français qui mise sur un index autonome",
+  "titreOriginal": "Voici Ibou, le moteur de recherche français soutenu par Xavier Niel qui veut rivaliser avec Google",
+  "chapo": "Lancé le 7 décembre 2026, Ibou propose un moteur de recherche souverain, construit et hébergé en France, avec un index de plus de 500 milliards de pages.",
+  "resume": "Ibou, soutenu par Xavier Niel, offre un service gratuit financé par de la publicité non ciblée et une API facturée à l’usage. Son index, alimenté par les robots ibou‑search et Barkrowler, compte parmi les plus grands hors des géants américains.",
+  "corps": [
+   "Le nouveau moteur de recherche français Ibou, développé par la start‑up normande Babbar, se veut une alternative souveraine à Google. Soutenu financièrement par Xavier Niel depuis mars 2026, le service a été mis en ligne le 7 décembre 2026 et fonctionne sans compte utilisateur ; les requêtes restent en mémoire seulement dix minutes. Contrairement à certains concurrents, Ibou ne forme pas ses robots d’exploration à des modèles d’intelligence artificielle, se concentrant uniquement sur la construction d’un index propre, hébergé en France.",
+   "L’index d’Ibou, alimenté par les robots ibou‑search et Barkrowler, traite entre 2 et 3 milliards de pages par jour et totalise plus de 500 milliards de pages actives, selon les fondateurs. Le moteur se finance via de la publicité qui ne repose pas sur le profil des utilisateurs, ainsi que par une offre API – Ibou Platform – facturée à partir de 1 € HT les 1 000 requêtes depuis novembre 2026. La politique de confidentialité conserve les journaux de recherche et d’accès pendant douze mois, assurant une traçabilité limitée mais transparente."
+  ],
+  "lexique": [
+   {
+    "terme": "index",
+    "definition": "Base de données structurée contenant les URL et le contenu des pages web, permettant de répondre rapidement aux requêtes de recherche."
+   },
+   {
+    "terme": "robot d’exploration",
+    "definition": "Programme automatisé qui parcourt le web pour récupérer les pages et les ajouter à l’index d’un moteur de recherche."
+   }
+  ],
+  "videos": [
+   "xqvnBxu7960"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les robots d’exploration ibou‑search et Barkrowler parcourent le web, collectent les pages et les intègrent dans un index hébergé en France. Lorsqu’un utilisateur lance une requête, le moteur interroge cet index pour fournir les résultats, sans recourir à des modèles d’IA pour le classement.",
+   "applications": "Recherche d’information en ligne avec respect de la vie privée, intégration via API pour des services tiers, alternative souveraine aux moteurs de recherche dominés par les États‑Unis."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-07T11:16:26.415Z",
+  "dateOriginale": "2026-12-07T11:14:07.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/web/3355095_voici-ibou-le-moteur-de-recherche-francais-soutenu-par-xavier-niel-qui-veut-rivaliser-avec-google",
+    "titre": "Voici Ibou, le moteur de recherche français soutenu par Xavier Niel qui veut rivaliser avec Google",
+    "date": "2026-12-07T11:14:07.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
   "id": "236f373d65",
   "titre": "Toit de voiture qui joue du son : Antolin dépose un brevet",
   "titreOriginal": "Antolin dépose un brevet pour un toit de voiture capable de diffuser du son",
@@ -39,7 +182,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "a44f9aa55b",
@@ -84,7 +228,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "72d68c02c2",
@@ -127,7 +272,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "a5d31a91c9",
@@ -169,7 +315,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "d08ac47246",
@@ -211,49 +358,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
- },
- {
-  "id": "abc8d8a330",
-  "titre": "BYD propose l’achat de voitures via AliExpress au Royaume‑Uni",
-  "titreOriginal": "Royaume-Uni : Il est désormais possible d'acheter des voitures BYD sur AliExpress",
-  "chapo": null,
-  "resume": "Le constructeur chinois BYD s’associe à AliExpress pour permettre aux clients britanniques de réserver une berline ou un SUV via l’application. La vente reste partiellement en ligne.",
-  "corps": [
-   "Les modèles disponibles, le BYD Dolphin G DM‑i et le BYD Atto 2 DM‑i, sont déjà commercialisés au Royaume‑Uni. L’expérience d’achat se fait via l’application AliExpress, mais la transaction n’est pas entièrement numérique. Cette initiative ouvre de nouvelles voies de distribution pour les véhicules électriques en Europe."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "images/abc8d8a330.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 38,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T11:04:33.641Z",
-  "dateOriginale": "2026-12-05T19:30:46.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/insolite/royaume-uni-il-est-desormais-possible-dacheter-des-voitures-byd-sur-aliexpress-1480103.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Royaume-Uni : Il est désormais possible d'acheter des voitures BYD sur AliExpress",
-    "date": "2026-12-05T19:30:46.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "ce159182c6",
@@ -296,7 +402,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "e5ebca83a4",
@@ -345,7 +452,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "a166d5839e",
@@ -392,7 +500,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "c1db46f16a",
@@ -445,7 +554,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "f43f532ed2",
@@ -502,7 +612,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "331e5f610d",
@@ -559,58 +670,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
- },
- {
-  "id": "230e597b09",
-  "titre": "VinFast : record des ventes mais plus d'un milliard de dollars de pertes",
-  "titreOriginal": "VinFast annonce plus d’un milliard de dollars de pertes au troisième trimestre malgré la hausse de ses livraisons",
-  "chapo": "Le constructeur vietnamien a livré 82 580 véhicules électriques au troisième trimestre 2026, un chiffre en forte hausse. Cependant, cette expansion s'accompagne de lourdes pertes financières, avec une marge brute toujours négative.",
-  "resume": "VinFast a enregistré une progression de 116 % de ses livraisons de véhicules électriques au T3 2026, atteignant 82 580 unités. Malgré cette dynamique commerciale, le groupe a subi une perte nette d'environ 982 millions d'euros, soulignant les défis de sa rentabilité.",
-  "corps": [
-   "Le constructeur vietnamien VinFast a publié des résultats contrastés pour le troisième trimestre 2026. Sur le plan commercial, la marque a livré 82 580 véhicules électriques, soit une augmentation de 116,2 % par rapport à l'année précédente. Cette croissance s'appuie sur une expansion internationale rapide, avec 531 showrooms dans le monde et une présence accrue aux Philippines, en Inde et en Indonésie. Le chiffre d'affaires trimestriel a atteint 1,253 milliard de dollars, progressant de 80,2 % sur un an.",
-   "Cependant, cette montée en cadence masque une situation financière difficile. La perte nette des activités poursuivies s'élève à 1,0657 milliard de dollars (environ 982 millions d'euros), en hausse de 83,5 % sur un an. La marge brute demeure profondément négative, à -51,3 %, ce qui contraste avec la rentabilité atteinte par certains concurrents chinois. VinFast continue néanmoins de miser sur son développement à l'international, ciblant notamment le Mexique et l'Indonésie, malgré ces trimestres déficitaires."
-  ],
-  "lexique": [
-   {
-    "terme": "Marge brute",
-    "definition": "Différence entre le chiffre d'affaires et le coût des marchandises vendues, indiquant la capacité d'une entreprise à générer un profit avant les autres charges."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "images/230e597b09.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": {
-   "fonctionnement": "non précisé",
-   "applications": "non précisé"
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 52,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:45:32.323Z",
-  "dateOriginale": "2026-12-07T08:00:45.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/vinfast-pertes-livraisons-troisieme-trimestre-2026-1480132.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "VinFast annonce plus d’un milliard de dollars de pertes au troisième trimestre malgré la hausse de ses livraisons",
-    "date": "2026-12-07T08:00:45.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "9b37d21bbe",
@@ -662,7 +723,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "b92977881c",
@@ -732,7 +794,8 @@
     "verification": true
    }
   ],
-  "sourcesRedigees": 2
+  "sourcesRedigees": 2,
+  "themeOK": true
  },
  {
   "id": "46e7ee4fd7",
