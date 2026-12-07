@@ -1,43 +1,7 @@
 {
- "_aide": "Liste choisie et auditee automatiquement chaque mois par robot/sources.mjs. Ne pas modifier à la main : modifiez plutôt config/sources.json (socle) ou les règles \"sources\" de config/reglages.json.",
- "majLe": "2026-12-07T09:44:43.928Z",
+ "_aide": "Liste choisie et auditee automatiquement chaque mois par robot/sources.mjs. Seule liste lue par le robot. Les regles du choix sont dans robot/sources.mjs (GUIDE_SOURCES) et config/reglages.json.",
+ "majLe": "2026-12-07T10:41:23.051Z",
  "sources": [
-  {
-   "nom": "InfoWorld",
-   "url": "https://www.infoworld.com/rss",
-   "site": "https://www.infoworld.com",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.87,
-   "partHighTech": 0.85,
-   "parSemaine": 17,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Cœur de cible high-tech : cybersécurité, développement logiciel, cloud et IA. Contenu sérieux, technique et parfaitement aligné avec la ligne éditoriale."
-   }
-  },
-  {
-   "nom": "Network World",
-   "url": "https://www.networkworld.com/rss",
-   "site": "https://www.networkworld.com",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "telecom",
-   "actif": true,
-   "qualite": 0.87,
-   "partHighTech": 0.9,
-   "parSemaine": 16,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Spécialiste des infrastructures IT, cybersécurité et réseaux. Contenu 100% aligné sur la ligne éditoriale high-tech (IA, cloud, sécurité, matériel réseau). Journalisme technique fiable."
-   }
-  },
   {
    "nom": "IEEE Spectrum (AI)",
    "url": "https://spectrum.ieee.org/rss/artificial-intelligence",
@@ -53,7 +17,7 @@
    "audit": {
     "conformite": 10,
     "qualite": 9,
-    "raison": "Source de référence technique couvrant exclusivement l'IA, l'informatique et les infrastructures technologiques avec un niveau de vérification élevé."
+    "raison": "Excellente référence technique internationale, articles profonds et vérifiés sur l'IA et l'ingénierie, bien que la langue anglaise limite l'accessibilité directe pour le lectorat français sans traduct"
    }
   },
   {
@@ -71,7 +35,7 @@
    "audit": {
     "conformite": 9,
     "qualite": 10,
-    "raison": "Journalisme technique de référence couvrant robotique, IA, télécoms et ingénierie ; quelques articles de culture scientifique ou corporate, mais le cœur du sujet reste strictement technologique."
+    "raison": "Référence mondiale incontournable pour l'ingénierie, les robots et les télécoms. Articles profonds, rigoureux et parfaitement sourcés."
    }
   },
   {
@@ -89,7 +53,25 @@
    "audit": {
     "conformite": 10,
     "qualite": 9,
-    "raison": "Spécialiste de la robotique et de l'automatisation industrielle. Contenu 100% aligné avec la ligne éditoriale high-tech (robotique, IA physique, composants)."
+    "raison": "Expertise pointue sur la robotique industrielle et les humanoïdes. Contenu technique de haute qualité, essentiel pour suivre les avancées en automatisation."
+   }
+  },
+  {
+   "nom": "InfoWorld",
+   "url": "https://www.infoworld.com/rss",
+   "site": "https://www.infoworld.com",
+   "langue": "en",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": "informatique",
+   "actif": true,
+   "qualite": 0.82,
+   "partHighTech": 0.85,
+   "parSemaine": 17,
+   "audit": {
+    "conformite": 9,
+    "qualite": 8,
+    "raison": "Très forte présence sur l'IA, le cloud et la cybersécurité, articles techniques solides mais parfois orientés vers les professionnels de l'IT plutôt que le grand public."
    }
   },
   {
@@ -107,7 +89,43 @@
    "audit": {
     "conformite": 10,
     "qualite": 9,
-    "raison": "Spécialisé dans les technologies spatiales (fusées, satellites, lanceurs), ce qui est explicitement inclus dans la ligne éditoriale. Le contenu est technique et sérieux."
+    "raison": "Source de premier plan pour l'actualité spatiale et technologique, journalisme rigoureux et détails techniques précis, idéal pour les grands dossiers mondiaux."
+   }
+  },
+  {
+   "nom": "TechCrunch - AI",
+   "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "site": "https://techcrunch.com/category/artificial-intelligence/",
+   "langue": "en",
+   "fiabilite": 5,
+   "officiel": false,
+   "rubrique": "ia",
+   "actif": true,
+   "qualite": 0.81,
+   "partHighTech": 0.4,
+   "parSemaine": 20,
+   "audit": {
+    "conformite": 10,
+    "qualite": 9,
+    "raison": "Référence internationale majeure pour l'IA et la high-tech. Articles très détaillés, sources fiables et actualité en temps réel sur les géants de la tech."
+   }
+  },
+  {
+   "nom": "Le Monde Informatique",
+   "url": "https://www.lemondeinformatique.fr/rss",
+   "site": "https://www.lemondeinformatique.fr",
+   "langue": "fr",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": "informatique",
+   "actif": true,
+   "qualite": 0.8,
+   "partHighTech": 0.38,
+   "parSemaine": 50,
+   "audit": {
+    "conformite": 10,
+    "qualite": 9,
+    "raison": "Excellente source française pour l'actualité IT et IA. Couvre bien les enjeux de souveraineté, cybersécurité et innovations, avec un traitement journalistique sérieux."
    }
   },
   {
@@ -125,133 +143,25 @@
    "audit": {
     "conformite": 10,
     "qualite": 10,
-    "raison": "Référence absolue en matière de technologie et d'innovation. Couvre l'IA, l'espace, l'énergie et les matériaux avec une rigueur journalistique et scientifique exemplaire."
+    "raison": "Référence internationale incontournable pour les technologies émergentes et l'IA. Analyse profonde, rigueur scientifique et journalistique exemplaire."
    }
   },
   {
-   "nom": "Le Monde Informatique",
-   "url": "https://www.lemondeinformatique.fr/rss",
-   "site": "https://www.lemondeinformatique.fr",
-   "langue": "fr",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.8,
-   "partHighTech": 0.36,
-   "parSemaine": 50,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Couvre exclusivement l'informatique, la cybersécurité et l'IA. Les sujets (zero-day, post-quantique, cloud) sont parfaitement conformes à la ligne éditoriale high-tech."
-   }
-  },
-  {
-   "nom": "Computerworld",
-   "url": "https://www.computerworld.com/rss",
-   "site": "https://www.computerworld.com",
+   "nom": "Network World",
+   "url": "https://www.networkworld.com/rss",
+   "site": "https://www.networkworld.com",
    "langue": "en",
    "fiabilite": 4,
    "officiel": false,
-   "rubrique": "informatique",
+   "rubrique": "telecom",
    "actif": true,
    "qualite": 0.8,
-   "partHighTech": 0.8,
-   "parSemaine": 15,
+   "partHighTech": 0.9,
+   "parSemaine": 16,
    "audit": {
-    "conformite": 9,
+    "conformite": 8,
     "qualite": 8,
-    "raison": "Cœur de cible high-tech (IA, sécurité, cloud, OS). Quelques articles sur l'usage quotidien (Android tips) ou les procès (Apple vs OpenAI) qui frôlent le hors-sujet, mais l'essentiel reste technologiqu"
-   }
-  },
-  {
-   "nom": "OpenAI News",
-   "url": "https://openai.com/news/rss.xml",
-   "site": "",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": true,
-   "rubrique": "ia",
-   "actif": true,
-   "qualite": 0.77,
-   "partHighTech": 0.49,
-   "parSemaine": 14,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Source primaire sur l'IA et les technologies associées. Le contenu est strictement technologique (logiciels, cybersécurité, partenariats tech), même si c'est une communication d'entreprise."
-   }
-  },
-  {
-   "nom": "EE Times",
-   "url": "https://www.eetimes.com/rss",
-   "site": "https://www.eetimes.com",
-   "langue": "en",
-   "fiabilite": 5,
-   "officiel": false,
-   "rubrique": "electronique",
-   "actif": true,
-   "qualite": 0.77,
-   "partHighTech": 0.4,
-   "parSemaine": 10,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Cœur de cible : semi-conducteurs, robotique, quantique et industrie électronique. Aucun sujet hors sujet détecté dans les titres."
-   }
-  },
-  {
-   "nom": "Next",
-   "url": "https://next.ink/feed/",
-   "site": "",
-   "langue": "fr",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.76,
-   "partHighTech": 0.28,
-   "parSemaine": 50,
-   "audit": {
-    "conformite": 9,
-    "qualite": 9,
-    "raison": "Excellente conformité avec la ligne éditoriale : cybersécurité, logiciels, puces, IA, télécoms. Journalisme sérieux et technique, très fiable."
-   }
-  },
-  {
-   "nom": "Tom's Hardware",
-   "url": "https://www.tomshardware.com/feeds/all",
-   "site": "",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.76,
-   "partHighTech": 0.3,
-   "parSemaine": 50,
-   "audit": {
-    "conformite": 9,
-    "qualite": 9,
-    "raison": "Source de référence pour le hardware et l'IA. Quelques articles sur les jeux vidéo (GTA 6) ou les chaises de gaming sont hors sujet, mais l'essentiel (GPU, cybersécurité, FPGA, puces) est parfaitement"
-   }
-  },
-  {
-   "nom": "Silicon.fr",
-   "url": "https://www.silicon.fr/rss",
-   "site": "https://www.silicon.fr",
-   "langue": "fr",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.76,
-   "partHighTech": 0.18,
-   "parSemaine": 37,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Couverture exclusivement focalisée sur l'IT, l'IA, la cybersécurité et les infrastructures. Journalisme B2B sérieux et technique."
+    "raison": "Spécialiste des réseaux et télécoms, contenu pertinent pour la 5G/6G et l'infrastructure IA, mais sujet plus nicheux que le grand public high-tech."
    }
   },
   {
@@ -263,319 +173,67 @@
    "officiel": false,
    "rubrique": null,
    "actif": true,
-   "qualite": 0.74,
-   "partHighTech": 0.47,
+   "qualite": 0.78,
+   "partHighTech": 0.43,
    "parSemaine": 30,
    "audit": {
-    "conformite": 9,
-    "qualite": 8,
-    "raison": "Média high-tech solide couvrant IA, auto électrique et composants. Quelques articles sur l'actualité auto générale (permis, pannes) et des titres un peu sensationnalistes, mais le cœur du sujet reste "
-   }
-  },
-  {
-   "nom": "BleepingComputer",
-   "url": "https://www.bleepingcomputer.com/feed/",
-   "site": "https://www.bleepingcomputer.com",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.74,
-   "partHighTech": 0.33,
-   "parSemaine": 15,
-   "audit": {
     "conformite": 10,
     "qualite": 9,
-    "raison": "Référence en cybersécurité et sécurité informatique. Tous les titres concernent des vulnérabilités, des attaques ou des failles logicielles/matérielles. Parfaitement conforme et source fiable."
+    "raison": "Source française majeure avec une couverture high-tech très dense et variée (IA, auto, cyber, OS). Les articles sont bien rédigés, factuels et adaptés au public français."
    }
   },
   {
-   "nom": "TechCrunch - AI",
-   "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
-   "site": "https://techcrunch.com/category/artificial-intelligence/",
-   "langue": "en",
-   "fiabilite": 5,
-   "officiel": false,
-   "rubrique": "ia",
-   "actif": true,
-   "qualite": 0.73,
-   "partHighTech": 0.4,
-   "parSemaine": 20,
-   "audit": {
-    "conformite": 8,
-    "qualite": 8,
-    "raison": "Focus sur l'IA et les entreprises tech, mais une part significative de l'actualité est axée sur la politique, les procès et les aspects juridiques plutôt que sur la technologie elle-même."
-   }
-  },
-  {
-   "nom": "The Register",
-   "url": "https://www.theregister.com/headlines.atom",
-   "site": "https://www.theregister.com",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.73,
-   "partHighTech": 0.18,
-   "parSemaine": 50,
-   "audit": {
-    "conformite": 9,
-    "qualite": 9,
-    "raison": "Presque tous les sujets sont centraux (IA, kernel Linux, cybersécurité, open source). Quelques articles plus légers ou anecdotiques (Excel, divertissement en vol) mais l'ensemble reste très aligné sur"
-   }
-  },
-  {
-   "nom": "NASASpaceflight",
-   "url": "https://www.nasaspaceflight.com/feed/",
-   "site": "https://www.nasaspaceflight.com",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "spatial",
-   "actif": true,
-   "qualite": 0.73,
-   "partHighTech": 0.4,
-   "parSemaine": 8,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Spécialiste des technologies spatiales (fusées, lanceurs, missions). Bien que lié à l'astronomie, le contenu est strictement axé sur l'ingénierie et les engins spatiaux, conforme à la ligne éditoriale"
-   }
-  },
-  {
-   "nom": "SecurityWeek",
-   "url": "https://www.securityweek.com/rss",
-   "site": "https://www.securityweek.com",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.72,
-   "partHighTech": 0.3,
-   "parSemaine": 10,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Média dédié à la sécurité de l'information. Couvre les failles, les ransomwares et l'impact de l'IA sur la cybersécurité. Entièrement dans le périmètre high-tech exigé."
-   }
-  },
-  {
-   "nom": "Ars Technica",
-   "url": "https://feeds.arstechnica.com/arstechnica/index",
-   "site": "",
-   "langue": "en",
-   "fiabilite": 5,
-   "officiel": false,
-   "rubrique": null,
-   "actif": true,
-   "qualite": 0.71,
-   "partHighTech": 0.2,
-   "parSemaine": 20,
-   "audit": {
-    "conformite": 8,
-    "qualite": 9,
-    "raison": "Couverture solide des technologies spatiales, IA, robotique et cybersécurité. Quelques dérapages vers l'actualité générale (politique US, faits divers) mais le cœur de l'offre reste ancré dans l'innov"
-   }
-  },
-  {
-   "nom": "SpaceNews",
-   "url": "https://spacenews.com/feed/",
-   "site": "",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "spatial",
-   "actif": true,
-   "qualite": 0.71,
-   "partHighTech": 0.27,
-   "parSemaine": 8,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Source spécialisée et fiable sur les technologies spatiales (lanceurs, satellites, industrie), secteur explicitement validé par la ligne éditoriale."
-   }
-  },
-  {
-   "nom": "ServeTheHome",
-   "url": "https://www.servethehome.com/feed/",
-   "site": "https://www.servethehome.com",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.71,
-   "partHighTech": 0.33,
-   "parSemaine": 6,
-   "audit": {
-    "conformite": 10,
-    "qualite": 9,
-    "raison": "Spécialisé exclusivement en infrastructure IT, serveurs, IA et composants. Journalisme technique fiable et pertinent pour la ligne éditoriale."
-   }
-  },
-  {
-   "nom": "Google AI Blog",
-   "url": "https://blog.google/technology/ai/rss/",
-   "site": "",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": true,
-   "rubrique": "ia",
-   "actif": true,
-   "qualite": 0.7,
-   "partHighTech": 0.2,
-   "parSemaine": 5,
-   "audit": {
-    "conformite": 10,
-    "qualite": 10,
-    "raison": "Source officielle et fiable, entièrement dédiée à l'IA et aux technologies logicielles de Google, parfaitement alignée avec la ligne éditoriale high-tech."
-   }
-  },
-  {
-   "nom": "InsideEVs",
-   "url": "https://insideevs.com/feed/",
-   "site": "https://insideevs.com",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "automobile",
-   "actif": true,
-   "qualite": 0.7,
-   "partHighTech": 0.4,
-   "parSemaine": 20,
-   "audit": {
-    "conformite": 8,
-    "qualite": 8,
-    "raison": "Focalisé sur l'automobile high-tech (EV, autonome, batteries), ce qui est accepté. La note est légèrement réduite car certains sujets (actualité politique des importations, anecdotes) sont moins 'tech"
-   }
-  },
-  {
-   "nom": "Hacker News",
-   "url": "https://news.ycombinator.com/rss",
-   "site": "https://news.ycombinator.com",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": "informatique",
-   "actif": true,
-   "qualite": 0.7,
-   "partHighTech": 0.13,
-   "parSemaine": 30,
-   "audit": {
-    "conformite": 8,
-    "qualite": 9,
-    "raison": "Communauté technique de haut niveau (logiciels, hardware, crypto, IA). Quelques articles hors sujet (coconut water, pelican ASCII) mais la majorité concerne des technologies émergentes ou des outils d"
-   }
-  },
-  {
-   "nom": "TechCrunch",
-   "url": "https://techcrunch.com/feed/",
-   "site": "",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": null,
-   "actif": true,
-   "qualite": 0.68,
-   "partHighTech": 0.2,
-   "parSemaine": 20,
-   "audit": {
-    "conformite": 8,
-    "qualite": 9,
-    "raison": "Excellente couverture de l'industrie tech (IA, startups, mobilité autonome). Quelques articles sur l'économie des entreprises tech ou la politique réglementaire, mais globalement très aligné avec les "
-   }
-  },
-  {
-   "nom": "Engadget",
-   "url": "https://www.engadget.com/rss.xml",
-   "site": "",
-   "langue": "en",
-   "fiabilite": 4,
-   "officiel": false,
-   "rubrique": null,
-   "actif": true,
-   "qualite": 0.68,
-   "partHighTech": 0.1,
-   "parSemaine": 20,
-   "audit": {
-    "conformite": 10,
-    "qualite": 8,
-    "raison": "Contenu 100% focalisé sur le hardware, les logiciels et les smartphones, parfaitement aligné avec la ligne éditoriale high-tech."
-   }
-  },
-  {
-   "nom": "Electrek",
-   "url": "https://electrek.co/feed/",
-   "site": "",
-   "langue": "en",
-   "fiabilite": 3,
-   "officiel": false,
-   "rubrique": "automobile",
-   "actif": true,
-   "qualite": 0.67,
-   "partHighTech": 0.39,
-   "parSemaine": 71,
-   "audit": {
-    "conformite": 8,
-    "qualite": 7,
-    "raison": "Focalisé sur l'électrique et les énergies renouvelables, ce qui est conforme. Cependant, la présence de promotions/ventes flash et de sujets plus généralistes (interdiction des vélos) dilue légèrement"
-   }
-  },
-  {
-   "nom": "Siècle Digital",
-   "url": "https://siecledigital.fr/feed/",
+   "nom": "Next",
+   "url": "https://next.ink/feed/",
    "site": "",
    "langue": "fr",
-   "fiabilite": 3,
-   "officiel": false,
-   "rubrique": null,
-   "actif": true,
-   "qualite": 0.64,
-   "partHighTech": 0.2,
-   "parSemaine": 20,
-   "audit": {
-    "conformite": 9,
-    "qualite": 8,
-    "raison": "Très bonne couverture de l'IA et des géants tech, avec quelques incursions dans le droit du travail et la politique, mais le cœur reste technologique."
-   }
-  },
-  {
-   "nom": "Wired",
-   "url": "https://www.wired.com/feed/rss",
-   "site": "",
-   "langue": "en",
    "fiabilite": 4,
    "officiel": false,
-   "rubrique": null,
+   "rubrique": "informatique",
    "actif": true,
-   "qualite": 0.63,
-   "partHighTech": 0.04,
-   "parSemaine": 50,
-   "audit": {
-    "conformite": 6,
-    "qualite": 9,
-    "raison": "Bon média high-tech, mais ici les titres incluent des sujets hors-sujet (astronomie pure, biologie des tardigrades, tests de produits grand public, bons plans). Fiabilité journalistique élevée."
-   }
-  },
-  {
-   "nom": "Clubic",
-   "url": "https://www.clubic.com/feed/news.rss",
-   "site": "",
-   "langue": "fr",
-   "fiabilite": 3,
-   "officiel": false,
-   "rubrique": null,
-   "actif": true,
-   "qualite": 0.62,
+   "qualite": 0.73,
    "partHighTech": 0.28,
    "parSemaine": 50,
    "audit": {
-    "conformite": 6,
+    "conformite": 8,
+    "qualite": 9,
+    "raison": "Très bonne source française spécialisée dans les technologies (cybersécurité, open source, réseaux). Le contenu est technique, précis et vérifié. Quelques sujets plus généraux (CNRS, culture) mais la "
+   }
+  },
+  {
+   "nom": "Les Numériques",
+   "url": "https://www.lesnumeriques.com/rss.xml",
+   "site": "",
+   "langue": "fr",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": null,
+   "actif": true,
+   "qualite": 0.72,
+   "partHighTech": 0.23,
+   "parSemaine": 40,
+   "audit": {
+    "conformite": 9,
     "qualite": 8,
-    "raison": "Média tech sérieux, mais le flux est pollué par des sujets non technologiques (faits divers, politique, pub sans lien tech) et de nombreux bons plans qui, bien qu'écartés par le robot, diluent la dens"
+    "raison": "Excellente source française. Très forte densité en high-tech (smartphones, IA, auto électrique, tests de matériel). Les articles sont sérieux, bien sourcés et les tests sont détaillés. Les 'bons plans"
+   }
+  },
+  {
+   "nom": "Silicon.fr",
+   "url": "https://www.silicon.fr/rss",
+   "site": "https://www.silicon.fr",
+   "langue": "fr",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": "informatique",
+   "actif": true,
+   "qualite": 0.71,
+   "partHighTech": 0.18,
+   "parSemaine": 37,
+   "audit": {
+    "conformite": 9,
+    "qualite": 8,
+    "raison": "Source française solide axée sur l'IT, la cybersécurité et l'IA. Articles sérieux, orientés B2B mais très utiles pour comprendre les enjeux technologiques en France."
    }
   },
   {
@@ -587,31 +245,31 @@
    "officiel": false,
    "rubrique": "automobile",
    "actif": true,
-   "qualite": 0.62,
+   "qualite": 0.69,
    "partHighTech": 0.2,
    "parSemaine": 20,
    "audit": {
-    "conformite": 8,
-    "qualite": 8,
-    "raison": "Spécialisé dans l'automobile high-tech (électrique, batteries, autonome), ce qui est conforme. Quelques sujets politiques ou économiques, mais le cœur du sujet reste technologique. Bonne fiabilité."
+    "conformite": 10,
+    "qualite": 9,
+    "raison": "Spécialiste de l'automobile électrique et autonome, un secteur clé de la high-tech. Articles détaillés, tests mesurés et analyses de marché fiables, parfaitement adaptés aux lecteurs français."
    }
   },
   {
-   "nom": "The Verge",
-   "url": "https://www.theverge.com/rss/index.xml",
+   "nom": "Siècle Digital",
+   "url": "https://siecledigital.fr/feed/",
    "site": "",
-   "langue": "en",
-   "fiabilite": 4,
+   "langue": "fr",
+   "fiabilite": 3,
    "officiel": false,
    "rubrique": null,
    "actif": true,
-   "qualite": 0.6,
+   "qualite": 0.69,
    "partHighTech": 0.2,
-   "parSemaine": 10,
+   "parSemaine": 20,
    "audit": {
-    "conformite": 6,
+    "conformite": 10,
     "qualite": 9,
-    "raison": "Journalisme tech fiable, mais les titres récents montrent une forte part de culture pop (Spider-Verse, Fortnite) et de politique/économie sans lien direct avec la technologie, réduisant la conformité "
+    "raison": "Couverture très large de l'IA, des télécoms et de la cybersécurité avec une forte orientation française. Rédaction sérieuse, factuelle et pédagogique, sans rumeurs infondées."
    }
   },
   {
@@ -623,13 +281,31 @@
    "officiel": false,
    "rubrique": "electronique",
    "actif": true,
-   "qualite": 0.56,
-   "partHighTech": 0.13,
+   "qualite": 0.68,
+   "partHighTech": 0.2,
    "parSemaine": 15,
    "audit": {
-    "conformite": 7,
+    "conformite": 10,
+    "qualite": 9,
+    "raison": "Source française de référence, très dense en high-tech (IA, auto, mobile, sécurité) avec des articles détaillés et vérifiés."
+   }
+  },
+  {
+   "nom": "Clubic",
+   "url": "https://www.clubic.com/feed/news.rss",
+   "site": "",
+   "langue": "fr",
+   "fiabilite": 3,
+   "officiel": false,
+   "rubrique": null,
+   "actif": true,
+   "qualite": 0.68,
+   "partHighTech": 0.32,
+   "parSemaine": 50,
+   "audit": {
+    "conformite": 8,
     "qualite": 8,
-    "raison": "Site très orienté high-tech (IA, cybersécurité, auto électrique, smartphones), mais pollué par des tests de produits grand public (Bose, Fitbit) et des sujets périphériques (vélos, GTA 6) qui diluent "
+    "raison": "Bon équilibre entre actualité tech sérieuse (IA, cybersécurité, auto) et bons plans. Le traitement des sujets est généralement clair et informatif."
    }
   },
   {
@@ -641,13 +317,103 @@
    "officiel": false,
    "rubrique": null,
    "actif": true,
-   "qualite": 0.56,
+   "qualite": 0.68,
    "partHighTech": 0.18,
-   "parSemaine": 25,
+   "parSemaine": 24,
    "audit": {
-    "conformite": 6,
+    "conformite": 10,
+    "qualite": 8,
+    "raison": "Très forte présence en high-tech (smartphones, consoles, IA). Le mélange avec les 'bons plans' est acceptable selon les critères. La qualité journalistique est bonne, bien que parfois plus orientée co"
+   }
+  },
+  {
+   "nom": "ZDNet France",
+   "url": "https://www.zdnet.fr/rss",
+   "site": "https://www.zdnet.fr",
+   "langue": "fr",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": "informatique",
+   "actif": true,
+   "qualite": 0.65,
+   "partHighTech": 0.1,
+   "parSemaine": 10,
+   "audit": {
+    "conformite": 9,
+    "qualite": 9,
+    "raison": "Très bonne source française. Équilibre parfait entre news tech majeures (IA, cybersécurité, géants du web) et tests produits. Articles bien sourcés et pertinents pour le lectorat français."
+   }
+  },
+  {
+   "nom": "Auto Plus",
+   "url": "https://www.autoplus.fr/rss",
+   "site": "https://www.autoplus.fr",
+   "langue": "fr",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": "automobile",
+   "actif": true,
+   "qualite": 0.65,
+   "partHighTech": 0.16,
+   "parSemaine": 50,
+   "audit": {
+    "conformite": 7,
+    "qualite": 8,
+    "raison": "Excellente source française pour la voiture électrique et autonome (BYD, Wuling, recharge, Stellantis). Le reste concerne l'automobile générale, ce qui est cohérent avec le périmètre 'voitures électri"
+   }
+  },
+  {
+   "nom": "Numerama",
+   "url": "https://www.numerama.com/feed/",
+   "site": "",
+   "langue": "fr",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": null,
+   "actif": true,
+   "qualite": 0.64,
+   "partHighTech": 0.33,
+   "parSemaine": 15,
+   "audit": {
+    "conformite": 7,
+    "qualite": 8,
+    "raison": "Beaucoup de high-tech (espace, sécurité, auto) mais mélangée à une part significative de culture pop et de bons plans."
+   }
+  },
+  {
+   "nom": "Phonandroid",
+   "url": "https://www.phonandroid.com/feed",
+   "site": "",
+   "langue": "fr",
+   "fiabilite": 3,
+   "officiel": false,
+   "rubrique": "electronique",
+   "actif": true,
+   "qualite": 0.61,
+   "partHighTech": 0.33,
+   "parSemaine": 15,
+   "audit": {
+    "conformite": 8,
     "qualite": 7,
-    "raison": "Mélange de news tech et de divertissement (jeux vidéo, mods) et de promotions commerciales, ce qui dilue la pureté high-tech exigée."
+    "raison": "Très forte présence high-tech (Android, IA, PC) mais mélangée à de nombreux bons plans et promos, ce qui dilue un peu la densité éditoriale pure."
+   }
+  },
+  {
+   "nom": "Journal du Geek",
+   "url": "https://www.journaldugeek.com/feed/",
+   "site": "",
+   "langue": "fr",
+   "fiabilite": 3,
+   "officiel": false,
+   "rubrique": null,
+   "actif": true,
+   "qualite": 0.57,
+   "partHighTech": 0.2,
+   "parSemaine": 30,
+   "audit": {
+    "conformite": 7,
+    "qualite": 6,
+    "raison": "Publie beaucoup de high-tech mais alterne avec des sujets culturels (séries, jeux) et des articles parfois plus sensationnalistes ou moins rigoureux sur le plan factuel."
    }
   },
   {
@@ -665,25 +431,25 @@
    "audit": {
     "conformite": 8,
     "qualite": 8,
-    "raison": "Très bon ratio de sujets high-tech (cyber, processeurs, cloud). Quelques articles sur des accessoires grand public (batteries, SSD) qui relèvent plus du commerce que de l'innovation, mais le reste est"
+    "raison": "Source française solide avec un bon mix de news cyber (très pertinent), matériel et IA. Les titres sont précis et les sujets actuels. Quelques articles sur le matériel pur, mais le reste est de bonne "
    }
   },
   {
-   "nom": "ZDNet",
-   "url": "https://www.zdnet.com/rss",
-   "site": "https://www.zdnet.com",
-   "langue": "en",
+   "nom": "Caradisiac",
+   "url": "https://www.caradisiac.com/rss.xml",
+   "site": "https://www.caradisiac.com",
+   "langue": "fr",
    "fiabilite": 4,
    "officiel": false,
-   "rubrique": "informatique",
+   "rubrique": "automobile",
    "actif": true,
-   "qualite": 0.54,
-   "partHighTech": 0.12,
-   "parSemaine": 13,
+   "qualite": 0.52,
+   "partHighTech": 0.1,
+   "parSemaine": 10,
    "audit": {
-    "conformite": 7,
-    "qualite": 6,
-    "raison": "Beaucoup de conseils pratiques (tutoriels, astuces) et de tests de produits grand public. Le contenu est tech, mais souvent orienté 'lifestyle' ou 'bon plan' plutôt que innovation profonde."
+    "conformite": 6,
+    "qualite": 7,
+    "raison": "Contenu automobile classique avec une part significative de high-tech auto (Tesla, électrique, connectivité Waze/Garmin). Moins axé sur l'innovation technologique pure que d'autres, mais pertinent pou"
    }
   }
  ],
@@ -693,11 +459,11 @@
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "RoboHub",
-   "raison": "publie trop peu"
+   "nom": "Génération 5G",
+   "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Le Mag IT",
+   "nom": "Cybersecurity Magazine",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
@@ -705,39 +471,39 @@
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "High-Tech Magazine",
+   "nom": "Les Echos Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Les Echos (Tech)",
+   "nom": "Libération Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Génération NT",
+   "nom": "Le Figaro Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Le Figaro (Tech)",
+   "nom": "France Info Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Le Blog du Moddeur",
+   "nom": "Le Point Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Le Point (Tech)",
+   "nom": "20 Minutes Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Marianne (Tech)",
+   "nom": "Mediapart Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "BFM Business (Tech)",
+   "nom": "Le Parisien Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "France Info (Tech)",
+   "nom": "Marianne Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
@@ -745,124 +511,156 @@
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Phoronix",
+   "nom": "Wired FR",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "AnandTech",
+   "nom": "Le Monde Tech",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Dark Reading",
+   "nom": "Le Figaro Auto",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "Linux Journal",
-   "raison": "publie trop peu"
-  },
-  {
-   "nom": "Electrified",
+   "nom": "ElectroPlanet",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "IEEE Aerospace",
-   "raison": "publie trop peu"
-  },
-  {
-   "nom": "Aviation Week",
-   "raison": "publie trop peu"
-  },
-  {
-   "nom": "Automotive News",
+   "nom": "Robotique Magazine",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "IEEE Robotics & Automation Magazine",
-   "raison": "publie trop peu"
-  },
-  {
-   "nom": "IEEE Spectrum (Robotics)",
-   "raison": "publie trop peu"
-  },
-  {
-   "nom": "Car and Driver",
+   "nom": "La Centrale Auto",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "MotorTrend",
+   "nom": "Top Gear France",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "IEEE Spectrum (Telecom)",
-   "raison": "publie trop peu"
-  },
-  {
-   "nom": "IEEE Spectrum (Energy)",
-   "raison": "publie trop peu"
-  },
-  {
-   "nom": "IEEE Spectrum (Quantum)",
-   "raison": "publie trop peu"
-  },
-  {
-   "nom": "IEEE Spectrum (Space)",
+   "nom": "ElectroMag",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "IEEE Spectrum (Chips)",
+   "nom": "Data Science Magazine",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "IEEE Spectrum (Automation)",
+   "nom": "Le Monde Spatial",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "IEEE Spectrum (Cybersecurity)",
+   "nom": "Astronomie et Recherche",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "IEEE Spectrum (Sensors)",
-   "raison": "publie trop peu"
-  },
-  {
-   "nom": "IEEE Spectrum (Materials)",
+   "nom": "IA Magazine",
    "raison": "aucun flux RSS fonctionnel"
   },
   {
-   "nom": "IEEE Spectrum (Biotech)",
+   "nom": "Space News",
    "raison": "aucun flux RSS fonctionnel"
-  },
-  {
-   "nom": "Numerama",
-   "raison": "audit IA : Mélange de sujets tech pertinents (SpaceX, cybersécurité, IA) avec une forte présence de divertissement (jeux vidéo, films Marvel), de science pure (biologie) et de bons plans, ce qui le rend moins co (ligne éditoriale 5/10, qualité 8/10)"
-  },
-  {
-   "nom": "Phonandroid",
-   "raison": "audit IA : Focus mobile pertinent, mais forte présence de bons plans, de sujets hors tech (taxes, divertissement) et de rumeurs commerciales, ce qui réduit la conformité stricte à l'innovation high-tech. (ligne éditoriale 5/10, qualité 7/10)"
-  },
-  {
-   "nom": "Les Numériques",
-   "raison": "audit IA : Le flux est dominé par des promotions, des bons plans et des tests de produits grand public (aspirateurs, chargeurs), ce qui s'écarte fortement de la ligne éditoriale 'innovation et technologies émerg (ligne éditoriale 3/10, qualité 6/10)"
   },
   {
    "nom": "Presse-citron",
-   "raison": "audit IA : Mélange de sujets high-tech (IA, auto) et de nombreux hors-sujets (people, finance, vie quotidienne, météo). La fiabilité est moyenne avec des titres parfois sensationnalistes ou trompeurs. (ligne éditoriale 4/10, qualité 5/10)"
+   "raison": "audit IA : Le site mélange beaucoup de high-tech (IA, voitures électriques, tests) avec une forte proportion de sujets financiers, sociaux et lifestyle (Livret A, chauffage, LEGO). La qualité journalistique est  (ligne éditoriale 6/10, qualité 5/10)"
   },
   {
-   "nom": "Journal du Geek",
-   "raison": "audit IA : Contenu mixte : beaucoup de high-tech (IA, auto, cybersécurité) mais aussi des sujets divertissement (séries, films) et vie pratique. Journalisme correct mais parfois clickbait. (ligne éditoriale 5/10, qualité 5/10)"
+   "nom": "BFM Tech",
+   "raison": "audit IA : Conformité faible pour Radar Futur : la majorité des titres sont des 'bons plans', promotions et offres de Noël, ce qui n'est pas du cœur de métier high-tech éditorial. Quelques news (influenceurs, je (ligne éditoriale 4/10, qualité 5/10)"
   },
   {
-   "nom": "La Tribune (Tech)",
-   "raison": "audit IA : Malgré l'étiquette 'Tech', la majorité des titres concernent la politique, l'économie générale, la société (Notre-Dame, retraités, budget) ou des faits divers (vol MH370). Très peu de contenu technolo (ligne éditoriale 2/10, qualité 8/10)"
+   "nom": "La Tribune Tech",
+   "raison": "audit IA : Malgré son nom, le contenu est majoritairement consacré à l'économie, la politique et la société. La high-tech n'apparaît que sporadiquement (Nvidia, robots), ce qui ne correspond pas au volume requis (ligne éditoriale 3/10, qualité 8/10)"
   },
   {
    "nom": "CNET",
-   "raison": "audit IA : Flux dominé par des guides de jeux NYT, des bons plans, du sport et du divertissement. Très peu de contenu high-tech pur, essentiellement des astuces ou des promos. (ligne éditoriale 2/10, qualité 6/10)"
+   "raison": "audit IA : Beaucoup de contenu lifestyle, jeux de mots croisés et guides d'achat généralistes. La high-tech est présente mais noyée dans du contenu peu pertinent pour un média tech sérieux. Source anglophone. (ligne éditoriale 5/10, qualité 6/10)"
+  },
+  {
+   "nom": "Computerworld",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "Tom's Hardware",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "The Register",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "InsideEVs",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "Ars Technica",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "NASASpaceflight",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "Electrek",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "OpenAI News",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "BleepingComputer",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "SecurityWeek",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "SpaceNews",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "TechCrunch",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "EE Times",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "ServeTheHome",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "Engadget",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "Google AI Blog",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "Wired",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "The Verge",
+   "raison": "site étranger : la priorité va aux sources françaises"
   },
   {
    "nom": "Gizmodo",
-   "raison": "audit IA : Mélange de tech (IA, crypto) et de divertissement (bandes-annonces, films, séries). La moitié des titres sont hors sujet (people/entertainment). (ligne éditoriale 4/10, qualité 7/10)"
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "Hacker News",
+   "raison": "site étranger : la priorité va aux sources françaises"
+  },
+  {
+   "nom": "ZDNet",
+   "raison": "site étranger : la priorité va aux sources françaises"
   }
  ]
 }
