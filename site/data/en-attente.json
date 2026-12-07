@@ -497,5 +497,60 @@
    "Doute signalé par l'IA : L'information provient d'un blog spécialisé basé sur des déductions et des références internes, sans confirmation officielle de Sony. L'identification exacte du modèle (WF-1000XX vs autre) et la nature précise de la puce (version Airoha) restent des théories non vérifiées par le constructeur."
   ],
   "recuLe": "2026-12-07T10:05:03.836Z"
+ },
+ {
+  "id": "e36f8d3171",
+  "titre": "nvdriver : le pilote open source NVIDIA pour Windows n'est qu'une promesse",
+  "titreOriginal": "Ce pilote NVIDIA open source veut débrider vos GeForce sous Windows… sur le papier",
+  "chapo": "Un nouveau dépôt GitHub annonce l'arrivée d'un pilote open source pour cartes NVIDIA sous Windows, promettant des gains de performance. En réalité, le développement n'a pas encore commencé et les chiffres avancés sont contestables.",
+  "resume": "Le projet nvdriver-windows, inspiré de sa version Linux, vise à débrider les cartes GeForce en supprimant les limitations logicielles de NVIDIA. Cependant, aucun code fonctionnel n'est disponible et les tests actuels reposent sur des configurations spécifiques et des overclockings non mentionnés.",
+  "corps": [
+   "Après son lancement sur Linux, le projet nvdriver, un pilote noyau écrit en Rust et développé avec l'aide de l'IA, s'attaque désormais à la plateforme Windows. L'objectif affiché est de permettre l'utilisation du bureau et du jeu vidéo en contournant les restrictions imposées par NVIDIA pour segmenter sa gamme de produits. Le dépôt GitHub correspondant a été créé récemment, mais il ne contient aucune version publiée ni code opérationnel, rendant l'annonce purement théorique à ce stade.",
+   "Les performances annoncées, allant jusqu'à 23 % de gains, sont mises en doute par les détails techniques. Sur une carte Tesla V100, les gains de bande passante mesurés coïncident avec un overclocking de la mémoire de 26 %, ce qui fausse la comparaison avec le pilote officiel. De plus, les tests validés n'ont été réalisés que sur des serveurs sans affichage, tandis que la compatibilité avec les cartes grand public récentes (Blackwell, Rubin) et l'affichage réel sous Windows restent entièrement non vérifiées."
+  ],
+  "lexique": [
+   {
+    "terme": "Clean room",
+    "definition": "Méthode de développement où un logiciel est recréé de zéro en se basant uniquement sur les spécifications fonctionnelles, sans copier le code source original, afin d'éviter les problèmes de droits d'auteur."
+   },
+   {
+    "terme": "Pilote noyau",
+    "definition": "Logiciel qui sert d'intermédiaire direct entre le système d'exploitation et le matériel (ici la carte graphique), gérant les commandes de bas niveau."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le pilote fonctionne en rétro-ingénierie (méthode clean room) sans utiliser le code source de NVIDIA. Il modifie les paramètres du noyau pour lever les verrous logiciels sur la bande passante mémoire et l'encodeur vidéo.",
+   "applications": "Utilisation du bureau Windows et jeu vidéo sur cartes GeForce, ainsi que l'inférence IA sur des serveurs équipés de cartes professionnelles."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:40:30.668Z",
+  "dateOriginale": "2026-12-07T10:39:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-643054-ce-pilote-nvidia-open-source-veut-debrider-vos-geforce-sous-windows-sur-le-papier.html",
+    "titre": "Ce pilote NVIDIA open source veut débrider vos GeForce sous Windows… sur le papier",
+    "date": "2026-12-07T10:39:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : L'annonce est basée sur un dépôt vide sans code fonctionnel, et les chiffres de performance publiés sont invalidés par l'overclocking de la mémoire dans les tests de référence."
+  ],
+  "recuLe": "2026-12-07T10:40:30.668Z"
  }
 ]
