@@ -82,7 +82,7 @@ Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Pro
     const cle = normaliser(s.nom).trim();
     if (!coupees.has(cle) && !candidats.has(cle)) candidats.set(cle, s);
   }
-  const maintenant = Date.now();
+  const maintenant = Date.now(), avecIA = iaDisponible(reglages);
   const gardees = [], rejetees = [];
   const liste = [...candidats.values()];
   for (let i = 0; i < liste.length; i += 6) {
@@ -105,9 +105,9 @@ Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Pro
         titres: flux.items.slice(0, 15).map(a => a.titre)
       };
       const raison = parSemaine < (regles.publicationsMinParSemaine ?? 3) ? 'publie trop peu'
-        : highTech < (regles.partHighTechMin ?? 0.35) ? `trop peu d'articles high-tech (${Math.round(highTech * 100)} %)`
+        : !avecIA && highTech < (regles.partHighTechMin ?? 0.35) ? `trop peu d'articles high-tech (${Math.round(highTech * 100)} %)`
         : fiabilite < (regles.fiabiliteMin ?? 3) ? 'fiabilité insuffisante'
-        : qualite < (regles.qualiteMin ?? 0.55) ? 'qualité globale insuffisante' : null;
+        : !avecIA && qualite < (regles.qualiteMin ?? 0.55) ? 'qualité globale insuffisante' : null;   // avec l'IA, c'est son audit qui juge le theme et la qualite
       if (raison) rejetees.push({ nom: s.nom, raison }); else gardees.push(fiche);
     }));
   }
