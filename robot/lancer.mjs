@@ -9,15 +9,15 @@
 //   --sans-ia             ne pas appeler l'IA
 //   --maintenant <date>   simuler une autre date
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lireFlux } from './lib/rss.mjs';
 import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from './lib/texte.mjs';
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
-import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme } from './lib/ia.mjs';
+import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme, appelerEtage } from './lib/ia.mjs';
 import { corroborer } from './lib/verif.mjs';
-import { ficheProduit, comparatif, cleProduit, reperesPresse } from './lib/produits.mjs';
+import { ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
 import { lirePage } from './lib/page.mjs';
 import { chercherVideo } from './lib/videos.mjs';
 import { generationDisponible, genererImage, candidatsCommons, candidatsOpenverse, nettoyerImages } from './lib/images.mjs';
@@ -41,6 +41,49 @@ async function lireJSON(f, defaut) {
 async function ecrireJSON(f, donnees) {
   await mkdir(dirname(f), { recursive: true });
   await writeFile(f, JSON.stringify(donnees, null, 1) + '\n');
+}
+
+// Pages de partage : une petite page par article avec son image et son titre (aperçu sur WhatsApp, Messages, X...),
+// qui renvoie aussitot vers l'article dans le site. Les liens partages pointent vers ces pages.
+const SITE_URL = process.env.RADAR_SITE_URL || (process.env.GITHUB_REPOSITORY ? `https://${process.env.GITHUB_REPOSITORY.split('/')[0]}.github.io/${process.env.GITHUB_REPOSITORY.split('/')[1]}/` : 'https://poulainnolanntech-lang.github.io/radar-futur/');
+const echapper = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// memo : { fichier: date du dernier passage } ; une page reste en ligne 120 jours apres la sortie de l'article du fil,
+// pour que les liens deja partages continuent de marcher (le site retrouve l'article dans ses archives).
+async function ecrirePagesPartage(dossierSite, elements, memo = {}) {
+  const dossier = join(dossierSite, 'a');
+  await mkdir(dossier, { recursive: true });
+  const maintenant = new Date(MAINTENANT).toISOString();
+  for (const { fichier, route, titre, description, image } of elements) {
+    memo[fichier] = maintenant;
+    const img = image ? (/^https:\/\//.test(image) ? image : SITE_URL + image.replace(/^\.?\//, '')) : `${SITE_URL}images-site/partage.jpg`;
+    const cible = `${SITE_URL}#/${route}`, adresse = `${SITE_URL}a/${fichier}`;
+    const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${echapper(titre)} — Radar Futur</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${echapper(description)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Radar Futur"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="${echapper(titre)}"><meta property="og:description" content="${echapper(description)}">
+<meta property="og:url" content="${adresse}"><meta property="og:image" content="${echapper(img)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${echapper(titre)}"><meta name="twitter:description" content="${echapper(description)}"><meta name="twitter:image" content="${echapper(img)}">
+<link rel="canonical" href="${adresse}"><link rel="icon" href="${SITE_URL}icones/favicon-64.png"><meta name="theme-color" content="#16181b">
+<script>location.replace(${JSON.stringify(cible)})</script>
+<style>body{margin:0;font:17px/1.6 system-ui,sans-serif;background:#16181b;color:#eceef0;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:620px}h1{font-size:1.6rem;line-height:1.2}p{color:#a1a8b0}a{color:#ff9152;font-weight:700}</style>
+</head><body><main><h1>${echapper(titre)}</h1><p>${echapper(description)}</p><p><a href="${cible}">Lire sur Radar Futur</a></p></main></body></html>\n`;
+    let avant = ''; try { avant = await readFile(join(dossier, fichier), 'utf8'); } catch { /* nouvelle page */ }
+    if (avant !== html) await writeFile(join(dossier, fichier), html);
+  }
+  const limite = MAINTENANT - 120 * 864e5;
+  for (const f of await readdir(dossier)) {
+    if (!f.endsWith('.html')) continue;
+    if (!memo[f]) memo[f] = maintenant;                    // page d'avant cette memoire : on lui laisse sa chance
+    if (Date.parse(memo[f]) < limite) { await unlink(join(dossier, f)).catch(() => {}); delete memo[f]; }
+  }
+  return memo;
+}
+
+// Flux RSS des 40 derniers articles (pour les lecteurs de flux comme Feedly ou NetNewsWire)
+async function ecrireRSS(dossierSite, articles) {
+  const items = articles.slice(0, 40).map(a => `<item><title>${echapper(a.titre)}</title><link>${SITE_URL}a/${a.id}.html</link><guid isPermaLink="false">radar-futur-${a.id}</guid><pubDate>${new Date(a.date).toUTCString()}</pubDate><description>${echapper(a.chapo || a.resume)}</description>${a.image?.url ? `<enclosure url="${echapper(/^https:\/\//.test(a.image.url) ? a.image.url : SITE_URL + a.image.url)}" type="image/${/\.png/i.test(a.image.url) ? 'png' : /\.webp/i.test(a.image.url) ? 'webp' : 'jpeg'}" length="0"/>` : ''}</item>`).join('\n');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Radar Futur</title><link>${SITE_URL}</link><description>L’actualité high-tech expliquée en français par l’IA</description><language>fr</language><lastBuildDate>${new Date(MAINTENANT).toUTCString()}</lastBuildDate>\n${items}\n</channel></rss>\n`;
+  await writeFile(join(dossierSite, 'rss.xml'), xml);
 }
 
 async function telecharger(source) {
@@ -326,7 +369,9 @@ async function principal() {
   for (const { article, r } of aIllustrer) {
     if (article.image) continue;
     let image = null;
-    try {
+    // Produit precis (telephone, voiture...) : les banques libres montrent souvent un ancien modele -> illustration IA directe
+    const produitPrecis = Array.isArray(r.produits) && r.produits.some(x => x && x.nom);
+    if (!produitPrecis) try {
       const [commons, openverse] = await Promise.all([candidatsCommons(r.motsCles), candidatsOpenverse(r.motsCles)]);
       const candidats = [...commons, ...openverse.filter(o => !commons.some(c => c.url === o.url))].slice(0, 10);
       const i = await choisirImage(article, candidats, reglages, r.motsCles, r.format !== 'breve' && tempsRestant());
@@ -339,9 +384,22 @@ async function principal() {
     }
     if (image) { article.image = image; nbImages++; }
   }
+  // Rattrapage des illustrations : les articles deja en ligne sans image en recoivent une (quelques-uns par passage)
+  if (generation && tempsRestant()) {
+    const sansImage = publies.filter(a => !a.image && a.redaction === 'ia').slice(0, reglages.images?.rattrapageParPassage ?? 3);
+    for (const a of sansImage) {
+      if (!tempsRestant()) break;
+      try {
+        const prompt = `Realistic futuristic editorial illustration about: ${a.titreOriginal || a.titre}. High-tech, cinematic, no text, no logo, no real person`;
+        a.image = await genererImage(a, prompt, dossierImages, reglages); nbImages++; nbGenerees++;
+      } catch (e) { journal.push(`Images IA (rattrapage) : ${e.message}`); break; }
+    }
+  }
 
   // 7 quater. Video YouTube explicative (si la source n'en a pas) : 100 recherches gratuites par jour
   let nbVideos = 0;
+  // anciennes videos choisies sans controle de langue : retirees (mieux vaut pas de video qu'une video hors sujet)
+  for (const p of publies) if (p.videos?.length && !p.videoFr) p.videos = [];
   const jourVideo = new Date(MAINTENANT).toISOString().slice(0, 10);
   if (!etat.youtube || etat.youtube.jour !== jourVideo) etat.youtube = { jour: jourVideo, n: 0 };
   const ordreFormat = { complet: 0, moyen: 1, breve: 2 };
@@ -351,8 +409,13 @@ async function principal() {
     if (etat.youtube.n >= (reglages.videos?.maxParJour ?? 90) || nbVideos >= (reglages.videos?.maxParPassage ?? 4)) break;
     try {
       etat.youtube.n++;
-      const v = await chercherVideo(article, r.motsCles);
-      if (v) { article.videos = [v]; nbVideos++; }
+      const verifierIA = avecIA ? async (art, candidats) => {
+        const j = await appelerEtage(reglages, 'outil', `Tu vérifies des vidéos YouTube pour un article high-tech. Choisis la vidéo qui parle VRAIMENT du même sujet précis que l'article (même produit, même annonce), en français. Pas de vidéo générale, publicitaire, d'un autre produit ou trop ancienne. Si aucune ne convient, réponds -1.
+Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre, resume: art.resume }, videos: candidats.map((c, i) => ({ i, ...c })) }), 300);
+        return Number(j?.choix);
+      } : null;
+      const v = await chercherVideo(article, { produits: r.produits, verifierIA });
+      if (v) { article.videos = [v]; article.videoFr = true; nbVideos++; }
     } catch (e) { journal.push(`Vidéo YouTube : ${e.message}`); break; }
   }
 
@@ -362,6 +425,8 @@ async function principal() {
   let comparatifs = await lireJSON(join(DOSSIER, 'comparatifs.json'), []);
   const ajouterProduit = (p, origine, idArticle, lienPresse) => {
     if (!p || !p.nom || String(p.nom).length < 3) return;
+    // pas de logiciel, systeme, service ou nom vague : un modele precis (marque + modele, au moins deux mots)
+    if (String(p.nom).trim().split(/\s+/).length < 2 || /^(windows|android|ios|ipados|macos|linux|chatgpt|gemini|copilot|claude|one ui|hyperos|les |des |un |une )/i.test(String(p.nom).trim())) return;
     const cle = cleProduit(p.nom);
     let e = catalogue.find(x => x.cle === cle);
     if (!e) { e = { cle, nom: String(p.nom).slice(0, 80), marque: p.marque || '', categorie: String(p.categorie || '').toLowerCase(), gamme: String(p.gamme || '').toLowerCase(), origine, articles: [], ajouteLe: new Date(MAINTENANT).toISOString() }; catalogue.push(e); }
@@ -421,7 +486,26 @@ async function principal() {
       }
       if (!paire) for (const a of recents) { const b = recents.find(b => memeFamille(a, b) && rivaux(a, b)); if (b) { paire = [a, b]; break; } }
       if (!paire) for (const a of recents) { const b = recents.find(b => memeFamille(a, b)); if (b) { paire = [a, b]; break; } }
-      if (paire) {
+      // une fois sur deux (ou s'il n'y a pas de paire) : comparatif de groupe avec TOUS les produits comparables d'une meme gamme
+      // (pas de nombre fixe ; refait quand un nouveau produit rejoint la famille)
+      let groupe = null, cleFamille = '';
+      if (!liens.length && (!paire || etat.dossiers.comparatifs % 2 === 1)) {
+        const familles = new Map();
+        for (const t of recents) { const k = `${cleProduit(t.categorie)}|${cleProduit(t.gamme || '')}`; if (!familles.has(k)) familles.set(k, []); familles.get(k).push(t); }
+        for (const [k, liste] of [...familles].sort((x, y) => y[1].length - x[1].length)) {
+          const choix = liste.slice(0, 14);   // au-dela, le tableau ne serait plus lisible : les plus recents
+          const deja = comparatifs.find(c => c.groupe && c.famille === k);
+          const membres = choix.map(t => t.id).sort().join('|');
+          etat.groupesVus = etat.groupesVus || {};
+          if (choix.length >= 3 && etat.groupesVus[k] !== membres && (!deja || deja.membres?.join('|') !== membres)) { groupe = choix; cleFamille = k; etat.groupesVus[k] = membres; break; }
+        }
+      }
+      if (groupe) {
+        try {
+          const c = await comparatifGroupe(groupe, reglages, cleFamille);
+          if (c) { c.famille = cleFamille; comparatifs = comparatifs.filter(x => x.id !== c.id); comparatifs.push(c); etat.dossiers.comparatifs++; journal.push(`Comparatif de groupe écrit : ${c.produits.map(p => p.nom).join(' / ')}`); }
+        } catch (e) { journal.push(`Comparatif de groupe : ${e.message}`); }
+      } else if (paire) {
         try {
           const c = await comparatif(paire[0], paire[1], reglages, liens);
           if (c) { comparatifs.push(c); etat.dossiers.comparatifs++; journal.push(`Comparatif écrit : ${c.produitA} / ${c.produitB}`); }
@@ -455,6 +539,14 @@ async function principal() {
   await ecrireJSON(join(DOSSIER, 'comparatifs.json'), comparatifs.slice(-300));
   await ecrireJSON(join(DOSSIER, 'en-attente.json'), attente);
   await ecrireJSON(join(DOSSIER, 'rubriques.json'), rubriques.map(({ id, nom, court }) => ({ id, nom, court })));
+  try {
+    etat.pagesPartage = await ecrirePagesPartage(dirname(DOSSIER), [
+      ...garder.map(a => ({ fichier: `${a.id}.html`, route: `article/${encodeURIComponent(a.id)}`, titre: a.titre, description: a.chapo || a.resume, image: a.image?.url })),
+      ...tests.slice(-400).map(t => ({ fichier: `test-${t.id}.html`, route: `test/${encodeURIComponent(t.id)}`, titre: t.titre || `${t.produit} : test et note`, description: t.verdict || t.resume, image: t.image?.url })),
+      ...comparatifs.slice(-300).map(c => ({ fichier: `comparatif-${c.id}.html`, route: `comparatif/${encodeURIComponent(c.id)}`, titre: c.titre, description: c.intro, image: c.image?.url }))
+    ], etat.pagesPartage || {});
+    await ecrireRSS(dirname(DOSSIER), garder);
+  } catch (e) { journal.push(`Pages de partage : ${e.message}`); }
   await ecrireJSON(join(DOSSIER, 'meta.json'), {
     derniereMiseAJour: new Date(MAINTENANT).toISOString(),
     articles: garder.length,
@@ -467,7 +559,7 @@ async function principal() {
     imagesGenerees: nbGenerees,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, pairesPresse: (etat.pairesPresse || []).slice(-200) });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200) });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);

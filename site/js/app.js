@@ -1,8 +1,10 @@
-/* Radar Futur — application du site (sans bibliotheque externe).
-   Pages : #/ (accueil), #/rubrique/<id>, #/article/<id>, #/recherche/<mots> */
+/* Radar Futur — application du site (sans bibliothèque externe).
+   Pages : #/ (à la une), #/rubrique/<id>, #/article/<id>, #/recherche/<mots>, #/tests[/<catégorie>], #/test/<id>,
+           #/comparatifs[/<catégorie>], #/comparatif/<id>, #/labo[/noter/<produit> | /comparer/<a|b|c>], #/favoris */
 (function () {
   'use strict';
 
+  /* ======================= Données de base ======================= */
   const RUBRIQUES_PAR_DEFAUT = [
     { id: 'ia', nom: 'Intelligence artificielle', court: 'IA' },
     { id: 'robotique', nom: 'Robotique', court: 'Robots' },
@@ -14,110 +16,153 @@
     { id: 'emergentes', nom: 'Technologies émergentes', court: 'Émergent' },
     { id: 'telecom', nom: 'Télécommunications', court: 'Télécoms' }
   ];
-  const MATURITES = [
-    ['concept', 'Concept'], ['prototype', 'Prototype'],
-    ['experimentation', 'Expérimentation'], ['commercialise', 'Commercialisé']
-  ];
-  const PAR_PAGE = 12;
-  const COULEURS = { ia: '#8b5cff', robotique: '#3ee6ff', informatique: '#4d8bff', electronique: '#ff4fd8', automobile: '#ff9a3c', automatisation: '#3cffa0', spatial: '#a98bff', emergentes: '#ffd23c', telecom: '#2ce5c4' };
-  const couleur = id => COULEURS[id] || '#3ee6ff';
-
-  const etat = { articles: [], tests: [], comparatifs: [], rubriques: RUBRIQUES_PAR_DEFAUT, meta: null, filtres: { periode: 'tout', tri: 'date' }, affiches: PAR_PAGE };
-  const $ = sel => document.querySelector(sel);
-  const main = $('#contenu');
-
-  /* ---------- Outils ---------- */
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const lienSur = u => (/^https?:\/\//i.test(u || '') ? u : '#');
-  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const rubrique = id => etat.rubriques.find(r => r.id === id) || { id, nom: id, court: id };
-  const precise = s => s && !/^non pr[eé]cis[eé]/i.test(String(s).trim());
-
-  function dateRelative(iso) {
-    const d = new Date(iso), ecart = (Date.now() - d) / 1000;
-    if (ecart < 3600) return `il y a ${Math.max(1, Math.round(ecart / 60))} min`;
-    if (ecart < 86400) return `il y a ${Math.round(ecart / 3600)} h`;
-    if (ecart < 7 * 86400) return `il y a ${Math.round(ecart / 86400)} j`;
-    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  }
-  const dateLongue = iso => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
-
-  function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-
-  /* ---------- Visuels generes (aucune image copiee) ---------- */
-  const TEINTES = { ia: [265, 200], robotique: [190, 160], informatique: [210, 250], electronique: [330, 280], automobile: [20, 350], automatisation: [140, 180], spatial: [235, 285], emergentes: [45, 15], telecom: [175, 215] };
+  const MATURITES = [['concept', 'Concept'], ['prototype', 'Prototype'], ['experimentation', 'Expérimentation'], ['commercialise', 'Commercialisé']];
   const ICONES = {
-    ia: '<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+    ia: '<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
     robotique: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/>',
     informatique: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
     electronique: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
     automobile: '<path d="M4 16v-4l2.5-4.5h11L20 12v4z"/><circle cx="8" cy="16.5" r="1.8"/><circle cx="16" cy="16.5" r="1.8"/>',
     automatisation: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
     spatial: '<path d="M12 3c3 3 4 7 3 11H9C8 10 9 6 12 3z"/><path d="M9 14l-2 4 3-1M15 14l2 4-3-1M12 17v4"/>',
-    emergentes: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>',
+    emergentes: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/>',
     telecom: '<path d="M12 20v-7"/><circle cx="12" cy="11" r="1.5"/><path d="M8.5 7.5a5 5 0 0 0 0 7M15.5 7.5a5 5 0 0 1 0 7M5.5 4.5a9 9 0 0 0 0 13M18.5 4.5a9 9 0 0 1 0 13"/>'
   };
-  function visuel(a, compact) {
-    if (a.image && a.image.url && /^(https:\/\/|images\/)/.test(a.image.url)) {
-      return `<div class="visuel"><img src="${esc(a.image.url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">${a.image.ia && !compact ? '<span class="badge-ia">Image IA</span>' : ''}</div>`;
-    }
-    const [h1, h2] = TEINTES[a.rubrique] || [200, 240];
-    const g = hash(a.id), id = 'g' + a.id;
-    let points = '';
-    for (let i = 0; i < 14; i++) {
-      const x = (hash(a.id + i) % 320), y = (hash(i + a.id) % 180), r = 1 + (hash(a.id + 'r' + i) % 3);
-      points += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity="${0.15 + (i % 4) * 0.1}"/>`;
-    }
-    const cx = 60 + g % 200, cy = 40 + (g >> 8) % 100;
-    return `<div class="visuel" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
-      <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h1} 70% 32%)"/><stop offset="1" stop-color="hsl(${h2} 75% 14%)"/></linearGradient></defs>
-      <rect width="320" height="180" fill="url(#${id})"/>
-      <g fill="none" stroke="#fff" stroke-opacity=".18">${[30, 60, 95, 135].map(r => `<circle cx="${cx}" cy="${cy}" r="${r}"/>`).join('')}</g>
-      ${points}
-      ${compact ? '' : `<g transform="translate(250 110) scale(2.4)" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ICONES[a.rubrique] || ''}</g>`}
-    </svg></div>`;
-  }
+  const PAR_PAGE = 12;
+  const etat = { articles: [], tests: [], comparatifs: [], rubriques: RUBRIQUES_PAR_DEFAUT, meta: null, filtres: { periode: 'tout', tri: 'date', format: 'tout' }, affiches: PAR_PAGE };
 
-  /* ---------- Morceaux d'interface ---------- */
-  function etiquettes(a, avecRubrique = true) {
-    let h = '';
-    if (avecRubrique) h += `<span class="etiquette rubrique">${esc(rubrique(a.rubrique).court)}</span>`;
-    if (a.niveau === 'exceptionnel') h += '<span class="etiquette exceptionnel">★ Exceptionnel</span>';
-    if (a.meconnue) h += '<span class="etiquette">Pépite méconnue</span>';
-    if (a.format && formatTexte[a.format] && a.format !== 'moyen') h += `<span class="etiquette format-${a.format}">${formatTexte[a.format]}</span>`;
-    return `<div class="etiquettes">${h}</div>`;
+  /* ======================= Outils ======================= */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const main = $('#contenu'), racine = document.documentElement;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lienSur = u => (/^https?:\/\//i.test(u || '') ? u : '#');
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const rubrique = id => etat.rubriques.find(r => r.id === id) || { id, nom: id || 'Actualité', court: id || 'Actu' };
+  const precise = s => s && !/^non pr[eé]cis[eé]/i.test(String(s).trim());
+  const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+  const nombre = n => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+  function dateRelative(iso) {
+    const d = new Date(iso), ecart = (Date.now() - d) / 1000;
+    if (!isFinite(ecart)) return '';
+    if (ecart < 3600) return `il y a ${Math.max(1, Math.round(ecart / 60))} min`;
+    if (ecart < 86400) return `il y a ${Math.round(ecart / 3600)} h`;
+    if (ecart < 7 * 86400) return `il y a ${Math.round(ecart / 86400)} j`;
+    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
   }
-  const lienArticle = a => `#/article/${encodeURIComponent(a.id)}`;
-  // Reglages et favoris memorises dans ce navigateur (sans compte)
-  const memoire = { lire(c, d) { try { return JSON.parse(localStorage.getItem('rf-' + c)) ?? d; } catch { return d; } }, ecrire(c, v) { try { localStorage.setItem('rf-' + c, JSON.stringify(v)); } catch { /* stockage indisponible */ } } };
-  let favoris = new Set(memoire.lire('favoris', []));
+  const heure = iso => { const d = new Date(iso); return (Date.now() - d) < 86400e3 ? d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).replace('.', ''); };
+  const dateLongue = iso => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+  const icone = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[id] || ICONES.ia}</svg>`;
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  const mouvementReduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches || racine.dataset.lecture === 'oui';
+
+  // Mémoire locale (favoris, historique, réglages, analyses du Labo) : rien ne quitte ce navigateur
+  const memoire = {
+    lire(c, d) { try { return JSON.parse(localStorage.getItem('rf-' + c)) ?? d; } catch { return d; } },
+    ecrire(c, v) { try { localStorage.setItem('rf-' + c, JSON.stringify(v)); } catch { /* stockage plein ou interdit */ } }
+  };
+  const favoris = new Set(memoire.lire('favoris', []));
+  let copiesFavoris = memoire.lire('favoris-copies', {});      // copie des articles enregistrés : lisibles même archivés ou hors ligne
   const estFavori = id => favoris.has(id);
-  const basculerFavori = id => { if (favoris.has(id)) favoris.delete(id); else favoris.add(id); memoire.ecrire('favoris', [...favoris]); };
-  const tempsLecture = a => Math.max(1, Math.round([a.chapo, a.resume, ...(a.corps || [])].join(' ').split(/\s+/).length / 220));
-  const formatTexte = { complet: 'Dossier', moyen: 'Article', breve: 'Brève' };
-  const nbSources = a => (a.sources || []).length;
+  const allege = a => ({ id: a.id, titre: a.titre, chapo: a.chapo, resume: a.resume, corps: a.corps, rubrique: a.rubrique, date: a.date, sources: a.sources, image: a.image, format: a.format, redaction: a.redaction, details: a.details, lexique: a.lexique, maturite: a.maturite, langueOrigine: a.langueOrigine });
+  const basculerFavori = a => {
+    if (favoris.has(a.id)) { favoris.delete(a.id); delete copiesFavoris[a.id]; } else { favoris.add(a.id); copiesFavoris[a.id] = allege(a); }
+    memoire.ecrire('favoris', [...favoris]); memoire.ecrire('favoris-copies', copiesFavoris);
+  };
+  // produits enregistrés (fiches de test)
+  const produitsFavoris = new Set(memoire.lire('favoris-produits', []));
+  const basculerProduit = id => { if (produitsFavoris.has(id)) produitsFavoris.delete(id); else produitsFavoris.add(id); memoire.ecrire('favoris-produits', [...produitsFavoris]); };
+  let lus = memoire.lire('lus', {});
+  const masquees = new Set(memoire.lire('rubriques-masquees', []));     // rubriques que le lecteur ne veut pas voir à la une
+  const visibles = liste => masquees.size ? liste.filter(a => !masquees.has(a.rubrique)) : liste;
+  const marquerLu = id => { lus[id] = Date.now(); const cles = Object.keys(lus); if (cles.length > 400) cles.sort((a, b) => lus[a] - lus[b]).slice(0, cles.length - 400).forEach(k => delete lus[k]); memoire.ecrire('lus', lus); };
 
-  function carte(a) {
-    return `<a class="carte verre revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a)}<h3>${esc(a.titre)}</h3><p>${esc(a.resume)}</p>
-      <div class="meta">${etiquettes(a)}<span>${dateRelative(a.date)}</span><span>${tempsLecture(a)} min</span><span class="${nbSources(a) > 1 ? 'recoupe' : ''}">${nbSources(a) > 1 ? '✓ ' : ''}${nbSources(a)} source${nbSources(a) > 1 ? 's' : ''}</span>${estFavori(a.id) ? '<span class="coeur" aria-label="Dans vos favoris">♥</span>' : ''}</div></a>`;
+  // Petit message temporaire
+  function toast(texte) {
+    let t = $('#toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = texte; t.className = 'visible';
+    clearTimeout(toast.minuterie); toast.minuterie = setTimeout(() => { t.className = ''; }, 2600);
   }
-  function carteCompacte(a) {
-    return `<a class="carte carte-compacte verre revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a, true)}<div><h3>${esc(a.titre)}</h3>
-      <div class="meta">${etiquettes(a)}<span>${dateRelative(a.date)}</span></div></div></a>`;
+
+  /* ======================= IA (Worker Cloudflare, Groq gratuit) ======================= */
+  const assistantURL = (window.RADAR_CONFIG && window.RADAR_CONFIG.assistant) || '';
+  async function appelIA(action, donnees) {
+    if (!assistantURL) throw new Error('L’IA n’est pas branchée sur cette version du site.');
+    let rep;
+    try {
+      rep = await fetch(assistantURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...donnees }) });
+    } catch { throw new Error(navigator.onLine ? 'L’IA ne répond pas. Réessayez dans un instant.' : 'Pas de connexion : l’IA a besoin d’Internet.'); }
+    let json = {};
+    try { json = await rep.json(); } catch { /* réponse vide */ }
+    if (!rep.ok) throw new Error(json.erreur || 'L’IA est indisponible pour le moment.');
+    return json;
   }
+  // Texte de l'IA -> HTML propre (listes à puces, paragraphes, gras léger)
+  function texteIA(t) {
+    const lignes = String(t || '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
+    let html = '', liste = false;
+    const enrichir = s => esc(s.replace(/^#+\s*/, '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '$1');
+    for (const l of lignes) {
+      const puce = /^([•\-*–]|\d+[.)])\s+/.exec(l);
+      if (puce) { if (!liste) { html += '<ul>'; liste = true; } html += `<li>${enrichir(l.slice(puce[0].length))}</li>`; }
+      else { if (liste) { html += '</ul>'; liste = false; } html += `<p>${enrichir(l)}</p>`; }
+    }
+    return html + (liste ? '</ul>' : '');
+  }
+  const ORBE = (t = 20) => `<img src="images-site/orbe-ia.webp" alt="" width="${t}" height="${t}">`;
+
+  /* ======================= Partage (pages d'aperçu générées par le robot) ======================= */
+  const baseSite = () => location.href.split('#')[0].replace(/index\.html$/, '').replace(/\?.*$/, '');
+  async function partager(titre, fichier) {
+    const url = fichier && location.protocol === 'https:' ? `${baseSite()}a/${fichier}` : location.href;
+    try {
+      if (navigator.share) { await navigator.share({ title: titre, text: titre, url }); return; }
+      await navigator.clipboard.writeText(url); toast('Lien copié : collez-le où vous voulez');
+    } catch (e) { if (e && e.name !== 'AbortError') { try { await navigator.clipboard.writeText(url); toast('Lien copié'); } catch { toast('Copie impossible'); } } }
+  }
+
+  /* ======================= Morceaux d'interface ======================= */
+  function visuel(image, id, rub, opts = {}) {
+    if (image && image.url && /^(https:\/\/|images\/)/.test(image.url)) {
+      return `<div class="visuel"><img src="${esc(image.url)}" alt="" ${opts.prioritaire ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'sans-image'}))">${image.ia && opts.badge ? '<span class="badge-ia">Image générée par IA</span>' : ''}</div>`;
+    }
+    return `<div class="visuel"><div class="sans-image">${icone(rub)}</div></div>`;
+  }
+  const formatTexte = { complet: 'Dossier', breve: 'Brève' };
+  const nbSources = a => (a.sources || []).filter(s => !s.verification).length || (a.sources || []).length;
+  const tempsLecture = a => Math.max(1, Math.round([a.chapo, a.resume, ...(a.corps || [])].join(' ').split(/\s+/).length / 220));
+  const lienArticle = a => `#/article/${encodeURIComponent(a.id)}`;
+  function surtitre(a, avecRub = true) {
+    let h = avecRub ? `<span class="rub">${esc(rubrique(a.rubrique).court)}</span>` : '';
+    if (a.niveau === 'exceptionnel') h += '<span class="marque fort">Majeur</span>';
+    if (formatTexte[a.format]) h += `<span class="marque">${formatTexte[a.format]}</span>`;
+    if (a.meconnue) h += '<span class="marque">Peu relayé</span>';
+    return `<div class="surtitre">${h}</div>`;
+  }
+  function meta(a) {
+    const n = nbSources(a);
+    return `<div class="meta"><span>${dateRelative(a.date)}</span><span>${tempsLecture(a)} min</span><span class="${n > 1 ? 'recoupe' : ''}">${n > 1 ? '✓ ' : ''}${pluriel(n, 'source')}</span>${estFavori(a.id) ? '<span aria-label="Dans vos favoris">★ Favori</span>' : ''}</div>`;
+  }
+  const carte = a => `<a class="carte${lus[a.id] ? ' lu' : ''}" href="${lienArticle(a)}">${visuel(a.image, a.id, a.rubrique)}${surtitre(a)}<h3>${esc(a.titre)}</h3><p>${esc(a.resume)}</p>${meta(a)}</a>`;
   const vide = (titre, texte) => `<div class="vide"><strong>${esc(titre)}</strong>${texte}</div>`;
 
-  /* ---------- Selection editoriale ---------- */
-  const age = a => (Date.now() - Date.parse(a.date)) / 36e5; // en heures
-  // Importance du moment : la note du robot, attenuee avec le temps.
-  const importance = a => a.score * Math.exp(-age(a) / 120) + (a.niveau === 'exceptionnel' ? 25 : 0);
-
-  function selectionUne() {
-    const recents = etat.articles.filter(a => age(a) < 24 * 10);
-    const pool = recents.length ? recents : etat.articles;
-    return [...pool].sort((a, b) => importance(b) - importance(a)).slice(0, 4);
+  // Notes sur 10 : anneau sobre, couleur selon la note
+  const num = v => { if (v === null || v === undefined || v === '') return null; const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : null; };
+  const ix = v => { const x = Number(v); return Number.isInteger(x) ? x : -1; };
+  const enTexte = v => typeof v === 'string' ? v : v && typeof v === 'object' ? String(v.texte || v.description || Object.values(v).find(x => typeof x === 'string') || '') : String(v ?? '');
+  const couleurNote = n => n >= 8 ? 'var(--bon)' : n >= 6.5 ? 'var(--moyen)' : n >= 5 ? 'var(--faible)' : 'var(--mauvais)';
+  function note(n, t = 52) {
+    if (num(n) === null) return '';
+    const v = Math.max(0, Math.min(10, num(n)));
+    return `<span class="note" style="--t:${t}px;--v:${v};--nc:${couleurNote(v)}" role="img" aria-label="Note : ${nombre(v)} sur 10"><span>${nombre(v)}</span></span>`;
   }
 
+  /* ======================= Sélection éditoriale ======================= */
+  const age = a => (Date.now() - Date.parse(a.date)) / 36e5;
+  const importance = a => (a.score || 30) * Math.exp(-age(a) / 120) + (a.niveau === 'exceptionnel' ? 25 : 0) + (a.image ? 6 : 0);
+  const recentsDabord = l => [...l].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   function filtrer(liste) {
     const { periode, tri, format } = etat.filtres;
     const limites = { '24h': 24, '7j': 168, '30j': 720 };
@@ -125,722 +170,1018 @@
     if (format === 'longs') r = r.filter(a => a.format === 'complet' || a.format === 'moyen');
     else if (format === 'breves') r = r.filter(a => a.format === 'breve');
     else if (format === 'recoupes') r = r.filter(a => nbSources(a) > 1);
-    r.sort(tri === 'importance' ? (a, b) => importance(b) - importance(a) : (a, b) => Date.parse(b.date) - Date.parse(a.date));
-    return r;
+    else if (format === 'non-lus') r = r.filter(a => !lus[a.id]);
+    return tri === 'importance' ? r.sort((a, b) => importance(b) - importance(a)) : recentsDabord(r);
   }
-
-  function recommandations(art, n = 4) {
+  function recommandations(art, n = 3) {
     const mots = new Set(norm(art.titre).split(/\W+/).filter(m => m.length > 3));
     return etat.articles.filter(a => a.id !== art.id).map(a => {
-      let s = importance(a) * 0.3;
-      if (a.rubrique === art.rubrique) s += 30;
+      let s = importance(a) * .3 + (a.rubrique === art.rubrique ? 30 : 0) - (lus[a.id] ? 25 : 0);
       for (const m of norm(a.titre).split(/\W+/)) if (mots.has(m)) s += 8;
       return [s, a];
     }).sort((x, y) => y[0] - x[0]).slice(0, n).map(x => x[1]);
   }
 
-  /* ---------- Pages ---------- */
+  /* ======================= Listes avec filtres ======================= */
   function barreFiltres(total) {
-    const { periode, tri } = etat.filtres;
-    const opt = (v, t, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${t}</option>`;
+    const f = etat.filtres, opt = (v, t, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${t}</option>`;
     return `<div class="filtres">
-      <label class="cache" for="f-periode">Période</label>
-      <select id="f-periode">${opt('tout', 'Toutes les dates', periode)}${opt('24h', 'Dernières 24 h', periode)}${opt('7j', '7 derniers jours', periode)}${opt('30j', '30 derniers jours', periode)}</select>
-      <label class="cache" for="f-tri">Trier</label>
-      <select id="f-tri">${opt('date', 'Les plus récentes', tri)}${opt('importance', 'Les plus importantes', tri)}</select>
-      <label class="cache" for="f-format">Type d'article</label>
-      <select id="f-format">${opt('tout', 'Tous les formats', etat.filtres.format || 'tout')}${opt('longs', 'Articles détaillés', etat.filtres.format)}${opt('breves', 'Brèves', etat.filtres.format)}${opt('recoupes', 'Plusieurs sources', etat.filtres.format)}</select>
-      <span class="compteur">${total} article${total > 1 ? 's' : ''}</span></div>`;
+      <label class="cache" for="f-periode">Période</label><select id="f-periode">${opt('tout', 'Toutes les dates', f.periode)}${opt('24h', 'Dernières 24 h', f.periode)}${opt('7j', '7 derniers jours', f.periode)}${opt('30j', '30 derniers jours', f.periode)}</select>
+      <label class="cache" for="f-tri">Trier</label><select id="f-tri">${opt('date', 'Plus récentes', f.tri)}${opt('importance', 'Plus importantes', f.tri)}</select>
+      <label class="cache" for="f-format">Type</label><select id="f-format">${opt('tout', 'Tous les articles', f.format)}${opt('non-lus', 'Non lus', f.format)}${opt('longs', 'Articles détaillés', f.format)}${opt('breves', 'Brèves', f.format)}${opt('recoupes', 'Plusieurs sources', f.format)}</select>
+      <span class="compteur">${pluriel(total, 'article')}</span></div>`;
   }
-
   function listeAvecPlus(liste) {
-    if (!liste.length) return vide('Aucun article pour ces filtres', 'Essayez une autre période.');
+    if (!liste.length) return vide('Aucun article pour ces filtres', 'Essayez une autre période ou un autre type.');
     const montre = liste.slice(0, etat.affiches);
-    return `<div class="grille">${montre.map(carte).join('')}</div>` +
-      (liste.length > montre.length ? `<div class="centre"><button class="bouton" id="plus">Afficher plus d'articles</button></div>` : '');
+    return `<div class="grille">${montre.map(carte).join('')}</div>` + (liste.length > montre.length ? `<div class="centre"><button class="bouton" id="plus" type="button">Afficher plus d’articles</button></div>` : '');
   }
-
   function brancherFiltres(rerendre) {
-    const p = $('#f-periode'), t = $('#f-tri'), plus = $('#plus'), f = $('#f-format');
-    if (f) f.onchange = () => { etat.filtres.format = f.value; etat.affiches = PAR_PAGE; rerendre(); };
-    if (p) p.onchange = () => { etat.filtres.periode = p.value; etat.affiches = PAR_PAGE; rerendre(); };
-    if (t) t.onchange = () => { etat.filtres.tri = t.value; etat.affiches = PAR_PAGE; rerendre(); };
-    if (plus) plus.onclick = () => { etat.affiches += PAR_PAGE; rerendre(true); };
-  }
-
-  function pageAccueil(garderDefilement) {
-    document.title = 'Radar Futur';
-    if (!etat.articles.length) {
-      main.innerHTML = `<section class="hero">
-        <div class="revele"><h1>Le radar s’allume.</h1>
-          <p class="intro">Une IA lit pour vous les meilleurs médias high-tech, croise leurs informations et vous explique l’essentiel en français, en quelques minutes de lecture. Les premiers articles arrivent dans un instant.</p>
-          <div class="idees">${etat.rubriques.slice(0, 6).map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}">${esc(r.nom)}</a>`).join('')}</div></div>
-        ${radarHTML()}</section>`;
-      brancherRadar();
-      return;
+    for (const [id, cle] of [['f-periode', 'periode'], ['f-tri', 'tri'], ['f-format', 'format']]) {
+      const el = $('#' + id); if (el) el.onchange = () => { etat.filtres[cle] = el.value; etat.affiches = PAR_PAGE; rerendre(true); };
     }
-    const une = selectionUne();
-    const [principal, ...autres] = une;
-    const idsUne = new Set(une.map(a => a.id));
-    const meconnues = etat.articles.filter(a => a.meconnue && !idsUne.has(a.id)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 4);
-    const liste = filtrer(etat.articles);
-    const y = window.scrollY;
+    const plus = $('#plus'); if (plus) plus.onclick = () => { etat.affiches += PAR_PAGE; rerendre(true); };
+  }
+  const puceRubriques = courante => `<nav class="puces rubriques" aria-label="Rubriques"><a class="puce" href="#/"${!courante ? ' aria-current="true"' : ''}>Tout</a>${etat.rubriques.map(r => { const n = etat.articles.filter(a => a.rubrique === r.id).length; return n ? `<a class="puce" href="#/rubrique/${esc(r.id)}"${courante === r.id ? ' aria-current="true"' : ''}>${esc(r.court)} <b>${n}</b></a>` : ''; }).join('')}</nav>`;
+  const banniereDemo = () => window.RADAR_DEMO ? '<p class="vide" style="padding:12px;margin-bottom:16px">Aperçu de démonstration : articles fictifs.</p>' : '';
 
-    main.innerHTML = `${banniereDemo()}
-      <section class="hero">
-        <div class="revele">
-          <h1>Ce qui arrive demain, repéré aujourd’hui.</h1>
-          <p class="intro">Une IA lit pour vous les meilleurs médias high-tech, croise leurs informations et vous explique l’essentiel en français, en quelques minutes de lecture.</p>
-          <form class="demande" id="demande-hero"><label class="cache" for="question-hero">Votre question à l’IA</label>
-            <input id="question-hero" placeholder="Demandez à l’IA : quoi de neuf en IA ?" autocomplete="off">
-            <button type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Demander</button></form>
-          <div class="idees">${['Les nouveautés en IA', 'Les derniers smartphones', 'Les voitures électriques', 'Les robots humanoïdes'].map(t => `<button type="button">${t}</button>`).join('')}</div>
-        </div>
-        ${radarHTML()}
-      </section>
-      <section class="une" aria-labelledby="t-une">
-        <h2 class="cache" id="t-une">À la une</h2>
-        <a class="une-principale verre" style="--c:${couleur(principal.rubrique)}" href="${lienArticle(principal)}">${visuel(principal)}
-          <h3>${esc(principal.titre)}</h3><p>${esc(principal.resume)}</p>
-          <div class="meta" style="margin:10px 4px 2px">${etiquettes(principal)}<span>${dateRelative(principal.date)}</span><span>${nbSources(principal)} source${nbSources(principal) > 1 ? 's' : ''}</span></div></a>
-        <div class="une-liste">${autres.map(carteCompacte).join('')}</div>
-      </section>
-      ${sectionDossiers()}
-      <section class="section"><div class="section-titre"><h2>Explorer par rubrique</h2><p>${etat.articles.length} articles sur le radar</p></div>
-        <div class="mosaique">${etat.rubriques.map(r => `<a class="tuile verre revele" style="--c:${couleur(r.id)}" href="#/rubrique/${esc(r.id)}">${icone(r.id)}<div><strong>${esc(r.nom)}</strong><small>${etat.articles.filter(a => a.rubrique === r.id).length} articles</small></div></a>`).join('')}</div></section>
-      ${meconnues.length ? `<section class="section"><div class="section-titre"><h2>Pépites méconnues</h2><p>Des avancées prometteuses encore peu relayées</p></div>
-        <div class="grille">${meconnues.map(carte).join('')}</div></section>` : ''}
-      <section class="section"><div class="section-titre"><h2>Toutes les actualités</h2></div>
-        ${barreFiltres(liste.length)}${listeAvecPlus(liste)}</section>`;
-    brancherFiltres(g => { pageAccueil(g); });
-    brancherRadar();
-    $('#demande-hero').addEventListener('submit', e => { e.preventDefault(); const q = $('#question-hero').value.trim(); if (q) { $('#question-hero').value = ''; ouvrirAssistant(); demander(q); } });
-    main.querySelector('.idees').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ouvrirAssistant(); demander(b.textContent); } });
-    if (garderDefilement) window.scrollTo(0, y);
+  /* ======================= Accueil ======================= */
+  function exemplesLabo() {
+    const t = etat.tests.slice(0, 3).map(x => x.produit), c = etat.comparatifs.map(normComparatif)[0];
+    const ex = [];
+    if (t[0]) ex.push([`Noter ${t[0]}`, t[0]]);
+    if (c) ex.push([c.produits.map(p => p.nom).slice(0, 3).join(' vs '), c.produits.map(p => p.nom).slice(0, 3).join(' vs ')]);
+    if (t[1] && t[2]) ex.push([`${t[1]} vs ${t[2]}`, `${t[1]} vs ${t[2]}`]);
+    if (!ex.length) ex.push(['Un smartphone récent', 'Samsung Galaxy S25'], ['Deux ordinateurs portables', 'MacBook Air M4 vs Dell XPS 13']);
+    return ex;
+  }
+  const blocLabo = (titre = 'Le Labo IA', texte = 'Notez n’importe quel produit high-tech, ou comparez-en plusieurs, même s’ils ne sont pas encore sur le site. L’IA va chercher les tests de la presse et les fiches techniques sur Internet.') => `
+    <section class="labo-bandeau">
+      <div><h2>${ORBE(30)}${esc(titre)}</h2><p>${esc(texte)}</p></div>
+      <form class="demande-ia" data-labo>
+        <div class="ligne"><label class="cache" for="labo-rapide">Produit à noter, ou produits à comparer</label>
+          <input id="labo-rapide" list="liste-produits" placeholder="Un produit, ou « produit A vs produit B »" autocomplete="off">
+          <button class="bouton plein" type="submit">Analyser</button></div>
+        <div class="exemples">${exemplesLabo().map(([t, v]) => `<button type="button" data-valeur="${esc(v)}">${esc(t)}</button>`).join('')}</div>
+      </form>
+    </section>`;
+  function brancherBlocLabo() {
+    $$('form[data-labo]').forEach(f => {
+      const champ = $('input', f);
+      f.addEventListener('submit', e => { e.preventDefault(); lancerDepuisTexte(champ.value); });
+      $('.exemples', f)?.addEventListener('click', e => { const b = e.target.closest('button'); if (b) lancerDepuisTexte(b.dataset.valeur); });
+    });
+  }
+  function lancerDepuisTexte(texte) {
+    const t = String(texte || '').trim(); if (!t) return;
+    // « A vs B », « A ou B », « A, B, C », « A et B » (B commence par une majuscule ou un chiffre : « Pixel 10 et iPhone 17 »)
+    const morceaux = t.split(/\s+(?:[vV][sS]\.?|versus|contre|ou)\s+|\s*[,;|]\s*|\s+et\s+(?=[A-ZÀ-Ý0-9]|i[A-Z])/).map(s => s.trim()).filter(s => s.length > 1);
+    location.hash = morceaux.length >= 2 ? `#/labo/comparer/${morceaux.map(encodeURIComponent).join('|')}` : `#/labo/noter/${encodeURIComponent(t)}`;
   }
 
-  function pageRubrique(id, garderDefilement) {
-    const r = rubrique(id);
+  function pointDuJour() {
+    const jour = etat.articles.filter(a => age(a) < 24);
+    const medias = new Set(etat.articles.flatMap(a => (a.sources || []).map(x => x.nom))).size;
+    const recoupes = jour.filter(a => nbSources(a) > 1).length;
+    const chiffres = [[jour.length, 'actus en 24 h'], [medias, 'médias suivis'], [recoupes, 'infos recoupées'], [etat.tests.length, 'produits notés'], [etat.comparatifs.length, 'comparatifs']];
+    return `<section class="point-jour" aria-label="Le point du jour">${chiffres.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</section>`;
+  }
+  // Première visite : en quatre points, ce que le site sait faire
+  const bienvenue = () => memoire.lire('bienvenue', false) ? '' : `<section class="bienvenue" id="bienvenue" aria-label="Bienvenue">
+      <div class="bienvenue-tete"><h2>Bienvenue sur Radar Futur</h2><button type="button" class="icone-bouton" id="bienvenue-ok" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <ul>
+        <li><b>L’actu high-tech, expliquée</b><span>L’IA lit les médias spécialisés, croise leurs infos et vous résume l’essentiel, sources à l’appui.</span></li>
+        <li><b>Tests et comparatifs</b><span>Des produits notés sur 10 et comparés par gamme, avec un questionnaire pour choisir.</span></li>
+        <li><b>Le Labo IA</b><span>Faites noter ou comparer n’importe quel produit, même absent du site.</span></li>
+        <li><b>L’assistant</b><span>Touchez l’orbe en bas à droite pour poser une question sur l’actu.</span></li>
+      </ul></section>`;
+  function pageAccueil(garder) {
+    document.title = 'Radar Futur — l’actualité high-tech expliquée par l’IA';
+    if (!etat.articles.length) {
+      main.innerHTML = navigator.onLine
+        ? `${blocLabo()}${vide('Les premières actualités arrivent', 'Le robot lit les médias high-tech toutes les quelques minutes. Revenez dans un instant.')}`
+        : vide('Pas de connexion', 'Les actualités s’afficheront dès que vous serez connecté. <br><button type="button" class="bouton" id="reessayer" style="margin-top:14px">Réessayer</button>');
+      $('#reessayer')?.addEventListener('click', () => actualiser(false));
+      brancherBlocLabo(); return;
+    }
+    const y = scrollY;
+    const arts = visibles(etat.articles).length ? visibles(etat.articles) : etat.articles;
+    const pool = arts.filter(a => age(a) < 72);
+    const classes = [...(pool.length >= 4 ? pool : arts)].sort((a, b) => importance(b) - importance(a));
+    const principal = classes.find(a => a.image) || classes[0];
+    const secondaires = classes.filter(a => a !== principal).slice(0, 3);
+    const pris = new Set([principal, ...secondaires].map(a => a.id));
+    const derniers = recentsDabord(arts).filter(a => !pris.has(a.id)).slice(0, 6);
+    const liste = filtrer(arts);
+    const tests = etat.tests.slice(0, 8), comps = etat.comparatifs.slice(0, 6).map(normComparatif);
+    main.innerHTML = `${banniereDemo()}${bienvenue()}${puceRubriques('')}
+      <section class="une" aria-label="À la une">
+        <a class="une-principale${lus[principal.id] ? ' lu' : ''}" href="${lienArticle(principal)}">${visuel(principal.image, principal.id, principal.rubrique, { prioritaire: true })}
+          ${surtitre(principal)}<h2>${esc(principal.titre)}</h2><p>${esc(principal.chapo || principal.resume)}</p>${meta(principal)}</a>
+        <div class="une-cote"><h2><span class="direct-point" aria-hidden="true"></span>Dernières actus</h2>
+          <ol class="fil-recent">${derniers.map(a => `<li><a href="${lienArticle(a)}"><time datetime="${esc(a.date)}">${heure(a.date)}</time><span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court)} · ${pluriel(nbSources(a), 'source')}</small></span></a></li>`).join('')}</ol></div>
+      </section>
+      <div class="une-secondaires">${secondaires.map(carte).join('')}</div>
+      ${pointDuJour()}
+      <section class="section duo">
+        <div><div class="tete-section"><h2>Les plus importants</h2><span class="tete-note">sur 3 jours</span></div>
+          <ol class="classement">${[...arts].filter(a => age(a) < 72).sort((a, b) => importance(b) - importance(a)).filter(a => !pris.has(a.id)).slice(0, 5).map((a, i) => `<li><a href="${lienArticle(a)}"><span class="rang">${i + 1}</span><span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court)} · ${dateRelative(a.date)}</small></span>${a.image ? `<img src="${esc(a.image.url)}" alt="" loading="lazy">` : ''}</a></li>`).join('')}</ol></div>
+        <div><div class="tete-section"><h2>Les rubriques</h2></div>
+          <div class="tuiles">${etat.rubriques.filter(r => !masquees.has(r.id)).map(r => { const l = recentsDabord(etat.articles.filter(a => a.rubrique === r.id)); return l.length ? `<a class="tuile" href="#/rubrique/${esc(r.id)}"><span class="tuile-icone">${icone(r.id)}</span><span class="tuile-texte"><b>${esc(r.nom)}</b><small>${esc(l[0].titre)}</small></span><span class="tuile-n">${l.length}</span></a>` : ''; }).join('')}</div></div>
+      </section>
+      ${blocLabo()}
+      ${tests.length ? `<section class="section"><div class="tete-section"><h2>Derniers tests</h2><a class="lien-fleche" href="#/tests">Tous les tests</a></div><div class="rangee">${tests.map(carteTest).join('')}</div></section>` : ''}
+      ${comps.length ? `<section class="section"><div class="tete-section"><h2>Comparatifs</h2><a class="lien-fleche" href="#/comparatifs">Tous les comparatifs</a></div><div class="rangee">${comps.map(carteComp).join('')}</div></section>` : ''}
+      <section class="section">${radarHTML()}</section>
+      <section class="section"><div class="tete-section"><h2>Toutes les actualités</h2>${masquees.size ? `<button type="button" class="lien-fleche bouton-texte" id="voir-masquees">${pluriel(masquees.size, 'rubrique')} masquée${masquees.size > 1 ? 's' : ''} · Modifier</button>` : ''}</div>${barreFiltres(liste.length)}${listeAvecPlus(liste)}</section>`;
+    brancherFiltres(g => pageAccueil(g));
+    $('#bienvenue-ok')?.addEventListener('click', () => { memoire.ecrire('bienvenue', true); $('#bienvenue').remove(); });
+    $('#voir-masquees')?.addEventListener('click', () => $('#bouton-reglages').click());
+    brancherBlocLabo(); brancherRadar(); brancherSelection();
+    if (garder) scrollTo(0, y);
+  }
+
+  function pageRubrique(id, garder) {
+    const r = rubrique(id), y = scrollY;
     document.title = `${r.nom} — Radar Futur`;
     const liste = filtrer(etat.articles.filter(a => a.rubrique === id));
-    const y = window.scrollY;
-    main.innerHTML = `${banniereDemo()}<section class="section"><div class="section-titre"><h2>${esc(r.nom)}</h2></div>
-      ${barreFiltres(liste.length)}${listeAvecPlus(liste)}</section>`;
+    main.innerHTML = `${puceRubriques(id)}<header class="tete-page"><h1>${esc(r.nom)}</h1></header>${barreFiltres(liste.length)}${listeAvecPlus(liste)}`;
     brancherFiltres(g => pageRubrique(id, g));
-    if (garderDefilement) window.scrollTo(0, y);
+    if (garder) scrollTo(0, y);
   }
 
   function pageRecherche(q) {
     document.title = `Recherche : ${q} — Radar Futur`;
     $('#champ-recherche').value = q;
     const termes = norm(q).split(/\s+/).filter(Boolean);
-    const res = etat.articles.filter(a => {
-      const t = norm([a.titre, a.titreOriginal, a.resume, rubrique(a.rubrique).nom, ...(a.sources || []).map(s => s.nom + ' ' + s.titre)].join(' '));
-      return termes.every(m => t.includes(m));
-    }).sort((a, b) => importance(b) - importance(a));
-    main.innerHTML = `<section class="section"><div class="section-titre"><h2>Résultats pour « ${esc(q)} »</h2><p>${res.length} article${res.length > 1 ? 's' : ''}</p></div>
-      ${res.length ? `<div class="grille">${res.map(carte).join('')}</div>` : vide('Aucun résultat', 'Essayez un autre mot, en français ou en anglais.')}</section>`;
+    const trouve = t => termes.every(m => norm(t).includes(m));
+    const arts = etat.articles.filter(a => trouve([a.titre, a.titreOriginal, a.resume, rubrique(a.rubrique).nom, ...(a.sources || []).map(s => s.nom)].join(' '))).sort((a, b) => importance(b) - importance(a));
+    const tests = etat.tests.filter(t => trouve([t.produit, t.categorie, t.marque].join(' ')));
+    const comps = etat.comparatifs.map(normComparatif).filter(c => trouve([c.titre, ...c.produits.map(p => p.nom)].join(' ')));
+    main.innerHTML = `<header class="tete-page"><h1>« ${esc(q)} »</h1><p>${pluriel(arts.length, 'article')}, ${pluriel(tests.length, 'test')}, ${pluriel(comps.length, 'comparatif')}</p></header>
+      ${tests.length || comps.length ? `<div class="rangee" style="margin-bottom:32px">${tests.map(carteTest).join('')}${comps.map(carteComp).join('')}</div>` : ''}
+      ${arts.length ? `<div class="grille">${arts.map(carte).join('')}</div>` : vide('Aucun article trouvé', 'Essayez un autre mot, ou demandez au Labo IA de noter ce produit.')}
+      <div class="centre"><a class="bouton" href="#/labo/noter/${encodeURIComponent(q)}">${ORBE(18)}Faire analyser « ${esc(q)} » par le Labo IA</a></div>`;
+    brancherSelection();
   }
 
+  /* ======================= Article ======================= */
+  const archivesLues = new Map(), archivesVues = new Map();
+  async function chercherArchive(id) {
+    const d = new Date();
+    for (let k = 0; k < 4; k++) {
+      const mois = new Date(d.getFullYear(), d.getMonth() - k, 1), cle = `${mois.getFullYear()}-${String(mois.getMonth() + 1).padStart(2, '0')}`;
+      if (!archivesLues.has(cle)) archivesLues.set(cle, await charger(`archives/${cle}.json`, []));
+      const a = (archivesLues.get(cle) || []).find(x => x.id === id); if (a) return a;
+    }
+    return null;
+  }
   function pageArticle(id) {
-    const a = etat.articles.find(x => x.id === id);
-    if (!a) { main.innerHTML = vide('Article introuvable', 'Il a peut-être été archivé. <a href="#/">Retour à l’accueil</a>'); return; }
+    let a = etat.articles.find(x => x.id === id) || archivesVues.get(id) || copiesFavoris[id];
+    if (!a) {
+      main.innerHTML = '<div class="chargement"><span class="roue"></span>Recherche de l’article dans les archives…</div>';
+      chercherArchive(id).then(t => {
+        if (!location.hash.includes(encodeURIComponent(id)) && !location.hash.includes(id)) return;
+        if (t) { archivesVues.set(id, { ...t, archive: true }); pageArticle(id); }
+        else main.innerHTML = vide('Article introuvable', 'Il a peut-être été retiré du site. <a href="#/">Retour à la une</a>');
+      });
+      return;
+    }
     document.title = `${a.titre} — Radar Futur`;
-    const r = rubrique(a.rubrique);
-    const d = a.details || {};
-    const fiche = [['fonctionnement', 'Comment ça marche'], ['innovation', 'Ce qui est nouveau'], ['applications', 'Applications possibles'], ['limites', 'Limites']]
-      .filter(([k]) => precise(d[k])).map(([k, t]) => `<div><h2>${t}</h2><p>${esc(d[k])}</p></div>`).join('');
-    const indexMat = MATURITES.findIndex(([k]) => norm(a.maturite).startsWith(k.slice(0, 6)));
-    const maturite = indexMat >= 0 ? `<h2 style="font-size:1rem;margin:28px 0 0">Niveau de développement</h2>
-      <div class="maturite">${MATURITES.map(([, t], i) => `<span class="${i === indexMat ? 'actif' : ''}">${t}</span>`).join('')}</div>` : '';
-    const redaction = a.redaction === 'ia'
-      ? 'Résumé rédigé automatiquement par une IA à partir des sources ci-dessous, sans ajout d’informations. En cas de doute, les sources font foi.'
-      : 'Extrait de la source originale, en attendant un résumé en français.';
-    const autres = recommandations(a);
-    const corps = Array.isArray(a.corps) && a.corps.length ? `<div class="corps">${a.corps.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '';
-    const lexique = Array.isArray(a.lexique) && a.lexique.length
-      ? `<h2 class="titre-bloc" style="margin-top:28px">Les mots à connaître</h2><div class="lexique">${a.lexique.map(l => `<details><summary>${esc(l.terme)}</summary><p>${esc(l.definition)}</p></details>`).join('')}</div>` : '';
-    const videos = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v))
-      .map(v => `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v}" title="Vidéo liée à l'article" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`).join('');
-    const credit = a.image && a.image.credit
-      ? `<p class="credit">${a.image.lien ? `<a href="${esc(lienSur(a.image.lien))}" target="_blank" rel="noopener noreferrer">${esc(a.image.credit)}</a>` : esc(a.image.credit)}</p>`
-      : '<p class="credit">Illustration générée automatiquement par le site.</p>';
-
-    main.innerHTML = `<article class="article verre" style="--c:${couleur(a.rubrique)}">
-      <div class="fil"><a href="#/">Accueil</a> › <a href="#/rubrique/${esc(a.rubrique)}">${esc(r.nom)}</a></div>
-      ${etiquettes(a)}
+    marquerLu(a.id);
+    const r = rubrique(a.rubrique), d = a.details || {};
+    const encadres = [['fonctionnement', 'Comment ça marche'], ['innovation', 'Ce qui est nouveau'], ['applications', 'À quoi ça sert'], ['limites', 'Les limites']]
+      .filter(([k]) => precise(d[k] || a[k])).map(([k, t]) => `<div><h3>${t}</h3><p>${esc(d[k] || a[k])}</p></div>`).join('');
+    const iMat = MATURITES.findIndex(([k]) => norm(a.maturite).startsWith(k.slice(0, 6)));
+    const paragraphes = Array.isArray(a.corps) && a.corps.length ? a.corps : [a.resume];
+    const test = etat.tests.find(x => (x.articles || []).includes(a.id));
+    const videos = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v));
+    const n = nbSources(a);
+    const credit = a.image && a.image.credit ? (a.image.lien ? `<a href="${esc(lienSur(a.image.lien))}" target="_blank" rel="noopener noreferrer">${esc(a.image.credit)}</a>` : esc(a.image.credit)) : '';
+    main.innerHTML = `<article class="article">
+      <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="#/">À la une</a><span aria-hidden="true">/</span><a class="rub" href="#/rubrique/${esc(a.rubrique)}">${esc(r.nom)}</a></nav>
       <h1>${esc(a.titre)}</h1>
-      <div class="meta">Publié ${dateLongue(a.date)}${a.majLe ? ` · mis à jour ${dateLongue(a.majLe)}` : ''} · ${tempsLecture(a)} min de lecture · ${nbSources(a)} source${nbSources(a) > 1 ? 's' : ''}${a.langueOrigine === 'en' ? ' · sources en anglais' : ''}</div>
-      <div class="actions-article">
-        <button type="button" class="action lentille lentille-claire" id="b-favori" aria-pressed="${estFavori(a.id)}">${estFavori(a.id) ? '♥ Dans vos favoris' : '♡ Ajouter aux favoris'}</button>
-        <button type="button" class="action lentille lentille-claire" id="b-partager">↗ Partager</button>
-        <button type="button" class="action lentille lentille-claire" id="b-ecouter">▶ Écouter</button>
-      </div>
-      ${(() => { const t = etat.tests.find(x => (x.articles || []).includes(a.id)); return t ? `<a class="lien-test" href="#/test/${esc(t.id)}">${noteAnneau(t.noteGlobale, 44)}<span><b>Fiche notée : ${esc(t.produit)}</b><small>Notre note, points forts et points faibles</small></span></a>` : ''; })()}
-      ${nbSources(a) > 1 ? `<p class="recoupement">✓ Informations croisées entre ${nbSources(a)} sources${a.verifieWeb ? ', dont une vérification sur Internet' : ''}.</p>` : ''}
-      ${visuel(a)}
-      ${credit}
       ${a.chapo ? `<p class="chapo">${esc(a.chapo)}</p>` : ''}
-      <p class="${a.chapo ? 'resume' : 'chapo'}">${esc(a.resume)}</p>
-      ${corps}
-      ${videos ? `<h2 class="titre-bloc">En vidéo</h2>${videos}` : ''}
-      ${fiche ? `<div class="fiche">${fiche}</div>` : ''}
-      ${maturite}
-      ${lexique}
-      <h2 style="font-size:1rem;margin:32px 0 0">Sources</h2>
-      <ul class="sources">${(a.sources || []).map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)} · ${dateLongue(s.date)} ↗</small></a></li>`).join('')}</ul>
-      <p class="avertissement" style="margin-top:16px">${redaction}</p>
+      <div class="meta"><span>${dateLongue(a.date)}</span>${a.majLe ? `<span>mis à jour ${dateRelative(a.majLe)}</span>` : ''}<span>${tempsLecture(a)} min de lecture</span><span class="${n > 1 ? 'recoupe' : ''}">${pluriel(n, 'source')}</span>${a.langueOrigine === 'en' ? '<span>traduit de l’anglais</span>' : ''}</div>
+      <div class="barre-outils">
+        <button type="button" class="bouton" id="b-ecouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter${voixDispo(a) && voixSite[a.id].d ? ` <small class="duree">${Math.max(1, Math.round(voixSite[a.id].d / 60))} min</small>` : ''}</button>
+        <button type="button" class="bouton bouton-ia" id="b-resumer">Résumer</button>
+        <button type="button" class="bouton" id="b-favori" aria-pressed="${estFavori(a.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>${estFavori(a.id) ? 'Enregistré' : 'Enregistrer'}</span></button>
+        <button type="button" class="bouton" id="b-partager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Partager</button>
+      </div>
+      ${a.image ? `<figure>${visuel(a.image, a.id, a.rubrique, { prioritaire: true, badge: true })}${credit ? `<figcaption>${credit}</figcaption>` : ''}</figure>` : ''}
+      ${n > 1 ? `<p class="recoupement">Informations recoupées entre ${n} médias${a.verifieWeb ? ', avec une vérification sur Internet' : ''}.</p>` : ''}
+      ${test ? `<a class="recoupement" style="text-decoration:none" href="#/test/${esc(test.id)}">${note(test.noteGlobale, 34)}<span><b style="color:var(--texte)">Fiche notée : ${esc(test.produit)}</b> — note, points forts et points faibles</span></a>` : ''}
+      <div class="texte" id="texte">
+        <div class="texte-original">${a.chapo ? `<p class="resume-lead">${esc(a.resume)}</p>` : ''}${paragraphes.map((p, i) => `<p data-i="${i}">${esc(p)}</p>`).join('')}</div>
+      </div>
+      ${encadres ? `<div class="encadres">${encadres}</div>` : ''}
+      ${iMat >= 0 ? `<h2 class="titre-bloc">Où en est cette technologie ?</h2><div class="maturite">${MATURITES.map(([, t], i) => `<span class="${i === iMat ? 'actif' : i < iMat ? 'fait' : ''}">${t}</span>`).join('')}</div>` : ''}
+      ${videos.length ? `<h2 class="titre-bloc">En vidéo</h2>${videos.map(v => `<div class="video"><button type="button" class="video-facade" data-video="${v}" style="background-image:url(https://i.ytimg.com/vi/${v}/hqdefault.jpg)" aria-label="Lire la vidéo"></button></div>`).join('')}` : ''}
+      ${Array.isArray(a.lexique) && a.lexique.length ? `<h2 class="titre-bloc">Les mots à connaître</h2><div class="lexique">${a.lexique.map(l => `<details><summary>${esc(l.terme)}</summary><p>${esc(l.definition)}</p></details>`).join('')}</div>` : ''}
+      <section class="outils-ia" aria-labelledby="t-outils">
+        <div class="outils-ia-tete">${ORBE(36)}<div><h2 id="t-outils">Aller plus loin avec l’IA</h2><p>Basé uniquement sur cet article et ses sources.</p></div></div>
+        <div class="choix-ia">
+          <button type="button" data-ia="resume">Résumer<small>L’essentiel en quelques points</small></button>
+          <button type="button" data-ia="simplifier">Expliquer simplement<small>Sans jargon, avec des exemples</small></button>
+          <button type="button" data-ia="approfondir">Aller plus loin<small>Contexte, enjeux, questions</small></button>
+          <button type="button" data-ia="question">Poser une question<small>Sur ce sujet précis</small></button>
+        </div>
+        <div id="zone-ia"></div>
+      </section>
+      <h2 class="titre-bloc">Sources</h2>
+      <ul class="sources">${(a.sources || []).map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)}${s.date ? ' · ' + dateLongue(s.date) : ''}${s.verification ? ' · vérification' : ''}</small></a></li>`).join('')}</ul>
+      ${a.archive ? '<p class="avertissement">Cet article est archivé : il n’est plus mis à jour.</p>' : ''}
+      <p class="avertissement">${a.redaction === 'ia' ? 'Article rédigé par l’IA de Radar Futur à partir des sources ci-dessus, sans ajout d’informations. En cas de doute, les sources font foi.' : 'Extrait de la source originale, en attendant un article rédigé en français.'} <a class="lien-discret" href="https://github.com/poulainnolanntech-lang/radar-futur/issues/new?title=${encodeURIComponent('Erreur dans l’article : ' + a.titre.slice(0, 80))}&body=${encodeURIComponent('Article : ' + baseSite() + '#/article/' + a.id + '\n\nCe qui est faux ou à corriger :\n')}" target="_blank" rel="noopener noreferrer">Signaler une erreur</a></p>
     </article>
-    ${autres.length ? `<section class="section"><div class="section-titre"><h2>À lire aussi</h2></div><div class="grille">${autres.map(carte).join('')}</div></section>` : ''}`;
+    ${(() => { const autres = recommandations(a); return autres.length ? `<section class="section"><div class="tete-section"><h2>À lire ensuite</h2></div><div class="grille">${autres.map(carte).join('')}</div></section>` : ''; })()}`;
+
     const bf = $('#b-favori');
-    bf.onclick = () => { basculerFavori(a.id); bf.setAttribute('aria-pressed', String(estFavori(a.id))); bf.textContent = estFavori(a.id) ? '♥ Dans vos favoris' : '♡ Ajouter aux favoris'; };
-    $('#b-partager').onclick = async () => {
-      const url = location.href;
-      try { if (navigator.share) await navigator.share({ title: a.titre, url }); else { await navigator.clipboard.writeText(url); $('#b-partager').textContent = '✓ Lien copié'; } } catch { /* partage annule */ }
-    };
-    const be = $('#b-ecouter');
-    if (!('speechSynthesis' in window)) be.remove();
-    else be.onclick = () => {
-      if (speechSynthesis.speaking) { speechSynthesis.cancel(); be.textContent = '▶ Écouter'; return; }
-      const u = new SpeechSynthesisUtterance([a.titre, a.chapo, a.resume, ...(a.corps || [])].filter(Boolean).join('. '));
-      u.lang = 'fr-FR'; u.onend = () => { be.textContent = '▶ Écouter'; };
-      speechSynthesis.speak(u); be.textContent = '■ Arrêter';
-    };
+    bf.onclick = () => { navigator.vibrate?.(8); basculerFavori(a); bf.setAttribute('aria-pressed', String(estFavori(a.id))); $('span', bf).textContent = estFavori(a.id) ? 'Enregistré' : 'Enregistrer'; toast(estFavori(a.id) ? 'Ajouté à vos favoris' : 'Retiré de vos favoris'); };
+    $('#b-partager').onclick = () => partager(a.titre, `${a.id}.html`);
+    $('#b-ecouter').onclick = () => lecteur.basculer(a);
+    $('#b-resumer').onclick = () => resumerArticle(a, true);
+    $$('.video-facade').forEach(b => b.onclick = () => { b.parentNode.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1" title="Vidéo liée à l’article" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; });
+    brancherOutilsIA(a);
   }
 
-  /* ---------- Tests et comparatifs (ecrits par l'IA) ---------- */
-  const couleurNote = n => n >= 8 ? '#3cffa0' : n >= 6.5 ? '#ffd23c' : n >= 5 ? '#ff9a3c' : '#ff5c7a';
-  function noteAnneau(n, taille = 64) {
-    const v = Math.max(0, Math.min(10, Number(n) || 0)), r = 26, c = 2 * Math.PI * r;
-    return `<svg class="note-anneau" width="${taille}" height="${taille}" viewBox="0 0 64 64" role="img" aria-label="Note : ${v.toLocaleString('fr-FR')} sur 10">
-      <circle cx="32" cy="32" r="${r}" fill="rgba(8,9,24,.55)" stroke="rgba(255,255,255,.12)" stroke-width="5"/>
-      <circle cx="32" cy="32" r="${r}" fill="none" stroke="${couleurNote(v)}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c * v / 10).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)" style="filter:drop-shadow(0 0 4px ${couleurNote(v)})"/>
-      <text x="32" y="37" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${v.toLocaleString('fr-FR')}</text></svg>`;
+  // Résumé : une vague de flou traverse le texte, puis le résumé prend sa place
+  async function resumerArticle(a, defiler) {
+    const texte = $('#texte'); if (!texte || texte.dataset.etat === 'attente') return;
+    if (texte.dataset.etat === 'resume') { $('#lire-tout')?.click(); return; }
+    if (defiler) texte.scrollIntoView({ behavior: mouvementReduit() ? 'auto' : 'smooth', block: 'start' });
+    texte.dataset.etat = 'attente';
+    if (!mouvementReduit()) { texte.classList.add('vague'); setTimeout(() => texte.classList.add('floute'), 250); }
+    let html, mention = 'Résumé généré par IA à partir de l’article.';
+    try {
+      const [r] = await Promise.all([appelIA('resume', { article: articlePourIA(a) }), pause(mouvementReduit() ? 0 : 1100)]);
+      html = texteIA(r.reponse);
+    } catch (e) {
+      html = `<p>${esc(a.resume)}</p>`; mention = `${e.message} Voici le résumé déjà rédigé pour cet article.`;
+    }
+    texte.classList.remove('vague', 'floute');
+    $('.texte-original', texte).hidden = true;
+    texte.insertAdjacentHTML('beforeend', `<div class="resume-ia"><h3>${ORBE(20)}L’essentiel en bref</h3>${html}<button type="button" class="bouton" id="lire-tout">Lire l’article complet</button><p class="mention-ia">${esc(mention)}</p></div>`);
+    texte.dataset.etat = 'resume';
+    $('#b-resumer')?.setAttribute('aria-pressed', 'true');
+    $('#lire-tout').onclick = () => { $('.resume-ia', texte).remove(); $('.texte-original', texte).hidden = false; texte.dataset.etat = ''; $('#b-resumer')?.setAttribute('aria-pressed', 'false'); };
   }
-  const visuelDossier = (img, id, rub) => visuel({ image: img, id, rubrique: rub || 'electronique' }, true);
-  const rubriqueCategorie = cat => /voiture|auto|vehicule|véhicule|moto|vélo|velo/i.test(cat) ? 'automobile' : /robot/i.test(cat) ? 'robotique' : /processeur|carte graphique|ordinateur|pc|ssd/i.test(cat) ? 'informatique' : 'electronique';
+  const articlePourIA = a => ({ titre: a.titre, chapo: a.chapo, resume: a.resume, corps: a.corps });
+  function brancherOutilsIA(a) {
+    const zone = $('#zone-ia');
+    $('.choix-ia').addEventListener('click', async e => {
+      const b = e.target.closest('button[data-ia]'); if (!b) return;
+      $$('.choix-ia button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const action = b.dataset.ia;
+      if (action === 'resume') { zone.innerHTML = ''; resumerArticle(a, true); return; }
+      if (action === 'question') {
+        zone.innerHTML = `<form class="question-article" id="q-article"><label class="cache" for="q-art">Votre question</label><input class="champ" id="q-art" placeholder="Par exemple : quand est-ce disponible en France ?" autocomplete="off"><button class="bouton plein" type="submit">Demander</button></form><div id="rep-question"></div>`;
+        $('#q-art').focus();
+        $('#q-article').onsubmit = async ev => {
+          ev.preventDefault(); const q = $('#q-art').value.trim(); if (!q) return;
+          const rep = $('#rep-question');
+          rep.innerHTML = `<div class="reponse-ia"><div class="attente"><span class="roue"></span>L’IA lit l’article…</div></div>`;
+          try { const r = await appelIA('question', { question: `${q} (à propos de l’article « ${a.titre} »)`, articles: [a.id] }); rep.innerHTML = `<div class="reponse-ia">${texteIA(r.reponse)}</div>`; }
+          catch (err) { rep.innerHTML = `<div class="reponse-ia erreur">${esc(err.message)}</div>`; }
+        };
+        return;
+      }
+      zone.innerHTML = `<div class="reponse-ia"><div class="attente"><span class="roue"></span>${action === 'simplifier' ? 'L’IA prépare une explication simple…' : 'L’IA rassemble le contexte…'}</div></div>`;
+      try { const r = await appelIA(action, { article: articlePourIA(a) }); zone.innerHTML = `<div class="reponse-ia">${texteIA(r.reponse)}</div><p class="mention-ia">Généré par IA à partir de l’article : vérifiez les points importants dans les sources.</p>`; }
+      catch (err) { zone.innerHTML = `<div class="reponse-ia erreur">${esc(err.message)}</div>`; }
+    });
+  }
+
+  /* ======================= Lecture à voix haute =======================
+     1. Voix du site : fichier audio créé à l'avance par une IA de voix libre (Pocket TTS de Kyutai), très naturelle.
+     2. Sinon, voix installée sur l'appareil (la plus naturelle disponible). */
+  let voixSite = {};                                   // articles qui ont leur fichier audio (audio/index.json)
+  const voixDispo = a => memoire.lire('source-voix', 'site') !== 'appareil' && !!voixSite[a.id];
+  const lecteurAppareil = (() => {
+    const ok = 'speechSynthesis' in window;
+    let morceaux = [], i = 0, article = null, barre = null, actif = false, jeton = 0, dernierP = null, echecs = 0;   // jeton : ignore les fins de phrases annulées
+    const voixFr = () => ok ? speechSynthesis.getVoices().filter(v => /^fr([-_]|$)/i.test(v.lang)) : [];
+    // la voix la plus naturelle disponible : voix « Natural / Online / Premium / Google » d'abord, voix robotiques en dernier
+    const note = v => (/natural|neural|online|network|réseau/i.test(v.name) ? 100 : 0) + (/premium|enhanced|améliorée|amelioree|siri/i.test(v.name) ? 80 : 0) + (/google/i.test(v.name) ? 60 : 0)
+      + (/denise|vivienne|henri|remy|rémy|eloise|éloïse|amelie|amélie|thomas|audrey|aurelie|aurélie|marie|daniel/i.test(v.name) ? 15 : 0) + (/fr[-_]FR/i.test(v.lang) ? 10 : 0)
+      - (/hortense|julie|paul|espeak|compact|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|jacques/i.test(v.name) ? 60 : 0);
+    function voix() {
+      const liste = voixFr(), choix = memoire.lire('voix', '');
+      return liste.find(v => v.name === choix) || [...liste].sort((x, y) => note(y) - note(x))[0] || null;
+    }
+    function dire(texte, fin) {
+      const u = new SpeechSynthesisUtterance(texte), v = voix(), j = jeton;
+      if (v) u.voice = v; u.lang = v?.lang || 'fr-FR'; u.rate = Number(memoire.lire('vitesse', '1')) || 1; u.pitch = 1;
+      let fini = false;
+      const terminer = () => { if (fini || j !== jeton) return; fini = true; fin(); };
+      u.onstart = () => { echecs = 0; };
+      u.onend = terminer;
+      u.onerror = e => {
+        if (e.error === 'interrupted' || e.error === 'canceled' || j !== jeton) return;
+        // la voix ne marche pas sur cet appareil : on n'enchaîne pas des phrases muettes
+        if (++echecs >= 2 && actif) { arreter(); toast('La lecture à voix haute ne fonctionne pas sur cet appareil. Essayez une autre voix dans les réglages.'); return; }
+        terminer();
+      };
+      speechSynthesis.speak(u);
+    }
+    const couper = () => { jeton++; if (ok) speechSynthesis.cancel(); };
+    function suivant() {
+      if (!actif) return;
+      $$('.texte p.lu-maintenant').forEach(p => p.classList.remove('lu-maintenant'));
+      if (i >= morceaux.length) { arreter(); return; }
+      const m = morceaux[i];
+      if (m.p != null) { const p = $(`.texte-original p[data-i="${m.p}"]`); if (p) { p.classList.add('lu-maintenant'); if (m.p !== dernierP && !mouvementReduit()) p.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+      dernierP = m.p;
+      if (barre) $('.avance i', barre).style.width = `${Math.round(i / morceaux.length * 100)}%`;
+      dire(m.t, () => { i++; suivant(); });
+    }
+    // Chrome coupe les textes trop longs : on lit phrase par phrase
+    const phrases = t => String(t).match(/[^.!?…]+[.!?…]*\s*/g)?.reduce((acc, s) => { if (acc.length && (acc[acc.length - 1] + s).length < 220) acc[acc.length - 1] += s; else acc.push(s); return acc; }, []) || [t];
+    function lancer(a) {
+      if (!ok) { toast('La lecture à voix haute n’est pas disponible sur ce navigateur'); return; }
+      if (!voixFr().length && speechSynthesis.getVoices().length) toast('Aucune voix française n’est installée sur cet appareil : la lecture risque d’avoir un accent.');
+      const occupe = speechSynthesis.speaking || speechSynthesis.pending;
+      couper();
+      article = a; i = 0; actif = true; dernierP = null; echecs = 0;
+      const paras = Array.isArray(a.corps) && a.corps.length ? a.corps : [a.resume];
+      morceaux = [{ t: a.titre }, ...(a.chapo ? [{ t: a.chapo }] : []), ...paras.flatMap((p, k) => phrases(p).map(t => ({ t, p: k })))];
+      afficher();
+      // iPhone : la première phrase doit partir tout de suite (dans le geste du doigt), sinon Safari refuse de parler.
+      // Chrome : juste après une annulation, il faut attendre un instant.
+      if (occupe) setTimeout(suivant, 80); else suivant();
+      $('#b-ecouter')?.setAttribute('aria-pressed', 'true');
+    }
+    function arreter() {
+      actif = false; couper();
+      $$('.texte p.lu-maintenant').forEach(p => p.classList.remove('lu-maintenant'));
+      barre?.remove(); barre = null; $('#b-ecouter')?.setAttribute('aria-pressed', 'false');
+    }
+    function afficher() {
+      barre?.remove();
+      barre = document.createElement('div'); barre.className = 'lecteur lentille'; barre.setAttribute('role', 'region'); barre.setAttribute('aria-label', 'Lecture à voix haute');
+      barre.innerHTML = `<button type="button" class="icone-bouton principal" data-l="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+        <div class="infos"><b>${esc(article.titre)}</b><small>${esc(voix()?.name?.replace(/\s*\(.*\)/, '') || 'Voix du téléphone')}</small><div class="avance"><i></i></div></div>
+        <label class="cache" for="l-vitesse">Vitesse</label><select id="l-vitesse">${[['0.9', '0,9×'], ['1', '1×'], ['1.2', '1,2×'], ['1.4', '1,4×']].map(([v, t]) => `<option value="${v}"${String(memoire.lire('vitesse', '1')) === v ? ' selected' : ''}>${t}</option>`).join('')}</select>
+        <button type="button" class="icone-bouton" data-l="stop" aria-label="Arrêter la lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+      document.body.appendChild(barre);
+      let enPause = false;
+      barre.addEventListener('click', e => {
+        const b = e.target.closest('[data-l]'); if (!b) return;
+        if (b.dataset.l === 'stop') return arreter();
+        if (!enPause) { actif = false; couper(); enPause = true; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'; b.setAttribute('aria-label', 'Reprendre'); }
+        else { actif = true; enPause = false; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>'; b.setAttribute('aria-label', 'Pause'); suivant(); }
+      });
+      $('#l-vitesse', barre).onchange = e => { memoire.ecrire('vitesse', e.target.value); marquerReglages(); if (actif) { couper(); setTimeout(suivant, 60); } };
+    }
+    if (ok) { speechSynthesis.getVoices(); speechSynthesis.addEventListener?.('voiceschanged', () => remplirVoix()); }
+    function remplirVoix() {
+      const sel = $('#choix-voix'); if (!sel) return;
+      const choix = memoire.lire('voix', ''), liste = [...voixFr()].sort((x, y) => note(y) - note(x));
+      sel.innerHTML = `<option value="">Automatique (la plus naturelle)</option>${liste.map(v => `<option value="${esc(v.name)}"${v.name === choix ? ' selected' : ''}>${esc(v.name.replace(/^Microsoft\s+/, ''))}</option>`).join('')}`;
+      if (!liste.length) sel.innerHTML = '<option value="">Aucune voix française sur cet appareil</option>';
+    }
+    return {
+      basculer(a) { if (actif && article?.id === a.id) arreter(); else lancer(a); },
+      arreter, remplirVoix, ouvert: () => !!barre, articleId: () => article?.id,
+      essai() { if (!ok) return toast('Lecture à voix haute indisponible'); if (actif) arreter(); couper(); dire('Bonjour ! Voici la voix qui lira les articles de Radar Futur.', () => {}); },
+      enCours: () => actif
+    };
+  })();
+
+  const lecteurFichier = (() => {
+    let audio = null, barre = null, article = null, segments = [], dernierP = null;
+    const temps = s => { s = Math.max(0, Math.round(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    // position approximative de chaque paragraphe dans l'audio (au prorata du nombre de lettres)
+    function preparerSegments(a) {
+      const paras = Array.isArray(a.corps) && a.corps.length ? a.corps : [a.resume];
+      const parts = [[a.titre, null], ...(a.chapo ? [[a.chapo, null]] : []), ...paras.map((t, k) => [t, k])];
+      const total = parts.reduce((n, [t]) => n + String(t || '').length, 0) || 1;
+      let cumul = 0;
+      segments = parts.map(([t, p]) => { cumul += String(t || '').length; return { p, fin: cumul / total }; });
+    }
+    function surligner() {
+      if (!audio || !audio.duration) return;
+      const r = audio.currentTime / audio.duration, seg = segments.find(x => r <= x.fin) || segments[segments.length - 1];
+      if (seg.p === dernierP) return;
+      dernierP = seg.p;
+      $$('.texte p.lu-maintenant').forEach(p => p.classList.remove('lu-maintenant'));
+      const el = seg.p != null && $(`.texte-original p[data-i="${seg.p}"]`);
+      if (el) { el.classList.add('lu-maintenant'); if (!mouvementReduit() && !document.hidden) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    }
+    function majBarre() {
+      if (!barre || !audio) return;
+      const d = audio.duration || voixSite[article.id]?.d || 0;
+      $('.temps', barre).textContent = `${temps(audio.currentTime)} / ${temps(d)}`;
+      const r = $('input[type=range]', barre); if (!r.matches(':active')) r.value = d ? Math.round(audio.currentTime / d * 1000) : 0;
+      $('[data-l=pause]', barre).innerHTML = audio.paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+      $('[data-l=pause]', barre).setAttribute('aria-label', audio.paused ? 'Lecture' : 'Pause');
+    }
+    function arreter() {
+      if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); }
+      audio = null; barre?.remove(); barre = null; dernierP = null;
+      $$('.texte p.lu-maintenant').forEach(p => p.classList.remove('lu-maintenant'));
+      $('#b-ecouter')?.setAttribute('aria-pressed', 'false');
+      if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
+    }
+    function lancer(a) {
+      arreter(); lecteurAppareil.arreter();
+      article = a; preparerSegments(a);
+      audio = new Audio(`audio/${encodeURIComponent(a.id)}.mp3?v=${voixSite[a.id].h || ''}`);
+      audio.preload = 'auto'; audio.playbackRate = Number(memoire.lire('vitesse', '1')) || 1;
+      barre = document.createElement('div'); barre.className = 'lecteur lecteur-fichier lentille'; barre.setAttribute('role', 'region'); barre.setAttribute('aria-label', 'Lecture de l’article');
+      barre.innerHTML = `<button type="button" class="icone-bouton principal" data-l="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+        <div class="infos"><b>${esc(a.titre)}</b><div class="ligne-temps"><label class="cache" for="l-position">Position dans l’article</label><input type="range" id="l-position" min="0" max="1000" value="0"><small class="temps">0:00</small></div></div>
+        <button type="button" class="icone-bouton" data-l="moins" aria-label="Reculer de 15 secondes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7 6 12l5 5M18 7l-5 5 5 5"/></svg></button>
+        <label class="cache" for="l-vitesse">Vitesse</label><select id="l-vitesse">${[['0.9', '0,9×'], ['1', '1×'], ['1.2', '1,2×'], ['1.4', '1,4×'], ['1.7', '1,7×']].map(([v, t]) => `<option value="${v}"${String(memoire.lire('vitesse', '1')) === v ? ' selected' : ''}>${t}</option>`).join('')}</select>
+        <button type="button" class="icone-bouton" data-l="stop" aria-label="Arrêter la lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+      document.body.appendChild(barre);
+      barre.addEventListener('click', e => {
+        const b = e.target.closest('[data-l]'); if (!b || !audio) return;
+        if (b.dataset.l === 'stop') arreter();
+        else if (b.dataset.l === 'moins') audio.currentTime = Math.max(0, audio.currentTime - 15);
+        else if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+      });
+      $('input[type=range]', barre).addEventListener('input', e => { if (audio?.duration) audio.currentTime = e.target.value / 1000 * audio.duration; });
+      $('#l-vitesse', barre).onchange = e => { memoire.ecrire('vitesse', e.target.value); if (audio) audio.playbackRate = Number(e.target.value); };
+      ['timeupdate', 'play', 'pause', 'loadedmetadata'].forEach(t => audio.addEventListener(t, () => { majBarre(); surligner(); }));
+      audio.addEventListener('ended', arreter);
+      audio.addEventListener('error', () => { const art = article; arreter(); toast('La voix du site n’a pas pu être chargée : lecture avec la voix de l’appareil'); lecteurAppareil.basculer(art); });
+      audio.play().catch(() => { majBarre(); });
+      $('#b-ecouter')?.setAttribute('aria-pressed', 'true');
+      // commandes sur l'écran verrouillé et dans le centre de contrôle du téléphone
+      if ('mediaSession' in navigator) {
+        const image = a.image?.url ? new URL(a.image.url, location.href).href : new URL('icones/icone-512.png', location.href).href;
+        navigator.mediaSession.metadata = new MediaMetadata({ title: a.titre, artist: 'Radar Futur', album: rubrique(a.rubrique).nom, artwork: [{ src: image, sizes: '512x512' }] });
+        const act = (n, f) => { try { navigator.mediaSession.setActionHandler(n, f); } catch { /* action non gérée */ } };
+        act('play', () => audio?.play()); act('pause', () => audio?.pause()); act('stop', arreter);
+        act('seekbackward', () => { if (audio) audio.currentTime = Math.max(0, audio.currentTime - 15); });
+        act('seekforward', () => { if (audio) audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
+      }
+    }
+    return { basculer(a) { if (audio && article?.id === a.id) arreter(); else lancer(a); }, arreter, ouvert: () => !!barre, articleId: () => article?.id };
+  })();
+
+  // Façade : la voix du site si l'article en a une, sinon celle de l'appareil
+  const lecteur = {
+    basculer(a) { if (voixDispo(a) && !lecteurAppareil.ouvert()) lecteurFichier.basculer(a); else { lecteurFichier.arreter(); lecteurAppareil.basculer(a); } },
+    arreter() { lecteurFichier.arreter(); lecteurAppareil.arreter(); },
+    ouvert: () => lecteurFichier.ouvert() || lecteurAppareil.ouvert(),
+    articleId: () => lecteurFichier.articleId() || lecteurAppareil.articleId(),
+    remplirVoix: () => lecteurAppareil.remplirVoix(),
+    essai: () => lecteurAppareil.essai()
+  };
+
+  /* ======================= Tests et comparatifs ======================= */
+  // Les comparatifs à deux produits (ancien format) et à plusieurs produits ont la même forme ici
+  function normComparatif(c) {
+    if (Array.isArray(c.produits)) return c;
+    const g = { a: 0, b: 1 };
+    return { ...c, produits: [{ id: c.a, nom: c.produitA, note: c.noteA, image: c.imageA }, { id: c.b, nom: c.produitB, note: c.noteB, image: c.imageB }],
+      tableau: (c.tableau || []).map(l => ({ critere: l.critere, valeurs: [l.a, l.b], meilleur: g[l.gagnant] ?? -1 })),
+      pourQui: [c.pourA, c.pourB], gagnant: g[c.gagnant] ?? -1 };
+  }
+  const origineTest = t => t.aLaDemande ? 'Analyse du Labo IA' : t.origineNote === 'testeurs' ? 'Moyenne des testeurs' : 'Avis de l’IA';
   function carteTest(t) {
-    return `<a class="carte carte-dossier verre revele" style="--c:${couleurNote(t.noteGlobale)}" href="#/test/${esc(t.id)}">${visuelDossier(t.image, t.id, rubriqueCategorie(t.categorie))}
-      <div class="dossier-note">${noteAnneau(t.noteGlobale, 58)}</div><span class="etiquette dossier">${t.origineNote === 'testeurs' ? 'Note des testeurs' : 'Avis de l’IA'} · ${esc(t.categorie)}</span><h3>${esc(t.produit)}</h3><p>${esc(t.verdict || t.resume)}</p></a>`;
+    const choisi = selection.has(t.id);
+    return `<article class="carte-test"><a class="carte-test-lien" href="#/test/${esc(t.id)}">${visuel(t.image, t.id, 'electronique')}<span class="note-coin">${note(t.noteGlobale, 50)}</span>
+      <div class="surtitre"><span class="rub">${esc(t.categorie || 'Produit')}</span><span>${origineTest(t)}</span></div><h3>${esc(t.produit)}</h3><p>${esc(t.verdict || t.resume)}</p></a>
+      <div class="pied-carte"><span>${dateRelative(t.date)}</span><button type="button" class="bouton-comparer" data-comparer="${esc(t.id)}" aria-pressed="${choisi}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg>${choisi ? 'Sélectionné' : 'Comparer'}</button></div></article>`;
   }
-  function carteComparatif(c) {
-    return `<a class="carte carte-dossier carte-vs verre revele" href="#/comparatif/${esc(c.id)}"><div class="vs-tete"><div>${noteAnneau(c.noteA, 52)}<b>${esc(c.produitA)}</b></div><span class="vs">VS</span><div>${noteAnneau(c.noteB, 52)}<b>${esc(c.produitB)}</b></div></div>
-      <span class="etiquette dossier">${c.origine === 'presse' ? 'D’après la presse' : 'Comparatif IA'} · ${esc(c.categorie)}</span><h3>${esc(c.titre)}</h3><p>${esc(c.intro)}</p></a>`;
-  }
-  const METHODE = 'Fiche rédigée par l’IA de Radar Futur à partir des tests publiés par la presse, de la fiche technique et de nos articles. Quand des testeurs ont noté le produit, la note affichée est la moyenne de leurs notes ; sinon c’est l’avis de l’IA, qui n’a pas eu le produit en main.';
-  function sectionDossiers() {
-    if (!etat.tests.length && !etat.comparatifs.length) return '';
-    return `<section class="section dossiers-accueil"><div class="section-titre"><h2>Tests et comparatifs</h2><p><a href="#/tests">Tous les tests</a> · <a href="#/comparatifs">Tous les comparatifs</a></p></div>
-      <div class="grille">${[...etat.comparatifs.slice(0, 2).map(carteComparatif), ...etat.tests.slice(0, 4).map(carteTest)].slice(0, 6).join('')}</div></section>`;
+  function carteComp(c) {
+    c = normComparatif(c);
+    return `<a class="carte-comp" href="#/comparatif/${esc(c.id)}"><div class="surtitre"><span class="rub">${esc(c.categorie || 'Comparatif')}</span><span>${c.produits.length} produits</span><span>${c.origine === 'presse' ? 'D’après la presse' : 'Analyse IA'}</span></div>
+      <div class="participants">${c.produits.slice(0, 6).map((p, i) => `<span class="participant${i === c.gagnant ? ' gagne' : ''}">${note(p.note, 28)}<span class="nom">${esc(p.nom)}</span></span>`).join('')}${c.produits.length > 6 ? `<span class="participant">+${c.produits.length - 6}</span>` : ''}</div>
+      <h3>${esc(c.titre)}</h3><p>${esc(c.intro)}</p></a>`;
   }
   function puceCategories(liste, base, courante) {
-    const cats = [...new Set(liste.map(x => x.categorie).filter(Boolean))].sort();
+    const cats = [...new Set(liste.map(x => x.categorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
     if (cats.length < 2) return '';
-    return `<div class="idees categories">${['', ...cats].map(c => `<a href="#/${base}${c ? '/' + encodeURIComponent(c) : ''}"${c === courante ? ' aria-current="true"' : ''}>${c ? esc(c) : 'Tout'}</a>`).join('')}</div>`;
+    return `<nav class="puces" style="margin-bottom:22px" aria-label="Catégories">${['', ...cats].map(c => `<a class="puce" href="#/${base}${c ? '/' + encodeURIComponent(c) : ''}"${c === (courante || '') ? ' aria-current="true"' : ''}>${c ? esc(c[0].toUpperCase() + c.slice(1)) : 'Tout'} <b>${c ? liste.filter(x => x.categorie === c).length : liste.length}</b></a>`).join('')}</nav>`;
   }
   function pageTests(cat) {
     document.title = 'Tests — Radar Futur';
+    const tri = etat.triTests || 'date';
     const liste = etat.tests.filter(t => !cat || t.categorie === cat);
-    main.innerHTML = `<section class="section"><div class="entete-dossiers"><span class="badge-dossier">★ Tests</span><h1>Les produits high-tech notés</h1><p>Pour chaque nouveauté, notre IA rassemble les tests de la presse et la fiche technique, puis attribue une note sur 10, critère par critère.</p></div>
+    if (tri === 'note') liste.sort((a, b) => (num(b.noteGlobale) ?? 0) - (num(a.noteGlobale) ?? 0));
+    else if (tri === 'testeurs') liste.sort((a, b) => (b.origineNote === 'testeurs') - (a.origineNote === 'testeurs') || (num(b.noteGlobale) ?? 0) - (num(a.noteGlobale) ?? 0));
+    main.innerHTML = `<header class="tete-page"><h1>Tests</h1><p>Chaque produit est noté sur 10, critère par critère. Quand des médias l’ont testé, la note est la moyenne de leurs notes ; sinon, c’est l’avis de notre IA à partir des fiches techniques. Sélectionnez plusieurs produits pour les comparer.</p></header>
       ${puceCategories(etat.tests, 'tests', cat)}
-      ${liste.length ? `<div class="grille">${liste.map(carteTest).join('')}</div>` : vide('Les premiers tests arrivent', 'Dès qu’un nouveau produit apparaît dans l’actualité, sa fiche notée est publiée ici.')}</section>`;
+      ${liste.length > 1 ? `<div class="filtres"><label class="cache" for="tri-tests">Trier les tests</label><select id="tri-tests"><option value="date"${tri === 'date' ? ' selected' : ''}>Plus récents</option><option value="note"${tri === 'note' ? ' selected' : ''}>Mieux notés</option><option value="testeurs"${tri === 'testeurs' ? ' selected' : ''}>Notés par la presse d’abord</option></select><span class="compteur">${pluriel(liste.length, 'produit')}</span></div>` : ''}
+      ${liste.length ? `<div class="grille">${liste.map(carteTest).join('')}</div>` : vide('Les premiers tests arrivent', 'Dès qu’un nouveau produit apparaît dans l’actualité, sa fiche notée est publiée ici.')}
+      ${blocLabo('Un produit manque ?', 'Le Labo IA peut noter n’importe quel produit high-tech en quelques secondes, à partir des tests de la presse et de sa fiche technique.')}`;
+    brancherBlocLabo(); brancherSelection();
+    const st = $('#tri-tests'); if (st) st.onchange = () => { etat.triTests = st.value; pageTests(cat); };
   }
   function pageComparatifs(cat) {
     document.title = 'Comparatifs — Radar Futur';
-    const liste = etat.comparatifs.filter(c => !cat || c.categorie === cat);
-    main.innerHTML = `<section class="section"><div class="entete-dossiers"><span class="badge-dossier">⇄ Comparatifs</span><h1>Lequel choisir ?</h1><p>Deux produits de la même gamme, comparés critère par critère par notre IA, avec un verdict clair.</p></div>
+    const liste = etat.comparatifs.map(normComparatif).filter(c => !cat || c.categorie === cat);
+    main.innerHTML = `<header class="tete-page"><h1>Comparatifs</h1><p>Des produits de la même gamme comparés critère par critère, avec un verdict clair et un questionnaire pour savoir lequel est fait pour vous.</p></header>
       ${puceCategories(etat.comparatifs, 'comparatifs', cat)}
-      ${liste.length ? `<div class="grille">${liste.map(carteComparatif).join('')}</div>` : vide('Les premiers comparatifs arrivent', 'Ils sont écrits dès que deux produits de la même gamme ont leur fiche notée.')}</section>`;
+      ${liste.length ? `<div class="grille">${liste.map(carteComp).join('')}</div>` : vide('Les premiers comparatifs arrivent', 'Ils sont écrits dès que plusieurs produits de la même gamme ont leur fiche notée.')}
+      ${blocLabo('Comparer vos propres produits', 'Indiquez deux produits ou plus, séparés par « vs » : le Labo IA les compare, même s’ils ne sont pas sur le site.')}`;
+    brancherBlocLabo();
   }
+
+  // Contenu d'une fiche notée (pages Test et résultats du Labo)
+  function contenuFiche(t) {
+    const nbPresse = (t.notesPresse || []).length;
+    const sources = (t.sources || []).filter(s => s && s.url);
+    return `<div class="fiche-tete"><div><div class="surtitre"><span class="rub">${esc(t.categorie || 'Produit')}</span>${t.gamme ? `<span>${esc(t.gamme)}</span>` : ''}<span class="etiquette-origine">${origineTest(t)}</span></div>
+        <h1>${esc(t.titre || t.produit)}</h1>${t.resume ? `<p class="chapo">${esc(t.resume)}</p>` : ''}</div>
+      <div class="note-bloc">${note(t.noteGlobale, 118)}<small>${t.origineNote === 'testeurs' ? `Moyenne de ${pluriel(nbPresse, 'test')} de la presse` : 'Note de l’IA, d’après les tests et la fiche technique'}${t.origineNote === 'testeurs' && t.noteIA ? `<br>Avis de l’IA : ${nombre(t.noteIA)}/10` : ''}</small></div></div>
+      ${t.image ? `<figure style="margin:24px 0 0">${visuel(t.image, t.id, 'electronique', { badge: true })}</figure>` : ''}
+      ${(t.criteres || []).length ? `<h2 class="titre-bloc">Les notes, critère par critère</h2><div class="criteres">${t.criteres.map(c => { const v = Math.max(0, Math.min(10, num(c.note) ?? 0)); return `<div class="critere"><div class="critere-ligne"><span>${esc(c.nom)}</span><span style="color:${couleurNote(v)}">${nombre(v)}/10</span></div><div class="jauge"><i style="width:${v * 10}%;background:${couleurNote(v)}"></i></div>${c.commentaire ? `<p>${esc(c.commentaire)}</p>` : ''}</div>`; }).join('')}</div>` : ''}
+      ${(t.pointsForts || []).length || (t.pointsFaibles || []).length ? `<div class="pour-contre"><div class="pour"><h2>Points forts</h2><ul>${(t.pointsForts || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="contre"><h2>Points faibles</h2><ul>${(t.pointsFaibles || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
+      ${(t.caracteristiques || []).length ? `<h2 class="titre-bloc">Fiche technique</h2><table class="table"><tbody>${t.caracteristiques.map(c => `<tr><th>${esc(c.nom)}</th><td>${esc(c.valeur)}</td></tr>`).join('')}${precise(t.prixIndicatif) ? `<tr><th>Prix indicatif</th><td>${esc(t.prixIndicatif)}</td></tr>` : ''}</tbody></table>` : ''}
+      ${nbPresse ? `<h2 class="titre-bloc">Les notes des testeurs</h2><div class="notes-presse">${t.notesPresse.map(n => `<span><b>${esc(n.note)}</b>${esc(n.media)}</span>`).join('')}</div>` : ''}
+      ${t.verdict ? `<div class="verdict"><h2>Verdict</h2><p>${esc(t.verdict)}</p>${t.pourQui ? `<p class="pour-qui"><b>Pour qui ?</b> ${esc(t.pourQui)}</p>` : ''}</div>` : ''}
+      ${sources.length ? `<h2 class="titre-bloc">Sources</h2><ul class="sources">${sources.map(s => { const interne = String(s.url).startsWith('#'); return `<li><a href="${esc(interne ? s.url : lienSur(s.url))}"${interne ? '' : ' target="_blank" rel="noopener noreferrer"'}>${esc(s.titre)}<small>${esc(s.nom)}</small></a></li>`; }).join('')}</ul>` : ''}`;
+  }
+  const METHODE = 'Fiche rédigée par l’IA de Radar Futur à partir des tests publiés par la presse, de la fiche technique et de nos articles. Quand des testeurs ont noté le produit, la note affichée est la moyenne de leurs notes ; sinon c’est l’avis de l’IA, qui n’a pas eu le produit en main.';
   function pageTest(id) {
     const t = etat.tests.find(x => x.id === id);
     if (!t) { main.innerHTML = vide('Test introuvable', '<a href="#/tests">Voir tous les tests</a>'); return; }
     document.title = `${t.produit} : test et note — Radar Futur`;
-    const comps = etat.comparatifs.filter(c => c.a === t.id || c.b === t.id);
-    main.innerHTML = `<article class="article dossier verre" style="--c:${couleurNote(t.noteGlobale)}">
-      <div class="fil"><a href="#/">Accueil</a> › <a href="#/tests">Tests</a> › ${esc(t.categorie)}</div>
-      <div class="test-tete"><div><span class="badge-dossier">★ Test · ${esc(t.categorie)}${t.gamme ? ' · ' + esc(t.gamme) : ''}</span><h1>${esc(t.titre)}</h1><p class="chapo">${esc(t.resume)}</p></div><div class="note-bloc">${noteAnneau(t.noteGlobale, 132)}<small>${t.origineNote === 'testeurs' ? `Moyenne des testeurs<br>(${t.notesPresse.length} test${t.notesPresse.length > 1 ? 's' : ''} de la presse)` : 'Avis de l’IA<br>(aucun testeur n’a encore noté)'}</small>${t.origineNote === 'testeurs' && t.noteIA ? `<small class="note-ia">Avis de l’IA : ${Number(t.noteIA).toLocaleString('fr-FR')}/10</small>` : ''}</div></div>
-      ${t.image ? visuelDossier(t.image, t.id) : ''}
-      <h2 class="titre-bloc">Les notes, critère par critère</h2>
-      <div class="criteres">${t.criteres.map(c => `<div class="critere"><div class="critere-ligne"><b>${esc(c.nom)}</b><span style="color:${couleurNote(c.note)}">${Number(c.note).toLocaleString('fr-FR')}/10</span></div><div class="jauge"><i style="width:${c.note * 10}%;background:${couleurNote(c.note)}"></i></div><p>${esc(c.commentaire)}</p></div>`).join('')}</div>
-      <div class="pour-contre"><div class="pour"><h2>Points forts</h2><ul>${t.pointsForts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="contre"><h2>Points faibles</h2><ul>${t.pointsFaibles.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
-      ${t.caracteristiques.length ? `<h2 class="titre-bloc">Fiche technique</h2><table class="table-dossier"><tbody>${t.caracteristiques.map(c => `<tr><th>${esc(c.nom)}</th><td>${esc(c.valeur)}</td></tr>`).join('')}<tr><th>Prix indicatif</th><td>${esc(t.prixIndicatif)}</td></tr></tbody></table>` : ''}
-      ${t.notesPresse.length ? `<h2 class="titre-bloc">Les notes des testeurs</h2><div class="notes-presse">${t.notesPresse.map(n => `<span><b>${esc(n.note)}</b>${esc(n.media)}</span>`).join('')}</div>` : ''}
-      <div class="verdict"><h2>Notre verdict</h2><p>${esc(t.verdict)}</p>${t.pourQui ? `<p class="pour-qui"><b>Pour qui ?</b> ${esc(t.pourQui)}</p>` : ''}</div>
-      ${comps.length ? `<h2 class="titre-bloc">Comparatifs</h2><div class="grille">${comps.map(carteComparatif).join('')}</div>` : ''}
-      <h2 style="font-size:1rem;margin:32px 0 0">Sources</h2>
-      <ul class="sources">${t.sources.map(s => `<li><a href="${esc(s.url.startsWith('#') ? s.url : lienSur(s.url))}"${s.url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${esc(s.titre)}<small>${esc(s.nom)}${s.url.startsWith('#') ? '' : ' ↗'}</small></a></li>`).join('')}</ul>
-      <p class="avertissement" style="margin-top:16px">${METHODE}</p></article>`;
+    const comps = etat.comparatifs.map(normComparatif).filter(c => c.produits.some(p => p.id === t.id));
+    const arts = etat.articles.filter(a => (t.articles || []).includes(a.id));
+    main.innerHTML = `<article class="article" style="width:min(820px,100%)">
+      <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="#/tests">Tests</a><span aria-hidden="true">/</span><a class="rub" href="#/tests/${encodeURIComponent(t.categorie || '')}">${esc(t.categorie || '')}</a></nav>
+      ${contenuFiche(t)}
+      <div class="actions-fiche">
+        <button type="button" class="bouton" data-comparer="${esc(t.id)}" aria-pressed="${selection.has(t.id)}">${selection.has(t.id) ? 'Dans le comparateur' : 'Ajouter au comparateur'}</button>
+        <button type="button" class="bouton" id="b-garder-produit" aria-pressed="${produitsFavoris.has(t.id)}">${produitsFavoris.has(t.id) ? 'Enregistré' : 'Enregistrer'}</button>
+        <a class="bouton" href="#/labo/comparer/${encodeURIComponent(t.produit)}|">Comparer avec un autre produit</a>
+        <button type="button" class="bouton" id="b-partager">Partager</button>
+      </div>
+      ${comps.length ? `<h2 class="titre-bloc">Dans nos comparatifs</h2><div class="grille">${comps.map(carteComp).join('')}</div>` : ''}
+      ${arts.length ? `<h2 class="titre-bloc">Dans l’actualité</h2><div class="grille">${arts.slice(0, 3).map(carte).join('')}</div>` : ''}
+      <p class="avertissement">${METHODE}</p></article>`;
+    $('#b-partager').onclick = () => partager(`${t.produit} : test et note`, `test-${t.id}.html`);
+    const bg = $('#b-garder-produit');
+    bg.onclick = () => { basculerProduit(t.id); const pris = produitsFavoris.has(t.id); bg.setAttribute('aria-pressed', String(pris)); bg.textContent = pris ? 'Enregistré' : 'Enregistrer'; toast(pris ? 'Produit ajouté à vos favoris' : 'Produit retiré de vos favoris'); };
+    brancherSelection();
   }
+
+  // Comparaison (comparatifs publiés, comparateur en direct, Labo IA)
+  function contenuComparaison(c) {
+    const n = c.produits.length;
+    const lienP = p => p.id && etat.tests.some(t => t.id === p.id) ? `href="#/test/${esc(p.id)}"` : '';
+    return `<div class="podium" style="--n:${n}">${c.produits.map((p, i) => `<${lienP(p) ? 'a' : 'div'} ${lienP(p)} class="produit${i === c.gagnant ? ' gagne' : ''}">${i === c.gagnant ? '<span class="choix">Notre choix</span>' : ''}${note(p.note, 68)}<b>${esc(p.nom)}</b></${lienP(p) ? 'a' : 'div'}>`).join('')}</div>
+      ${(c.tableau || []).length ? `<div class="table-defile"><table class="table-comp"><thead><tr><th scope="col">Critère</th>${c.produits.map(p => `<th scope="col">${esc(p.nom)}</th>`).join('')}</tr></thead><tbody>
+        ${c.tableau.map(l => `<tr><th scope="row">${esc(l.critere)}</th>${c.produits.map((_, i) => `<td class="${l.meilleur === i ? 'mieux' : ''}">${esc((l.valeurs || [])[i] ?? '—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+      ${(c.pourQui || []).some(Boolean) ? `<h2 class="titre-bloc">Lequel pour qui ?</h2><div class="pour-qui-liste">${c.produits.map((p, i) => c.pourQui[i] ? `<div><b>${esc(p.nom)}</b>${esc(c.pourQui[i])}</div>` : '').join('')}</div>` : ''}
+      ${c.verdict ? `<div class="verdict"><h2>Verdict${c.gagnant >= 0 && c.produits[c.gagnant] ? ` : ${esc(c.produits[c.gagnant].nom)}` : ''}</h2><p>${esc(c.verdict)}</p></div>` : ''}
+      ${(c.sources || []).length ? `<h2 class="titre-bloc">Sources</h2><ul class="sources">${c.sources.filter(s => s.url).map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)}</small></a></li>`).join('')}</ul>` : ''}`;
+  }
+  function fichesDe(c) { return c.produits.map(p => etat.tests.find(t => t.id === p.id) || { produit: p.nom, noteGlobale: p.note }); }
   function pageComparatif(id) {
-    const c = etat.comparatifs.find(x => x.id === id);
-    if (!c) { main.innerHTML = vide('Comparatif introuvable', '<a href="#/comparatifs">Voir tous les comparatifs</a>'); return; }
-    document.title = `${c.produitA} ou ${c.produitB} ? — Radar Futur`;
-    const nom = k => k === 'a' ? c.produitA : k === 'b' ? c.produitB : 'Égalité';
-    main.innerHTML = `<article class="article dossier verre">
-      <div class="fil"><a href="#/">Accueil</a> › <a href="#/comparatifs">Comparatifs</a> › ${esc(c.categorie)}</div>
-      <span class="badge-dossier">⇄ Comparatif · ${esc(c.categorie)}</span><h1>${esc(c.titre)}</h1><p class="chapo">${esc(c.intro)}</p>
-      <div class="duel"><a href="#/test/${esc(c.a)}" class="${c.gagnant === 'a' ? 'gagnant' : ''}">${noteAnneau(c.noteA, 96)}<b>${esc(c.produitA)}</b>${c.gagnant === 'a' ? '<span>Notre choix</span>' : ''}</a><span class="vs">VS</span><a href="#/test/${esc(c.b)}" class="${c.gagnant === 'b' ? 'gagnant' : ''}">${noteAnneau(c.noteB, 96)}<b>${esc(c.produitB)}</b>${c.gagnant === 'b' ? '<span>Notre choix</span>' : ''}</a></div>
-      <div class="table-defile"><table class="table-dossier table-duel"><thead><tr><th>Critère</th><th>${esc(c.produitA)}</th><th>${esc(c.produitB)}</th></tr></thead><tbody>
-        ${c.tableau.map(l => `<tr><th>${esc(l.critere)}</th><td class="${l.gagnant === 'a' ? 'mieux' : ''}">${esc(l.a)}</td><td class="${l.gagnant === 'b' ? 'mieux' : ''}">${esc(l.b)}</td></tr>`).join('')}</tbody></table></div>
-      <div class="pour-contre"><div class="pour"><h2>Choisir ${esc(c.produitA)} si…</h2><p>${esc(c.pourA)}</p></div><div class="pour"><h2>Choisir ${esc(c.produitB)} si…</h2><p>${esc(c.pourB)}</p></div></div>
-      <div class="verdict"><h2>Verdict : ${esc(nom(c.gagnant))}</h2><p>${esc(c.verdict)}</p></div>
-      ${(c.sources || []).length ? `<h2 style="font-size:1rem;margin:32px 0 0">Comparatifs et tests de la presse utilisés</h2><ul class="sources">${c.sources.map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)} ↗</small></a></li>`).join('')}</ul>` : ''}
-      <p class="avertissement" style="margin-top:16px">${c.origine === 'presse' ? 'Comparatif réécrit par l’IA de Radar Futur d’après les comparatifs publiés par les médias cités ci-dessus et les fiches notées des deux produits.' : 'Comparatif réalisé par l’IA de Radar Futur à partir des fiches notées des deux produits (tests de la presse, fiches techniques). Les produits n’ont pas été eus en main.'}</p></article>`;
+    const brut = etat.comparatifs.find(x => x.id === id);
+    if (!brut) { main.innerHTML = vide('Comparatif introuvable', '<a href="#/comparatifs">Voir tous les comparatifs</a>'); return; }
+    const c = normComparatif(brut);
+    document.title = `${c.titre} — Radar Futur`;
+    main.innerHTML = `<article class="article" style="width:min(980px,100%)">
+      <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="#/comparatifs">Comparatifs</a><span aria-hidden="true">/</span><a class="rub" href="#/comparatifs/${encodeURIComponent(c.categorie || '')}">${esc(c.categorie || '')}</a></nav>
+      <h1>${esc(c.titre)}</h1>${c.intro ? `<p class="chapo">${esc(c.intro)}</p>` : ''}
+      <div class="actions-fiche"><button type="button" class="bouton plein" id="b-questionnaire">${ORBE(18)}Lequel est fait pour moi ?</button><button type="button" class="bouton" id="b-partager">Partager</button></div>
+      ${contenuComparaison(c)}
+      <section class="questionnaire" id="questionnaire" aria-labelledby="t-quest">
+        <div class="outils-ia-tete">${ORBE(36)}<div><h2 id="t-quest">Lequel est fait pour moi ?</h2><p>Quelques questions créées par l’IA pour ce comparatif, puis un conseil personnalisé.</p></div></div>
+        <div id="zone-quest"><button type="button" class="bouton" id="b-quest-lancer" style="margin-top:14px">Commencer le questionnaire</button></div>
+      </section>
+      <p class="avertissement">${c.origine === 'presse' ? 'Comparatif réécrit par l’IA de Radar Futur d’après les comparatifs publiés par les médias cités et les fiches notées des produits.' : 'Comparatif réalisé par l’IA de Radar Futur à partir des fiches notées des produits (tests de la presse, fiches techniques). Les produits n’ont pas été eus en main.'}</p></article>`;
+    $('#b-partager').onclick = () => partager(c.titre, `comparatif-${c.id}.html`);
+    const lancer = () => questionnaire(fichesDe(c), $('#zone-quest'));
+    $('#b-questionnaire').onclick = () => { $('#questionnaire').scrollIntoView({ behavior: 'smooth', block: 'start' }); if ($('#b-quest-lancer')) lancer(); };
+    $('#b-quest-lancer').onclick = lancer;
+  }
+  async function questionnaire(fiches, zone) {
+    zone.innerHTML = `<div class="reponse-ia" style="margin-top:14px"><div class="attente"><span class="roue"></span>L’IA prépare les questions…</div></div>`;
+    try {
+      const { questions } = await appelIA('formulaire', { produits: fiches });
+      if (!Array.isArray(questions) || !questions.length) throw new Error('L’IA n’a pas pu préparer de questions. Réessayez.');
+      questions.forEach(q => { q.question = enTexte(q.question); q.options = (Array.isArray(q.options) ? q.options : []).map(enTexte).filter(Boolean); });
+      zone.innerHTML = `<form class="form-quest">${questions.map((q, i) => `<div class="question"><fieldset><legend>${esc(q.question)}</legend><div class="options">${q.options.map((o, k) => `<label><input type="radio" name="q${i}" value="${esc(o)}"${k === 0 ? ' required' : ''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset></div>`).join('')}
+        <button class="bouton plein" type="submit" style="margin-top:20px">Voir mon conseil</button></form><div class="conseil"></div>`;
+      $('.form-quest', zone).onsubmit = async e => {
+        e.preventDefault();
+        const reponses = {}; questions.forEach((q, i) => { const v = $(`input[name="q${i}"]:checked`, e.target); if (v) reponses[q.question] = v.value; });
+        const sortie = $('.conseil', zone);
+        sortie.innerHTML = `<div class="reponse-ia" style="margin-top:16px"><div class="attente"><span class="roue"></span>L’IA compare vos réponses aux produits…</div></div>`;
+        try { const r = await appelIA('conseil', { produits: fiches, reponses }); sortie.innerHTML = `<div class="resume-ia" style="margin-top:16px"><h3>${ORBE(20)}Notre conseil pour vous</h3>${texteIA(r.reponse)}</div>`; sortie.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        catch (err) { sortie.innerHTML = `<p class="erreur" style="margin-top:16px">${esc(err.message)}</p>`; }
+      };
+    } catch (e) { zone.innerHTML = `<p class="erreur" style="margin-top:14px">${esc(e.message)}</p><button type="button" class="bouton" style="margin-top:10px" id="b-quest-relance">Réessayer</button>`; $('#b-quest-relance').onclick = () => questionnaire(fiches, zone); }
   }
 
-  function pageFavoris() {
+  /* ======================= Sélection de produits et comparateur en direct ======================= */
+  const selection = new Set((memoire.lire('selection', []) || []).filter(Boolean));
+  const sauverSelection = () => memoire.ecrire('selection', [...selection]);
+  function brancherSelection() {
+    $$('[data-comparer]').forEach(b => {
+      if (b.dataset.branche) return; b.dataset.branche = '1';
+      b.addEventListener('click', e => {
+        e.preventDefault(); const id = b.dataset.comparer; navigator.vibrate?.(8);
+        if (selection.has(id)) selection.delete(id); else selection.add(id);
+        sauverSelection(); majBoutonsSelection(); majPanier();
+      });
+    });
+    majPanier();
+  }
+  function majBoutonsSelection() {
+    $$('[data-comparer]').forEach(b => {
+      const pris = selection.has(b.dataset.comparer); b.setAttribute('aria-pressed', String(pris));
+      if (b.classList.contains('bouton-comparer')) b.lastChild.textContent = pris ? 'Sélectionné' : 'Comparer';
+      else b.textContent = pris ? 'Dans le comparateur' : 'Ajouter au comparateur';
+    });
+  }
+  function majPanier() {
+    for (const id of [...selection]) if (!etat.tests.some(t => t.id === id)) selection.delete(id);
+    let p = $('#panier');
+    if (!selection.size) { p?.remove(); return; }
+    if (!p) { p = document.createElement('div'); p.id = 'panier'; p.className = 'panier lentille'; document.body.appendChild(p); }
+    const noms = [...selection].map(id => etat.tests.find(t => t.id === id)?.produit).filter(Boolean);
+    p.innerHTML = `<span class="noms">${esc(noms.join(', '))}<br><small>${noms.length > 1 ? `${noms.length} produits sélectionnés` : 'Choisissez au moins un autre produit'}</small></span>
+      <button type="button" class="icone-bouton" id="panier-vider" aria-label="Vider la sélection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button type="button" class="bouton plein" id="panier-comparer"${noms.length < 2 ? ' disabled title="Choisissez au moins deux produits"' : ''}>Comparer</button>`;
+    $('#panier-vider').onclick = () => { selection.clear(); sauverSelection(); majBoutonsSelection(); majPanier(); };
+    $('#panier-comparer').onclick = () => comparateur([...selection].map(id => etat.tests.find(t => t.id === id)).filter(Boolean));
+  }
+  async function comparateur(fiches) {
+    const f = ouvrirFeuille('Comparateur IA', true);
+    const corps = $('.feuille-corps', f);
+    corps.innerHTML = etapesIA(['Lecture des fiches notées', 'Comparaison critère par critère', 'Verdict']);
+    const minuterie = animerEtapes(corps);
+    try {
+      const { comparaison: r } = await appelIA('comparer', { produits: fiches });
+      clearInterval(minuterie);
+      if (!r || !Array.isArray(r.tableau)) throw new Error('L’IA n’a pas pu comparer ces produits. Réessayez.');
+      const c = { titre: r.titre, intro: r.intro, produits: fiches.map(t => ({ id: t.id, nom: t.produit, note: t.noteGlobale })), tableau: (r.tableau || []).map(l => ({ critere: enTexte(l.critere), valeurs: (l.valeurs || []).map(enTexte), meilleur: ix(l.meilleur) })),
+        pourQui: (Array.isArray(r.pourQui) ? r.pourQui : []).map(enTexte), verdict: enTexte(r.verdict), gagnant: ix(r.gagnant) };
+      corps.innerHTML = `<h2 style="margin-top:18px;font-size:1.5rem">${esc(c.titre || 'Comparaison')}</h2>${c.intro ? `<p style="margin-top:8px;color:var(--doux)">${esc(c.intro)}</p>` : ''}${contenuComparaison(c)}
+        <section class="questionnaire"><div class="outils-ia-tete">${ORBE(32)}<div><h2>Lequel est fait pour moi ?</h2><p>Répondez à quelques questions pour un conseil personnalisé.</p></div></div><div id="zone-quest-direct"><button type="button" class="bouton" style="margin-top:14px" id="quest-direct">Commencer</button></div></section>
+        <p class="avertissement">Comparaison générée en direct par l’IA à partir des fiches notées du site.</p>`;
+      $('#quest-direct').onclick = () => questionnaire(fiches, $('#zone-quest-direct'));
+      enregistrerLabo({ type: 'comparer', titre: c.titre || c.produits.map(p => p.nom).join(' vs '), comparaison: c });
+    } catch (e) { clearInterval(minuterie); corps.innerHTML = `<p class="erreur" style="margin-top:18px">${esc(e.message)}</p>`; }
+  }
+  const etapesIA = etapes => `<div class="etapes-ia" style="margin-top:18px">${etapes.map((e, i) => `<div class="${i ? 'attend' : 'encours'}">${esc(e)}</div>`).join('')}</div>`;
+  function animerEtapes(zone, pas = 2600) {
+    return setInterval(() => {
+      const enCours = $('.etapes-ia .encours', zone); if (!enCours) return;
+      const suite = enCours.nextElementSibling; if (!suite) return;
+      enCours.className = 'fait'; suite.className = 'encours';
+    }, pas);
+  }
+
+  /* ======================= Labo IA ======================= */
+  let laboHistorique = memoire.lire('labo', []);
+  function enregistrerLabo(entree) {
+    laboHistorique = [{ ...entree, quand: Date.now(), cle: String(Date.now()) }, ...laboHistorique.filter(x => x.titre !== entree.titre)].slice(0, 12);
+    memoire.ecrire('labo', laboHistorique);
+  }
+  function pageLabo(param) {
+    document.title = 'Labo IA — Radar Futur';
+    const brut = param.split('/').slice(1).join('/');
+    let valeur = brut; try { valeur = decodeURIComponent(brut); } catch { /* lien mal formé */ }
+    const mode0 = param.split('/')[0];
+    const mode = mode0 === 'comparer' ? 'comparer' : 'noter';
+    const produitsInit = mode === 'comparer' ? (valeur ? valeur.split('|') : ['', '']) : [];
+    while (mode === 'comparer' && produitsInit.length < 2) produitsInit.push('');
+    main.innerHTML = `<div class="labo">
+      <header class="tete-page"><img src="images-site/orbe-ia-grande.webp" alt="" width="64" height="64"><h1>Labo IA</h1><p>Notez ou comparez n’importe quel produit high-tech. L’IA cherche les tests de la presse et les fiches techniques sur Internet, puis rédige une analyse.</p></header>
+      <form class="labo-carte" id="labo-form">
+        <div class="segments" role="group" aria-label="Que voulez-vous faire ?"><button type="button" data-mode="noter" aria-pressed="${mode === 'noter'}">Noter un produit</button><button type="button" data-mode="comparer" aria-pressed="${mode === 'comparer'}">Comparer des produits</button></div>
+        <div class="labo-champs" id="labo-champs"></div>
+        <div class="labo-actions"><button type="button" class="bouton discret" id="labo-ajouter" hidden>+ Ajouter un produit</button><button class="bouton plein" type="submit" id="labo-lancer">Lancer l’analyse</button></div>
+        <p class="labo-aide">Astuce : écrivez le nom complet (marque et modèle), par exemple « Samsung Galaxy S25 Ultra ». Les produits déjà testés sur le site sont proposés automatiquement.</p>
+      </form>
+      <div class="labo-resultat" id="labo-resultat" aria-live="polite"></div>
+      <section class="labo-historique" id="labo-historique"></section></div>`;
+    const champs = $('#labo-champs');
+    let modeActuel = mode;
+    const ligne = (v = '', i = 0) => `<div class="ligne-produit"><label class="cache" for="p${i}">Produit ${i + 1}</label><input class="champ" id="p${i}" list="liste-produits" value="${esc(v)}" placeholder="${i ? 'Autre produit' : 'Nom du produit'}" autocomplete="off" required>${modeActuel === 'comparer' && i > 1 ? `<button type="button" class="icone-bouton" data-retirer aria-label="Retirer ce produit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>` : ''}</div>`;
+    const dessiner = vals => {
+      champs.innerHTML = vals.map(ligne).join('');
+      $('#labo-ajouter').hidden = modeActuel !== 'comparer' || vals.length >= 8;
+      $('#labo-lancer').textContent = modeActuel === 'comparer' ? 'Comparer' : 'Noter ce produit';
+    };
+    const valeurs = () => $$('input', champs).map(i => i.value.trim());
+    dessiner(mode === 'comparer' ? produitsInit : [valeur || '']);
+    $('.segments', $('#labo-form')).addEventListener('click', e => {
+      const b = e.target.closest('button[data-mode]'); if (!b) return;
+      modeActuel = b.dataset.mode; $$('.segments button', $('#labo-form')).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const v = valeurs().filter(Boolean); dessiner(modeActuel === 'comparer' ? [...v, '', ''].slice(0, Math.max(2, v.length)) : [v[0] || '']);
+    });
+    $('#labo-ajouter').onclick = () => { dessiner([...valeurs(), '']); $$('input', champs).at(-1).focus(); };
+    champs.addEventListener('click', e => { if (e.target.closest('[data-retirer]')) { e.target.closest('.ligne-produit').remove(); dessiner(valeurs()); } });
+    $('#labo-form').onsubmit = e => { e.preventDefault(); const v = valeurs().filter(Boolean); if (modeActuel === 'comparer' && v.length < 2) { toast('Indiquez au moins deux produits'); return; } analyserLabo(modeActuel, v); };
+    dessinerHistorique();
+    if (valeur && (mode === 'noter' || produitsInit.filter(Boolean).length >= 2)) analyserLabo(mode, mode === 'noter' ? [valeur] : produitsInit.filter(Boolean));
+  }
+  function dessinerHistorique() {
+    const h = $('#labo-historique'); if (!h) return;
+    h.innerHTML = laboHistorique.length ? `<div class="tete-section"><h2>Vos dernières analyses</h2><button type="button" class="lien-fleche" style="border:0;background:none" id="labo-effacer">Effacer</button></div><ul>${laboHistorique.map(x => `<li><button type="button" class="ouvrir" data-cle="${esc(x.cle)}">${esc(x.titre)}<small>${x.type === 'noter' ? 'Note' : 'Comparaison'} · ${dateRelative(new Date(x.quand).toISOString())}</small></button></li>`).join('')}</ul>` : '';
+    $('#labo-effacer')?.addEventListener('click', () => { laboHistorique = []; memoire.ecrire('labo', []); dessinerHistorique(); });
+    h.onclick = e => { const b = e.target.closest('.ouvrir'); if (!b) return; const x = laboHistorique.find(y => y.cle === b.dataset.cle); if (x) { afficherResultatLabo(x); $('#labo-resultat').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+  }
+  function afficherResultatLabo(x) {
+    const zone = $('#labo-resultat'); if (!zone) return;
+    if (x.type === 'noter') {
+      zone.innerHTML = `<article class="labo-carte">${contenuFiche(x.fiche)}<div class="actions-fiche"><a class="bouton" href="#/labo/comparer/${encodeURIComponent(x.fiche.produit)}|">Comparer avec un autre produit</a><button type="button" class="bouton" data-partager-labo="#/labo/noter/${encodeURIComponent(x.fiche.produit)}">Partager</button></div><p class="avertissement">Analyse générée à la demande par l’IA, à partir des titres des tests publiés par la presse et de la fiche technique trouvés sur Internet. L’IA n’a pas eu le produit en main : vérifiez les sources.</p></article>`;
+    } else {
+      const c = x.comparaison;
+      zone.innerHTML = `<article class="labo-carte"><h2 style="font-size:1.6rem">${esc(c.titre || 'Comparaison')}</h2>${c.intro ? `<p style="margin-top:8px;color:var(--doux)">${esc(c.intro)}</p>` : ''}${contenuComparaison(c)}<div class="actions-fiche"><button type="button" class="bouton" data-partager-labo="#/labo/comparer/${c.produits.map(p => encodeURIComponent(p.nom)).join('|')}">Partager cette comparaison</button></div><p class="avertissement">Comparaison générée par l’IA à partir des fiches du site et des informations trouvées sur Internet. Les produits n’ont pas été eus en main.</p></article>`;
+    }
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-partager-labo]'); if (!b) return;
+    const url = baseSite() + b.dataset.partagerLabo, titre = $('#labo-resultat h1, #labo-resultat h2')?.textContent || 'Analyse du Labo IA';
+    try { if (navigator.share) await navigator.share({ title: titre, text: `${titre} — Labo IA de Radar Futur`, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié : il relance la même analyse'); } } catch { /* partage annulé */ }
+  });
+  async function analyserLabo(mode, noms) {
+    const zone = $('#labo-resultat'); if (!zone) return;
+    const bouton = $('#labo-lancer'); bouton.disabled = true;
+    zone.innerHTML = etapesIA(mode === 'noter'
+      ? [`Recherche des tests de « ${noms[0]} » dans la presse`, 'Lecture de la fiche technique', 'Notation critère par critère', 'Rédaction de la fiche']
+      : [`Recherche d’informations sur ${pluriel(noms.length, 'produit')}`, 'Lecture des tests et fiches techniques', 'Comparaison critère par critère', 'Verdict']);
+    zone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const minuterie = animerEtapes(zone, 3200);
+    document.body.classList.add('ia-reflechit');
+    try {
+      if (mode === 'noter') {
+        const r = await appelIA('noter', { produit: noms[0] });
+        if (!r || !r.fiche) throw new Error('L’IA n’a pas pu analyser ce produit. Vérifiez son nom et réessayez.');
+        if (r.dejaPublie && r.fiche?.id && etat.tests.some(t => t.id === r.fiche.id)) { location.hash = `#/test/${encodeURIComponent(r.fiche.id)}`; return; }
+        const x = { type: 'noter', titre: r.fiche.produit || noms[0], fiche: r.fiche };
+        enregistrerLabo(x); afficherResultatLabo(x);
+      } else {
+        const { comparaison: r } = await appelIA('comparer-libre', { produits: noms });
+        if (!r || !Array.isArray(r.tableau)) throw new Error('L’IA n’a pas pu comparer ces produits. Réessayez.');
+        const produits = (r.produits && r.produits.length === noms.length ? r.produits : noms.map(n => ({ nom: n }))).map((p, i) => {
+          const t = etat.tests.find(x => norm(x.produit) === norm(noms[i]));
+          return { id: t?.id, nom: p.nom || noms[i], note: p.note ?? t?.noteGlobale };
+        });
+        const c = { titre: r.titre, intro: r.intro, produits, tableau: (r.tableau || []).map(l => ({ critere: enTexte(l.critere), valeurs: (l.valeurs || []).map(enTexte), meilleur: ix(l.meilleur) })), pourQui: (r.pourQui || []).map(enTexte), verdict: enTexte(r.verdict), gagnant: ix(r.gagnant), sources: r.sources || [] };
+        const x = { type: 'comparer', titre: c.titre || noms.join(' vs '), comparaison: c };
+        enregistrerLabo(x); afficherResultatLabo(x);
+      }
+      dessinerHistorique();
+    } catch (e) {
+      zone.innerHTML = `<div class="erreur">${esc(e.message)}</div>`;
+    } finally { clearInterval(minuterie); document.body.classList.remove('ia-reflechit'); if (bouton) bouton.disabled = false; }
+  }
+
+  /* ======================= Favoris et historique ======================= */
+  function pageFavoris(onglet) {
     document.title = 'Mes favoris — Radar Futur';
-    const liste = etat.articles.filter(a => estFavori(a.id)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-    main.innerHTML = `<section class="section"><div class="section-titre"><h2>Mes favoris</h2><p>${liste.length} article${liste.length > 1 ? 's' : ''} gardé${liste.length > 1 ? 's' : ''} dans ce navigateur</p></div>
-      ${liste.length ? `<div class="grille">${liste.map(carte).join('')}</div>` : vide('Aucun favori pour l’instant', 'Ouvrez un article et touchez « Ajouter aux favoris » pour le retrouver ici.')}</section>`;
+    const histo = onglet === 'historique';
+    const parId = new Map(etat.articles.map(a => [a.id, a]));
+    const liste = histo
+      ? etat.articles.filter(a => lus[a.id]).sort((a, b) => lus[b.id] - lus[a.id])
+      : recentsDabord([...favoris].map(id => parId.get(id) || copiesFavoris[id]).filter(Boolean));
+    const produits = [...produitsFavoris].map(id => etat.tests.find(t => t.id === id)).filter(Boolean);
+    main.innerHTML = `<header class="tete-page"><h1>${histo ? 'Historique' : 'Mes favoris'}</h1><p>Gardés dans ce navigateur, sans compte.</p></header>
+      <nav class="puces" style="margin-bottom:22px"><a class="puce" href="#/favoris"${!histo ? ' aria-current="true"' : ''}>Favoris <b>${favoris.size + produitsFavoris.size}</b></a><a class="puce" href="#/favoris/historique"${histo ? ' aria-current="true"' : ''}>Déjà lus <b>${Object.keys(lus).length}</b></a></nav>
+      ${liste.length ? `<div class="grille">${liste.map(carte).join('')}</div>` : vide(histo ? 'Aucun article lu pour l’instant' : 'Aucun favori pour l’instant', histo ? 'Les articles que vous ouvrez apparaissent ici.' : 'Dans un article, touchez « Enregistrer » pour le retrouver ici, même sans connexion.')}
+      ${!histo && produits.length ? `<section class="section"><div class="tete-section"><h2>Produits enregistrés</h2></div><div class="rangee">${produits.map(carteTest).join('')}</div></section>` : ''}
+      ${selection.size ? `<section class="section"><div class="tete-section"><h2>Votre sélection à comparer</h2></div><div class="rangee">${[...selection].map(id => etat.tests.find(t => t.id === id)).filter(Boolean).map(carteTest).join('')}</div></section>` : ''}`;
+    brancherSelection();
   }
 
-  function banniereDemo() {
-    return window.RADAR_DEMO ? '<p class="bandeau">Aperçu de démonstration : ces articles sont des exemples fictifs. Sur le vrai site, le robot les remplace par de vraies actualités avec leurs sources.</p>' : '';
-  }
-
-  /* ---------- Le radar ---------- */
-  const icone = id => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[id] || ''}</svg>`;
-  let radarAngle = 0, radarFiltre = null, radarJours = 10;
-  const radarCaches = new Set();
+  /* ======================= Le radar ======================= */
+  let radarFiltre = null;
   function radarHTML() {
-    const C = 250, rubs = etat.rubriques, n = rubs.length, pas = 360 / n;
-    const recents = etat.articles.filter(a => age(a) < 24 * 10).slice(0, 120);
+    radarFiltre = null;
+    const C = 250, R = 210, rubs = etat.rubriques, n = rubs.length, pas = 360 / n;
+    const recents = etat.articles.filter(a => age(a) < 24 * 10).slice(0, 140);
     const pol = (r, deg) => { const t = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)]; };
-    let axes = '', noms = '', points = '', secteurs = '';
+    let secteurs = '', noms = '', points = '';
     rubs.forEach((r, i) => {
-      const [x, y] = pol(222, i * pas); axes += `<line class="axe" x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
-      const [x2, y2] = pol(222, (i + 1) * pas);
-      secteurs += `<path class="secteur" data-rub="${esc(r.id)}" style="--c:${couleur(r.id)}" d="M${C} ${C} L${x.toFixed(1)} ${y.toFixed(1)} A222 222 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z"><title>${esc(r.nom)} : cliquer pour filtrer</title></path>`;
-      const [lx, ly] = pol(240, i * pas + pas / 2);
-      noms += `<text class="secteur-nom" data-rub="${esc(r.id)}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" style="fill:${couleur(r.id)}">${esc(r.court)}</text>`;
+      const [x, y] = pol(R, i * pas), [x2, y2] = pol(R, (i + 1) * pas), [lx, ly] = pol(R + 24, i * pas + pas / 2);
+      secteurs += `<path class="secteur" data-rub="${esc(r.id)}" d="M${C} ${C}L${x.toFixed(1)} ${y.toFixed(1)}A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z"/><line class="axe" x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+      noms += `<text class="secteur-nom" data-rub="${esc(r.id)}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${esc(r.court)}</text>`;
     });
     recents.forEach(a => {
       const i = Math.max(0, rubs.findIndex(r => r.id === a.rubrique));
-      const angle = i * pas + 6 + (hash(a.id) % 1000) / 1000 * (pas - 12);
-      const rayon = 34 + Math.min(age(a) / 240, 1) * 180;
-      const [x, y] = pol(rayon, angle), c = couleur(a.rubrique), taille = 3.5 + a.score / 30;
-      points += `<g class="cible" data-rub="${esc(a.rubrique)}" data-age="${Math.round(age(a))}">${a.niveau === 'exceptionnel' ? `<circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${taille}" fill="${c}"/>` : ''}<circle class="point" tabindex="0" role="link" aria-label="${esc(a.titre)}" data-id="${esc(a.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${taille.toFixed(1)}" fill="${c}" style="filter:drop-shadow(0 0 6px ${c})"/></g>`;
+      const [x, y] = pol(28 + Math.min(age(a) / 240, 1) * (R - 40), i * pas + 5 + (hash(a.id) % 1000) / 1000 * (pas - 10));
+      points += `<g class="cible" data-rub="${esc(a.rubrique)}"><circle class="point${a.niveau === 'exceptionnel' ? ' fort' : ''}" tabindex="0" role="link" aria-label="${esc(a.titre)}" data-id="${esc(a.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3 + (a.score || 30) / 28).toFixed(1)}"/></g>`;
     });
-    return `<div class="radar verre revele" id="radar">
-      <svg viewBox="0 0 500 500" role="group" aria-label="Radar des actualités : chaque point est un article, plus il est près du centre, plus il est récent. Cliquez une zone pour filtrer, faites glisser pour tourner.">
-        <defs><radialGradient id="radar-fond"><stop offset="0" stop-color="#8b5cff" stop-opacity=".25"/><stop offset="1" stop-color="#04050d" stop-opacity="0"/></radialGradient>
-          <linearGradient id="radar-balai" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ee6ff" stop-opacity="0"/><stop offset="1" stop-color="#3ee6ff" stop-opacity=".55"/></linearGradient></defs>
-        <circle cx="${C}" cy="${C}" r="222" fill="url(#radar-fond)"/>
-        <g class="tournant">${secteurs}
-        ${[60, 110, 165, 222].map(r => `<circle class="anneau" cx="${C}" cy="${C}" r="${r}"/>`).join('')}${axes}${noms}${points}</g>
-        <g class="balayage"><path d="M${C} ${C} L${C} ${C - 222} A222 222 0 0 1 ${(C + 222 * Math.sin(Math.PI / 4)).toFixed(1)} ${(C - 222 * Math.cos(Math.PI / 4)).toFixed(1)} Z" fill="url(#radar-balai)" opacity=".7"/><line x1="${C}" y1="${C}" x2="${C}" y2="${C - 222}" stroke="#3ee6ff" stroke-width="2" style="filter:drop-shadow(0 0 6px #3ee6ff)"/></g>
-        <g class="pings"></g>
-        <circle class="centre" cx="${C}" cy="${C}" r="14"><title>Accélérer le balayage</title></circle><circle cx="${C}" cy="${C}" r="5" fill="#fff" pointer-events="none"/>
-      </svg>
-      <button type="button" class="radar-agrandir lentille lentille-claire" aria-label="Ouvrir le radar en grand" title="Ouvrir en grand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-      <div class="radar-bulle verre" id="radar-bulle" hidden></div>
-      <div class="radar-panneau verre" id="radar-panneau" hidden></div>
-      <div class="radar-commandes" hidden>
-        <div class="legende-bascules">${rubs.map(r => `<button type="button" class="lentille lentille-claire" aria-pressed="true" data-rub="${esc(r.id)}" style="--c:${couleur(r.id)}">${esc(r.court)}</button>`).join('')}</div>
-        <label class="periode">Période : <input type="range" min="1" max="10" value="10" step="1"> <output>10 jours</output></label>
-        <p>Glissez pour faire tourner · cliquez une zone pour la filtrer · cliquez le centre pour accélérer</p>
-      </div>
-    </div>`;
+    const balai = `M${C} ${C}L${C} ${C - R}A${R} ${R} 0 0 1 ${(C + R * Math.sin(Math.PI / 5)).toFixed(1)} ${(C - R * Math.cos(Math.PI / 5)).toFixed(1)}Z`;
+    const compte = id => etat.articles.filter(a => a.rubrique === id && age(a) < 240).length;
+    return `<div class="radar-bloc">
+      <div class="radar-texte"><h2>Le radar</h2><p>Chaque point est une actualité des dix derniers jours : plus il est près du centre, plus elle est récente. Touchez une zone pour voir ses articles.</p>
+        <ul class="radar-liste">${rubs.map(r => `<li><button type="button" data-rub="${esc(r.id)}" aria-pressed="false">${esc(r.court)}<b>${compte(r.id)}</b></button></li>`).join('')}</ul>
+        <div class="radar-resultats" id="radar-resultats"></div></div>
+      <div class="radar" id="radar"><svg viewBox="-20 -20 540 540" role="group" aria-label="Radar des actualités">
+        <defs><linearGradient id="radar-balai" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".28"/></linearGradient></defs>
+        ${[70, 140, R].map(r => `<circle class="anneau" cx="${C}" cy="${C}" r="${r}"/>`).join('')}${secteurs}${noms}
+        <g class="balayage"><path class="balai-zone" d="${balai}"/><line class="balai-trait" x1="${C}" y1="${C}" x2="${C}" y2="${C - R}"/></g>
+        ${points}<circle class="centre" cx="${C}" cy="${C}" r="5"/></svg>
+        <div class="radar-bulle" id="radar-bulle" hidden></div></div></div>`;
   }
   function brancherRadar() {
     const radar = $('#radar'); if (!radar) return;
-    const svg = radar.querySelector('svg'), tournant = svg.querySelector('.tournant'), pings = svg.querySelector('.pings');
-    const bulle = $('#radar-bulle'), panneau = $('#radar-panneau'), commandes = radar.querySelector('.radar-commandes');
-    const C = 250;
-    const versSVG = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 500, (e.clientY - r.top) / r.height * 500]; };
-    const appliquerRotation = () => {
-      tournant.setAttribute('transform', `rotate(${radarAngle.toFixed(2)} ${C} ${C})`);
-      tournant.querySelectorAll('.secteur-nom').forEach(t => t.setAttribute('transform', `rotate(${(-radarAngle).toFixed(2)} ${t.getAttribute('x')} ${t.getAttribute('y')})`));
+    const svg = $('svg', radar), bulle = $('#radar-bulle'), res = $('#radar-resultats');
+    const filtrerRub = rub => {
+      radarFiltre = radarFiltre === rub ? null : rub;
+      $$('.secteur, .secteur-nom', svg).forEach(el => el.classList.toggle('actif', el.dataset.rub === radarFiltre));
+      $$('.cible', svg).forEach(g => { g.classList.toggle('eteint', !!radarFiltre && g.dataset.rub !== radarFiltre); g.classList.toggle('allume', g.dataset.rub === radarFiltre); });
+      $$('.radar-liste button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rub === radarFiltre)));
+      const arts = radarFiltre ? recentsDabord(etat.articles.filter(a => a.rubrique === radarFiltre)).slice(0, 4) : [];
+      res.innerHTML = arts.map(a => `<a href="${lienArticle(a)}">${esc(a.titre)}<small>${dateRelative(a.date)}</small></a>`).join('') + (radarFiltre ? `<a href="#/rubrique/${esc(radarFiltre)}" class="lien-fleche">Toute la rubrique ${esc(rubrique(radarFiltre).nom)}</a>` : '');
     };
-    const appliquerFiltres = () => {
-      tournant.querySelectorAll('.cible').forEach(g => {
-        const cache = radarCaches.has(g.dataset.rub) || Number(g.dataset.age) > radarJours * 24;
-        g.classList.toggle('masque', cache);
-        g.classList.toggle('eteint', !cache && radarFiltre && g.dataset.rub !== radarFiltre);
-      });
-      tournant.querySelectorAll('.secteur, .secteur-nom').forEach(el => el.classList.toggle('actif', el.dataset.rub === radarFiltre));
-    };
-    const ping = (x, y, c = '#3ee6ff') => {
-      if (mouvementReduit) return;
-      const ns = 'http://www.w3.org/2000/svg';
-      for (let k = 0; k < 3; k++) {
-        const o = document.createElementNS(ns, 'circle');
-        o.setAttribute('cx', x); o.setAttribute('cy', y); o.setAttribute('r', 4);
-        o.setAttribute('class', 'onde-ping'); o.style.stroke = c; o.style.animationDelay = `${k * 160}ms`;
-        pings.appendChild(o); setTimeout(() => o.remove(), 1400 + k * 160);
-      }
-    };
-    const montrerPanneau = (rub, x, y) => {
-      const pts = [...tournant.querySelectorAll('.cible:not(.masque)')].filter(g => g.dataset.rub === rub).map(g => {
-        const p = g.querySelector('.point'), b = p.getBoundingClientRect(), r = svg.getBoundingClientRect();
-        const px = (b.left + b.width / 2 - r.left) / r.width * 500, py = (b.top + b.height / 2 - r.top) / r.height * 500;
-        return [Math.hypot(px - x, py - y), p.dataset.id];
-      }).sort((m, n) => m[0] - n[0]).slice(0, 4);
-      const R = rubrique(rub), arts = pts.map(([, id]) => etat.articles.find(a => a.id === id)).filter(Boolean);
-      panneau.style.setProperty('--c', couleur(rub));
-      panneau.innerHTML = `<div class="panneau-tete"><span class="pastille">${icone(rub)}</span><b>${esc(R.nom)}</b><button type="button" class="fermer-panneau" aria-label="Fermer">×</button></div>
-        ${arts.length ? `<p class="panneau-aide">Les plus proches de votre clic :</p>${arts.map(a => `<a href="${lienArticle(a)}"><i style="background:${couleur(a.rubrique)}"></i>${esc(a.titre)}<small>${dateRelative(a.date)}</small></a>`).join('')}` : '<p class="panneau-aide">Rien dans cette zone pour la période choisie. De nouveaux articles arrivent toutes les quelques minutes.</p>'}
-        <a class="panneau-tout" href="#/rubrique/${esc(rub)}">Toute la rubrique ${esc(R.nom)}</a>`;
-      panneau.hidden = false;
-    };
-    const fermerPanneau = () => { panneau.hidden = true; radarFiltre = null; appliquerFiltres(); };
-    const montrerBulle = el => {
+    svg.addEventListener('click', e => {
+      const p = e.target.closest('.point'); if (p) { location.hash = `#/article/${encodeURIComponent(p.dataset.id)}`; return; }
+      const s = e.target.closest('.secteur'); if (s) filtrerRub(s.dataset.rub);
+    });
+    $('.radar-liste').addEventListener('click', e => { const b = e.target.closest('button'); if (b) filtrerRub(b.dataset.rub); });
+    const montrer = el => {
       const a = etat.articles.find(x => x.id === el.dataset.id); if (!a) return;
       const r = radar.getBoundingClientRect(), p = el.getBoundingClientRect();
-      bulle.style.setProperty('--c', couleur(a.rubrique));
-      bulle.innerHTML = `<b>${esc(rubrique(a.rubrique).nom)} · ${dateRelative(a.date)}</b>${esc(a.titre)}`;
-      bulle.style.left = `${p.left - r.left + p.width / 2}px`; bulle.style.top = `${p.top - r.top}px`;
-      bulle.hidden = false;
+      bulle.innerHTML = `<small>${esc(rubrique(a.rubrique).court)} · ${dateRelative(a.date)}</small>${esc(a.titre)}`;
+      bulle.style.left = `${p.left - r.left + p.width / 2}px`; bulle.style.top = `${p.top - r.top}px`; bulle.hidden = false;
     };
-    radar.addEventListener('pointerover', e => { if (e.target.matches('.point')) montrerBulle(e.target); });
-    radar.addEventListener('focusin', e => { if (e.target.matches('.point')) montrerBulle(e.target); });
-    radar.addEventListener('pointerout', e => { if (e.target.matches('.point')) bulle.hidden = true; });
-    radar.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.point')) location.hash = `#/article/${encodeURIComponent(e.target.dataset.id)}`; });
-
-    // Glisser pour tourner, cliquer pour filtrer
-    let glisse = null;
-    svg.addEventListener('pointerdown', e => {
-      if (e.button !== 0) return;
-      const [x, y] = versSVG(e);
-      glisse = { depart: Math.atan2(y - C, x - C) * 180 / Math.PI, angle0: radarAngle, bouge: false };
-    });
-    svg.addEventListener('pointermove', e => {
-      if (!glisse) return;
-      const [x, y] = versSVG(e);
-      let d = Math.atan2(y - C, x - C) * 180 / Math.PI - glisse.depart;
-      if (!glisse.bouge && Math.abs(d) > 4) { glisse.bouge = true; svg.setPointerCapture(e.pointerId); radar.classList.add('glisse'); bulle.hidden = true; }
-      if (glisse.bouge) { radarAngle = glisse.angle0 + d; appliquerRotation(); }
-    });
-    const lacher = e => {
-      if (!glisse) return;
-      const g = glisse; glisse = null; radar.classList.remove('glisse');
-      if (g.bouge || e.type === 'pointercancel') return;
-      const [x, y] = versSVG(e), t = e.target;
-      if (t.matches('.point')) { location.hash = `#/article/${encodeURIComponent(t.dataset.id)}`; return; }
-      if (t.matches('.centre')) {
-        ping(C, C, '#ff4fd8'); accelererBalayage(); return;
-      }
-      const secteur = t.closest('.secteur');
-      if (!secteur) { fermerPanneau(); return; }
-      const rub = secteur.dataset.rub;
-      ping(x, y, couleur(rub));
-      if (radarFiltre === rub && !panneau.hidden) { fermerPanneau(); return; }
-      radarFiltre = rub; appliquerFiltres(); montrerPanneau(rub, x, y);
-    };
-    svg.addEventListener('pointerup', lacher);
-    svg.addEventListener('pointercancel', lacher);
-    panneau.addEventListener('click', e => { if (e.target.closest('.fermer-panneau')) fermerPanneau(); });
-
-    // Mode exploration en grand
-    const agrandir = radar.querySelector('.radar-agrandir');
-    const basculerPlein = vis => {
-      radar.classList.toggle('plein', vis); document.body.classList.toggle('sans-defilement', vis);
-      commandes.hidden = !vis; agrandir.setAttribute('aria-label', vis ? 'Fermer le radar en grand' : 'Ouvrir le radar en grand');
-      if (vis) ping(C, C, '#8b5cff');
-    };
-    agrandir.addEventListener('click', () => basculerPlein(!radar.classList.contains('plein')));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && radar.classList.contains('plein')) basculerPlein(false); });
-    commandes.querySelector('.legende-bascules').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      const actif = b.getAttribute('aria-pressed') === 'true';
-      b.setAttribute('aria-pressed', String(!actif));
-      if (actif) radarCaches.add(b.dataset.rub); else radarCaches.delete(b.dataset.rub);
-      appliquerFiltres();
-    });
-    const curseur = commandes.querySelector('input'), sortie = commandes.querySelector('output');
-    curseur.value = radarJours;
-    curseur.addEventListener('input', () => { radarJours = Number(curseur.value); sortie.textContent = `${radarJours} jour${radarJours > 1 ? 's' : ''}`; appliquerFiltres(); });
-    commandes.querySelectorAll('.legende-bascules button').forEach(b => b.setAttribute('aria-pressed', String(!radarCaches.has(b.dataset.rub))));
-    appliquerRotation(); appliquerFiltres();
+    svg.addEventListener('pointerover', e => { if (e.target.matches('.point')) montrer(e.target); });
+    svg.addEventListener('focusin', e => { if (e.target.matches('.point')) montrer(e.target); });
+    svg.addEventListener('pointerout', e => { if (e.target.matches('.point')) bulle.hidden = true; });
+    svg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.point')) location.hash = `#/article/${encodeURIComponent(e.target.dataset.id)}`; });
+    // le balayage ne tourne que lorsque le radar est visible à l'écran
+    if (mouvementReduit()) return;
+    const balayage = $('.balayage', svg);
+    let angle = 0, dernier = 0, visible = false, boucle = 0;
+    const tourner = t => { angle = (angle + (dernier ? Math.min(t - dernier, 100) : 0) * .045) % 360; dernier = t; balayage.setAttribute('transform', `rotate(${angle.toFixed(1)} 250 250)`); boucle = visible && document.contains(svg) ? requestAnimationFrame(tourner) : 0; };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !boucle) { dernier = 0; boucle = requestAnimationFrame(tourner); } }).observe(radar);
   }
 
-  /* ---------- Menus : mega-menu et fil d'infos ---------- */
-  function installerMenus() {
-    const compte = id => etat.articles.filter(a => a.rubrique === id).length;
-    const exceptionnels = etat.articles.filter(a => a.niveau === 'exceptionnel').length;
-    const pepites = etat.articles.filter(a => a.meconnue).length;
-    $('#mega').innerHTML = `<div><h2>Rubriques</h2><div class="mega-rubriques">${etat.rubriques.map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}"><span class="pastille">${icone(r.id)}</span><span>${esc(r.nom)}<small>${compte(r.id)} articles</small></span></a>`).join('')}</div></div>
-      <div><h2>Raccourcis</h2><div class="mega-liens">
-        <a href="#/" style="--c:#ffd23c">Les innovations exceptionnelles<small>${exceptionnels} en ce moment</small></a>
-        <a href="#/" style="--c:#3cffa0">Les pépites méconnues<small>${pepites} découvertes peu relayées</small></a>
-        <a href="#/recherche/IA" style="--c:#8b5cff">Tout sur l’intelligence artificielle<small>Recherche dans tous les articles</small></a>
-        <a href="mentions-legales.html" style="--c:#3ee6ff">Comment fonctionne le site<small>Sources, IA et vérifications</small></a></div></div>`;
-    const bouton = $('#bouton-explorer'), mega = $('#mega');
-    const basculer = vis => { mega.hidden = !vis; bouton.setAttribute('aria-expanded', String(vis)); };
-    bouton.onclick = () => basculer(mega.hidden);
-    mega.addEventListener('click', e => { if (e.target.closest('a')) basculer(false); });
-    document.addEventListener('click', e => { if (!mega.hidden && !mega.contains(e.target) && !bouton.contains(e.target)) basculer(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') basculer(false); });
-    const derniers = [...etat.articles].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 12);
-    if (derniers.length) {
-      const liens = derniers.map(a => `<a href="${lienArticle(a)}" style="--c:${couleur(a.rubrique)}"><b>${esc(rubrique(a.rubrique).court)}</b>${esc(a.titre)}</a>`).join('');
-      $('#fil-direct').innerHTML = `<span class="direct">En direct</span><div class="piste"><div class="defile">${liens}${liens.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ')}</div></div>`;
-      $('#fil-direct').hidden = false;
-    }
+  /* ======================= Feuilles (réglages, comparateur) ======================= */
+  const voile = $('#voile');
+  let feuilleOuverte = null, focusAvant = null;
+  function ouvrirFeuille(titre, large) {
+    fermerFeuille();
+    focusAvant = document.activeElement;
+    const f = document.createElement('section');
+    f.className = `feuille${large ? ' large' : ''}`; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.setAttribute('aria-label', titre); f.dataset.temporaire = '1';
+    f.innerHTML = `<div class="feuille-tete"><h2>${esc(titre)}</h2><button type="button" class="icone-bouton" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="feuille-corps"></div>`;
+    document.body.appendChild(f); voile.hidden = false; feuilleOuverte = f; document.body.style.overflow = 'hidden';
+    $('[data-fermer]', f).focus();
+    return f;
   }
+  function montrerFeuille(f) { fermerFeuille(); focusAvant = document.activeElement; f.hidden = false; voile.hidden = false; feuilleOuverte = f; document.body.style.overflow = 'hidden'; $('[data-fermer]', f)?.focus(); }
+  function fermerFeuille() {
+    if (!feuilleOuverte) return;
+    if (feuilleOuverte.dataset.temporaire) feuilleOuverte.remove(); else feuilleOuverte.hidden = true;
+    feuilleOuverte = null; voile.hidden = true; document.body.style.overflow = '';
+    $('#bouton-reglages').setAttribute('aria-expanded', 'false');
+    focusAvant?.focus?.();
+  }
+  voile.addEventListener('click', fermerFeuille);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !feuilleOuverte) return;
+    const f = $$('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])', feuilleOuverte).filter(x => !x.disabled && x.offsetParent !== null);
+    if (!f.length) return;
+    const premier = f[0], dernier = f[f.length - 1];
+    if (!feuilleOuverte.contains(document.activeElement)) { e.preventDefault(); premier.focus(); }
+    else if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+    else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+  });
+  document.addEventListener('click', e => { if (e.target.closest('.feuille [data-fermer]')) fermerFeuille(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (feuilleOuverte) fermerFeuille(); else if (!$('#assistant')?.hidden) basculerAssistant(false); } });
 
-  /* ---------- Effets vivants ---------- */
-  const racine = document.documentElement;
-  const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches || racine.dataset.effets === 'reduits';
-
-  /* ---------- Reglages d'affichage (memorises dans ce navigateur) ---------- */
-  const panneauReglages = $('#reglages'), boutonReglages = $('#bouton-reglages');
-  const valeursReglages = () => ({ taille: racine.dataset.taille || 'normal', effets: racine.dataset.effets || 'complets', transparence: racine.dataset.reducedTransparency === 'true' ? 'reduite' : 'normale' });
+  /* ======================= Réglages ======================= */
+  const panneauReglages = $('#reglages');
+  const valeurReglage = cle => cle === 'source-voix' ? memoire.lire('source-voix', 'site') : cle === 'vitesse' ? String(memoire.lire('vitesse', '1')) : (racine.dataset[cle] || { theme: 'auto', taille: 'normal', verre: 'oui', lecture: 'non', police: 'classique' }[cle]);
   function marquerReglages() {
-    const v = valeursReglages();
-    panneauReglages.querySelectorAll('.choix').forEach(c => c.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.valeur === v[c.dataset.reglage]))));
+    $$('.segments[data-reglage]', panneauReglages).forEach(s => $$('button', s).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.valeur === valeurReglage(s.dataset.reglage)))));
+    const cr = $('#choix-rubriques');
+    if (cr) cr.innerHTML = etat.rubriques.map(r => `<button type="button" class="puce" data-rub="${esc(r.id)}" aria-pressed="${!masquees.has(r.id)}">${esc(r.court)}</button>`).join('');
   }
-  if (panneauReglages && boutonReglages) {
+  function appliquerTheme() {
+    const t = racine.dataset.theme, sombre = t === 'sombre' || (t !== 'clair' && matchMedia('(prefers-color-scheme: dark)').matches);
+    $$('meta[name="theme-color"]').forEach(m => { m.setAttribute('content', sombre ? '#16181b' : '#f4f5f6'); m.removeAttribute('media'); });
+  }
+  appliquerTheme();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', appliquerTheme);
+  $('#bouton-reglages').onclick = () => { marquerReglages(); lecteur.remplirVoix(); majAideInstaller(); montrerFeuille(panneauReglages); $('#bouton-reglages').setAttribute('aria-expanded', 'true'); };
+  panneauReglages.addEventListener('click', e => {
+    const r = e.target.closest('#choix-rubriques button[data-rub]');
+    if (r) {
+      if (masquees.has(r.dataset.rub)) masquees.delete(r.dataset.rub); else if (masquees.size < etat.rubriques.length - 1) masquees.add(r.dataset.rub); else return toast('Gardez au moins une rubrique');
+      memoire.ecrire('rubriques-masquees', [...masquees]); marquerReglages();
+      if (!location.hash || location.hash === '#/') pageAccueil(true);
+      return;
+    }
+    const b = e.target.closest('.segments button'); if (!b) return;
+    const cle = b.closest('.segments').dataset.reglage, val = b.dataset.valeur;
+    memoire.ecrire(cle, val);
+    if (cle !== 'vitesse' && cle !== 'source-voix') racine.dataset[cle] = val;
+    if (cle === 'source-voix') lecteur.arreter();
+    if (cle === 'theme') appliquerTheme();
+    if (cle === 'verre' || cle === 'lecture') lentilles.actualiser();
     marquerReglages();
-    boutonReglages.addEventListener('click', () => { const ouvert = panneauReglages.hidden; panneauReglages.hidden = !ouvert; boutonReglages.setAttribute('aria-expanded', String(ouvert)); });
-    document.addEventListener('click', e => { if (!panneauReglages.hidden && !e.target.closest('#reglages, #bouton-reglages')) { panneauReglages.hidden = true; boutonReglages.setAttribute('aria-expanded', 'false'); } });
-    panneauReglages.addEventListener('click', e => {
-      const b = e.target.closest('.choix button'); if (!b) return;
-      const cle = b.closest('.choix').dataset.reglage, val = b.dataset.valeur;
-      memoire.ecrire(cle, val);
-      if (cle === 'taille') racine.dataset.taille = val;
-      if (cle === 'transparence') { if (val === 'reduite') racine.dataset.reducedTransparency = 'true'; else delete racine.dataset.reducedTransparency; }
-      if (cle === 'effets' || cle === 'transparence') { location.reload(); return; }   // les effets se rechargent proprement
-      marquerReglages();
-    });
-  }
-  // Barre de progression de lecture sur les articles
-  const barreLecture = $('#progression');
-  window.addEventListener('scroll', () => {
-    if (!barreLecture || !document.body.classList.contains('page-article')) return;
-    const h = document.documentElement.scrollHeight - innerHeight;
-    barreLecture.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
-  }, { passive: true });
-  const pointeurFin = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const observateur = 'IntersectionObserver' in window
-    ? new IntersectionObserver(entrees => entrees.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observateur.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' })
-    : null;
-  function animer() {
-    document.querySelectorAll('.revele:not(.visible)').forEach((el, i) => {
-      if (!observateur || mouvementReduit) { el.classList.add('visible'); return; }
-      el.style.transitionDelay = `${Math.min(i % 8, 7) * 45}ms`;
-      observateur.observe(el);
-    });
-  }
-  document.addEventListener('pointermove', e => {
-    const fond = document.querySelector('.fond-anime');
-    if (fond) { fond.style.setProperty('--cx', e.clientX + 'px'); fond.style.setProperty('--cy', e.clientY + 'px'); }
-    const v = e.target.closest && e.target.closest('.verre');
-    if (!v) return;
-    const r = v.getBoundingClientRect();
-    v.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    v.style.setProperty('--my', `${e.clientY - r.top}px`);
-    if (pointeurFin && !mouvementReduit && v.matches('.carte, .une-principale')) {
-      const rx = ((e.clientY - r.top) / r.height - .5) * -6, ry = ((e.clientX - r.left) / r.width - .5) * 6;
-      v.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
-    }
-  }, { passive: true });
-  /* ---------- Balayage du radar et du logo ----------
-     Un seul moteur : l'angle avance en continu, un clic donne un elan qui retombe
-     doucement. Aucune remise a zero, donc aucun saut quand l'acceleration s'arrete. */
-  const balayage = { angle: 0, elan: 0, dernier: 0 };
-  function accelererBalayage() { balayage.elan = Math.min(balayage.elan + 900, 1800); }
-  function tourner(t) {
-    const dt = balayage.dernier ? Math.min((t - balayage.dernier) / 1000, .1) : 0;
-    balayage.dernier = t;
-    balayage.angle = (balayage.angle + (60 + balayage.elan) * dt) % 360;   // 60 degres par seconde au repos
-    balayage.elan *= Math.pow(.25, dt);                                    // l'elan retombe en douceur
-    if (balayage.elan < 1) balayage.elan = 0;
-    document.querySelectorAll('.balai').forEach(g => g.setAttribute('transform', `rotate(${balayage.angle.toFixed(2)} 16 16)`));
-    const b = document.querySelector('#radar .balayage');
-    if (b) b.setAttribute('transform', `rotate(${balayage.angle.toFixed(2)} 250 250)`);
-    requestAnimationFrame(tourner);
-  }
-  if (!mouvementReduit) requestAnimationFrame(tourner);
+  });
+  $('#choix-voix').onchange = e => { memoire.ecrire('voix', e.target.value); lecteur.essai(); };
+  $('#essai-voix').onclick = () => lecteur.essai();
+  $('#partager-site')?.addEventListener('click', async () => {
+    const url = baseSite();
+    try { if (navigator.share) await navigator.share({ title: 'Radar Futur', text: 'L’actualité high-tech expliquée par l’IA, avec des tests et un Labo pour comparer les produits.', url }); else { await navigator.clipboard.writeText(url); toast('Lien du site copié'); } } catch { /* partage annulé */ }
+  });
+  $('#effacer-historique').onclick = () => { lus = {}; memoire.ecrire('lus', {}); toast('Historique effacé'); };
 
-  /* ---------- Verre liquide : vraie lentille ----------
-     Pour chaque surface, une carte de deplacement est calculee selon sa forme exacte
-     (rectangle arrondi) : le fond est courbe pres des bords comme a travers un verre epais.
-     Navigateurs Chromium seulement ; ailleurs, simple verre depoli. */
-  // Garde officieuse Chromium : backdrop-filter: url() n'est rendu que par Chromium (Safari/Firefox l'ignorent et perdent meme le flou).
-  const lentilleOK = !mouvementReduit && CSS.supports('-webkit-app-region', 'inherit') && CSS.supports('backdrop-filter', 'url(#x)')
-    && !matchMedia('(prefers-reduced-transparency: reduce)').matches && racine.dataset.reducedTransparency !== 'true';
-  const cartesLentille = new Map();
-  let numLentille = 0;
-  const sdfArrondi = (px, py, dx, dy, r) => { const qx = Math.abs(px) - dx + r, qy = Math.abs(py) - dy + r; return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - r; };
-  const profilSquircle = x => Math.sqrt(Math.max(0, 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 4)));   // biseau "squircle" d'Apple
-  // Carte de deplacement physique : profil squircle du biseau + loi de Snell-Descartes (indice 1,5), R = axe X, G = axe Y, 128 = neutre
-  function carteLentille(L, H, R, bord) {
-    const cle = `${L}x${H}x${R}x${bord}`;
-    if (cartesLentille.has(cle)) return cartesLentille.get(cle);
-    const k = Math.min(1, Math.sqrt(90000 / (L * H)));          // au plus ~90 000 pixels calcules, lisse a l'agrandissement
-    const w = Math.max(8, Math.round(L * k)), h = Math.max(8, Math.round(H * k)), r = Math.min(R * k, w / 2, h / 2), b = Math.max(2, bord * k);
-    const dx = w / 2, dy = h / 2, ior = 1.5, pas = .001;
-    const v = new Float32Array(w * h * 2); let max = 1e-4;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const cx = x + .5 - dx, cy = y + .5 - dy, d = sdfArrondi(cx, cy, dx, dy, r);
-      const t = -d / b; if (d > 0 || t >= 1) continue;
-      const gx = sdfArrondi(cx + .5, cy, dx, dy, r) - sdfArrondi(cx - .5, cy, dx, dy, r);
-      const gy = sdfArrondi(cx, cy + .5, dx, dy, r) - sdfArrondi(cx, cy - .5, dx, dy, r);
-      const gl = Math.hypot(gx, gy) || 1;
-      const pente = (profilSquircle(t + pas) - profilSquircle(t - pas)) / (2 * pas);
-      const t1 = Math.atan(Math.abs(pente)), t2 = Math.asin(Math.sin(t1) / ior), dev = Math.sin(t1 - t2);
-      const i = (y * w + x) * 2;
-      v[i] = -(gx / gl) * dev; v[i + 1] = -(gy / gl) * dev;     // la lumiere est ramenee vers l'interieur, comme dans un verre bombe
-      max = Math.max(max, Math.hypot(v[i], v[i + 1]));
-    }
-    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), px = img.data;
-    for (let i = 0; i < w * h; i++) { px[i * 4] = 128 + v[i * 2] / max * 127; px[i * 4 + 1] = 128 + v[i * 2 + 1] / max * 127; px[i * 4 + 2] = 128; px[i * 4 + 3] = 255; }
-    ctx.putImageData(img, 0, 0);
-    const res = cv.toDataURL();
-    cartesLentille.set(cle, res);
-    return res;
-  }
-  // Liseré speculaire : lumiere venant du haut a gauche, plus sombre en bas a droite
-  // Carte d'« aspiration » : une bulle qui grossit ce qu'il y a sous le doigt ou la souris (verre qui se deforme)
-  let carteBulleURL = null;
-  function carteBulle() {
-    if (carteBulleURL) return carteBulleURL;
-    const n = 96, cv = document.createElement('canvas'); cv.width = cv.height = n;
-    const ctx = cv.getContext('2d'), img = ctx.createImageData(n, n), d = img.data, c = n / 2;
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      const dx = (x + .5 - c) / c, dy = (y + .5 - c) / c, r = Math.hypot(dx, dy), i = (y * n + x) * 4;
-      const f = r >= 1 ? 0 : Math.sin(Math.PI * r) * (1 - r);      // nul au centre et au bord : loupe douce
-      d[i] = 128 - (r ? dx / r : 0) * f * 127 * 1.6; d[i + 1] = 128 - (r ? dy / r : 0) * f * 127 * 1.6; d[i + 2] = 128; d[i + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-    return (carteBulleURL = cv.toDataURL());
-  }
-  function lisere(L, H, R) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs><rect x="1" y="1" width="${L - 2}" height="${H - 2}" rx="${Math.max(0, R - 1)}" fill="none" stroke="url(#g)" stroke-width="2"/></svg>`;
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  }
-  function poserLentille(el) {
-    const L = Math.round(el.offsetWidth), H = Math.round(el.offsetHeight);
-    if (!L || !H) return;
-    // tres grands panneaux (assistant, menu) : verre depoli simple, la refraction des bords y est invisible et couteuse
-    if (L * H > 160000) { el.style.backdropFilter = 'blur(18px) saturate(170%)'; el.dataset.lentille = 'simple'; return; }
-    const rayon = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, L / 2, H / 2);
-    const bord = Math.max(8, Math.min(36, Math.min(L, H) * .5));
-    const cle = `${L}x${H}x${Math.round(rayon)}`;
-    if (el.dataset.lentille === cle) return;
-    el.dataset.lentille = cle;
-    let id = el.dataset.lentilleId;
-    if (!id) { id = `lentille-${++numLentille}`; el.dataset.lentilleId = id; }
-    let defs = document.getElementById('defs-lentilles');
-    if (!defs) {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('class', 'filtres-svg'); svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = '<defs id="defs-lentilles"></defs>';
-      document.body.appendChild(svg); defs = document.getElementById('defs-lentilles');
-    }
-    let f = document.getElementById(id);
-    if (!f) { f = document.createElementNS('http://www.w3.org/2000/svg', 'filter'); f.id = id; defs.appendChild(f); }
-    const force = Math.min(48, bord * 1.25), claire = el.classList.contains('lentille-claire');
-    f.setAttribute('x', 0); f.setAttribute('y', 0); f.setAttribute('width', L); f.setAttribute('height', H);
-    f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('primitiveUnits', 'userSpaceOnUse');
-    f.setAttribute('color-interpolation-filters', 'sRGB');
-    // Refraction avec aberration chromatique (rouge et bleu devies un peu differemment), puis liseré speculaire en mode "ecran"
-    f.innerHTML = `<feGaussianBlur in="SourceGraphic" stdDeviation="${claire ? .4 : 1.2}" result="fond"/>
-      <feImage href="${carteLentille(L, H, Math.round(rayon), Math.round(bord))}" x="0" y="0" width="${L}" height="${H}" preserveAspectRatio="none" result="carte"/>
-      <feDisplacementMap in="fond" in2="carte" scale="${(force * 1.08).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="dr"/>
-      <feDisplacementMap in="fond" in2="carte" scale="${force.toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="dv"/>
-      <feDisplacementMap in="fond" in2="carte" scale="${(force * .92).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="db"/>
-      <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
-      <feColorMatrix in="dv" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="v"/>
-      <feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>
-      <feBlend in="r" in2="v" mode="screen" result="rv"/><feBlend in="rv" in2="b" mode="screen" result="refracte"/>
-      <feColorMatrix in="refracte" type="saturate" values="1.5" result="vif"/>
-      <feImage href="${lisere(L, H, Math.round(rayon))}" x="0" y="0" width="${L}" height="${H}" result="bordure"/>
-      <feGaussianBlur in="bordure" stdDeviation="1" result="bordure-douce"/>
-      <feFlood flood-color="rgb(128,128,128)" result="neutre"/>
-      <feImage class="bulle" href="${carteBulle()}" x="-9999" y="-9999" width="${Math.round(Math.min(L, H) * 1.6)}" height="${Math.round(Math.min(L, H) * 1.6)}" preserveAspectRatio="none" result="bulle-img"/>
-      <feComposite in="bulle-img" in2="neutre" operator="over" result="carte-bulle"/>
-      <feDisplacementMap class="aspiration" in="vif" in2="carte-bulle" scale="0" xChannelSelector="R" yChannelSelector="G" result="aspire"/>
-      <feBlend in="aspire" in2="bordure-douce" mode="screen"/>`;
-    el.style.backdropFilter = `url(#${id}) blur(${claire ? .6 : 3}px) saturate(160%) brightness(1.06)`;
-  }
-  // Reflet qui suit le pointeur et verre qui « aspire » ce qu'il y a dessous (loupe liquide sous le doigt ou la souris)
-  const aspirations = new Map();   // element -> { force, cible, x, y }
-  let boucleAspiration = 0;
-  function animerAspiration() {
-    boucleAspiration = 0;
-    for (const [el, a] of aspirations) {
-      a.force += (a.cible - a.force) * .18;
-      const f = document.getElementById(el.dataset.lentilleId);
-      if (f) {
-        const img = f.querySelector('.bulle'), dep = f.querySelector('.aspiration'), t = Number(img.getAttribute('width'));
-        img.setAttribute('x', (a.x - t / 2).toFixed(1)); img.setAttribute('y', (a.y - t / 2).toFixed(1));
-        dep.setAttribute('scale', a.force.toFixed(1));
+  /* ======================= Verre liquide : vraie lentille =======================
+     Pour chaque barre en verre, une carte de déplacement est calculée selon sa forme exacte :
+     le fond est courbé près des bords comme à travers un verre épais (Chromium uniquement ; ailleurs, verre dépoli). */
+  const lentilles = (() => {
+    const possible = () => racine.dataset.verre !== 'non' && racine.dataset.lecture !== 'oui' && !matchMedia('(prefers-reduced-motion: reduce)').matches
+      && CSS.supports('-webkit-app-region', 'inherit') && CSS.supports('backdrop-filter', 'url(#x)') && !matchMedia('(prefers-reduced-transparency: reduce)').matches
+      && !(navigator.deviceMemory && navigator.deviceMemory < 4);   // petits téléphones : simple verre dépoli, plus fluide
+    const cartes = new Map(); let num = 0;
+    const sdf = (px, py, dx, dy, r) => { const qx = Math.abs(px) - dx + r, qy = Math.abs(py) - dy + r; return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - r; };
+    const profil = x => Math.sqrt(Math.max(0, 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 4)));
+    function carte(L, H, R, bord) {
+      const cle = `${L}x${H}x${R}x${bord}`; if (cartes.has(cle)) return cartes.get(cle);
+      const k = Math.min(1, Math.sqrt(90000 / (L * H))), w = Math.max(8, Math.round(L * k)), h = Math.max(8, Math.round(H * k)), r = Math.min(R * k, w / 2, h / 2), b = Math.max(2, bord * k);
+      const dx = w / 2, dy = h / 2, v = new Float32Array(w * h * 2); let max = 1e-4;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const cx = x + .5 - dx, cy = y + .5 - dy, d = sdf(cx, cy, dx, dy, r), t = -d / b; if (d > 0 || t >= 1) continue;
+        const gx = sdf(cx + .5, cy, dx, dy, r) - sdf(cx - .5, cy, dx, dy, r), gy = sdf(cx, cy + .5, dx, dy, r) - sdf(cx, cy - .5, dx, dy, r), gl = Math.hypot(gx, gy) || 1;
+        const pente = (profil(t + .001) - profil(t - .001)) / .002, t1 = Math.atan(Math.abs(pente)), dev = Math.sin(t1 - Math.asin(Math.sin(t1) / 1.5));
+        const i = (y * w + x) * 2; v[i] = -(gx / gl) * dev; v[i + 1] = -(gy / gl) * dev; max = Math.max(max, Math.hypot(v[i], v[i + 1]));
       }
-      if (a.cible === 0 && a.force < .3) { if (f) f.querySelector('.aspiration').setAttribute('scale', '0'); aspirations.delete(el); }
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), px = img.data;
+      for (let i = 0; i < w * h; i++) { px[i * 4] = 128 + v[i * 2] / max * 127; px[i * 4 + 1] = 128 + v[i * 2 + 1] / max * 127; px[i * 4 + 2] = 128; px[i * 4 + 3] = 255; }
+      ctx.putImageData(img, 0, 0); const url = cv.toDataURL(); cartes.set(cle, url); return url;
     }
-    if (aspirations.size) boucleAspiration = requestAnimationFrame(animerAspiration);
-  }
-  function viser(el, e, force) {
-    const r = el.getBoundingClientRect(), a = aspirations.get(el) || { force: 0, cible: 0, x: 0, y: 0 };
-    a.x = e.clientX - r.left; a.y = e.clientY - r.top; a.cible = force;
-    aspirations.set(el, a);
-    if (!boucleAspiration) boucleAspiration = requestAnimationFrame(animerAspiration);
-  }
-  if (!mouvementReduit) {
+    let bulleURL = null;
+    function bulle() {
+      if (bulleURL) return bulleURL;
+      const n = 96, cv = document.createElement('canvas'); cv.width = cv.height = n;
+      const ctx = cv.getContext('2d'), img = ctx.createImageData(n, n), d = img.data, c = n / 2;
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        const dx = (x + .5 - c) / c, dy = (y + .5 - c) / c, r = Math.hypot(dx, dy), i = (y * n + x) * 4, f = r >= 1 ? 0 : Math.sin(Math.PI * r) * (1 - r);
+        d[i] = 128 - (r ? dx / r : 0) * f * 203; d[i + 1] = 128 - (r ? dy / r : 0) * f * 203; d[i + 2] = 128; d[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0); return (bulleURL = cv.toDataURL());
+    }
+    const lisere = (L, H, R) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient></defs><rect x="1" y="1" width="${L - 2}" height="${H - 2}" rx="${Math.max(0, R - 1)}" fill="none" stroke="url(#g)" stroke-width="1.5"/></svg>`)}`;
+    function poser(el) {
+      if (!possible()) { el.style.backdropFilter = ''; delete el.dataset.lentille; return; }
+      const L = Math.round(el.offsetWidth), H = Math.round(el.offsetHeight); if (!L || !H || L * H > 160000) return;
+      const rayon = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, L / 2, H / 2), bord = Math.max(8, Math.min(30, Math.min(L, H) * .45));
+      const cle = `${L}x${H}x${Math.round(rayon)}`; if (el.dataset.lentille === cle) return; el.dataset.lentille = cle;
+      let id = el.dataset.lentilleId; if (!id) { id = `lentille-${++num}`; el.dataset.lentilleId = id; }
+      let defs = document.getElementById('defs-lentilles');
+      if (!defs) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'filtres-svg'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<defs id="defs-lentilles"></defs>'; document.body.appendChild(s); defs = document.getElementById('defs-lentilles'); }
+      let f = document.getElementById(id); if (!f) { f = document.createElementNS('http://www.w3.org/2000/svg', 'filter'); f.id = id; defs.appendChild(f); }
+      const force = Math.min(40, bord * 1.2);
+      for (const [k, v] of Object.entries({ x: 0, y: 0, width: L, height: H, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' })) f.setAttribute(k, v);
+      f.innerHTML = `<feGaussianBlur in="SourceGraphic" stdDeviation="1" result="fond"/>
+        <feImage href="${carte(L, H, Math.round(rayon), Math.round(bord))}" x="0" y="0" width="${L}" height="${H}" preserveAspectRatio="none" result="carte"/>
+        <feDisplacementMap in="fond" in2="carte" scale="${(force * 1.06).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+        <feDisplacementMap in="fond" in2="carte" scale="${force.toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="dv"/>
+        <feDisplacementMap in="fond" in2="carte" scale="${(force * .94).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="db"/>
+        <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+        <feColorMatrix in="dv" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="v"/>
+        <feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>
+        <feBlend in="r" in2="v" mode="screen" result="rv"/><feBlend in="rv" in2="b" mode="screen" result="refracte"/>
+        <feImage href="${lisere(L, H, Math.round(rayon))}" x="0" y="0" width="${L}" height="${H}" result="bordure"/>
+        <feFlood flood-color="rgb(128,128,128)" result="neutre"/>
+        <feImage class="bulle" href="${bulle()}" x="-9999" y="-9999" width="${Math.round(Math.min(L, H) * 1.6)}" height="${Math.round(Math.min(L, H) * 1.6)}" preserveAspectRatio="none" result="bulle-img"/>
+        <feComposite in="bulle-img" in2="neutre" operator="over" result="carte-bulle"/>
+        <feDisplacementMap class="aspiration" in="refracte" in2="carte-bulle" scale="0" xChannelSelector="R" yChannelSelector="G" result="aspire"/>
+        <feBlend in="aspire" in2="bordure" mode="screen"/>`;
+      el.style.backdropFilter = `url(#${id}) blur(2px) saturate(170%)`;
+    }
+    // « aspiration » : une loupe liquide suit le doigt ou la souris sur la barre
+    const aspi = new Map(); let boucle = 0;
+    function animer() {
+      boucle = 0;
+      for (const [el, a] of aspi) {
+        a.force += (a.cible - a.force) * .2;
+        const f = document.getElementById(el.dataset.lentilleId);
+        if (f) { const img = f.querySelector('.bulle'), dep = f.querySelector('.aspiration'), t = Number(img.getAttribute('width')); img.setAttribute('x', (a.x - t / 2).toFixed(1)); img.setAttribute('y', (a.y - t / 2).toFixed(1)); dep.setAttribute('scale', a.force.toFixed(1)); }
+        if (a.cible === 0 && a.force < .3) { f?.querySelector('.aspiration')?.setAttribute('scale', '0'); aspi.delete(el); }
+      }
+      if (aspi.size) boucle = requestAnimationFrame(animer);
+    }
+    const viser = (el, e, force) => { const r = el.getBoundingClientRect(), a = aspi.get(el) || { force: 0, cible: 0 }; a.x = e.clientX - r.left; a.y = e.clientY - r.top; a.cible = force; aspi.set(el, a); if (!boucle) boucle = requestAnimationFrame(animer); };
     let survole = null;
     document.addEventListener('pointermove', e => {
       const el = e.target.closest?.('.lentille');
-      if (survole && survole !== el) { const a = aspirations.get(survole); if (a) a.cible = 0; if (!boucleAspiration) boucleAspiration = requestAnimationFrame(animerAspiration); }
-      survole = el;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
-      el.style.setProperty('--my', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
-      if (lentilleOK && el.dataset.lentilleId) viser(el, e, Math.min(30, Math.min(r.width, r.height) * .45) * (e.buttons ? 1.6 : 1));
+      if (survole && survole !== el) { const a = aspi.get(survole); if (a) a.cible = 0; if (!boucle) boucle = requestAnimationFrame(animer); }
+      survole = el; if (!el || !el.dataset.lentille) return;
+      const r = el.getBoundingClientRect(); viser(el, e, Math.min(26, Math.min(r.width, r.height) * .42) * (e.buttons ? 1.5 : 1));
     }, { passive: true });
-    document.addEventListener('pointerdown', e => { const el = e.target.closest?.('.lentille'); if (el && lentilleOK && el.dataset.lentilleId) { const r = el.getBoundingClientRect(); viser(el, e, Math.min(44, Math.min(r.width, r.height) * .7)); } }, { passive: true });
-    document.addEventListener('pointerup', e => { for (const a of aspirations.values()) a.cible = e.pointerType === 'mouse' ? a.cible * .55 : 0; if (!boucleAspiration) boucleAspiration = requestAnimationFrame(animerAspiration); }, { passive: true });
-    document.addEventListener('pointercancel', () => { for (const a of aspirations.values()) a.cible = 0; }, { passive: true });
-    document.addEventListener('pointerleave', () => { for (const a of aspirations.values()) a.cible = 0; }, { passive: true });
-  }
-  const surveillanceLentilles = lentilleOK && 'ResizeObserver' in window ? new ResizeObserver(e => e.forEach(x => poserLentille(x.target))) : null;
-  function lentilles() {
-    if (!surveillanceLentilles) return;
-    document.querySelectorAll('.lentille:not([data-lentille-suivi])').forEach(el => { el.dataset.lentilleSuivi = '1'; surveillanceLentilles.observe(el); });
-  }
-  new MutationObserver(lentilles).observe(document.body, { childList: true, subtree: true });
-  lentilles();
+    document.addEventListener('pointerdown', e => { const el = e.target.closest?.('.lentille'); if (el?.dataset.lentille) { const r = el.getBoundingClientRect(); viser(el, e, Math.min(40, Math.min(r.width, r.height) * .65)); } }, { passive: true });
+    document.addEventListener('pointerup', e => { for (const a of aspi.values()) a.cible = e.pointerType === 'mouse' ? a.cible * .5 : 0; if (!boucle) boucle = requestAnimationFrame(animer); }, { passive: true });
+    const suivi = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(x => poser(x.target))) : null;
+    function brancher() { if (!suivi) return; $$('.lentille:not([data-lentille-suivi])').forEach(el => { el.dataset.lentilleSuivi = '1'; suivi.observe(el); }); }
+    new MutationObserver(brancher).observe(document.body, { childList: true });
+    brancher();
+    return { actualiser() { $$('.lentille').forEach(el => { delete el.dataset.lentille; poser(el); }); } };
+  })();
 
-  const ECLATS = ['#8b5cff', '#3ee6ff', '#ff4fd8', '#ff9a3c', '#3cffa0', '#ffd23c'];
-  // Onde de choc et particules a chaque clic, ondulation liquide dans les surfaces de verre
-  document.addEventListener('pointerdown', e => {
-    if (mouvementReduit || e.button !== 0) return;
-    const onde = document.createElement('span');
-    onde.className = 'onde-clic'; onde.style.left = `${e.clientX}px`; onde.style.top = `${e.clientY}px`;
-    document.body.appendChild(onde); setTimeout(() => onde.remove(), 800);
-    for (let k = 0; k < 9; k++) {
-      const p = document.createElement('span'), ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 60;
-      p.className = 'particule';
-      p.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--dx:${(Math.cos(ang) * dist).toFixed(0)}px;--dy:${(Math.sin(ang) * dist).toFixed(0)}px;background:${ECLATS[k % ECLATS.length]}`;
-      document.body.appendChild(p); setTimeout(() => p.remove(), 900);
-    }
-    const v = e.target.closest && e.target.closest('.verre:not(.radar):not(.assistant)');
-    if (v) {
-      const r = v.getBoundingClientRect(), o = document.createElement('span');
-      o.className = 'ondulation'; o.style.left = `${e.clientX - r.left}px`; o.style.top = `${e.clientY - r.top}px`;
-      o.style.setProperty('--taille', `${Math.max(r.width, r.height) * 2.2}px`);
-      v.appendChild(o); setTimeout(() => o.remove(), 900);
-      v.classList.remove('presse'); void v.offsetWidth; v.classList.add('presse');
-    }
-  }, { passive: true });
-  // Le logo : un clic accelere le balayage
-  document.addEventListener('click', e => {
-    const logo = e.target.closest && e.target.closest('.logo');
-    if (!logo) return;
-    accelererBalayage();
-  });
-  document.addEventListener('pointerout', e => {
-    const v = e.target.closest && e.target.closest('.carte, .une-principale');
-    if (v && !v.contains(e.relatedTarget)) v.style.transform = '';
-  });
-
-  /* ---------- Assistant ---------- */
-  const assistantURL = (window.RADAR_CONFIG && window.RADAR_CONFIG.assistant) || '';
+  /* ======================= Assistant (orbe) : retrouver et expliquer les articles ======================= */
   const historique = [];
   function rechercheLocale(q) {
     const termes = norm(q).split(/\W+/).filter(m => m.length > 2);
@@ -851,231 +1192,299 @@
     }).filter(x => x[0] >= 1).sort((x, y) => y[0] - x[0]).slice(0, 5).map(x => x[1]);
   }
   function bulle(classe, html) {
-    const d = document.createElement('div');
-    d.className = `bulle ${classe}`;
-    d.innerHTML = html;
-    $('#assistant-messages').appendChild(d);
-    $('#assistant-messages').scrollTop = 1e9;
-    return d;
+    const d = document.createElement('div'); d.className = `bulle ${classe}`; d.innerHTML = html;
+    $('#assistant-messages').appendChild(d); $('#assistant-messages').scrollTop = 1e9; return d;
   }
-  async function ecrire(cible, texte, apres) {
-    const paragraphes = texte.split(/\n+/).filter(Boolean);
-    if (mouvementReduit) { cible.innerHTML = paragraphes.map(p => `<p>${esc(p)}</p>`).join('') + apres; return; }
-    cible.innerHTML = '';
-    for (const p of paragraphes) {
-      const el = document.createElement('p'); cible.appendChild(el);
-      for (let i = 0; i <= p.length; i += 3) { el.textContent = p.slice(0, i); $('#assistant-messages').scrollTop = 1e9; await new Promise(r => setTimeout(r, 12)); }
-    }
-    cible.insertAdjacentHTML('beforeend', apres);
-  }
-  const liensArticles = liste => liste.length ? `<p>${liste.map(a => `<a href="${lienArticle(a)}">→ ${esc(a.titre)}</a>`).join('<br>')}</p>` : '';
+  const liensArticles = liste => liste.length ? `<div class="liens">${liste.map(a => `<a href="${lienArticle(a)}">${esc(a.titre)}</a>`).join('')}</div>` : '';
   async function demander(q) {
     bulle('moi', esc(q));
     const attente = bulle('ia', '<span class="points"><span></span><span></span><span></span></span>');
     document.body.classList.add('ia-reflechit');
     const trouves = rechercheLocale(q);
+    const versLabo = /\b(compar\w*|vs|versus|note[rz]?|test\w*|lequel|laquelle|meilleur\w*|acheter|choisir)\b/i.test(q) ? `<p style="margin-top:8px"><a href="#/labo/${/compar|\bvs\b|versus|lequel|laquelle|choisir/i.test(q) ? 'comparer' : 'noter'}/">Pour noter ou comparer des produits précis, ouvrez le Labo IA</a></p>` : '';
     try {
-      if (!assistantURL) throw new Error('local');
-      const rep = await fetch(assistantURL, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) })
-      });
-      const json = await rep.json();
-      if (!rep.ok) throw new Error(json.erreur || 'indisponible');
+      const json = await appelIA('question', { question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) });
       const lies = (json.articles || []).map(id => etat.articles.find(a => a.id === id)).filter(Boolean);
-      await ecrire(attente, String(json.reponse || ''), liensArticles(lies.length ? lies : trouves.slice(0, 3)));
+      attente.innerHTML = texteIA(json.reponse) + liensArticles(lies.length ? lies : trouves.slice(0, 3)) + versLabo;
       historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
     } catch (e) {
-      attente.innerHTML = (trouves.length
-        ? `<p>${e.message === 'local' ? 'Voici les articles du site qui en parlent :' : 'L’assistant IA est indisponible pour le moment, mais voici les articles du site qui en parlent :'}</p>`
-        : '<p>Je n’ai pas trouvé d’article sur ce sujet. Essayez avec un autre mot, par exemple « robot », « Mars » ou « quantique ».</p>') + liensArticles(trouves);
-    } finally { document.body.classList.remove('ia-reflechit'); }
+      attente.innerHTML = (trouves.length ? `<p>${esc(e.message)} Voici les articles du site qui en parlent :</p>` : `<p>${esc(e.message)}</p><p>Je n’ai pas trouvé d’article sur ce sujet. Essayez un autre mot.</p>`) + liensArticles(trouves) + versLabo;
+    } finally { document.body.classList.remove('ia-reflechit'); $('#assistant-messages').scrollTop = 1e9; }
   }
-  // Lueur colorée sur les bords de l'écran quand l'IA s'ouvre (inspirée des assistants vocaux récents)
-  function lueurIA() {
-    let l = $('#lueur-ia');
-    if (!l) {
-      l = document.createElement('div'); l.id = 'lueur-ia'; l.setAttribute('aria-hidden', 'true');
-      l.innerHTML = '<i class="haut"></i><i class="droite"></i><i class="bas"></i><i class="gauche"></i>';
-      document.body.appendChild(l);
+  function basculerAssistant(vis) {
+    const p = $('#assistant'), o = $('#assistant-ouvrir'); if (!p) return;
+    p.hidden = !vis; o.setAttribute('aria-expanded', String(vis));
+    if (vis) {
+      if (!mouvementReduit()) { const v = document.createElement('div'); v.className = 'vague-ia'; v.setAttribute('aria-hidden', 'true'); document.body.appendChild(v); setTimeout(() => v.remove(), 1100); }
+      if (matchMedia('(min-width: 861px)').matches) $('#assistant-question').focus();
     }
-    l.classList.remove('allume'); void l.offsetWidth; l.classList.add('allume');
-    if (mouvementReduit) return;
-    // l'ecran « respire » comme quand on appelle un assistant vocal, et une grande orbe jaillit du bouton
-    document.body.classList.remove('ia-appel'); void document.body.offsetWidth; document.body.classList.add('ia-appel');
-    setTimeout(() => document.body.classList.remove('ia-appel'), 900);
-    const o = $('#assistant-ouvrir'), r = o.getBoundingClientRect();
-    const g = document.createElement('img'); g.src = 'images-site/orbe-ia-grande.webp'; g.alt = ''; g.className = 'orbe-jaillit';
-    g.style.left = `${r.left + r.width / 2}px`; g.style.top = `${r.top + r.height / 2}px`;
-    document.body.appendChild(g); setTimeout(() => g.remove(), 1100);
   }
-  function ouvrirAssistant() { const p = $('#assistant'); if (p && p.hidden) $('#assistant-ouvrir').click(); }
   function installerAssistant() {
     document.body.insertAdjacentHTML('beforeend', `
-      <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant IA">
-        <span class="orbe-halo" aria-hidden="true"></span><img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="128" height="128"><span class="etiquette-orbe">Demander à l’IA</span></button>
-      <section class="assistant verre lentille" id="assistant" hidden aria-label="Assistant Radar Futur">
-        <div class="assistant-tete"><span class="mini-orbe"><img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="34" height="34"></span><div><strong>Assistant Radar Futur</strong><small>${assistantURL ? 'IA gratuite, répond à partir des articles du site' : 'Recherche dans les articles du site'}</small></div>
-          <button class="fermer" id="assistant-fermer" type="button" aria-label="Fermer l’assistant">✕</button></div>
+      <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant">
+        <img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="128" height="128"><img class="orbe-img orbe-img-2" src="images-site/orbe-ia-2.webp" alt="" width="128" height="128"><span class="etiquette-orbe">Une question sur l’actu ?</span></button>
+      <section class="assistant" id="assistant" hidden aria-label="Assistant Radar Futur">
+        <div class="assistant-tete"><img src="images-site/orbe-ia.webp" alt="" width="34" height="34"><div><strong>Assistant</strong><small>Retrouve et explique les articles du site</small></div>
+          <button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
-          <div class="bulle ia"><p>Bonjour ! Je connais tous les articles du radar. Posez-moi une question ou demandez-moi de retrouver un sujet.</p>
-          <div class="suggestions"><button type="button">Quoi de neuf en IA ?</button><button type="button">Les nouveaux smartphones</button><button type="button">Des robots humanoïdes ?</button></div></div>
+          <div class="bulle ia"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
+          <div class="suggestions"><button type="button">Quoi de neuf aujourd’hui ?</button><button type="button">Les dernières annonces en IA</button><button type="button">Explique-moi la 6G</button></div></div>
         </div>
         <form class="assistant-saisie" id="assistant-form"><label class="cache" for="assistant-question">Votre question</label>
-          <textarea id="assistant-question" placeholder="Votre question…" maxlength="500"></textarea>
-          <button class="bouton plein" type="submit">Envoyer</button></form>
+          <textarea id="assistant-question" placeholder="Votre question…" maxlength="500" rows="1" enterkeyhint="send"></textarea>
+          <button class="bouton plein" type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       </section>`);
-    const panneau = $('#assistant'), ouvrir = $('#assistant-ouvrir');
-    const basculer = vis => { panneau.hidden = !vis; ouvrir.setAttribute('aria-expanded', String(vis)); if (vis) { lueurIA(); $('#assistant-question').focus(); } };
-    ouvrir.onclick = () => basculer(panneau.hidden);
-    $('#assistant-fermer').onclick = () => basculer(false);
-    $('#assistant-messages').addEventListener('click', e => { const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent); });
-    $('#assistant-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const q = $('#assistant-question').value.trim();
-      if (!q) return;
-      $('#assistant-question').value = '';
-      demander(q);
+    $('#assistant-ouvrir').onclick = () => basculerAssistant($('#assistant').hidden);
+    $('#assistant-fermer').onclick = () => basculerAssistant(false);
+    $('#assistant-messages').addEventListener('click', e => {
+      const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent);
+      if (e.target.closest('a') && matchMedia('(max-width: 860px)').matches) basculerAssistant(false);
     });
-    $('#assistant-question').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#assistant-form').requestSubmit(); } });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panneau.hidden) basculer(false); });
+    const champ = $('#assistant-question');
+    $('#assistant-form').addEventListener('submit', e => { e.preventDefault(); const q = champ.value.trim(); if (!q) return; champ.value = ''; champ.style.height = ''; demander(q); });
+    champ.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#assistant-form').requestSubmit(); } });
+    champ.addEventListener('input', () => { champ.style.height = ''; champ.style.height = `${Math.min(120, champ.scrollHeight)}px`; });
   }
 
-  /* ---------- Navigation ---------- */
-  function navigation(courant) {
-    const nav = $('#nav');
-    nav.innerHTML = `<span class="loupe lentille" aria-hidden="true"></span><a href="#/" style="--c:#ffffff"${courant === '' ? ' aria-current="page"' : ''}>À la une</a>` +
-      `<a class="nav-dossier" href="#/tests" style="--c:#ffd23c"${courant === 'tests' ? ' aria-current="page"' : ''}>★ Tests</a><a class="nav-dossier" href="#/comparatifs" style="--c:#ffd23c"${courant === 'comparatifs' ? ' aria-current="page"' : ''}>⇄ Comparatifs</a><span class="nav-separateur" aria-hidden="true"></span>` +
-      etat.rubriques.map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}"${courant === r.id ? ' aria-current="page"' : ''}>${esc(r.court)}</a>`).join('') +
-      `<a href="#/favoris" style="--c:#ff4fd8"${courant === 'favoris' ? ' aria-current="page"' : ''}>♥ Favoris</a>`;
-    placerLoupe(true);
-  }
-  // Loupe de verre liquide qui glisse sous l'onglet actif (comme les barres d'onglets d'Apple)
-  let loupePrecedente = null;
-  function placerLoupe(depuisAvant) {
-    const nav = $('#nav'), loupe = nav.querySelector('.loupe'), actif = nav.querySelector('a[aria-current="page"]');
-    if (!loupe) return;
-    if (!actif) { loupe.style.opacity = '0'; loupePrecedente = null; return; }
-    if (depuisAvant && loupePrecedente) { loupe.style.transition = 'none'; loupe.style.transform = `translateX(${loupePrecedente.x}px)`; loupe.style.width = `${loupePrecedente.l}px`; loupe.getBoundingClientRect(); loupe.style.transition = ''; }
-    loupe.style.opacity = '1';
-    loupe.style.setProperty('--c', actif.style.getPropertyValue('--c'));
-    loupe.style.transform = `translateX(${actif.offsetLeft}px)`; loupe.style.width = `${actif.offsetWidth}px`;
-    loupePrecedente = { x: actif.offsetLeft, l: actif.offsetWidth };
-    if (actif.scrollIntoView && !depuisAvant) actif.scrollIntoView({ block: 'nearest', inline: 'center' });
-  }
-  window.addEventListener('resize', () => placerLoupe(false), { passive: true });
-
-  function router(garderDefilement) {
-    const [, page, param] = (location.hash.replace(/^#\/?/, '#/').match(/^#\/([^/]*)\/?(.*)$/) || []);
-    const p = decodeURIComponent(param || '');
-    navigation(page === 'rubrique' ? p : ['favoris', 'tests', 'comparatifs'].includes(page) ? page : page === 'test' ? 'tests' : page === 'comparatif' ? 'comparatifs' : page ? null : '');
-    if (page === 'rubrique') pageRubrique(p, garderDefilement);
+  /* ======================= Navigation ======================= */
+  // Chaque page de l'historique garde sa position de défilement : en revenant d'un article, on retombe au même endroit.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  let minuteriePosition = 0;
+  const sauverPosition = () => { clearTimeout(minuteriePosition); try { history.replaceState({ ...(history.state || {}), y: Math.round(scrollY), affiches: etat.affiches }, ''); } catch { /* navigateur trop strict */ } };
+  addEventListener('scroll', () => { clearTimeout(minuteriePosition); minuteriePosition = setTimeout(sauverPosition, 400); }, { passive: true });
+  document.addEventListener('click', e => { if (e.target.closest?.('a[href^="#"]')) sauverPosition(); }, true);
+  function router(garder) {
+    const memo = !garder && history.state && typeof history.state.y === 'number' ? history.state : null;   // retour arrière ou rechargement
+    etat.affiches = garder ? etat.affiches : (memo?.affiches || PAR_PAGE);
+    const [, page = '', param = ''] = location.hash.replace(/^#\/?/, '#/').match(/^#\/([^/]*)\/?(.*)$/) || [];
+    let p = param; try { p = decodeURIComponent(param); } catch { /* lien mal formé : on garde le texte tel quel */ }
+    if (lecteur.ouvert() && !(page === 'article' && p === lecteur.articleId())) lecteur.arreter();
+    fermerFeuille();
+    const section = { test: 'tests', comparatif: 'comparatifs', rubrique: '', recherche: null, article: null }[page] ?? page;
+    $$('#nav-principale a, #barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === section));
+    document.body.classList.toggle('page-article', page === 'article');
+    $('#entete').classList.remove('recherche-ouverte');
+    if (page === 'rubrique') pageRubrique(p, garder);
     else if (page === 'article') pageArticle(p);
     else if (page === 'recherche') pageRecherche(p);
-    else if (page === 'favoris') pageFavoris();
+    else if (page === 'favoris') pageFavoris(p);
     else if (page === 'tests') pageTests(p);
     else if (page === 'test') pageTest(p);
     else if (page === 'comparatifs') pageComparatifs(p);
     else if (page === 'comparatif') pageComparatif(p);
-    else pageAccueil(garderDefilement);
-    if (!garderDefilement) window.scrollTo(0, 0);
-    if ('speechSynthesis' in window && page !== 'article') speechSynthesis.cancel();
-    document.body.classList.toggle('page-article', page === 'article');
-    const actifBarre = page === 'test' ? 'tests' : page === 'comparatif' ? 'comparatifs' : (['tests', 'comparatifs', 'favoris'].includes(page) ? page : (!page ? '' : null));
-    document.querySelectorAll('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === actifBarre));
-    animer();
+    else if (page === 'labo') pageLabo(param);
+    else pageAccueil(garder);
+    if (memo) { scrollTo(0, memo.y); requestAnimationFrame(() => scrollTo(0, memo.y)); }
+    else if (!garder) scrollTo(0, 0);
+    brancherRangees();
+    // bouton Retour sur les pages de détail (indispensable dans l'appli sur iPhone, qui n'a pas de bouton retour)
+    const retour = $('#bouton-retour'); if (retour) retour.hidden = !['article', 'test', 'comparatif', 'recherche', 'rubrique'].includes(page);
+    if (page !== 'labo' && page !== 'tests' && page !== 'test' && page !== 'favoris' && page !== '' && page !== 'recherche') $('#panier')?.remove(); else majPanier();
   }
 
-  /* ---------- Demarrage ---------- */
+  function brancherRangees() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    $$('.section .rangee').forEach(r => {
+      const tete = r.closest('.section')?.querySelector('.tete-section'); if (!tete || $('.fleches', tete)) return;
+      if (r.scrollWidth <= r.clientWidth + 4) return;
+      tete.insertAdjacentHTML('beforeend', `<div class="fleches"><button type="button" class="icone-bouton" data-sens="-1" aria-label="Précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="icone-bouton" data-sens="1" aria-label="Suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>`);
+      $('.fleches', tete).addEventListener('click', e => { const b = e.target.closest('[data-sens]'); if (b) r.scrollBy({ left: Number(b.dataset.sens) * r.clientWidth * .85, behavior: mouvementReduit() ? 'auto' : 'smooth' }); });
+    });
+  }
+
+  // Liste des produits connus (saisie automatique du Labo)
+  function listeProduits() {
+    let dl = $('#liste-produits');
+    if (!dl) { dl = document.createElement('datalist'); dl.id = 'liste-produits'; document.body.appendChild(dl); }
+    dl.innerHTML = etat.tests.map(t => `<option value="${esc(t.produit)}">`).join('');
+  }
+
+  if ($('#bouton-retour')) $('#bouton-retour').onclick = () => { if (sessionStorage.getItem('rf-nav')) history.back(); else location.hash = '#/'; };
+  addEventListener('hashchange', () => sessionStorage.setItem('rf-nav', '1'));
+
+  // Nouveaux articles pendant que le site est ouvert : petit bouton pour les afficher (pas de rechargement surprise).
+  // Vérifié toutes les 4 minutes, et dès qu'on revient dans l'appli après l'avoir quittée.
+  let derniereVerif = Date.now(), enAttente = null;
+  async function actualiser(discret) {
+    const [m, articles, tests, comps] = await Promise.all([charger('meta.json', null), charger('articles.json', null), charger('tests.json', null), charger('comparatifs.json', null)]);
+    if (!Array.isArray(articles)) { if (!discret) toast(navigator.onLine ? 'Impossible de charger les actualités' : 'Pas de connexion'); return; }
+    const connus = new Set(etat.articles.map(a => a.id)), nouveaux = articles.filter(a => !connus.has(a.id)).length;
+    etat.articles = articles; if (m) etat.meta = m;
+    if (Array.isArray(tests)) etat.tests = recentsDabord(tests);
+    if (Array.isArray(comps)) etat.comparatifs = recentsDabord(comps);
+    $('#nouveautes')?.remove(); enAttente = null; listeProduits(); chargerVoix();
+    if (etat.meta?.derniereMiseAJour) $('#maj').textContent = `Mis à jour ${dateRelative(etat.meta.derniereMiseAJour)}.`;
+    if (!location.hash || location.hash === '#/' || /^#\/(rubrique|tests|comparatifs)/.test(location.hash)) router(true);
+    if (!discret) toast(nouveaux ? `${nouveaux > 1 ? `${nouveaux} nouveaux articles` : '1 nouvel article'}` : 'Tout est à jour');
+  }
+  async function verifierNouveautes() {
+    if (document.hidden || !navigator.onLine) return;
+    derniereVerif = Date.now();
+    const m = await charger('meta.json', null);
+    if (!m?.derniereMiseAJour || m.derniereMiseAJour === etat.meta?.derniereMiseAJour || m.derniereMiseAJour === enAttente) return;
+    const articles = await charger('articles.json', null); if (!Array.isArray(articles)) return;
+    const connus = new Set(etat.articles.map(a => a.id)), nouveaux = articles.filter(a => !connus.has(a.id)).length;
+    if (!nouveaux) { etat.articles = articles; etat.meta = m; return; }
+    enAttente = m.derniereMiseAJour;
+    let b = $('#nouveautes');
+    if (!b) { b = document.createElement('button'); b.id = 'nouveautes'; b.type = 'button'; document.body.appendChild(b); }
+    b.textContent = `${nouveaux > 1 ? `${nouveaux} nouveaux articles` : '1 nouvel article'} · Afficher`;
+    b.onclick = () => { b.remove(); actualiser(false).then(() => scrollTo({ top: 0, behavior: mouvementReduit() ? 'auto' : 'smooth' })); };
+  }
+  function surveillerNouveautes() {
+    setInterval(verifierNouveautes, 4 * 60e3);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - derniereVerif > 60e3) verifierNouveautes(); });
+    // Appli installée : tirer la page vers le bas pour actualiser (comme dans les applis)
+    if (!racine.classList.contains('mode-app') || !matchMedia('(pointer: coarse)').matches) return;
+    const ind = document.createElement('div'); ind.className = 'tirer'; ind.setAttribute('aria-hidden', 'true'); ind.innerHTML = '<span class="roue"></span>'; document.body.appendChild(ind);
+    let depart = null, distance = 0;
+    addEventListener('touchstart', e => { depart = scrollY <= 0 && e.touches.length === 1 && !feuilleOuverte && $('#assistant')?.hidden !== false ? e.touches[0].clientY : null; distance = 0; }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (depart === null) return;
+      distance = e.touches[0].clientY - depart;
+      if (scrollY > 0 || distance < 0) { depart = null; ind.style.cssText = ''; return; }
+      ind.style.transform = `translate(-50%, ${Math.min(distance, 140) * .55}px) rotate(${distance * 2}deg)`; ind.style.opacity = Math.min(1, distance / 90);
+      ind.classList.toggle('pret', distance > 90);
+    }, { passive: true });
+    addEventListener('touchend', () => {
+      if (depart === null) return;
+      const ok = distance > 90; depart = null; ind.classList.remove('pret');
+      if (!ok) { ind.style.cssText = ''; return; }
+      ind.classList.add('charge'); ind.style.transform = 'translate(-50%, 46px)';
+      navigator.vibrate?.(10);
+      actualiser(false).finally(() => { ind.classList.remove('charge'); ind.style.cssText = ''; });
+    }, { passive: true });
+  }
+
+  /* ======================= Recherche (avec suggestions pendant la frappe) ======================= */
+  const champRecherche = $('#champ-recherche'), boiteSugg = document.createElement('div');
+  const textesRecherche = () => { champRecherche.placeholder = innerWidth < 1100 && innerWidth > 860 ? 'Rechercher…' : 'Rechercher un article, un produit…'; };
+  textesRecherche(); addEventListener('resize', textesRecherche, { passive: true });
+  boiteSugg.className = 'suggestions-recherche'; boiteSugg.id = 'suggestions-recherche'; boiteSugg.setAttribute('role', 'listbox'); boiteSugg.hidden = true;
+  $('#form-recherche').appendChild(boiteSugg);
+  champRecherche.setAttribute('aria-controls', 'suggestions-recherche'); champRecherche.setAttribute('aria-autocomplete', 'list');
+  let minuterieSugg = 0, choixSugg = -1;
+  function suggerer() {
+    const q = champRecherche.value.trim(), termes = norm(q).split(/\s+/).filter(Boolean);
+    if (q.length < 2) { boiteSugg.hidden = true; return; }
+    const ok = t => termes.every(m => norm(t).includes(m));
+    const arts = etat.articles.filter(a => ok(a.titre + ' ' + rubrique(a.rubrique).nom)).sort((a, b) => importance(b) - importance(a)).slice(0, 5);
+    const tests = etat.tests.filter(t => ok(`${t.produit} ${t.categorie}`)).slice(0, 3);
+    const lignes = [...tests.map(t => `<a role="option" href="#/test/${esc(t.id)}">${note(t.noteGlobale, 26)}<span><b>${esc(t.produit)}</b><small>Test · ${esc(t.categorie || '')}</small></span></a>`),
+      ...arts.map(a => `<a role="option" href="${lienArticle(a)}"><span class="sugg-icone">${icone(a.rubrique)}</span><span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court)} · ${dateRelative(a.date)}</small></span></a>`),
+      `<a role="option" href="#/recherche/${encodeURIComponent(q)}" class="sugg-tout"><span class="sugg-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span><b>Tous les résultats pour « ${esc(q)} »</b></span></a>`,
+      `<a role="option" href="#/labo/noter/${encodeURIComponent(q)}" class="sugg-tout"><span class="sugg-icone">${ORBE(18)}</span><span><b>Faire noter « ${esc(q)} » par le Labo IA</b></span></a>`];
+    boiteSugg.innerHTML = lignes.join(''); boiteSugg.hidden = false; choixSugg = -1;
+  }
+  champRecherche.addEventListener('input', () => { clearTimeout(minuterieSugg); minuterieSugg = setTimeout(suggerer, 110); });
+  champRecherche.addEventListener('focus', () => { if (champRecherche.value.trim().length >= 2) suggerer(); });
+  champRecherche.addEventListener('keydown', e => {
+    const items = $$('a', boiteSugg); if (boiteSugg.hidden || !items.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); choixSugg = (choixSugg + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((x, k) => x.setAttribute('aria-selected', String(k === choixSugg))); items[choixSugg].scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'Enter' && choixSugg >= 0) { e.preventDefault(); location.hash = items[choixSugg].getAttribute('href'); fermerSugg(); }
+    else if (e.key === 'Escape') fermerSugg();
+  });
+  const fermerSugg = () => { boiteSugg.hidden = true; champRecherche.blur(); $('#entete').classList.remove('recherche-ouverte'); };
+  boiteSugg.addEventListener('pointerdown', e => e.preventDefault());       // garde le champ actif pendant le clic
+  boiteSugg.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(fermerSugg, 0); });
+  // raccourci clavier « / » pour chercher (ordinateur)
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable) return;
+    e.preventDefault(); if (matchMedia('(max-width: 860px)').matches) $('#bouton-chercher').click(); else champRecherche.focus();
+  });
+  $('#form-recherche').addEventListener('submit', e => { e.preventDefault(); const q = champRecherche.value.trim(); if (q) { location.hash = `#/recherche/${encodeURIComponent(q)}`; fermerSugg(); } });
+  $('#bouton-chercher').onclick = () => { $('#entete').classList.add('recherche-ouverte'); $('#champ-recherche').focus(); };
+  champRecherche.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== champRecherche) { $('#entete').classList.remove('recherche-ouverte'); boiteSugg.hidden = true; } }, 150));
+
+  /* ======================= Défilement ======================= */
+  const barreLecture = $('#progression');
+  let dernierY = scrollY, attenteDefil = false;
+  window.addEventListener('scroll', () => {
+    if (attenteDefil) return; attenteDefil = true;
+    requestAnimationFrame(() => {
+      attenteDefil = false; const y = scrollY;
+      if (document.body.classList.contains('page-article')) { const h = document.documentElement.scrollHeight - innerHeight; barreLecture.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`; }
+      if (y > dernierY + 6 && y > 240) document.body.classList.add('barre-rangee'); else if (y < dernierY - 6) document.body.classList.remove('barre-rangee');
+      dernierY = y;
+    });
+  }, { passive: true });
+
+  /* ======================= Application installable ======================= */
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  let invitation = null;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const safariIOS = ios && !/crios|fxios|edgios/i.test(navigator.userAgent);
+  function majAideInstaller() {
+    const aide = $('#aide-installer'), b = $('#reglages-installer');
+    if (standalone) { b.hidden = true; aide.textContent = 'L’application est installée sur cet appareil.'; return; }
+    b.hidden = !invitation;
+    aide.textContent = invitation ? 'Ajoutez Radar Futur à votre écran d’accueil, comme une vraie application, lisible même sans connexion.'
+      : ios ? (safariIOS ? 'Sur iPhone et iPad : touchez le bouton Partager de Safari (carré avec une flèche), puis « Sur l’écran d’accueil ».' : 'Sur iPhone et iPad, ouvrez ce site dans Safari, touchez Partager puis « Sur l’écran d’accueil ».')
+      : /firefox/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent) ? 'Firefox sur ordinateur ne sait pas installer les sites : utilisez Chrome ou Edge.'
+      : 'Ouvrez le menu de votre navigateur (⋮) puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».';
+  }
+  async function installer() {
+    if (!invitation) { majAideInstaller(); montrerFeuille(panneauReglages); return; }
+    invitation.prompt(); const r = await invitation.userChoice; invitation = null;
+    $('#installer').hidden = true; if (r.outcome !== 'accepted') memoire.ecrire('installer-refuse', Date.now());
+  }
+  const proposer = () => { if (standalone || memoire.lire('installer-refuse', 0) > Date.now() - 14 * 864e5) return; if (ios && safariIOS) $('#installer-texte').textContent = 'Touchez Partager, puis « Sur l’écran d’accueil ».'; $('#installer').hidden = false; };
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); invitation = e; majAideInstaller(); setTimeout(proposer, 20000); });
+  if (safariIOS && !standalone) setTimeout(proposer, 25000);
+  $('#installer-oui').onclick = () => { if (invitation) installer(); else { $('#installer').hidden = true; majAideInstaller(); montrerFeuille(panneauReglages); } };
+  $('#reglages-installer').onclick = installer;
+  $('#installer-non').onclick = () => { $('#installer').hidden = true; memoire.ecrire('installer-refuse', Date.now()); };
+  window.addEventListener('appinstalled', () => { $('#installer').hidden = true; toast('Radar Futur est installé'); });
+
+  /* ======================= Démarrage ======================= */
+  const debut = performance.now();
+  function finirDemarrage() {
+    const d = $('#demarrage'); if (!d) return;
+    if (racine.classList.contains('sans-demarrage')) { d.remove(); return; }
+    setTimeout(() => { d.classList.add('fini'); setTimeout(() => d.remove(), 600); }, Math.max(0, 900 - (performance.now() - debut)));
+  }
+  setTimeout(() => { const d = $('#demarrage'); if (d) { d.classList.add('fini'); setTimeout(() => d.remove(), 600); } }, 4000);
+  async function chargerVoix() {
+    try { const r = await fetch(`audio/index.json?v=${Date.now() / 6e4 | 0}`); if (r.ok) voixSite = await r.json() || {}; } catch { /* pas encore de voix */ }
+    // article déjà affiché : on indique la durée de la voix sur le bouton Écouter
+    const b = $('#b-ecouter'), id = decodeURIComponent((location.hash.match(/^#\/article\/(.+)$/) || [])[1] || '');
+    if (b && voixSite[id]?.d && memoire.lire('source-voix', 'site') !== 'appareil' && !$('.duree', b)) b.insertAdjacentHTML('beforeend', ` <small class="duree">${Math.max(1, Math.round(voixSite[id].d / 60))} min</small>`);
+  }
   async function charger(f, defaut) {
     try { const r = await fetch(`data/${f}?v=${Date.now() / 6e4 | 0}`); return r.ok ? await r.json() : defaut; } catch { return defaut; }
   }
-
-  /* ---------- Logo en relief : il s'incline vers la souris ou le doigt, un reflet le traverse ---------- */
-  const logo3d = $('#logo-3d');
-  if (logo3d && !mouvementReduit) {
-    const incliner = e => { const r = logo3d.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      logo3d.style.setProperty('--rx', `${(-y * 22).toFixed(1)}deg`); logo3d.style.setProperty('--ry', `${(x * 22).toFixed(1)}deg`); logo3d.style.setProperty('--lx', `${((x + .5) * 100).toFixed(0)}%`); };
-    logo3d.addEventListener('pointermove', incliner);
-    logo3d.addEventListener('pointerleave', () => { logo3d.style.setProperty('--rx', '0deg'); logo3d.style.setProperty('--ry', '0deg'); });
-  }
-
-  /* ---------- Ecran de demarrage anime ---------- */
-  const debutDemarrage = performance.now();
-  function finirDemarrage() {
-    const d = $('#demarrage'); if (!d || racine.classList.contains('sans-demarrage')) { d?.remove(); return; }
-    const attente = Math.max(0, (racine.classList.contains('mode-app') ? 1500 : 1100) - (performance.now() - debutDemarrage));
-    setTimeout(() => { d.classList.add('fini'); setTimeout(() => d.remove(), 900); }, attente);
-  }
-  setTimeout(() => { const d = $('#demarrage'); if (d && !d.classList.contains('fini')) { d.classList.add('fini'); setTimeout(() => d.remove(), 900); } }, 5000);   // jamais bloque
-
-  /* ---------- Hors ligne : les articles deja recus restent lisibles sans connexion ---------- */
-  function preparerHorsLigne() {
-    const bandeau = () => document.body.classList.toggle('hors-ligne', !navigator.onLine);
-    window.addEventListener('online', bandeau); window.addEventListener('offline', bandeau); bandeau();
+  function horsLigne() {
+    const maj = () => document.body.classList.toggle('hors-ligne', !navigator.onLine);
+    addEventListener('online', maj); addEventListener('offline', () => { maj(); toast('Hors connexion : les articles déjà chargés restent lisibles'); }); maj();
     if (!('serviceWorker' in navigator) || !navigator.onLine) return;
-    // en tache de fond : on met en memoire les illustrations des articles les plus recents
-    const lancer = () => etat.articles.slice(0, 40).map(a => a.image?.url).filter(Boolean).forEach((u, i) => setTimeout(() => fetch(u, { mode: /^https?:/.test(u) ? 'no-cors' : 'same-origin' }).catch(() => {}), i * 250));
-    ('requestIdleCallback' in window ? requestIdleCallback : f => setTimeout(f, 3000))(lancer);
-    // mise a jour en arriere-plan (Android, application installee) : les nouveaux articles arrivent meme sans ouvrir l'appli
+    const lancer = () => etat.articles.slice(0, 30).map(a => a.image?.url).filter(Boolean).forEach((u, i) => setTimeout(() => fetch(u, { mode: /^https?:/.test(u) ? 'no-cors' : 'same-origin' }).catch(() => {}), i * 300));
+    ('requestIdleCallback' in window ? requestIdleCallback : f => setTimeout(f, 4000))(lancer);
     navigator.serviceWorker.ready.then(reg => reg.periodicSync?.register('articles', { minInterval: 4 * 3600e3 })).catch(() => {});
   }
-
   async function demarrer() {
-    if (window.RADAR_DONNEES) {
-      Object.assign(etat, window.RADAR_DONNEES);
-    } else {
+    if (window.RADAR_DONNEES) Object.assign(etat, window.RADAR_DONNEES);
+    else {
       const [articles, rubriques, meta, tests, comparatifs] = await Promise.all([charger('articles.json', []), charger('rubriques.json', null), charger('meta.json', null), charger('tests.json', []), charger('comparatifs.json', [])]);
-      etat.tests = Array.isArray(tests) ? tests.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)) : [];
-      etat.comparatifs = Array.isArray(comparatifs) ? comparatifs.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)) : [];
       etat.articles = Array.isArray(articles) ? articles : [];
+      etat.tests = Array.isArray(tests) ? recentsDabord(tests) : [];
+      etat.comparatifs = Array.isArray(comparatifs) ? recentsDabord(comparatifs) : [];
       if (Array.isArray(rubriques) && rubriques.length) etat.rubriques = rubriques;
       etat.meta = meta;
     }
-    if (etat.meta && etat.meta.derniereMiseAJour) $('#maj').textContent = `Dernière mise à jour : ${dateLongue(etat.meta.derniereMiseAJour)}.`;
-    installerMenus();
+    // favoris enregistrés avant cette version : on fait leur copie tant que l'article est encore dans le fil
+    let copiesAjoutees = false;
+    for (const id of favoris) { const a = !copiesFavoris[id] && etat.articles.find(x => x.id === id); if (a) { copiesFavoris[id] = allege(a); copiesAjoutees = true; } }
+    if (copiesAjoutees) memoire.ecrire('favoris-copies', copiesFavoris);
+    if (etat.meta?.derniereMiseAJour) $('#maj').textContent = `Mis à jour ${dateRelative(etat.meta.derniereMiseAJour)}.`;
+    listeProduits();
+    chargerVoix();
     installerAssistant();
-    window.addEventListener('hashchange', () => { etat.affiches = PAR_PAGE; router(false); });
+    addEventListener('hashchange', () => router(false));
     router(false);
     finirDemarrage();
-    preparerHorsLigne();
+    horsLigne();
+    surveillerNouveautes();
   }
-
-  /* ---------- Application installable (PWA) ---------- */
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  racine.classList.toggle('mode-app', standalone);
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-  const bandeau = $('#installer'), boutonReglageInstaller = $('#reglages-installer');
-  let invitation = null;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
-  const montrerInstaller = () => {
-    if (standalone) return;
-    if (boutonReglageInstaller) boutonReglageInstaller.hidden = false;
-    if (memoire.lire('installer-refuse', 0) > Date.now() - 14 * 864e5) return;   // pas plus d'une proposition tous les 15 jours
-    if (ios) $('#installer-texte').textContent = 'Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».';
-    bandeau.hidden = false;
-  };
-  const installer = async () => {
-    if (invitation) { invitation.prompt(); const r = await invitation.userChoice; invitation = null; bandeau.hidden = true; if (r.outcome !== 'accepted') memoire.ecrire('installer-refuse', Date.now()); }
-    else if (ios) alert('Sur iPhone ou iPad : touchez le bouton Partager de Safari (carré avec une flèche), puis « Sur l’écran d’accueil ».');
-    else alert('Ouvrez le menu de votre navigateur puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».');
-  };
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); invitation = e; setTimeout(montrerInstaller, 8000); });
-  if (ios && !standalone) setTimeout(montrerInstaller, 12000);
-  $('#installer-oui')?.addEventListener('click', installer);
-  boutonReglageInstaller?.addEventListener('click', installer);
-  $('#installer-non')?.addEventListener('click', () => { bandeau.hidden = true; memoire.ecrire('installer-refuse', Date.now()); });
-  window.addEventListener('appinstalled', () => { bandeau.hidden = true; if (boutonReglageInstaller) boutonReglageInstaller.hidden = true; });
-  // Bouton « Chercher » de la barre du bas : remonte et ouvre la recherche
-  $('#barre-recherche')?.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('#champ-recherche').focus(), 250); });
-  // La barre du bas se range quand on descend dans la page et revient quand on remonte (comme sur iPhone)
-  let dernierY = scrollY;
-  window.addEventListener('scroll', () => { const y = scrollY; document.body.classList.toggle('barre-rangee', y > dernierY + 4 && y > 200); if (y < dernierY - 4) document.body.classList.remove('barre-rangee'); dernierY = y; }, { passive: true });
-
-  $('#form-recherche').addEventListener('submit', e => {
-    e.preventDefault();
-    const q = $('#champ-recherche').value.trim();
-    if (q) location.hash = `#/recherche/${encodeURIComponent(q)}`;
-  });
   demarrer();
 })();

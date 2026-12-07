@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Radar Futur</title>
-  <meta name="description" content="Radar Futur repère chaque jour les innovations en intelligence artificielle, robotique, informatique, espace et technologies émergentes, et les explique simplement.">
-  <meta name="theme-color" content="#04050d">
+  <meta name="description" content="Radar Futur : l’actualité high-tech, les tests et les comparatifs, expliqués simplement en français par l’IA à partir des meilleurs médias.">
+  <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f5f6" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://poulainnolanntech-lang.github.io/radar-futur/">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Radar Futur">
   <meta property="og:title" content="Radar Futur">
-  <meta property="og:description" content="L'actualité high-tech du monde entier, traduite et expliquée en français par l'IA : intelligence artificielle, robots, espace, puces, voitures du futur.">
+  <meta property="og:description" content="L’actualité high-tech, les tests et les comparatifs, expliqués simplement en français par l’IA.">
   <meta property="og:url" content="https://poulainnolanntech-lang.github.io/radar-futur/">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:image" content="https://poulainnolanntech-lang.github.io/radar-futur/images-site/partage.jpg">
@@ -19,95 +20,120 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://poulainnolanntech-lang.github.io/radar-futur/images-site/partage.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Radar Futur","url":"https://poulainnolanntech-lang.github.io/radar-futur/","inLanguage":"fr","description":"Actualité high-tech traduite et expliquée en français."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Radar Futur","url":"https://poulainnolanntech-lang.github.io/radar-futur/","inLanguage":"fr","description":"Actualité high-tech, tests et comparatifs expliqués en français."}</script>
   <link rel="icon" href="icones/favicon-64.png" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Radar Futur">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <script>try { const r = document.documentElement; const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; if (!app && sessionStorage.getItem('rf-vu')) r.classList.add('sans-demarrage'); sessionStorage.setItem('rf-vu', '1'); r.dataset.taille = JSON.parse(localStorage.getItem('rf-taille')) || 'normal'; r.dataset.effets = JSON.parse(localStorage.getItem('rf-effets')) || 'complets'; if (JSON.parse(localStorage.getItem('rf-transparence')) === 'reduite') r.dataset.reducedTransparency = 'true'; } catch (e) {}</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap"></noscript>
+  <link rel="alternate" type="application/rss+xml" title="Radar Futur" href="rss.xml">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-07-r6">
+  <script>try { const r = document.documentElement, l = k => JSON.parse(localStorage.getItem('rf-' + k));
+    const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    if (app) r.classList.add('mode-app');
+    if (!app && sessionStorage.getItem('rf-vu')) r.classList.add('sans-demarrage'); sessionStorage.setItem('rf-vu', '1');
+    r.dataset.theme = l('theme') || 'auto'; r.dataset.taille = l('taille') || 'normal';
+    r.dataset.lecture = l('lecture') || 'non'; r.dataset.verre = l('verre') || 'oui'; r.dataset.police = l('police') || 'classique'; } catch (e) {}</script>
 </head>
 <body>
   <div class="demarrage" id="demarrage" aria-hidden="true">
-    <div class="demarrage-lueur"></div>
-    <img class="demarrage-orbe" src="images-site/orbe-ia-grande.webp" alt="" width="240" height="240">
+    <img class="demarrage-orbe" src="images-site/orbe-ia-grande.webp" alt="" width="200" height="200">
     <div class="demarrage-titre">Radar Futur</div>
-    <div class="demarrage-sous">L’actualité high-tech expliquée par l’IA</div>
-    <div class="demarrage-barre"><i></i></div>
   </div>
-  <svg class="filtres-svg" aria-hidden="true" width="0" height="0"><defs>
-    <filter id="tourbillon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="4" result="bruit"><animate attributeName="baseFrequency" dur="9s" values="0.009;0.017;0.009" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="bruit" scale="16" xChannelSelector="R" yChannelSelector="B"/></filter>
-    <filter id="tourbillon-fort" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="9" result="bruit"><animate attributeName="baseFrequency" dur="3s" values="0.010;0.024;0.010" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="bruit" scale="34" xChannelSelector="R" yChannelSelector="B"/></filter>
-  </defs></svg>
-  <div class="fond-anime" aria-hidden="true"><div class="aurore a1"></div><div class="aurore a2"></div><div class="aurore a3"></div><div class="aurore a4"></div><div class="etoiles"></div><div class="curseur"></div></div>
   <a class="cache" href="#contenu">Aller au contenu</a>
-  <header class="entete verre lentille">
-    <a class="logo" href="#/" aria-label="Radar Futur, accueil">
-      <span class="logo-boite"><img class="logo-img" src="images-site/logo-site.webp" width="36" height="36" alt=""></span>
-      <span class="texte-logo">Radar Futur</span>
-    </a>
-    <button class="bouton-explorer lentille lentille-claire" id="bouton-explorer" type="button" aria-expanded="false" aria-controls="mega">
-      <span>Explorer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </button>
-    <form class="recherche" role="search" id="form-recherche">
-      <label class="cache" for="champ-recherche">Rechercher un article</label>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="champ-recherche" type="search" placeholder="Rechercher un article" autocomplete="off">
-    </form>
-    <button class="bouton-reglages lentille lentille-claire" id="bouton-reglages" type="button" aria-expanded="false" aria-controls="reglages" aria-label="Réglages d’affichage">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-    </button>
-  </header>
-  <div class="reglages verre" id="reglages" hidden role="dialog" aria-label="Réglages d’affichage">
-    <p class="reglages-titre">Affichage</p>
-    <div class="reglage"><span>Taille du texte</span><div class="choix" data-reglage="taille"><button type="button" data-valeur="normal">A</button><button type="button" data-valeur="grand" style="font-size:1.15em">A</button><button type="button" data-valeur="tres-grand" style="font-size:1.3em">A</button></div></div>
-    <div class="reglage"><span>Effets visuels</span><div class="choix" data-reglage="effets"><button type="button" data-valeur="complets">Complets</button><button type="button" data-valeur="reduits">Sobres</button></div></div>
-    <div class="reglage"><span>Transparence</span><div class="choix" data-reglage="transparence"><button type="button" data-valeur="normale">Verre</button><button type="button" data-valeur="reduite">Opaque</button></div></div>
-    <a class="reglages-lien" href="#/favoris">♥ Mes favoris</a>
-    <button type="button" class="reglages-lien" id="reglages-installer" hidden>📲 Installer l’application</button>
-  </div>
-  <div class="progression" id="progression" aria-hidden="true"></div>
-  <nav class="mega verre lentille" id="mega" hidden aria-label="Toutes les rubriques"></nav>
-  <div class="fil-direct verre lentille" id="fil-direct" hidden></div>
-  <nav class="puces conteneur" id="nav" aria-label="Rubriques"></nav>
 
-  <main id="contenu" class="conteneur" tabindex="-1">
-    <div class="vide" style="margin-top:32px"><strong>Chargement…</strong>Les dernières actualités arrivent.</div>
+  <header class="entete lentille" id="entete">
+    <button class="icone-bouton" id="bouton-retour" type="button" aria-label="Retour" title="Retour" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <a class="logo" href="#/" aria-label="Radar Futur, accueil">
+      <img class="logo-img" src="images-site/logo-site.webp" width="34" height="34" alt="">
+      <span class="logo-nom">Radar Futur</span>
+    </a>
+    <nav class="nav-principale" id="nav-principale" aria-label="Sections">
+      <a href="#/" data-page="">À la une</a>
+      <a href="#/tests" data-page="tests">Tests</a>
+      <a href="#/comparatifs" data-page="comparatifs">Comparatifs</a>
+      <a href="#/labo" data-page="labo" class="nav-labo">Labo IA</a>
+    </nav>
+    <form class="recherche" role="search" id="form-recherche">
+      <label class="cache" for="champ-recherche">Rechercher</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="champ-recherche" type="search" placeholder="Rechercher un article, un produit…" autocomplete="off" enterkeyhint="search">
+    </form>
+    <button class="icone-bouton" id="bouton-chercher" type="button" aria-label="Rechercher" title="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <a class="icone-bouton" href="#/favoris" id="lien-favoris" aria-label="Mes favoris" title="Mes favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></a>
+    <button class="icone-bouton" id="bouton-reglages" type="button" aria-expanded="false" aria-controls="reglages" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+  </header>
+
+  <div class="progression" id="progression" aria-hidden="true"></div>
+
+  <noscript><p style="margin:24px;padding:16px;border-radius:12px;background:#fff3e8;color:#5a2a06">Radar Futur a besoin de JavaScript pour afficher les actualités. Activez-le dans les réglages de votre navigateur.</p></noscript>
+  <main id="contenu" tabindex="-1">
+    <div class="chargement" aria-live="polite"><span class="roue"></span>Chargement des actualités…</div>
   </main>
 
-  <nav class="barre-app lentille" id="barre-app" aria-label="Navigation principale">
-    <a href="#/" data-page=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>À la une</span></a>
-    <a href="#/tests" data-page="tests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Tests</span></a>
-    <a href="#/comparatifs" data-page="comparatifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg><span>Comparer</span></a>
-    <a href="#/favoris" data-page="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.4 5c2 0 3.2 1.1 3.9 2.2h3.4C14.4 6.1 15.6 5 17.6 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/></svg><span>Favoris</span></a>
-    <button type="button" id="barre-recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Chercher</span></button>
-  </nav>
-  <div class="installer verre" id="installer" hidden>
-    <img src="icones/icone-192.png" alt="" width="44" height="44">
-    <div><strong>Installer l’application</strong><small id="installer-texte">Radar Futur sur votre écran d’accueil, même sans connexion.</small></div>
-    <button type="button" class="bouton plein" id="installer-oui">Installer</button>
-    <button type="button" class="installer-fermer" id="installer-non" aria-label="Plus tard">×</button>
-  </div>
-
   <footer class="pied">
-    <div class="conteneur pied-ligne">
-      <div class="pied-marque"><span class="logo-3d" id="logo-3d"><img src="images-site/logo-site.webp" width="96" height="96" alt="Logo Radar Futur"></span><div>
-        <strong>Radar Futur</strong> — l’actualité high-tech expliquée par l’IA.<br>
-        <span id="maj">Mise à jour automatique plusieurs fois par jour.</span>
-      </div></div>
-      <div>
-        <a href="mentions-legales.html">Mentions légales et méthode</a> ·
-        <a href="admin.html" rel="nofollow">Administration</a>
+    <div class="pied-dedans">
+      <div class="pied-marque">
+        <img src="images-site/logo-site.webp" width="40" height="40" alt="">
+        <div><strong>Radar Futur</strong><span>L’actualité high-tech expliquée par l’IA, à partir des meilleurs médias.</span><span id="maj"></span></div>
       </div>
+      <nav class="pied-liens" aria-label="Pied de page">
+        <a href="#/tests">Tests</a><a href="#/comparatifs">Comparatifs</a><a href="#/labo">Labo IA</a><a href="#/favoris">Mes favoris</a><a href="rss.xml">Flux RSS</a>
+        <a href="mentions-legales.html">Mentions légales et méthode</a><a href="admin.html" rel="nofollow">Administration</a>
+      </nav>
     </div>
   </footer>
-  <script src="js/config.js"></script>
-  <script src="js/app.js"></script>
+
+  <nav class="barre-app lentille" id="barre-app" aria-label="Navigation">
+    <a href="#/" data-page=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>Actus</span></a>
+    <a href="#/tests" data-page="tests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Tests</span></a>
+    <a href="#/labo" data-page="labo" class="barre-labo"><span class="barre-labo-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/></svg></span><span>Labo IA</span></a>
+    <a href="#/comparatifs" data-page="comparatifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg><span>Comparer</span></a>
+    <a href="#/favoris" data-page="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Favoris</span></a>
+  </nav>
+
+  <div class="voile" id="voile" hidden></div>
+  <section class="feuille reglages" id="reglages" hidden role="dialog" aria-modal="true" aria-labelledby="titre-reglages">
+    <div class="feuille-tete"><h2 id="titre-reglages">Réglages</h2><button type="button" class="icone-bouton fermer" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="feuille-corps">
+      <h3>Affichage</h3>
+      <div class="reglage"><span>Thème</span><div class="segments" data-reglage="theme"><button type="button" data-valeur="auto">Auto</button><button type="button" data-valeur="clair">Clair</button><button type="button" data-valeur="sombre">Sombre</button></div></div>
+      <div class="reglage"><span>Taille du texte</span><div class="segments" data-reglage="taille"><button type="button" data-valeur="normal" aria-label="Normale">A</button><button type="button" data-valeur="grand" aria-label="Grande" style="font-size:1.12em">A</button><button type="button" data-valeur="tres-grand" aria-label="Très grande" style="font-size:1.26em">A</button></div></div>
+      <div class="reglage"><span>Police des articles<small>Classique (avec empattements) ou moderne</small></span><div class="segments" data-reglage="police"><button type="button" data-valeur="classique" style="font-family:var(--lecture)">Classique</button><button type="button" data-valeur="moderne">Moderne</button></div></div>
+      <div class="reglage"><span>Verre liquide<small>Barres en verre qui déforment ce qui passe dessous</small></span><div class="segments" data-reglage="verre"><button type="button" data-valeur="oui">Oui</button><button type="button" data-valeur="non">Non</button></div></div>
+      <div class="reglage"><span>Mode lecture<small>Sans animation, lignes plus espacées</small></span><div class="segments" data-reglage="lecture"><button type="button" data-valeur="non">Non</button><button type="button" data-valeur="oui">Oui</button></div></div>
+      <h3>Rubriques à la une</h3>
+      <p class="aide">Touchez une rubrique pour la masquer de l’accueil. Elle reste accessible dans ses pages.</p>
+      <div class="puces puces-retour" id="choix-rubriques"></div>
+      <h3>Lecture à voix haute</h3>
+      <div class="reglage"><span>Voix utilisée<small>La voix du site est une voix IA naturelle, préparée pour chaque article</small></span><div class="segments" data-reglage="source-voix"><button type="button" data-valeur="site">Du site</button><button type="button" data-valeur="appareil">De l’appareil</button></div></div>
+      <div class="reglage"><label for="choix-voix">Voix de l’appareil</label><select id="choix-voix"><option value="">Automatique (la plus naturelle)</option></select></div>
+      <div class="reglage"><span>Vitesse</span><div class="segments" data-reglage="vitesse"><button type="button" data-valeur="0.9">Lente</button><button type="button" data-valeur="1">Normale</button><button type="button" data-valeur="1.2">Rapide</button></div></div>
+      <button type="button" class="bouton discret" id="essai-voix">Écouter un essai</button>
+      <h3>Application</h3>
+      <button type="button" class="bouton" id="reglages-installer">Installer l’application</button>
+      <p class="aide" id="aide-installer"></p>
+      <button type="button" class="bouton discret" id="partager-site">Faire connaître Radar Futur</button>
+      <h3>Mes données</h3>
+      <p class="aide">Favoris, historique et analyses du Labo restent dans ce navigateur. Aucun compte, aucun suivi.</p>
+      <button type="button" class="bouton discret" id="effacer-historique">Effacer l’historique de lecture</button>
+    </div>
+  </section>
+
+  <div class="installer" id="installer" hidden>
+    <img src="icones/icone-192.png" alt="" width="44" height="44">
+    <div><strong>Installer Radar Futur</strong><small id="installer-texte">L’appli sur votre écran d’accueil, lisible même sans connexion.</small></div>
+    <button type="button" class="bouton plein" id="installer-oui">Installer</button>
+    <button type="button" class="icone-bouton" id="installer-non" aria-label="Plus tard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+
+  <script src="js/config.js?v=2026-12-07-r6"></script>
+  <script src="js/app.js?v=2026-12-07-r6"></script>
 </body>
 </html>

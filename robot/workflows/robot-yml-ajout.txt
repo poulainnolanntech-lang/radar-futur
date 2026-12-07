@@ -1,0 +1,16 @@
+A AJOUTER dans .github/workflows/robot.yml, juste AVANT l'etape qui envoie le site (actions/upload-pages-artifact),
+pour que chaque publication du robot garde les voix des articles :
+
+      - name: Ajouter les voix des articles
+        run: |
+          mkdir -p site/audio
+          if git fetch --depth=1 origin audio 2>/dev/null; then git archive FETCH_HEAD | tar -x -C site/audio; fi
+
+ET, à la toute fin du travail « robot » (après la publication sur GitHub Pages), pour lancer la voix dès qu'un article est publié :
+
+      - name: Lancer la voix des nouveaux articles
+        if: steps.<id de l'étape de commit>.outputs.publier == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run voix.yml --ref main || true
+(et ajouter « actions: write » dans les permissions du robot si ce n'est pas déjà le cas — c'est déjà le cas.)

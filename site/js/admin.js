@@ -36,7 +36,7 @@
     return `<div class="bloc">
       <div class="meta" style="margin-bottom:6px">${esc(a.rubrique)} · note ${a.score}/100 · ${(a.sources || []).length} source(s) · ${date(a.date)}</div>
       <strong>${esc(a.titre)}</strong>
-      <p style="margin:6px 0;color:var(--texte-doux)">${esc(a.resume)}</p>
+      <p style="margin:6px 0;color:var(--doux)">${esc(a.resume)}</p>
       ${raisons ? `<p style="margin:6px 0"><span class="etiquette attention">À vérifier</span> ${raisons.map(esc).join(' · ')}</p>` : ''}
       <div style="font-size:.88rem">${(a.sources || []).map(s => `<a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.nom)} ↗</a>`).join(' · ')}</div>
       <div class="actions">${boutons}</div></div>`;

@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Voix des articles de Radar Futur (gratuit, sur GitHub Actions).
+
+Transforme les articles en fichiers audio avec Pocket TTS de Kyutai (synthèse vocale libre, très naturelle,
+qui tourne sur processeur), voix française « estelle ». Les fichiers MP3 sont rangés sur une branche à part
+« audio » qui ne garde qu'une seule version (pas d'historique qui grossit), puis copiés dans le site au
+moment de la publication (dossier site/audio/).
+
+Lancé par .github/workflows/voix.yml. Variables utiles : VOIX_MAX (articles par passage), VOIX_MODELE.
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+ARTICLES = RACINE / "site" / "data" / "articles.json"
+DOSSIER = RACINE / ".voix"                       # contenu de la branche « audio »
+MAX_PAR_PASSAGE = int(os.environ.get("VOIX_MAX", "40"))   # en pratique, limité par le temps (VOIX_MINUTES)
+MODELE = os.environ.get("VOIX_MODELE", "french_24l")   # modèle français de meilleure qualité
+VOIX = os.environ.get("VOIX_NOM", "estelle")
+GARDER = int(os.environ.get("VOIX_GARDER", "80"))      # nombre d'articles récents dont on garde la voix
+FIN = time.time() + int(os.environ.get("VOIX_MINUTES", "28")) * 60
+
+
+def lancer(cmd, **kw):
+    return subprocess.run(cmd, check=False, text=True, capture_output=True, **kw)
+
+
+def texte_a_lire(a):
+    morceaux = [a.get("titre", "")]
+    if a.get("chapo"):
+        morceaux.append(a["chapo"])
+    corps = a.get("corps") or [a.get("resume", "")]
+    morceaux += corps
+    t = " \n".join(m.strip() for m in morceaux if m and m.strip())
+    t = re.sub(r"https?://\S+", "", t)                         # pas de liens lus à voix haute
+    t = t.replace("&", " et ").replace("%", " pour cent").replace("€", " euros").replace("$", " dollars")
+    t = re.sub(r"\bIA\b", "I.A.", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t[:12000]
+
+
+def empreinte(t):
+    return hashlib.sha1((MODELE + VOIX + t).encode("utf-8")).hexdigest()[:12]
+
+
+def recuperer_branche():
+    if DOSSIER.exists():
+        shutil.rmtree(DOSSIER)
+    DOSSIER.mkdir(parents=True)
+    if lancer(["git", "fetch", "--depth=1", "origin", "audio"], cwd=RACINE).returncode == 0:
+        archive = subprocess.Popen(["git", "archive", "FETCH_HEAD"], cwd=RACINE, stdout=subprocess.PIPE)
+        subprocess.run(["tar", "-x", "-C", str(DOSSIER)], stdin=archive.stdout, check=False)
+        archive.wait()
+    fichier = DOSSIER / "index.json"
+    try:
+        return json.loads(fichier.read_text("utf-8"))
+    except Exception:
+        return {}
+
+
+def generer(a, texte, sortie):
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "voix.wav"
+        r = lancer(["pocket-tts", "generate", "--language", MODELE, "--voice", VOIX, "--text", texte,
+                    "--output-path", str(wav), "-q"])
+        if r.returncode != 0 or not wav.exists():
+            raise RuntimeError((r.stderr or r.stdout or "échec")[-400:])
+        # MP3 mono 48 kbit/s : léger, lisible partout (iPhone compris)
+        r = lancer(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ac", "1", "-ar", "24000",
+                    "-codec:a", "libmp3lame", "-b:a", "48k", str(sortie)])
+        if r.returncode != 0:
+            raise RuntimeError(r.stderr[-400:])
+    d = lancer(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(sortie)])
+    try:
+        return round(float(d.stdout.strip()), 1)
+    except ValueError:
+        return None
+
+
+def publier_branche():
+    env = dict(os.environ)
+    depot, jeton = env.get("GITHUB_REPOSITORY"), env.get("GITHUB_TOKEN")
+    if not depot or not jeton:
+        print("Pas de GITHUB_TOKEN : branche audio non publiée (essai local).")
+        return
+    g = lambda *c: lancer(["git", *c], cwd=DOSSIER)
+    if (DOSSIER / ".git").exists():
+        shutil.rmtree(DOSSIER / ".git")
+    g("init", "-q")
+    g("checkout", "-q", "-b", "audio")
+    g("add", "-A")
+    g("-c", "user.name=Radar Futur", "-c", "user.email=robot@radar-futur.invalid", "commit", "-qm", "Voix des articles")
+    r = g("push", "-f", "-q", f"https://x-access-token:{jeton}@github.com/{depot}.git", "audio")
+    if r.returncode != 0:
+        raise SystemExit("Publication de la branche audio impossible : " + r.stderr[-300:])
+
+
+def principal():
+    articles = json.loads(ARTICLES.read_text("utf-8"))
+    index = recuperer_branche()
+    # on ne garde que les voix des articles récents encore sur le site
+    gardes = {a["id"] for a in sorted(articles, key=lambda a: a.get("date", ""), reverse=True)[:GARDER]}
+    for ident in list(index):
+        if ident not in gardes:
+            index.pop(ident, None)
+            (DOSSIER / f"{ident}.mp3").unlink(missing_ok=True)
+    # à faire : articles sans voix (ou dont le texte a changé), les plus importants et les plus récents d'abord
+    ordre = {"complet": 0, "moyen": 1, "breve": 2}
+    a_faire = []
+    for a in articles:
+        if a["id"] not in gardes:
+            continue
+        t = texte_a_lire(a)
+        if len(t) < 40:
+            continue
+        h = empreinte(t)
+        if index.get(a["id"], {}).get("h") != h:
+            a_faire.append((a, t, h))
+    # les plus récents d'abord (ils viennent d'être publiés), les articles majeurs en tête
+    a_faire.sort(key=lambda x: x[0].get("date", ""), reverse=True)
+    a_faire.sort(key=lambda x: x[0].get("niveau") != "exceptionnel")
+    faits = 0
+    for a, t, h in a_faire:
+        if faits >= MAX_PAR_PASSAGE or time.time() > FIN:
+            break
+        debut = time.time()
+        try:
+            duree = generer(a, t, DOSSIER / f"{a['id']}.mp3")
+        except Exception as e:
+            print(f"! {a['id']} : {e}")
+            continue
+        index[a["id"]] = {"h": h, "d": duree, "voix": VOIX, "le": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        faits += 1
+        print(f"Voix créée : {a['titre'][:70]} ({duree} s, en {round(time.time() - debut)} s)")
+    (DOSSIER / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    print(f"{faits} voix créée(s), {len(index)} article(s) avec voix, {len(a_faire) - faits} en attente.")
+    publier_branche()
+    # copie dans le site pour la publication de ce passage
+    cible = RACINE / "site" / "audio"
+    cible.mkdir(parents=True, exist_ok=True)
+    for f in DOSSIER.iterdir():
+        if f.is_file():
+            shutil.copy2(f, cible / f.name)
+
+
+if __name__ == "__main__":
+    principal()

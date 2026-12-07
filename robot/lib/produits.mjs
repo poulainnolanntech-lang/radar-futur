@@ -159,3 +159,30 @@ Réponds en JSON : {"titre":"","intro":"2 ou 3 phrases","tableau":[{"critere":""
     noteA: a.noteGlobale, noteB: b.noteGlobale, origine: pages.length ? 'presse' : 'ia', sources: sourcesPresse, imageA: a.image, imageB: b.image, date: new Date().toISOString()
   };
 }
+
+// Comparatif de groupe : tous les produits d'une meme categorie et d'une meme gamme qu'il est utile de comparer (pas de nombre fixe).
+// L'IA ecarte ceux qui n'ont rien a faire dans le meme comparatif (usage ou prix trop differents).
+export async function comparatifGroupe(fiches, reglages, cleFamille = '') {
+  const systeme = `Tu es le rédacteur des COMPARATIFS de Radar Futur, un média high-tech francophone.
+On te donne des produits de la même catégorie et de la même gamme, avec leurs fiches notées. Tu ne les as pas eus en main. N'invente rien : si une information manque, écris "non précisé".
+1. "retenus" : les numéros (à partir de 0) des produits qu'il est VRAIMENT utile de comparer entre eux (même usage, prix proches, même public). Au moins 2. Aucun nombre maximum : garde-les tous s'ils sont comparables.
+2. Compare les produits retenus. Pour chaque critère, "valeurs" donne la valeur de chaque produit retenu DANS L'ORDRE de "retenus", et "meilleur" est la position (à partir de 0) du meilleur dans "retenus", ou -1 en cas d'égalité.
+"pourQui" : une phrase par produit retenu, dans le même ordre (« Pour ceux qui… »). "gagnant" : position du meilleur choix global dans "retenus".
+Réponds en JSON : {"retenus":[0,1],"titre":"","intro":"2 ou 3 phrases","tableau":[{"critere":"","valeurs":[""],"meilleur":0}],"pourQui":[""],"gagnant":0,"verdict":""}`;
+  const fiche = f => ({ produit: f.produit, noteGlobale: f.noteGlobale, criteres: f.criteres, caracteristiques: f.caracteristiques, prixIndicatif: f.prixIndicatif, pointsForts: f.pointsForts, pointsFaibles: f.pointsFaibles });
+  const r = await appelerEtage(reglages, 'fort', systeme, JSON.stringify({ produits: fiches.map((f, i) => ({ numero: i, ...fiche(f) })) }), Math.min(8000, 1500 + 600 * fiches.length));
+  if (!r || !Array.isArray(r.tableau) || !r.tableau.length) return null;
+  const retenus = [...new Set((Array.isArray(r.retenus) ? r.retenus : fiches.map((_, i) => i)).map(Number).filter(i => Number.isInteger(i) && fiches[i]))];
+  if (retenus.length < 2) return null;
+  const choisis = retenus.map(i => fiches[i]), n = choisis.length, idx = v => Number.isInteger(v) && v >= 0 && v < n ? v : -1;
+  return {
+    id: identifiant(`groupe:${cleFamille || choisis.map(f => f.id).sort().join('|')}`), type: 'comparatif', groupe: true,
+    membres: fiches.map(f => f.id).sort(),
+    produits: choisis.map(f => ({ id: f.id, nom: f.produit, note: f.noteGlobale, image: f.image || null })),
+    categorie: fiches[0].categorie, gamme: fiches[0].gamme || '',
+    titre: String(r.titre || `Quel ${fiches[0].categorie} choisir ?`).slice(0, 120), intro: r.intro || '',
+    tableau: r.tableau.filter(l => l && l.critere).slice(0, 18).map(l => ({ critere: l.critere, valeurs: Array.from({ length: n }, (_, i) => String((l.valeurs || [])[i] ?? 'non précisé')), meilleur: idx(l.meilleur) })),
+    pourQui: Array.from({ length: n }, (_, i) => String((r.pourQui || [])[i] || '')), gagnant: idx(r.gagnant), verdict: r.verdict || '',
+    origine: 'ia', sources: [], date: new Date().toISOString()
+  };
+}
