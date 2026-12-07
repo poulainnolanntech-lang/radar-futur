@@ -395,7 +395,13 @@ async function principal() {
       if (!tempsRestant() || etat.dossiers.fiches >= (regD.fichesParJour ?? 8)) break;
       p.essais = (p.essais || 0) + 1;
       try {
-        const f = await ficheProduit(p, p.articles.map(id => publies.find(a => a.id === id)).filter(Boolean), reglages);
+        const artsSite = p.articles.map(id => publies.find(a => a.id === id)).filter(Boolean);
+        // autres medias qui parlent du produit dans les flux du moment + articles d'origine de nos articles
+        const motsP = cleProduit(p.nom).split(' ').filter(m => m.length > 1);
+        const dansFlux = bruts.filter(a => { const t = cleProduit(a.titre); return motsP.filter(m => t.includes(m)).length >= Math.min(motsP.length, 3); })
+          .map(a => ({ media: a.source?.nom || '', titre: a.titre, url: a.lien }));
+        const origines = artsSite.flatMap(a => (a.sources || []).filter(x => !x.verification).map(x => ({ media: x.nom, titre: x.titre, url: x.url })));
+        const f = await ficheProduit(p, artsSite, reglages, [...origines, ...dansFlux]);
         if (!f || f.insuffisant) { journal.push(`Test de ${p.nom} : pas assez d'informations (${f?.diag || '?'})`); if (p.essais >= 2) p.impossible = true; continue; }
         tests = tests.filter(t => t.id !== f.id); tests.push(f); p.fiche = f.id; etat.dossiers.fiches++;
         for (const nomRival of f.rivaux) ajouterProduit({ nom: nomRival, marque: '', categorie: p.categorie, gamme: p.gamme }, 'rival');

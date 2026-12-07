@@ -62,9 +62,9 @@ export function noteSur10(t) {
 }
 
 // Textes complets des tests/comparatifs de la presse deja reperes (liens directs vers les sites des medias)
-async function pagesPresse(liens = []) {
+async function pagesPresse(liens = [], max = 3) {
   const res = [];
-  for (const l of liens.slice(0, 3)) {
+  for (const l of liens.slice(0, max)) {
     const p = await lirePage(l.url).catch(() => null);
     if (p?.texte) res.push({ media: l.media, titre: l.titre, url: l.url, texte: p.texte.slice(0, 5000) });
   }
@@ -88,17 +88,21 @@ Réponds en JSON : {"reperes":[{"i":0,"type":"test|comparatif|autre","produits":
 }
 
 const REGLES = `Tu es le rédacteur des TESTS de Radar Futur, un média high-tech francophone.
-Tu n'as PAS eu le produit en main : tu notes à partir des informations fournies (tests et avis de la presse, fiche technique, articles).
+Tu n'as PAS eu le produit en main : tu notes à partir des informations fournies, qui viennent de plusieurs sources (tests et articles complets de médias, titres et résumés de la presse, fiche technique, articles du site). Croise-les : une caractéristique confirmée par plusieurs sources est plus sûre.
 Règles absolues : n'invente aucune caractéristique, aucun chiffre, aucun prix. Si une information manque, écris "non précisé".
 Écris en français avec tes propres mots, sans recopier les phrases des sources. Ton clair, honnête, sans publicité.
 Si les informations sont trop maigres pour noter sérieusement (moins de deux sources utiles), réponds {"insuffisant": true}.`;
 
-export async function ficheProduit(produit, articlesSite, reglages) {
-  const [avis, wiki, testsPresse] = await Promise.all([presse(produit.nom), wikipedia(produit.nom), pagesPresse(produit.liensPresse)]);
+// Sources variees pour un produit : tests de la presse reperes, articles des medias qui en parlent dans nos flux,
+// articles d'origine de nos propres articles, puis titres et resumes trouves sur Google Actualites, et Wikipedia.
+export async function ficheProduit(produit, articlesSite, reglages, autresLiens = []) {
+  const liens = [...(produit.liensPresse || []), ...autresLiens];
+  const uniques = liens.filter((l, i) => l && l.url && liens.findIndex(x => x.url === l.url) === i);
+  const [avis, wiki, testsPresse] = await Promise.all([presse(produit.nom), wikipedia(produit.nom), pagesPresse(uniques, 5)]);
   const contexte = {
     produit: { nom: produit.nom, marque: produit.marque, categorie: produit.categorie, gamme: produit.gamme },
     articlesDuSite: articlesSite.slice(0, 3).map(a => ({ titre: a.titre, resume: a.resume, corps: (a.corps || []).join(' ').slice(0, 1500) })),
-    testsDeLaPresse: testsPresse, presse: avis, ficheTechnique: wiki ? wiki.texte.slice(0, 3500) : null
+    articlesEtTestsComplets: testsPresse, presse: avis, ficheTechnique: wiki ? wiki.texte.slice(0, 3500) : null
   };
   const diag = `presse ${avis.length}, tests complets ${testsPresse.length}, Wikipédia ${wiki ? 'oui' : 'non'}, articles ${articlesSite.length}`;
   if (testsPresse.length * 2 + avis.length + (wiki ? 2 : 0) + articlesSite.length < 3) return { insuffisant: true, diag };
