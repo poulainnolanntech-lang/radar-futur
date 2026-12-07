@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script>try { const r = document.documentElement; r.dataset.taille = JSON.parse(localStorage.getItem('rf-taille')) || 'normal'; r.dataset.effets = JSON.parse(localStorage.getItem('rf-effets')) || 'complets'; if (JSON.parse(localStorage.getItem('rf-transparence')) === 'reduite') r.dataset.reducedTransparency = 'true'; } catch (e) {}</script>
 </head>
 <body>
   <div class="fond-anime" aria-hidden="true"><div class="aurore a1"></div><div class="aurore a2"></div><div class="aurore a3"></div><div class="aurore a4"></div><div class="etoiles"></div><div class="curseur"></div></div>
@@ -38,7 +39,18 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="champ-recherche" type="search" placeholder="Rechercher un article" autocomplete="off">
     </form>
+    <button class="bouton-reglages lentille lentille-claire" id="bouton-reglages" type="button" aria-expanded="false" aria-controls="reglages" aria-label="Réglages d’affichage">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
   </header>
+  <div class="reglages verre" id="reglages" hidden role="dialog" aria-label="Réglages d’affichage">
+    <p class="reglages-titre">Affichage</p>
+    <div class="reglage"><span>Taille du texte</span><div class="choix" data-reglage="taille"><button type="button" data-valeur="normal">A</button><button type="button" data-valeur="grand" style="font-size:1.15em">A</button><button type="button" data-valeur="tres-grand" style="font-size:1.3em">A</button></div></div>
+    <div class="reglage"><span>Effets visuels</span><div class="choix" data-reglage="effets"><button type="button" data-valeur="complets">Complets</button><button type="button" data-valeur="reduits">Sobres</button></div></div>
+    <div class="reglage"><span>Transparence</span><div class="choix" data-reglage="transparence"><button type="button" data-valeur="normale">Verre</button><button type="button" data-valeur="reduite">Opaque</button></div></div>
+    <a class="reglages-lien" href="#/favoris">♥ Mes favoris</a>
+  </div>
+  <div class="progression" id="progression" aria-hidden="true"></div>
   <nav class="mega verre lentille" id="mega" hidden aria-label="Toutes les rubriques"></nav>
   <div class="fil-direct verre" id="fil-direct" hidden></div>
   <nav class="puces conteneur" id="nav" aria-label="Rubriques"></nav>
@@ -50,7 +62,7 @@
   <footer class="pied">
     <div class="conteneur pied-ligne">
       <div>
-        <strong>Radar Futur</strong> — les technologies qui arrivent.<br>
+        <strong>Radar Futur</strong> — l’actualité high-tech expliquée par l’IA.<br>
         <span id="maj">Mise à jour automatique plusieurs fois par jour.</span>
       </div>
       <div>

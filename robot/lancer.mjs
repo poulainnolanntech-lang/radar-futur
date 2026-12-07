@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { lireFlux } from './lib/rss.mjs';
 import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from './lib/texte.mjs';
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
-import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas } from './lib/ia.mjs';
+import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme } from './lib/ia.mjs';
+import { corroborer } from './lib/verif.mjs';
 import { lirePage } from './lib/page.mjs';
 import { chercherVideo } from './lib/videos.mjs';
 import { generationDisponible, genererImage, candidatsCommons, candidatsOpenverse, nettoyerImages } from './lib/images.mjs';
@@ -57,7 +58,8 @@ async function principal() {
     const auto = await lireJSON(join(RACINE, 'config/sources-auto.json'), null);
     if (auto && Array.isArray(auto.sources) && auto.sources.length >= 10) {
       const connues = new Set(auto.sources.map(x => x.url));
-      sources = [...auto.sources, ...sources.filter(x => !connues.has(x.url))]; // le socle reste toujours lu
+      const coupees = new Set(sources.filter(x => x.actif === false).map(x => x.url));   // une source retiree du socle reste retiree
+      sources = [...auto.sources.filter(x => !coupees.has(x.url)), ...sources.filter(x => !connues.has(x.url))]; // le socle reste toujours lu
     }
   }
   const { rubriques } = await lireJSON(join(RACINE, 'config/rubriques.json'), { rubriques: [] });
@@ -113,7 +115,7 @@ async function principal() {
     nouveaux.push(a);
   }
 
-  const versSource = a => ({ nom: a.source.nom, url: a.lien, titre: a.titre, date: a.date.toISOString(), langue: a.source.langue });
+  const versSource = a => ({ nom: a.source.nom, url: a.lien, titre: a.titre, date: (a.date instanceof Date ? a.date : new Date(a.date || MAINTENANT)).toISOString(), langue: a.source.langue, ...(a.verification ? { extrait: couper(a.extrait || '', 300), verification: true } : {}) });
 
   // 3. Un nouvel article parle d'un sujet deja publie ? On ajoute la source.
   const recents = publies.filter(p => MAINTENANT - Date.parse(p.date) < ageMax);
@@ -146,8 +148,8 @@ async function principal() {
     s.date = new Date(Math.min(...s.articles.map(a => a.date.getTime())));
     s.id = identifiant(s.articles[0].canon);
     const { rubrique, pertinence } = choisirRubrique(s, rubriques);
-    if (!rubrique) continue;
-    s.rubrique = rubrique;
+    // Pas de rubrique evidente par mots-cles : on garde le sujet si la source est un site high-tech, l'IA choisira la rubrique
+    s.rubrique = rubrique || s.articles[0].source.rubrique || 'informatique';
     Object.assign(s, noter(s, pertinence, reglages, MAINTENANT));
     if (s.score < reglages.seuils.publication || s.fiabiliteMax < reglages.seuils.fiabiliteMinimale) continue;
     candidats.push(s);
@@ -186,15 +188,23 @@ async function principal() {
   const videosParSujet = new Map();
   if (avecIA && candidats.length) {
     const aRediger = candidats.slice(0, reglages.ia.sujetsMaxParPassage ?? 500);
+    // Verification sur Internet : pour les sujets importants ou douteux n'ayant qu'une source, on cherche
+    // d'autres medias qui en parlent (Google Actualites) et on les ajoute comme sources a comparer.
+    const aVerifierWeb = aRediger.filter(s => s.nbSources === 1 && (s.motsAVerifier.length || s.score >= (reglages.verification?.scoreMin ?? 45)))
+      .slice(0, reglages.verification?.maxParPassage ?? 8);
+    await Promise.all(aVerifierWeb.map(async s => {
+      const trouves = await corroborer(s.articles[0], MAINTENANT).catch(() => []);
+      for (const t of trouves) if (!s.articles.some(a => a.source.nom === t.source.nom)) s.articles.push(t);
+      if (trouves.length) { s.verifieWeb = true; Object.assign(s, noter(s, choisirRubrique(s, rubriques).pertinence, reglages, MAINTENANT)); }
+    }));
     const echeance = DEBUT + (reglages.ia.dureeMaxMinutes ?? 14) * 60000;
     // Lecture des articles complets (2 sources par sujet au maximum, 4 pages a la fois)
-    const aLire = aRediger.flatMap(s => s.articles.slice(0, 2).map(a => ({ s, a })));
+    const aLire = aRediger.flatMap(s => s.articles.filter(a => !a.verification).slice(0, 3).map(a => ({ s, a })));
     for (let i = 0; i < aLire.length; i += 4) {
       await Promise.all(aLire.slice(i, i + 4).map(async ({ s, a }) => {
         const page = await lirePage(a.lien);
         if (!page) return;
         a.texteComplet = page.texte;
-        if (page.videos.length) videosParSujet.set(s.id, [...new Set([...(videosParSujet.get(s.id) || []), ...page.videos])].slice(0, 2));
       }));
     }
     redactions = await rediger(aRediger, reglages, journal, echeance);
@@ -221,7 +231,7 @@ async function principal() {
       resume: r ? r.resume : couper(premier.extrait || premier.titre, 280),
       corps: Array.isArray(r?.corps) ? r.corps.filter(p => typeof p === 'string' && p.trim()).slice(0, 8) : null,
       lexique: Array.isArray(r?.lexique) ? r.lexique.filter(l => l && l.terme && l.definition).slice(0, 6) : null,
-      videos: r ? (videosParSujet.get(s.id) || []) : [],
+      videos: [],
       image: null,
       details: r && (r.fonctionnement || r.applications) ? {
         fonctionnement: r.fonctionnement, innovation: r.innovation,
@@ -232,7 +242,8 @@ async function principal() {
       maturite: r?.maturite || 'non précisé',
       redaction: r ? 'ia' : 'extrait',
       langueOrigine: premier.source.langue,
-      rubrique: s.rubrique,
+      rubrique: rubriques.some(x => x.id === r?.rubrique) ? r.rubrique : s.rubrique,
+      verifieWeb: !!s.verifieWeb,
       score: s.score,
       niveau: 'standard',
       meconnue: s.nbSources === 1 && !s.officiel && s.signaux >= 2 && s.score >= 45 && s.score < reglages.seuils.exceptionnel,
@@ -240,7 +251,8 @@ async function principal() {
       date: new Date(MAINTENANT).toISOString(),      // date de mise en ligne sur Radar Futur
       dateOriginale: s.date.toISOString(),           // date de l'article d'origine (information)
       majLe: null,
-      sources: s.articles.map(versSource)
+      sources: s.articles.map(versSource),
+      sourcesRedigees: s.articles.length
     };
 
     const raisons = [];
@@ -261,29 +273,47 @@ async function principal() {
     }
   }
 
-  // 7 bis. Rattrapage : l'IA reecrit les articles publies avant qu'elle soit disponible
+  // 7 bis. Reecriture multi-sources : quand d'autres medias parlent d'un sujet deja publie, l'IA reecrit
+  // l'article en croisant toutes les sources (et rattrape les articles publies sans IA).
   let nbRattrapes = 0;
-  if (avecIA && (reglages.ia.rattrapageParPassage ?? 0) > 0 && Date.now() < DEBUT + (reglages.ia.dureeMaxMinutes ?? 14) * 60000) {
-    const anciens = publies.filter(p => p.redaction === 'extrait' && p.sources?.length).slice(0, reglages.ia.rattrapageParPassage);
+  if (avecIA && Date.now() < DEBUT + (reglages.ia.dureeMaxMinutes ?? 14) * 60000) {
+    const anciens = publies.filter(p => p.sources?.length && (p.redaction === 'extrait'
+      || (p.sources.length > (p.sourcesRedigees || 1) && MAINTENANT - Date.parse(p.date) < ageMax)))
+      .slice(0, reglages.ia.reecrituresParPassage ?? 3);
     for (const p of anciens) {
-      const sujet = { id: p.id, articles: p.sources.slice(0, 2).map(src => ({ titre: src.titre, extrait: p.resume, lien: src.url, source: { nom: src.nom, langue: src.langue } })) };
-      for (const a of sujet.articles) { const page = await lirePage(a.lien); if (page) { a.texteComplet = page.texte; if (page.videos.length && !p.videos?.length) p.videos = page.videos; } }
+      const sujet = { id: p.id, score: p.score, nbSources: p.nbSources, motsAVerifier: [],
+        articles: p.sources.slice(0, 5).map(src => ({ titre: src.titre, extrait: src.extrait || '', lien: src.url, source: { nom: src.nom, langue: src.langue } })) };
+      for (const a of sujet.articles.slice(0, 4)) { const page = await lirePage(a.lien); if (page) a.texteComplet = page.texte; }
       const r = (await rediger([sujet], reglages, journal)).get(p.id);
       if (!r) break;
+      if (r.horsSujet) { publies = publies.filter(x => x.id !== p.id); continue; }
       Object.assign(p, {
         titre: couper(r.titre, 110), chapo: r.chapo || null, resume: r.resume,
         corps: Array.isArray(r.corps) ? r.corps.filter(x => typeof x === 'string' && x.trim()).slice(0, 8) : null,
         lexique: Array.isArray(r.lexique) ? r.lexique.filter(l => l && l.terme && l.definition).slice(0, 6) : null,
-        details: { fonctionnement: r.fonctionnement, innovation: r.innovation, applications: r.applications, limites: r.limites },
-        maturite: r.maturite || 'non précisé', redaction: 'ia', majLe: new Date(MAINTENANT).toISOString(), videos: p.videos || []
+        details: r.fonctionnement || r.applications ? { fonctionnement: r.fonctionnement, innovation: r.innovation, applications: r.applications, limites: r.limites } : p.details,
+        format: r.format || p.format, modeleIA: r.modele || p.modeleIA,
+        rubrique: rubriques.some(x => x.id === r.rubrique) ? r.rubrique : p.rubrique,
+        maturite: r.maturite || 'non précisé', redaction: 'ia', majLe: new Date(MAINTENANT).toISOString(), sourcesRedigees: p.sources.length
       });
       if (r.doute) {
         publies = publies.filter(x => x.id !== p.id);
         attente.push({ ...p, aVerifier: [`Doute signalé par l'IA : ${r.raisonDoute || 'non précisé'}`], recuLe: new Date(MAINTENANT).toISOString() });
       }
-      if (!p.image) aIllustrer.push({ article: p, r });
+      if (!p.image || !p.videos?.length) aIllustrer.push({ article: p, r });
       nbRattrapes++;
     }
+  }
+
+  // 7 bis 2. Controle de la ligne editoriale sur les articles deja en ligne (quelques-uns a chaque passage)
+  if (avecIA) {
+    const aControler = publies.filter(p => !p.themeOK).slice(0, reglages.ia.controleParPassage ?? 15);
+    try {
+      const refuses = new Set(await controlerTheme(aControler, reglages));
+      publies = publies.filter(p => !refuses.has(p.id));
+      for (const p of aControler) if (!refuses.has(p.id)) p.themeOK = true;
+      if (refuses.size) journal.push(`Contrôle du thème : ${refuses.size} article(s) retiré(s)`);
+    } catch (e) { journal.push(`Contrôle du thème : ${e.message}`); }
   }
 
   // 7 ter. Illustrations : image libre de droits si elle correspond vraiment, sinon image generee par IA
@@ -291,6 +321,7 @@ async function principal() {
   let generation = generationDisponible();
   let nbImages = 0, nbGenerees = 0;
   for (const { article, r } of aIllustrer) {
+    if (article.image) continue;
     let image = null;
     try {
       const [commons, openverse] = await Promise.all([candidatsCommons(r.motsCles), candidatsOpenverse(r.motsCles)]);
@@ -310,8 +341,9 @@ async function principal() {
   let nbVideos = 0;
   const jourVideo = new Date(MAINTENANT).toISOString().slice(0, 10);
   if (!etat.youtube || etat.youtube.jour !== jourVideo) etat.youtube = { jour: jourVideo, n: 0 };
-  for (const { article, r } of aIllustrer) {
-    if (!process.env.YOUTUBE_API_KEY || article.videos?.length || r.format === 'breve') continue;
+  const ordreFormat = { complet: 0, moyen: 1, breve: 2 };
+  for (const { article, r } of [...aIllustrer].sort((x, y) => (ordreFormat[x.r.format] ?? 3) - (ordreFormat[y.r.format] ?? 3))) {
+    if (!process.env.YOUTUBE_API_KEY || article.videos?.length || !publies.includes(article)) continue;
     if (etat.youtube.n >= (reglages.videos?.maxParJour ?? 90) || nbVideos >= (reglages.videos?.maxParPassage ?? 4)) break;
     try {
       etat.youtube.n++;

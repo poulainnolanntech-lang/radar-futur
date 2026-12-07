@@ -6,7 +6,7 @@ export async function chercherVideo(article, motsCles = []) {
   const mots = (motsCles || []).map(String).filter(Boolean).slice(0, 3);
   if (!mots.length) return null;
   const params = new URLSearchParams({
-    part: 'snippet', type: 'video', maxResults: '5', q: `${mots.join(' ')} explication`,
+    part: 'snippet', type: 'video', maxResults: '5', q: mots.join(' '),
     videoEmbeddable: 'true', safeSearch: 'strict', relevanceLanguage: 'fr', videoDuration: 'medium',
     key: process.env.YOUTUBE_API_KEY
   });
@@ -18,7 +18,8 @@ export async function chercherVideo(article, motsCles = []) {
   for (const it of json.items || []) {
     const id = it.id?.videoId;
     const texte = norm(`${it.snippet?.title} ${it.snippet?.description}`);
-    if (id && /^[\w-]{11}$/.test(id) && cles.some(c => texte.includes(c))) return id;
+    const touches = new Set(cles.filter(c => texte.includes(c))).size;
+    if (id && /^[\w-]{11}$/.test(id) && touches >= Math.min(2, new Set(cles).size)) return id;
   }
   return null;
 }

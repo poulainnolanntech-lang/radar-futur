@@ -84,14 +84,22 @@
     if (avecRubrique) h += `<span class="etiquette rubrique">${esc(rubrique(a.rubrique).court)}</span>`;
     if (a.niveau === 'exceptionnel') h += '<span class="etiquette exceptionnel">★ Exceptionnel</span>';
     if (a.meconnue) h += '<span class="etiquette">Pépite méconnue</span>';
+    if (a.format && formatTexte[a.format] && a.format !== 'moyen') h += `<span class="etiquette format-${a.format}">${formatTexte[a.format]}</span>`;
     return `<div class="etiquettes">${h}</div>`;
   }
   const lienArticle = a => `#/article/${encodeURIComponent(a.id)}`;
+  // Reglages et favoris memorises dans ce navigateur (sans compte)
+  const memoire = { lire(c, d) { try { return JSON.parse(localStorage.getItem('rf-' + c)) ?? d; } catch { return d; } }, ecrire(c, v) { try { localStorage.setItem('rf-' + c, JSON.stringify(v)); } catch { /* stockage indisponible */ } } };
+  let favoris = new Set(memoire.lire('favoris', []));
+  const estFavori = id => favoris.has(id);
+  const basculerFavori = id => { if (favoris.has(id)) favoris.delete(id); else favoris.add(id); memoire.ecrire('favoris', [...favoris]); };
+  const tempsLecture = a => Math.max(1, Math.round([a.chapo, a.resume, ...(a.corps || [])].join(' ').split(/\s+/).length / 220));
+  const formatTexte = { complet: 'Dossier', moyen: 'Article', breve: 'Brève' };
   const nbSources = a => (a.sources || []).length;
 
   function carte(a) {
     return `<a class="carte verre revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a)}<h3>${esc(a.titre)}</h3><p>${esc(a.resume)}</p>
-      <div class="meta">${etiquettes(a)}<span>${dateRelative(a.date)}</span><span>${nbSources(a)} source${nbSources(a) > 1 ? 's' : ''}</span></div></a>`;
+      <div class="meta">${etiquettes(a)}<span>${dateRelative(a.date)}</span><span>${tempsLecture(a)} min</span><span class="${nbSources(a) > 1 ? 'recoupe' : ''}">${nbSources(a) > 1 ? '✓ ' : ''}${nbSources(a)} source${nbSources(a) > 1 ? 's' : ''}</span>${estFavori(a.id) ? '<span class="coeur" aria-label="Dans vos favoris">♥</span>' : ''}</div></a>`;
   }
   function carteCompacte(a) {
     return `<a class="carte carte-compacte verre revele" style="--c:${couleur(a.rubrique)}" href="${lienArticle(a)}">${visuel(a, true)}<div><h3>${esc(a.titre)}</h3>
@@ -111,9 +119,12 @@
   }
 
   function filtrer(liste) {
-    const { periode, tri } = etat.filtres;
+    const { periode, tri, format } = etat.filtres;
     const limites = { '24h': 24, '7j': 168, '30j': 720 };
     let r = periode in limites ? liste.filter(a => age(a) <= limites[periode]) : liste.slice();
+    if (format === 'longs') r = r.filter(a => a.format === 'complet' || a.format === 'moyen');
+    else if (format === 'breves') r = r.filter(a => a.format === 'breve');
+    else if (format === 'recoupes') r = r.filter(a => nbSources(a) > 1);
     r.sort(tri === 'importance' ? (a, b) => importance(b) - importance(a) : (a, b) => Date.parse(b.date) - Date.parse(a.date));
     return r;
   }
@@ -137,6 +148,8 @@
       <select id="f-periode">${opt('tout', 'Toutes les dates', periode)}${opt('24h', 'Dernières 24 h', periode)}${opt('7j', '7 derniers jours', periode)}${opt('30j', '30 derniers jours', periode)}</select>
       <label class="cache" for="f-tri">Trier</label>
       <select id="f-tri">${opt('date', 'Les plus récentes', tri)}${opt('importance', 'Les plus importantes', tri)}</select>
+      <label class="cache" for="f-format">Type d'article</label>
+      <select id="f-format">${opt('tout', 'Tous les formats', etat.filtres.format || 'tout')}${opt('longs', 'Articles détaillés', etat.filtres.format)}${opt('breves', 'Brèves', etat.filtres.format)}${opt('recoupes', 'Plusieurs sources', etat.filtres.format)}</select>
       <span class="compteur">${total} article${total > 1 ? 's' : ''}</span></div>`;
   }
 
@@ -148,7 +161,8 @@
   }
 
   function brancherFiltres(rerendre) {
-    const p = $('#f-periode'), t = $('#f-tri'), plus = $('#plus');
+    const p = $('#f-periode'), t = $('#f-tri'), plus = $('#plus'), f = $('#f-format');
+    if (f) f.onchange = () => { etat.filtres.format = f.value; etat.affiches = PAR_PAGE; rerendre(); };
     if (p) p.onchange = () => { etat.filtres.periode = p.value; etat.affiches = PAR_PAGE; rerendre(); };
     if (t) t.onchange = () => { etat.filtres.tri = t.value; etat.affiches = PAR_PAGE; rerendre(); };
     if (plus) plus.onclick = () => { etat.affiches += PAR_PAGE; rerendre(true); };
@@ -159,7 +173,7 @@
     if (!etat.articles.length) {
       main.innerHTML = `<section class="hero">
         <div class="revele"><h1>Le radar s’allume.</h1>
-          <p class="intro">Aucun article pour l’instant : toutes les 20 minutes, l’IA lit les meilleurs sites high-tech du monde et ajoute ici les nouveautés, traduites et expliquées en français. Revenez dans un moment.</p>
+          <p class="intro">Une IA lit pour vous les meilleurs médias high-tech, croise leurs informations et vous explique l’essentiel en français, en quelques minutes de lecture. Les premiers articles arrivent dans un instant.</p>
           <div class="idees">${etat.rubriques.slice(0, 6).map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}">${esc(r.nom)}</a>`).join('')}</div></div>
         ${radarHTML()}</section>`;
       brancherRadar();
@@ -176,11 +190,11 @@
       <section class="hero">
         <div class="revele">
           <h1>Ce qui arrive demain, repéré aujourd’hui.</h1>
-          <p class="intro">Intelligence artificielle, robots, espace, puces quantiques : toutes les 20 minutes, Radar Futur lit les meilleures sources du monde entier et vous explique en français ce qui vient de changer.</p>
+          <p class="intro">Une IA lit pour vous les meilleurs médias high-tech, croise leurs informations et vous explique l’essentiel en français, en quelques minutes de lecture.</p>
           <form class="demande" id="demande-hero"><label class="cache" for="question-hero">Votre question à l’IA</label>
-            <input id="question-hero" placeholder="Demandez à l’IA : quoi de neuf sur Mars ?" autocomplete="off">
+            <input id="question-hero" placeholder="Demandez à l’IA : quoi de neuf en IA ?" autocomplete="off">
             <button type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Demander</button></form>
-          <div class="idees">${['Les robots humanoïdes', 'Les nouveautés en IA', 'L’exploration de Mars', 'Les ordinateurs quantiques'].map(t => `<button type="button">${t}</button>`).join('')}</div>
+          <div class="idees">${['Les nouveautés en IA', 'Les derniers smartphones', 'Les voitures électriques', 'Les robots humanoïdes'].map(t => `<button type="button">${t}</button>`).join('')}</div>
         </div>
         ${radarHTML()}
       </section>
@@ -255,7 +269,13 @@
       <div class="fil"><a href="#/">Accueil</a> › <a href="#/rubrique/${esc(a.rubrique)}">${esc(r.nom)}</a></div>
       ${etiquettes(a)}
       <h1>${esc(a.titre)}</h1>
-      <div class="meta">Publié ${dateLongue(a.date)}${a.majLe ? ` · mis à jour ${dateLongue(a.majLe)}` : ''} · ${nbSources(a)} source${nbSources(a) > 1 ? 's' : ''}${a.langueOrigine === 'en' ? ' · sources en anglais' : ''}</div>
+      <div class="meta">Publié ${dateLongue(a.date)}${a.majLe ? ` · mis à jour ${dateLongue(a.majLe)}` : ''} · ${tempsLecture(a)} min de lecture · ${nbSources(a)} source${nbSources(a) > 1 ? 's' : ''}${a.langueOrigine === 'en' ? ' · sources en anglais' : ''}</div>
+      <div class="actions-article">
+        <button type="button" class="action lentille lentille-claire" id="b-favori" aria-pressed="${estFavori(a.id)}">${estFavori(a.id) ? '♥ Dans vos favoris' : '♡ Ajouter aux favoris'}</button>
+        <button type="button" class="action lentille lentille-claire" id="b-partager">↗ Partager</button>
+        <button type="button" class="action lentille lentille-claire" id="b-ecouter">▶ Écouter</button>
+      </div>
+      ${nbSources(a) > 1 ? `<p class="recoupement">✓ Informations croisées entre ${nbSources(a)} sources${a.verifieWeb ? ', dont une vérification sur Internet' : ''}.</p>` : ''}
       ${visuel(a)}
       ${credit}
       ${a.chapo ? `<p class="chapo">${esc(a.chapo)}</p>` : ''}
@@ -270,6 +290,27 @@
       <p class="avertissement" style="margin-top:16px">${redaction}</p>
     </article>
     ${autres.length ? `<section class="section"><div class="section-titre"><h2>À lire aussi</h2></div><div class="grille">${autres.map(carte).join('')}</div></section>` : ''}`;
+    const bf = $('#b-favori');
+    bf.onclick = () => { basculerFavori(a.id); bf.setAttribute('aria-pressed', String(estFavori(a.id))); bf.textContent = estFavori(a.id) ? '♥ Dans vos favoris' : '♡ Ajouter aux favoris'; };
+    $('#b-partager').onclick = async () => {
+      const url = location.href;
+      try { if (navigator.share) await navigator.share({ title: a.titre, url }); else { await navigator.clipboard.writeText(url); $('#b-partager').textContent = '✓ Lien copié'; } } catch { /* partage annule */ }
+    };
+    const be = $('#b-ecouter');
+    if (!('speechSynthesis' in window)) be.remove();
+    else be.onclick = () => {
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); be.textContent = '▶ Écouter'; return; }
+      const u = new SpeechSynthesisUtterance([a.titre, a.chapo, a.resume, ...(a.corps || [])].filter(Boolean).join('. '));
+      u.lang = 'fr-FR'; u.onend = () => { be.textContent = '▶ Écouter'; };
+      speechSynthesis.speak(u); be.textContent = '■ Arrêter';
+    };
+  }
+
+  function pageFavoris() {
+    document.title = 'Mes favoris — Radar Futur';
+    const liste = etat.articles.filter(a => estFavori(a.id)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    main.innerHTML = `<section class="section"><div class="section-titre"><h2>Mes favoris</h2><p>${liste.length} article${liste.length > 1 ? 's' : ''} gardé${liste.length > 1 ? 's' : ''} dans ce navigateur</p></div>
+      ${liste.length ? `<div class="grille">${liste.map(carte).join('')}</div>` : vide('Aucun favori pour l’instant', 'Ouvrez un article et touchez « Ajouter aux favoris » pour le retrouver ici.')}</section>`;
   }
 
   function banniereDemo() {
@@ -357,7 +398,7 @@
       const R = rubrique(rub), arts = pts.map(([, id]) => etat.articles.find(a => a.id === id)).filter(Boolean);
       panneau.style.setProperty('--c', couleur(rub));
       panneau.innerHTML = `<div class="panneau-tete"><span class="pastille">${icone(rub)}</span><b>${esc(R.nom)}</b><button type="button" class="fermer-panneau" aria-label="Fermer">×</button></div>
-        ${arts.length ? `<p class="panneau-aide">Les plus proches de votre clic :</p>${arts.map(a => `<a href="${lienArticle(a)}"><i style="background:${couleur(a.rubrique)}"></i>${esc(a.titre)}<small>${dateRelative(a.date)}</small></a>`).join('')}` : '<p class="panneau-aide">Rien dans cette zone pour la période choisie. Le robot passe toutes les 20 minutes.</p>'}
+        ${arts.length ? `<p class="panneau-aide">Les plus proches de votre clic :</p>${arts.map(a => `<a href="${lienArticle(a)}"><i style="background:${couleur(a.rubrique)}"></i>${esc(a.titre)}<small>${dateRelative(a.date)}</small></a>`).join('')}` : '<p class="panneau-aide">Rien dans cette zone pour la période choisie. De nouveaux articles arrivent toutes les quelques minutes.</p>'}
         <a class="panneau-tout" href="#/rubrique/${esc(rub)}">Toute la rubrique ${esc(R.nom)}</a>`;
       panneau.hidden = false;
     };
@@ -458,7 +499,37 @@
   }
 
   /* ---------- Effets vivants ---------- */
-  const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const racine = document.documentElement;
+  const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches || racine.dataset.effets === 'reduits';
+
+  /* ---------- Reglages d'affichage (memorises dans ce navigateur) ---------- */
+  const panneauReglages = $('#reglages'), boutonReglages = $('#bouton-reglages');
+  const valeursReglages = () => ({ taille: racine.dataset.taille || 'normal', effets: racine.dataset.effets || 'complets', transparence: racine.dataset.reducedTransparency === 'true' ? 'reduite' : 'normale' });
+  function marquerReglages() {
+    const v = valeursReglages();
+    panneauReglages.querySelectorAll('.choix').forEach(c => c.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.valeur === v[c.dataset.reglage]))));
+  }
+  if (panneauReglages && boutonReglages) {
+    marquerReglages();
+    boutonReglages.addEventListener('click', () => { const ouvert = panneauReglages.hidden; panneauReglages.hidden = !ouvert; boutonReglages.setAttribute('aria-expanded', String(ouvert)); });
+    document.addEventListener('click', e => { if (!panneauReglages.hidden && !e.target.closest('#reglages, #bouton-reglages')) { panneauReglages.hidden = true; boutonReglages.setAttribute('aria-expanded', 'false'); } });
+    panneauReglages.addEventListener('click', e => {
+      const b = e.target.closest('.choix button'); if (!b) return;
+      const cle = b.closest('.choix').dataset.reglage, val = b.dataset.valeur;
+      memoire.ecrire(cle, val);
+      if (cle === 'taille') racine.dataset.taille = val;
+      if (cle === 'transparence') { if (val === 'reduite') racine.dataset.reducedTransparency = 'true'; else delete racine.dataset.reducedTransparency; }
+      if (cle === 'effets' || cle === 'transparence') { location.reload(); return; }   // les effets se rechargent proprement
+      marquerReglages();
+    });
+  }
+  // Barre de progression de lecture sur les articles
+  const barreLecture = $('#progression');
+  window.addEventListener('scroll', () => {
+    if (!barreLecture || !document.body.classList.contains('page-article')) return;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    barreLecture.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+  }, { passive: true });
   const pointeurFin = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const observateur = 'IntersectionObserver' in window
     ? new IntersectionObserver(entrees => entrees.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observateur.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' })
@@ -507,7 +578,7 @@
      Navigateurs Chromium seulement ; ailleurs, simple verre depoli. */
   // Garde officieuse Chromium : backdrop-filter: url() n'est rendu que par Chromium (Safari/Firefox l'ignorent et perdent meme le flou).
   const lentilleOK = !mouvementReduit && CSS.supports('-webkit-app-region', 'inherit') && CSS.supports('backdrop-filter', 'url(#x)')
-    && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
+    && !matchMedia('(prefers-reduced-transparency: reduce)').matches && racine.dataset.reducedTransparency !== 'true';
   const cartesLentille = new Map();
   let numLentille = 0;
   const sdfArrondi = (px, py, dx, dy, r) => { const qx = Math.abs(px) - dx + r, qy = Math.abs(py) - dy + r; return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - r; };
@@ -549,7 +620,7 @@
     const L = Math.round(el.offsetWidth), H = Math.round(el.offsetHeight);
     if (!L || !H) return;
     const rayon = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, L / 2, H / 2);
-    const bord = Math.max(8, Math.min(32, Math.min(L, H) * .42));
+    const bord = Math.max(8, Math.min(36, Math.min(L, H) * .5));
     const cle = `${L}x${H}x${Math.round(rayon)}`;
     if (el.dataset.lentille === cle) return;
     el.dataset.lentille = cle;
@@ -582,7 +653,7 @@
       <feImage href="${lisere(L, H, Math.round(rayon))}" x="0" y="0" width="${L}" height="${H}" result="bordure"/>
       <feGaussianBlur in="bordure" stdDeviation="1" result="bordure-douce"/>
       <feBlend in="vif" in2="bordure-douce" mode="screen"/>`;
-    el.style.backdropFilter = `url(#${id}) blur(${claire ? 1 : 4}px) brightness(1.08)`;
+    el.style.backdropFilter = `url(#${id}) blur(${claire ? .6 : 3}px) saturate(160%) brightness(1.06)`;
   }
   // Reflet qui suit le pointeur (amplitude limitee, desactive si mouvement reduit)
   if (!mouvementReduit) document.addEventListener('pointermove', e => {
@@ -689,7 +760,7 @@
       <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant IA">
         <span class="onde"></span><span class="onde"></span><span class="coeur"></span><span class="etiquette-orbe">Demander à l’IA</span></button>
       <section class="assistant verre lentille" id="assistant" hidden aria-label="Assistant Radar Futur">
-        <div class="assistant-tete"><span class="mini-orbe" aria-hidden="true"></span><div><strong>Assistant Radar Futur</strong><small>${assistantURL ? 'Propulsé par Mistral Large, répond à partir des articles' : 'Recherche dans les articles du site'}</small></div>
+        <div class="assistant-tete"><span class="mini-orbe" aria-hidden="true"></span><div><strong>Assistant Radar Futur</strong><small>${assistantURL ? 'IA gratuite, répond à partir des articles du site' : 'Recherche dans les articles du site'}</small></div>
           <button class="fermer" id="assistant-fermer" type="button" aria-label="Fermer l’assistant">✕</button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
           <div class="bulle ia"><p>Bonjour ! Je connais tous les articles du radar. Posez-moi une question ou demandez-moi de retrouver un sujet.</p>
@@ -717,19 +788,39 @@
 
   /* ---------- Navigation ---------- */
   function navigation(courant) {
-    $('#nav').innerHTML = `<a class="lentille lentille-claire" href="#/" style="--c:#ffffff"${courant === '' ? ' aria-current="page"' : ''}>À la une</a>` +
-      etat.rubriques.map(r => `<a class="lentille lentille-claire" href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}"${courant === r.id ? ' aria-current="page"' : ''}>${esc(r.court)}</a>`).join('');
+    const nav = $('#nav');
+    nav.innerHTML = `<span class="loupe lentille" aria-hidden="true"></span><a href="#/" style="--c:#ffffff"${courant === '' ? ' aria-current="page"' : ''}>À la une</a>` +
+      etat.rubriques.map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}"${courant === r.id ? ' aria-current="page"' : ''}>${esc(r.court)}</a>`).join('') +
+      `<a href="#/favoris" style="--c:#ff4fd8"${courant === 'favoris' ? ' aria-current="page"' : ''}>♥ Favoris</a>`;
+    placerLoupe(true);
   }
+  // Loupe de verre liquide qui glisse sous l'onglet actif (comme les barres d'onglets d'Apple)
+  let loupePrecedente = null;
+  function placerLoupe(depuisAvant) {
+    const nav = $('#nav'), loupe = nav.querySelector('.loupe'), actif = nav.querySelector('a[aria-current="page"]');
+    if (!loupe) return;
+    if (!actif) { loupe.style.opacity = '0'; loupePrecedente = null; return; }
+    if (depuisAvant && loupePrecedente) { loupe.style.transition = 'none'; loupe.style.transform = `translateX(${loupePrecedente.x}px)`; loupe.style.width = `${loupePrecedente.l}px`; loupe.getBoundingClientRect(); loupe.style.transition = ''; }
+    loupe.style.opacity = '1';
+    loupe.style.setProperty('--c', actif.style.getPropertyValue('--c'));
+    loupe.style.transform = `translateX(${actif.offsetLeft}px)`; loupe.style.width = `${actif.offsetWidth}px`;
+    loupePrecedente = { x: actif.offsetLeft, l: actif.offsetWidth };
+    if (actif.scrollIntoView && !depuisAvant) actif.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  window.addEventListener('resize', () => placerLoupe(false), { passive: true });
 
   function router(garderDefilement) {
     const [, page, param] = (location.hash.replace(/^#\/?/, '#/').match(/^#\/([^/]*)\/?(.*)$/) || []);
     const p = decodeURIComponent(param || '');
-    navigation(page === 'rubrique' ? p : page ? null : '');
+    navigation(page === 'rubrique' ? p : page === 'favoris' ? 'favoris' : page ? null : '');
     if (page === 'rubrique') pageRubrique(p, garderDefilement);
     else if (page === 'article') pageArticle(p);
     else if (page === 'recherche') pageRecherche(p);
+    else if (page === 'favoris') pageFavoris();
     else pageAccueil(garderDefilement);
     if (!garderDefilement) window.scrollTo(0, 0);
+    if ('speechSynthesis' in window && page !== 'article') speechSynthesis.cancel();
+    document.body.classList.toggle('page-article', page === 'article');
     animer();
   }
 

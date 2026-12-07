@@ -4,7 +4,7 @@
   "articlesMaxParSource": 25,
   "articlesMaxDansLeFichier": 1000,
   "seuils": {
-    "publication": 30,
+    "publication": 25,
     "exceptionnel": 70,
     "fiabiliteMinimale": 3
   },
@@ -20,7 +20,9 @@
       "moyen": 42
     },
     "brevesParLot": 6,
-    "groupageMinutes": 60
+    "groupageMinutes": 60,
+    "reecrituresParPassage": 3,
+    "controleParPassage": 15
   },
   "motsAVerifier": [
     "revolutionnaire",
@@ -168,5 +170,10 @@
   "videos": {
     "maxParJour": 90,
     "maxParPassage": 4
+  },
+  "verification": {
+    "_aide": "Sujets importants ou douteux avec une seule source : recherche d'autres medias sur Google Actualites pour comparer.",
+    "scoreMin": 45,
+    "maxParPassage": 8
   }
 }

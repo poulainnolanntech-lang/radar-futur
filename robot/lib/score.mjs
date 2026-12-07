@@ -40,5 +40,8 @@ export function noter(sujet, pertinence, reglages, maintenant = Date.now()) {
 
 export function estHorsSujet(article, reglages) {
   const t = normaliser(article.titre);
+  // prix et reductions dans le titre : « -33 % », « 299 € », « $49 », « à moins de 100 euros »
+  const brut = String(article.titre || '').toLowerCase();
+  if (/(^|\s)[-–]\s?\d{1,2}\s?%|\d\s?(€|euros?\b)|\$\s?\d|\d\s?\$|\bdeals?\b|black friday|cyber monday|french days|prime day|bon plan|prix cass/.test(brut)) return true;
   return reglages.motsHorsSujet.some(m => t.includes(normaliser(m)));
 }

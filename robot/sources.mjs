@@ -1,7 +1,9 @@
-// CHOIX AUTOMATIQUE DES SOURCES (une fois par semaine)
+// CHOIX AUTOMATIQUE DES SOURCES (une fois par mois)
 // 1. L'IA propose les meilleurs sites d'actualite high-tech, dans plusieurs langues.
 // 2. Le robot verifie lui-meme chaque site : flux qui fonctionne, publications recentes,
 //    part d'articles vraiment high-tech, fiabilite.
+// 2 bis. Audit par l'IA : elle lit les derniers titres de chaque site et juge s'il respecte la ligne
+//    editoriale (high-tech) et s'il est de qualite (journalisme serieux, pas de pub, de bons plans ni de fausses infos).
 // 3. Seuls les meilleurs sont gardes (pas de nombre fixe) dans config/sources-auto.json.
 // Lancer : node robot/sources.mjs
 
@@ -10,7 +12,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lireFlux } from './lib/rss.mjs';
 import { normaliser, compterMots, decoderEntites } from './lib/texte.mjs';
-import { iaDisponible, appelerIA } from './lib/ia.mjs';
+import { iaDisponible, appelerIA, THEME } from './lib/ia.mjs';
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const lireJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
@@ -56,8 +58,9 @@ async function principal() {
   let proposees = [];
   if (iaDisponible(reglages)) {
     const systeme = `Tu es documentaliste pour un média sur les technologies du futur (IA, robotique, informatique, électronique, automobile high-tech, automatisation, espace, technologies émergentes, télécoms).
-Liste les meilleurs sites d'actualité qui publient BEAUCOUP sur ces sujets : sites spécialisés et grands médias ayant une rubrique technologie très active.
-Critères : fiabilité journalistique, notoriété, fréquence de publication. Varie les langues (français, anglais, allemand, espagnol, italien, japonais...) et inclus les sources officielles (agences spatiales, grands laboratoires).
+${THEME}
+Liste les meilleurs sites d'actualité HIGH-TECH qui publient BEAUCOUP sur ces sujets (pas de sites de science pure ou d'astronomie) : sites spécialisés et grands médias ayant une rubrique technologie très active.
+Critères : fiabilité journalistique, notoriété, fréquence de publication. Priorité aux grands sites high-tech francophones (ex. Frandroid, Numerama, Clubic, Les Numériques, 01net, Journal du Geek), puis aux références anglophones (ex. The Verge, Ars Technica, TechCrunch, Engadget), puis autres langues.
 N'invente aucune adresse : donne seulement des sites que tu connais réellement.
 Réponds en JSON : {"sites":[{"nom":"","url":"page d'accueil","rss":"adresse du flux si tu la connais, sinon vide","langue":"fr|en|de|es|it|ja|...","fiabilite":1-5,"officiel":false,"rubrique":"identifiant de rubrique par défaut ou vide"}]}
 Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Propose entre 50 et 80 sites.`;
@@ -74,9 +77,10 @@ Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Pro
 
   // 2. Verification de chaque site
   const candidats = new Map();
-  for (const s of [...socle.map(x => ({ ...x, rss: x.url, url: '' })), ...precedentes.map(x => ({ ...x, rss: x.url, url: x.site || '' })), ...proposees]) {
+  const coupees = new Set(socle.filter(x => x.actif === false).map(x => normaliser(x.nom).trim()));   // sources retirees a la main : jamais reprises
+  for (const s of [...socle.filter(x => x.actif !== false).map(x => ({ ...x, rss: x.url, url: '' })), ...precedentes.map(x => ({ ...x, rss: x.url, url: x.site || '' })), ...proposees]) {
     const cle = normaliser(s.nom).trim();
-    if (!candidats.has(cle)) candidats.set(cle, s);
+    if (!coupees.has(cle) && !candidats.has(cle)) candidats.set(cle, s);
   }
   const maintenant = Date.now();
   const gardees = [], rejetees = [];
@@ -97,7 +101,8 @@ Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Pro
       const fiche = {
         nom: s.nom, url: flux.url, site: s.url || '', langue, fiabilite, officiel: Boolean(s.officiel),
         rubrique: rubriques.some(r => r.id === s.rubrique) ? s.rubrique : null, actif: true,
-        qualite: Math.round(qualite * 100) / 100, partHighTech: Math.round(highTech * 100) / 100, parSemaine
+        qualite: Math.round(qualite * 100) / 100, partHighTech: Math.round(highTech * 100) / 100, parSemaine,
+        titres: flux.items.slice(0, 15).map(a => a.titre)
       };
       const raison = parSemaine < (regles.publicationsMinParSemaine ?? 3) ? 'publie trop peu'
         : highTech < (regles.partHighTechMin ?? 0.35) ? `trop peu d'articles high-tech (${Math.round(highTech * 100)} %)`
@@ -107,6 +112,36 @@ Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Pro
     }));
   }
 
+  // 2 bis. Audit par l'IA (par lots de 5 sites) : respect de la ligne editoriale et serieux de la source
+  if (iaDisponible(reglages)) {
+    const systeme = `Tu es le rédacteur en chef de Radar Futur et tu fais l'audit mensuel de ses sources.
+${THEME}
+Pour chaque site, on te donne ses derniers titres. Note de 0 à 10 :
+- "conformite" : le site parle-t-il surtout de high-tech au sens de la ligne éditoriale ? (10 = presque tout est high-tech).
+  Ne compte PAS les bons plans, promotions et tests de produits contre le site : le robot les écarte de toute façon. Ce qui fait baisser la note, ce sont les sujets hors high-tech (people, sport, politique, science pure...).
+- "qualite" : fiabilité de l'information (10 = journalisme sérieux et vérifié ; 0 = fausses informations, rumeurs inventées, titres trompeurs).
+  La publicité sur le site, les bons plans et le contenu sponsorisé ne sont PAS un défaut : presque tous les médias se financent ainsi.
+Donne aussi une "raison" courte en français.
+Réponds en JSON : {"audit":[{"nom":"","conformite":0,"qualite":0,"raison":""}]}`;
+    const minimum = regles.auditMin ?? 6;
+    for (let i = 0; i < gardees.length; i += 5) {
+      const lot = gardees.slice(i, i + 5);
+      try {
+        const r = await appelerIA(reglages, systeme, JSON.stringify(lot.map(s => ({ nom: s.nom, langue: s.langue, titres: s.titres }))), 2000);
+        for (const a of r.audit || []) {
+          const s = lot.find(x => normaliser(x.nom).trim() === normaliser(String(a.nom)).trim());
+          if (!s) continue;
+          s.audit = { conformite: Number(a.conformite), qualite: Number(a.qualite), raison: String(a.raison || '').slice(0, 200) };
+          if (!(s.audit.conformite >= minimum && s.audit.qualite >= minimum)) s.refuseIA = true;
+        }
+      } catch (e) { console.log(`Audit IA impossible pour un lot : ${e.message}`); }
+    }
+    for (const s of gardees.filter(x => x.refuseIA)) rejetees.push({ nom: s.nom, raison: `audit IA : ${s.audit.raison} (ligne éditoriale ${s.audit.conformite}/10, qualité ${s.audit.qualite}/10)` });
+    gardees.splice(0, gardees.length, ...gardees.filter(x => !x.refuseIA));
+    for (const s of gardees) if (s.audit) s.qualite = Math.round((0.5 * s.qualite + 0.5 * ((s.audit.conformite + s.audit.qualite) / 20)) * 100) / 100;
+  }
+  for (const s of gardees) delete s.titres;
+
   gardees.sort((a, b) => b.qualite - a.qualite);
   const final = gardees.slice(0, regles.maximumTechnique ?? 90);
   if (final.length < (regles.minimumPourRemplacer ?? 10)) {
@@ -114,11 +149,12 @@ Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Pro
     return;
   }
   await writeFile(join(RACINE, 'config/sources-auto.json'), JSON.stringify({
-    _aide: 'Liste choisie automatiquement chaque semaine par robot/sources.mjs. Ne pas modifier à la main : modifiez plutôt config/sources.json (socle) ou les règles "sources" de config/reglages.json.',
+    _aide: 'Liste choisie et auditee automatiquement chaque mois par robot/sources.mjs. Ne pas modifier à la main : modifiez plutôt config/sources.json (socle) ou les règles "sources" de config/reglages.json.',
     majLe: new Date().toISOString(), sources: final, rejetees
   }, null, 1) + '\n');
   console.log(`Sources gardées : ${final.length}, rejetées : ${rejetees.length}`);
-  for (const s of final) console.log(`  + ${s.nom} (${s.langue}) qualité ${s.qualite}, high-tech ${Math.round(s.partHighTech * 100)} %, ${s.parSemaine}/semaine`);
+  for (const s of final) console.log(`  + ${s.nom} (${s.langue}) qualité ${s.qualite}, high-tech ${Math.round(s.partHighTech * 100)} %, ${s.parSemaine}/semaine${s.audit ? `, audit ${s.audit.conformite}/${s.audit.qualite}` : ''}`);
+  for (const s of rejetees) console.log(`  - ${s.nom} : ${s.raison}`);
 }
 
 principal().catch(e => { console.error('Erreur :', e); process.exit(1); });

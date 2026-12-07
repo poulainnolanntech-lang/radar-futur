@@ -158,14 +158,15 @@ export async function appelerIA(reglages, systeme, utilisateur, maxTokens = 3000
 }
 
 /* ---------- Consignes ---------- */
-const THEME = `LIGNE ÉDITORIALE (très stricte) : Radar Futur ne parle QUE de technologie, d'innovation et de science appliquée :
-intelligence artificielle, robotique, informatique et logiciels, électronique et puces, automobile high-tech (électrique, autonome),
-automatisation et industrie du futur, espace et satellites, technologies émergentes (quantique, énergie, biotechnologies, matériaux),
-télécoms et réseaux, recherche scientifique tournée vers la technologie. Le domaine est large : une découverte scientifique ou un
-satellite en panne est accepté si l'article parle de la technologie ou de la science.
-REFUSE ("horsSujet": true) : films, séries, livres, jeux vidéo vus comme divertissement (sorties, critiques, anniversaires, bandes-annonces),
-promotions, bons plans, baisses de prix, codes promo, guides d'achat, comparatifs et tests de produits du commerce,
-people et célébrités, sport, politique ou économie sans contenu technologique, faits divers, horoscope, cuisine.
+export const THEME = `LIGNE ÉDITORIALE (très stricte) : Radar Futur est un média HIGH-TECH. Il ne parle QUE de technologies et d'innovations :
+intelligence artificielle, robotique, informatique, logiciels, cybersécurité, smartphones et appareils électroniques, puces et composants,
+automobile high-tech (électrique, autonome, batteries), automatisation et industrie du futur, technologies spatiales (fusées, satellites,
+lanceurs, missions et engins), technologies émergentes (quantique, énergie, nouveaux matériaux, biotech appliquée), télécoms et réseaux.
+Une recherche scientifique n'est acceptée que si elle débouche sur une TECHNOLOGIE (un appareil, un procédé, un logiciel, un matériau).
+REFUSE ("horsSujet": true) : astronomie et sciences de la nature sans technologie (galaxies, étoiles, Voie lactée, fossiles, animaux, climat, volcans, forêts),
+santé et médecine sans appareil ni technologie, films, séries, livres, jeux vidéo vus comme divertissement (sorties, critiques, anniversaires, bandes-annonces),
+promotions, bons plans, réductions, prix cassés, codes promo, ventes flash, guides d'achat, « meilleurs produits », comparatifs et tests de produits du commerce,
+people et célébrités, fortunes et milliardaires, sport, politique ou économie sans contenu technologique, faits divers, horoscope, cuisine.
 En cas de doute, refuse.`;
 
 const REGLES = `Tu es le rédacteur en chef de Radar Futur, un média francophone sur les technologies du futur.
@@ -177,6 +178,8 @@ Règles absolues :
 - Style clair et vivant, accessible à un lycéen curieux, sans exagération ni ton publicitaire.
 - "motsCles" : 2 à 4 mots-clés en anglais qui décrivent l'objet principal (pour chercher une photo).
 - "promptImage" : description en anglais d'une illustration réaliste et futuriste du sujet, sans texte ni logo ni personne réelle.
+- "rubrique" : une seule valeur parmi ia, robotique, informatique, electronique, automobile, automatisation, spatial, emergentes, telecom.
+- Plusieurs sources peuvent être fournies (dont des résumés trouvés en vérifiant sur Internet) : croise-les, garde ce qu'elles confirment, signale les désaccords.
 - "doute": true si les sources se contredisent, si l'annonce paraît invérifiable ou exagérée, ou si le sujet n'est pas technologique.`;
 
 const CONSIGNES_COMPLET = `${REGLES}
@@ -184,18 +187,18 @@ Tu écris un article COMPLET et détaillé. Titre accrocheur mais fidèle (90 ca
 "corps" : 4 à 6 paragraphes (la nouvelle, le contexte, pourquoi c'est important, la suite possible).
 "lexique" : 2 à 4 termes techniques expliqués.
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","rubrique":"","doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_MOYEN = `${REGLES}
 Tu écris un article de taille moyenne. Titre accrocheur mais fidèle (90 caractères maximum).
 "corps" : 2 ou 3 paragraphes. "lexique" : 1 ou 2 termes techniques expliqués (ou liste vide).
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","rubrique":"","doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_BREFS = `${REGLES}
 Tu reçois plusieurs petites actualités. Pour CHACUNE, écris une brève en français : un titre (80 caractères maximum),
 un résumé de 2 phrases et un court paragraphe d'explication.
-Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"promptImage":"","doute":false}]}
+Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"promptImage":"","rubrique":"","doute":false}]}
 Pour une actualité hors sujet, renvoie seulement {"id":"...","horsSujet":true}.`;
 
 /* ---------- Choix de l'etage selon l'importance ---------- */
@@ -313,4 +316,14 @@ Réponds en JSON : {"meilleure": numéro, "note": nombre}.`;
   let meilleure = -1, max = 0;
   candidats.forEach((c, i) => { const n = noteSansIA(motsCles, c.description); if (n > max) { max = n; meilleure = i; } });
   return max >= (reglages.images?.correspondanceMinimale ?? 0.75) ? meilleure : -1;
+}
+
+// Controle a posteriori : l'IA relit les titres deja publies et signale ceux qui sont hors du theme.
+export async function controlerTheme(articles, reglages) {
+  if (!articles.length) return [];
+  const systeme = `Tu contrôles la ligne éditoriale d'un site.
+${THEME}
+On te donne des articles (id, titre, résumé). Réponds en JSON : {"horsSujet": ["id", ...]} avec les identifiants des articles à REFUSER (liste vide si tous conviennent).`;
+  const r = (await appeler(reglages, 'outil', systeme, JSON.stringify(articles.map(a => ({ id: a.id, titre: a.titre, resume: String(a.resume || '').slice(0, 300) }))), 600)).json;
+  return Array.isArray(r?.horsSujet) ? r.horsSujet.map(String) : [];
 }

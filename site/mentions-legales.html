@@ -23,9 +23,9 @@
 
     <div class="bloc">
       <h2>Comment le site fonctionne</h2>
-      <p>Toutes les 20 minutes, un programme automatique lit les flux d’actualités publiés par des médias, des laboratoires et des agences. Ces sources sont choisies et vérifiées automatiquement chaque semaine (fiabilité, fréquence de publication, part d’articles high-tech). Il écarte les doublons, classe chaque sujet par rubrique et lui attribue une note d’importance fondée sur la nouveauté, la fiabilité des sources et le nombre de sources qui le confirment. La popularité sur les réseaux sociaux n’est jamais prise en compte.</p>
-      <p>Les résumés en français sont rédigés par une intelligence artificielle, uniquement à partir des articles des sources. Chaque article indique ses sources : en cas de doute, ce sont elles qui font foi. Les annonces jugées incertaines sont vérifiées par une personne avant d’être publiées.</p>
-      <p>Les illustrations proviennent soit de Wikimedia Commons (images libres de droits, avec leur auteur et leur licence), soit d’une IA de génération d’images : celles-ci portent la mention « Image IA » et ne sont pas des photos réelles.</p>
+      <p>Toutes les quelques minutes, un programme automatique lit les flux d’actualités publiés par des médias high-tech. Chaque mois, une IA audite ces sources : elle vérifie qu’elles respectent la ligne éditoriale du site (la high-tech) et qu’elles sont fiables (pas de fausses informations ni de rumeurs inventées) ; les autres sont écartées. Il écarte les doublons, classe chaque sujet par rubrique et lui attribue une note d’importance fondée sur la nouveauté, la fiabilité des sources et le nombre de sources qui le confirment. La popularité sur les réseaux sociaux n’est jamais prise en compte.</p>
+      <p>Les articles en français sont rédigés par une intelligence artificielle (modèles ouverts gpt-oss et Qwen, servis par Groq), uniquement à partir des articles des sources. Quand plusieurs médias parlent d’un même sujet, l’IA croise leurs informations ; pour les annonces importantes ou douteuses, elle recherche d’autres articles sur Internet (Google Actualités) pour comparer. Chaque article indique ses sources : en cas de doute, ce sont elles qui font foi. Les annonces jugées incertaines sont mises de côté avant publication.</p>
+      <p>Les illustrations proviennent soit de Wikimedia Commons ou d’Openverse (images libres de droits, avec leur auteur et leur licence), soit d’une IA de génération d’images (FLUX, via Cloudflare Workers AI) : celles-ci portent la mention « Image IA » et ne sont pas des photos réelles. Les vidéos sont des vidéos YouTube publiques choisies automatiquement pour leur lien avec le sujet ; elles sont intégrées en mode « confidentialité renforcée » (youtube-nocookie.com) et restent la propriété de leurs auteurs.</p>
     </div>
 
     <div class="bloc">
@@ -35,7 +35,7 @@
 
     <div class="bloc">
       <h2>Données personnelles</h2>
-      <p>Le site ne crée pas de compte, ne dépose pas de cookie et n’utilise aucun outil de mesure d’audience. Les polices d’écriture sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google. L’hébergeur peut conserver des journaux techniques de connexion. Les questions posées à l’assistant sont transmises à l’IA Mistral pour obtenir une réponse : n’y écrivez pas d’informations personnelles.</p>
+      <p>Le site ne crée pas de compte, ne dépose pas de cookie et n’utilise aucun outil de mesure d’audience. Vos favoris et réglages d’affichage sont enregistrés uniquement dans votre navigateur. Les polices d’écriture sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google ; les vidéos YouTube ne sont chargées que si un article en contient. L’hébergeur peut conserver des journaux techniques de connexion. Les questions posées à l’assistant passent par un service Cloudflare puis sont transmises à l’IA de Groq pour obtenir une réponse : n’y écrivez pas d’informations personnelles.</p>
     </div>
   </main>
 </body>
