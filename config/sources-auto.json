@@ -1,0 +1,486 @@
+{
+ "_aide": "Liste choisie et auditee automatiquement chaque mois par robot/sources.mjs. Ne pas modifier à la main : modifiez plutôt config/sources.json (socle) ou les règles \"sources\" de config/reglages.json.",
+ "majLe": "2026-12-07T08:35:16.031Z",
+ "sources": [
+  {
+   "nom": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/feeds/feed.rss",
+   "site": "",
+   "langue": "en",
+   "fiabilite": 5,
+   "officiel": false,
+   "rubrique": null,
+   "actif": true,
+   "qualite": 0.84,
+   "partHighTech": 0.73,
+   "parSemaine": 6,
+   "audit": {
+    "conformite": 9,
+    "qualite": 10,
+    "raison": "Journalisme d'ingénierie de très haute volée. Parfois un peu trop 'soft' (poésie, anecdotique) mais le fond technologique (IA, spatial, réseaux) est irréprochable et fiable."
+   }
+  },
+  {
+   "nom": "The Robot Report",
+   "url": "https://www.therobotreport.com/feed/",
+   "site": "",
+   "langue": "en",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": "robotique",
+   "actif": true,
+   "qualite": 0.83,
+   "partHighTech": 0.73,
+   "parSemaine": 15,
+   "audit": {
+    "conformite": 10,
+    "qualite": 9,
+    "raison": "Spécialisation totale dans la robotique et l'industrie du futur. Contenu technique dense, fiable et parfaitement conforme à la ligne éditoriale."
+   }
+  },
+  {
+   "nom": "Ars Technica - Space",
+   "url": "https://arstechnica.com/space/feed/",
+   "site": "https://arstechnica.com/space/",
+   "langue": "en",
+   "fiabilite": 5,
+   "officiel": false,
+   "rubrique": "spatial",
+   "actif": true,
+   "qualite": 0.81,
+   "partHighTech": 0.6,
+   "parSemaine": 7,
+   "audit": {
+    "conformite": 10,
+    "qualite": 9,
+    "raison": "Focus exclusif sur les technologies spatiales (lanceurs, satellites, missions), secteur validé par la ligne éditoriale."
+   }
+  },
+  {
+   "nom": "TechCrunch - AI",
+   "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "site": "https://techcrunch.com/category/artificial-intelligence/",
+   "langue": "en",
+   "fiabilite": 5,
+   "officiel": false,
+   "rubrique": "ia",
+   "actif": true,
+   "qualite": 0.81,
+   "partHighTech": 0.4,
+   "parSemaine": 20,
+   "audit": {
+    "conformite": 10,
+    "qualite": 9,
+    "raison": "Le site se concentre exclusivement sur l'intelligence artificielle, les semi-conducteurs et les startups tech, parfaitement aligné avec la ligne éditoriale high-tech. La qualité journalistique est éle"
+   }
+  },
+  {
+   "nom": "MIT Technology Review",
+   "url": "https://www.technologyreview.com/feed/",
+   "site": "",
+   "langue": "en",
+   "fiabilite": 5,
+   "officiel": false,
+   "rubrique": null,
+   "actif": true,
+   "qualite": 0.8,
+   "partHighTech": 0.4,
+   "parSemaine": 10,
+   "audit": {
+    "conformite": 10,
+    "qualite": 10,
+    "raison": "Référence absolue en journalisme technologique sérieux. Couvre IA, énergie, spatial et biotech appliquée avec une rigueur académique et journalistique exemplaire."
+   }
+  },
+  {
+   "nom": "OpenAI News",
+   "url": "https://openai.com/news/rss.xml",
+   "site": "",
+   "langue": "en",
+   "fiabilite": 4,
+   "officiel": true,
+   "rubrique": "ia",
+   "actif": true,
+   "qualite": 0.77,
+   "partHighTech": 0.49,
+   "parSemaine": 14,
+   "audit": {
+    "conformite": 10,
+    "qualite": 9,
+    "raison": "Source primaire dédiée à l'IA et aux logiciels, parfaitement alignée avec la ligne éditoriale high-tech."
+   }
+  },
+  {
+   "nom": "EE Times",
+   "url": "https://www.eetimes.com/rss",
+   "site": "https://www.eetimes.com",
+   "langue": "en",
+   "fiabilite": 5,
+   "officiel": false,
+   "rubrique": "electronique",
+   "actif": true,
+   "qualite": 0.77,
+   "partHighTech": 0.4,
+   "parSemaine": 10,
+   "audit": {
+    "conformite": 10,
+    "qualite": 9,
+    "raison": "Expertise pointue en électronique, puces, quantique et robotique industrielle, très conforme au profil high-tech."
+   }
+  },
+  {
+   "nom": "RoboHub",
+   "url": "https://robohub.org/feed/",
+   "site": "https://robohub.org",
+   "langue": "en",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": "robotique",
+   "actif": true,
+   "qualite": 0.75,
+   "partHighTech": 0.64,
+   "parSemaine": 3,
+   "audit": {
+    "conformite": 10,
+    "qualite": 8,
+    "raison": "Spécialisation en robotique et IA incarnée, sujets centraux de la ligne éditoriale."
+   }
+  },
+  {
+   "nom": "Electrek",
+   "url": "https://electrek.co/feed/",
+   "site": "",
+   "langue": "en",
+   "fiabilite": 3,
+   "officiel": false,
+   "rubrique": "automobile",
+   "actif": true,
+   "qualite": 0.72,
+   "partHighTech": 0.39,
+   "parSemaine": 71,
+   "audit": {
+    "conformite": 9,
+    "qualite": 8,
+    "raison": "Expertise forte sur l'électromobilité, les batteries et l'énergie. Quelques intrusions de 'bons plans' ou sujets urbains (vélos) qui sortent légèrement du cœur high-tech, mais globalement très pertine"
+   }
+  },
+  {
+   "nom": "InsideEVs",
+   "url": "https://insideevs.com/feed/",
+   "site": "https://insideevs.com",
+   "langue": "en",
+   "fiabilite": 4,
+   "officiel": false,
+   "rubrique": "automobile",
+   "actif": true,
+   "qualite": 0.71,
+   "partHighTech": 0.35,
+   "parSemaine": 20,
+   "audit": {
+    "conformite": 9,
+    "qualite": 8,
+    "raison": "Couverture solide de l'automobile électrique et autonome, cœur de la ligne éditoriale, avec quelques éléments de marché."
+   }
+  },
+  {
+   "nom": "01net",
+   "url": "https://www.01net.com/actualites/feed/",
+   "site": "",
+   "langue": "fr",
+   "fiabilite": 3,
+   "officiel": false,
+   "rubrique": null,
+   "actif": true,
+   "qualite": 0.7,
+   "partHighTech": 0.5,
+   "parSemaine": 30,
+   "audit": {
+    "conformite": 8,
+    "qualite": 7,
+    "raison": "Très bon alignement high-tech (IA, auto, mobile), mais dilué par des sujets annexes (permis, tests d'occasion, rumeurs marketing) et un ton parfois sensationnaliste."
+   }
+  }
+ ],
+ "rejetees": [
+  {
+   "nom": "Ars Technica",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "Numerama",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "The Verge",
+   "raison": "trop peu d'articles high-tech (30 %)"
+  },
+  {
+   "nom": "TechCrunch",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "Frandroid",
+   "raison": "trop peu d'articles high-tech (27 %)"
+  },
+  {
+   "nom": "Google AI Blog",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "Clubic",
+   "raison": "trop peu d'articles high-tech (26 %)"
+  },
+  {
+   "nom": "Les Numériques",
+   "raison": "trop peu d'articles high-tech (28 %)"
+  },
+  {
+   "nom": "Phonandroid",
+   "raison": "trop peu d'articles high-tech (33 %)"
+  },
+  {
+   "nom": "Presse-citron",
+   "raison": "trop peu d'articles high-tech (10 %)"
+  },
+  {
+   "nom": "Journal du Geek",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "Next",
+   "raison": "trop peu d'articles high-tech (30 %)"
+  },
+  {
+   "nom": "Automobile Propre",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "Engadget",
+   "raison": "trop peu d'articles high-tech (10 %)"
+  },
+  {
+   "nom": "Wired",
+   "raison": "trop peu d'articles high-tech (4 %)"
+  },
+  {
+   "nom": "L'Usine Digitale",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Siècle Digital",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "Tom's Guide FR",
+   "raison": "trop peu d'articles high-tech (16 %)"
+  },
+  {
+   "nom": "SpaceNews",
+   "raison": "trop peu d'articles high-tech (27 %)"
+  },
+  {
+   "nom": "Tom's Hardware",
+   "raison": "trop peu d'articles high-tech (30 %)"
+  },
+  {
+   "nom": "Mashable",
+   "raison": "trop peu d'articles high-tech (4 %)"
+  },
+  {
+   "nom": "Le Journal du Geek",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "CNet France",
+   "raison": "trop peu d'articles high-tech (12 %)"
+  },
+  {
+   "nom": "ITespresso",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "VentureBeat",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Gizmodo",
+   "raison": "trop peu d'articles high-tech (10 %)"
+  },
+  {
+   "nom": "CNET",
+   "raison": "trop peu d'articles high-tech (12 %)"
+  },
+  {
+   "nom": "Hacker News",
+   "raison": "trop peu d'articles high-tech (15 %)"
+  },
+  {
+   "nom": "The Register",
+   "raison": "trop peu d'articles high-tech (18 %)"
+  },
+  {
+   "nom": "TechDaily",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "New Scientist",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Scientific American",
+   "raison": "trop peu d'articles high-tech (14 %)"
+  },
+  {
+   "nom": "The Drive",
+   "raison": "trop peu d'articles high-tech (0 %)"
+  },
+  {
+   "nom": "NASASpaceflight",
+   "raison": "qualité globale insuffisante"
+  },
+  {
+   "nom": "TechRadar",
+   "raison": "trop peu d'articles high-tech (10 %)"
+  },
+  {
+   "nom": "IEEE Robotics & Automation Magazine",
+   "raison": "publie trop peu"
+  },
+  {
+   "nom": "Phoronix",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "ServeTheHome",
+   "raison": "trop peu d'articles high-tech (33 %)"
+  },
+  {
+   "nom": "AnandTech",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Hackaday",
+   "raison": "trop peu d'articles high-tech (29 %)"
+  },
+  {
+   "nom": "Linux Journal",
+   "raison": "publie trop peu"
+  },
+  {
+   "nom": "All About Circuits",
+   "raison": "trop peu d'articles high-tech (25 %)"
+  },
+  {
+   "nom": "Instructables",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "SemiEngineering",
+   "raison": "qualité globale insuffisante"
+  },
+  {
+   "nom": "Quantum Computing Report",
+   "raison": "qualité globale insuffisante"
+  },
+  {
+   "nom": "The Quantum Insider",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "IEEE Quantum Information Society",
+   "raison": "publie trop peu"
+  },
+  {
+   "nom": "EV Central",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "AnandTech - Chips",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Battery Technology",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "The Verge - AI",
+   "raison": "trop peu d'articles high-tech (30 %)"
+  },
+  {
+   "nom": "Autoblog",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Wired - AI",
+   "raison": "trop peu d'articles high-tech (4 %)"
+  },
+  {
+   "nom": "Car and Driver",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "MotorTrend",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Control Engineering",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "VentureBeat - AI",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Fierce Network",
+   "raison": "publie trop peu"
+  },
+  {
+   "nom": "Automation World",
+   "raison": "trop peu d'articles high-tech (20 %)"
+  },
+  {
+   "nom": "IEEE Spectrum - Automation",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Light Reading",
+   "raison": "trop peu d'articles high-tech (24 %)"
+  },
+  {
+   "nom": "Fierce 5G",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Telecoms.com",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "The Verge - Telecom",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Ars Technica - Telecom",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Wired - Telecom",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "CNET - Telecom",
+   "raison": "trop peu d'articles high-tech (12 %)"
+  },
+  {
+   "nom": "Gizmodo - Telecom",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "Mashable - Telecom",
+   "raison": "aucun flux RSS fonctionnel"
+  },
+  {
+   "nom": "TechRadar - Telecom",
+   "raison": "aucun flux RSS fonctionnel"
+  }
+ ]
+}
