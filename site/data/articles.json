@@ -1,26 +1,84 @@
 [
  {
-  "id": "508a2bd31c",
-  "titre": "Bethesda offre à un joueur atteint de cancer une session de The Elder Scrolls VI",
-  "titreOriginal": "Sentinel sera « ce que les fans veulent » : un fan atteint d’un cancer a joué à The Elder Scrolls VI avant tout le monde",
-  "chapo": null,
-  "resume": "Un fan atteint d’un cancer rare a pu jouer à The Elder Scrolls VI: Sentinel avant son lancement officiel.",
+  "id": "cd8c092ce4",
+  "titre": "GTA 6 tourne déjà sur console portable grâce à un portage non officiel",
+  "titreOriginal": "GTA 6 n’est même pas annoncé sur PC, mais il tourne déjà sur console portable",
+  "chapo": "Avant même l'annonce d'une version PC, des passionnés font fonctionner le jeu sur la Lenovo Legion Go S via un portage non officiel.",
+  "resume": "Des développeurs ont réussi à faire tourner GTA 6 sur une console portable Lenovo Legion Go S en utilisant un portage non officiel des versions console fuitées. Le jeu atteint environ 40 images par seconde avec l'assistance de l'IA, mais reste injouable en l'état.",
   "corps": [
-   "Vinnie, 25 ans, a partagé sur Reddit son inquiétude de ne pas vivre assez longtemps pour découvrir The Elder Scrolls VI: Sentinel. Bethesda a réagi en lui offrant une session d’environ 1h40 dans ses locaux du Maryland, tout en gardant le contenu confidentiel."
+   "Alors que Rockstar Games n'a toujours pas confirmé de date de sortie pour la version PC de GTA 6, la communauté technique a pris les devants. Un test relayé par Notebookcheck montre que le jeu fonctionne sur la Lenovo Legion Go S, une console portable sous SteamOS équipée d'une puce AMD Ryzen Z1 Extreme et de 32 Go de RAM. L'exploit repose sur le projet « VIctory », un portage non officiel qui exploite les versions console du jeu ayant fuité, en s'appuyant sur des pilotes graphiques Mesa RADV modifiés pour Linux.",
+   "Sur le plan des performances, la console portable affiche environ 17 images par seconde dans les scènes extérieures chargées et 22 dans les zones calmes. L'activation de la génération d'images par IA, qui intercale des images fabriquées, permet de doubler ce chiffre pour atteindre environ 40 ips. Toutefois, le testeur n'a pas précisé la résolution ni les réglages graphiques utilisés. L'installation du jeu dépasse les 200 Go et les joueurs actuels considèrent l'expérience comme injouable, les développeurs du portage visant une version stable d'ici la fin 2026.",
+   "Cette initiative technique survient dans un contexte de forte pression légale. Take-Two Interactive, la maison mère de Rockstar, a envoyé 22 demandes de retrait à GitHub depuis le 24 novembre, entraînant la suppression de près de 14 000 dépôts liés aux portages pirates. Bien que Rockstar ait confirmé l'arrivée d'un portage PC, les joueurs devront patienter avant de disposer d'une version officielle stable, tandis que les efforts amateurs continuent de repousser les limites matérielles des appareils portables."
   ],
-  "lexique": null,
+  "lexique": [
+   {
+    "terme": "Génération d'images",
+    "definition": "Technologie d'IA qui intercale des images synthétisées entre les images réellement calculées par le GPU pour augmenter le nombre d'images par seconde."
+   },
+   {
+    "terme": "Portage non officiel",
+    "definition": "Adaptation d'un logiciel ou d'un jeu pour une plateforme non prévue par l'éditeur original, réalisée par la communauté sans autorisation."
+   }
+  ],
   "videos": [
-   "SlB27bu6XGE"
+   "t8kUhy5rbKk"
   ],
   "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/The_Elder_Scrolls_V_-_Skyrim_logo.png/1280px-The_Elder_Scrolls_V_-_Skyrim_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lien": "https://commons.wikimedia.org/wiki/File:The_Elder_Scrolls_V_-_Skyrim_logo.png",
-   "ia": false,
-   "credit": "Bethesda Software — Public domain, via Wikimedia Commons"
+   "url": "images/cd8c092ce4.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
   },
+  "details": {
+   "fonctionnement": "Le portage utilise des pilotes graphiques Mesa RADV modifiés pour Linux et s'appuie sur la génération d'images par IA (DLSS 5) pour améliorer le framerate sur le hardware AMD de la console portable.",
+   "applications": "Démonstration des capacités des consoles portables à exécuter des jeux AAA via des portages non officiels et optimisations logicielles."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:25:27.546Z",
+  "dateOriginale": "2026-12-07T09:16:18.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/produits-android/console/3354731_gta-6-nest-meme-pas-annonce-sur-pc-mais-il-tourne-deja-sur-console-portable",
+    "titre": "GTA 6 n’est même pas annoncé sur PC, mais il tourne déjà sur console portable",
+    "date": "2026-12-07T09:16:18.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "5db7fe27cb",
+  "titre": "Google Health intègre la recherche et le glisser-déposer",
+  "titreOriginal": "Google Health intègre enfin la recherche et se réorganise par glisser-déposer dans sa dernière version",
+  "chapo": null,
+  "resume": "La version 5.14 de Google Health, disponible sur Android et iOS, permet de réorganiser le tableau de bord par glisser-déposer. L'application intègre désormais une fonction de recherche pour accéder rapidement aux données de santé.",
+  "corps": [
+   "Cette mise à jour, détaillée le 4 décembre, améliore l'ergonomie de l'application qui regroupe les données des wearables Fitbit et Pixel Watch. Les utilisateurs peuvent désormais personnaliser l'affichage des mesures et retrouver une information spécifique sans parcourir les menus.",
+   "maturite",
+   ":",
+   "non précisé",
+   "motsCles",
+   ":",
+   "promptImage",
+   ":"
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
   "details": null,
   "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
+  "modeleIA": "qwen/qwen3.8-27b",
   "maturite": "non précisé",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -30,15 +88,105 @@
   "niveau": "standard",
   "meconnue": false,
   "nbSources": 1,
-  "date": "2026-12-07T09:12:57.490Z",
-  "dateOriginale": "2026-12-07T08:52:41.000Z",
+  "date": "2026-12-07T09:25:27.546Z",
+  "dateOriginale": "2026-12-07T09:15:42.000Z",
   "majLe": null,
   "sources": [
    {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/pop-culture/2393227-sentinel-sera-ce-que-les-fans-veulent-un-fan-atteint-dun-cancer-a-joue-a-the-elder-scrolls-vi-avant-tout-le-monde.html",
-    "titre": "Sentinel sera « ce que les fans veulent » : un fan atteint d’un cancer a joué à The Elder Scrolls VI avant tout le monde",
-    "date": "2026-12-07T08:52:41.000Z",
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/3354747_google-health-integre-enfin-la-recherche-et-se-reorganise-par-glisser-deposer-dans-sa-derniere-version",
+    "titre": "Google Health intègre enfin la recherche et se réorganise par glisser-déposer dans sa dernière version",
+    "date": "2026-12-07T09:15:42.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "6a5fcbe932",
+  "titre": "Apple envisage d'intégrer des agents IA dans chaque app",
+  "titreOriginal": "Votre iPhone pourrait bientôt installer un assistant IA en même temps que chaque application, sans rien vous demander",
+  "chapo": null,
+  "resume": "Apple explore la possibilité d'installer automatiquement des agents IA avec chaque application téléchargée sur l'App Store. Cette initiative vise à transformer Siri en un assistant capable d'effectuer des tâches à la place de l'utilisateur.",
+  "corps": [
+   "Dans le contexte de la course aux agents autonomes, la firme de Cupertino chercherait à automatiser l'installation de ces modules d'intelligence artificielle sans intervention de l'utilisateur. Cela permettrait à Siri d'interagir directement avec les applications tierces pour exécuter des séquences de tâches complexes.",
+   "maturite",
+   ":",
+   "non précisé",
+   "motsCles",
+   ":",
+   "promptImage",
+   ":"
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "breve",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 41,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:25:27.546Z",
+  "dateOriginale": "2026-12-07T09:15:43.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/votre-iphone-pourrait-bientot-installer-un-assistant-ia-en-meme-temps-que-chaque-application-sans-rien-vous-demander.html",
+    "titre": "Votre iPhone pourrait bientôt installer un assistant IA en même temps que chaque application, sans rien vous demander",
+    "date": "2026-12-07T09:15:43.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "6512f35cb4",
+  "titre": "Daisy permet de jouer aux jeux Windows nativement sur Mac",
+  "titreOriginal": "macOS : cette application fait tourner nativement des jeux Windows, sans passer par Wine",
+  "chapo": null,
+  "resume": "Une nouvelle application nommée Daisy permet d'exécuter des jeux Windows directement sur macOS sans recourir à Wine. Cette solution vise à améliorer les performances des jeux sur les Mac récents.",
+  "corps": [
+   "Alors que Wine a récemment optimisé sa compatibilité native sur les puces Apple, Daisy propose une alternative dédiée au gaming. L'outil se concentre sur l'exécution native des binaires Windows, éliminant la couche de traduction qui peut pénaliser les performances graphiques et la fluidité.",
+   "maturite",
+   ":",
+   "non précisé",
+   "motsCles",
+   ":",
+   "promptImage",
+   ":"
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "breve",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 40,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:25:27.546Z",
+  "dateOriginale": "2026-12-07T09:22:23.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/macos-cette-application-fait-tourner-nativement-des-jeux-windows-sans-passer-par-wine.html",
+    "titre": "macOS : cette application fait tourner nativement des jeux Windows, sans passer par Wine",
+    "date": "2026-12-07T09:22:23.000Z",
     "langue": "fr"
    }
   ],
@@ -86,49 +234,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
- },
- {
-  "id": "83778f7ae9",
-  "titre": "Projet de loi US pourrait interdire les voitures chinoises jusqu’en 2042",
-  "titreOriginal": "Les États-Unis s'apprêtent à interdire les voitures chinoises jusqu'en... 2042",
-  "chapo": null,
-  "resume": "Un texte soutenu par les deux grands partis prévoit d’interdire la vente et la fabrication de voitures chinoises aux États-Unis jusqu’en 2042.",
-  "corps": [
-   "Le projet de loi, nommé Connected Vehicle Security Act, vise à protéger la sécurité des véhicules connectés en excluant les constructeurs chinois comme BYD, Xpeng et Leapmotor. Il doit être voté par la Chambre des représentants cette semaine, et son adoption pourrait modifier durablement l’équilibre du marché automobile mondial."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "images/83778f7ae9.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 40,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T09:12:57.490Z",
-  "dateOriginale": "2026-12-07T08:44:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/production/355656-les-etats-unis-sappretent-a-interdire-les-voitures-chinoises-jusquen-2042/",
-    "titre": "Les États-Unis s'apprêtent à interdire les voitures chinoises jusqu'en... 2042",
-    "date": "2026-12-07T08:44:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "295b0c25c2",
@@ -170,7 +277,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "51b4a92e8c",
@@ -213,7 +321,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "676ef8d2e3",
@@ -255,7 +364,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "0f7e7bf22d",
@@ -293,7 +403,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "44dfe90add",
@@ -331,7 +442,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "3b7c63f68c",
@@ -369,7 +481,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "7eed810aed",
@@ -412,7 +525,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "02054bc3f9",
@@ -450,7 +564,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "560562eade",
@@ -488,7 +603,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "cc2b98ef09",
@@ -526,7 +642,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "9bcbe48926",
@@ -564,7 +681,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "8adee7b70e",
@@ -602,7 +720,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "0d6c163fb9",
