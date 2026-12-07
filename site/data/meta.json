@@ -1,14 +1,21 @@
 {
- "derniereMiseAJour": "2026-12-07T07:55:57.648Z",
- "articles": 17,
- "enAttente": 0,
- "sourcesLues": 19,
- "sourcesEnErreur": [],
+ "derniereMiseAJour": "2026-12-07T08:35:38.800Z",
+ "articles": 53,
+ "enAttente": 1,
+ "sourcesLues": 25,
+ "sourcesEnErreur": [
+  {
+   "source": "L'Usine Digitale",
+   "erreur": "HTTP 403"
+  }
+ ],
  "iaUtilisee": true,
  "modelesIA": [
-  "qwen/qwen3.8-27b"
+  "openai/gpt-oss-20b",
+  "qwen/qwen3.8-27b",
+  "openai/gpt-oss-120b"
  ],
- "imagesAjoutees": 1,
- "imagesGenerees": 1,
+ "imagesAjoutees": 10,
+ "imagesGenerees": 4,
  "articlesRattrapes": 0
 }
