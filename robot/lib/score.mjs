@@ -31,8 +31,9 @@ export function noter(sujet, pertinence, reglages, maintenant = Date.now()) {
   const innovation = signaux * 4;                                      // 0 a 20
   const bonusOfficiel = officiel ? 8 : 0;                              // 0 a 8
   const sujetPrecis = Math.min(pertinence, 6) * 1.5;                   // 0 a 9
+  const bonusFrance = articles.some(a => a.source.langue === 'fr') ? 6 : 0;      // public francais : priorite aux sources francaises
 
-  const score = Math.round(Math.min(100, fraicheur + fiabilite + recoupement + innovation + bonusOfficiel + sujetPrecis));
+  const score = Math.round(Math.min(100, fraicheur + fiabilite + recoupement + innovation + bonusOfficiel + sujetPrecis + bonusFrance));
   const motsAVerifier = reglages.motsAVerifier.filter(m => texte.includes(normaliser(m)));
 
   return { score, nbSources, officiel, fiabiliteMax, signaux, motsAVerifier };
@@ -42,6 +43,6 @@ export function estHorsSujet(article, reglages) {
   const t = normaliser(article.titre);
   // prix et reductions dans le titre : « -33 % », « 299 € », « $49 », « à moins de 100 euros »
   const brut = String(article.titre || '').toLowerCase();
-  if (/(^|\s)[-–]\s?\d{1,2}\s?%|\d\s?(€|euros?\b)|\$\s?\d|\d\s?\$|\bdeals?\b|black friday|cyber monday|french days|prime day|bon plan|prix cass/.test(brut)) return true;
+  if (/(^|\s)[-–]\s?\d{1,2}\s?%|\d\s?(€|euros?\b)|\$\s?\d|\d\s?\$|\bdeals?\b|black friday|cyber monday|french days|prime day|bon plan|prix cass|causes et solutions|\btop \d+|^\d+ (apps?|astuces|conseils|applications|jeux)\b|comment (choisir|faire|reparer|réparer|regler|régler)|tutoriel/.test(brut)) return true;
   return reglages.motsHorsSujet.some(m => t.includes(normaliser(m)));
 }

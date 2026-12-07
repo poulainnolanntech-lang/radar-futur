@@ -22,7 +22,7 @@
   const COULEURS = { ia: '#8b5cff', robotique: '#3ee6ff', informatique: '#4d8bff', electronique: '#ff4fd8', automobile: '#ff9a3c', automatisation: '#3cffa0', spatial: '#a98bff', emergentes: '#ffd23c', telecom: '#2ce5c4' };
   const couleur = id => COULEURS[id] || '#3ee6ff';
 
-  const etat = { articles: [], rubriques: RUBRIQUES_PAR_DEFAUT, meta: null, filtres: { periode: 'tout', tri: 'date' }, affiches: PAR_PAGE };
+  const etat = { articles: [], tests: [], comparatifs: [], rubriques: RUBRIQUES_PAR_DEFAUT, meta: null, filtres: { periode: 'tout', tri: 'date' }, affiches: PAR_PAGE };
   const $ = sel => document.querySelector(sel);
   const main = $('#contenu');
 
@@ -205,6 +205,7 @@
           <div class="meta" style="margin:10px 4px 2px">${etiquettes(principal)}<span>${dateRelative(principal.date)}</span><span>${nbSources(principal)} source${nbSources(principal) > 1 ? 's' : ''}</span></div></a>
         <div class="une-liste">${autres.map(carteCompacte).join('')}</div>
       </section>
+      ${sectionDossiers()}
       <section class="section"><div class="section-titre"><h2>Explorer par rubrique</h2><p>${etat.articles.length} articles sur le radar</p></div>
         <div class="mosaique">${etat.rubriques.map(r => `<a class="tuile verre revele" style="--c:${couleur(r.id)}" href="#/rubrique/${esc(r.id)}">${icone(r.id)}<div><strong>${esc(r.nom)}</strong><small>${etat.articles.filter(a => a.rubrique === r.id).length} articles</small></div></a>`).join('')}</div></section>
       ${meconnues.length ? `<section class="section"><div class="section-titre"><h2>Pépites méconnues</h2><p>Des avancées prometteuses encore peu relayées</p></div>
@@ -275,6 +276,7 @@
         <button type="button" class="action lentille lentille-claire" id="b-partager">↗ Partager</button>
         <button type="button" class="action lentille lentille-claire" id="b-ecouter">▶ Écouter</button>
       </div>
+      ${(() => { const t = etat.tests.find(x => (x.articles || []).includes(a.id)); return t ? `<a class="lien-test" href="#/test/${esc(t.id)}">${noteAnneau(t.noteGlobale, 44)}<span><b>Fiche notée : ${esc(t.produit)}</b><small>Notre note, points forts et points faibles</small></span></a>` : ''; })()}
       ${nbSources(a) > 1 ? `<p class="recoupement">✓ Informations croisées entre ${nbSources(a)} sources${a.verifieWeb ? ', dont une vérification sur Internet' : ''}.</p>` : ''}
       ${visuel(a)}
       ${credit}
@@ -304,6 +306,87 @@
       u.lang = 'fr-FR'; u.onend = () => { be.textContent = '▶ Écouter'; };
       speechSynthesis.speak(u); be.textContent = '■ Arrêter';
     };
+  }
+
+  /* ---------- Tests et comparatifs (ecrits par l'IA) ---------- */
+  const couleurNote = n => n >= 8 ? '#3cffa0' : n >= 6.5 ? '#ffd23c' : n >= 5 ? '#ff9a3c' : '#ff5c7a';
+  function noteAnneau(n, taille = 64) {
+    const v = Math.max(0, Math.min(10, Number(n) || 0)), r = 26, c = 2 * Math.PI * r;
+    return `<svg class="note-anneau" width="${taille}" height="${taille}" viewBox="0 0 64 64" role="img" aria-label="Note : ${v.toLocaleString('fr-FR')} sur 10">
+      <circle cx="32" cy="32" r="${r}" fill="rgba(8,9,24,.55)" stroke="rgba(255,255,255,.12)" stroke-width="5"/>
+      <circle cx="32" cy="32" r="${r}" fill="none" stroke="${couleurNote(v)}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c * v / 10).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)" style="filter:drop-shadow(0 0 4px ${couleurNote(v)})"/>
+      <text x="32" y="37" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${v.toLocaleString('fr-FR')}</text></svg>`;
+  }
+  const visuelDossier = (img, id, rub) => visuel({ image: img, id, rubrique: rub || 'electronique' }, true);
+  const rubriqueCategorie = cat => /voiture|auto|vehicule|véhicule|moto|vélo|velo/i.test(cat) ? 'automobile' : /robot/i.test(cat) ? 'robotique' : /processeur|carte graphique|ordinateur|pc|ssd/i.test(cat) ? 'informatique' : 'electronique';
+  function carteTest(t) {
+    return `<a class="carte carte-dossier verre revele" style="--c:${couleurNote(t.noteGlobale)}" href="#/test/${esc(t.id)}">${visuelDossier(t.image, t.id, rubriqueCategorie(t.categorie))}
+      <div class="dossier-note">${noteAnneau(t.noteGlobale, 58)}</div><span class="etiquette dossier">${t.origineNote === 'testeurs' ? 'Note des testeurs' : 'Avis de l’IA'} · ${esc(t.categorie)}</span><h3>${esc(t.produit)}</h3><p>${esc(t.verdict || t.resume)}</p></a>`;
+  }
+  function carteComparatif(c) {
+    return `<a class="carte carte-dossier carte-vs verre revele" href="#/comparatif/${esc(c.id)}"><div class="vs-tete"><div>${noteAnneau(c.noteA, 52)}<b>${esc(c.produitA)}</b></div><span class="vs">VS</span><div>${noteAnneau(c.noteB, 52)}<b>${esc(c.produitB)}</b></div></div>
+      <span class="etiquette dossier">${c.origine === 'presse' ? 'D’après la presse' : 'Comparatif IA'} · ${esc(c.categorie)}</span><h3>${esc(c.titre)}</h3><p>${esc(c.intro)}</p></a>`;
+  }
+  const METHODE = 'Fiche rédigée par l’IA de Radar Futur à partir des tests publiés par la presse, de la fiche technique et de nos articles. Quand des testeurs ont noté le produit, la note affichée est la moyenne de leurs notes ; sinon c’est l’avis de l’IA, qui n’a pas eu le produit en main.';
+  function sectionDossiers() {
+    if (!etat.tests.length && !etat.comparatifs.length) return '';
+    return `<section class="section dossiers-accueil"><div class="section-titre"><h2>Tests et comparatifs</h2><p><a href="#/tests">Tous les tests</a> · <a href="#/comparatifs">Tous les comparatifs</a></p></div>
+      <div class="grille">${[...etat.comparatifs.slice(0, 2).map(carteComparatif), ...etat.tests.slice(0, 4).map(carteTest)].slice(0, 6).join('')}</div></section>`;
+  }
+  function puceCategories(liste, base, courante) {
+    const cats = [...new Set(liste.map(x => x.categorie).filter(Boolean))].sort();
+    if (cats.length < 2) return '';
+    return `<div class="idees categories">${['', ...cats].map(c => `<a href="#/${base}${c ? '/' + encodeURIComponent(c) : ''}"${c === courante ? ' aria-current="true"' : ''}>${c ? esc(c) : 'Tout'}</a>`).join('')}</div>`;
+  }
+  function pageTests(cat) {
+    document.title = 'Tests — Radar Futur';
+    const liste = etat.tests.filter(t => !cat || t.categorie === cat);
+    main.innerHTML = `<section class="section"><div class="entete-dossiers"><span class="badge-dossier">★ Tests</span><h1>Les produits high-tech notés</h1><p>Pour chaque nouveauté, notre IA rassemble les tests de la presse et la fiche technique, puis attribue une note sur 10, critère par critère.</p></div>
+      ${puceCategories(etat.tests, 'tests', cat)}
+      ${liste.length ? `<div class="grille">${liste.map(carteTest).join('')}</div>` : vide('Les premiers tests arrivent', 'Dès qu’un nouveau produit apparaît dans l’actualité, sa fiche notée est publiée ici.')}</section>`;
+  }
+  function pageComparatifs(cat) {
+    document.title = 'Comparatifs — Radar Futur';
+    const liste = etat.comparatifs.filter(c => !cat || c.categorie === cat);
+    main.innerHTML = `<section class="section"><div class="entete-dossiers"><span class="badge-dossier">⇄ Comparatifs</span><h1>Lequel choisir ?</h1><p>Deux produits de la même gamme, comparés critère par critère par notre IA, avec un verdict clair.</p></div>
+      ${puceCategories(etat.comparatifs, 'comparatifs', cat)}
+      ${liste.length ? `<div class="grille">${liste.map(carteComparatif).join('')}</div>` : vide('Les premiers comparatifs arrivent', 'Ils sont écrits dès que deux produits de la même gamme ont leur fiche notée.')}</section>`;
+  }
+  function pageTest(id) {
+    const t = etat.tests.find(x => x.id === id);
+    if (!t) { main.innerHTML = vide('Test introuvable', '<a href="#/tests">Voir tous les tests</a>'); return; }
+    document.title = `${t.produit} : test et note — Radar Futur`;
+    const comps = etat.comparatifs.filter(c => c.a === t.id || c.b === t.id);
+    main.innerHTML = `<article class="article dossier verre" style="--c:${couleurNote(t.noteGlobale)}">
+      <div class="fil"><a href="#/">Accueil</a> › <a href="#/tests">Tests</a> › ${esc(t.categorie)}</div>
+      <div class="test-tete"><div><span class="badge-dossier">★ Test · ${esc(t.categorie)}${t.gamme ? ' · ' + esc(t.gamme) : ''}</span><h1>${esc(t.titre)}</h1><p class="chapo">${esc(t.resume)}</p></div><div class="note-bloc">${noteAnneau(t.noteGlobale, 132)}<small>${t.origineNote === 'testeurs' ? `Moyenne des testeurs<br>(${t.notesPresse.length} test${t.notesPresse.length > 1 ? 's' : ''} de la presse)` : 'Avis de l’IA<br>(aucun testeur n’a encore noté)'}</small>${t.origineNote === 'testeurs' && t.noteIA ? `<small class="note-ia">Avis de l’IA : ${Number(t.noteIA).toLocaleString('fr-FR')}/10</small>` : ''}</div></div>
+      ${t.image ? visuelDossier(t.image, t.id) : ''}
+      <h2 class="titre-bloc">Les notes, critère par critère</h2>
+      <div class="criteres">${t.criteres.map(c => `<div class="critere"><div class="critere-ligne"><b>${esc(c.nom)}</b><span style="color:${couleurNote(c.note)}">${Number(c.note).toLocaleString('fr-FR')}/10</span></div><div class="jauge"><i style="width:${c.note * 10}%;background:${couleurNote(c.note)}"></i></div><p>${esc(c.commentaire)}</p></div>`).join('')}</div>
+      <div class="pour-contre"><div class="pour"><h2>Points forts</h2><ul>${t.pointsForts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="contre"><h2>Points faibles</h2><ul>${t.pointsFaibles.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+      ${t.caracteristiques.length ? `<h2 class="titre-bloc">Fiche technique</h2><table class="table-dossier"><tbody>${t.caracteristiques.map(c => `<tr><th>${esc(c.nom)}</th><td>${esc(c.valeur)}</td></tr>`).join('')}<tr><th>Prix indicatif</th><td>${esc(t.prixIndicatif)}</td></tr></tbody></table>` : ''}
+      ${t.notesPresse.length ? `<h2 class="titre-bloc">Les notes des testeurs</h2><div class="notes-presse">${t.notesPresse.map(n => `<span><b>${esc(n.note)}</b>${esc(n.media)}</span>`).join('')}</div>` : ''}
+      <div class="verdict"><h2>Notre verdict</h2><p>${esc(t.verdict)}</p>${t.pourQui ? `<p class="pour-qui"><b>Pour qui ?</b> ${esc(t.pourQui)}</p>` : ''}</div>
+      ${comps.length ? `<h2 class="titre-bloc">Comparatifs</h2><div class="grille">${comps.map(carteComparatif).join('')}</div>` : ''}
+      <h2 style="font-size:1rem;margin:32px 0 0">Sources</h2>
+      <ul class="sources">${t.sources.map(s => `<li><a href="${esc(s.url.startsWith('#') ? s.url : lienSur(s.url))}"${s.url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${esc(s.titre)}<small>${esc(s.nom)}${s.url.startsWith('#') ? '' : ' ↗'}</small></a></li>`).join('')}</ul>
+      <p class="avertissement" style="margin-top:16px">${METHODE}</p></article>`;
+  }
+  function pageComparatif(id) {
+    const c = etat.comparatifs.find(x => x.id === id);
+    if (!c) { main.innerHTML = vide('Comparatif introuvable', '<a href="#/comparatifs">Voir tous les comparatifs</a>'); return; }
+    document.title = `${c.produitA} ou ${c.produitB} ? — Radar Futur`;
+    const nom = k => k === 'a' ? c.produitA : k === 'b' ? c.produitB : 'Égalité';
+    main.innerHTML = `<article class="article dossier verre">
+      <div class="fil"><a href="#/">Accueil</a> › <a href="#/comparatifs">Comparatifs</a> › ${esc(c.categorie)}</div>
+      <span class="badge-dossier">⇄ Comparatif · ${esc(c.categorie)}</span><h1>${esc(c.titre)}</h1><p class="chapo">${esc(c.intro)}</p>
+      <div class="duel"><a href="#/test/${esc(c.a)}" class="${c.gagnant === 'a' ? 'gagnant' : ''}">${noteAnneau(c.noteA, 96)}<b>${esc(c.produitA)}</b>${c.gagnant === 'a' ? '<span>Notre choix</span>' : ''}</a><span class="vs">VS</span><a href="#/test/${esc(c.b)}" class="${c.gagnant === 'b' ? 'gagnant' : ''}">${noteAnneau(c.noteB, 96)}<b>${esc(c.produitB)}</b>${c.gagnant === 'b' ? '<span>Notre choix</span>' : ''}</a></div>
+      <div class="table-defile"><table class="table-dossier table-duel"><thead><tr><th>Critère</th><th>${esc(c.produitA)}</th><th>${esc(c.produitB)}</th></tr></thead><tbody>
+        ${c.tableau.map(l => `<tr><th>${esc(l.critere)}</th><td class="${l.gagnant === 'a' ? 'mieux' : ''}">${esc(l.a)}</td><td class="${l.gagnant === 'b' ? 'mieux' : ''}">${esc(l.b)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="pour-contre"><div class="pour"><h2>Choisir ${esc(c.produitA)} si…</h2><p>${esc(c.pourA)}</p></div><div class="pour"><h2>Choisir ${esc(c.produitB)} si…</h2><p>${esc(c.pourB)}</p></div></div>
+      <div class="verdict"><h2>Verdict : ${esc(nom(c.gagnant))}</h2><p>${esc(c.verdict)}</p></div>
+      ${(c.sources || []).length ? `<h2 style="font-size:1rem;margin:32px 0 0">Comparatifs et tests de la presse utilisés</h2><ul class="sources">${c.sources.map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)} ↗</small></a></li>`).join('')}</ul>` : ''}
+      <p class="avertissement" style="margin-top:16px">${c.origine === 'presse' ? 'Comparatif réécrit par l’IA de Radar Futur d’après les comparatifs publiés par les médias cités ci-dessus et les fiches notées des deux produits.' : 'Comparatif réalisé par l’IA de Radar Futur à partir des fiches notées des deux produits (tests de la presse, fiches techniques). Les produits n’ont pas été eus en main.'}</p></article>`;
   }
 
   function pageFavoris() {
@@ -790,6 +873,7 @@
   function navigation(courant) {
     const nav = $('#nav');
     nav.innerHTML = `<span class="loupe lentille" aria-hidden="true"></span><a href="#/" style="--c:#ffffff"${courant === '' ? ' aria-current="page"' : ''}>À la une</a>` +
+      `<a class="nav-dossier" href="#/tests" style="--c:#ffd23c"${courant === 'tests' ? ' aria-current="page"' : ''}>★ Tests</a><a class="nav-dossier" href="#/comparatifs" style="--c:#ffd23c"${courant === 'comparatifs' ? ' aria-current="page"' : ''}>⇄ Comparatifs</a><span class="nav-separateur" aria-hidden="true"></span>` +
       etat.rubriques.map(r => `<a href="#/rubrique/${esc(r.id)}" style="--c:${couleur(r.id)}"${courant === r.id ? ' aria-current="page"' : ''}>${esc(r.court)}</a>`).join('') +
       `<a href="#/favoris" style="--c:#ff4fd8"${courant === 'favoris' ? ' aria-current="page"' : ''}>♥ Favoris</a>`;
     placerLoupe(true);
@@ -812,11 +896,15 @@
   function router(garderDefilement) {
     const [, page, param] = (location.hash.replace(/^#\/?/, '#/').match(/^#\/([^/]*)\/?(.*)$/) || []);
     const p = decodeURIComponent(param || '');
-    navigation(page === 'rubrique' ? p : page === 'favoris' ? 'favoris' : page ? null : '');
+    navigation(page === 'rubrique' ? p : ['favoris', 'tests', 'comparatifs'].includes(page) ? page : page === 'test' ? 'tests' : page === 'comparatif' ? 'comparatifs' : page ? null : '');
     if (page === 'rubrique') pageRubrique(p, garderDefilement);
     else if (page === 'article') pageArticle(p);
     else if (page === 'recherche') pageRecherche(p);
     else if (page === 'favoris') pageFavoris();
+    else if (page === 'tests') pageTests(p);
+    else if (page === 'test') pageTest(p);
+    else if (page === 'comparatifs') pageComparatifs(p);
+    else if (page === 'comparatif') pageComparatif(p);
     else pageAccueil(garderDefilement);
     if (!garderDefilement) window.scrollTo(0, 0);
     if ('speechSynthesis' in window && page !== 'article') speechSynthesis.cancel();
@@ -833,7 +921,9 @@
     if (window.RADAR_DONNEES) {
       Object.assign(etat, window.RADAR_DONNEES);
     } else {
-      const [articles, rubriques, meta] = await Promise.all([charger('articles.json', []), charger('rubriques.json', null), charger('meta.json', null)]);
+      const [articles, rubriques, meta, tests, comparatifs] = await Promise.all([charger('articles.json', []), charger('rubriques.json', null), charger('meta.json', null), charger('tests.json', []), charger('comparatifs.json', [])]);
+      etat.tests = Array.isArray(tests) ? tests.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)) : [];
+      etat.comparatifs = Array.isArray(comparatifs) ? comparatifs.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)) : [];
       etat.articles = Array.isArray(articles) ? articles : [];
       if (Array.isArray(rubriques) && rubriques.length) etat.rubriques = rubriques;
       etat.meta = meta;

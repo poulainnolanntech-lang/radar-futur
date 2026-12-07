@@ -14,6 +14,19 @@ import { lireFlux } from './lib/rss.mjs';
 import { normaliser, compterMots, decoderEntites } from './lib/texte.mjs';
 import { iaDisponible, appelerIA, THEME } from './lib/ia.mjs';
 
+const GUIDE_SOURCES = `Radar Futur est un média FRANÇAIS d'actualité high-tech, écrit pour des lecteurs vivant en France.
+Comment reconnaître une BONNE source pour Radar Futur :
+1. Elle publie régulièrement et beaucoup sur la high-tech (IA, smartphones, informatique, électronique, voitures électriques et autonomes, robots, espace et satellites, télécoms, cybersécurité, technologies émergentes).
+   Un site qui parle AUSSI d'autres domaines (société, science, culture, jeux vidéo, bons plans...) reste une bonne source tant qu'il publie beaucoup de high-tech :
+   le robot de Radar Futur ne reprend QUE les sujets high-tech, il trie lui-même. Les bons plans, promotions, tests de produits et guides d'achat ne sont PAS un défaut.
+2. Ses informations sont VRAIES et VÉRIFIÉES : vrai travail journalistique, faits sourcés, pas de rumeurs inventées, pas de titres mensongers, pas de fausses informations.
+3. Ses articles sont BIEN FAITS et INTÉRESSANTS : ils expliquent, apportent des détails, ne se contentent pas de recopier des communiqués.
+4. La publicité sur le site n'est PAS un défaut : presque tous les médias se financent ainsi. Le contenu sponsorisé n'est pas un défaut non plus s'il reste minoritaire.
+5. PRIORITÉ AUX SITES FRANÇAIS : la grande majorité des sources doit être française (ou francophone), car les informations doivent concerner le plus possible les lecteurs en France.
+   Quelques grandes références internationales (en anglais) sont utiles pour les grandes innovations mondiales, mais elles doivent rester une minorité (environ un quart au maximum).
+Exemples de bonnes sources françaises : Frandroid, Numerama, Clubic, Les Numériques, 01net, Journal du Geek, Phonandroid, Presse-citron, Next, Siècle Digital, Automobile Propre, Tom's Guide FR.
+Exemples de bonnes références internationales : The Verge, Ars Technica, TechCrunch, Engadget, IEEE Spectrum, MIT Technology Review.`;
+
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const lireJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
 const AGENT = { 'User-Agent': 'Mozilla/5.0 (compatible; RadarFuturBot/2.0)', 'Accept': 'text/html,application/rss+xml,application/atom+xml,application/xml;q=0.9,*/*;q=0.5' };
@@ -57,13 +70,12 @@ async function principal() {
   // 1. Propositions de l'IA
   let proposees = [];
   if (iaDisponible(reglages)) {
-    const systeme = `Tu es documentaliste pour un média sur les technologies du futur (IA, robotique, informatique, électronique, automobile high-tech, automatisation, espace, technologies émergentes, télécoms).
-${THEME}
-Liste les meilleurs sites d'actualité HIGH-TECH qui publient BEAUCOUP sur ces sujets (pas de sites de science pure ou d'astronomie) : sites spécialisés et grands médias ayant une rubrique technologie très active.
-Critères : fiabilité journalistique, notoriété, fréquence de publication. Priorité aux grands sites high-tech francophones (ex. Frandroid, Numerama, Clubic, Les Numériques, 01net, Journal du Geek), puis aux références anglophones (ex. The Verge, Ars Technica, TechCrunch, Engadget), puis autres langues.
+    const systeme = `Tu es le documentaliste de Radar Futur et tu choisis ses sources d'actualité.
+${GUIDE_SOURCES}
+Liste les meilleurs sites qui répondent à ces critères : environ 3 sites français pour 1 site étranger. Pas de sites de science pure ou d'astronomie, ni de sites d'agences spatiales.
 N'invente aucune adresse : donne seulement des sites que tu connais réellement.
 Réponds en JSON : {"sites":[{"nom":"","url":"page d'accueil","rss":"adresse du flux si tu la connais, sinon vide","langue":"fr|en|de|es|it|ja|...","fiabilite":1-5,"officiel":false,"rubrique":"identifiant de rubrique par défaut ou vide"}]}
-Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Propose entre 50 et 80 sites.`;
+Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Propose entre 40 et 60 sites.`;
     try {
       const r = await appelerIA(reglages, systeme, 'Propose la liste.', 6000);
       proposees = (r.sites || []).filter(s => s && s.nom && (s.url || s.rss));
@@ -102,7 +114,7 @@ Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Pro
         nom: s.nom, url: flux.url, site: s.url || '', langue, fiabilite, officiel: Boolean(s.officiel),
         rubrique: rubriques.some(r => r.id === s.rubrique) ? s.rubrique : null, actif: true,
         qualite: Math.round(qualite * 100) / 100, partHighTech: Math.round(highTech * 100) / 100, parSemaine,
-        titres: flux.items.slice(0, 15).map(a => a.titre)
+        titres: flux.items.slice(0, 15).map(a => a.titre), socle: socle.some(x => x.actif !== false && normaliser(x.nom).trim() === normaliser(s.nom).trim())
       };
       const raison = parSemaine < (regles.publicationsMinParSemaine ?? 3) ? 'publie trop peu'
         : !avecIA && highTech < (regles.partHighTechMin ?? 0.35) ? `trop peu d'articles high-tech (${Math.round(highTech * 100)} %)`
@@ -115,12 +127,12 @@ Identifiants de rubrique possibles : ${rubriques.map(r => r.id).join(', ')}. Pro
   // 2 bis. Audit par l'IA (par lots de 5 sites) : respect de la ligne editoriale et serieux de la source
   if (iaDisponible(reglages)) {
     const systeme = `Tu es le rédacteur en chef de Radar Futur et tu fais l'audit mensuel de ses sources.
-${THEME}
+${GUIDE_SOURCES}
 Pour chaque site, on te donne ses derniers titres. Note de 0 à 10 :
-- "conformite" : le site parle-t-il surtout de high-tech au sens de la ligne éditoriale ? (10 = presque tout est high-tech).
-  Ne compte PAS les bons plans, promotions et tests de produits contre le site : le robot les écarte de toute façon. Ce qui fait baisser la note, ce sont les sujets hors high-tech (people, sport, politique, science pure...).
-- "qualite" : fiabilité de l'information (10 = journalisme sérieux et vérifié ; 0 = fausses informations, rumeurs inventées, titres trompeurs).
-  La publicité sur le site, les bons plans et le contenu sponsorisé ne sont PAS un défaut : presque tous les médias se financent ainsi.
+- "conformite" : publie-t-il BEAUCOUP de high-tech ? (10 = énormément de high-tech ; 7 = beaucoup de high-tech mélangée à d'autres sujets ; moins de 5 = la high-tech y est rare).
+  Les bons plans, promotions, tests, comparatifs et guides d'achat high-tech COMPTENT comme de la high-tech.
+- "qualite" : les informations sont-elles vraies, vérifiées et les articles bien faits et intéressants ? (10 = journalisme sérieux ; 0 = fausses informations, rumeurs, titres mensongers, articles vides).
+  La publicité n'entre PAS dans cette note.
 Donne aussi une "raison" courte en français.
 Réponds en JSON : {"audit":[{"nom":"","conformite":0,"qualite":0,"raison":""}]}`;
     const minimum = regles.auditMin ?? 6;
@@ -132,7 +144,7 @@ Réponds en JSON : {"audit":[{"nom":"","conformite":0,"qualite":0,"raison":""}]}
           const s = lot.find(x => normaliser(x.nom).trim() === normaliser(String(a.nom)).trim());
           if (!s) continue;
           s.audit = { conformite: Number(a.conformite), qualite: Number(a.qualite), raison: String(a.raison || '').slice(0, 200) };
-          if (!(s.audit.conformite >= minimum && s.audit.qualite >= minimum)) s.refuseIA = true;
+                    if (!(s.audit.conformite >= minimum && s.audit.qualite >= minimum)) s.refuseIA = true;
         }
       } catch (e) { console.log(`Audit IA impossible pour un lot : ${e.message}`); }
     }
@@ -140,16 +152,20 @@ Réponds en JSON : {"audit":[{"nom":"","conformite":0,"qualite":0,"raison":""}]}
     gardees.splice(0, gardees.length, ...gardees.filter(x => !x.refuseIA));
     for (const s of gardees) if (s.audit) s.qualite = Math.round((0.5 * s.qualite + 0.5 * ((s.audit.conformite + s.audit.qualite) / 20)) * 100) / 100;
   }
-  for (const s of gardees) delete s.titres;
+  for (const s of gardees) { delete s.titres; delete s.socle; }
 
   gardees.sort((a, b) => b.qualite - a.qualite);
-  const final = gardees.slice(0, regles.maximumTechnique ?? 90);
+  // priorite aux sites francais : les sites etrangers restent une minorite (au plus un tiers de la liste)
+  const francais = gardees.filter(s => s.langue === 'fr'), etrangers = gardees.filter(s => s.langue !== 'fr');
+  const maxEtrangers = Math.max(6, Math.floor(francais.length / 2));
+  for (const s of etrangers.slice(maxEtrangers)) rejetees.push({ nom: s.nom, raison: 'site étranger : la priorité va aux sources françaises' });
+  const final = [...francais, ...etrangers.slice(0, maxEtrangers)].sort((a, b) => b.qualite - a.qualite).slice(0, regles.maximumTechnique ?? 90);
   if (final.length < (regles.minimumPourRemplacer ?? 10)) {
     console.log(`Seulement ${final.length} sources valides : on garde la liste précédente par sécurité.`);
     return;
   }
   await writeFile(join(RACINE, 'config/sources-auto.json'), JSON.stringify({
-    _aide: 'Liste choisie et auditee automatiquement chaque mois par robot/sources.mjs. Ne pas modifier à la main : modifiez plutôt config/sources.json (socle) ou les règles "sources" de config/reglages.json.',
+    _aide: 'Liste choisie et auditee automatiquement chaque mois par robot/sources.mjs. Seule liste lue par le robot. Les regles du choix sont dans robot/sources.mjs (GUIDE_SOURCES) et config/reglages.json.',
     majLe: new Date().toISOString(), sources: final, rejetees
   }, null, 1) + '\n');
   console.log(`Sources gardées : ${final.length}, rejetées : ${rejetees.length}`);

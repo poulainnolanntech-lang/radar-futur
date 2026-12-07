@@ -165,8 +165,13 @@ lanceurs, missions et engins), technologies émergentes (quantique, énergie, no
 Une recherche scientifique n'est acceptée que si elle débouche sur une TECHNOLOGIE (un appareil, un procédé, un logiciel, un matériau).
 REFUSE ("horsSujet": true) : astronomie et sciences de la nature sans technologie (galaxies, étoiles, Voie lactée, fossiles, animaux, climat, volcans, forêts),
 santé et médecine sans appareil ni technologie, films, séries, livres, jeux vidéo vus comme divertissement (sorties, critiques, anniversaires, bandes-annonces),
-promotions, bons plans, réductions, prix cassés, codes promo, ventes flash, guides d'achat, « meilleurs produits », comparatifs et tests de produits du commerce,
+promotions, bons plans, réductions, prix cassés, codes promo, ventes flash, guides d'achat, « meilleurs produits », comparatifs et duels « A vs B », tests de produits du commerce, tutoriels, astuces, dépannage et « comment faire », listes (« 10 apps », « top 5 »),
 people et célébrités, fortunes et milliardaires, sport, politique ou économie sans contenu technologique, faits divers, horoscope, cuisine.
+PUBLIC : des lecteurs vivant en France. Garde ce qui les concerne (produits vendus en France, services disponibles en France, grandes entreprises tech
+mondiales, lois françaises et européennes) ET les innovations marquantes du monde entier, même si elles ne sortent qu'à l'étranger
+(ex. une nouvelle voiture électrique chinoise innovante, un robot japonais inédit : on garde, c'est intéressant).
+REFUSE aussi les informations locales étrangères sans intérêt pour un lecteur français (ex. un forfait mobile américain, la promotion d'un opérateur étranger,
+une panne locale d'un service étranger, une loi d'un État américain sans portée mondiale).
 En cas de doute, refuse.`;
 
 const REGLES = `Tu es le rédacteur en chef de Radar Futur, un média francophone sur les technologies du futur.
@@ -178,6 +183,7 @@ Règles absolues :
 - Style clair et vivant, accessible à un lycéen curieux, sans exagération ni ton publicitaire.
 - "motsCles" : 2 à 4 mots-clés en anglais qui décrivent l'objet principal (pour chercher une photo).
 - "promptImage" : description en anglais d'une illustration réaliste et futuriste du sujet, sans texte ni logo ni personne réelle.
+- "produits" : UNIQUEMENT si l'article parle d'un ou deux produits commerciaux précis (smartphone, ordinateur, tablette, montre, écouteurs, processeur, carte graphique, voiture électrique, robot, casque VR, écran, console...) : leur nom exact complet, la marque, la catégorie (en français, au singulier) et la gamme (entrée de gamme, milieu de gamme, haut de gamme). Sinon une liste vide.
 - "rubrique" : une seule valeur parmi ia, robotique, informatique, electronique, automobile, automatisation, spatial, emergentes, telecom.
 - Plusieurs sources peuvent être fournies (dont des résumés trouvés en vérifiant sur Internet) : croise-les, garde ce qu'elles confirment, signale les désaccords.
 - "doute": true si les sources se contredisent, si l'annonce paraît invérifiable ou exagérée, ou si le sujet n'est pas technologique.`;
@@ -187,18 +193,18 @@ Tu écris un article COMPLET et détaillé. Titre accrocheur mais fidèle (90 ca
 "corps" : 4 à 6 paragraphes (la nouvelle, le contexte, pourquoi c'est important, la suite possible).
 "lexique" : 2 à 4 termes techniques expliqués.
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","rubrique":"","doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_MOYEN = `${REGLES}
 Tu écris un article de taille moyenne. Titre accrocheur mais fidèle (90 caractères maximum).
 "corps" : 2 ou 3 paragraphes. "lexique" : 1 ou 2 termes techniques expliqués (ou liste vide).
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","rubrique":"","doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_BREFS = `${REGLES}
 Tu reçois plusieurs petites actualités. Pour CHACUNE, écris une brève en français : un titre (80 caractères maximum),
 un résumé de 2 phrases et un court paragraphe d'explication.
-Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"promptImage":"","rubrique":"","doute":false}]}
+Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false}]}
 Pour une actualité hors sujet, renvoie seulement {"id":"...","horsSujet":true}.`;
 
 /* ---------- Choix de l'etage selon l'importance ---------- */
@@ -326,4 +332,9 @@ ${THEME}
 On te donne des articles (id, titre, résumé). Réponds en JSON : {"horsSujet": ["id", ...]} avec les identifiants des articles à REFUSER (liste vide si tous conviennent).`;
   const r = (await appeler(reglages, 'outil', systeme, JSON.stringify(articles.map(a => ({ id: a.id, titre: a.titre, resume: String(a.resume || '').slice(0, 300) }))), 600)).json;
   return Array.isArray(r?.horsSujet) ? r.horsSujet.map(String) : [];
+}
+
+// Appel generique a un etage de modeles (utilise par les tests et comparatifs)
+export async function appelerEtage(reglages, etage, systeme, utilisateur, maxTokens = 3000) {
+  return (await appeler(reglages, etage, systeme, utilisateur, maxTokens)).json;
 }

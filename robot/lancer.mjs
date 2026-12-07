@@ -17,6 +17,7 @@ import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from 
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
 import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme } from './lib/ia.mjs';
 import { corroborer } from './lib/verif.mjs';
+import { ficheProduit, comparatif, cleProduit, reperesPresse } from './lib/produits.mjs';
 import { lirePage } from './lib/page.mjs';
 import { chercherVideo } from './lib/videos.mjs';
 import { generationDisponible, genererImage, candidatsCommons, candidatsOpenverse, nettoyerImages } from './lib/images.mjs';
@@ -31,6 +32,8 @@ const FICHIER_ETAT = resolve(option('--etat', join(RACINE, 'data/etat.json')));
 const SANS_IA = args.includes('--sans-ia');
 const MAINTENANT = option('--maintenant') ? new Date(option('--maintenant')).getTime() : Date.now();
 const DEBUT = Date.now();
+const LIMITE_TOTALE = DEBUT + 22 * 60000;   // le travail GitHub est coupe a 30 min : au-dela de 22 min, on saute les etapes lentes et on enregistre
+const tempsRestant = () => Date.now() < LIMITE_TOTALE;
 
 async function lireJSON(f, defaut) {
   try { return JSON.parse(await readFile(f, 'utf8')); } catch { return defaut; }
@@ -52,15 +55,12 @@ async function telecharger(source) {
 
 async function principal() {
   const journal = [];
-  // Sources : la liste choisie automatiquement chaque semaine si elle existe, sinon le socle.
+  // Sources : UNIQUEMENT la liste choisie et auditee chaque mois par l'IA (config/sources-auto.json).
+  // config/sources.json ne sert que de point de depart, tant qu'aucun audit n'a encore ete fait.
   let { sources } = await lireJSON(FICHIER_SOURCES, { sources: [] });
   if (!option('--sources')) {
     const auto = await lireJSON(join(RACINE, 'config/sources-auto.json'), null);
-    if (auto && Array.isArray(auto.sources) && auto.sources.length >= 10) {
-      const connues = new Set(auto.sources.map(x => x.url));
-      const coupees = new Set(sources.filter(x => x.actif === false).map(x => x.url));   // une source retiree du socle reste retiree
-      sources = [...auto.sources.filter(x => !coupees.has(x.url)), ...sources.filter(x => !connues.has(x.url))]; // le socle reste toujours lu
-    }
+    if (auto && Array.isArray(auto.sources) && auto.sources.length >= 10) sources = auto.sources;
   }
   const { rubriques } = await lireJSON(join(RACINE, 'config/rubriques.json'), { rubriques: [] });
   const reglages = await lireJSON(join(RACINE, 'config/reglages.json'), {});
@@ -105,11 +105,13 @@ async function principal() {
     a.mots = motsSignificatifs(a.titre);
     nouveaux.push(a);
   }
+  const pourDossiers = [];
   for (const a of bruts) {
     a.canon = urlCanonique(a.lien);
     if (vus.has(a.canon) || vusCeTour.has(a.canon)) continue;
     vusCeTour.add(a.canon);
     if (!a.date || MAINTENANT - a.date.getTime() > ageMax || a.date.getTime() > MAINTENANT + 36e5) continue;
+    if (/(^|\s)(test|review|on a test[ée]|prise en main|essai)\b|\bvs\.?\b|comparatif|face[ -]à[ -]face|lequel choisir/i.test(a.titre)) pourDossiers.push(a);   // tests et comparatifs de la presse
     if (estHorsSujet(a, reglages)) continue;
     a.mots = motsSignificatifs(a.titre);
     nouveaux.push(a);
@@ -281,6 +283,7 @@ async function principal() {
       || (p.sources.length > (p.sourcesRedigees || 1) && MAINTENANT - Date.parse(p.date) < ageMax)))
       .slice(0, reglages.ia.reecrituresParPassage ?? 3);
     for (const p of anciens) {
+      if (!tempsRestant()) break;
       const sujet = { id: p.id, score: p.score, nbSources: p.nbSources, motsAVerifier: [],
         articles: p.sources.slice(0, 5).map(src => ({ titre: src.titre, extrait: src.extrait || '', lien: src.url, source: { nom: src.nom, langue: src.langue } })) };
       for (const a of sujet.articles.slice(0, 4)) { const page = await lirePage(a.lien); if (page) a.texteComplet = page.texte; }
@@ -306,7 +309,7 @@ async function principal() {
   }
 
   // 7 bis 2. Controle de la ligne editoriale sur les articles deja en ligne (quelques-uns a chaque passage)
-  if (avecIA) {
+  if (avecIA && tempsRestant()) {
     const aControler = publies.filter(p => !p.themeOK).slice(0, reglages.ia.controleParPassage ?? 15);
     try {
       const refuses = new Set(await controlerTheme(aControler, reglages));
@@ -326,11 +329,11 @@ async function principal() {
     try {
       const [commons, openverse] = await Promise.all([candidatsCommons(r.motsCles), candidatsOpenverse(r.motsCles)]);
       const candidats = [...commons, ...openverse.filter(o => !commons.some(c => c.url === o.url))].slice(0, 10);
-      const i = await choisirImage(article, candidats, reglages, r.motsCles, r.format !== 'breve');
+      const i = await choisirImage(article, candidats, reglages, r.motsCles, r.format !== 'breve' && tempsRestant());
       if (i >= 0) image = candidats[i];
     } catch (e) { journal.push(`Choix d'image : ${e.message}`); }
     if (image) delete image.description;
-    if (!image && generation && r.promptImage && nbGenerees < (reglages.images?.maxGenereesParPassage ?? 5)) {
+    if (!image && generation && tempsRestant() && r.promptImage && nbGenerees < (reglages.images?.maxGenereesParPassage ?? 5)) {
       try { image = await genererImage(article, r.promptImage, dossierImages, reglages); nbGenerees++; }
       catch (e) { journal.push(`Images IA : ${e.message}`); generation = false; }
     }
@@ -343,6 +346,7 @@ async function principal() {
   if (!etat.youtube || etat.youtube.jour !== jourVideo) etat.youtube = { jour: jourVideo, n: 0 };
   const ordreFormat = { complet: 0, moyen: 1, breve: 2 };
   for (const { article, r } of [...aIllustrer].sort((x, y) => (ordreFormat[x.r.format] ?? 3) - (ordreFormat[y.r.format] ?? 3))) {
+    if (!tempsRestant()) break;
     if (!process.env.YOUTUBE_API_KEY || article.videos?.length || !publies.includes(article)) continue;
     if (etat.youtube.n >= (reglages.videos?.maxParJour ?? 90) || nbVideos >= (reglages.videos?.maxParPassage ?? 4)) break;
     try {
@@ -350,6 +354,74 @@ async function principal() {
       const v = await chercherVideo(article, r.motsCles);
       if (v) { article.videos = [v]; nbVideos++; }
     } catch (e) { journal.push(`Vidéo YouTube : ${e.message}`); break; }
+  }
+
+  // 7 quinquies. Tests et comparatifs : catalogue des produits cites, fiches notees et comparatifs ecrits par l'IA
+  const catalogue = await lireJSON(join(DOSSIER, 'produits.json'), []);
+  let tests = await lireJSON(join(DOSSIER, 'tests.json'), []);
+  let comparatifs = await lireJSON(join(DOSSIER, 'comparatifs.json'), []);
+  const ajouterProduit = (p, origine, idArticle, lienPresse) => {
+    if (!p || !p.nom || String(p.nom).length < 3) return;
+    const cle = cleProduit(p.nom);
+    let e = catalogue.find(x => x.cle === cle);
+    if (!e) { e = { cle, nom: String(p.nom).slice(0, 80), marque: p.marque || '', categorie: String(p.categorie || '').toLowerCase(), gamme: String(p.gamme || '').toLowerCase(), origine, articles: [], ajouteLe: new Date(MAINTENANT).toISOString() }; catalogue.push(e); }
+    if (idArticle && !e.articles.includes(idArticle)) e.articles.push(idArticle);
+    if (lienPresse) { e.liensPresse = e.liensPresse || []; if (!e.liensPresse.some(l => l.url === lienPresse.url)) e.liensPresse.push(lienPresse); if (e.fiche && e.liensPresse.length <= 3) { e.fiche = null; e.essais = 0; e.impossible = false; } }
+    return e;
+  };
+  for (const { article, r } of aIllustrer) if (publies.includes(article)) for (const p of (Array.isArray(r.produits) ? r.produits : []).slice(0, 2)) ajouterProduit(p, 'article', article.id);
+  // tests et comparatifs publies par les medias : on recupere les produits et les paires a comparer
+  etat.pairesPresse = etat.pairesPresse || [];
+  if (avecIA && pourDossiers.length && tempsRestant()) {
+    try {
+      for (const r of await reperesPresse(pourDossiers, reglages)) {
+        const prods = r.produits.map(nom => ajouterProduit({ nom, categorie: r.categorie, gamme: r.gamme }, 'presse', null, r.lien)).filter(Boolean);
+        if (r.type === 'comparatif' && prods.length === 2) {
+          const cle = [prods[0].cle, prods[1].cle].sort().join('|');
+          const paire = etat.pairesPresse.find(x => x.cle === cle) || (etat.pairesPresse.push({ cle, a: prods[0].cle, b: prods[1].cle, liens: [] }), etat.pairesPresse.at(-1));
+          if (!paire.liens.some(l => l.url === r.lien.url)) paire.liens.push(r.lien);
+        }
+      }
+    } catch (e) { journal.push(`Tests de la presse : ${e.message}`); }
+  }
+  const jourDossier = new Date(MAINTENANT).toISOString().slice(0, 10);
+  if (!etat.dossiers || etat.dossiers.jour !== jourDossier) etat.dossiers = { jour: jourDossier, fiches: 0, comparatifs: 0 };
+  const regD = reglages.dossiers || {};
+  if (avecIA && regD.actif !== false) {
+    // une fiche par passage (les produits cites dans les articles d'abord, puis les rivaux proposes)
+    const sansFiche = catalogue.filter(p => !p.fiche && !p.impossible && (p.essais || 0) < 2)
+      .sort((x, y) => ({ presse: 0, article: 1 }[x.origine] ?? 2) - ({ presse: 0, article: 1 }[y.origine] ?? 2) || Date.parse(y.ajouteLe) - Date.parse(x.ajouteLe));
+    for (const p of sansFiche.slice(0, regD.fichesParPassage ?? 1)) {
+      if (!tempsRestant() || etat.dossiers.fiches >= (regD.fichesParJour ?? 8)) break;
+      p.essais = (p.essais || 0) + 1;
+      try {
+        const f = await ficheProduit(p, p.articles.map(id => publies.find(a => a.id === id)).filter(Boolean), reglages);
+        if (!f) { if (p.essais >= 2) p.impossible = true; continue; }
+        tests = tests.filter(t => t.id !== f.id); tests.push(f); p.fiche = f.id; etat.dossiers.fiches++;
+        for (const nomRival of f.rivaux) ajouterProduit({ nom: nomRival, marque: '', categorie: p.categorie, gamme: p.gamme }, 'rival');
+        journal.push(`Test écrit : ${f.produit} (${f.noteGlobale}/10)`);
+      } catch (e) { journal.push(`Test de ${p.nom} : ${e.message}`); }
+    }
+    // un comparatif par passage : deux produits de la meme categorie et de la meme gamme
+    if (tempsRestant() && etat.dossiers.comparatifs < (regD.comparatifsParJour ?? 4)) {
+      const faits = new Set(comparatifs.map(c => [c.a, c.b].sort().join('|')));
+      const recents = [...tests].sort((x, y) => Date.parse(y.date) - Date.parse(x.date));
+      const memeFamille = (a, b) => b.id !== a.id && cleProduit(b.categorie) === cleProduit(a.categorie) && (!a.gamme || !b.gamme || cleProduit(a.gamme) === cleProduit(b.gamme)) && !faits.has([a.id, b.id].sort().join('|'));
+      const rivaux = (a, b) => a.rivaux.some(n => cleProduit(n) === cleProduit(b.produit)) || b.rivaux.some(n => cleProduit(n) === cleProduit(a.produit));
+      let paire = null, liens = [];
+      for (const pp of etat.pairesPresse) {
+        const a = tests.find(t => cleProduit(t.produit) === pp.a), b = tests.find(t => cleProduit(t.produit) === pp.b);
+        if (a && b && !faits.has([a.id, b.id].sort().join('|'))) { paire = [a, b]; liens = pp.liens; break; }
+      }
+      if (!paire) for (const a of recents) { const b = recents.find(b => memeFamille(a, b) && rivaux(a, b)); if (b) { paire = [a, b]; break; } }
+      if (!paire) for (const a of recents) { const b = recents.find(b => memeFamille(a, b)); if (b) { paire = [a, b]; break; } }
+      if (paire) {
+        try {
+          const c = await comparatif(paire[0], paire[1], reglages, liens);
+          if (c) { comparatifs.push(c); etat.dossiers.comparatifs++; journal.push(`Comparatif écrit : ${c.produitA} / ${c.produitB}`); }
+        } catch (e) { journal.push(`Comparatif : ${e.message}`); }
+      }
+    }
   }
 
   // 8. Memoire du robot : on retient les adresses vues pendant 30 jours
@@ -372,6 +444,9 @@ async function principal() {
 
   await nettoyerImages(dossierImages, new Set([...garder, ...attente].map(a => a.id)));
   await ecrireJSON(join(DOSSIER, 'articles.json'), garder);
+  await ecrireJSON(join(DOSSIER, 'produits.json'), catalogue.slice(-600));
+  await ecrireJSON(join(DOSSIER, 'tests.json'), tests.slice(-400));
+  await ecrireJSON(join(DOSSIER, 'comparatifs.json'), comparatifs.slice(-300));
   await ecrireJSON(join(DOSSIER, 'en-attente.json'), attente);
   await ecrireJSON(join(DOSSIER, 'rubriques.json'), rubriques.map(({ id, nom, court }) => ({ id, nom, court })));
   await ecrireJSON(join(DOSSIER, 'meta.json'), {
@@ -386,7 +461,7 @@ async function principal() {
     imagesGenerees: nbGenerees,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, pairesPresse: (etat.pairesPresse || []).slice(-200) });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);
