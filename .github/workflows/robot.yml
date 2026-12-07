@@ -64,6 +64,11 @@ jobs:
             echo "publier=oui" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Ajouter les voix des articles
+        if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
+        run: |
+          mkdir -p site/audio
+          if git fetch --depth=1 origin audio 2>/dev/null; then git archive FETCH_HEAD | tar -x -C site/audio; fi
       - uses: actions/configure-pages@v5
         if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
       - uses: actions/upload-pages-artifact@v3
@@ -73,6 +78,11 @@ jobs:
       - id: deploiement
         if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
         uses: actions/deploy-pages@v4
+      - name: Lancer la voix des nouveaux articles
+        if: github.event_name != 'push' && steps.enregistrer.outputs.publier == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run voix.yml --ref main || echo "Voix pas encore installee"
 
   # Relais : GitHub declenche mal les passages programmes sur certains depots.
   # Apres chaque passage, on attend 4 minutes puis on relance le robot (environ toutes les 5 a 8 minutes),
