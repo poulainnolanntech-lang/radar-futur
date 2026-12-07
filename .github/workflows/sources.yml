@@ -1,9 +1,9 @@
-# Choix automatique des meilleures sources d'actualite high-tech, une fois par semaine (lundi, 3 h 37 UTC).
+# Choix et audit par l'IA des sources d'actualite high-tech, une fois par mois (le 1er, 3 h 37 UTC).
 name: Choix des sources
 
 on:
   schedule:
-    - cron: "37 3 * * 1"
+    - cron: "37 3 1 * *"
   workflow_dispatch:
 
 permissions:
