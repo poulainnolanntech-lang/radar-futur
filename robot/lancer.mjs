@@ -396,7 +396,7 @@ async function principal() {
       p.essais = (p.essais || 0) + 1;
       try {
         const f = await ficheProduit(p, p.articles.map(id => publies.find(a => a.id === id)).filter(Boolean), reglages);
-        if (!f) { if (p.essais >= 2) p.impossible = true; continue; }
+        if (!f || f.insuffisant) { journal.push(`Test de ${p.nom} : pas assez d'informations (${f?.diag || '?'})`); if (p.essais >= 2) p.impossible = true; continue; }
         tests = tests.filter(t => t.id !== f.id); tests.push(f); p.fiche = f.id; etat.dossiers.fiches++;
         for (const nomRival of f.rivaux) ajouterProduit({ nom: nomRival, marque: '', categorie: p.categorie, gamme: p.gamme }, 'rival');
         journal.push(`Test écrit : ${f.produit} (${f.noteGlobale}/10)`);

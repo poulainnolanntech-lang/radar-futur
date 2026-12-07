@@ -100,7 +100,8 @@ export async function ficheProduit(produit, articlesSite, reglages) {
     articlesDuSite: articlesSite.slice(0, 3).map(a => ({ titre: a.titre, resume: a.resume, corps: (a.corps || []).join(' ').slice(0, 1500) })),
     testsDeLaPresse: testsPresse, presse: avis, ficheTechnique: wiki ? wiki.texte.slice(0, 3500) : null
   };
-  if (testsPresse.length * 2 + avis.length + (wiki ? 2 : 0) + articlesSite.length < 3) return null;
+  const diag = `presse ${avis.length}, tests complets ${testsPresse.length}, Wikipédia ${wiki ? 'oui' : 'non'}, articles ${articlesSite.length}`;
+  if (testsPresse.length * 2 + avis.length + (wiki ? 2 : 0) + articlesSite.length < 3) return { insuffisant: true, diag };
   const systeme = `${REGLES}
 Rédige la fiche notée du produit. Critères adaptés à sa catégorie (ex. smartphone : design, écran, performances, photo, autonomie, rapport qualité-prix ; voiture électrique : autonomie, recharge, confort, technologies, prix).
 Les notes vont de 0 à 10 (une décimale). La note globale résume les critères et tient compte des notes de la presse.
@@ -109,7 +110,7 @@ Les notes vont de 0 à 10 (une décimale). La note globale résume les critères
 "rivaux" : 1 ou 2 produits concurrents directs, de la même catégorie et de la même gamme, sortis récemment (noms exacts complets).
 Réponds en JSON : {"titre":"","resume":"2 ou 3 phrases","noteGlobale":0,"criteres":[{"nom":"","note":0,"commentaire":""}],"pointsForts":[""],"pointsFaibles":[""],"caracteristiques":[{"nom":"","valeur":""}],"prixIndicatif":"","pourQui":"","verdict":"","notesPresse":[{"media":"","note":""}],"rivaux":[""]}`;
   const r = await appelerEtage(reglages, 'fort', systeme, JSON.stringify(contexte), 3500);
-  if (!r || r.insuffisant || !Number.isFinite(Number(r.noteGlobale))) return null;
+  if (!r || r.insuffisant || !Number.isFinite(Number(r.noteGlobale))) return { insuffisant: true, diag: diag + ' (jugé insuffisant par l’IA)' };
   const notesPresse = (r.notesPresse || []).filter(n => n && n.media && n.note && noteSur10(n.note) !== null).slice(0, 8);
   const moyenne = notesPresse.length ? Math.round(notesPresse.reduce((t, n) => t + noteSur10(n.note), 0) / notesPresse.length * 10) / 10 : null;
   const sources = [
