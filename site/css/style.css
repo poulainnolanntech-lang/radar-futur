@@ -763,3 +763,19 @@ body.hors-ligne::after { content: "Hors connexion · articles enregistrés"; pos
 .radar-agrandir.lentille, .puces .loupe.lentille { position: absolute; }
 @media (max-width: 720px) { .barre-app.lentille { position: fixed; } }
 @media (hover: none) { .orbe .etiquette-orbe { display: none; } }
+
+/* ================= Logo anime (en-tete et pied de page) ================= */
+.logo-boite { position: relative; display: grid; width: 36px; height: 36px; border-radius: 10px; overflow: hidden; flex-shrink: 0;
+  box-shadow: 0 0 0 .5px rgba(255, 255, 255, .4), 0 4px 16px -4px rgba(139, 92, 255, .9); animation: logo-lueur 4s ease-in-out infinite; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.logo-boite .logo-img { width: 100%; height: 100%; border-radius: 0; box-shadow: none; scale: 1.08; }
+.logo-boite::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .75) 50%, transparent 60%); translate: -100% 0; animation: reflet-passe 5s 1.5s ease-in-out infinite; }
+.logo:hover .logo-boite { transform: rotate(-8deg) scale(1.12); }
+@keyframes reflet-passe { 0%, 60% { translate: -100% 0; } 85%, 100% { translate: 100% 0; } }
+@keyframes logo-lueur { 50% { box-shadow: 0 0 0 .5px rgba(255, 255, 255, .55), 0 4px 22px -2px rgba(255, 79, 216, .85); } }
+.pied-marque { display: flex; align-items: center; gap: 18px; }
+.logo-3d { position: relative; display: block; width: 96px; height: 96px; flex-shrink: 0; perspective: 600px; --rx: 0deg; --ry: 0deg; --lx: 30%; }
+.logo-3d img { width: 100%; height: 100%; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); filter: drop-shadow(0 14px 24px rgba(139, 92, 255, .55)); animation: flotte-logo 6s ease-in-out infinite; }
+.logo-3d::after { content: ""; position: absolute; inset: 6%; border-radius: 22%; pointer-events: none; background: radial-gradient(60% 50% at var(--lx) 20%, rgba(255, 255, 255, .45), transparent 60%); mix-blend-mode: overlay; }
+@keyframes flotte-logo { 50% { translate: 0 -6px; } }
+@media (max-width: 720px) { .pied-marque { flex-direction: column; align-items: flex-start; } .logo-3d { width: 72px; height: 72px; } }
+@media (prefers-reduced-motion: reduce) { .logo-boite, .logo-boite::after, .logo-3d img { animation: none; } }

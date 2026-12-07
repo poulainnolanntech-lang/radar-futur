@@ -991,6 +991,15 @@
     try { const r = await fetch(`data/${f}?v=${Date.now() / 6e4 | 0}`); return r.ok ? await r.json() : defaut; } catch { return defaut; }
   }
 
+  /* ---------- Logo en relief : il s'incline vers la souris ou le doigt, un reflet le traverse ---------- */
+  const logo3d = $('#logo-3d');
+  if (logo3d && !mouvementReduit) {
+    const incliner = e => { const r = logo3d.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      logo3d.style.setProperty('--rx', `${(-y * 22).toFixed(1)}deg`); logo3d.style.setProperty('--ry', `${(x * 22).toFixed(1)}deg`); logo3d.style.setProperty('--lx', `${((x + .5) * 100).toFixed(0)}%`); };
+    logo3d.addEventListener('pointermove', incliner);
+    logo3d.addEventListener('pointerleave', () => { logo3d.style.setProperty('--rx', '0deg'); logo3d.style.setProperty('--ry', '0deg'); });
+  }
+
   /* ---------- Ecran de demarrage anime ---------- */
   const debutDemarrage = performance.now();
   function finirDemarrage() {

@@ -1,8 +1,8 @@
 // Radar Futur : programme hors ligne de l'application.
 // Pages et styles : on sert la version en memoire puis on la met a jour en fond.
 // Donnees (articles, tests...) : le reseau d'abord, la memoire si pas de connexion.
-const VERSION = 'rf-2026-12-07-b';
-const COQUILLE = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/config.js', 'favicon.svg', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-grande.webp', 'mentions-legales.html'];
+const VERSION = 'rf-2026-12-07-d';
+const COQUILLE = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/config.js', 'favicon.svg', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-grande.webp', 'images-site/logo-site.webp', 'mentions-legales.html'];
 const DONNEES = ['data/articles.json', 'data/rubriques.json', 'data/tests.json', 'data/comparatifs.json', 'data/meta.json'];
 
 self.addEventListener('install', e => {
