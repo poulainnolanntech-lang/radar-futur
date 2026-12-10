@@ -905,5 +905,227 @@
    "Formulation forte à vérifier (historic) avec une seule source"
   ],
   "recuLe": "2026-12-09T15:11:30.198Z"
+ },
+ {
+  "id": "358f128c6d",
+  "titre": "Record absolu : Microsoft corrige 6 485 failles en 2026 grâce à l'IA",
+  "titreOriginal": "Patch Tuesday : Microsoft a corrigé 6 485 CVE en 2026, un record",
+  "chapo": "L'intelligence artificielle accélère la détection des vulnérabilités, propulsant le nombre de correctifs Microsoft à un niveau inédit.",
+  "resume": "Microsoft a corrigé 6 485 CVE en 2026, soit une hausse de 474 % par rapport à 2025, un record attribué à l'usage de l'IA par les chercheurs. Tenable prévoit entre 12 000 et 15 000 correctifs pour 2027 si cette tendance se maintient.",
+  "corps": [
+   "Selon le bilan publié le 9 décembre 2026 par Tenable, spécialiste de la gestion des risques cyber, Microsoft a atteint un sommet historique en corrigeant 6 485 vulnérabilités (CVE) sur l'année. Ce chiffre dépasse largement le précédent record de 1 261 CVE établi en 2020 et marque une progression de 474 % par rapport aux 1 130 correctifs de 2025. Les mois d'octobre et de décembre 2026 ont chacun dépassé le total annuel de l'année précédente, avec respectivement 1 410 et 1 323 correctifs.",
+   "Satnam Narang, ingénieur de recherche senior chez Tenable, identifie l'intelligence artificielle comme le moteur principal de cette explosion. Les modèles d'IA, qu'ils soient de pointe ou à poids ouverts, permettent désormais aux chercheurs de sécurité d'identifier les failles beaucoup plus rapidement. Cette accélération touche également d'autres éditeurs majeurs comme Oracle, qui a lui-même invoqué le rôle des IA dans sa nouvelle stratégie de distribution mensuelle de correctifs. Si le rythme actuel de 1 269 CVE par mois se poursuit, Tenable estime que Microsoft pourrait corriger entre 12 000 et 15 000 vulnérabilités en 2027.",
+   "Cependant, cette frénésie de correctifs ne signifie pas que chaque entreprise est exposée à toutes ces failles. Narang souligne que le nombre de vulnérabilités réellement critiques pour la majorité des organisations reste limité. Parmi les alertes récentes, la CVE-2026-145693 sur Exchange Server, exploitée en zero-day, ne dispose pas encore de correctif définitif, seulement d'une mesure d'atténuation. De même, la CVE-2026-139934 sur Azure API Management, bien que corrigée dans le cloud, nécessite le renouvellement des identifiants et secrets par les utilisateurs pour sécuriser leurs environnements."
+  ],
+  "lexique": [
+   {
+    "terme": "CVE",
+    "definition": "Common Vulnerabilities and Exposures : identifiant unique attribué à une vulnérabilité de sécurité connue dans un logiciel ou un matériel."
+   },
+   {
+    "terme": "Zero-day",
+    "definition": "Faille de sécurité exploitée par des attaquants avant que le développeur n'ait eu le temps de publier un correctif officiel."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les modèles d'IA analysent le code source et les architectures logicielles à une vitesse supérieure aux méthodes manuelles traditionnelles, permettant de détecter des patterns de vulnérabilités complexes en un temps record.",
+   "applications": "Cybersécurité, gestion des risques IT, maintenance logicielle, protection des infrastructures cloud et on-premise."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-10T05:51:38.774Z",
+  "dateOriginale": "2026-12-09T13:26:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cybersecurite-1371/patch-tuesday-microsoft-a-corrige-6-485-cve-en-2026-un-230996",
+    "titre": "Patch Tuesday : Microsoft a corrigé 6 485 CVE en 2026, un record",
+    "date": "2026-12-09T13:26:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-10T05:51:38.774Z"
+ },
+ {
+  "id": "8b65a92a7a",
+  "titre": "Brevet Audi : une suspension active qui fait sauter la voiture par-dessus les obstacles",
+  "titreOriginal": "Audi dévoile une suspension révolutionnaire capable de faire sauter la voiture pour éviter un obstacle en plein virage",
+  "chapo": "Audi a déposé un brevet décrivant un système capable de projeter la voiture en l'air pour franchir un nid-de-poule ou une tranchée, même en plein virage, grâce à une séquence de décollage précise.",
+  "resume": "Ce système utilise des actuateurs à chaque roue et une caméra time-of-flight pour calculer la trajectoire de saut. L'objectif est d'éviter les chocs violents et les pertes de contrôle lors du franchissement d'obstacles imprévus.",
+  "corps": [
+   "Début décembre 2026, Audi a déposé un brevet décrivant une suspension active capable de faire bondir la voiture par-dessus un obstacle, comme un nid-de-poule profond ou une tranchée. Le système repose sur des actuateurs situés à chaque roue qui arrachent la caisse du sol selon une séquence millimétrée. Une caméra frontale de type time-of-flight mesure en continu la hauteur et la longueur de l'obstacle jusqu'à cent fois par seconde, tandis que le système intègre la vitesse, le poids à chaque roue et le rayon de courbe pour calculer l'impulsion nécessaire.",
+   "Le défi principal est de maintenir la trajectoire en virage. Si la voiture est simplement lancée vers le haut, elle continuerait en ligne droite et sortirait de la route. Pour éviter cela, le brevet décrit un décollage asymétrique : les roues extérieures se lèvent d'abord, suivies de la roue avant intérieure, puis de la roue arrière intérieure. Tant qu'une partie des pneus reste au sol, la voiture continue de tourner. Une légère décélération de la roue arrière intérieure avant le saut aide à orienter le véhicule. Après le franchissement, la suspension active, les freins et la direction corrigent la trajectoire pour remettre la voiture dans le virage et la stabiliser.",
+   "Cette innovation vise à améliorer la sécurité routière en évitant les chocs violents qui peuvent endommager le véhicule ou provoquer une perte de contrôle. Bien que le concept paraisse spectaculaire, il s'appuie sur des technologies existantes comme les suspensions actives et la perception par caméra, mais les applique de manière inédite pour le franchissement dynamique d'obstacles."
+  ],
+  "lexique": [
+   {
+    "terme": "Time-of-flight",
+    "definition": "Technologie de mesure de distance qui calcule la distance d'un objet en mesurant le temps que met une impulsion lumineuse (souvent infrarouge) pour rebondir sur l'objet et revenir au capteur."
+   },
+   {
+    "terme": "Actuateur",
+    "definition": "Dispositif mécanique ou électromécanique qui convertit une énergie (électrique, hydraulique) en mouvement physique, ici utilisé pour contrôler la position de la suspension."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système utilise des actuateurs à chaque roue pour propulser la voiture. Une caméra time-of-flight détecte l'obstacle, et un calculateur détermine la séquence de décollage (roues extérieures d'abord) pour maintenir la trajectoire en virage. La suspension comprime brièvement avant de relâcher l'énergie pour le saut, puis corrige la trajectoire à l'atterrissage.",
+   "applications": "Sécurité routière active, franchissement d'obstacles imprévus (nids-de-poule, tranchées) sans perte de contrôle, amélioration du confort et de la protection des occupants lors de chocs évitables."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-10T05:51:38.774Z",
+  "dateOriginale": "2026-12-09T13:45:57.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/insolite/audi-devoile-une-suspension-revolutionnaire-capable-de-faire-sauter-la-voiture-pour-eviter-un-obstacle-en-plein-virage-1480531.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Audi dévoile une suspension révolutionnaire capable de faire sauter la voiture pour éviter un obstacle en plein virage",
+    "date": "2026-12-09T13:45:57.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (revolutionnaire) avec une seule source"
+  ],
+  "recuLe": "2026-12-10T05:51:38.774Z"
+ },
+ {
+  "id": "a7ffff5168",
+  "titre": "Monorim BT07 : la trottinette électrique qui promet 257 km/h, mais à quel prix ?",
+  "titreOriginal": "Un fabricant chinois annonce une trottinette électrique capable d'atteindre 257 km/h, mais les chiffres interrogent",
+  "chapo": "Le fabricant chinois Monorim dévoile la BT07, une hyper‑trottinette aux performances spectaculaires, mais les chiffres de vitesse et d’autonomie divergent largement entre les sources.",
+  "resume": "Monorim annonce une trottinette électrique capable d’atteindre 257 km/h grâce à ses deux moteurs de 6 000 W, mais les données réelles semblent bien plus modestes. Le modèle, en précommande à 2 800 €, suscite le débat sur la faisabilité de ces performances dans le cadre légal français.",
+  "corps": [
+   "La Monorim BT07, présentée début décembre 2026, se veut la trottinette la plus rapide du marché avec une puissance totale de 12 kW et une batterie de 72 V × 50 Ah. Le constructeur met en avant une vitesse maximale affichée à 257 km/h, une autonomie annoncée jusqu’à 160 km et une capacité de grimper des pentes de 35°. Le châssis pliable, les freins hydrauliques et la suspension à double bras renforcent son image d’hyper‑trottinette destinée aux passionnés et aux livraisons ultra‑rapides.",
+   "Cependant, les chiffres varient fortement selon les supports : la page officielle cite 135 km/h, certaines vidéos parlent de 120 km/h, et les retours d’utilisateurs agrégés par ScooterRank indiquent une vitesse moyenne de 111,5 km/h, soit 70 % du record affiché. L’autonomie oscille entre 120 km (site de commande) et 160 km (contenus TikTok). Ces incohérences, combinées aux limites légales françaises (25 km/h pour les EDPM), soulèvent des doutes sur la commercialisation réelle de ces performances."
+  ],
+  "lexique": [
+   {
+    "terme": "EDPM",
+    "definition": "Engins de déplacement personnel motorisés, catégorie légale incluant les trottinettes électriques, limitées à 25 km/h en France."
+   },
+   {
+    "terme": "kW",
+    "definition": "Kilowatt, unité de puissance électrique. 1 kW = 1 000 W."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La BT07 utilise deux moteurs électriques de 6 000 W chacun, alimentés par une batterie de 72 V et 50 Ah. La puissance délivrée aux roues permet une accélération rapide, tandis que le système de freinage hydraulique assure un arrêt sécurisé même à haute vitesse.",
+   "applications": "Destinée aux amateurs de micro‑mobilité extrême, la BT07 pourrait servir aux livraisons urbaines ultra‑rapides ou aux courses de vitesse sur circuits fermés, mais son usage en ville reste limité par la législation française."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-10T05:51:38.774Z",
+  "dateOriginale": "2026-12-09T11:45:31.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/insolite/un-fabricant-chinois-annonce-une-trottinette-electrique-capable-datteindre-257-km-h-mais-les-chiffres-interrogent-1480529.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Un fabricant chinois annonce une trottinette électrique capable d'atteindre 257 km/h, mais les chiffres interrogent",
+    "date": "2026-12-09T11:45:31.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : Les sources fournissent des vitesses et autonomies très différentes (257 km/h vs 120 km/h, 160 km vs 120 km d’autonomie) et aucune donnée officielle de test ne confirme les performances annoncées."
+  ],
+  "recuLe": "2026-12-10T05:51:38.774Z"
+ },
+ {
+  "id": "d19a84c052",
+  "titre": "Eve Energy promet une batterie rechargée en 36 secondes, un défi technique colossal",
+  "titreOriginal": "36 secondes pour recharger sa voiture électrique : un fabricant chinois annonce l’impossible et c’est sûrement vrai",
+  "chapo": "Le fabricant chinois Eve Energy annonce une batterie de course capable d'absorber 100C, permettant une recharge complète en moins d'une minute. Une performance qui repose sur des électrodes ultra-fines et soulève de sérieuses questions sur la gestion thermique.",
+  "resume": "Eve Energy présente une batterie de course revendiquant une vitesse de charge de 100C, soit 36 secondes pour une recharge complète. Cette technologie, destinée potentiellement à la Formule 1, utilise des électrodes 60 % plus fines pour réduire la résistance interne et la chaleur générée.",
+  "corps": [
+   "Le fabricant chinois de batteries Eve Energy a dévoilé sur son compte WeChat une nouvelle cellule de course surnommée « la batterie qui ne devrait pas exister ». L'accumulateur revendique une capacité d'absorption de puissance supérieure à 100C, ce qui théoriquement permettrait de recharger une batterie de 75 kWh en seulement 36 secondes. Pour atteindre cet objectif, l'entreprise mise sur des électrodes 60 % plus fines que les standards actuels, ce qui raccourcit le trajet des ions lithium, ainsi que sur un électrolyte propriétaire « ultrarapide » et un système de connexion multi-languettes pour mieux répartir la chaleur.",
+   "Ces performances imposent des contraintes physiques extrêmes. Transposée à une batterie automobile standard de 75 kWh, une charge à 100C exigerait une puissance de 7,5 MW à la borne, soit cinq fois plus que le système Flash Charging de BYD (1,5 MW) et vingt fois plus qu'une borne d'autoroute classique (350 kW). Sur une architecture 800 volts, cela obligerait à faire circuler 9 375 ampères dans le câble. La gestion thermique devient le principal défi : même avec un rendement de 95 %, la recharge générerait environ 375 kW de chaleur à évacuer instantanément, une quantité comparable à celle produite par plus de 200 radiateurs électriques fonctionnant à pleine puissance simultanément à l'intérieur même de la batterie."
+  ],
+  "lexique": [
+   {
+    "terme": "Taux C (C-rate)",
+    "definition": "Unité mesurant la vitesse de charge ou de décharge d'une batterie par rapport à sa capacité nominale. Un taux de 1C signifie que la batterie se charge ou se décharge complètement en une heure ; 100C signifie qu'elle le fait en 36 secondes."
+   },
+   {
+    "terme": "Électrolyte",
+    "definition": "Substance (liquide, gel ou solide) présente dans la batterie qui permet le transport des ions entre l'anode et la cathode. Sa composition chimique influence directement la vitesse de réaction et la stabilité thermique."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La batterie utilise des électrodes 60 % plus fines pour réduire la distance parcourue par les ions lithium, couplées à un électrolyte optimisé et plusieurs languettes de connexion par cellule pour dissiper la chaleur et supporter des courants extrêmement élevés.",
+   "applications": "Cette technologie est principalement destinée aux sports mécaniques de haute performance, comme la Formule 1, où des recharges ultra-rapides entre les courses ou les essais sont nécessaires. À long terme, les progrès en gestion thermique pourraient bénéficier aux véhicules de série, bien que les contraintes de puissance restent très éloignées de l'infrastructure actuelle."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-10T05:51:38.774Z",
+  "dateOriginale": "2026-12-09T13:27:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/vroom/2396475-36-secondes-pour-recharger-sa-voiture-electrique-un-fabricant-chinois-annonce-limpossible-et-cest-surement-vrai.html",
+    "titre": "36 secondes pour recharger sa voiture électrique : un fabricant chinois annonce l’impossible et c’est sûrement vrai",
+    "date": "2026-12-09T13:27:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : L'annonce provient uniquement du compte WeChat du fabricant sans validation indépendante, courbe de charge publiée ni confirmation par les écuries clientes (comme Mercedes). Les contraintes thermiques et électriques semblent physiquement très difficiles, voire impossibles, à réaliser avec l'infrastructure actuelle, ce qui rend la fiabilité des chiffres annoncés incertaine."
+  ],
+  "recuLe": "2026-12-10T05:51:38.774Z"
  }
 ]
