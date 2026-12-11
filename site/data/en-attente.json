@@ -1182,5 +1182,170 @@
    "Formulation forte à vérifier (record) avec une seule source"
   ],
   "recuLe": "2026-12-10T22:27:53.666Z"
+ },
+ {
+  "id": "32e14533ac",
+  "titre": "Salesforce dote ses agents IA d'une mémoire et d'une identité propres",
+  "titreOriginal": "How Salesforce connects trusted context to trusted execution",
+  "chapo": "Pour sécuriser l'usage de l'IA dans les entreprises, Salesforce lance Agent Memory et Agent Identity, permettant aux agents de retenir des données fiables et d'agir dans des limites strictes.",
+  "resume": "Salesforce introduit deux nouvelles fonctionnalités pour ses agents IA : une mémoire basée sur des données d'entreprise vérifiées et une identité distincte des employés. Ces outils visent à garantir que les agents agissent de manière responsable et dans le cadre de permissions précises.",
+  "corps": [
+   "Salesforce cherche à résoudre le problème de la fragmentation des données dans les environnements d'entreprise en lançant Agent Memory et Agent Identity. Agent Memory s'appuie sur la plateforme Data 360 pour combiner les données métier avec les préférences et faits appris lors des conversations. Contrairement à une simple base de données, ce système applique des contrôles d'accès et identifie les sources des informations. Selon les recherches de Salesforce, une politique de mémoire mise à jour permet de rappeler 1,8 fois plus de faits déclarés et 2,2 fois plus de faits ayant évolué dans le temps, améliorant ainsi la cohérence des décisions prises par les agents.",
+   "L'autre innovation majeure est Agent Identity, qui attribue aux agents une identité numérique distincte des comptes des employés. Grâce à la fonctionnalité Scoped Access, les administrateurs peuvent définir précisément ce que chaque agent peut consulter et modifier, au niveau des objets et des champs, sans jamais dépasser les permissions de l'employé qu'il représente. Chaque action est traçable et rattachée à l'agent et à l'employé responsable. De plus, il est possible de désactiver un agent spécifique sans impacter l'accès des employés humains, offrant ainsi un contrôle granulaire sur l'automatisation des processus métier."
+  ],
+  "lexique": [
+   {
+    "terme": "Scoped Access",
+    "definition": "Mécanisme de sécurité qui restreint l'accès d'un agent IA à des données et actions spécifiques, alignées sur les permissions de l'employé humain qu'il assiste."
+   },
+   {
+    "terme": "Data 360",
+    "definition": "Plateforme de données d'entreprise de Salesforce qui centralise les informations et applique des règles de gouvernance et de sécurité avant de les transmettre aux agents IA."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Agent Memory utilise Data 360 pour filtrer et sécuriser les données contextuelles, tandis qu'Agent Identity crée des jetons d'accès distincts avec des permissions limitées (Scoped Access) pour chaque agent, permettant un audit complet des actions.",
+   "applications": "Automatisation des processus métier, service client avec historique client fiable, gestion des données d'entreprise et conformité des actions automatisées."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-11T11:49:07.099Z",
+  "dateOriginale": "2026-12-10T20:04:16.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4259325/how-salesforce-connects-trusted-context-to-trusted-execution.html",
+    "titre": "How Salesforce connects trusted context to trusted execution",
+    "date": "2026-12-10T20:04:16.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-11T11:49:07.099Z"
+ },
+ {
+  "id": "276bf75e48",
+  "titre": "L'IA va automatiser le poste le plus cher de l'entreprise",
+  "titreOriginal": "The most expensive job in enterprise AI is about to be automated",
+  "chapo": "Gartner prédit que 70 % des projets d'agents IA basés sur des ingénieurs déployés par les fournisseurs échoueront d'ici 2028. L'automatisation de la collecte de contexte pourrait changer la donne.",
+  "resume": "Le modèle des ingénieurs déployés par les fournisseurs (FDE) est coûteux et lent pour mettre en place des agents IA en entreprise. De nouvelles approches visent à automatiser la phase de découverte des données et des règles métier, réduisant ainsi les délais et les coûts.",
+  "corps": [
+   "Selon Gartner, 70 % des entreprises abandonneront les agents IA construits via des ingénieurs déployés par les fournisseurs (FDE) d'ici 2028. Ce modèle, où des ingénieurs seniors sont intégrés dans l'entreprise pendant trois à six mois pour cartographier les données et les règles métier, est jugé trop coûteux (souvent à six chiffres) et peu durable, car les connaissances acquises partent souvent avec les ingénieurs à la fin du contrat.",
+   "L'innovation réside dans l'automatisation de la phase de découverte, qui représente environ 90 % du temps de travail. Alors que la création du code ou des modèles sémantiques ne prend que quelques jours grâce aux agents de codage, la collecte manuelle du contexte (ontologies, graphes de connaissances) reste le goulot d'étranglement. Automatiser cette étape permettrait de réduire drastiquement les délais tout en gardant les experts humains pour valider la signification des données, conformément au cadre AIR Layers de Gartner."
+  ],
+  "lexique": [
+   {
+    "terme": "Ingénieur déployé par le fournisseur (FDE)",
+    "definition": "Un ingénieur envoyé par le fournisseur de technologie pour travailler au sein de l'entreprise cliente afin de configurer et adapter la solution à ses besoins spécifiques."
+   },
+   {
+    "terme": "Graphes de connaissances",
+    "definition": "Des structures de données qui représentent des entités et leurs relations, permettant aux systèmes d'IA de comprendre le contexte et les liens entre les informations."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les systèmes automatisent la cartographie des données, la création d'ontologies et la documentation des règles métier, réduisant la dépendance aux ingénieurs humains pour la phase initiale de découverte.",
+   "applications": "Déploiement d'agents IA en entreprise, gestion des données, intégration des systèmes d'information."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-11T11:49:07.099Z",
+  "dateOriginale": "2026-12-10T09:05:18.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4258884/the-most-expensive-job-in-enterprise-ai-is-about-to-be-automated.html",
+    "titre": "The most expensive job in enterprise AI is about to be automated",
+    "date": "2026-12-10T09:05:18.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-11T11:49:07.099Z"
+ },
+ {
+  "id": "e733611ef1",
+  "titre": "Mercedes-AMG CLE 646 : record de catégorie sur le Nürburgring",
+  "titreOriginal": "La Mercedes-AMG CLE 646 Spezialanfertigung bat un nouveau record",
+  "chapo": "Avec 646 chevaux et un V8 biturbo modifié, ce coupé ultra exclusif établit une nouvelle référence sur la Nordschleife.",
+  "resume": "La Mercedes-AMG CLE 646 Spezialanfertigung a battu le record de temps au tour dans sa catégorie sur le circuit du Nürburgring. Ce modèle de série limitée à 30 exemplaires combine une motorisation V8 puissante et une aérodynamique optimisée par la fibre de carbone.",
+  "corps": [
+   "La Mercedes-AMG CLE 646 Spezialanfertigung, deuxième modèle de la série exclusive Mercedes-Benz Mythos, vient d'établir un nouveau record de catégorie sur la Nordschleife du Nürburgring. Le temps officiellement mesuré et notarié est de 7 minutes 14 secondes 616, ce qui en fait la voiture la plus rapide de la catégorie « midsize » sur ce circuit légendaire. Cette performance valide l'ADN dynamique de la marque, qui mise sur l'interaction parfaite de tous les composants pour repousser les limites de la conduite sportive.",
+   "Sous le capot, le coupé abrite un moteur AMG V8 biturbo M177 EVO de 4,0 litres, entièrement modifié pour développer 646 chevaux et 850 Nm de couple. La puissance est transmise aux roues arrière via une boîte automatique à neuf rapports. La carrosserie a été largement retravaillée avec l'intégration d'éléments en fibre de carbone pour optimiser l'aérodynamisme et réduire le poids. Ces modifications permettent au véhicule d'atteindre 200 km/h en 11,4 secondes et une vitesse maximale de 310 km/h. Ce moteur sera également décliné sur d'autres futurs modèles de la gamme CLE."
+  ],
+  "lexique": [
+   {
+    "terme": "Nordschleife",
+    "definition": "La « boucle nord » du circuit du Nürburgring, en Allemagne, réputée pour sa longueur et sa difficulté, servant de référence mondiale pour les tests de performance automobile."
+   },
+   {
+    "terme": "Fibre de carbone",
+    "definition": "Matériau composite très léger et rigide, utilisé en automobile pour réduire le poids des carrosseries et améliorer l'aérodynamisme sans sacrifier la résistance structurelle."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le véhicule propulse sa puissance de 646 ch sur les roues arrière grâce à un V8 biturbo de 4,0 L couplé à une boîte automatique 9 rapports. L'efficacité aérodynamique et la légèreté sont assurées par l'usage intensif de la fibre de carbone sur la carrosserie.",
+   "applications": "Ce modèle s'adresse aux collectionneurs et aux passionnés de hautes performances, illustrant les capacités techniques de Mercedes-AMG en matière de dynamique de conduite et de motorisation thermique haute performance."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-11T11:49:07.099Z",
+  "dateOriginale": "2026-12-10T16:45:06.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/la-mercedes-amg-cle-646-spezialanfertigung-bat-un-nouveau-record-1480849.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "La Mercedes-AMG CLE 646 Spezialanfertigung bat un nouveau record",
+    "date": "2026-12-10T16:45:06.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-11T11:49:07.099Z"
  }
 ]
