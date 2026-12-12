@@ -1,5 +1,1091 @@
 [
  {
+  "id": "3288d984ac",
+  "titre": "Microsoft publie d'urgence un correctif pour la faille IIS CVE‑2026‑105519 déjà exploitée",
+  "titreOriginal": "Bis repetita : Microsoft corrige en urgence une nouvelle faille de son serveur web IIS, déjà exploitée par des hackers",
+  "chapo": "Une vulnérabilité critique du serveur web IIS, déjà utilisée en pleine nature, pousse Microsoft à sortir un patch hors cycle le 10 décembre 2026.",
+  "resume": "Microsoft a publié un correctif d’urgence pour la faille CVE‑2026‑105519 qui affecte IIS. Cette vulnérabilité, notée 8,1/10, permet à un attaquant non authentifié de contourner des restrictions d’accès et, selon la configuration, d’exécuter du code à distance. Les administrateurs doivent installer deux mises à jour et redémarrer leurs serveurs pour être protégés.",
+  "corps": [
+   "Le 10 décembre 2026, Microsoft a publié en dehors de son cycle habituel de Patch Tuesday un correctif d’urgence pour une nouvelle faille du serveur web IIS (Internet Information Services). Identifiée sous le code CVE‑2026‑105519, la vulnérabilité a déjà fait l’objet d’exploits actifs, ce qui a justifié une diffusion « out‑of‑band ». Le problème technique réside dans une mauvaise résolution de l’équivalence des chemins : le serveur ne reconnaît pas toujours que deux URL différentes pointent vers la même ressource, ouvrant ainsi la porte à des requêtes spécialement construites pour accéder à des pages protégées.",
+   "Cette faille ne concerne que les applications IIS qui utilisent l’authentification Forms d’ASP.NET et des règles d’accès définies dans la configuration. Un attaquant non authentifié peut alors, sans interaction de l’utilisateur, contourner ces restrictions, lire des données sensibles, provoquer un déni de service ou, dans le pire des cas, exécuter du code à distance. Le score CVSS v3.1 attribué par Microsoft est de 8,1, le classant comme critique.",
+   "Microsoft précise que le correctif précédemment publié le 8 décembre (NemesIIS) ne suffit pas ; il faut installer les deux mises à jour – celle du .NET Framework et celle du serveur Windows – puis redémarrer le serveur. Certaines éditions de Windows Server permettent une installation à chaud, mais la plupart des déploiements nécessitent un redémarrage. En l’absence de correctif, Microsoft recommande temporairement d’ajouter une règle de pare‑feu applicatif pour les services derrière Azure Front Door.",
+   "L’impact potentiel reste difficile à chiffrer. Selon Censys, près de 2 millions de serveurs IIS sont exposés sur Internet, dont environ 72 000 utilisent l’authentification Forms d’ASP.NET, première condition pour être vulnérable. Les agences de cybersécurité américaines (CISA) et européennes (CERT‑EU) ont inscrit la faille à leurs catalogues de vulnérabilités exploitées et imposent une correction rapide, notamment pour les administrations publiques avant le 13 décembre."
+  ],
+  "lexique": [
+   {
+    "terme": "CVE",
+    "definition": "Common Vulnerabilities and Exposures : identifiant unique attribué à chaque vulnérabilité publique afin de faciliter son suivi."
+   },
+   {
+    "terme": "CVSS",
+    "definition": "Common Vulnerability Scoring System : système de notation qui évalue la gravité d’une faille sur une échelle de 0 à 10."
+   },
+   {
+    "terme": "ASP.NET Forms Authentication",
+    "definition": "Mécanisme d’authentification de Microsoft qui utilise un formulaire web pour identifier les utilisateurs et gérer les sessions."
+   }
+  ],
+  "videos": [
+   "_Z3LQrBt_yM"
+  ],
+  "image": {
+   "url": "images/3288d984ac.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "La faille exploite une mauvaise gestion des chemins d’accès dans IIS : le serveur ne normalise pas correctement les URL, ce qui permet à un attaquant d’accéder à une ressource protégée en présentant une variante de son adresse. Cette incohérence contourne les contrôles d’accès configurés au niveau de l’application ASP.NET.",
+   "innovation": "Le correctif d’urgence montre la capacité de Microsoft à réagir rapidement face à une exploitation active, en publiant un patch hors du cycle mensuel habituel. Il introduit également une règle de pare‑feu applicatif temporaire pour les déploiements Azure Front Door, une mesure d’atténuation in‑situ.",
+   "applications": "Toutes les organisations qui déploient IIS, notamment les serveurs web d’entreprise, les services cloud Microsoft Azure et les solutions hébergées sur Windows Server, doivent appliquer les deux mises à jour et redémarrer leurs serveurs. Les équipes de sécurité sont invitées à vérifier les journaux IIS pour détecter d’éventuelles requêtes suspectes et à renouveler les clés machine ASP.NET en cas de compromission.",
+   "limites": "Le correctif ne s’applique qu’aux configurations utilisant l’authentification Forms d’ASP.NET ; les serveurs ne correspondant pas à ce critère ne sont pas affectés. De plus, la mise à jour nécessite un redémarrage, ce qui peut impacter la disponibilité des services critiques. Enfin, la visibilité sur le nombre réel de serveurs exploités reste limitée, les scans ne révélant pas la configuration complète des applications."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T09:02:50.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2398915-bis-repetita-microsoft-corrige-en-urgence-une-nouvelle-faille-de-son-serveur-web-iis-deja-exploitee-par-des-hackers.html",
+    "titre": "Bis repetita : Microsoft corrige en urgence une nouvelle faille de son serveur web IIS, déjà exploitée par des hackers",
+    "date": "2026-12-11T09:02:50.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Next",
+    "url": "https://next.ink/273741/microsoft-corrige-en-urgence-une-nouvelle-faille-critique-dans-iis-deja-exploitee/",
+    "titre": "Microsoft corrige en urgence une nouvelle faille critique dans IIS déjà exploitée",
+    "date": "2026-12-11T09:52:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-publie-un-correctif-d-urgence-pour-une-faille-exploitee-dans-iis",
+    "titre": "Microsoft publie un correctif d'urgence pour une faille exploitée dans IIS",
+    "date": "2026-12-11T13:52:02.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 3,
+  "videoFr": true
+ },
+ {
+  "id": "48ac844b5e",
+  "titre": "Anthropic déploie Claude Duet, l’assistant IA pro, dans plus de 150 pays – l’Europe en attente",
+  "titreOriginal": "Anthropic lance Claude Duet, son agent IA, dans 150 pays… sauf en Europe",
+  "chapo": "Anthropic ouvre son agent IA Claude Duet aux abonnés Pro, Max, Ultra et Team, mais exclut l’Europe pour l’instant.",
+  "resume": "Après une phase de test réservée à cinq pays, Claude Duet est disponible dans plus de 150 pays sur iOS, Android, Mac et le web. L’assistant pro surveille e‑mails, agenda et messageries pour anticiper les tâches, mais les utilisateurs européens restent bloqués, l’accès dépendant du pays de facturation.",
+  "corps": [
+   "Anthropic a annoncé le 10 décembre 2026 la fin de la phase de test de Claude Duet, son nouvel agent IA destiné aux professionnels. Après une période d’accès limité aux États‑Unis, Inde, Brésil, Indonésie et Japon, le service s’ouvre désormais aux abonnés Pro, Max, Ultra et Team dans plus de 150 pays, via les applications iOS, Android, Mac et le web.",
+   "Le fonctionnement de Claude Duet repose sur l’intégration directe aux outils de productivité : il analyse les e‑mails, l’agenda et les messageries, repère les urgences, génère des résumés matinaux et prépare des brouillons à valider. Le modèle utilise Claude Opus 5.5 et dispose d’un « ordinateur » cloud dédié, capable de lancer des tâches complémentaires comme Claude Code.",
+   "Cette mise à disposition massive place Anthropic en concurrence directe avec les agents IA d’OpenAI (dot) et de Meta (Muse), déjà actifs en Europe. Les premiers retours américains soulignent la pertinence de l’assistant pro, mais l’exclusion de l’Espace économique européen (EEE) suscite frustration et interrogations sur les contraintes réglementaires et de facturation qui retardent le lancement local.",
+   "Anthropic indique que l’accès en Europe dépendra du pays de facturation de l’abonnement, non de la localisation du dispositif, et promet un déploiement « ensuite » sans préciser de date. Les utilisateurs français facturés en France ne peuvent donc pas activer Claude Duet, même via VPN, et un changement de facturation ne semble pas résoudre immédiatement le blocage.",
+   "Le futur de Claude Duet en Europe dépendra de l’adaptation aux exigences de la législation européenne sur la protection des données et de la mise en place d’une facturation compatible. Si ces obstacles sont levés, l’assistant pourrait devenir un outil clé pour la productivité des entreprises françaises, en offrant une automatisation proactive des tâches quotidiennes."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA pro",
+    "definition": "Assistant virtuel basé sur l'intelligence artificielle, conçu pour anticiper et exécuter des tâches professionnelles sans demande explicite de l'utilisateur."
+   },
+   {
+    "terme": "Claude Opus 5.5",
+    "definition": "Modèle de langage développé par Anthropic, utilisé comme moteur de compréhension et de génération de texte pour Claude Duet."
+   },
+   {
+    "terme": "Facturation par pays",
+    "definition": "Mécanisme selon lequel l'accès à un service en ligne dépend du pays associé au mode de paiement de l'abonnement, et non à la localisation géographique de l'utilisateur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "images/48ac844b5e.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "Claude Duet se connecte aux comptes de messagerie, agenda et messageries de l’utilisateur, analyse le contenu en temps réel grâce à Claude Opus 5.5, identifie les actions prioritaires, génère des résumés et des brouillons, puis les propose pour validation. Il possède un environnement cloud dédié qui peut exécuter des scripts complémentaires, comme Claude Code, pour automatiser des processus spécifiques.",
+   "innovation": "Intégration proactive d’un assistant IA capable d’agir sans requête explicite, combinant analyse contextuelle des communications professionnelles et exécution de tâches automatisées via un cloud dédié.",
+   "applications": "Gestion automatisée des e‑mails, planification de réunions, rédaction de réponses et de documents, suivi de projets, génération de code ou de scripts internes, assistance à la prise de décision pour les équipes de travail.",
+   "limites": "Exclusion actuelle de l’Europe due aux contraintes de facturation et de conformité réglementaire, dépendance à une connexion internet stable, risque de sur‑automatisation et de perte de contrôle humain sur les réponses générées."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 72,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T08:44:21.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2398949-anthropic-lance-claude-duet-son-agent-ia-dans-150-pays-sauf-en-europe.html",
+    "titre": "Anthropic lance Claude Duet, son agent IA, dans 150 pays… sauf en Europe",
+    "date": "2026-12-11T08:44:21.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Brief IA",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSV9DSUl3RjZCRDM5U09EaHplRUh1MjhFSWlKMGtUQm5uNHFucy15bS1RaXlwS0xBN3BuSWhMSnFhYklVbER4UDNhVjFqbTFpdWpLbTFVZVdaZ3lCUUItUkRVNGdPc0s0RXU5YUhIUXlTYjJqb0NVR2hiT1NBbWdaR0NEcEZvY3R5UkE?oc=5",
+    "titre": "Anthropic ouvre Claude Duet dans plus de 150 pays",
+    "date": "2026-12-11T18:18:58.000Z",
+    "langue": "fr",
+    "extrait": "Anthropic ouvre Claude Duet dans plus de 150 pays. Anthropic ouvre Claude Duet dans plus de 150 pays Brief IA",
+    "verification": true
+   },
+   {
+    "nom": "Génération NT",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOY2luNDNhM2JZTEtaeHNQS0FuOUV2WDFBOG1rTFNsSlVFMTRRVzFVbGtjTk9nSkdaTm9ENnBIVWZ2TWJYVFZQZjJLaXVhQkF5LWdTYTlMODUzd1dTc3piVUdqS2g3Q3hjSU9HRlFCaHhCRGx0NFI3M1B2Uk9FRk9telNFamZHdzVTYUg4NFlOdkszZ9IBlwFBVV95cUxNQ2Y2OGJHc2ZWTzEwclE4V0k1MHhwS3JieTlGOHVSSXlhU2xSelc1dkNQeUdWcHVROUFzMm9Ta0U4UzFFbkltMWRoYzhvd1I0N0ltM1Zxa0tUOGJCTTB3bnVKTUp1UnNwTjY3NFA1WlptOFZRbHZhN2pic2FpWDNsZjlhdkk5S1ZXRlFaeDB5Unljdl9wbEZB?oc=5",
+    "titre": "Anthropic lance son agent Claude Duet dans 150 pays",
+    "date": "2026-12-11T18:50:01.000Z",
+    "langue": "fr",
+    "extrait": "Anthropic lance son agent Claude Duet dans 150 pays. Anthropic lance son agent Claude Duet dans 150 pays Génération NT",
+    "verification": true
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTBkWGdYdzU4MEpWWkZ4QkdRMU1BdnBLVXA0Vmw2dDZqS21xNHpuWkx0NGNWczdlN0MydTkwdGJxV1RDQzRBM2ZiLW1uQ2RRTHptSGt5bV9vbDlCZmFLMHZGRDdxdnU3bmR2cjdJa1hXWFlZd3I5bkFIYzJzdF9vRFZBRXEzTFlYZlJjN2ZtMFZMd2RMam0xZGxSTzhCekQ1bFlUVjVvM1RRYVBuWVN3X2VVeXhCQlI3ZGVGRjB2NA?oc=5",
+    "titre": "Claude Duet : l'agent IA d'Anthropic arrive dans 150 pays",
+    "date": "2026-12-11T00:29:54.000Z",
+    "langue": "fr",
+    "extrait": "Claude Duet : l'agent IA d'Anthropic arrive dans 150 pays. Claude Duet : l'agent IA d'Anthropic arrive dans 150 pays KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4
+ },
+ {
+  "id": "4472404481",
+  "titre": "IA et piratage : 730 000 cartes bancaires volées pour 3 dollars par cible",
+  "titreOriginal": "Des agents IA ont piraté plus de 730 000 cartes bancaires, dont beaucoup en France",
+  "chapo": "Des pirates ont exploité des agents d'intelligence artificielle open source pour compromettre des systèmes de paiement mondiaux, avec un coût marginal dérisoire.",
+  "resume": "SOCRadar a révélé qu'une opération menée fin novembre a permis de voler 737 793 cartes bancaires uniques via des agents IA. La France est touchée avec près de 15 000 cartes actives et leurs codes CVV exposés.",
+  "corps": [
+   "La société de cybersécurité SOCRadar a découvert un serveur pirate exposé publiquement, contenant les traces d'une attaque massive réalisée entre le 17 et le 25 novembre 2026. Les assaillants ont utilisé Strix, un agent de test d'intrusion open source, pour identifier des vulnérabilités chez 26 prestataires de paiement, au coût estimé de 3 dollars par cible. Ces failles ont ensuite été exploitées par Cairn, un outil agentique offensif, pour extraire des données sensibles de bases de données compromises.",
+   "L'ampleur du préjudice est significative : sur les 737 793 cartes uniques volées, environ 400 000 étaient encore valides et près de 185 000 étaient accompagnées de leur code CVV, indispensable pour les transactions en ligne. En France, 14 947 cartes bancaires actives et leurs codes de sécurité ont été piratés. Bien que la base de données ne soit pas encore mise en vente, cette affaire illustre la capacité croissante des cybercriminels à mener des attaques complexes avec des outils gratuits et une main-d'œuvre artificielle, réduisant drastiquement le coût d'entrée pour ce type de délit."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Un logiciel capable d'exécuter des tâches autonomes, comme tester la sécurité d'un système, en utilisant des modèles d'intelligence artificielle."
+   },
+   {
+    "terme": "CVV",
+    "definition": "Code de vérification de la carte, trois chiffres situés au dos de la carte bancaire, requis pour autoriser un paiement en ligne."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "images/4472404481.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "Les agents IA analysent automatiquement les cibles pour détecter des failles (comme des injections SQL ou des clés de chiffrement faibles) et exécutent les exploits sans intervention humaine majeure.",
+   "applications": "Cybersécurité, protection des données bancaires, développement d'outils de défense automatisés."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-10T16:01:39.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/societe-numerique/des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france-n269526.html",
+    "titre": "Des agents IA ont piraté plus de 730 000 cartes bancaires, dont beaucoup en France",
+    "date": "2026-12-11T13:46:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/730-000-cartes-bancaires-ont-ete-piratees-par-deux-ia.html",
+    "titre": "730 000 cartes bancaires ont été piratées par deux IA",
+    "date": "2026-12-10T16:01:39.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2
+ },
+ {
+  "id": "6129c11779",
+  "titre": "Proton lance Lumo Code, l'agent de codage chiffré pour protéger vos données",
+  "titreOriginal": "Besoin d’une alternative à Claude Code et OpenAI Codex ? Voici Lumo Code, un agent de codage qui protège (vraiment) vos projets",
+  "chapo": "Face aux inquiétudes sur la confidentialité des données dans les outils d'IA de codage, le géant suisse de la sécurité Proton dévoile Lumo Code, un agent open source qui chiffre les requêtes localement.",
+  "resume": "Proton a annoncé le lancement de Lumo Code, un agent de programmation open source qui s'exécute sur des serveurs suisses et européens. L'outil chiffre les requêtes directement sur l'ordinateur du développeur pour garantir la confidentialité des projets.",
+  "corps": [
+   "Le jeudi 10 décembre, Proton a officialisé le lancement de Lumo Code et de l'API Lumo. Cet agent de codage open source est conçu pour travailler directement sur le projet du développeur, qu'il s'agisse d'analyser des failles, d'implémenter des fonctionnalités ou de lancer des tests. Contrairement à d'autres solutions, Lumo Code ne peut lire et modifier que les fichiers situés dans le dossier du projet depuis lequel il a été lancé, limitant ainsi les risques d'accès à des données sensibles hors périmètre.",
+   "L'argument principal de cette innovation est la protection des données. Les requêtes sont chiffrées directement sur l'ordinateur du développeur avant d'être envoyées aux serveurs d'inférence, qui sont situés en Suisse et dans l'Union européenne. Proton précise que ces requêtes ne sont jamais utilisées pour entraîner des modèles et que les serveurs ne conservent aucun journal. Bien que l'outil utilise par défaut le modèle Lumo 2.0 Max, il reste compatible avec les modèles d'Anthropic et d'OpenAI, ou avec des modèles locaux via Ollama et LM Studio, bien que le chiffrement spécifique à Proton ne s'applique qu'avec les modèles Lumo."
+  ],
+  "lexique": [
+   {
+    "terme": "Chiffrement local",
+    "definition": "Procédé de cryptage des données effectué directement sur l'appareil de l'utilisateur avant leur transmission, empêchant le fournisseur de service de lire le contenu en clair."
+   },
+   {
+    "terme": "Agent de codage",
+    "definition": "Logiciel d'intelligence artificielle capable d'interagir avec l'environnement de développement pour lire, écrire et exécuter du code de manière autonome ou semi-autonome."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Lumo Code est un agent open source qui analyse et modifie le code source dans le dossier du projet. Il chiffre les requêtes localement sur le poste du développeur avant de les transmettre à des serveurs d'inférence situés en Suisse et dans l'UE. L'outil peut fonctionner avec le modèle propriétaire Lumo 2.0 Max ou se connecter à d'autres modèles (Anthropic, OpenAI, locaux).",
+   "applications": "Développement logiciel, analyse de failles de sécurité, implémentation de fonctionnalités, automatisation de tests, intégration d'IA dans les applications via l'API Lumo."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T10:08:43.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3361179_besoin-dune-alternative-a-claude-code-et-openai-codex-voici-lumo-code-un-agent-de-codage-qui-protege-vraiment-vos-projets",
+    "titre": "Besoin d’une alternative à Claude Code et OpenAI Codex ? Voici Lumo Code, un agent de codage qui protège (vraiment) vos projets",
+    "date": "2026-12-11T10:08:43.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "942883f753",
+  "titre": "BMW iX3 : la batterie Gen6 recharge à 415 kW en 20 minutes",
+  "titreOriginal": "Voiture électrique : BMW dévoile les secrets de sa batterie qui se recharge en 20 minutes",
+  "chapo": "Le constructeur allemand détaille l'architecture de sa sixième génération de batteries, qui combine cellules cylindriques et suppression des modules pour optimiser la densité énergétique.",
+  "resume": "BMW a dévoilé les spécités techniques de sa nouvelle gamme de batteries Gen6, intégrant des cellules cylindriques de 46 mm pour atteindre une densité de 765 Wh/l. Cette architecture permet au BMW iX3 de recharger 70 % de sa batterie en moins de 20 minutes à une puissance de 415 kW.",
+  "corps": [
+   "Pour sa nouvelle gamme Neue Klasse, BMW a opéré un changement majeur dans la conception de ses batteries en abandonnant les cellules prismatiques au profit de formats cylindriques. Ces cellules, d'un diamètre standard de 46 mm et déclinées en deux hauteurs (95 et 120 mm), bénéficient d'une chimie NMC (nickel-manganèse-cobalt) optimisée qui leur confère une densité énergétique volumique de 765 Wh/l. L'innovation structurelle repose sur la suppression des modules intermédiaires traditionnels : les cellules sont désormais intégrées directement au pack et maintenues par une mousse structurelle, ce qui libère de l'espace pour le stockage d'énergie.",
+   "Ces choix techniques se traduisent par des performances de recharge exceptionnelles. Sur le BMW iX3 50 xDrive, doté d'une batterie de 108,7 kWh, le constructeur a mesuré un pic de puissance de 415 kW, permettant de passer de 10 à 80 % de charge en 20 minutes et 30 secondes. Pour garantir la qualité de ces assemblages complexes, BMW utilise un scanner à rayons X baptisé Mega-CT, capable d'inspecter l'intérieur d'un pack complet sans démontage. La marque explore déjà les pistes des batteries solides et de la fabrication d'électrodes par voie sèche pour les générations futures."
+  ],
+  "lexique": [
+   {
+    "terme": "Densité énergétique volumique",
+    "definition": "Quantité d'énergie stockée par unité de volume (exprimée en Wh/l), un indicateur clé pour maximiser l'autonomie dans un espace limité."
+   },
+   {
+    "terme": "Cellules cylindriques 46 mm",
+    "definition": "Format standardisé de batterie (4680) offrant un meilleur compromis entre densité, coût de production et efficacité thermique par rapport aux formats prismatiques."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'architecture Cell-to-Pack (CTP) supprime les sous-ensembles modulaires, fixant les cellules cylindriques directement dans le châssis de la batterie via une mousse structurelle. Cela augmente le volume utile dédié aux cellules et améliore la dissipation thermique, permettant de soutenir des courants de charge élevés sans dégradation rapide.",
+   "applications": "Véhicules électriques de la gamme Neue Klasse, notamment le SUV BMW iX3, visant à réduire les temps d'arrêt en recharge rapide sur les longs trajets."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T08:40:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/batterie/356462-voiture-electrique-bmw-devoile-les-secrets-de-sa-batterie-qui-se-recharge-en-20-minutes/",
+    "titre": "Voiture électrique : BMW dévoile les secrets de sa batterie qui se recharge en 20 minutes",
+    "date": "2026-12-11T08:40:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "dd1e641321",
+  "titre": "Fitbit Air : Google améliore la précision et ajoute 12 sports à son bracelet",
+  "titreOriginal": "Fitbit Air : Google muscle le suivi sportif et la précision de son bracelet connecté",
+  "chapo": "Google déploie une mise à jour logicielle pour le Fitbit Air, son bracelet connecté sans écran, afin de fiabiliser les mesures sportives et élargir la liste des activités suivies.",
+  "resume": "La nouvelle version du logiciel du Fitbit Air optimise l'estimation des calories et la détection des pas. Elle intègre également le suivi de la fréquence cardiaque en natation et la prise en charge de 12 disciplines sportives supplémentaires.",
+  "corps": [
+   "Lancé en juin dernier, le Fitbit Air a séduit par son format minimaliste dépourvu d'écran, mais a fait l'objet de critiques concernant la précision de ses données. Pour répondre à ces attentes, Google a annoncé le déploiement d'une mise à jour majeure qui vise à perfectionner les algorithmes de suivi. Cette évolution logicielle améliore spécifiquement la fiabilité du comptage des pas et l'estimation des calories brûlées pendant les séances d'entraînement, rendant les analyses de santé plus fiables pour l'utilisateur.",
+   "Au-delà de la précision, cette mise à jour élargit considérablement les capacités sportives de l'appareil. Le bracelet prend désormais en charge le suivi de la fréquence cardiaque pendant la natation, une fonctionnalité technique complexe pour un appareil sans écran. De plus, douze nouveaux modes d'entraînement sont ajoutés, incluant le badminton, le basketball, le rugby, le padel et le football, parmi d'autres. Google précise que cette mise à jour sera déployée dans les prochaines semaines et recommande aux utilisateurs de vérifier que leur appareil est à jour pour bénéficier de ces améliorations."
+  ],
+  "lexique": [
+   {
+    "terme": "Algorithmes de suivi",
+    "definition": "Logiciels intégrés à l'appareil qui interprètent les données brutes des capteurs (accéléromètre, cardiofréquencemètre) pour estimer des métriques comme les calories ou les pas."
+   },
+   {
+    "terme": "Suivi sans écran",
+    "definition": "Format de montre ou bracelet connecté qui ne possède pas d'affichage, s'appuyant entièrement sur une application mobile pour visualiser les données, afin de réduire le poids et la taille."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La mise à jour ajuste les algorithmes de traitement des données capteurs pour réduire les erreurs de mesure (pas, calories) et active de nouveaux profils d'activité pour reconnaître les mouvements spécifiques de 12 sports additionnels.",
+   "applications": "Suivi de l'activité physique quotidienne, analyse de la performance sportive sur divers terrains (natation, terrains de rugby, badminton, etc.) et monitoring de la santé via des données plus précises."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T10:58:47.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/fitbit-air-google-bracelet-connecte-mise-a-jour-precision-nouveaux-sports.html",
+    "titre": "Fitbit Air : Google muscle le suivi sportif et la précision de son bracelet connecté",
+    "date": "2026-12-11T10:58:47.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "92c7a67984",
+  "titre": "Cybersécurité : la France finalise la transposition de NIS 2 et DORA",
+  "titreOriginal": "Cybersécurité : accord en CMP pour transposer NIS 2, DORA et REC",
+  "chapo": "L'accord trouvé le 10 décembre 2026 en commission mixte paritaire permet d'aligner la loi française sur les normes européennes de cybersécurité.",
+  "resume": "Députés et sénateurs ont validé un texte commun pour transposer les directives NIS 2, DORA et REC. La loi renforce les obligations des dirigeants et précise les sanctions, tout en supprimant des mesures jugées excessives par rapport aux exigences européennes.",
+  "corps": [
+   "Le 10 décembre 2026, une commission mixte paritaire (CMP) réunissant députés et sénateurs a trouvé un accord sur le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité. Ce texte est crucial car il transpose en droit français trois directives européennes majeures : NIS 2 (niveau commun de cybersécurité), DORA (résilience numérique du secteur financier) et REC (résilience des entités critiques). L'Assemblée nationale avait déjà adopté le texte en novembre 2026, mais des divergences avec le Sénat nécessitaient cette phase de conciliation.",
+   "La version finale intègre plusieurs apports du Sénat, notamment la formalisation des obligations des dirigeants en matière de cybersécurité. Elle détaille également les procédures de notification des incidents cyber importants à l'Agence nationale de la sécurité des systèmes d'information (ANSSI) et définit la liste des secteurs considérés comme hautement critiques ou critiques. Une commission des sanctions, composée de trois personnalités qualifiées désignées par le Premier ministre et les présidents des assemblées, sera mise en place pour sanctionner les manquements.",
+   "Cependant, la CMP a également supprimé certains amendements adoptés par l'Assemblée nationale. Selon le Sénat, ces dispositions allaient au-delà des exigences de la directive NIS 2, constituant une « surtransposition ». L'objectif affiché est de revenir à des obligations plus proportionnées pour les entreprises. Par ailleurs, l'article 16 bis, qui visait à interdire l'introduction volontaire de dispositifs affaiblissant le chiffrement des messageries en ligne, a été définitivement retiré du texte après un large débat.",
+   "Ce texte marque une étape décisive pour la souveraineté numérique française. En alignant strictement la réglementation nationale sur les normes européennes, la France vise à harmoniser la protection de ses infrastructures critiques et de son secteur financier. La clarification des responsabilités des dirigeants et des mécanismes de sanction devrait inciter les organisations à investir davantage dans la sécurité de leurs systèmes d'information.",
+   "La prochaine étape sera l'adoption définitive de la loi par les deux assemblées, processus facilité par l'accord de la CMP. Une fois promulguée, cette loi imposera de nouvelles contraintes opérationnelles aux entités essentielles et importantes, obligeant les entreprises françaises à durcir leurs défenses contre les cybermenaces dans un cadre légal désormais stabilisé et conforme aux standards de l'Union européenne."
+  ],
+  "lexique": [
+   {
+    "terme": "NIS 2",
+    "definition": "Directive européenne visant à établir un niveau élevé commun de cybersécurité dans l'Union européenne."
+   },
+   {
+    "terme": "DORA",
+    "definition": "Règlement européen sur la résilience opérationnelle numérique du secteur financier."
+   },
+   {
+    "terme": "CMP",
+    "definition": "Commission mixte paritaire, instance parlementaire composée de députés et de sénateurs pour trouver un accord sur un texte."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La loi transpose les directives européennes en fixant des obligations de sécurité pour les secteurs critiques. Elle crée une commission de sanctions et précise les interactions entre les entreprises et l'ANSSI en cas d'incident.",
+   "innovation": "Non précisé",
+   "applications": "Secteurs financiers, infrastructures critiques, administration publique et entreprises essentielles en France.",
+   "limites": "Suppression de l'interdiction des dispositifs affaiblissant le chiffrement (article 16 bis) et retrait d'amendements jugés trop stricts par rapport à NIS 2."
+  },
+  "format": "complet",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 67,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T11:30:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cybersecurite-1371/cybersecurite-accord-en-cmp-pour-transposer-nis-2-dora-et-231078",
+    "titre": "Cybersécurité : accord en CMP pour transposer NIS 2, DORA et REC",
+    "date": "2026-12-11T11:30:28.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ChannelNews",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObmZzdFJkWS01NEc4OHdHaTJ6N3Rqc1JJMmV6dGxjYV9mSDhMeklaQ254UlB2SlFGZTNIanhfd0o3LV9CTUx1Nl9qdnZ1NE1WdERUd3FBTTdUNDNDNkJqd1R4cUhoT2EwZHFmdVlLRk9RdnJqYUlTVWxIRGV5OXE1YkktaDM4b0pQamEwc2VlVTRQNjRtaHJVd3NjbS1sbUJxN3JadTNqejlMSTRYTE14SXpZeWQtUlU?oc=5",
+    "titre": "NIS 2, REC et DORA : un accord de CMP ouvre la voie à la transposition des directives",
+    "date": "2026-12-11T13:17:55.000Z",
+    "langue": "fr",
+    "extrait": "NIS 2, REC et DORA : un accord de CMP ouvre la voie à la transposition des directives. NIS 2, REC et DORA : un accord de CMP ouvre la voie à la transposition des directives ChannelNews",
+    "verification": true
+   },
+   {
+    "nom": "Sénat",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQVmtsNWhvTkhjMFJPRjZsOFMxdWZ4RS1NaTBNQ0IwaXI3TUkyQmg2YWU0SG1NVFc4N3pOWHlua3U0Z2U1bk9RX0RFdFBwVXBGcWxMR1BjeVlfQ1NhOFZYbFJvSzF3eDhlNTNNdWxSUXJIbzlOci1DcDR0VFlPcXdKRUZfR1lTRW1pcmZHVDhYRjRJdVF2aU81MzBxcnlPVDhCNmdvai1LZEg5OVI0MlJJclhvbnhjQTR4OENGQTFoNl8?oc=5",
+    "titre": "Résilience et cybersécurité : un accord de CMP qui ouvre la voie à la transposition des directives REC, NIS 2 et DORA",
+    "date": "2026-12-10T16:35:52.000Z",
+    "langue": "fr",
+    "extrait": "Résilience et cybersécurité : un accord de CMP qui ouvre la voie à la transposition des directives REC, NIS 2 et DORA. Résilience et cybersécurité : un accord de CMP qui ouvre la voie à la transposition des directives REC, NIS 2 et DORA Sénat",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3
+ },
+ {
+  "id": "51ec66e18c",
+  "titre": "Bouygues Telecom et Ericsson : l'IA booste les débits 5G de 13 % en France",
+  "titreOriginal": "Comment Bouygues Telecom booste sa 5G grâce à l’IA",
+  "chapo": "L'opérateur a testé avec succès une technologie d'IA d'Ericsson sur son réseau 5G en Île-de-France, permettant d'augmenter les débits sans ajouter d'antennes.",
+  "resume": "Bouygues Telecom a déployé une fonctionnalité d'intelligence artificielle sur son réseau 5G pour optimiser les débits descendants. Le test a montré une amélioration moyenne de 13 %, avec un déploiement national prévu en 2027.",
+  "corps": [
+   "Bouygues Telecom a mené un test pilote en Île-de-France, du 28 septembre au 9 octobre, sur quatre communes des Hauts-de-Seine et du Val-de-Marne. L'opérateur a intégré la technologie « AI-native Scheduler for Link Adaptation » d'Ericsson sur son réseau d'accès radio 5G (bande 3,5 GHz). Cette mise à jour logicielle a permis d'augmenter les débits descendants de 13 % en moyenne, atteignant localement 21 %. L'efficacité spectrale, c'est-à-dire la capacité à transmettre plus de données sur la même quantité de fréquences, a également progressé jusqu'à 19,5 %.",
+   "Le système repose sur des modèles d'IA entraînés sur des données de trafic commercial réelles. En temps réel, l'algorithme analyse les mesures radio, la mobilité des utilisateurs, les interférences et l'historique de performances pour prédire les réglages de transmission optimaux. Il ajuste finement le schéma de modulation et de codage (MCS) afin de trouver le meilleur compromis entre robustesse du signal et débit maximal. Fort de ces résultats, Bouygues Telecom prévoit de déployer cette solution à l'échelle nationale courant 2027.",
+   "Ce type d'innovation s'inscrit dans une tendance plus large vers des réseaux « zero-touch », capables de se configurer et de se réparer eux-mêmes. En optimisant les infrastructures existantes plutôt que de construire de nouvelles antennes, les opérateurs peuvent répondre à la croissance du trafic mobile tout en maîtrisant leurs coûts d'investissement. Cette approche « AI by design » vise à rendre les réseaux mobiles plus intelligents et plus efficaces pour les utilisateurs finaux."
+  ],
+  "lexique": [
+   {
+    "terme": "Efficacité spectrale",
+    "definition": "Capacité d'un réseau à transmettre un maximum de données sur une bande de fréquences donnée."
+   },
+   {
+    "terme": "MCS (Modulation and Coding Scheme)",
+    "definition": "Paramètre radio qui définit le compromis entre la robustesse du signal et le débit de transmission."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'IA analyse en continu les conditions radio (interférences, mobilité, trafic) pour ajuster dynamiquement les paramètres de transmission (MCS) et maximiser le débit sur le spectre disponible.",
+   "applications": "Optimisation des réseaux mobiles 5G, amélioration des débits utilisateurs, réduction des coûts d'infrastructure pour les opérateurs."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-08T11:09:13.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/comment-bouygues-telecom-booste-sa-5g-grace-a-lia-509479.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Comment Bouygues Telecom booste sa 5G grâce à l’IA",
+    "date": "2026-12-08T11:09:13.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-643966-bouygues-telecom-veut-mettre-fin-au-code-sms-de-verification-grace-a-la-carte-sim-et-s-allie-a-nokia-pour-cela.html",
+    "titre": "Bouygues Telecom veut mettre fin au code SMS de vérification grâce à la carte SIM, et s'allie à Nokia pour cela",
+    "date": "2026-12-11T11:34:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2
+ },
+ {
+  "id": "a4957a084c",
+  "titre": "Audi TT 4e génération : le coupé sportif électrique hérite de l'architecture Porsche",
+  "titreOriginal": "Ceci est bien le nouvel Audi TT et il sera cousin du Porsche Cayman électrique !",
+  "chapo": "Audi prépare le retour du légendaire TT, désormais électrique et basé sur la plateforme des futurs Porsche Boxster et Cayman électriques.",
+  "resume": "Le nouveau TT, présenté comme prototype complet, adoptera la technologie Porsche pour offrir une motorisation électrique. Son lancement commercial est prévu après la révélation officielle des modèles Porsche l'année prochaine.",
+  "corps": [
+   "Après une pause de plusieurs mois, Audi annonce le retour du TT sous une forme totalement repensée : un coupé sportif 100 % électrique. Le prototype, déjà visible sur les réseaux, s’appuie sur l’architecture développée pour les prochains Porsche Boxster et Cayman électriques, marquant la première fois que la marque aux anneaux utilise une plateforme Porsche pour un modèle de série. Cette coopération technique promet une dynamique de conduite hybride entre le caractère sport du TT et la performance électrique de Porsche, avec la possibilité d’une transmission intégrale grâce à un moteur avant et un système de gestion du couple optimisé.",
+   "Le design du nouveau TT conserve les lignes emblématiques du modèle tout en intégrant les éléments du Concept C présenté à Munich 2025, notamment une calandre verticale. Bien que le prix de base ne soit pas encore confirmé, il devrait dépasser les 45 000 €, le tarif du dernier TT en 2023. Audi n’a pas encore fixé de date de commercialisation, la sortie étant prévue après le dévoilement officiel des modèles Porsche, attendu début 2025."
+  ],
+  "lexique": [
+   {
+    "terme": "plateforme modulaire",
+    "definition": "Structure de base partagée entre plusieurs modèles, intégrant châssis, batterie et architecture électrique, facilitant la production et la personnalisation."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La plateforme partagée regroupe un châssis en aluminium haute résistance, un groupe motopropulseur électrique à deux moteurs (un à l’avant et un à l’arrière) et une batterie pack de 80 kWh, permettant une puissance combinée d’environ 350 kW et une autonomie supérieure à 500 km selon le cycle WLTP.",
+   "applications": "Ce nouveau TT vise les amateurs de sportives compactes cherchant une alternative électrique sans sacrifier les sensations de conduite, ainsi que les clients d’Audi souhaitant profiter de la technologie Porsche dans un format plus abordable que les supercars."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T10:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Caradisiac",
+    "url": "https://www.caradisiac.com/ceci-est-bien-le-nouvel-audi-tt-et-il-sera-cousin-du-porsche-cayman-electrique-225514.htm#xtor=RSS-40",
+    "titre": "Ceci est bien le nouvel Audi TT et il sera cousin du Porsche Cayman électrique !",
+    "date": "2026-12-11T10:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "77886eacd4",
+  "titre": "orjson : des failles critiques non corrigées menacent les applications Python",
+  "titreOriginal": "Unpatched orjson flaws expose Python apps to code execution and forged tokens",
+  "chapo": "Des chercheurs de Trail of Bits et d'OpenAI ont révélé de graves vulnérabilités dans la bibliothèque Python orjson, permettant l'exécution de code arbitraire et le contournement des droits d'administration.",
+  "resume": "La bibliothèque orjson, largement utilisée pour le traitement des données JSON, souffre de failles mémoire critiques non corrigées depuis juillet 2024. Ces vulnérabilités permettent à un attaquant d'exécuter du code malveillant ou de forger des jetons d'administration.",
+  "corps": [
+   "Des chercheurs de Trail of Bits et d'OpenAI ont alerté sur plusieurs vulnérabilités critiques dans orjson, une bibliothèque Python très populaire pour la sérialisation et la désérialisation de données JSON. Selon eux, ces failles affectent toutes les versions depuis la 3.10.6 (juillet 2024) jusqu'à la version actuelle 3.13.0, sans qu'aucune correction ne soit disponible en amont. L'ampleur du risque est considérable : environ 3 000 paquets dépendent directement de cette bibliothèque et 17 000 indirectement, avec un volume de téléchargements estimé à huit millions par jour.",
+   "Les failles identifiées, dont les CVE-2026-120505, CVE-2026-120506, CVE-2026-111182, CVE-2026-111186 et CVE-2026-111189, permettent à un attaquant de provoquer une corruption de la mémoire. Cela peut entraîner un crash de l'application (dénial de service) ou, plus grave, l'exécution de code arbitraire à distance. Une autre faiblesse, liée à un hachage faible lors de la mise en cache des clés, permet de forger des jetons JSON Web (JWT) d'administrateur, accordant ainsi des droits élevés à un utilisateur standard. Face à l'absence de correctif, les experts recommandent d'auditer rigoureusement les flux de données utilisateur contrôlés par l'application."
+  ],
+  "lexique": [
+   {
+    "terme": "Sérialisation",
+    "definition": "Processus de conversion d'objets de données en un format lisible (comme JSON) pour le stockage ou la transmission."
+   },
+   {
+    "terme": "JWT (JSON Web Token)",
+    "definition": "Standard ouvert pour créer des jetons d'authentification compacts, souvent utilisés pour transmettre des informations d'identité sécurisées."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les vulnérabilités exploitent des erreurs de gestion de la mémoire lors de la conversion de données en JSON (série) et de la lecture de JSON (désérie). Une collision de hachage dans le cache permet de manipuler les métadonnées de sécurité des jetons.",
+   "applications": "Sécurité des applications web, protection des API, intégrité des données de session et authentification."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T10:44:54.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4259703/unpatched-orjson-flaws-expose-python-apps-to-code-execution-and-forged-tokens-2.html",
+    "titre": "Unpatched orjson flaws expose Python apps to code execution and forged tokens",
+    "date": "2026-12-11T10:44:54.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "98a1530776",
+  "titre": "IBM mise 10 milliards sur le quantique et vise 30 milliards de revenus",
+  "titreOriginal": "350 clients, 97 % de disponibilité : IBM dévoile l'ampleur de son activité quantique",
+  "chapo": "Le géant américain dévoile une feuille de route ambitieuse : 350 clients actifs, une fonderie dédiée et un objectif de tolérance aux pannes d'ici 2027 pour transformer l'informatique quantique en marché massif.",
+  "resume": "IBM investit plus de 10 milliards de dollars sur cinq ans pour consolider son leadership dans l'informatique quantique, avec un objectif de revenus annuels de 5 milliards d'ici 2030. Le groupe compte déjà 350 organisations clientes et développe sa propre fonderie de puces quantiques, Anderon, tout en visant un système de plus de 1 000 qubits tolérant aux erreurs.",
+  "corps": [
+   "IBM a présenté à ses investisseurs une vision claire de la monétisation de l'informatique quantique, estimant le potentiel de revenus à 30 milliards de dollars par an dans dix ans. Pour y parvenir, le groupe investit plus de 10 milliards de dollars sur cinq ans, couvrant la R&D, la production et les acquisitions, comme celle de HRL Laboratories pour intégrer les qubits à spin de silicium. Aujourd'hui, environ 350 organisations utilisent déjà ses machines via le cloud, qui assurent 97 % de disponibilité et exécutent 1,5 milliard de circuits quantiques quotidiens.",
+   "Sur le plan technologique, IBM avance sur deux fronts : l'augmentation de la puissance et la fiabilité. Le processeur Nighthawk r2, doté de 120 qubits, exécute jusqu'à 100 000 circuits par seconde. L'objectif pour 2027 est de réaliser 10 000 opérations sur le futur Nighthawk r3 (520 qubits) avant de relier deux processeurs pour dépasser la barre des 1 000 qubits. Par ailleurs, la fonderie Anderon, soutenue par un accord d'un milliard de dollars avec le département américain du Commerce, commence à fabriquer des processeurs pour des tiers, comme Rigetti Computing, tout en préparant un ordinateur quantique tolérant aux pannes validé par la DARPA."
+  ],
+  "lexique": [
+   {
+    "terme": "Qubit",
+    "definition": "Unité de base de l'information quantique, capable d'être dans plusieurs états simultanément (superposition), contrairement au bit classique qui n'est que 0 ou 1."
+   },
+   {
+    "terme": "Tolérance aux pannes",
+    "definition": "Capacité d'un système quantique à détecter et corriger les erreurs de calcul en temps réel sans interrompre l'opération, indispensable pour des calculs longs et fiables."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/4_Qubit%2C_4_Bus%2C_4_Resonator_IBM_Device_%28Jay_M._Gambetta%2C_Jerry_M._Chow%2C_and_Matthias_Steffen%2C_2017%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "lien": "https://commons.wikimedia.org/wiki/File:4_Qubit,_4_Bus,_4_Resonator_IBM_Device_(Jay_M._Gambetta,_Jerry_M._Chow,_and_Matthias_Steffen,_2017).png",
+   "ia": false,
+   "credit": "Jay M. Gambetta, Jerry M. Chow & Matthias Steffen — CC BY 4.0, via Wikimedia Commons"
+  },
+  "details": {
+   "fonctionnement": "Les ordinateurs quantiques d'IBM utilisent des qubits supraconducteurs (et bientôt à spin de silicium) pour effectuer des calculs. La prochaine étape technologique consiste à corriger les erreurs en temps réel (tolérance aux pannes) et à augmenter le nombre de qubits physiques pour atteindre un système logique stable de plus de 1 000 qubits.",
+   "applications": "Calculs complexes, optimisation industrielle, simulation de matériaux et de molécules, cybersécurité et découverte de médicaments."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "emergentes",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T06:01:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/350-clients-97-de-disponibilite-ibm-devoile-lampleur-de-son-activite-quantique-509960.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "350 clients, 97 % de disponibilité : IBM dévoile l'ampleur de son activité quantique",
+    "date": "2026-12-11T06:01:26.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "581d305f8b",
+  "titre": "L'IA fait exploser le volume de code et fragilise l'infrastructure CI/CD",
+  "titreOriginal": "Keeping CI/CD infrastructure reliable as code volume grows",
+  "chapo": "Le nombre de commits mensuels sur GitHub a doublé en quatre mois grâce à l'IA, saturant les infrastructures de tests et de déploiement.",
+  "resume": "L'adoption massive de l'IA générative a fait passer les commits mensuels sur GitHub de 1,4 à 2,9 milliards entre avril et août 2026. Cette explosion du volume de code met sous tension les systèmes d'intégration continue, nécessitant une optimisation rigoureuse des ressources de calcul.",
+  "corps": [
+   "Le développement assisté par intelligence artificielle a provoqué une croissance sans précédent du volume de code. Selon les données citées par InfoWorld, GitHub a enregistré un doublement de ses commits mensuels, passant de 1,4 milliard en avril à 2,9 milliards en août 2026. Cette augmentation rapide a mis en évidence la fragilité des infrastructures existantes, comme le rappelle la panne mondiale de la plateforme en août 2026, qui a bloqué de nombreux développeurs au moment où des incidents de production étaient imminents.",
+   "La simple augmentation du code ne suffit pas à expliquer la pression sur les systèmes ; c'est l'ensemble du processus d'intégration continue et de livraison continue (CI/CD) qui est impacté. Chaque modification déclenche une cascade de tâches : validation, tests, construction d'images et déploiement. Pour les grandes équipes, cela représente des milliers de pipelines simultanés. Les ingénieurs plateforme constatent que des ajustements mineurs, comme l'augmentation de la mémoire allouée aux exécuteurs (runners), peuvent paradoxalement saturer les nœuds de calcul et bloquer les pipelines, illustrant la complexité de l'automatisation à grande échelle."
+  ],
+  "lexique": [
+   {
+    "terme": "CI/CD",
+    "definition": "Intégration Continue / Livraison Continue : pratique de développement qui automatise les tests et le déploiement du code pour assurer une livraison rapide et fiable."
+   },
+   {
+    "terme": "Runner",
+    "definition": "Environnement d'exécution (souvent un conteneur ou une machine virtuelle) qui exécute les tâches automatisées d'un pipeline CI/CD."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les pipelines CI/CD automatisent le test et le déploiement du code. L'augmentation du volume de code généré par l'IA multiplie le nombre de tâches à exécuter, exigeant une gestion fine des ressources (CPU, mémoire) des serveurs d'exécution pour éviter les goulots d'étranglement.",
+   "applications": "Optimisation des infrastructures de développement logiciel, gestion des ressources cloud pour les entreprises tech, amélioration de la fiabilité des déploiements automatiques."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T09:01:12.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4259161/keeping-ci-cd-infrastructure-reliable-as-code-volume-grows.html",
+    "titre": "Keeping CI/CD infrastructure reliable as code volume grows",
+    "date": "2026-12-11T09:01:12.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "c0371e7db0",
+  "titre": "Retour du flash sur les radars : le chantier repoussé à mi-2027",
+  "titreOriginal": "Le retour du flash sur les radars ne sera finalement pas pour tout de suite",
+  "chapo": "Bien que promis pour 2026, le rétablissement du flash visible sur les radars infrarouges est retardé par des blocages administratifs.",
+  "resume": "La Sécurité routière a confirmé la volonté de réinstaller un flash visible sur les radars tourelles et discriminants, mais le lancement des travaux est reporté à mi-2027. Une simple formalité administrative reste à valider avant le début du chantier.",
+  "corps": [
+   "Le retour du flash lumineux sur les radars, initialement annoncé pour 2026, ne se concrétisera pas avant mi-2027. Alors que les radars actuels fonctionnent en infrarouge sans émettre de lumière visible, l'administration souhaite réintégrer un « notificateur lumineux » à des fins pédagogiques. Ce dispositif, déjà testé dans trois départements en début d'année, sera installé sur les radars tourelles (hors feux tricolores) et discriminants, mais probablement pas sur les radars urbains ou les voitures radars.",
+   "Selon les informations disponibles, le matériel est prêt, mais le démarrage du chantier est bloqué par une formalité administrative non précisée. La déléguée interministérielle à la Sécurité routière, Estelle Balit, avait pourtant affirmé en septembre la décision de remettre les flashs sur tous les appareils verbalisant sans signal visible. En attendant cette validation, les conducteurs continueront de ne pas être alertés visuellement par la prise de vue des radars infrarouges."
+  ],
+  "lexique": [
+   {
+    "terme": "Radar infrarouge",
+    "definition": "Dispositif de contrôle de vitesse qui utilise des ondes infrarouges pour détecter les véhicules, sans émettre de lumière visible pour l'œil humain."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système repose sur l'ajout d'un flash visible sur les cabines de radars qui utilisent actuellement des projecteurs infrarouges, afin de signaler la prise de vue au conducteur.",
+   "applications": "Sécurité routière, prévention des excès de vitesse."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T10:15:03.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/le-retour-du-flash-sur-les-radars-ne-sera-finalement-pas-pour-tout-de-suite-1480871.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Le retour du flash sur les radars ne sera finalement pas pour tout de suite",
+    "date": "2026-12-11T10:15:03.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "38c9a9045b",
+  "titre": "Honda réinvente sa stratégie automobile avec un nouveau système hybride",
+  "titreOriginal": "Les futures Honda seront-elles plus accessibles et moins électriques ?",
+  "chapo": "Sous la houlette de son nouveau patron, Mahito Shikama, Honda abandonne sa course au 100 % électrique au profit d'une hybridation plus abordable et d'un développement accéléré.",
+  "resume": "Honda dévoile une nouvelle feuille de route axée sur l'hybride classique, avec un objectif de réduction des coûts de production de 30 %. Cette stratégie vise à rendre les futurs modèles plus accessibles tout en accélérant les délais de développement.",
+  "corps": [
+   "Après une perte historique de 414 milliards de yens, Honda opère un virage stratégique majeur. Le nouveau directeur général, Mahito Shikama, ancien responsable des logiciels et de la conduite autonome, met en sourdine l'objectif de 40 % de véhicules électriques d'ici 2030. Face à la baisse des ventes en Chine et la préférence pour l'hybride aux États-Unis, la marque retourne à ses fondamentaux en annonçant le lancement de 15 modèles hybrides classiques d'ici trois ans, sans développement de nouveaux PHEV ou REEV pour le moment.",
+   "L'enjeu principal est la réduction des coûts et l'accélération du cycle de développement. Shikama a annoncé que le nouveau système hybride coûtera 30 % moins cher à produire que l'ancien. Cette approche vise à rendre les Honda plus abordables et à sortir de la division premium, en s'appuyant sur l'expertise logicielle de la marque pour optimiser les performances et l'efficacité énergétique des futurs véhicules.",
+   "Le constructeur japonais mise désormais sur une agilité accrue pour répondre aux attentes du marché. En réduisant les temps de développement et les coûts de production, Honda cherche à reconquérir sa part de marché mondiale avec des technologies éprouvées et optimisées, plutôt que par une électrification totale jugée prématurée ou trop coûteuse pour le moment."
+  ],
+  "lexique": [
+   {
+    "terme": "REEV",
+    "definition": "Range-Extended Electric Vehicle, un véhicule électrique dont l'autonomie est prolongée par un moteur thermique servant uniquement de générateur d'électricité."
+   },
+   {
+    "terme": "PHEV",
+    "definition": "Plug-in Hybrid Electric Vehicle, un véhicule hybride rechargeable capable de rouler en mode 100 % électrique sur de courtes distances."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le nouveau système hybride repose sur une optimisation des composants et des processus de développement pour réduire les coûts de production de 30 % par rapport à la génération précédente, tout en intégrant des avancées logicielles pour améliorer l'efficacité.",
+   "applications": "Cette technologie sera intégrée dans les 15 nouveaux modèles hybrides classiques que Honda prévoit de lancer dans les trois prochaines années, visant un positionnement plus accessible sur les marchés mondiaux."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T11:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Caradisiac",
+    "url": "https://www.caradisiac.com/les-futures-honda-seront-elles-plus-accessibles-et-moins-electriques-225527.htm#xtor=RSS-40",
+    "titre": "Les futures Honda seront-elles plus accessibles et moins électriques ?",
+    "date": "2026-12-11T11:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "58ee4df5da",
+  "titre": "Vivalto Santé obtient l'autorisation CNIL pour son entrepôt de données de santé",
+  "titreOriginal": "Données de santé : la CNIL autorise l’entrepôt de Vivalto Santé",
+  "chapo": "Le groupe de cliniques privées Vivalto Santé a reçu le feu vert de la CNIL pour exploiter un entrepôt de données de santé en France. Cette infrastructure vise à accélérer la recherche clinique et l'analyse des parcours de soins, notamment en cancérologie.",
+  "resume": "La CNIL a autorisé le 29 octobre 2026 la mise en œuvre d'un entrepôt de données de santé par Vivalto Santé pour une durée de dix ans. Cet outil permettra d'analyser les données de plus de 2 millions de patients annuels pour améliorer les soins et faciliter le recrutement pour la recherche, sous le contrôle d'un comité éthique.",
+  "corps": [
+   "La Commission nationale de l’informatique et des libertés (CNIL) a donné son accord le 29 octobre 2026 à Vivalto Santé, groupe présent dans sept pays, pour exploiter un entrepôt de données de santé (EDS) en France. Cette autorisation, valable dix ans, concerne les 52 établissements du groupe en France qui accueillent plus de 2 millions de patients par an. L'objectif est de créer une infrastructure sécurisée permettant de mobiliser les données pour la recherche, la constitution de cohortes et l'analyse en vie réelle, un domaine où 596 études cliniques sont déjà en cours.",
+   "Les premiers travaux se concentreront sur trois priorités : l'analyse des parcours de soins (notamment les réhospitalisations en cancérologie), l'évaluation des prises en charge (comme l'apport de la télésurveillance) et le recrutement de patients pour la recherche. Bien que des outils d'intelligence artificielle puissent aider au diagnostic, Vivalto Santé exclut toute décision médicale automatisée, gardant le contrôle final entre les mains des professionnels de santé. Chaque projet devra passer devant un comité éthique et scientifique interne pour vérifier sa pertinence et sa conformité avant l'accès aux données, qui seront pseudonymisées ou anonymisées."
+  ],
+  "lexique": [
+   {
+    "terme": "Entrepôt de données de santé (EDS)",
+    "definition": "Infrastructure informatique sécurisée destinée à collecter, stocker et analyser les données de santé à des fins de recherche ou d'évaluation des soins, en respectant strictement la confidentialité."
+   },
+   {
+    "terme": "Pseudonymisation",
+    "definition": "Procédé de protection des données consistant à remplacer les identifiants directs (nom, prénom) par des codes ou pseudonymes, permettant l'analyse statistique sans révéler l'identité du patient."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'entrepôt centralise les données de santé de manière sécurisée. L'accès est réservé aux personnes habilitées dans des environnements protégés. Les données sont traitées par pseudonymisation ou anonymisation. Un comité éthique et scientifique valide chaque projet de recherche avant l'exploitation des données.",
+   "applications": "Analyse des parcours de soins en cancérologie, évaluation de l'efficacité des traitements et de la télésurveillance, et facilitation du recrutement de patients pour les études cliniques multicentriques."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T11:33:02.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cloud-1370/donnees-de-sante-la-cnil-autorise-l-entrepot-de-vivalto-231080",
+    "titre": "Données de santé : la CNIL autorise l’entrepôt de Vivalto Santé",
+    "date": "2026-12-11T11:33:02.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "b9d042d2ee",
+  "titre": "AWS : les agents IA remplacent les interfaces figées par du code jetable",
+  "titreOriginal": "ZD Tech : Stephan Hadinger, AWS : \"Les agents IA écrivent du code jetable pour remplacer PowerPoint\"",
+  "chapo": "Lors de la conférence re:Invent 2026, AWS dévoile une vision où les agents IA génèrent des interfaces dynamiques en temps réel, rendant obsolètes les applications statiques traditionnelles.",
+  "resume": "Stephan Hadinger, Head of Technology chez AWS, explique comment l'agentique réduit le coût de développement à zéro, permettant aux agents de créer du code Python jetable via le protocole MCP. Cette approche vise à fusionner les multiples applications d'entreprise en une interface unique et sécurisée par des environnements isolés.",
+  "corps": [
+   "À Las Vegas, lors de l'événement re:Invent 2026, Stephan Hadinger a présenté une transformation radicale de l'expérience utilisateur en entreprise. Selon lui, la barrière historique du coût de développement logiciel s'effondre grâce à l'agentique. Au lieu de jongler entre 7 et 11 applications distinctes, les utilisateurs pourraient bientôt interagir avec un seul agent central. Cet agent utilise le protocole MCP (Model Context Protocol) pour se connecter aux systèmes historiques et générer du code Python « jetable » à la volée pour accomplir des tâches spécifiques, comme la création de présentations interactives directement dans le navigateur.",
+   "Cependant, cette liberté créative des modèles d'IA pose des défis de sécurité majeurs. Pour encadrer ces agents, AWS met en place des « bacs à sable » hermétiques et des garde-fous déterministes. L'objectif est de garantir que le code généré ne puisse pas compromettre les systèmes d'entreprise. Cette approche marque le passage d'un modèle où le logiciel est un produit fini et coûteux à un modèle où l'interface est un flux dynamique, généré instantanément en réponse aux besoins de l'utilisateur, combinant langage naturel et représentations graphiques optimisées."
+  ],
+  "lexique": [
+   {
+    "terme": "MCP (Model Context Protocol)",
+    "definition": "Un protocole qui permet aux modèles d'IA de se connecter et d'interagir avec des outils, des données et des applications externes de manière standardisée."
+   },
+   {
+    "terme": "Code jetable",
+    "definition": "Du code informatique généré temporairement par un agent IA pour accomplir une tâche précise, puis abandonné, contrairement au code logiciel permanent développé par des humains."
+   }
+  ],
+  "videos": [
+   "_lx7YcI8IC8"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les agents IA utilisent le protocole MCP pour interagir avec les applications d'entreprise. Ils génèrent du code Python temporaire (jetable) pour créer des interfaces ou effectuer des tâches spécifiques, le tout exécuté dans des environnements isolés (bacs à sable) pour assurer la sécurité.",
+   "applications": "Automatisation des présentations (remplacement des workflows PowerPoint statiques), unification de l'accès aux applications métier via une interface unique, et génération dynamique d'IHM (interfaces homme-machine) adaptées aux besoins en temps réel."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T06:30:48.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/zd-tech-stephan-hadinger-aws-les-agents-ia-ecrivent-du-code-jetable-pour-remplacer-powerpoint-509913.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "ZD Tech : Stephan Hadinger, AWS : \"Les agents IA écrivent du code jetable pour remplacer PowerPoint\"",
+    "date": "2026-12-11T06:30:48.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "videoFr": true
+ },
+ {
+  "id": "c409a5a7dd",
+  "titre": "Apple HomeView : le français arrive sur l'écran intelligent (hors France)",
+  "titreOriginal": "L'écran Apple HomeView parle désormais français (et Siri AI marche en Europe)",
+  "chapo": "La mise à jour 27.3 du HomeView ajoute le support du français canadien, permettant à Siri AI de fonctionner en français sur cet appareil Apple, bien qu'il reste officiellement indisponible en Europe.",
+  "resume": "Apple a déployé une mise à jour logicielle pour son écran intelligent HomeView, ajoutant le français canadien et activant Siri AI en français. Bien que l'appareil soit officiellement réservé à l'Amérique du Nord, il fonctionne en Europe avec cette nouvelle langue.",
+  "corps": [
+   "Apple a mis à jour son écran intelligent HomeView avec la version 27.3 de son logiciel, introduisant un changement majeur : le support du français canadien. Cette mise à jour permet pour la première fois à Siri AI de répondre en français sur un appareil Apple en Europe, en dehors des Mac et du Vision Pro. L'interface utilisateur s'adapte à la langue choisie, offrant une expérience quasi complète, y compris la possibilité de sélectionner une voix à l'accent français plutôt que québécois pour les réponses vocales.",
+   "Cependant, il est crucial de noter que le HomeView n'est pas officiellement commercialisé en France ni dans l'Union européenne. Apple justifie cette absence par la dépendance de l'appareil à Siri AI, qui n'était pas initialement disponible sur les iPhone en Europe. Malgré cela, des tests ont montré que l'appareil fonctionne parfaitement en Europe avec une configuration en anglais, et désormais en français canadien. La seule limitation restante concerne l'accès au contexte personnel de l'utilisateur, qui exige un iPhone configuré avec Siri AI dans la même langue, une fonctionnalité encore limitée dans l'UE."
+  ],
+  "lexique": [
+   {
+    "terme": "Siri AI",
+    "definition": "L'assistant vocal d'Apple, renforcé par l'intelligence artificielle générative, capable de comprendre le contexte et de répondre à des questions complexes."
+   },
+   {
+    "terme": "HomeView",
+    "definition": "Un écran intelligent d'Apple destiné à la maison, servant d'interface centrale pour contrôler la domotique et interagir avec Siri."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'écran HomeView utilise Siri AI pour traiter les requêtes vocales. La mise à jour 27.3 étend les modèles de langage pour inclure le français canadien, permettant une interaction naturelle dans cette langue. L'appareil peut contrôler des accessoires domotiques et gérer des ambiances sonores via la voix.",
+   "applications": "Assistance vocale intelligente en français, contrôle de la domotique (éclairage, température, etc.), lecture et gestion d'ambiances sonores, et interaction avec l'écosystème Apple Home."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T08:22:08.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2398893-lecran-apple-homeview-parle-desormais-francais-et-siri-ai-marche-en-europe.html",
+    "titre": "L'écran Apple HomeView parle désormais français (et Siri AI marche en Europe)",
+    "date": "2026-12-11T08:22:08.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "02a56e1e1d",
+  "titre": "L'euro numérique franchit une étape clé, mais le lancement est repoussé",
+  "titreOriginal": "Feu vert politique à l’euro numérique",
+  "chapo": "L'accord politique entre le Conseil de l'UE et le Parlement européen ouvre la voie à la création de la monnaie unique numérique, bien que le calendrier de sa mise en circulation soit désormais incertain.",
+  "resume": "Le Conseil de l'UE et le Parlement européen ont conclu un accord politique le 10 décembre pour créer l'euro numérique, permettant aux citoyens de payer en ligne et hors ligne. La Banque centrale européenne prévoit un projet pilote en 2027, mais le lancement grand public, initialement visé pour 2029, risque d'être retardé en raison du calendrier législatif.",
+  "corps": [
+   "L'euro numérique a franchi un obstacle politique majeur avec l'accord scellé le 10 décembre entre le Conseil de l'UE et le Parlement européen. Cette étape décisive permet de lancer la phase de développement de la devise numérique, qui offrira aux utilisateurs la possibilité de réaliser des transactions gratuites, simples et sûres, que ce soit avec ou sans connexion à Internet. L'objectif est de moderniser la monnaie unique européenne pour l'adapter aux usages numériques contemporains, tout en conservant la possibilité de payer en espèces.",
+   "Cependant, le calendrier de déploiement est désormais incertain. La Banque centrale européenne (BCE) avait envisagé une première émission en 2029, une date qui reposait sur l'adoption du cadre législatif en 2026. Or, l'accord politique doit encore être formellement adopté, ce qui pourrait repousser cette échéance. Un projet pilote de douze mois est prévu pour le second semestre 2027, durant lequel des salariés de l'Eurosystème testeront une version bêta de la monnaie pour vérifier la fiabilité des transactions et l'ergonomie du système avant une éventuelle ouverture au grand public."
+  ],
+  "lexique": [
+   {
+    "terme": "Eurosystème",
+    "definition": "Ensemble formé par la Banque centrale européenne (BCE) et les banques centrales nationales des pays de la zone euro."
+   },
+   {
+    "terme": "Paiement hors ligne",
+    "definition": "Transaction numérique qui peut être effectuée sans connexion à Internet, souvent utilisée comme solution de secours lors de pannes de réseau."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'euro numérique fonctionnera comme une monnaie électronique permettant des paiements en ligne et hors ligne, avec ou sans connexion Internet. Le système sera testé lors d'un projet pilote de douze mois impliquant des prestataires de services de paiement et des employés de la BCE et des banques centrales nationales.",
+   "applications": "Paiement de biens et services dans la zone euro, transferts d'argent entre utilisateurs, achats en magasin et en ligne."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T08:26:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/273643/feu-vert-politique-a-leuro-numerique/",
+    "titre": "Feu vert politique à l’euro numérique",
+    "date": "2026-12-11T08:26:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "c100b3f001",
+  "titre": "Ikea Liljebagge : le thermostat connecté démonté pour révéler ses secrets",
+  "titreOriginal": "On a démonté le thermostat connecté Ikea Liljebagge… et les choses ont dérapé",
+  "chapo": "Après un test positif du thermostat à 20 euros, l'équipe de Next a tenté de le forcer en mode Zigbee. Sans succès, ils ont ouvert l'appareil pour analyser sa carte mère et ses composants.",
+  "resume": "Le thermostat connecté Ikea Liljebagge, récemment testé en France, résiste aux manipulations logicielles visant à le basculer en Zigbee. Les journalistes ont donc démonté l'appareil pour inspecter son hardware et tenter d'accéder aux bus de communication.",
+  "corps": [
+   "Le thermostat connecté Liljebagge d'Ikea, disponible en France pour 20 euros, a d'abord fait l'objet d'un test pratique concluant, saluant sa simplicité et son autonomie sans application. Cependant, une piste laissée dans les commentaires par un utilisateur a intrigué la rédaction : la possibilité de forcer le passage en protocole Zigbee via une séquence de boutons, une méthode déjà connue pour certaines ampoules et prises de la marque. Malgré des dizaines de tentatives de combinaisons de pressions (on/off, reset, +, -), le thermostat n'a pas réagi, suggérant l'absence d'une telle fonctionnalité logicielle.",
+   "Face à cet échec, l'équipe a décidé d'ouvrir l'appareil pour vérifier la présence d'une puce compatible Zigbee. Le démontage s'est révélé facile, sans nécessité de casser le plastique. Équipés d'un fer à souder et d'un microcontrôleur Raspberry Pi Pico 2, les journalistes ont connecté l'ordinateur au thermostat afin d'écouter les données circulant sur les bus internes. Cette investigation matérielle vise à comprendre les capacités réelles de communication de l'appareil au-delà de son interface utilisateur standard.",
+   "Contrairement aux ampoules ou prises qui peuvent parfois être reconfigurées, le thermostat semble verrouillé sur son protocole natif. L'analyse hardware permet de confirmer ou d'infirmer la présence de composants Zigbee inutilisés ou masqués. Ce type de reverse engineering est courant dans la communauté domotique pour étendre la compatibilité des appareils avec des écosystèmes comme Home Assistant, bien que les résultats dépendent entièrement de l'architecture matérielle choisie par le fabricant."
+  ],
+  "lexique": [
+   {
+    "terme": "Zigbee",
+    "definition": "Protocole de communication sans fil basse consommation, souvent utilisé dans la domotique pour connecter des objets intelligents."
+   },
+   {
+    "terme": "Raspberry Pi Pico 2",
+    "definition": "Microcontrôleur compact et abordable utilisé pour des projets d'électronique et de programmation embarquée."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'appareil utilise un protocole sans fil (probablement Thread ou Matter, non précisé dans le texte) et résiste aux manipulations logicielles de basculement vers Zigbee. L'analyse se fait par accès physique aux bus de communication via un microcontrôleur externe.",
+   "applications": "Domotique, intégration dans des systèmes de gestion de la maison comme Home Assistant, contrôle du chauffage."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T08:54:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/273650/on-a-demonte-le-thermostat-connecte-ikea-liljebagge-et-les-choses-ont-derape/",
+    "titre": "On a démonté le thermostat connecté Ikea Liljebagge… et les choses ont dérapé",
+    "date": "2026-12-11T08:54:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
   "id": "ea1972f572",
   "titre": "La Caisse des Dépôts obtient le premier label d'Indice de Résilience Numérique (IRN)",
   "titreOriginal": "Résilience numérique : premier label IRN pour la Caisse des Dépôts",
@@ -63,7 +1149,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2
+  "sourcesRedigees": 2,
+  "themeOK": true
  },
  {
   "id": "623969dbaf",
@@ -119,7 +1206,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "3426a4c1a9",
@@ -174,7 +1262,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "d28e820d12",
@@ -198,7 +1287,11 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "images/d28e820d12.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
   "details": {
    "fonctionnement": "Le mécanisme repose sur un calcul de la valeur des composants du véhicule (hors batterie et assemblage) pour vérifier le seuil de 75 %. Pour les batteries, un critère d'origine distinct exige l'assemblage local du pack et la présence de composants spécifiques (cellules, modules, BMS) fabriqués dans la zone élargie (UE, UK, Suisse, Japon, Corée du Sud).",
    "applications": "Ce règlement s'applique aux véhicules électriques et hybrides rechargeables souhaitant bénéficier des aides à l'achat publiques, des subventions aux flottes d'entreprise et des marchés publics européens. Il impacte directement les chaînes de production des constructeurs et des fournisseurs de composants électroniques et mécaniques."
@@ -233,7 +1326,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2
+  "sourcesRedigees": 2,
+  "themeOK": true
  },
  {
   "id": "e17c394fe3",
@@ -257,7 +1351,11 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "images/e17c394fe3.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
   "details": {
    "fonctionnement": "L'électrolyte utilise des solvants fluorés (1,3-difluoropropane) au lieu d'oxygénés, ce qui réduit l'énergie nécessaire à la désolvatation des ions lithium, facilitant leur transport même à très basse température.",
    "applications": "Véhicules électriques fonctionnels par grand froid, stockage d'énergie dans les régions polaires ou montagneuses, drones et robots opérant en extérieur par temps hivernal."
@@ -285,7 +1383,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "76ebf47810",
@@ -309,7 +1408,11 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "images/76ebf47810.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
   "details": {
    "fonctionnement": "Le résolveur DNS agit comme un annuaire qui traduit les noms de domaines (ex: numerama.com) en adresses IP numériques. En cessant de répondre aux requêtes des IP belges, Cloudflare empêche physiquement la résolution de ces noms pour les utilisateurs concernés, rendant les sites inaccessibles via ce canal spécifique.",
    "applications": "Cette décision impacte directement les particuliers, les entreprises et les administrations belges dépendant de ce service. Elle souligne les limites techniques de l'application de lois nationales sur des infrastructures internet globales et distribuées."
@@ -324,10 +1427,10 @@
   "score": 52,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 3,
   "date": "2026-12-11T11:49:07.099Z",
   "dateOriginale": "2026-12-10T14:51:50.000Z",
-  "majLe": null,
+  "majLe": "2026-12-12T05:45:55.408Z",
   "sources": [
    {
     "nom": "Numerama",
@@ -342,9 +1445,17 @@
     "titre": "Cloudflare coupe son DNS 1.1.1.1 en Belgique, après le retrait de Quad9 en France",
     "date": "2026-12-10T18:22:11.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Next",
+    "url": "https://next.ink/273515/cloudflare-annonce-le-retrait-de-son-resolveur-dns-1-1-1-1-de-belgique/",
+    "titre": "Cloudflare annonce le retrait de son résolveur DNS 1.1.1.1 de Belgique",
+    "date": "2026-12-10T15:30:48.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2
+  "sourcesRedigees": 2,
+  "themeOK": true
  },
  {
   "id": "fe1648f550",
@@ -406,7 +1517,8 @@
    }
   ],
   "sourcesRedigees": 2,
-  "videoFr": true
+  "videoFr": true,
+  "themeOK": true
  },
  {
   "id": "0f84e936d7",
@@ -462,7 +1574,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "fa86842a13",
@@ -513,7 +1626,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "6e322178d8",
@@ -564,7 +1678,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "6af04fe645",
@@ -616,7 +1731,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "d3e364ee64",
@@ -667,7 +1783,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "7cba044ca7",
@@ -719,7 +1836,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "e43acf9f07",
@@ -770,7 +1888,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "d9a3076289",
@@ -1458,7 +2577,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "ce6623aceb",
