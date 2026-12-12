@@ -1,5 +1,684 @@
 [
  {
+  "id": "4fde101d70",
+  "titre": "Peanuts Native : faire tourner les jeux Nintendo Switch sur Android",
+  "titreOriginal": "Red Dead Redemption, Batman Arkham Asylum et 42 autres jeux Nintendo Switch rejoignent la liste des jeux compatibles sur Android grâce à un projet gratuit",
+  "chapo": "Le projet open‑source Peanuts Native compile les titres Switch pour les processeurs ARM64 des smartphones, offrant une alternative aux émulateurs classiques.",
+  "resume": "Peanuts Native traduit le code et les shaders des jeux Switch pour les exécuter directement sur Android via Vulkan. Le projet cible les appareils Snapdragon 8 Gen 2 ou plus, avec au moins Android 13 et 12 Go de RAM.",
+  "corps": [
+   "Le projet Peanuts Native, surnommé « Peanut Butter », repose sur la ré‑compilation du code natif des jeux Nintendo Switch afin qu’il s’exécute directement sur les processeurs ARM64 des smartphones Android. En plus de la recompilation, les shaders – petits programmes graphiques – sont convertis pour fonctionner avec l’API Vulkan, garantissant une prise en charge fluide des effets visuels. La solution a d’abord été pensée pour les consoles portables Android à double écran comme l’AYN Thor, mais elle fonctionne également sur les smartphones à écran unique.",
+   "Les développeurs recommandent un chipset Snapdragon 8 Gen 2 ou supérieur, 12 Go de RAM et Android 13 minimum, avec un GPU Adreno compatible Vulkan 1.3. Les GPU Mali, Xclipse et PowerVR ne sont pas supportés. Certaines versions de jeux, comme Red Dead Redemption (v1.0.7) ou Batman Arkham Asylum (v1.0.0), sont déjà compatibles, tandis que d’autres rencontrent encore des difficultés, comme Monster Hunter Rise qui nécessite le pilote graphique Turnip fourni par le projet."
+  ],
+  "lexique": [
+   {
+    "terme": "Shader",
+    "definition": "Programme court exécuté sur le GPU pour calculer les effets visuels (lumière, ombres, textures)."
+   },
+   {
+    "terme": "Vulkan",
+    "definition": "API graphique bas‑niveau qui offre un accès direct et performant aux capacités du GPU."
+   }
+  ],
+  "videos": [
+   "ndzz5QdskuY"
+  ],
+  "image": {
+   "url": "images/4fde101d70.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "Peanuts Native recompiles le code binaire du jeu Switch pour l’architecture ARM64 du smartphone, puis traduit les shaders en code Vulkan afin que le GPU Android les exécute directement, évitant l’étape d’émulation logicielle.",
+   "applications": "Permet aux joueurs de profiter de titres Switch sur des appareils Android haut de gamme, ouvrant la voie à des consoles portables hybrides et à de nouvelles expériences de jeu mobile."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T22:45:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/telephone-portable/red-dead-redemption-batman-arkham-asylum-et-42-autres-jeux-nintendo-switch-rejoignent-la-liste-des-jeux-compatibles-sur-android-grace-a-un-projet-gratuit-n269572.html",
+    "titre": "Red Dead Redemption, Batman Arkham Asylum et 42 autres jeux Nintendo Switch rejoignent la liste des jeux compatibles sur Android grâce à un projet gratuit",
+    "date": "2026-12-12T22:45:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "videoFr": true
+ },
+ {
+  "id": "97c9cdd1fa",
+  "titre": "Oppo laisse entrevoir le retour de la carte microSD sur ses prochains flagships",
+  "titreOriginal": "« C’est une possibilité » : Oppo n’exclut pas le retour d’une option qu’on pensait enterrée",
+  "chapo": "Lors du lancement des Find X10 et Find X10 Pro Max à Majorque, Oppo a indiqué que la réintroduction d’une fente microSD reste envisageable, sous réserve de contraintes de design et d’étanchéité.",
+  "resume": "Oppo ne ferme pas la porte à la microSD pour ses futurs smartphones haut de gamme, malgré les défis d’intégration. Le fabricant évoque aussi la possible arrivée d’un Find X10 Ultra plus performant.",
+  "corps": [
+   "Lors de la présentation des nouveaux flagships Find X10 et Find X10 Pro Max, le senior product manager de la gamme, Schofield Lu, a déclaré que la microSD pourrait « être une possibilité dans le futur ». Il a toutefois précisé que le facteur décisif reste le design interne, l’étanchéité et les exigences en matière de communication sans fil, chaque millimètre étant exploité pour la batterie, le refroidissement ou les antennes. Cette réponse intervient alors que les utilisateurs réclament davantage de flexibilité de stockage, surtout face à la réduction de capacité de batterie sur les modèles européens.",
+   "Par ailleurs, Oppo n’a pas exclu l’arrivée d’un modèle Find X10 Ultra, qui intégrerait un téléobjectif « impressionnant » et un form‑factor plus ergonomique que le Find X9 Ultra. Le futur Ultra serait donc à la fois plus performant et plus agréable à tenir, même si aucune date de sortie n’est encore annoncée."
+  ],
+  "lexique": [
+   {
+    "terme": "microSD",
+    "definition": "Carte mémoire amovible utilisée pour étendre le stockage interne d’un appareil électronique."
+   },
+   {
+    "terme": "étanchéité (IP)",
+    "definition": "Indice de protection indiquant le degré de résistance d’un appareil à l’intrusion d’eau et de poussière."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "images/97c9cdd1fa.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "La réintroduction d’une fente microSD nécessite de repenser l’architecture interne du smartphone : il faut libérer de l’espace dans le châssis, garantir l’étanchéité (IP) et assurer que les antennes RF ne soient pas perturbées par le module de stockage amovible.",
+   "applications": "Une microSD permettrait aux utilisateurs d’étendre facilement la capacité de stockage pour les vidéos 8K, les jeux mobiles lourds ou les archives de données, tout en conservant le prix du smartphone sans augmenter la capacité interne de base."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T14:13:23.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/cest-une-possibilite-oppo-nexclut-pas-le-retour-dune-option-quon-pensait-enterree.html",
+    "titre": "« C’est une possibilité » : Oppo n’exclut pas le retour d’une option qu’on pensait enterrée",
+    "date": "2026-12-12T14:13:23.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "0a682ad6dd",
+  "titre": "Audi teste un Q7 100 % électrique : le futur SUV du segment E en vue",
+  "titreOriginal": "Audi prépare sa réponse aux BMW iX5 et Volvo EX90 : le Q7 bientôt disponible en version e-tron ?",
+  "chapo": "Des images de camouflage révèlent qu’Audi travaille sur un prototype de Q7 e‑tron, un grand SUV entièrement électrique destiné à concurrencer le BMW iX5 et le Volvo EX90.",
+  "resume": "Audi aurait repéré un prototype camouflé du futur Q7 e‑tron, un SUV électrique de grande taille. Le modèle, encore en phase de test, viserait à combler le vide du constructeur allemand dans le segment E des SUV zéro‑émission.",
+  "corps": [
+   "Le média Auto Plus a publié des photos d’un prototype camouflé qui semble correspondre à un futur Q7 e‑tron. Le véhicule conserve les dimensions du Q7 thermique récemment restylé, mais adopte le nouveau langage stylistique « Radical Next » avec des blocs optiques affinés et une calandre rectangulaire. Selon Auto Express, le prototype est en phase d’essais, bien que le camouflage rende difficile une identification à 100 %.",
+   "Si ce projet se confirme, Audi rejoindrait le segment des SUV électriques de catégorie E, dominé actuellement par le BMW iX5 et le Volvo EX90. Le Q7 e‑tron viendrait s’ajouter à la gamme zéro‑émission d’Audi, déjà enrichie par l’A2 e‑tron et le futur C‑Sport coupé électrique, et viendrait après le Q6 e‑tron, le plus grand SUV à batterie de la marque à ce jour."
+  ],
+  "lexique": [
+   {
+    "terme": "Prototype camouflé",
+    "definition": "Véhicule en phase de test recouvert d’une bâche opaque pour masquer son design avant la validation officielle."
+   },
+   {
+    "terme": "Segment E",
+    "definition": "Catégorie de SUV de grande taille, généralement au-dessus de 4,8 m de longueur, destinée au marché premium."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "images/0a682ad6dd.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "mobilité haut de gamme, transport familial, usage professionnel pour les flottes d’entreprise"
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-11T16:15:48.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/environnement/audi-prepare-sa-reponse-aux-bmw-ix5-et-volvo-ex90-le-q7-bientot-disponible-en-version-e-tron-1480988.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Audi prépare sa réponse aux BMW iX5 et Volvo EX90 : le Q7 bientôt disponible en version e-tron ?",
+    "date": "2026-12-11T16:15:48.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "5487174bb9",
+  "titre": "Philips Sonicare 5500 : la brosse à dents sonique simplifiée mais efficace",
+  "titreOriginal": "Test Philips Sonicare 5500 : une brosse à dents électrique qui fait quelques concessions",
+  "chapo": "Philips mise sur la sobriété avec la Sonicare 5500, qui conserve la technologie sonique et le capteur de pression tout en réduisant les programmes et la connectivité Bluetooth.",
+  "resume": "La Sonicare 5500 propose deux modes de brossage, un capteur de pression et une autonomie respectable, le tout dans un design épuré. Son prix d'environ 110 € la place dans le segment moyen‑haut du marché des brosses à dents électriques.",
+  "corps": [
+   "Philips Sonicare 5500 conserve le cœur de la technologie sonique : jusqu’à 62 000 mouvements de brins par minute et un capteur de pression qui signale un appui excessif. La brosse offre deux programmes – Clean et White – et la fonction EasyStart qui augmente progressivement la puissance pendant les 14 premières utilisations. Le BrushPacer rythme le brossage et le SmartTimer le termine automatiquement, tandis que la brossette W2 Optimal White, compatible BrushSync, indique le moment du remplacement. Le tout est logé dans un manche noir aux lignes épurées, avec une unique commande et des indicateurs lumineux simples.",
+   "L’appareil est fourni avec un étui de voyage, mais pas de socle de charge, ce qui oblige à emporter le chargeur pour les longs déplacements. L’autonomie, bien que non précisée dans le test, se situe entre les 21 et 30 jours selon les modèles Philips, ce qui reste largement suffisant pour un usage quotidien. Au prix d’environ 110 €, la Sonicare 5500 se positionne comme une option intermédiaire, moins chère que les modèles haut de gamme dotés de Bluetooth et de multiples niveaux d’intensité."
+  ],
+  "lexique": [
+   {
+    "terme": "Capteur de pression",
+    "definition": "Capteur intégré au manche qui mesure la force exercée sur les dents et les gencives et ajuste les vibrations ou signale un appui excessif."
+   },
+   {
+    "terme": "BrushSync",
+    "definition": "Système de Philips qui suit les habitudes de brossage et indique, via le manche, le moment optimal pour remplacer la brossette."
+   }
+  ],
+  "videos": [
+   "tjReY5fejEg"
+  ],
+  "image": {
+   "url": "images/5487174bb9.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "Le moteur sonique génère des vibrations rapides qui déplacent le liquide salivaire et le dentifrice entre les dents, assurant un nettoyage mécanique efficace. Le capteur de pression détecte la force exercée et modifie les vibrations tout en émettant un signal sonore pour éviter les traumatismes gingivaux.",
+   "applications": "Hygiène bucco‑dentaire quotidienne, prévention du tartre et du jaunissement des dents, idéal pour les utilisateurs recherchant une technologie avancée sans la complexité du Bluetooth."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T11:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/brosse-a-dent-electrique/philips-philips-sonicare-5500-brosse-a-dents-electrique-soniq-p79184/test.html",
+    "titre": "Test Philips Sonicare 5500 : une brosse à dents électrique qui fait quelques concessions",
+    "date": "2026-12-12T11:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "videoFr": true
+ },
+ {
+  "id": "68aafda818",
+  "titre": "Boom des immatriculations : plus de 520 000 voitures électriques vendues en France en 2026",
+  "titreOriginal": "Chiffres de vente & immatriculations de voitures électriques en France",
+  "chapo": "Le marché français de la mobilité électrique franchit un nouveau cap : 520 076 immatriculations sur les onze premiers mois de 2026, soit +82,7 % sur la même période en 2025. Tesla Model Y, Renault 5 et la nouvelle Renault Twingo dominent le classement.",
+  "resume": "En 2026, les immatriculations de voitures électriques en France dépassent les 520 000, un bond de 82,7 % sur 2025. Le marché, en forte progression depuis 2010, montre toutefois une légère baisse en 2024 avant de repartir à la hausse.",
+  "corps": [
+   "Le tableau des immatriculations révèle une croissance exponentielle depuis 2010, où seules 184 voitures électriques étaient enregistrées. Le cap des 100 000 unités a été franchi en 2020 (110 936), puis 300 000 en 2025 (326 920). En 2026, les chiffres atteignent déjà 520 076 sur les onze premiers mois, soit une hausse de 82,7 % par rapport à la même période l’an passé. Cette dynamique s’accompagne d’un record mensuel en novembre 2026 avec 70 773 immatriculations, le meilleur mois jamais enregistré.",
+   "En tête du classement, la Tesla Model Y reprend la première place, suivie de près par la Renault 5, qui s’est imposée comme la voiture électrique la plus vendue en 2025 avec 37 997 exemplaires (11,6 % du marché). La nouvelle Renault Twingo apparaît déjà en quatrième position. La seule année de recul a été 2024, avec 290 611 immatriculations (-2,6 % vs 2023)."
+  ],
+  "lexique": [
+   {
+    "terme": "immatriculation",
+    "definition": "Enregistrement officiel d’un véhicule auprès des autorités, qui attribue un numéro d’identification unique."
+   },
+   {
+    "terme": "capacité de charge",
+    "definition": "Quantité maximale d’énergie que la batterie d’un véhicule électrique peut stocker, exprimée en kilowattheures (kWh)."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "non précisé"
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T15:02:44.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/guides-et-conseils/guide-voiture-electrique/4083-chiffres-vente-immatriculations-france/",
+    "titre": "Chiffres de vente & immatriculations de voitures électriques en France",
+    "date": "2026-12-12T15:02:44.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "c387e4bbd7",
+  "titre": "Autonomie des voitures électriques : 93 % conservée après 7 ans, selon 4 000 conducteurs",
+  "titreOriginal": "Voiture électrique de 7 ans : voici l’autonomie réelle confirmée par plus de 4 000 propriétaires",
+  "chapo": "Une étude de l'association britannique Which? révèle que les batteries des véhicules électriques conservent la majeure partie de leur autonomie même après sept ans d’usage, rassurant ainsi les futurs acquéreurs.",
+  "resume": "Après sept ans, les propriétaires de voitures électriques déclarent garder en moyenne 93 % de l’autonomie d’origine. La perte de capacité se stabilise rapidement après les premières années, selon Which?.",
+  "corps": [
+   "L’enquête menée par Which? auprès de plus de 4 000 propriétaires de véhicules électriques montre que la dégradation des batteries est surtout importante durant les premières années, puis ralentit fortement. Ainsi, les conducteurs de modèles âgés de sept ans conservent en moyenne 93 % de leur autonomie d’origine, soit près de 570 km pour une Tesla Model S Grande Autonomie initialement annoncée à 610 km, et plus de 360 km pour une Renault Zoé qui affichait 395 km en 2019. Les véhicules les plus anciens affichent une perte moyenne inférieure à 10 %.",
+   "Ces chiffres, bien que basés sur les déclarations des usagers et non sur des mesures en laboratoire, indiquent que l’usure des batteries devient quasi‑nulle après les premières années. Les problèmes de batterie restent rares : 1,7 % des modèles de moins de quatre ans et 2,6 % des véhicules entre cinq et neuf ans ont signalé des dysfonctionnements, selon l’étude. Cette stabilité rassure les acheteurs potentiels, qui peuvent envisager l’achat d’un véhicule électrique même après plusieurs années d’utilisation."
+  ],
+  "lexique": [
+   {
+    "terme": "Cycle de décharge",
+    "definition": "Un cycle complet de vidange et de recharge d’une batterie, facteur clé de son vieillissement."
+   },
+   {
+    "terme": "Capacité résiduelle",
+    "definition": "Pourcentage de l’autonomie d’origine qu’une batterie conserve après un certain temps d’usage."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les batteries lithium‑ion perdent de la capacité lorsqu’elles subissent de nombreux cycles de charge‑décharge, surtout à haute puissance. Après les premières années, la formation de couches passives sur les électrodes ralentit, limitant la perte supplémentaire de capacité.",
+   "applications": "Ces résultats confortent les conducteurs dans l’achat de véhicules électriques d’occasion et encouragent les constructeurs à proposer des garanties d’autonomie plus longues, tout en soutenant le développement d’infrastructures de recharge adaptées aux flottes vieillissantes."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T17:05:41.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/voiture-electrique-7-ans-voici-autonomie-reelle-confirmee-plus-4-000-proprietaires.html",
+    "titre": "Voiture électrique de 7 ans : voici l’autonomie réelle confirmée par plus de 4 000 propriétaires",
+    "date": "2026-12-12T17:05:41.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "a475545915",
+  "titre": "Robot autonome à 64 $ pour nettoyer les panneaux solaires dans les zones arides",
+  "titreOriginal": "L’astuce Tempo pour les jours rouges, le robot qui nettoie les panneaux solaires pour 64 dollars, la semaine Survoltés",
+  "chapo": "Un petit robot de 7,6 kg, équipé d’une brosse en nylon et d’un contrôleur ESP32, promet de restaurer la performance des installations photovoltaïques en éliminant la poussière, le tout pour moins de 60 € de coût de fabrication.",
+  "resume": "Des chercheurs pakistanais et chinois ont développé un robot autonome de nettoyage solaire à 64 $, capable de décider quand intervenir en mesurant la perte de puissance. Ce dispositif low‑cost pourrait réduire de 40 % les pertes de production dues à la poussière dans les régions désertiques.",
+  "corps": [
+   "Dans les régions arides, la poussière peut réduire jusqu’à 40 % la production d’une installation photovoltaïque. Pour contrer ce problème, des chercheurs de l’université Islamia de Bahawalpur (Pakistan) et de trois universités chinoises ont conçu un robot autonome de 7,6 kg. Le robot possède une brosse rotative en nylon, un petit panneau solaire de 20 W pour s’alimenter, et un contrôleur ESP32 qui lui permet de mesurer la perte de puissance et de décider quand intervenir.",
+   "Le coût de fabrication du robot est d’environ 59 €, soit 64 $ en vente. Il se déplace de façon autonome sur les panneaux, nettoie sans eau et peut ainsi restaurer la production énergétique sans recourir à des systèmes de nettoyage coûteux. Cette solution low‑cost ouvre la voie à une maintenance plus fréquente et plus efficace des centrales solaires installées dans les zones poussiéreuses."
+  ],
+  "lexique": [
+   {
+    "terme": "ESP32",
+    "definition": "Microcontrôleur à faible consommation, doté de Wi‑Fi et Bluetooth, largement utilisé dans les objets connectés."
+   },
+   {
+    "terme": "Panneau photovoltaïque",
+    "definition": "Dispositif qui convertit la lumière du soleil en électricité grâce à l’effet photovoltaïque."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le robot utilise son propre panneau de 20 W pour alimenter le contrôleur ESP32 et la brosse rotative. Un capteur mesure la puissance délivrée par le panneau ; lorsqu’une chute supérieure à un seuil prédéfini est détectée, le robot active la brosse pour dépoussiérer la surface, puis reprend la mesure pour vérifier l’amélioration.",
+   "applications": "Nettoyage autonome des panneaux solaires dans les fermes photovoltaïques situées dans les déserts ou zones semi‑arides, réduction des pertes de production, maintenance à faible coût pour les exploitants d’énergie solaire."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "robotique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T19:01:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/survoltes/3363081_lastuce-tempo-pour-les-jours-rouges-le-robot-qui-nettoie-les-panneaux-solaires-pour-64-dollars-la-semaine-survoltes",
+    "titre": "L’astuce Tempo pour les jours rouges, le robot qui nettoie les panneaux solaires pour 64 dollars, la semaine Survoltés",
+    "date": "2026-12-12T19:01:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "5a54278dbe",
+  "titre": "Batterie ultra‑rapide d'EVE Energy : 36 secondes pour une recharge complète",
+  "titreOriginal": "Le fabricant chinois EVE Energy annonce une batterie capable de se recharger en 36 secondes !",
+  "chapo": "Le fabricant chinois EVE Energy dévoile une cellule capable, en théorie, de se recharger en 36 s grâce à un taux de charge de 100 C, ciblant le sport automobile et les futures voitures électriques.",
+  "resume": "EVE Energy présente une batterie à électrodes 60 % plus fines et un électrolyte ultra‑rapide, promettant une recharge intégrale en 36 s (100 C). Les performances restent théoriques et non vérifiées indépendamment.",
+  "corps": [
+   "La nouvelle cellule d’EVE Energy repose sur une architecture d’électrodes très fines, réduites de 60 % par rapport aux modèles haute puissance classiques, et sur un électrolyte développé en interne, censé accélérer le déplacement des ions lithium. Selon le fabricant, ces innovations permettent d’atteindre un taux de charge de 100 C, soit 36 secondes pour une recharge complète, et une puissance de décharge environ 30 fois supérieure à une batterie automobile standard.",
+   "Cependant, la société ne communique pas la capacité énergétique, la densité d’énergie ou la composition chimique exacte de la cellule, et aucun test indépendant n’a confirmé ces chiffres. Le scénario de recharge ultra‑rapide reste donc théorique, surtout lorsqu’on considère les limites de la gestion thermique et de la durée de maintien d’un tel courant pendant toute la charge.”]",
+   "fonctionnement",
+   ":",
+   "Des électrodes ultra‑minces réduisent la résistance interne",
+   "tandis qu",
+   "un électrolyte à haute conductivité accélère le transport des ions lithium",
+   "permettant des courants de charge très élevés (100 C)."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-11T17:00:10.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/environnement/voiture-electrique/le-fabricant-chinois-eve-energy-annonce-une-batterie-capable-de-se-recharger-en-36-secondes-1480959.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Le fabricant chinois EVE Energy annonce une batterie capable de se recharger en 36 secondes !",
+    "date": "2026-12-11T17:00:10.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "dda4cb637b",
+  "titre": "Audi prépare une usine de 4 Mds $ en Géorgie pour contrer les droits de douane US",
+  "titreOriginal": "Audi veut s'implanter aux États-Unis, mais Volkswagen hésite encore",
+  "chapo": "Le constructeur allemand projette de bâtir son premier site de production aux États-Unis, un investissement de 4 milliards de dollars destiné à fabriquer jusqu’à 200 000 véhicules par an et à réduire l’impact des tarifs douaniers.",
+  "resume": "Audi veut s’implanter en Géorgie avec une usine de 4 Mds $ prévue pour démarrer la construction en 2028. Le projet, encore en attente d’approbation finale de Volkswagen, vise à produire localement 200 000 voitures annuelles d’ici le début des années 2030.",
+  "corps": [
+   "Audi a annoncé son intention d’investir environ 4 milliards de dollars pour ériger une usine dans le comté de Peach, près de Perry en Géorgie. Le site, qui pourrait employer 4 500 personnes, serait préparé à partir de 2027, la construction commencerait en 2028 et la production démarrerait au début des années 2030, avec une capacité prévue de 200 000 véhicules par an.",
+   "Cette implantation répond à plusieurs enjeux : réduire les coûts liés aux droits de douane américains, qui ont affecté le résultat opérationnel d’Audi d’environ 1,2 milliard d’euros en 2025, et diminuer l’exposition aux fluctuations monétaires. En l’absence d’usine locale, Audi dépendait d’importations, contrairement à ses concurrents BMW et Mercedes‑Benz, qui possèdent déjà des sites de production aux États-Unis."
+  ],
+  "lexique": [
+   {
+    "terme": "droits de douane",
+    "definition": "Taxes imposées par un pays sur les marchandises importées, augmentant leur coût pour les importateurs."
+   },
+   {
+    "terme": "capacité de production annuelle",
+    "definition": "Nombre maximal de véhicules qu’une usine peut fabriquer en une année."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "non précisé"
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-11T19:00:21.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/audi-veut-simplanter-aux-etats-unis-mais-volkswagen-hesite-encore-1480980.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Audi veut s'implanter aux États-Unis, mais Volkswagen hésite encore",
+    "date": "2026-12-11T19:00:21.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "a3c1558d5a",
+  "titre": "Lenovo Yoga Tab Plus Gen 2 : la tablette 13\" premium allie finesse et productivité",
+  "titreOriginal": "Test Lenovo Yoga Tab Plus Gen 2 : une tablette durable qui voit grand, mais brille un peu trop",
+  "chapo": "Présentée à l’IFA 2026, la Yoga Tab Plus Gen 2 de Lenovo propose un écran 13\" 4K, un stylet haut de gamme et des connectivités Wi‑Fi 7 et Bluetooth 6, le tout dans un format ultra‑fin et résistant.",
+  "resume": "Lenovo mise sur la portabilité et la puissance avec 16 Go de RAM, 256 Go de stockage et un stylet Tab Pen Pro 2. La tablette se démarque par son design bleu nuit, ses haut‑parleurs Harman Kardon et sa certification IP52.",
+  "corps": [
+   "La Yoga Tab Plus Gen 2 se distingue par son écran IPS de 13 pouces, résolution 3840 × 2560 px (≈355 ppi) et ratio 3:2, offrant une surface d’affichage couvrant plus de 86 % du châssis. Son corps ultra‑fin (6,1‑8,3 mm) et son poids de 605 g la rendent comparable à une feuille A4, tandis que la finition bleu nuit change de teinte selon la lumière. Le dispositif intègre une connectivité de pointe : Wi‑Fi 7, Bluetooth 6, USB‑C et un slot micro‑SD extensible jusqu’à 2 To, sans sacrifier la résistance grâce à la certification IP52.",
+   "Le stylet Tab Pen Pro 2, magnétique et rechargeable sans fil, propose 8192 niveaux de pression, détection d’inclinaison et rejet de la paume, avec retour haptique, transformant la tablette en véritable outil de création. Le clavier magnétique avec pavé tactile, les six haut‑parleurs Harman Kardon compatibles Dolby Atmos et la caméra selfie orientée paysage complètent un ensemble pensé pour la productivité et le multimédia. Le prix en France s’élève à 1 049 €, incluant le clavier et le stylet."
+  ],
+  "lexique": [
+   {
+    "terme": "Wi‑Fi 7",
+    "definition": "Norme Wi‑Fi de 802.11be offrant des débits théoriques supérieurs à 30 Gb/s et une latence réduite."
+   },
+   {
+    "terme": "Bluetooth 6",
+    "definition": "Version améliorée du standard Bluetooth, optimisée pour une consommation d’énergie moindre et une meilleure gestion des connexions multiples."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le processeur (non précisé) pilote une dalle IPS 4K via le port USB‑C, tandis que le Tab Pen Pro 2 communique par induction magnétique pour la recharge et transmet les données de pression via un protocole propriétaire. Le Wi‑Fi 7 assure une bande passante élevée pour le streaming 4K, et le Bluetooth 6 gère les connexions audio et périphériques à faible latence.",
+   "applications": "Création graphique, prise de notes, visioconférences, consommation de médias haute résolution et utilisation comme station de travail mobile grâce au clavier détachable."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T06:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/tablette-tactile/lenovo-yoga-tab-plus-gen-2-p79193/test.html",
+    "titre": "Test Lenovo Yoga Tab Plus Gen 2 : une tablette durable qui voit grand, mais brille un peu trop",
+    "date": "2026-12-12T06:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "6ee818550d",
+  "titre": "Stellantis en crise : le géant auto face à la transition électrique",
+  "titreOriginal": "Stellantis en difficulté : la découpe comme seule solution ?",
+  "chapo": "Le groupe Stellantis, né de la fusion de PSA et FCA, voit ses finances s’effondrer avec une perte annoncée de 22 milliards d’euros pour 2025, tandis que la demande pour les véhicules électriques dépasse son offre actuelle.",
+  "resume": "Stellantis enregistre une perte de 22 milliards d’euros pour 2025, révélant un décalage entre son portefeuille produit et la montée en puissance de l’électrique. Le groupe doit repenser son plan d’économie et accélérer sa transition technologique pour regagner la confiance des investisseurs.",
+  "corps": [
+   "Le groupe, qui regroupe des marques américaines (Jeep, Dodge, RAM, Chrysler) et européennes (Fiat, Peugeot, Citroën, Opel, Alfa Romeo), a longtemps séduit par sa rentabilité. Aujourd’hui, les résultats sont au plus bas : une perte de 22 milliards d’euros prévue pour l’exercice 2025, des baisses de ventes en Europe et en Amérique du Nord, et la fermeture ou la réduction d’activités dans plusieurs usines françaises. Le principal problème identifié est le décalage entre l’offre actuelle du groupe et la mutation du marché vers les véhicules électriques, un segment où Stellantis peine à suivre le rythme des concurrents.",
+   "Face à la pression des marchés, Stellantis multiplie les mesures d’urgence, dont l’arrêt de ses engagements en sport automobile et la réduction de la production dans des sites comme Sochaux, Mulhouse, Rennes ou Mirafiori. Les investisseurs, habitués à soutenir les firmes technologiques, restent sceptiques, rappelant les crises passées où des soutiens étatiques ou des alliances stratégiques avaient été nécessaires. Le groupe doit désormais élaborer un plan d’économie tout en accélérant le développement de modèles électriques pour éviter une éventuelle désintégration ou une vente à la découpe."
+  ],
+  "lexique": [
+   {
+    "terme": "VE (véhicule électrique)",
+    "definition": "Un véhicule propulsé par un ou plusieurs moteurs électriques alimentés par une batterie rechargeable, sans moteur à combustion interne."
+   },
+   {
+    "terme": "Plan d’économie",
+    "definition": "Ensemble de mesures visant à réduire les coûts opérationnels d’une entreprise, souvent par la réduction de la production, la fermeture d’usines ou la rationalisation des effectifs."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "non précisé"
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T06:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Caradisiac",
+    "url": "https://www.caradisiac.com/stellantis-en-difficulte-la-decoupe-comme-seule-solution-225530.htm#xtor=RSS-40",
+    "titre": "Stellantis en difficulté : la découpe comme seule solution ?",
+    "date": "2026-12-12T06:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "dd4508b1bf",
+  "titre": "Boîtiers blancs R‑PASS et bleus ECPL : la nouvelle technologie de contrôle de l'écotaxe poids lourds en Grand…",
+  "titreOriginal": "Après les boîtiers bleus dans l'Est, de nouveaux boîtiers blancs font leur apparition sur nos autoroutes",
+  "chapo": "Des boîtiers installés le long des autoroutes d'Alsace et du Grand Est, de couleur blanche ou bleue, ne sont pas des radars de vitesse mais des capteurs dédiés à la collecte de l'écotaxe poids lourds, qui entrera en vigueur en 2027.",
+  "resume": "Les boîtiers R‑PASS (blancs) et ECPL (bleus) sont des dispositifs de mesure et de vérification de la redevance poids lourds sur les routes du Grand Est. Leur mise en service est prévue pour le 1er janvier 2027 en Alsace et le 2 avril 2027 dans le reste de la région.",
+  "corps": [
+   "Ces nouvelles installations, visibles le long de l’A35, de l’A36 et de plusieurs autoroutes du Grand Est, sont des boîtiers de type R‑PASS (blancs) ou ECPL (bleus). Contrairement aux radars classiques, ils ne mesurent pas la vitesse ; ils identifient les véhicules de plus de 3,5 t et vérifient que la redevance écologique poids lourds a été réglée. Le système s’appuie sur des capteurs embarqués capables de lire les données d’identification du véhicule (plaque d’immatriculation, catégorie de poids, classe environnementale) et de calculer le tarif kilométrique, estimé à environ 0,15 €/km, modulé selon le tonnage et la motorisation.",
+   "Le déploiement s’étend sur 220 km d’autoroutes en Alsace (R‑PASS) et 525 km dans le reste du Grand Est (ECPL), couvrant des axes majeurs comme l’A35, l’A36, l’A31 ou la RN4. La collecte s’effectuera automatiquement, sans intervention du conducteur, et les données seront transmises aux autorités fiscales régionales. Cette technologie vise à simplifier le paiement de l’écotaxe, à améliorer la traçabilité des trajets lourds et à encourager le renouvellement de flottes vers des véhicules moins polluants."
+  ],
+  "lexique": [
+   {
+    "terme": "Ecotaxe poids lourds",
+    "definition": "Taxe kilométrique appliquée aux véhicules de transport de marchandises de plus de 3,5 t, calculée en fonction du poids, du kilométrage parcouru et de la classe environnementale du véhicule."
+   },
+   {
+    "terme": "R‑PASS",
+    "definition": "Système de boîtiers blancs déployés en Alsace pour la collecte de l’écotaxe poids lourds, identique aux boîtiers ECPL mais différencié par la couleur."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les boîtiers utilisent des capteurs de lecture de plaque d’immatriculation et des systèmes de classification du poids du véhicule pour identifier chaque passage. Les informations sont envoyées en temps réel à un serveur central qui calcule le montant dû selon le kilomètre parcouru, le tonnage et la classe environnementale, puis génère la facturation automatisée.",
+   "applications": "Contrôle automatisé de la redevance poids lourds sur les réseaux autoroutiers, amélioration du suivi environnemental du transport routier, incitation à l’utilisation de véhicules plus propres grâce à une tarification différenciée."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T08:00:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/apres-les-boitiers-bleus-dans-lest-de-nouveaux-boitiers-blancs-font-leur-apparition-sur-nos-autoroutes-1480647.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Après les boîtiers bleus dans l'Est, de nouveaux boîtiers blancs font leur apparition sur nos autoroutes",
+    "date": "2026-12-12T08:00:58.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
+  "id": "a19971d704",
+  "titre": "PlayStation Portal 128 Go : un stockage mystérieux pour le streaming",
+  "titreOriginal": "Le nouveau PS Portal embarque 128 Go de stockage... mais personne ne sait vraiment à quoi ils vont servir",
+  "chapo": "Sony a ajouté 128 Go de mémoire interne à son PlayStation Portal, mais l’usage de cet espace reste flou. Le dispositif, dédié au Remote Play et au cloud gaming, ne devient pas une console autonome.",
+  "resume": "Le nouveau PlayStation Portal intègre 128 Go de stockage interne, une première pour ce lecteur à distance. Sony n’a pas encore précisé l’utilité de cette capacité, qui ne permet pas d’installer de jeux locaux.",
+  "corps": [
+   "Le PlayStation Portal, lancé en 2023 comme accessoire de streaming pour la PS5, vient d’être mis à jour avec 128 Go de mémoire interne, selon le magazine japonais Famitsu. Cette capacité, inhabituelle pour un appareil qui ne fait que diffuser des jeux via Remote Play ou le cloud PlayStation Plus Premium, soulève de nombreuses interrogations. Sony précise que ces gigaoctets ne serviront pas à installer des titres directement sur le dispositif, excluant ainsi une transformation en console portable autonome. La puce Snapdragon 662 qui équipe le Portal n’est pas conçue pour faire tourner localement les jeux les plus exigeants, même si certains évoquent la possibilité de jeux rétro (PS1, PS2, PSP).",
+   "La mise à jour logicielle 8.0.0 du Portal, récemment déployée, améliore le menu rapide et ouvre le cloud gaming aux comptes enfants disposant d’un abonnement Premium, favorisant le jeu simultané en famille. Sony évoque toutefois de « futures fonctionnalités » qui pourraient exploiter le nouveau stockage, sans en dévoiler les détails. Le modèle Midnight Black, doté de cette capacité, reste limité au Japon et à la Corée du Sud, aucune annonce de sortie en Europe pour le moment."
+  ],
+  "lexique": [
+   {
+    "terme": "Remote Play",
+    "definition": "Fonction qui permet de diffuser les jeux d’une console PlayStation sur un appareil distant via le réseau."
+   },
+   {
+    "terme": "Cloud gaming",
+    "definition": "Service qui exécute les jeux sur des serveurs distants et transmet le flux vidéo à l’appareil de l’utilisateur."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le Portal se connecte à une PS5 via Remote Play ou au cloud gaming de Sony. Le stockage interne de 128 Go n’est pas utilisé pour installer des jeux, mais pourrait servir à stocker des données temporaires, des mises à jour ou des futures fonctions logicielles.",
+   "applications": "Streaming de jeux depuis la PS5, accès au cloud gaming PlayStation Plus Premium, éventuelles futures fonctions locales (ex. sauvegardes, contenus additionnels)."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T23:15:04.042Z",
+  "dateOriginale": "2026-12-12T08:29:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-643729-le-nouveau-ps-portal-embarque-128-go-de-stockage-mais-personne-ne-sait-vraiment-a-quoi-ils-vont-servir.html",
+    "titre": "Le nouveau PS Portal embarque 128 Go de stockage... mais personne ne sait vraiment à quoi ils vont servir",
+    "date": "2026-12-12T08:29:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1
+ },
+ {
   "id": "dd4d1a58af",
   "titre": "Froid polaire : 70 km d'autonomie en plus grâce au préchauffage branché",
   "titreOriginal": "Des chercheurs testent 21 voitures électriques par temps froid, la Renault 5 perd plus de la moitié de son autonomie mais un geste simple permet de récupérer 70 km",
@@ -53,7 +732,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "09bf741a30",
@@ -108,7 +788,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "b35f805fd1",
@@ -164,7 +845,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "b0af023252",
@@ -220,7 +902,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "45dab7a69e",
@@ -239,7 +922,11 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "images/45dab7a69e.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
   "details": {
    "fonctionnement": "Il s'agit de fichiers d'image intégrés au système d'exploitation, accessibles via les paramètres de personnalisation de Windows 11.",
    "applications": "Personnalisation de l'interface utilisateur pour les particuliers et les professionnels."
@@ -267,7 +954,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "ab6dd50612",
@@ -290,7 +978,11 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "images/ab6dd50612.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
   "details": {
    "fonctionnement": "Les bornes délivrent une puissance maximale de 300 kW. Le système de stockage stationnaire EnergyArk 400 agit comme un tampon énergétique : il stocke l'électricité pour répondre instantanément aux pics de demande simultanés, évitant ainsi les surcharges du réseau local et garantissant une recharge rapide et stable pour les utilisateurs.",
    "applications": "Recharge rapide des véhicules électriques pour les spectateurs et résidents de l'agglomération lyonnaise. Gestion de la charge électrique dans les grandes enceintes sportives et de divertissement."
@@ -318,7 +1010,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "730ef68d1e",
@@ -341,7 +1034,11 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "images/730ef68d1e.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
   "details": {
    "fonctionnement": "Les mains robotiques traditionnelles utilisent des moteurs dans l'avant-bras reliés aux doigts par des câbles. Les nouvelles conceptions intègrent les moteurs directement dans les phalanges pour réduire l'encombrement et la complexité mécanique.",
    "applications": "Manipulation fine d'objets du quotidien (écriture, ouverture de serrures, prise de tasses), prothèses de main plus légères, et automatisation industrielle nécessitant une dextérité élevée."
@@ -369,7 +1066,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "ee664cb865",
@@ -420,7 +1118,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "4160a3d573",
@@ -472,7 +1171,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "534a152f98",
@@ -524,7 +1224,8 @@
     "langue": "en"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "7c9e4234de",
@@ -575,7 +1276,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "03adad6367",
@@ -622,7 +1324,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "ca9fb42dbd",
@@ -674,7 +1377,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "37251dba46",
@@ -721,7 +1425,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "1d696a5d69",
@@ -772,7 +1477,8 @@
     "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1
+  "sourcesRedigees": 1,
+  "themeOK": true
  },
  {
   "id": "ee7a3bf106",
