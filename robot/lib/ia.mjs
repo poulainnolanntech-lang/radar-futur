@@ -182,7 +182,8 @@ Règles absolues :
 - Écris en français, avec tes propres mots : ne recopie pas de phrases, ne traduis pas mot à mot.
 - Style clair et vivant, accessible à un lycéen curieux, sans exagération ni ton publicitaire.
 - "motsCles" : 2 à 4 mots-clés en anglais qui décrivent l'objet principal (pour chercher une photo).
-- "promptImage" : description en anglais d'une illustration réaliste et futuriste du sujet, sans texte ni logo ni personne réelle.
+- "sujetWikipedia" : le nom exact de l'objet, de l'entreprise ou de la technologie principale tel qu'il s'appelle sur Wikipédia (ex. « Renault 5 E-Tech », « OpenAI », « Starship »), ou "" si aucun.
+- "promptImage" : description en anglais d'une PHOTO réaliste de reportage qui montre concrètement le sujet (l'objet, son usage, le lieu, la scène), comme dans un magazine : cadrage, lumière naturelle, détails matériels. Pas de style futuriste, néon ou science-fiction sauf si le sujet l'est vraiment. Sans texte, sans logo, sans personne réelle identifiable.
 - "produits" : UNIQUEMENT si l'article parle d'un ou deux produits commerciaux précis (smartphone, ordinateur, tablette, montre, écouteurs, processeur, carte graphique, voiture électrique, robot, casque VR, écran, console...) : leur nom exact complet, la marque, la catégorie (en français, au singulier) et la gamme (entrée de gamme, milieu de gamme, haut de gamme). Le nom doit désigner UN modèle qu'on peut acheter, avec sa marque et son nom de modèle (ex. « Samsung Galaxy S26 Ultra », « Apple MacBook Air M5 13 pouces ») : jamais un logiciel, un système d'exploitation, un service, une gamme entière ou une description vague (« écran Samsung 5K », « Windows 11 », « les iPhone »). Produit pas encore annoncé officiellement ou simple rumeur : ne pas le mettre. Sinon une liste vide.
 - "rubrique" : une seule valeur parmi ia, robotique, informatique, electronique, automobile, automatisation, spatial, emergentes, telecom.
 - Plusieurs sources peuvent être fournies (dont des résumés trouvés en vérifiant sur Internet) : croise-les, garde ce qu'elles confirment, signale les désaccords.
@@ -193,18 +194,18 @@ Tu écris un article COMPLET et détaillé. Titre accrocheur mais fidèle (90 ca
 "corps" : 4 à 6 paragraphes (la nouvelle, le contexte, pourquoi c'est important, la suite possible).
 "lexique" : 2 à 4 termes techniques expliqués.
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_MOYEN = `${REGLES}
 Tu écris un article de taille moyenne. Titre accrocheur mais fidèle (90 caractères maximum).
 "corps" : 2 ou 3 paragraphes. "lexique" : 1 ou 2 termes techniques expliqués (ou liste vide).
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_BREFS = `${REGLES}
 Tu reçois plusieurs petites actualités. Pour CHACUNE, écris une brève en français : un titre (80 caractères maximum),
 un résumé de 2 phrases et un court paragraphe d'explication.
-Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false}]}
+Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"sujetWikipedia":"","promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false}]}
 Pour une actualité hors sujet, renvoie seulement {"id":"...","horsSujet":true}.`;
 
 /* ---------- Choix de l'etage selon l'importance ---------- */
@@ -306,22 +307,28 @@ function noteSansIA(motsCles, description) {
   if (!mots.length) return 0;
   return mots.filter(m => d.includes(m)).length / mots.length;
 }
+// Renvoie { principale: index ou -1, galerie: [index...] } : la meilleure image pour l'article,
+// et jusqu'a 3 autres images pertinentes pour une petite galerie « En images ».
 export async function choisirImage(article, candidats, reglages, motsCles, avecIA = false) {
-  if (!candidats.length) return -1;
+  const vide = { principale: -1, galerie: [] };
+  if (!candidats.length) return vide;
   if (avecIA) {
-    const systeme = `Tu choisis l'illustration d'un article. Note de 0 à 10 la correspondance de chaque image avec le sujet PRÉCIS de l'article
-(10 = montre exactement l'objet ou l'événement ; 5 = même domaine mais pas le même objet ; 0 = sans rapport).
-Réponds en JSON : {"meilleure": numéro, "note": nombre}.`;
+    const systeme = `Tu choisis les photos d'un article. Note de 0 à 10 la correspondance de CHAQUE image avec le sujet PRÉCIS de l'article
+(10 = montre exactement l'objet, l'entreprise ou l'événement dont parle l'article ; 7 = montre le même objet sous un autre angle ou un élément directement lié ;
+5 = même domaine mais pas le même objet ; 0 = sans rapport). Une image d'un ancien modèle ou d'un concurrent vaut 4 au maximum.
+Réponds en JSON : {"notes":[{"numero":0,"note":0}]}.`;
     try {
       const r = (await appeler(reglages, 'outil', systeme, JSON.stringify({ article: { titre: article.titre, resume: article.resume },
-        images: candidats.map((c, i) => ({ numero: i, description: String(c.description).slice(0, 200) })) }), 200)).json;
-      const i = Number(r.meilleure), note = Number(r.note);
-      return Number.isInteger(i) && i >= 0 && i < candidats.length && note >= (reglages.images?.noteMinimale ?? 7) ? i : -1;
+        images: candidats.map((c, i) => ({ numero: i, description: String(c.description).slice(0, 220) })) }), 400)).json;
+      const notes = (Array.isArray(r?.notes) ? r.notes : []).map(x => ({ i: Number(x.numero), n: Number(x.note) })).filter(x => Number.isInteger(x.i) && x.i >= 0 && x.i < candidats.length && isFinite(x.n)).sort((a, b) => b.n - a.n);
+      const min = reglages.images?.noteMinimale ?? 8;
+      const principale = notes[0] && notes[0].n >= min ? notes[0].i : -1;
+      return { principale, galerie: notes.filter(x => x.i !== principale && x.n >= (reglages.images?.noteGalerie ?? 7)).slice(0, 3).map(x => x.i) };
     } catch { /* repli sans IA */ }
   }
   let meilleure = -1, max = 0;
   candidats.forEach((c, i) => { const n = noteSansIA(motsCles, c.description); if (n > max) { max = n; meilleure = i; } });
-  return max >= (reglages.images?.correspondanceMinimale ?? 0.75) ? meilleure : -1;
+  return { principale: max >= (reglages.images?.correspondanceMinimale ?? 0.75) ? meilleure : -1, galerie: [] };
 }
 
 // Controle a posteriori : l'IA relit les titres deja publies et signale ceux qui sont hors du theme.

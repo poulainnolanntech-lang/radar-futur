@@ -1,0 +1,115 @@
+// CATALOGUE DES PRODUITS (comparateur et Labo IA)
+// Une base de fiches produits rangees par categorie, enrichie petit a petit a chaque passage du robot :
+//  - produits de depart (config/produits-depart.json),
+//  - produits cites dans les articles du site,
+//  - produits cites dans les classements et tests de la presse (Google Actualites, une categorie par passage),
+//  - puis rafraichissement des fiches les plus anciennes.
+// Fichiers ecrits : site/data/catalogue/index.json (liste legere) et site/data/catalogue/<categorie>.json (fiches completes).
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { CATEGORIES, categorie, devinerCategorie, categoriesPourSite } from '../../assistant/categories.mjs';
+import { ficheComplete, identifiantProduit, correspondance, presse, sansAccents } from '../../assistant/enquete.mjs';
+import { appelerEtage } from './ia.mjs';
+
+const lireJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
+const ecrireJSON = async (f, x) => { await writeFile(f, JSON.stringify(x) + '\n'); };
+const jour = () => new Date().toISOString().slice(0, 10);
+
+export async function majCatalogue({ racine, dossierDonnees, etat, reglages, journal, tempsRestant, produitsArticles = [] }) {
+  const R = { parPassage: 4, maxParJour: 140, tavilyParJour: 12, rafraichirApresJours: 45, ...(reglages.catalogue || {}) };
+  const dossier = join(dossierDonnees, 'catalogue');
+  await mkdir(dossier, { recursive: true });
+  const E = etat.catalogue = { file: [], echecs: {}, classements: {}, jour: '', n: 0, tavily: 0, ...(etat.catalogue || {}) };
+  if (E.jour !== jour()) Object.assign(E, { jour: jour(), n: 0, tavily: 0 });
+
+  // Fiches existantes, par categorie
+  const fiches = {};
+  for (const c of CATEGORIES) fiches[c.id] = await lireJSON(join(dossier, `${c.id}.json`), []);
+  const existe = (nom, cat) => (fiches[cat] || []).some(f => f.id === identifiantProduit(nom) || correspondance(nom, f.nom) >= 0.9 && correspondance(f.nom, nom) >= 0.9);
+  const enFile = (nom, cat) => E.file.some(x => x.cat === cat && identifiantProduit(x.nom) === identifiantProduit(nom));
+  const ajouter = (nom, cat, origine, prioritaire = false) => {
+    nom = String(nom || '').replace(/\s+/g, ' ').trim();
+    if (!nom || nom.length < 3 || nom.split(' ').length < 2 || !categorie(cat) || existe(nom, cat) || enFile(nom, cat) || (E.echecs[identifiantProduit(nom)] || 0) >= 2) return false;
+    const x = { nom, cat, origine, ajoute: new Date().toISOString() };
+    if (prioritaire) E.file.unshift(x); else E.file.push(x);
+    return true;
+  };
+
+  // 1. Produits de depart (une seule fois)
+  if (!E.depart) {
+    const depart = await lireJSON(join(racine, 'config/produits-depart.json'), {});
+    let n = 0;
+    // on alterne les categories pour que le comparateur se remplisse partout en meme temps
+    const listes = Object.entries(depart).filter(([k]) => !k.startsWith('_'));
+    for (let i = 0; i < 20; i++) for (const [cat, noms] of listes) if (noms[i] && ajouter(noms[i], cat, 'depart')) n++;
+    E.depart = jour();
+    journal.push(`Catalogue : ${n} produits de départ mis en file`);
+  }
+
+  // 2. Produits cites dans les nouveaux articles (prioritaires : on en parle maintenant)
+  for (const p of produitsArticles) {
+    const cat = categorie(p.categorieId)?.id || devinerCategorie(`${p.categorie || ''} ${p.nom}`);
+    if (cat) ajouter(p.marque && !sansAccents(p.nom).includes(sansAccents(p.marque)) ? `${p.marque} ${p.nom}` : p.nom, cat, 'article', true);
+  }
+
+  // 3. Classements et tests de la presse : une categorie par passage, chacune au plus une fois par jour
+  const aRegarder = CATEGORIES.filter(c => E.classements[c.id] !== jour()).sort((a, b) => (fiches[a.id].length - fiches[b.id].length));
+  if (aRegarder.length && tempsRestant() && E.n < R.maxParJour) {
+    const c = aRegarder[0];
+    E.classements[c.id] = jour();
+    try {
+      const titres = [...await presse(`meilleur ${c.singulier} 2026`), ...await presse(`test ${c.singulier}`)].map(t => t.titre).filter((t, i, l) => l.indexOf(t) === i).slice(0, 30);
+      if (titres.length) {
+        const r = await appelerEtage(reglages, 'outil', `On te donne des titres d'articles de la presse française sur les ${c.nom.toLowerCase()}.
+Extrais les modèles PRÉCIS de produits cités (nom commercial complet avec la marque, ex. « Samsung Galaxy S26 Ultra »), uniquement de la catégorie ${c.nom}, sortis depuis 2024.
+Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en JSON : {"produits":["..."]}`, titres.join('\n'), 600);
+        let n = 0;
+        for (const nom of (Array.isArray(r?.produits) ? r.produits : []).slice(0, 12)) if (ajouter(String(nom), c.id, 'presse')) n++;
+        if (n) journal.push(`Catalogue : ${n} nouveau(x) produit(s) repéré(s) dans la presse (${c.nom})`);
+      }
+    } catch (e) { journal.push(`Catalogue (classements) : ${e.message}`); }
+  }
+
+  // 4. Fiches : enquete + IA, quelques-unes par passage
+  const demander = (systeme, utilisateur, max) => appelerEtage(reglages, 'moyen', systeme, utilisateur, max);
+  let faites = 0;
+  while (faites < R.parPassage && E.n < R.maxParJour && tempsRestant()) {
+    let x = E.file.shift();
+    if (!x) {
+      // file vide : on rafraichit la fiche la plus ancienne
+      const vieilles = CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => Date.now() - Date.parse(f.majLe || 0) > R.rafraichirApresJours * 864e5)
+        .sort((a, b) => Date.parse(a.f.majLe || 0) - Date.parse(b.f.majLe || 0));
+      if (!vieilles.length) break;
+      x = { nom: vieilles[0].f.nom, cat: vieilles[0].cat, origine: 'rafraichissement' };
+    }
+    try {
+      const fiche = await ficheComplete(x.nom, x.cat, demander, { tavilyCle: E.tavily < R.tavilyParJour ? process.env.TAVILY_API_KEY : '' });
+      if (fiche.tavily) E.tavily++;
+      fiche.origine = x.origine;
+      const liste = fiches[x.cat];
+      const i = liste.findIndex(f => f.id === fiche.id || f.id === identifiantProduit(x.nom));
+      if (i >= 0) { fiche.ajouteLe = liste[i].ajouteLe; liste[i] = fiche; } else { fiche.ajouteLe = fiche.majLe; liste.push(fiche); }
+      journal.push(`Catalogue : fiche ${x.origine === 'rafraichissement' ? 'mise à jour' : 'créée'} pour ${fiche.nom} (${categorie(x.cat).nom}, note ${fiche.note ?? '—'}, confiance ${fiche.confiance})`);
+    } catch (e) {
+      const id = identifiantProduit(x.nom);
+      E.echecs[id] = (E.echecs[id] || 0) + 1;
+      if (E.echecs[id] < 2) E.file.push(x);   // on reessaiera plus tard (une seule fois)
+      journal.push(`Catalogue : ${x.nom} : ${e.message}`);
+      if (/saturée|quota|429/i.test(e.message)) break;
+    }
+    faites++; E.n++;
+  }
+  E.file = E.file.slice(0, 1500);
+  E.echecs = Object.fromEntries(Object.entries(E.echecs).slice(-1500));
+
+  // 5. Ecriture : fichiers par categorie + index leger + categories pour le site
+  const index = [];
+  for (const c of CATEGORIES) {
+    const liste = fiches[c.id].sort((a, b) => (b.note ?? -1) - (a.note ?? -1));
+    await ecrireJSON(join(dossier, `${c.id}.json`), liste);
+    for (const f of liste) index.push({ id: f.id, nom: f.nom, marque: f.marque, categorie: c.id, gamme: f.gamme, note: f.note, prix: typeof f.specs?.prix === 'number' ? f.specs.prix : null, sortie: f.specs?.sortie || '', image: f.image?.url || '', confiance: f.confiance, majLe: f.majLe });
+  }
+  await ecrireJSON(join(dossier, 'index.json'), index);
+  await ecrireJSON(join(dossierDonnees, 'categories.json'), categoriesPourSite().map(c => ({ ...c, nombre: fiches[c.id].length })));
+  return { fiches: index.length, faites, enFile: E.file.length };
+}

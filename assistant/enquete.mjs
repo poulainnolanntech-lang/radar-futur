@@ -1,0 +1,248 @@
+// Enquete sur un produit : rassemble ce qu'on trouve gratuitement sur Internet, puis l'IA en tire
+// une fiche normalisee (caracteristiques de la categorie, notes par critere, avis de la presse, sources).
+// Utilise par le robot (catalogue, sur GitHub) et par l'assistant (Labo IA, sur Cloudflare).
+//
+// Sources, de la plus structuree a la plus large :
+//  1. Wikipedia (francais puis anglais) : texte, fiche technique (infobox) et photo libre de droits ;
+//  2. GSMArena pour les smartphones, tablettes et montres (fiche technique tres complete) ;
+//  3. Google Actualites : titres des tests de la presse (souvent avec la note) ;
+//  4. Tavily (recherche web, 1 000 recherches gratuites par mois) si la cle TAVILY_API_KEY existe.
+import { CATEGORIES, categorie, devinerCategorie, noteGlobale } from './categories.mjs';
+
+const UA = { 'User-Agent': 'RadarFutur/2.0 (https://poulainnolanntech-lang.github.io/radar-futur/; fiches produits)' };
+export const sansAccents = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const mots = s => sansAccents(s).replace(/[^a-z0-9+]+/g, ' ').trim().split(' ').filter(Boolean);
+const decoder = t => String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const coupe = (s, n) => String(s || '').slice(0, n);
+export const identifiantProduit = nom => mots(nom).join('-').slice(0, 80);
+
+// Le titre trouve correspond-il au produit cherche ? Tous les mots contenant un chiffre (S26, 990, M5...)
+// doivent y etre, et la majorite des autres aussi : on ne confond pas un Galaxy S25 avec un S26.
+export function correspondance(nom, titre) {
+  const a = mots(nom).filter(m => !['de', 'la', 'le', 'the', 'pouces', 'go', 'to', 'edition'].includes(m)), b = new Set(mots(titre));
+  if (!a.length) return 0;
+  const chiffres = a.filter(m => /\d/.test(m));
+  if (chiffres.some(m => !b.has(m) && ![...b].some(x => x.replace(/[^0-9a-z]/g, '') === m.replace(/[^0-9a-z]/g, '')))) return 0;
+  // la marque (premier mot) est souvent absente des titres (« Galaxy S26 » sur GSMArena) : on ne la compte pas
+  const base = !b.has(a[0]) && a.length > 1 ? a.slice(1) : a;
+  return base.filter(m => b.has(m)).length / base.length;
+}
+
+async function lire(url, { json = false, delai = 12000, jina = false } = {}) {
+  const essais = jina ? [url, `https://r.jina.ai/${url}`] : [url];
+  for (const u of essais) {
+    try {
+      const r = await fetch(u, { headers: { ...UA, ...(u.startsWith('https://r.jina.ai/') ? { 'X-Return-Format': 'html' } : {}) }, signal: AbortSignal.timeout(delai) });
+      if (!r.ok) continue;
+      return json ? await r.json() : await r.text();
+    } catch { /* essai suivant */ }
+  }
+  return null;
+}
+
+/* ---------- 1. Wikipedia ---------- */
+function infobox(wikitexte) {
+  const debut = wikitexte.search(/\{\{\s*(infobox|infoboîte|fiche technique)/i);
+  if (debut < 0) return '';
+  let niveau = 0, i = debut;
+  for (; i < wikitexte.length; i++) {
+    if (wikitexte.startsWith('{{', i)) { niveau++; i++; } else if (wikitexte.startsWith('}}', i)) { niveau--; i++; if (!niveau) break; }
+  }
+  return wikitexte.slice(debut, i).split('\n').filter(l => /^\s*\|\s*[^=]+=\s*\S/.test(l))
+    .map(l => l.replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/\{\{[^{}]*\|([^{}|]*)\}\}/g, '$1').replace(/'''?|<br\s*\/?>/g, ' ').replace(/\s+/g, ' ').trim())
+    .filter(l => l.length < 220).slice(0, 45).join('\n');
+}
+export async function wikipedia(nom) {
+  for (const langue of ['fr', 'en']) {
+    const base = `https://${langue}.wikipedia.org/w/api.php?format=json&origin=*`;
+    const s = await lire(`${base}&action=query&list=search&srlimit=4&srsearch=${encodeURIComponent(nom)}`, { json: true });
+    const titres = (s?.query?.search || []).map(x => x.title);
+    const titre = titres.map(t => [correspondance(nom, t), t]).sort((x, y) => y[0] - x[0]).find(x => x[0] >= 0.6)?.[1];
+    if (!titre) continue;
+    const p = await lire(`${base}&action=query&prop=extracts|pageimages|revisions&rvprop=content&rvslots=main&rvsection=0&explaintext=1&exchars=3500&piprop=thumbnail|name&pithumbsize=900&titles=${encodeURIComponent(titre)}`, { json: true });
+    const page = Object.values(p?.query?.pages || {})[0];
+    if (!page?.extract) continue;
+    const wt = page.revisions?.[0]?.slots?.main?.['*'] || '';
+    return { langue, titre, lien: `https://${langue}.wikipedia.org/wiki/${encodeURIComponent(titre.replace(/ /g, '_'))}`, texte: page.extract, infobox: infobox(wt),
+      image: page.thumbnail?.source ? { url: page.thumbnail.source, fichier: page.pageimage } : null };
+  }
+  return null;
+}
+// Credit et licence d'une image de Wikimedia Commons (obligatoire pour l'afficher)
+export async function creditCommons(fichier) {
+  if (!fichier) return null;
+  const j = await lire(`https://commons.wikimedia.org/w/api.php?format=json&origin=*&action=query&prop=imageinfo&iiprop=extmetadata|url&titles=${encodeURIComponent('File:' + fichier)}`, { json: true });
+  const info = Object.values(j?.query?.pages || {})[0]?.imageinfo?.[0];
+  const meta = info?.extmetadata || {};
+  const licence = decoder(meta.LicenseShortName?.value || '');
+  if (!licence) return null;
+  return { credit: `${coupe(decoder(meta.Artist?.value || '') || 'Auteur inconnu', 80)} — ${licence}, via Wikimedia Commons`, lien: info.descriptionurl };
+}
+
+/* ---------- 2. GSMArena (smartphones, tablettes, montres) ---------- */
+export async function gsmarena(nom) {
+  const html = await lire(`https://www.gsmarena.com/results.php3?sQuickSearch=yes&sName=${encodeURIComponent(nom.replace(/\b(apple|5g)\b/gi, '').trim())}`, { jina: true });
+  if (!html) return null;
+  const liens = [...html.matchAll(/<a href="([a-z0-9_]+-\d+\.php)"[^>]*>[\s\S]*?<strong>(?:<span>)?([\s\S]*?)<\/strong>/g)].map(m => ({ url: `https://www.gsmarena.com/${m[1]}`, titre: decoder(m[2]) }));
+  const choix = liens.map(l => [correspondance(nom.replace(/\b(apple|5g)\b/gi, ''), l.titre), l]).sort((x, y) => y[0] - x[0]).find(x => x[0] >= 0.75)?.[1];
+  if (!choix) return null;
+  const page = await lire(choix.url, { jina: true });
+  if (!page) return null;
+  const lignes = [];
+  for (const table of page.split(/<table/i).slice(1)) {
+    const section = decoder((table.match(/<th[^>]*>([\s\S]*?)<\/th>/) || [])[1]);
+    for (const m of table.matchAll(/<td class="ttl">([\s\S]*?)<\/td>\s*<td class="nfo"[^>]*>([\s\S]*?)<\/td>/g)) {
+      const t = decoder(m[1]), v = decoder(m[2]);
+      if (v) lignes.push(`${section ? section + ' / ' : ''}${t && t !== '&nbsp;' ? t : ''} : ${v}`);
+    }
+  }
+  if (lignes.length < 5) return null;
+  return { titre: choix.titre, lien: choix.url, specs: coupe(lignes.join('\n'), 3500) };
+}
+
+/* ---------- 3. Presse (Google Actualites) ---------- */
+export async function presse(nom) {
+  const res = [];
+  for (const [q, fr] of [[`"${nom}" test`, true], [`${nom} avis note`, true], [`"${nom}" review`, false]]) {
+    const xml = await lire(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=${fr ? 'fr' : 'en-US'}&gl=${fr ? 'FR' : 'US'}&ceid=${fr ? 'FR:fr' : 'US:en'}`);
+    if (!xml) continue;
+    for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+      const titre = decoder((m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1]);
+      const lien = decoder((m[1].match(/<link>([\s\S]*?)<\/link>/) || [])[1]);
+      const source = decoder((m[1].match(/<source[^>]*>([\s\S]*?)<\/source>/) || [])[1]);
+      const date = decoder((m[1].match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1]);
+      const court = titre.replace(/\s[-–]\s[^-–]+$/, '');
+      if (titre && correspondance(nom, titre) >= 0.6 && !res.some(r => r.titre === court)) res.push({ titre: court, source, lien, date: date ? new Date(date).toISOString().slice(0, 10) : '' });
+    }
+    if (res.length >= 14) break;
+  }
+  return res.slice(0, 14);
+}
+
+/* ---------- 4. Recherche web Tavily (facultative) ---------- */
+export async function tavily(cle, requete, n = 6) {
+  if (!cle) return [];
+  try {
+    const r = await fetch('https://api.tavily.com/search', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cle}` },
+      body: JSON.stringify({ query: requete, search_depth: 'basic', max_results: n, include_answer: false }), signal: AbortSignal.timeout(20000)
+    });
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j.results || []).map(x => ({ titre: decoder(x.title), url: x.url, contenu: coupe(decoder(x.content), 700) })).filter(x => x.url && x.contenu);
+  } catch { return []; }
+}
+
+/* ---------- Dossier complet ---------- */
+export async function enqueter(nom, idCategorie, { tavilyCle = '', avecTavily = true } = {}) {
+  const cat = categorie(idCategorie);
+  const mobile = ['smartphone', 'tablette', 'montre'].includes(idCategorie);
+  const [wiki, gsm, articles] = await Promise.all([wikipedia(nom), mobile ? gsmarena(nom) : null, presse(nom)]);
+  // La recherche web (quota limite) ne sert que si les sources gratuites sont maigres
+  const maigre = !gsm && (!wiki || wiki.infobox.length < 300);
+  const web = avecTavily && tavilyCle && (maigre || articles.length < 3)
+    ? await tavily(tavilyCle, `${nom} ${cat ? cat.singulier : ''} fiche technique caractéristiques prix test note`) : [];
+  const sources = [
+    ...(gsm ? [{ nom: 'GSMArena', titre: gsm.titre, url: gsm.lien }] : []),
+    ...(wiki ? [{ nom: 'Wikipédia', titre: wiki.titre, url: wiki.lien }] : []),
+    ...web.map(w => ({ nom: (() => { try { return new URL(w.url).hostname.replace(/^www\./, ''); } catch { return 'Web'; } })(), titre: w.titre, url: w.url })),
+    ...articles.slice(0, 8).map(a => ({ nom: a.source || 'Presse', titre: a.titre, url: a.lien }))
+  ].filter((x, i, t) => x.url && t.findIndex(y => y.url === x.url) === i);
+  return { nom, categorie: idCategorie, wikipedia: wiki, gsmarena: gsm, presse: articles, web, sources, tavilyUtilise: web.length > 0,
+    richesse: (gsm ? 3 : 0) + (wiki ? (wiki.infobox.length > 300 ? 2 : 1) : 0) + Math.min(3, articles.length / 3) + Math.min(3, web.length / 2) };
+}
+
+/* ---------- Fiche normalisee par l'IA ---------- */
+export function consigneFiche(cat) {
+  return `Tu es l'expert produits de Radar Futur, un média high-tech français. Tu établis la fiche d'un produit de la catégorie « ${cat.nom} »
+à partir d'un dossier de sources (fiches techniques, Wikipédia, titres de tests de la presse, extraits du web). Tu n'as pas eu le produit en main.
+RÈGLES :
+- "specs" : remplis UNIQUEMENT les caractéristiques présentes dans les sources ; sinon null. Valeurs "nombre" : un nombre seul dans l'unité demandée
+  (convertis si besoin : 6,7" -> 6.7 ; 1,2 kg -> 1.2 ; 5 000 mAh -> 5000). Valeurs "oui" : true ou false. Valeurs "texte" : court (moins de 60 caractères).
+- "prix" : prix de lancement en France en euros si connu (nombre), sinon null. "sortie" : "AAAA-MM" si connue.
+- "notes" : une note sur 10 (une décimale) par critère, justifiée par les caractéristiques et l'avis de la presse, en comparant aux produits actuels
+  de la même catégorie. Note null si les sources ne permettent pas de juger ce critère. Sois exigeant : 9+ = parmi les meilleurs du marché.
+- "notesPresse" : seulement les notes EXPLICITES trouvées dans les sources (ex. « 8/10 », « 4,5/5 », « 17/20 »), avec le média.
+- "confiance" : "élevée" si fiche technique complète et plusieurs tests, "moyenne" si partiel, "faible" si très peu d'informations.
+- Si le dossier parle d'un AUTRE modèle (génération différente, autre taille), ne reprends pas ses caractéristiques.
+Caractéristiques attendues (clé : nom [type, unité]) :
+${cat.specs.map(s => `${s.cle} : ${s.nom} [${s.type}${s.unite ? ', ' + s.unite : ''}]`).join('\n')}
+Critères à noter (clé : nom) : ${cat.criteres.map(c => `${c.cle} : ${c.nom}`).join(' ; ')}
+Réponds en JSON : {"nom":"nom commercial exact","marque":"","gamme":"entrée de gamme|milieu de gamme|haut de gamme","resume":"2 phrases","specs":{},"notes":{},"notesPresse":[{"media":"","note":"8/10"}],"pointsForts":["3 à 5"],"pointsFaibles":["2 à 4"],"pourQui":"une phrase","verdict":"2 phrases","confiance":"","manquants":["caractéristiques importantes introuvables"]}`;
+}
+
+export function texteDossier(d, max = 9000) {
+  const parts = [`PRODUIT CHERCHÉ : ${d.nom}`];
+  if (d.gsmarena) parts.push(`FICHE TECHNIQUE (GSMArena, ${d.gsmarena.titre}) :\n${d.gsmarena.specs}`);
+  if (d.wikipedia) parts.push(`WIKIPÉDIA (${d.wikipedia.titre}) :\n${d.wikipedia.infobox ? 'Infobox :\n' + d.wikipedia.infobox + '\n' : ''}${coupe(d.wikipedia.texte, 2200)}`);
+  if (d.web?.length) parts.push(`EXTRAITS DU WEB :\n${d.web.map(w => `- ${w.titre} (${w.url}) : ${w.contenu}`).join('\n')}`);
+  if (d.presse?.length) parts.push(`TITRES DE TESTS DE LA PRESSE :\n${d.presse.map(p => `- ${p.source ? p.source + ' : ' : ''}${p.titre}${p.date ? ' (' + p.date + ')' : ''}`).join('\n')}`);
+  return coupe(parts.join('\n\n'), max);
+}
+
+const nombre10 = v => { const x = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(x) ? Math.max(0, Math.min(10, Math.round(x * 10) / 10)) : null; };
+const enTexte = v => typeof v === 'string' ? v.trim() : v && typeof v === 'object' ? String(v.texte || v.nom || Object.values(v).find(x => typeof x === 'string') || '') : (v === undefined || v === null ? '' : String(v));
+// Convertit « 8/10 », « 4,5/5 », « 17/20 », « 85 % » en note sur 10
+export function noteSur10(texte) {
+  const t = String(texte || '').replace(',', '.');
+  let m = t.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+)/);
+  if (m && +m[2] > 0 && +m[1] <= +m[2]) return Math.round(+m[1] / +m[2] * 100) / 10;
+  m = t.match(/(\d+(?:\.\d+)?)\s*%/);
+  return m && +m[1] <= 100 ? Math.round(+m[1]) / 10 : null;
+}
+
+export function nettoyerFicheProduit(r, cat, dossier) {
+  const specs = {};
+  for (const s of cat.specs) {
+    let v = r?.specs?.[s.cle];
+    if (v === undefined || v === null || v === '' || /non (précisé|communiqué|disponible)|inconnu|n\/a/i.test(String(v))) continue;
+    if (s.type === 'nombre') { const x = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); if (!isFinite(x)) { const t = enTexte(v); if (t) specs[s.cle] = t.slice(0, 60); continue; } v = x; }
+    else if (s.type === 'oui') v = v === true || /^(oui|yes|true)/i.test(String(v)) ? true : v === false || /^(non|no|false)/i.test(String(v)) ? false : enTexte(v).slice(0, 60);
+    else v = enTexte(v).slice(0, 80);
+    if (v !== '') specs[s.cle] = v;
+  }
+  if (specs.prix === undefined && isFinite(parseFloat(r?.prix))) specs.prix = parseFloat(r.prix);
+  if (specs.sortie === undefined && r?.sortie) specs.sortie = enTexte(r.sortie).slice(0, 10);
+  const notes = {};
+  for (const c of cat.criteres) { const n = nombre10(r?.notes?.[c.cle]); if (n !== null) notes[c.cle] = n; }
+  const notesPresse = (Array.isArray(r?.notesPresse) ? r.notesPresse : []).filter(x => x && x.media && x.note).map(x => ({ media: enTexte(x.media).slice(0, 40), note: enTexte(x.note).slice(0, 12), sur10: noteSur10(x.note) })).filter(x => x.sur10 !== null).slice(0, 8);
+  const moyennePresse = notesPresse.length ? Math.round(notesPresse.reduce((s, x) => s + x.sur10, 0) / notesPresse.length * 10) / 10 : null;
+  const noteCriteres = noteGlobale(cat, notes);
+  // La note de la presse compte pour moitie quand elle existe : ce sont de vrais tests
+  const note = noteCriteres === null ? moyennePresse : moyennePresse === null ? noteCriteres : Math.round((noteCriteres + moyennePresse) / 2 * 10) / 10;
+  const liste = v => (Array.isArray(v) ? v : []).map(enTexte).filter(Boolean).map(x => x.slice(0, 160)).slice(0, 6);
+  return {
+    id: identifiantProduit(enTexte(r?.nom) || dossier.nom), nom: enTexte(r?.nom).slice(0, 90) || dossier.nom, marque: enTexte(r?.marque).slice(0, 40), categorie: cat.id,
+    gamme: /entr/i.test(r?.gamme) ? 'entrée de gamme' : /haut/i.test(r?.gamme) ? 'haut de gamme' : /milieu|moyen/i.test(r?.gamme) ? 'milieu de gamme' : '',
+    resume: enTexte(r?.resume).slice(0, 400), specs, notes, note, noteCriteres, notesPresse, moyennePresse,
+    pointsForts: liste(r?.pointsForts), pointsFaibles: liste(r?.pointsFaibles), pourQui: enTexte(r?.pourQui).slice(0, 300), verdict: enTexte(r?.verdict).slice(0, 500),
+    confiance: /lev/i.test(r?.confiance) ? 'élevée' : /faible/i.test(r?.confiance) ? 'faible' : 'moyenne', manquants: liste(r?.manquants),
+    sources: dossier.sources.slice(0, 12), majLe: new Date().toISOString()
+  };
+}
+
+// Enquete + fiche en une fois. demander(systeme, utilisateur, maxTokens) -> objet JSON (fourni par le robot ou l'assistant)
+export async function ficheComplete(nom, idCategorie, demander, options = {}) {
+  const cat = categorie(idCategorie);
+  if (!cat) throw new Error('Catégorie inconnue');
+  const dossier = await enqueter(nom, idCategorie, options);
+  if (dossier.richesse < 1) throw new Error(`Je n'ai trouvé presque aucune information fiable sur « ${nom} ». Vérifiez le nom exact du modèle.`);
+  const r = await demander(consigneFiche(cat), texteDossier(dossier, options.max || 9000), 1800);
+  const fiche = nettoyerFicheProduit(r, cat, dossier);
+  // Photo libre de droits de Wikipedia (avec son credit)
+  if (dossier.wikipedia?.image && correspondance(nom, dossier.wikipedia.titre) >= 0.75) {
+    const c = await creditCommons(dossier.wikipedia.image.fichier).catch(() => null);
+    if (c) fiche.image = { url: dossier.wikipedia.image.url, ...c };
+  }
+  fiche.tavily = dossier.tavilyUtilise;
+  return fiche;
+}
+
+// Categorie d'un produit : mots-cles d'abord, sinon l'IA tranche parmi la liste
+export async function trouverCategorie(nom, demander) {
+  const devine = devinerCategorie(nom);
+  if (devine) return devine;
+  const r = await demander(`Classe ce produit high-tech dans UNE de ces catégories (réponds par l'id) : ${CATEGORIES.map(c => `${c.id} (${c.nom})`).join(', ')}.
+Si ce n'est pas un produit high-tech de ces catégories, réponds "aucune". Réponds en JSON : {"categorie":"id"}`, nom, 60);
+  return categorie(r?.categorie)?.id || '';
+}

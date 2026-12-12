@@ -2,9 +2,9 @@
 // Pages, styles et scripts : la version en mémoire tout de suite, mise à jour en arrière-plan.
 // Données (articles, tests...) : le réseau d'abord, la mémoire si pas de connexion.
 // V doit être la même que le « ?v= » des fichiers dans index.html : ainsi un ancien fichier ne se mélange jamais au nouveau.
-const V = '2026-12-07-r6';
+const V = '2026-12-13-r7';
 const VERSION = `rf-${V}`;
-const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
+const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/produits.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-2.webp',
   'images-site/orbe-ia-grande.webp', 'images-site/logo-site.webp', 'mentions-legales.html', '404.html'];
 const DONNEES = ['data/articles.json', 'data/rubriques.json', 'data/tests.json', 'data/comparatifs.json', 'data/meta.json'];

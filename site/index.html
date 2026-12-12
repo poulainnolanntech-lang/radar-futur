@@ -33,13 +33,13 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap"></noscript>
   <link rel="alternate" type="application/rss+xml" title="Radar Futur" href="rss.xml">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-07-r6">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-13-r7">
   <script>try { const r = document.documentElement, l = k => JSON.parse(localStorage.getItem('rf-' + k));
     const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     if (app) r.classList.add('mode-app');
     if (!app && sessionStorage.getItem('rf-vu')) r.classList.add('sans-demarrage'); sessionStorage.setItem('rf-vu', '1');
     r.dataset.theme = l('theme') || 'auto'; r.dataset.taille = l('taille') || 'normal';
-    r.dataset.lecture = l('lecture') || 'non'; r.dataset.verre = l('verre') || 'oui'; r.dataset.police = l('police') || 'classique'; } catch (e) {}</script>
+    r.dataset.lecture = l('lecture') || 'non'; r.dataset.verre = l('verre') || 'oui'; r.dataset.police = l('police') || 'classique'; r.dataset.ambiance = l('ambiance') || 'oui'; } catch (e) {}</script>
 </head>
 <body>
   <div class="demarrage" id="demarrage" aria-hidden="true">
@@ -57,7 +57,7 @@
     <nav class="nav-principale" id="nav-principale" aria-label="Sections">
       <a href="#/" data-page="">À la une</a>
       <a href="#/tests" data-page="tests">Tests</a>
-      <a href="#/comparatifs" data-page="comparatifs">Comparatifs</a>
+      <a href="#/comparateur" data-page="comparateur">Comparateur</a>
       <a href="#/labo" data-page="labo" class="nav-labo">Labo IA</a>
     </nav>
     <form class="recherche" role="search" id="form-recherche">
@@ -84,7 +84,7 @@
         <div><strong>Radar Futur</strong><span>L’actualité high-tech expliquée par l’IA, à partir des meilleurs médias.</span><span id="maj"></span></div>
       </div>
       <nav class="pied-liens" aria-label="Pied de page">
-        <a href="#/tests">Tests</a><a href="#/comparatifs">Comparatifs</a><a href="#/labo">Labo IA</a><a href="#/favoris">Mes favoris</a><a href="rss.xml">Flux RSS</a>
+        <a href="#/tests">Tests</a><a href="#/comparateur">Comparateur</a><a href="#/comparatifs">Comparatifs</a><a href="#/labo">Labo IA</a><a href="#/favoris">Mes favoris</a><a href="rss.xml">Flux RSS</a>
         <a href="mentions-legales.html">Mentions légales et méthode</a><a href="admin.html" rel="nofollow">Administration</a>
       </nav>
     </div>
@@ -94,7 +94,7 @@
     <a href="#/" data-page=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>Actus</span></a>
     <a href="#/tests" data-page="tests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Tests</span></a>
     <a href="#/labo" data-page="labo" class="barre-labo"><span class="barre-labo-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/></svg></span><span>Labo IA</span></a>
-    <a href="#/comparatifs" data-page="comparatifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg><span>Comparer</span></a>
+    <a href="#/comparateur" data-page="comparateur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg><span>Comparer</span></a>
     <a href="#/favoris" data-page="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Favoris</span></a>
   </nav>
 
@@ -104,6 +104,7 @@
     <div class="feuille-corps">
       <h3>Affichage</h3>
       <div class="reglage"><span>Thème</span><div class="segments" data-reglage="theme"><button type="button" data-valeur="auto">Auto</button><button type="button" data-valeur="clair">Clair</button><button type="button" data-valeur="sombre">Sombre</button></div></div>
+      <div class="reglage"><span>Fond d’ambiance<small>Halos colorés très doux derrière le verre</small></span><div class="segments" data-reglage="ambiance"><button type="button" data-valeur="oui">Oui</button><button type="button" data-valeur="non">Non</button></div></div>
       <div class="reglage"><span>Taille du texte</span><div class="segments" data-reglage="taille"><button type="button" data-valeur="normal" aria-label="Normale">A</button><button type="button" data-valeur="grand" aria-label="Grande" style="font-size:1.12em">A</button><button type="button" data-valeur="tres-grand" aria-label="Très grande" style="font-size:1.26em">A</button></div></div>
       <div class="reglage"><span>Police des articles<small>Classique (avec empattements) ou moderne</small></span><div class="segments" data-reglage="police"><button type="button" data-valeur="classique" style="font-family:var(--lecture)">Classique</button><button type="button" data-valeur="moderne">Moderne</button></div></div>
       <div class="reglage"><span>Verre liquide<small>Barres en verre qui déforment ce qui passe dessous</small></span><div class="segments" data-reglage="verre"><button type="button" data-valeur="oui">Oui</button><button type="button" data-valeur="non">Non</button></div></div>
@@ -133,7 +134,8 @@
     <button type="button" class="icone-bouton" id="installer-non" aria-label="Plus tard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 
-  <script src="js/config.js?v=2026-12-07-r6"></script>
-  <script src="js/app.js?v=2026-12-07-r6"></script>
+  <script src="js/config.js?v=2026-12-13-r7"></script>
+  <script src="js/produits.js?v=2026-12-13-r7"></script>
+  <script src="js/app.js?v=2026-12-13-r7"></script>
 </body>
 </html>

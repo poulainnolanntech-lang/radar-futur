@@ -20,7 +20,9 @@ import { corroborer } from './lib/verif.mjs';
 import { ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
 import { lirePage } from './lib/page.mjs';
 import { chercherVideo } from './lib/videos.mjs';
-import { generationDisponible, genererImage, candidatsCommons, candidatsOpenverse, nettoyerImages } from './lib/images.mjs';
+import { majCatalogue } from './lib/catalogue.mjs';
+import { majVideos, candidatsVideo } from './lib/chaines.mjs';
+import { generationDisponible, genererImage, candidatsCommons, candidatsOpenverse, candidatsWikipedia, nettoyerImages } from './lib/images.mjs';
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -369,16 +371,20 @@ async function principal() {
   for (const { article, r } of aIllustrer) {
     if (article.image) continue;
     let image = null;
-    // Produit precis (telephone, voiture...) : les banques libres montrent souvent un ancien modele -> illustration IA directe
-    const produitPrecis = Array.isArray(r.produits) && r.produits.some(x => x && x.nom);
-    if (!produitPrecis) try {
-      const [commons, openverse] = await Promise.all([candidatsCommons(r.motsCles), candidatsOpenverse(r.motsCles)]);
-      const candidats = [...commons, ...openverse.filter(o => !commons.some(c => c.url === o.url))].slice(0, 10);
-      const i = await choisirImage(article, candidats, reglages, r.motsCles, r.format !== 'breve' && tempsRestant());
-      if (i >= 0) image = candidats[i];
+    // Candidats libres de droits : photo principale de la page Wikipedia du sujet (souvent l'objet exact),
+    // puis Wikimedia Commons et Openverse. L'IA note chaque image : seule une image qui montre vraiment le sujet est gardee.
+    try {
+      const produitsNoms = (Array.isArray(r.produits) ? r.produits : []).map(p => p && p.nom).filter(Boolean);
+      const sujets = [...new Set([...produitsNoms, r.sujetWikipedia].filter(x => x && String(x).length > 2))].slice(0, 2);
+      const [wiki, commons, openverse] = await Promise.all([candidatsWikipedia(sujets), candidatsCommons(r.motsCles), candidatsOpenverse(r.motsCles)]);
+      const candidats = [...wiki, ...commons, ...openverse].filter((c, i, t) => t.findIndex(x => x.url === c.url) === i).slice(0, 12);
+      const choix = await choisirImage(article, candidats, reglages, r.motsCles, tempsRestant());
+      if (choix.principale >= 0) image = candidats[choix.principale];
+      const galerie = choix.galerie.map(i => candidats[i]).filter(Boolean).map(({ description, ...g }) => g);
+      if (galerie.length && r.format !== 'breve') article.galerie = galerie;
     } catch (e) { journal.push(`Choix d'image : ${e.message}`); }
     if (image) delete image.description;
-    if (!image && generation && tempsRestant() && r.promptImage && nbGenerees < (reglages.images?.maxGenereesParPassage ?? 5)) {
+    if (!image && generation && tempsRestant() && r.promptImage && nbGenerees < (reglages.images?.maxGenereesParPassage ?? 12)) {
       try { image = await genererImage(article, r.promptImage, dossierImages, reglages); nbGenerees++; }
       catch (e) { journal.push(`Images IA : ${e.message}`); generation = false; }
     }
@@ -390,7 +396,7 @@ async function principal() {
     for (const a of sansImage) {
       if (!tempsRestant()) break;
       try {
-        const prompt = `Realistic futuristic editorial illustration about: ${a.titreOriginal || a.titre}. High-tech, cinematic, no text, no logo, no real person`;
+        const prompt = `Realistic magazine photo illustrating this technology news: ${a.titreOriginal || a.titre}. ${String(a.resume || '').slice(0, 220)}. Natural light, realistic materials and setting, no text, no logo, no identifiable real person`;
         a.image = await genererImage(a, prompt, dossierImages, reglages); nbImages++; nbGenerees++;
       } catch (e) { journal.push(`Images IA (rattrapage) : ${e.message}`); break; }
     }
@@ -402,6 +408,30 @@ async function principal() {
   for (const p of publies) if (p.videos?.length && !p.videoFr) p.videos = [];
   const jourVideo = new Date(MAINTENANT).toISOString().slice(0, 10);
   if (!etat.youtube || etat.youtube.jour !== jourVideo) etat.youtube = { jour: jourVideo, n: 0 };
+  // Base de videos des chaines tech francaises (flux RSS, sans quota) : on essaie d'abord d'y trouver la video de chaque article,
+  // pour les nouveaux articles et, petit a petit, pour les articles deja en ligne qui n'en ont pas.
+  try {
+    const baseVideos = await majVideos({ racine: RACINE, dossierDonnees: DOSSIER, etat, journal, tempsRestant });
+    const verifier = async (art, cands) => {
+      const j = await appelerEtage(reglages, 'outil', `Tu vérifies des vidéos YouTube de chaînes tech françaises pour un article. Choisis la vidéo qui parle VRAIMENT du même sujet précis que l'article (même produit, même annonce, même événement). Pas de vidéo d'un autre produit ou d'une autre génération. Si aucune ne convient, réponds -1.
+Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre, resume: String(art.resume || '').slice(0, 300) }, videos: cands.map((c, i) => ({ i, titre: c.titre, chaine: c.chaine, date: c.date.slice(0, 10), description: c.description.slice(0, 160) })) }), 200);
+      return Number(j?.choix);
+    };
+    etat.videosVues = etat.videosVues || {};
+    const produitsDe = new Map(aIllustrer.map(({ article, r }) => [article.id, r.produits]));
+    const aChercher = [...aIllustrer.map(x => x.article).filter(a => publies.includes(a)), ...publies.filter(a => !produitsDe.has(a.id) && !etat.videosVues[a.id] && Date.now() - Date.parse(a.date) < 20 * 864e5).slice(0, 25)];
+    let verifications = 0;
+    for (const article of aChercher) {
+      if (article.videos?.length || !tempsRestant() || verifications >= (reglages.videos?.verificationsParPassage ?? 12)) continue;
+      etat.videosVues[article.id] = 1;
+      const cands = candidatsVideo(article, baseVideos, produitsDe.get(article.id));
+      if (!cands.length) continue;
+      let i = 0;
+      if (avecIA) { verifications++; try { i = await verifier(article, cands); } catch { i = -1; } }
+      if (Number.isInteger(i) && cands[i]) { article.videos = [cands[i].id]; article.videoFr = true; nbVideos++; }
+    }
+    etat.videosVues = Object.fromEntries(Object.entries(etat.videosVues).slice(-3000));
+  } catch (e) { journal.push(`Vidéos (chaînes) : ${e.message}`); }
   const ordreFormat = { complet: 0, moyen: 1, breve: 2 };
   for (const { article, r } of [...aIllustrer].sort((x, y) => (ordreFormat[x.r.format] ?? 3) - (ordreFormat[y.r.format] ?? 3))) {
     if (!tempsRestant()) break;
@@ -514,6 +544,16 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     }
   }
 
+  // 7 sexies. Catalogue des produits (comparateur et Labo IA) : fiches techniques et notes, quelques-unes par passage.
+  // Il dispose de 3 minutes de plus que les autres etapes, pour avancer meme quand l'actualite est chargee.
+  if (avecIA) {
+    try {
+      const produitsArticles = aIllustrer.filter(({ article }) => publies.includes(article)).flatMap(({ r }) => Array.isArray(r.produits) ? r.produits.filter(p => p && p.nom) : []);
+      const c = await majCatalogue({ racine: RACINE, dossierDonnees: DOSSIER, etat, reglages, journal, produitsArticles, tempsRestant: () => Date.now() < LIMITE_TOTALE + 3 * 60000 });
+      journal.push(`Catalogue : ${c.fiches} fiches, ${c.faites} traitée(s) ce passage, ${c.enFile} en file`);
+    } catch (e) { journal.push(`Catalogue : ${e.message}`); }
+  }
+
   // 8. Memoire du robot : on retient les adresses vues pendant 30 jours
   for (const a of bruts) vus.set(urlCanonique(a.lien), MAINTENANT);
   const file = nouveaux.filter(a => reportes.has(a.canon)).map(a => ({
@@ -559,7 +599,7 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     imagesGenerees: nbGenerees,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200) });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);

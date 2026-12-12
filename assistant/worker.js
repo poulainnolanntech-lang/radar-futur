@@ -7,8 +7,11 @@
 //  - formulaire  : questions a choix generees pour un comparatif (« lequel est fait pour moi ? »)
 //  - conseil     : recommandation personnalisee a partir des reponses au formulaire
 //  - comparer    : comparaison en direct de plusieurs produits notes choisis par le lecteur
-//  - noter       : fiche notee d'un produit quelconque (recherche sur Internet : presse, Wikipedia, tests du site)
-//  - comparer-libre : comparaison de 2 a 8 produits quelconques (meme recherche pour chacun)
+//  - fiche       : fiche notee d'un produit (catalogue du site, sinon enquete sur Internet : GSMArena, Wikipedia, presse, Tavily)
+//  - verdict     : avis de l'IA sur une comparaison de produits d'une MEME categorie (le tableau est calcule par le site)
+//  - outil       : outils IA des articles (points cles, impact, pour/contre, quiz, contexte, FAQ, traduction, explication)
+import { categorie, CATEGORIES } from './categories.mjs';
+import { ficheComplete, trouverCategorie, correspondance, identifiantProduit } from './enquete.mjs';
 const MODELES = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 let cacheArticles = { quand: 0, liste: [] };
 const UA = { 'User-Agent': 'RadarFutur/1.0 (https://poulainnolanntech-lang.github.io/radar-futur/; assistant du site)' };
@@ -121,6 +124,19 @@ async function wikipedia(nom) {
 async function testsDuSite(env) {
   try { const r = await fetch(new URL('data/tests.json', env.SITE), { cf: { cacheTtl: 300 } }); return r.ok ? await r.json() : []; } catch { return []; }
 }
+let cacheIndex = { quand: 0, liste: [] };
+async function indexCatalogue(env) {
+  if (Date.now() - cacheIndex.quand < 10 * 60 * 1000 && cacheIndex.liste.length) return cacheIndex.liste;
+  try { const r = await fetch(new URL('data/catalogue/index.json', env.SITE), { cf: { cacheTtl: 600 } }); cacheIndex = { quand: Date.now(), liste: r.ok ? await r.json() : [] }; } catch { /* pas encore de catalogue */ }
+  return cacheIndex.liste;
+}
+async function ficheCatalogue(env, id, cat) {
+  try { const r = await fetch(new URL(`data/catalogue/${cat}.json`, env.SITE), { cf: { cacheTtl: 600 } }); return r.ok ? (await r.json()).find(f => f.id === id) || null : null; } catch { return null; }
+}
+function chercherDansCatalogue(index, nom, cat) {
+  const id = identifiantProduit(nom);
+  return index.filter(p => !cat || p.categorie === cat).map(p => [p.id === id ? 2 : Math.min(correspondance(nom, p.nom), correspondance(p.nom, nom)), p]).sort((a, b) => b[0] - a[0]).find(x => x[0] >= 0.85)?.[1] || null;
+}
 async function infosProduit(env, nom, tests) {
   const cle = norm(nom).replace(/[^a-z0-9]+/g, ' ').trim();
   const dejaTeste = tests.find(t => norm(t.produit).replace(/[^a-z0-9]+/g, ' ').trim() === cle);
@@ -133,18 +149,41 @@ const STYLE = `Tu es l'assistant de Radar Futur, un média high-tech francophone
 N'invente aucun fait, chiffre ou caractéristique : utilise seulement les informations fournies. Si une information manque, dis-le.`;
 const coupe = (s, n) => String(s || '').slice(0, n);
 const texteArticle = a => coupe([`Titre : ${a.titre}`, a.chapo, a.resume, ...(Array.isArray(a.corps) ? a.corps : [])].filter(Boolean).join('\n'), 9000);
-const ficheTexte = (f, n = 2200) => coupe(JSON.stringify({ produit: f.produit, categorie: f.categorie, gamme: f.gamme, note: f.noteGlobale, criteres: f.criteres, caracteristiques: f.caracteristiques, prix: f.prixIndicatif, forts: f.pointsForts, faibles: f.pointsFaibles }), n);
+const ficheTexte = (f, n = 2200) => coupe(JSON.stringify(f.specs ? { produit: f.nom, gamme: f.gamme, note: f.note, notes: f.notes, caracteristiques: f.specs, presse: (f.notesPresse || []).map(x => `${x.media} ${x.note}`), forts: f.pointsForts, faibles: f.pointsFaibles }
+  : { produit: f.produit, categorie: f.categorie, gamme: f.gamme, note: f.noteGlobale, criteres: f.criteres, caracteristiques: f.caracteristiques, prix: f.prixIndicatif, forts: f.pointsForts, faibles: f.pointsFaibles }), n);
+// Produits proches dans le catalogue (meme categorie, meme gamme ou prix voisin) pour proposer une comparaison
+function similaires(index, f) {
+  const prix = typeof f.specs?.prix === 'number' ? f.specs.prix : null;
+  return index.filter(p => p.categorie === f.categorie && p.id !== f.id && p.note !== null)
+    .map(p => [(p.gamme === f.gamme ? 0 : 1) + (prix && p.prix ? Math.abs(Math.log(p.prix / prix)) : 0.8), p]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
+}
 
 async function traiter(env, corps) {
   const action = corps.action || 'question';
-  if (action === 'resume' || action === 'simplifier' || action === 'approfondir') {
+  if (action === 'outil' || action === 'resume' || action === 'simplifier' || action === 'approfondir') {
+    const type = action === 'outil' ? String(corps.type || '') : action;
     const a = corps.article || {};
     const consignes = {
-      resume: 'Résume cet article en 4 à 6 points courts et clairs (format : une liste de points commençant par « • »), puis une phrase « En bref : … ».',
+      resume: 'Résume cet article en 4 à 6 points courts et clairs (une liste de points commençant par « • »), puis une phrase « En bref : … ».',
       simplifier: 'Explique cet article simplement, comme à un collégien curieux : 2 courts paragraphes, avec une comparaison de la vie de tous les jours. Explique les mots techniques.',
-      approfondir: 'Aide le lecteur à aller plus loin : 1) le contexte (ce qui s\'est passé avant), 2) pourquoi c\'est important, 3) trois questions à se poser. Reste fidèle à l\'article, signale ce qui n\'y est pas précisé.'
+      approfondir: 'Aide le lecteur à aller plus loin : 1) le contexte (ce qui s\'est passé avant), 2) pourquoi c\'est important, 3) trois questions à se poser. Reste fidèle à l\'article, signale ce qui n\'y est pas précisé.',
+      impact: 'Explique concrètement ce que cette actualité change pour un lecteur en France : au quotidien, pour son portefeuille, pour ses appareils, et à quelle échéance. 3 à 5 points « • ». Si l\'article ne permet pas de le dire, dis-le honnêtement.',
+      'pour-contre': 'Présente les arguments POUR (ce qui est prometteur) et CONTRE (limites, risques, inconnues) de ce que décrit l\'article. Deux titres « Pour » et « Contre », 3 points « • » chacun, puis une phrase d\'équilibre.',
+      contexte: 'Raconte en 4 à 6 dates ou étapes (format « • Année ou période : fait ») l\'histoire qui mène à cette actualité, avec tes connaissances générales, puis une phrase sur la suite probable. Signale si tu n\'es pas sûr d\'une date.',
+      faq: 'Écris 4 questions qu\'un lecteur se poserait sur cet article, avec une réponse courte (2 phrases) chacune. Format : « Q : … » puis « R : … ». Si l\'article ne donne pas la réponse, dis-le.',
+      anglais: 'Traduis le titre et le résumé de cet article en anglais naturel, puis donne 5 mots de vocabulaire technique utiles (anglais = français).',
+      expliquer: `Explique simplement le terme ou le passage suivant, dans le contexte de l'article, en 3 phrases maximum : « ${coupe(corps.passage, 300)} ».`,
+      tweet: 'Écris un message court (moins de 280 caractères) et neutre pour partager cet article, sans emoji ni hashtag excessif.'
     };
-    const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consignes[action]}` }, { role: 'user', content: texteArticle(a) }], { max: 700 });
+    if (type === 'quiz') {
+      const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
+Crée un quiz de 4 questions à choix multiples pour vérifier qu'on a compris cet article (3 réponses chacune, une seule juste, basée sur l'article).
+Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"explication":"une phrase"}]}` }, { role: 'user', content: texteArticle(a) }], { json: true, max: 900 });
+      return { quiz: (Array.isArray(r.questions) ? r.questions : []).filter(q => q && q.question && Array.isArray(q.options) && q.options.length >= 2).slice(0, 5)
+        .map(q => ({ question: enTexte(q.question), options: q.options.map(enTexte).slice(0, 4), bonne: indice(q.bonne, Math.min(4, q.options.length)), explication: enTexte(q.explication) })) };
+    }
+    if (!consignes[type]) throw new Error('Outil inconnu');
+    const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consignes[type]}` }, { role: 'user', content: texteArticle(a) }], { max: type === 'expliquer' || type === 'tweet' ? 300 : 750 });
     return { reponse: texte };
   }
   if (action === 'formulaire') {
@@ -172,37 +211,52 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
       { role: 'user', content: fiches.map((f, i) => `[${i}] ${ficheTexte(f, Math.min(2000, Math.floor(9000 / fiches.length)))}`).join('\n') }], { json: true, max: Math.min(3000, 800 + 300 * fiches.length) });
     return { comparaison: nettoyerComparaison(r, fiches.length) };
   }
-  if (action === 'noter') {
-    const nom = coupe(corps.produit, 80).trim();
+  if (action === 'fiche' || action === 'noter') {
+    const nom = coupe(corps.produit, 90).trim();
     if (nom.length < 2) throw new Error('Indiquez un produit');
-    const cle = `noter:${norm(nom)}`, deja = lireCache(cle); if (deja) return deja;
-    const info = await infosProduit(env, nom, await testsDuSite(env));
-    if (info.fiche) return { fiche: info.fiche, dejaPublie: true };
-    if (!info.presse.length && !info.ficheTechnique) throw new Error(`Je n'ai pas trouvé assez d'informations sur « ${nom} » pour le noter.`);
-    const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
-Tu rédiges la fiche notée d'un produit high-tech à partir des titres de tests de la presse et de sa fiche technique (tu ne l'as pas eu en main).
-Notes de 0 à 10 (une décimale), critères adaptés à la catégorie. "notesPresse" : seulement les notes explicitement données par des médias dans les titres fournis.
-Réponds en JSON : {"produit":"","categorie":"","gamme":"","titre":"","resume":"","noteGlobale":0,"criteres":[{"nom":"","note":0,"commentaire":""}],"pointsForts":[""],"pointsFaibles":[""],"caracteristiques":[{"nom":"","valeur":""}],"prixIndicatif":"","pourQui":"","verdict":"","notesPresse":[{"media":"","note":""}]}` },
-      { role: 'user', content: coupe(JSON.stringify(info), 9000) }], { json: true, max: 1600 });
-    return ecrireCache(cle, { fiche: { ...nettoyerFiche(r), produit: r.produit || nom, sources: info.sources, origineNote: 'ia', aLaDemande: true } });
+    const catDemandee = categorie(corps.categorie)?.id || '';
+    const index = await indexCatalogue(env);
+    // 1. deja dans le catalogue du site : fiche complete, instantanee, sans IA
+    const connu = chercherDansCatalogue(index, nom, catDemandee);
+    if (connu) {
+      const f = await ficheCatalogue(env, connu.id, connu.categorie);
+      if (f) return { fiche: f, depuisCatalogue: true, similaires: similaires(index, f) };
+    }
+    const cle = `fiche:${catDemandee}:${norm(nom)}`, deja = lireCache(cle); if (deja) return deja;
+    const demander = (systeme, utilisateur, max) => demanderIA(env, [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }], { json: true, max });
+    // 2. categorie : celle demandee par le comparateur, sinon devinee
+    const cat = catDemandee || await trouverCategorie(nom, demander);
+    if (!cat) throw new Error(`« ${nom} » ne correspond à aucune catégorie high-tech prise en charge (smartphones, PC, TV, audio, voitures électriques…). Précisez le modèle.`);
+    // 3. enquete sur Internet + fiche par l'IA
+    const fiche = await ficheComplete(nom, cat, demander, { tavilyCle: env.TAVILY_API_KEY, max: 8000 });
+    fiche.aLaDemande = true;
+    return ecrireCache(cle, { fiche, depuisCatalogue: false, similaires: similaires(index, fiche) });
   }
-  if (action === 'comparer-libre') {
-    const noms = (corps.produits || []).map(n => coupe(n, 80).trim()).filter(Boolean).slice(0, 8);
-    if (noms.length < 2) throw new Error('Indiquez au moins deux produits');
-    const cle = `comparer:${noms.map(norm).join('|')}`, deja = lireCache(cle); if (deja) return deja;
-    const tests = await testsDuSite(env);
-    const infos = await Promise.all(noms.map(n => infosProduit(env, n, tests)));
+  if (action === 'verdict') {
+    const cat = categorie(corps.categorie);
+    const fiches = (Array.isArray(corps.fiches) ? corps.fiches : []).slice(0, 6);
+    if (!cat) throw new Error('Catégorie inconnue');
+    if (fiches.length < 2) throw new Error('Choisissez au moins deux produits');
+    if (fiches.some(f => f.categorie && f.categorie !== cat.id)) throw new Error('On ne peut comparer que des produits de la même catégorie');
+    const cle = `verdict:${fiches.map(f => f.id || norm(f.nom)).join('|')}`, deja = lireCache(cle); if (deja) return deja;
     const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
-Compare ces produits critère par critère à partir des informations fournies (fiches déjà publiées, titres de tests de la presse, fiches techniques). Tu ne les as pas eus en main.
-Donne aussi une note sur 10 à chacun. Pour chaque critère, "meilleur" est le numéro du meilleur produit (en partant de 0) ou -1 en cas d'égalité.
-Réponds en JSON : {"titre":"","intro":"","produits":[{"nom":"","note":0}],"tableau":[{"critere":"","valeurs":[""],"meilleur":0}],"pourQui":[""],"verdict":"","gagnant":0}` },
-      { role: 'user', content: coupe(JSON.stringify(infos.map(i => i.fiche ? { nom: i.nom, ficheDuSite: ficheTexte(i.fiche, Math.floor(8000 / noms.length)) } : { nom: i.nom, presse: i.presse.slice(0, 8).map(p => p.titre.slice(0, 140)), ficheTechnique: i.ficheTechnique?.texte?.slice(0, Math.floor(6000 / noms.length)) })), 10000) }], { json: true, max: Math.min(3000, 900 + 300 * noms.length) });
-    return ecrireCache(cle, { comparaison: { ...nettoyerComparaison(r, noms.length), sources: infos.flatMap(i => i.sources || []).filter((x, i, t) => t.findIndex(y => y.url === x.url) === i).slice(0, 12) } });
+Tu compares des ${cat.nom.toLowerCase()} pour un lecteur français, à partir de leurs fiches (caractéristiques, notes par critère, avis de la presse).
+Sois concret : cite les chiffres qui font la différence. Ne parle que des produits fournis, dans l'ordre reçu (numérotés à partir de 0).
+Réponds en JSON : {"titre":"","intro":"2 phrases","verdict":"3 à 4 phrases","gagnant":0,"meilleurPrix":0,"pourQui":["une phrase par produit : pour quel profil il est le meilleur choix"],"differences":["3 à 5 différences clés"]}` },
+      { role: 'user', content: fiches.map((f, i) => `[${i}] ${ficheTexte(f, Math.floor(9000 / fiches.length))}`).join('\n') }], { json: true, max: Math.min(2200, 700 + 260 * fiches.length) });
+    const n = fiches.length;
+    return ecrireCache(cle, { verdict: { titre: enTexte(r.titre), intro: enTexte(r.intro), verdict: enTexte(r.verdict), gagnant: indice(r.gagnant, n), meilleurPrix: indice(r.meilleurPrix, n),
+      pourQui: Array.from({ length: n }, (_, i) => enTexte((r.pourQui || [])[i] || '')), differences: (Array.isArray(r.differences) ? r.differences : []).map(enTexte).filter(Boolean).slice(0, 6) } });
   }
   // question libre
   const question = coupe(corps.question, 500).trim();
   if (!question) throw new Error('Question vide');
   const choisis = choisir(await articles(env), question, Array.isArray(corps.articles) ? corps.articles.map(String) : []);
+  // produits du catalogue cites dans la question (notes, prix, caracteristiques)
+  const index = await indexCatalogue(env);
+  const qn = norm(question);
+  const produits = index.filter(p => { const m = norm(p.nom).split(/\s+/).filter(x => x.length > 1); return m.length > 1 && m.slice(1).every(x => qn.includes(x)); }).slice(0, 3);
+  const fichesProduits = (await Promise.all(produits.map(p => ficheCatalogue(env, p.id, p.categorie)))).filter(Boolean);
   const contexte = choisis.map(a => `[${a.id}] ${a.titre} (${(a.date || '').slice(0, 10)})\n${a.resume}\n${(a.corps || []).join('\n').slice(0, 900)}`).join('\n\n');
   const historique = (Array.isArray(corps.historique) ? corps.historique : []).filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').slice(-6).map(m => ({ role: m.role, content: m.content.slice(0, 1500) }));
   const systeme = `${STYLE}
@@ -210,7 +264,7 @@ Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te deman
 Tu peux expliquer des notions générales avec tes connaissances. Termine par la liste des identifiants d'articles utilisés, sur une dernière ligne au format : ARTICLES: id1, id2
 
 Articles du site :
-${contexte}`;
+${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site :\n${fichesProduits.map(f => ficheTexte(f, 1500)).join('\n')}` : ''}`;
   const texte = await demanderIA(env, [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }], { max: 700 });
   const ligne = texte.match(/ARTICLES:\s*(.*)$/m);
   const ids = ligne ? ligne[1].split(/[,\s]+/).filter(id => choisis.some(a => a.id === id)) : [];

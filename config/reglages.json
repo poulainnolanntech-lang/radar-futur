@@ -148,9 +148,11 @@
   "images": {
     "_aide": "Pour chaque article : image libre de droits (Wikimedia Commons) si elle correspond vraiment au sujet, sinon image generee par IA (Cloudflare si ses cles existent, sinon Pollinations, gratuit et sans compte).",
     "modele": "@cf/black-forest-labs/flux-1-schnell",
-    "maxGenereesParPassage": 4,
-    "noteMinimale": 7,
-    "correspondanceMinimale": 0.5
+    "maxGenereesParPassage": 14,
+    "noteMinimale": 8,
+    "correspondanceMinimale": 0.5,
+    "rattrapageParPassage": 8,
+    "noteGalerie": 7
   },
   "sources": {
     "_aide": "Regles du choix automatique des sources (robot/sources.mjs, chaque semaine). Pas de nombre fixe : tous les sites qui passent ces seuils sont gardes, les meilleurs d'abord.",
@@ -169,7 +171,8 @@
   ],
   "videos": {
     "maxParJour": 90,
-    "maxParPassage": 4
+    "maxParPassage": 4,
+    "verificationsParPassage": 12
   },
   "verification": {
     "_aide": "Sujets importants ou douteux avec une seule source : recherche d'autres medias sur Google Actualites pour comparer.",
@@ -182,5 +185,12 @@
     "fichesParPassage": 1,
     "fichesParJour": 8,
     "comparatifsParJour": 4
+  },
+  "catalogue": {
+    "_aide": "Fiches produits du comparateur : quelques-unes par passage (enquete sur Internet + IA).",
+    "parPassage": 4,
+    "maxParJour": 140,
+    "tavilyParJour": 12,
+    "rafraichirApresJours": 45
   }
 }
