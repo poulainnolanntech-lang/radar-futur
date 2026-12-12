@@ -96,7 +96,14 @@ jobs:
       - name: Attendre puis relancer
         run: |
           sleep 240
-          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow robot.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
-          if [ "$n" -le 1 ]; then gh workflow run robot.yml --repo "$GITHUB_REPOSITORY" --ref main; else echo "Un passage est deja prevu."; fi
+          # un autre passage bloque depuis plus d'une heure est annule (sinon il bloquerait le relais pour toujours)
+          limite=$(date -u -d '-60 min' +%Y-%m-%dT%H:%M:%SZ)
+          autres='[.[] | select(.status != "completed" and .databaseId != ($ENV.MOI | tonumber))]'
+          for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow robot.yml --limit 30 --json databaseId,status,createdAt --jq "$autres | .[] | select(.createdAt < \"$limite\") | .databaseId"); do
+            echo "Passage bloque annule : $id"; gh run cancel "$id" --repo "$GITHUB_REPOSITORY" || true
+          done
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow robot.yml --limit 30 --json databaseId,status,createdAt --jq "$autres | map(select(.createdAt >= \"$limite\")) | length")
+          if [ "$n" -eq 0 ]; then gh workflow run robot.yml --repo "$GITHUB_REPOSITORY" --ref main; else echo "Un passage est deja prevu."; fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MOI: ${{ github.run_id }}
