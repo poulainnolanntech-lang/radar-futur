@@ -40,6 +40,11 @@ jobs:
           VOIX_MAX: "40"
           VOIX_MINUTES: "30"
         run: python robot/voix.py
+      # Toujours publier la DERNIERE version du site (sinon une installation faite pendant la creation des voix etait ecrasee)
+      - name: Prendre la derniere version du site
+        run: |
+          git fetch -q origin main
+          git checkout -q origin/main -- site
       - name: Publier le site avec les voix
         uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
