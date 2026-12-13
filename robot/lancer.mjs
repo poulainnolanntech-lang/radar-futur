@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { lireFlux } from './lib/rss.mjs';
 import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from './lib/texte.mjs';
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
-import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme, appelerEtage, situerArticles } from './lib/ia.mjs';
+import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme, appelerEtage, situerArticles, definirModeles, quotasAppris } from './lib/ia.mjs';
+import { chargerModeles, decouvrirModeles } from './lib/decouverte.mjs';
 import { corroborer } from './lib/verif.mjs';
 import { ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
 import { lirePage, lireHtml } from './lib/page.mjs';
@@ -131,6 +132,9 @@ async function principal() {
   const etat = await lireJSON(FICHIER_ETAT, { vus: {} });
   const sante = etat.sante || {}; // nombre d'echecs consecutifs par source
   chargerQuotas(etat.quotas);
+  // Modèles d'IA : liste et rangement automatiques (mis à jour chaque semaine), quotas réels appris
+  Object.assign(quotasAppris, etat.quotasAppris || {});
+  definirModeles((await chargerModeles(DOSSIER)).map(m => quotasAppris[m.cle] ? { ...m, rpd: quotasAppris[m.cle] } : m));
   let publies = await lireJSON(join(DOSSIER, 'articles.json'), []);
   let attente = await lireJSON(join(DOSSIER, 'en-attente.json'), []);
   publies = publies.filter(p => !estHorsSujet({ titre: p.titreOriginal || p.titre }, reglages) && !(reglages.retires || []).includes(p.id));
@@ -612,6 +616,15 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
   }
   attente = attente.filter(x => MAINTENANT - Date.parse(x.recuLe) < 14 * 864e5);
 
+  // 9 quinquies. Chaque semaine : nouveaux modèles d'IA gratuits (Google AI Studio, Groq), modèles retirés, réorganisation
+  if (avecIA && tempsRestant() && (!etat.modelesMaj || Date.now() - etat.modelesMaj > 7 * 864e5)) {
+    etat.modelesMaj = Date.now();
+    try {
+      const r = await decouvrirModeles({ dossier: DOSSIER, journal, quotasAppris, tavilyCle: process.env.TAVILY_API_KEY,
+        appeler: (systeme, utilisateur) => appelerEtage(reglages, 'fort', systeme, utilisateur, 400) });
+      if (r) definirModeles(await chargerModeles(DOSSIER));
+    } catch (e) { journal.push(`Modèles IA : ${e.message}`); }
+  }
   // 9 quater. Prix vus dans les bons plans (flux RSS publics, sans IA)
   try { await majPrix({ racine: RACINE, dossierDonnees: DOSSIER, journal }); } catch (e) { journal.push(`Prix : ${e.message}`); }
   // 9 ter. Carte du monde : les articles sans lieu sont situés par lots (une requête pour 25 articles)
@@ -658,7 +671,7 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     photos: nbPhotos,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues, photosVues: etat.photosVues, briefEssai: etat.briefEssai, notifs: etat.notifs });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues, photosVues: etat.photosVues, briefEssai: etat.briefEssai, notifs: etat.notifs, modelesMaj: etat.modelesMaj, quotasAppris });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);

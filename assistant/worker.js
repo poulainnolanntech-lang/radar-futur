@@ -11,6 +11,7 @@
 //  - verdict     : avis de l'IA sur une comparaison de produits d'une MEME categorie (le tableau est calcule par le site)
 //  - outil       : outils IA des articles (points cles, impact, pour/contre, quiz, contexte, FAQ, traduction, explication)
 import { categorie, CATEGORIES } from './categories.mjs';
+import { organiser, modelesParDefaut } from './ia-modeles.mjs';
 import { ficheComplete, trouverCategorie, correspondance, identifiantProduit, tavily, wikipedia, rechercheWeb } from './enquete.mjs';
 const MODELES = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 let cacheArticles = { quand: 0, liste: [] };
@@ -70,27 +71,43 @@ async function quotaDepasse(env) {
   compteurMemoire.n++;
   return compteurMemoire.n > limite;
 }
-// Les plus intelligentes pour les taches difficiles, les plus legeres pour les petites taches.
-const NIVEAUX = {
-  fort: [['gemini', 'gemini-3.8-flash'], ['groq', 'openai/gpt-oss-120b'], ['gemini', 'gemma-4-31b-it'], ['groq', 'qwen/qwen3.8-27b'], ['gemini', 'gemini-3.5-flash-lite'], ['gemini', 'gemma-4-26b-a4b-it'], ['groq', 'openai/gpt-oss-20b']],
-  moyen: [['groq', 'openai/gpt-oss-120b'], ['gemini', 'gemma-4-31b-it'], ['groq', 'qwen/qwen3.8-27b'], ['gemini', 'gemini-3.5-flash-lite'], ['gemini', 'gemini-3.1-flash-lite'], ['gemini', 'gemma-4-26b-a4b-it'], ['groq', 'openai/gpt-oss-20b']],
-  leger: [['groq', 'openai/gpt-oss-20b'], ['gemini', 'gemma-4-26b-a4b-it'], ['gemini', 'gemini-3.1-flash-lite'], ['groq', 'qwen/qwen3.8-27b'], ['gemini', 'gemma-4-31b-it']]
-};
+// Organisation automatique des IA (la même que le robot) : lue dans data/ia-modeles.json, mise à jour chaque semaine.
+//  - fort (questions, frise, fiches, comparaisons) : tous les modèles, du plus intelligent au moins intelligent ;
+//  - moyen (outils des articles) : la liste « fort » du robot, sans les deux modèles rares les plus intelligents ;
+//  - leger (petites tâches) : les modèles presque illimités d'abord.
+let organisationCache = { quand: 0, org: null };
+async function organisationIA(env) {
+  if (organisationCache.org && Date.now() - organisationCache.quand < 3600e3) return organisationCache.org;
+  let org = null;
+  try { const r = await fetch(new URL('data/ia-modeles.json', env.SITE), { cf: { cacheTtl: 3600 } }); if (r.ok) org = (await r.json()).organisation; } catch { /* fichier pas encore créé */ }
+  if (!org?.premium?.length || !org?.assistant?.length) org = organiser(modelesParDefaut());
+  const enListe = l => (l || []).filter(x => !(x.rpd && x.garde >= x.rpd)).map(x => { const [f, ...id] = x.cle.split(':'); return [f, id.join(':')]; });
+  organisationCache = { quand: Date.now(), org: { fort: (org.assistant || org.premium || []).map(x => { const [f, ...id] = x.cle.split(':'); return [f, id.join(':')]; }), moyen: enListe(org.fort), leger: enListe(org.outil) } };
+  return organisationCache.org;
+}
+// un modèle dont le quota du jour est atteint n'est plus essayé pendant une heure (réponse plus rapide)
+const enPause = new Map();
 async function demanderIA(env, messages, { json = false, max = 900, niveau = 'moyen' } = {}) {
   let derniere = '';
-    const essais = (NIVEAUX[niveau] || NIVEAUX.moyen).filter(([f]) => f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY);
+  const niveaux = await organisationIA(env);
+  const essais = (niveaux[niveau] || niveaux.moyen).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !(enPause.get(m) > Date.now()));
   for (const [fournisseur, modele] of essais) {
     const corps = { model: modele, temperature: 0.3, max_tokens: max, messages };
     if (/gpt-oss/.test(modele)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
     if (/qwen/.test(modele)) corps.reasoning_effort = 'none';
-    if (/^gemini/.test(modele)) corps.reasoning_effort = 'low';
+    if (/^gemini/.test(modele)) corps.reasoning_effort = niveau === 'fort' ? 'medium' : 'low';
     if (json && fournisseur === 'groq') corps.response_format = { type: 'json_object' };
     const adresse = fournisseur === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
     const cle = fournisseur === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
     let rep;
     try { rep = await fetch(adresse, { method: 'POST', headers: { 'Authorization': `Bearer ${cle}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps) }); }
     catch (e) { derniere = `${modele} : réseau`; continue; }
-    if (!rep.ok) { derniere = `${modele} : ${rep.status}`; continue; }
+    if (!rep.ok) {
+      derniere = `${modele} : ${rep.status}`;
+      if (rep.status === 429) { const t = await rep.text().catch(() => ''); if (/PerDay|per day|tokens per day|limit:\s*0\b/i.test(t)) enPause.set(modele, Date.now() + 3600e3); }
+      if (rep.status === 404) enPause.set(modele, Date.now() + 6 * 3600e3);
+      continue;
+    }
     const data = await rep.json().catch(() => null);
     const texte = (data?.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^```(?:json)?|```$/gm, '').trim();
     if (!texte) { derniere = `${modele} : vide`; continue; }

@@ -10,33 +10,38 @@
 // Les cles se rangent dans les Secrets GitHub : GROQ_API_KEY (obligatoire),
 // OPENROUTER_API_KEY (facultatif), MISTRAL_API_KEY (facultatif, payant).
 
+import { organiser, modelesParDefaut, quotaDansErreur } from '../../assistant/ia-modeles.mjs';
 export const modelesUtilises = new Set();
 
 /* ---------- Fournisseurs et modeles ---------- */
+// La liste des modèles et leur rangement par tâche sont automatiques (assistant/ia-modeles.mjs, robot/lib/decouverte.mjs) :
+// le robot reçoit la liste au démarrage (definirModeles). Sans liste, il utilise les modèles connus en décembre 2026.
+let MODELES = modelesParDefaut();
+let ORGANISATION = organiser(MODELES);
+export const quotasAppris = {};
+export function definirModeles(liste) {
+  if (Array.isArray(liste) && liste.length) { MODELES = liste; ORGANISATION = organiser(MODELES); }
+}
+export function lireOrganisation() { return { modeles: MODELES, organisation: ORGANISATION }; }
+// part du quota gratuit que prend le robot (le reste va à l'assistant du site, qui partage les mêmes clés)
+const partRobot = m => m.rpd <= 50 ? Math.max(1, Math.round(m.rpd * .35)) : Math.round(m.rpd * .85);
+
 function fournisseurs(reglages) {
   const f = reglages.ia.fournisseurs || {};
   const liste = [];
-  if (process.env.GROQ_API_KEY) liste.push({
-    nom: 'groq', cle: process.env.GROQ_API_KEY,
-    adresse: process.env.RADAR_IA_ADRESSE || f.groq?.adresse || 'https://api.groq.com/openai/v1/chat/completions',
-    modeles: f.groq?.modeles || {
-      fort: { id: 'openai/gpt-oss-120b', rpd: 1000, tpd: 200000, tpm: 8000 },
-      moyen: { id: 'qwen/qwen3.8-27b', rpd: 1000, tpd: 200000, tpm: 8000 },
-      leger: { id: 'openai/gpt-oss-20b', rpd: 1000, tpd: 200000, tpm: 8000 }
+  const cles = { gemini: process.env.GEMINI_API_KEY, groq: process.env.GROQ_API_KEY };
+  const adresses = {
+    gemini: process.env.RADAR_IA_ADRESSE_GEMINI || f.gemini?.adresse || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    groq: process.env.RADAR_IA_ADRESSE || f.groq?.adresse || 'https://api.groq.com/openai/v1/chat/completions'
+  };
+  for (const nom of ['gemini', 'groq']) {
+    if (!cles[nom]) continue;
+    const modeles = {};
+    for (const m of MODELES.filter(x => x.fournisseur === nom && !x.indisponible)) {
+      modeles[m.cle] = { id: m.id, rpd: partRobot(m), rpdTotal: m.rpd, tpd: m.tpd ? Math.round(m.tpd * .8) : 1e9, tpm: Math.round((m.tpm || 8000) * .95), tpmEntree: nom === 'gemini', reflexion: m.note >= 25 ? 'medium' : 'low', cle: m.cle };
     }
-  });
-  // Google AI Studio (offre gratuite) : Gemma 4 (14 400 requetes/jour) et Gemini Flash / Flash-Lite
-  if (process.env.GEMINI_API_KEY) liste.push({
-    nom: 'gemini', cle: process.env.GEMINI_API_KEY,
-    adresse: process.env.RADAR_IA_ADRESSE_GEMINI || f.gemini?.adresse || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
-    modeles: f.gemini?.modeles || {
-      gemFort: { id: 'gemini-3.8-flash', rpd: 10, tpd: 5e6, tpm: 240000, tpmEntree: true },
-      gemLite: { id: 'gemini-3.5-flash-lite', rpd: 480, tpd: 5e7, tpm: 240000, tpmEntree: true },
-      gemma: { id: 'gemma-4-31b-it', rpd: 14000, tpd: 1e9, tpm: 15000, tpmEntree: true },
-      gemLite2: { id: 'gemini-3.1-flash-lite', rpd: 480, tpd: 5e7, tpm: 240000, tpmEntree: true },
-      gemma2: { id: 'gemma-4-26b-a4b-it', rpd: 14000, tpd: 1e9, tpm: 15000, tpmEntree: true }
-    }
-  });
+    liste.push({ nom, cle: cles[nom], adresse: adresses[nom], modeles });
+  }
   if (process.env.OPENROUTER_API_KEY) liste.push({
     nom: 'openrouter', cle: process.env.OPENROUTER_API_KEY,
     adresse: f.openrouter?.adresse || 'https://openrouter.ai/api/v1/chat/completions',
@@ -50,15 +55,11 @@ function fournisseurs(reglages) {
   return liste;
 }
 
-// Ordre d'essai selon l'etage demande.
-// Gemini (Google AI Studio) d'abord pour le robot : Groq garde ainsi ses quotas pour l'assistant du site.
-// Les plus intelligentes pour les articles importants, les plus legeres pour les petites taches.
-const CHAINES = {
-  fort: ['fortPayant', 'gemFort', 'gemma', 'fort', 'gemLite', 'moyen', 'gemLite2', 'gemma2', 'leger', 'appoint'],
-  moyen: ['fortPayant', 'gemma', 'gemLite', 'moyen', 'gemLite2', 'fort', 'gemma2', 'leger', 'appoint'],
-  bref: ['gemma2', 'gemLite2', 'gemma', 'leger', 'appoint', 'moyen'],
-  outil: ['gemma2', 'gemLite2', 'gemma', 'leger', 'appoint', 'moyen']
-};
+// Chaîne de modèles d'une tâche : l'organisation automatique, puis les secours (OpenRouter, Mistral)
+function chaineDe(etage) {
+  const classe = { premium: 'premium', fort: 'fort', moyen: 'moyen', bref: 'bref', outil: 'outil' }[etage] || 'moyen';
+  return [...(ORGANISATION[classe] || []).map(x => ({ r: x.cle, garde: x.garde || 0 })), { r: 'appoint', garde: 0 }, { r: 'fortPayant', garde: 0 }];
+}
 
 export function iaDisponible(reglages) {
   return reglages.ia.active !== false && fournisseurs(reglages).length > 0;
@@ -66,7 +67,8 @@ export function iaDisponible(reglages) {
 
 /* ---------- Quotas du jour (sauvegardes par le robot dans data/etat.json) ---------- */
 let quotas = { jour: '', modeles: {}, dernierGroupage: 0 };
-const aujourdhui = () => new Date().toISOString().slice(0, 10);   // les quotas gratuits repartent a minuit UTC
+// les quotas gratuits de Google repartent à minuit, heure de Californie (9 h à Paris en hiver)
+const aujourdhui = () => new Intl.DateTimeFormat('fr-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
 export function chargerQuotas(q) { if (q && typeof q === 'object') quotas = { dernierGroupage: 0, ...q, modeles: q.modeles || {} }; }
 export function lireQuotas() { return quotas; }
 function compteur(id) {
@@ -96,11 +98,18 @@ function extraireJSON(texte) {
   throw new Error('réponse sans JSON');
 }
 
-async function appelerModele(fournisseur, modele, systeme, utilisateur, maxTokens) {
+function minutePleine(id, besoin, tpm) {
+  const m = minuteParModele.get(id);
+  return !!m && Date.now() - m.debut <= 60000 && m.tokens > 0 && m.tokens + besoin > tpm;
+}
+async function appelerModele(fournisseur, modele, systeme, utilisateur, maxTokens, { garde = 0, sansAttente = false } = {}) {
   const c = compteur(modele.id);
   const besoin = estimerTokens(systeme, utilisateur) + maxTokens;
   const besoinMinute = modele.tpmEntree ? estimerTokens(systeme, utilisateur) : besoin;
   if (c.epuise || c.requetes + 1 > modele.rpd || c.tokens + besoin > modele.tpd) { c.epuise = true; return { saute: true }; }
+  // réservé à une tâche plus importante (en requêtes, et en jetons pour Groq qui compte les jetons du jour)
+  if (garde && (modele.rpd - c.requetes <= garde || (modele.tpd < 1e9 && modele.tpd - c.tokens <= modele.tpd * garde / modele.rpd))) return { saute: true };
+  if (sansAttente && minutePleine(modele.id, besoinMinute, modele.tpm)) return { saute: true, minute: true };   // occupé : on essaie le suivant
   await attendreMinute(modele.id, besoinMinute, modele.tpm);
   let simple = false;   // reessai sans les options avancees si le modele les refuse
   for (let essai = 0; essai < 4; essai++) {
@@ -109,7 +118,7 @@ async function appelerModele(fournisseur, modele, systeme, utilisateur, maxToken
       messages: [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }]
     };
     if (fournisseur.nom !== 'openrouter' && !simple) corps.response_format = { type: 'json_object' };
-    if (fournisseur.nom === 'gemini' && /^gemini/.test(modele.id) && !simple) corps.reasoning_effort = 'low';
+    if (fournisseur.nom === 'gemini' && /^gemini/.test(modele.id) && !simple) corps.reasoning_effort = modele.reflexion || 'low';
     // reflexion reduite au minimum : les tokens du quota servent a ecrire (documentation Groq, decembre 2026)
     if (fournisseur.nom === 'groq' && /gpt-oss/.test(modele.id)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
     if (fournisseur.nom === 'groq' && /qwen/.test(modele.id)) corps.reasoning_effort = 'none';
@@ -125,10 +134,14 @@ async function appelerModele(fournisseur, modele, systeme, utilisateur, maxToken
     } catch (e) { if (essai < 3) { await pause(3000); continue; } return { erreur: `réseau : ${e.message}` }; }
     c.requetes++;
     if (rep.status === 429) {
-      // quota du jour epuise : on n'insiste pas ; limite a la minute : on attend
-      if (/per day|daily|TPD|RPD|quota/i.test(brut)) { c.epuise = true; return { saute: true }; }
-      const attente = Number(rep.headers.get('retry-after')) || 8;
-      await pause(Math.min(60, attente) * 1000);
+      // quota du jour atteint : on n'insiste pas (et on retient le vrai quota annoncé par Google) ;
+      // limite à la minute : on attend un peu, ou on laisse la place au modèle suivant
+      const appris = quotaDansErreur(brut); if (appris !== null && modele.cle) quotasAppris[modele.cle] = appris;
+      if (/PerDay|per day|daily|TPD|RPD|tokens per day/i.test(brut)) { c.epuise = true; return { saute: true }; }
+      if (essai >= 1) return { saute: true, minute: true };
+      const attente = Number(rep.headers.get('retry-after')) || Number((brut.match(/retry in ([\d.]+)s/i) || [])[1]) || 8;
+      if (attente > 20) return { saute: true, minute: true };
+      await pause(attente * 1000);
       continue;
     }
     if (rep.status === 400 && !simple && fournisseur.nom === 'gemini') { simple = true; continue; }
@@ -157,14 +170,23 @@ async function appelerModele(fournisseur, modele, systeme, utilisateur, maxToken
 async function appeler(reglages, etage, systeme, utilisateur, maxTokens) {
   const liste = fournisseurs(reglages);
   const erreurs = [];
-  for (const role of CHAINES[etage] || CHAINES.moyen) {
-    for (const f of liste) {
-      const modele = f.modeles[role];
-      if (!modele) continue;
-      const r = await appelerModele(f, modele, systeme, utilisateur, maxTokens);
-      if (r.json) return { json: r.json, modele: modele.id, role };
-      if (r.erreur) erreurs.push(r.erreur);
+  const chaine = chaineDe(etage);
+  // 1er passage : on prend le meilleur modèle libre tout de suite (pas d'attente si sa limite par minute est atteinte) ;
+  // 2e passage : tous sont occupés cette minute -> on attend le meilleur d'entre eux.
+  for (const sansAttente of [true, false]) {
+    let occupes = 0;
+    for (const { r: role, garde } of chaine) {
+      for (const f of liste) {
+        const modele = f.modeles[role];
+        if (!modele) continue;
+        const gardeRobot = modele.rpdTotal ? Math.round(garde * modele.rpd / modele.rpdTotal) : garde;
+        const r = await appelerModele(f, modele, systeme, utilisateur, maxTokens, { garde: gardeRobot, sansAttente });
+        if (r.json) return { json: r.json, modele: modele.id, role };
+        if (r.minute) occupes++;
+        if (r.erreur) erreurs.push(r.erreur);
+      }
     }
+    if (!occupes) break;
   }
   const e = new Error(erreurs.length ? erreurs.slice(-2).join(' | ') : 'quotas gratuits du jour épuisés');
   e.quota = !erreurs.length;
@@ -230,6 +252,7 @@ Pour une actualité hors sujet, renvoie seulement {"id":"...","horsSujet":true}.
 /* ---------- Choix de l'etage selon l'importance ---------- */
 function etageDe(s, reglages) {
   const seuils = reglages.ia.etages || { fort: 60, moyen: 42 };
+  if ((s.score >= (reglages.seuils?.exceptionnel ?? 70) && (s.nbSources >= 2 || s.officiel)) || s.score >= (seuils.premium ?? 85)) return 'premium';
   if (s.score >= seuils.fort || (s.nbSources >= 3 && s.score >= seuils.moyen)) return 'fort';
   if (s.score >= seuils.moyen || s.nbSources >= 2) return 'moyen';
   return 'bref';
@@ -245,7 +268,7 @@ function sourcesDe(s, max, longueur) {
 /* ---------- Redaction ---------- */
 export async function rediger(sujets, reglages, journal, echeance = Infinity) {
   const resultats = new Map();
-  const etages = { fort: [], moyen: [], bref: [] };
+  const etages = { premium: [], fort: [], moyen: [], bref: [] };
   for (const s of sujets) etages[etageDe(s, reglages)].push(s);
   let quotaFini = false;
   const noter = (s, r, modele, format) => {
@@ -256,11 +279,11 @@ export async function rediger(sujets, reglages, journal, echeance = Infinity) {
   };
 
   // Articles complets et moyens : un appel par sujet, plusieurs en parallele.
-  const fileLongs = [...etages.fort.map(s => ['fort', s]), ...etages.moyen.map(s => ['moyen', s])];
+  const fileLongs = [...etages.premium.map(s => ['premium', s]), ...etages.fort.map(s => ['fort', s]), ...etages.moyen.map(s => ['moyen', s])];
   const ouvrier = async () => {
     while (fileLongs.length && !quotaFini && Date.now() < echeance) {
       const [etage, s] = fileLongs.shift();
-      const complet = etage === 'fort';
+      const complet = etage === 'fort' || etage === 'premium';
       try {
         const r = await appeler(reglages, etage, complet ? CONSIGNES_COMPLET : CONSIGNES_MOYEN,
           JSON.stringify({ sources: sourcesDe(s, complet ? 3 : 2, complet ? 5000 : 3000) }), complet ? 2600 : 1500);
