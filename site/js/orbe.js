@@ -16,7 +16,7 @@ precision highp float;
 precision mediump float;
 #endif
 uniform sampler2D uTex; uniform vec2 uRes; uniform float uT; uniform float uEveil; uniform float uReflexion; uniform float uPression;
-uniform vec2 uPointeur; uniform vec3 uOnde; uniform float uPhase;
+uniform vec2 uPointeur; uniform vec3 uOnde; uniform float uPhase; uniform float uTeinte;
 const float RAYON = 0.74;
 mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
 vec3 teinte(vec3 c, float a){   // rotation de teinte (garde la luminosite)
@@ -28,7 +28,7 @@ vec4 flou(vec2 q){ return texture2D(uTex, vec2(q.x, -q.y)*0.486 + 0.5, 5.0); }
 void main(){
   vec2 p=(gl_FragCoord.xy*2.0-uRes)/min(uRes.x,uRes.y);
   float t=uT;
-  float R=RAYON*(1.0 + 0.012*sin(t*1.15) + 0.03*uEveil + 0.04*uPression + 0.012*uReflexion*sin(t*3.2));
+  float R=RAYON*(1.0 + 0.012*sin(t*1.15) + 0.045*uEveil + 0.07*uPression + 0.025*uReflexion*sin(t*4.0));
   float r=length(p);
   // silhouette légèrement liquide : le bord ondule très doucement, comme une goutte
   float angle=atan(p.y,p.x);
@@ -40,7 +40,7 @@ void main(){
   if(d>0.9){
     float ang=atan(q.y,q.x) + t*0.12 + (uPhase-t)*0.6;
     vec3 cBord=flou(vec2(cos(ang),sin(ang))*0.82).rgb*1.6;
-    float force=(0.30 + 0.22*uEveil + 0.35*uReflexion + 0.05*sin(t*1.7))*(1.0+uPression);
+    float force=(0.30 + 0.55*uEveil + 0.6*uReflexion*(0.75+0.25*sin(t*5.0)) + 0.05*sin(t*1.7))*(1.0+1.5*uPression);
     float halo=exp(-max(r-R,0.0)*(9.0-3.0*uEveil-3.0*uReflexion))*force*smoothstep(0.97,1.02,d)*smoothstep(1.0,0.8,r);
     sortie=vec4(cBord*halo*1.4, halo);
   }
@@ -52,23 +52,24 @@ void main(){
     vec2 dq;
     dq.y = 0.050*sin(q.x*3.1 - tv*0.9) + 0.022*sin(q.x*6.3 + tv*1.3 + q.y*2.5);
     dq.x = 0.028*sin(q.y*4.2 + tv*0.7) + 0.012*sin(q.y*9.0 - tv*1.6);
-    vec2 q2 = rot((0.05*sin(t*0.37) + 0.22*uReflexion*sin(t*1.9))*(1.0-d)) * q;
+    vec2 q2 = rot((0.05*sin(t*0.37) + 0.12*uEveil*sin(tv*0.5) + 0.9*uReflexion*sin(tv*0.35))*(1.0-d)) * q;
     q2 += dq*interieur*(1.0 + 0.5*uReflexion);
     // onde du clic
     float age=uOnde.z;
     float onde=0.0;
     if(age<2.0){
       vec2 dir=q-uOnde.xy; float dist=length(dir);
-      onde=sin(dist*12.0-age*8.0)*exp(-age*1.7)*exp(-abs(dist-age*0.9)*4.0);
-      q2 += normalize(dir+1e-4)*onde*0.022*smoothstep(1.0,0.85,d);
+      onde=sin(dist*12.0-age*6.0)*exp(-age*1.4)*exp(-abs(dist-age*0.75)*3.5);
+      q2 += normalize(dir+1e-4)*onde*0.04*smoothstep(1.0,0.85,d);
     }
     vec4 c=lire(q2);
     vec3 col=c.rgb;
     // scintillement des couleurs (leger), plus marque quand l'IA reflechit
-    col=teinte(col, (0.22*sin(t*0.31) + 0.10*sin(t*0.83+q.x*2.0) + 0.2*uReflexion*sin(t*0.9))*interieur);
+    col=teinte(col, (0.22*sin(t*0.31) + 0.10*sin(t*0.83+q.x*2.0) + 0.45*uEveil*sin(tv*0.6+q.y*1.5) + uTeinte)*interieur);
     float lum=dot(col,vec3(0.30,0.59,0.11));
     float vague=0.5+0.5*sin(q.x*4.0 - tv*2.2 + q.y*1.5);
-    col += col*smoothstep(0.30,0.85,lum)*(0.10 + 0.12*uEveil + 0.22*uReflexion)*vague*interieur;
+    col += col*smoothstep(0.30,0.85,lum)*(0.10 + 0.30*uEveil + 0.45*uReflexion)*vague*interieur;
+    col *= 1.0 + 0.10*uEveil;
     col += col*abs(onde)*0.35;
     // reflets d'eau qui glissent dans le verre (caustiques)
     float caustique=pow(0.5+0.5*sin(q.x*6.5 + t*0.9 + 1.6*sin(q.y*4.5 - t*0.7)), 8.0)*pow(0.5+0.5*sin(q.y*5.5 - t*0.6 + 1.2*sin(q.x*3.5 + t*0.5)), 4.0);
@@ -77,7 +78,7 @@ void main(){
     vec3 n=vec3(q,z);
     vec3 L=normalize(vec3(-0.35+uPointeur.x*0.5, 0.45+uPointeur.y*0.45, 0.85));
     col += vec3(1.0)*pow(max(dot(n,L),0.0),26.0)*0.14*uEveil*c.a;   // reflet doux, seulement quand on survole l'orbe
-    col += uPression*0.1*col;
+    col += uPression*(0.35*col + 0.12*vec3(1.0,0.9,1.0)*interieur);
     float bord=1.0-smoothstep(1.0-pixel*1.5, 1.0+pixel*0.5, d);
     vec4 orbe=vec4(col*bord, bord);   // bord lissé au pixel près
     sortie = orbe + sortie*(1.0-orbe.a);
@@ -110,7 +111,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = n => gl.getUniformLocation(prog, n);
-    const u = { phase: U('uPhase'), res: U('uRes'), t: U('uT'), eveil: U('uEveil'), reflexion: U('uReflexion'), pression: U('uPression'), pointeur: U('uPointeur'), onde: U('uOnde'), tex: U('uTex') };
+    const u = { teinte: U('uTeinte'), phase: U('uPhase'), res: U('uRes'), t: U('uT'), eveil: U('uEveil'), reflexion: U('uReflexion'), pression: U('uPression'), pointeur: U('uPointeur'), onde: U('uOnde'), tex: U('uTex') };
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     let pret = false;
     chargerImage().then(img => {
@@ -129,7 +130,7 @@ void main(){
     conteneur.appendChild(canvas);
     const cible = { eveil: 0, reflexion: 0, px: 0, py: 0, pression: 0 }, actuel = { ...cible };
     const onde = { x: 0, y: 0, debut: -10 };
-    let phase = Math.random() * 60, debut = performance.now() - Math.random() * 60, image = 0, visible = true, precedent = performance.now();
+    let teinteIA = 0, phase = Math.random() * 60, debut = performance.now() - Math.random() * 60, image = 0, visible = true, precedent = performance.now();
     const dimension = () => {
       const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
       const l = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
@@ -140,16 +141,18 @@ void main(){
       if (!visible || !pret) return;
       // lissage independant de la frequence de l'ecran (60, 90, 120 Hz)
       const dt = Math.min(0.1, (maintenant - precedent) / 1000); precedent = maintenant;
-      const k = 1 - Math.exp(-dt * 2.2), kp = 1 - Math.exp(-dt * 5);
+      const k = 1 - Math.exp(-dt * 3.2), kp = 1 - Math.exp(-dt * 6);
       for (const c in cible) actuel[c] += (cible[c] - actuel[c]) * (c === 'pression' ? kp : k);
-      cible.pression *= Math.exp(-dt * 3);
+      cible.pression *= Math.exp(-dt * 2.2);
       dimension();
       gl.uniform2f(u.res, canvas.width, canvas.height);
       // temps gardé petit (précision du GPU) et phase intégrée : l'animation accélère en douceur, sans saut
-      phase += dt * (1 + 0.35 * actuel.eveil + 0.8 * actuel.reflexion);
+      phase += dt * (1 + 1.1 * actuel.eveil + 2.4 * actuel.reflexion + 1.5 * actuel.pression);
       if (phase > 3600) phase -= 3600;
       gl.uniform1f(u.t, ((maintenant - debut) / 1000) % 3600);
       gl.uniform1f(u.phase, phase);
+      teinteIA = (teinteIA + dt * 1.4 * actuel.reflexion) % 6.2832;   // les couleurs tournent quand l'IA réfléchit
+      gl.uniform1f(u.teinte, Math.sin(teinteIA) * 0.9 * Math.min(1, actuel.reflexion * 3));
       gl.uniform1f(u.eveil, actuel.eveil); gl.uniform1f(u.reflexion, actuel.reflexion); gl.uniform1f(u.pression, actuel.pression);
       gl.uniform2f(u.pointeur, actuel.px, actuel.py);
       gl.uniform3f(u.onde, onde.x, onde.y, (maintenant - onde.debut) / 1000);

@@ -1970,3 +1970,34 @@ body.defile .entete { background: color-mix(in srgb, var(--fond) 80%, transparen
 .xm-ciel.vivant .xm-bloc:first-of-type { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 -10px 40px rgba(0, 0, 0, .15); }
 .xm-ciel.vivant .xm-actuel { min-height: calc(min(100dvh, 860px) - 210px); }
 @media (min-width: 600px) { .xm-ciel.vivant .xm-actuel { min-height: calc(min(92vh, 860px) - 210px); } }
+
+/* ---------- Ouverture de l'assistant, façon « vraie IA » (v16) ----------
+   Uniquement transform et opacity (calculés par la carte graphique) : fluide même sur téléphone.
+   Pendant l'ouverture, l'effet verre (coûteux) est coupé puis revient, pour ne jamais saccader. */
+.vague-ia, .onde-orbe { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .assistant:not([hidden]) { animation: ia-ouvre .7s cubic-bezier(.16, 1, .3, 1) both; transform-origin: calc(var(--ox, 100%) - var(--ax, 0px)) calc(var(--oy, 100%) - var(--ay, 0px)); will-change: transform, opacity; }
+  .assistant.se-ferme { animation: ia-ferme .28s cubic-bezier(.4, 0, 1, 1) both; }
+  .assistant:not([hidden]) .assistant-tete, .assistant:not([hidden]) .bulle, .assistant:not([hidden]) .assistant-saisie { animation: ia-contenu .6s .14s cubic-bezier(.16, 1, .3, 1) both; }
+  .assistant:not([hidden]) .bulle { animation-delay: .22s; }
+  .assistant:not([hidden]) .bulle + .bulle { animation-delay: .28s; }
+  .assistant:not([hidden]) .assistant-saisie { animation-delay: .32s; }
+}
+@keyframes ia-ouvre { 0% { opacity: 0; transform: scale(.08); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes ia-ferme { to { opacity: 0; transform: scale(.9) translateY(14px); } }
+@keyframes ia-contenu { from { opacity: 0; transform: translateY(14px); } }
+html.refraction .assistant.apparition, .assistant.apparition { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: color-mix(in srgb, var(--surface) 97%, transparent); }
+.assistant { transition: background .4s; }
+/* aura : couleurs de l'orbe qui s'épanouissent derrière le panneau puis s'effacent */
+.aura-ia { position: fixed; z-index: 54; pointer-events: none; border-radius: 40px;
+  background: radial-gradient(45% 45% at 85% 90%, rgba(255, 61, 127, .75), transparent 70%), radial-gradient(50% 50% at 15% 35%, rgba(19, 181, 166, .6), transparent 70%), radial-gradient(55% 45% at 60% 8%, rgba(123, 82, 255, .65), transparent 70%), radial-gradient(40% 40% at 20% 95%, rgba(255, 140, 60, .5), transparent 70%);
+  filter: blur(38px); opacity: 0; will-change: transform, opacity; animation: ia-aura 1.25s cubic-bezier(.16, 1, .3, 1) forwards; }
+@keyframes ia-aura { 0% { opacity: 0; transform: scale(.15); } 35% { opacity: .95; } 100% { opacity: 0; transform: scale(1.18); } }
+/* reflet lumineux qui traverse le panneau une fois, à l'ouverture */
+.reflet-ia { position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; overflow: hidden; }
+.reflet-ia::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .0) 20%, rgba(190, 240, 255, .35) 45%, rgba(255, 170, 230, .3) 55%, transparent 80%); transform: translateX(-130%) skewX(-12deg); opacity: 0; }
+.assistant.apparition .reflet-ia::after { animation: ia-reflet 1s .18s cubic-bezier(.45, 0, .2, 1) both; }
+@keyframes ia-reflet { 0% { opacity: 0; transform: translateX(-130%) skewX(-12deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(330%) skewX(-12deg); } }
+/* le liseré coloré du panneau s'allume plus fort à l'ouverture */
+.assistant.apparition::before { opacity: 1; transition: opacity .8s; }
+@media (prefers-reduced-motion: reduce) { .aura-ia, .reflet-ia { display: none; } }

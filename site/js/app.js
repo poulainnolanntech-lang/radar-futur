@@ -1392,11 +1392,16 @@
     if (vis) { const pr2 = p.getBoundingClientRect(); p.style.setProperty('--ax', `${pr2.left}px`); p.style.setProperty('--ay', `${pr2.top}px`); }
     if (vis) {
       orbes.forEach(x => x.pression());
+      orbes.forEach(x => x.eveil(true));
       if (!mouvementReduit()) {
-        const onde = document.createElement('div'); onde.className = 'onde-orbe'; onde.setAttribute('aria-hidden', 'true');
-        onde.style.left = `${r.left + r.width / 2}px`; onde.style.top = `${r.top + r.height / 2}px`;
-        document.body.appendChild(onde); setTimeout(() => onde.remove(), 1100);
-        const v = document.createElement('div'); v.className = 'vague-ia'; v.setAttribute('aria-hidden', 'true'); document.body.appendChild(v); setTimeout(() => v.remove(), 1100);
+        // ouverture « IA » : le panneau naît de l'orbe, une aura de couleurs s'épanouit derrière, un reflet le traverse
+        const pr3 = p.getBoundingClientRect();
+        const aura = document.createElement('div'); aura.className = 'aura-ia'; aura.setAttribute('aria-hidden', 'true');
+        Object.assign(aura.style, { left: `${pr3.left}px`, top: `${pr3.top}px`, width: `${pr3.width}px`, height: `${pr3.height}px`, transformOrigin: `${r.left + r.width / 2 - pr3.left}px ${r.top + r.height / 2 - pr3.top}px` });
+        document.body.appendChild(aura); setTimeout(() => aura.remove(), 1300);
+        p.classList.add('apparition');
+        if (!$('.reflet-ia', p)) p.insertAdjacentHTML('beforeend', '<span class="reflet-ia" aria-hidden="true"></span>');
+        clearTimeout(basculerAssistant.fin); basculerAssistant.fin = setTimeout(() => p.classList.remove('apparition'), 950);
       }
       if (matchMedia('(min-width: 861px)').matches) $('#assistant-question').focus();
     }
