@@ -39,6 +39,7 @@ jobs:
         run: node robot/lancer.mjs
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}         # IA gratuite principale (Groq)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}     # Google AI Studio (gratuit) : Gemma 4, Gemini Flash
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}   # IA gratuite d'appoint (facultatif)
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}   # Mistral (payant, facultatif)
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}       # Cloudflare : images IA (facultatif)
