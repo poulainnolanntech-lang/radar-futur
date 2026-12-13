@@ -207,6 +207,15 @@
     const dessin = { soleil: astre, 'nuages-soleil': `<g transform="translate(-6 -6) scale(.8)">${astre}</g>${nuage(2, 2)}`, nuages: `${nuage(-4, -4, .7)}${nuage(2, 2)}`, pluie: `${nuage(0, -4)}${gouttes}`, neige: `${nuage(0, -4)}${flocons}`, orage: `${nuage(0, -6)}${eclair}`, brouillard: `${nuage(0, -10, .8)}${brume}` }[type] || nuage();
     return `<svg class="xm-icone" width="${taille}" height="${taille}" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="xm-or" cx=".4" cy=".35"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb020"/></radialGradient><linearGradient id="xm-nuage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdd7ee"/></linearGradient></defs>${dessin}</svg>`;
   }
+  // illustrations de ciel (générées avec ChatGPT) : on essaie la version jour/nuit, puis la version unique
+  // carte.json (écrite par l'installation) relie chaque ciel au fichier image correspondant
+  let ILLUS = {};
+  const carteIllus = fetch('images-site/meteo/carte.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(c => { ILLUS = c || {}; });
+  function illu(type, jour) {
+    const m = jour ? 'jour' : 'nuit', t = type === 'nuages-soleil' && !jour ? 'nuages' : type;
+    const nom = ILLUS[`${t}-${m}`] ? `${t}-${m}` : ILLUS[t] ? t : ILLUS[`${t}-jour`] ? `${t}-jour` : '';
+    return nom ? `<img class="xm-illu${!jour && nom.endsWith('-jour') ? ' xm-nuit' : ''}" alt="" decoding="async" src="images-site/meteo/${encodeURIComponent(ILLUS[nom])}" onload="this.classList.add('ok')" onerror="this.remove()">` : '';
+  }
   const pointsCardinaux = d => ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
   const heure = iso => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   async function donneesMeteo(pos) {
@@ -248,10 +257,10 @@
     const pos = R().memoire.lire('meteo-position', null);
     if (!pos) { choisirLieu(zone, () => meteo(zone)); return; }
     try {
-      const [j, ville] = await Promise.all([donneesMeteo(pos), nomVille(pos)]);
+      const [j, ville] = await Promise.all([donneesMeteo(pos), nomVille(pos), carteIllus]);
       const c = j.current, d = j.daily, [txt, type] = ciel(c.weather_code);
       zone.innerHTML = `<button type="button" class="x-meteo" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
-        <img class="xm-illu" alt="" src="images-site/meteo/${type}-${c.is_day ? 'jour' : 'nuit'}.webp" onload="this.classList.add('ok')" onerror="this.remove()"><span class="xm-ville">${R().esc(ville || 'Chez vous')}</span>${iconeMeteo(type, !!c.is_day, 52)}<b>${Math.round(c.temperature_2m)}°</b>
+        ${illu(type, !!c.is_day)}<span class="xm-ville">${R().esc(ville || 'Chez vous')}</span>${iconeMeteo(type, !!c.is_day, 52)}<b>${Math.round(c.temperature_2m)}°</b>
         <span class="xm-txt">${txt}</span><small>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · voir les prévisions</small></button>`;
       zone.querySelector('.x-meteo').onclick = () => grandeMeteo(pos, j, ville);
     } catch { zone.innerHTML = '<p class="aide">Météo indisponible pour le moment.</p>'; }
@@ -266,7 +275,7 @@
     const uv = d.uv_index_max?.[0] ?? null, niveauUV = uv == null ? '' : uv < 3 ? 'faible' : uv < 6 ? 'modéré' : uv < 8 ? 'élevé' : 'très élevé';
     const fond = document.createElement('div'); fond.className = 'xm-fenetre'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', 'Météo');
     fond.innerHTML = `<div class="xm-ciel" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
-      <div class="xm-decor" aria-hidden="true"><img class="xm-illu" alt="" src="images-site/meteo/${type}-${c.is_day ? 'jour' : 'nuit'}.webp" onload="this.classList.add('ok')" onerror="this.remove()"><i class="xm-astre"></i><i class="xm-n1"></i><i class="xm-n2"></i><i class="xm-n3"></i><div class="xm-precip"></div></div>
+      <div class="xm-decor" aria-hidden="true">${illu(type, !!c.is_day)}<i class="xm-astre"></i><i class="xm-n1"></i><i class="xm-n2"></i><i class="xm-n3"></i><div class="xm-precip"></div></div>
       <div class="xm-contenu">
         <div class="xm-haut"><button type="button" class="icone-bouton xm-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="bouton discret xm-changer">Changer de ville</button></div>
         <div class="xm-actuel"><span class="xm-lieu">${esc(ville || 'Chez vous')}</span><div class="xm-gros">${Math.round(c.temperature_2m)}°</div><b>${txt}</b><span>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · ressenti ${Math.round(c.apparent_temperature)}°</span></div>

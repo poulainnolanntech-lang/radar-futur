@@ -1906,9 +1906,12 @@ html.refraction .entete, html.refraction .barre-app, html.refraction .assistant 
 /* vidéos : titres sur deux lignes, sans chevauchement */
 .carte-video { min-width: 0; white-space: normal; }
 .carte-video b, .carte-video small { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-/* l'orbe se fait discrète quand on lit (défilement vers le bas), revient quand on remonte */
-.orbe#assistant-ouvrir { transition: scale .35s cubic-bezier(.3, 1.3, .5, 1), translate .35s cubic-bezier(.3, 1.3, .5, 1), opacity .3s; }
-body.barre-rangee .orbe#assistant-ouvrir { scale: .74; translate: 6px 46px; opacity: .8; }
+/* l'orbe : mouvements lents et souples (survol, appui, défilement) */
+.orbe#assistant-ouvrir { transition: transform .6s cubic-bezier(.22, 1, .36, 1), scale .6s cubic-bezier(.22, 1, .36, 1), bottom .5s cubic-bezier(.22, 1, .36, 1), opacity .4s; }
+.orbe#assistant-ouvrir:hover { transform: scale(1.05); }
+.orbe#assistant-ouvrir:active { transform: scale(.95); transition-duration: .25s; }
+body.barre-rangee .orbe#assistant-ouvrir { scale: .84; opacity: .92; }
+.orbe::before { transition: box-shadow .6s, opacity .6s; }
 /* en-tête plus lisible quand du contenu passe dessous */
 body.defile .entete { background: color-mix(in srgb, var(--fond) 80%, transparent); }
 /* pastille météo sur la carte du brief */
@@ -1924,3 +1927,24 @@ body.defile .entete { background: color-mix(in srgb, var(--fond) 80%, transparen
 .x-puce-meteo { align-self: flex-start; margin: 2px 0 6px; }
 .reprise { white-space: nowrap; }
 .x-puce-meteo { justify-self: start; width: max-content; }
+.xm-illu.xm-nuit { filter: brightness(.45) saturate(.8) hue-rotate(15deg); }
+.x-meteo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .18), transparent 40%, rgba(0, 0, 0, .35)); opacity: 0; transition: opacity .6s; }
+.x-meteo:has(.xm-illu.ok)::before { opacity: 1; }
+.xm-ciel:has(.xm-illu.ok) .xm-actuel { text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
+/* météo illustrée : l'image vit (léger zoom et glissement lent), brumes qui dérivent, étoiles qui scintillent, reflet du soleil qui respire */
+.xm-illu.ok { animation: xm-vie 40s ease-in-out infinite alternate; transform-origin: 60% 40%; will-change: transform; }
+.x-meteo .xm-illu.ok { animation-duration: 30s; }
+@keyframes xm-vie { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.12) translate(-2%, 1.5%); } }
+.xm-illu.ok ~ i:not(.xm-astre) { display: block; opacity: .22 !important; filter: blur(18px); }
+.xm-illu.ok ~ .xm-astre { display: block; background: radial-gradient(circle, rgba(255, 240, 200, .55), rgba(255, 220, 150, 0) 70%); box-shadow: none; width: 220px; height: 220px; top: 0; right: -20px; mix-blend-mode: screen; animation: xm-respire 6s ease-in-out infinite alternate; }
+.xm-ciel:not([data-ciel="soleil"]):not([data-ciel="nuages-soleil"]) .xm-illu.ok ~ .xm-astre, .xm-ciel[data-jour="0"] .xm-illu.ok ~ .xm-astre { opacity: .35; }
+.xm-ciel[data-jour="0"] .xm-decor::after { content: ""; position: absolute; inset: 0 0 40%; background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 8%, #fff, transparent), radial-gradient(1.5px 1.5px at 46% 22%, #fff, transparent), radial-gradient(1px 1px at 63% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 81% 26%, #fff, transparent), radial-gradient(1px 1px at 90% 6%, #fff, transparent), radial-gradient(1px 1px at 8% 34%, #fff, transparent), radial-gradient(1.5px 1.5px at 55% 36%, #fff, transparent); animation: xm-scintille 3.5s ease-in-out infinite alternate; pointer-events: none; }
+.xm-ciel[data-jour="0"]:is([data-ciel="pluie"], [data-ciel="orage"], [data-ciel="neige"], [data-ciel="brouillard"]) .xm-decor::after { display: none; }
+@keyframes xm-scintille { from { opacity: .25; } to { opacity: .9; } }
+.xm-decor { height: 100%; position: fixed; width: inherit; max-width: 100%; }
+.xm-ciel .xm-decor { position: absolute; height: 100%; min-height: 100%; }
+@media (prefers-reduced-motion: reduce) { .xm-illu.ok, .xm-ciel .xm-decor::after { animation: none; } }
+.xm-ciel .xm-illu { -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent); }
+.x-histoire-form { display: flex; gap: 8px; min-width: 0; }
+.x-histoire-form .champ { flex: 1; min-width: 0; }
+.x-histoire-form .bouton { flex: none; }

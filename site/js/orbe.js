@@ -10,9 +10,13 @@
   const IMAGE = 'images-site/orbe-ia-grande.webp';
   const SOMMETS = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
   const FRAGMENTS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform sampler2D uTex; uniform vec2 uRes; uniform float uT; uniform float uEveil; uniform float uReflexion; uniform float uPression;
-uniform vec2 uPointeur; uniform vec3 uOnde;
+uniform vec2 uPointeur; uniform vec3 uOnde; uniform float uPhase;
 const float RAYON = 0.74;
 mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
 vec3 teinte(vec3 c, float a){   // rotation de teinte (garde la luminosite)
@@ -34,7 +38,7 @@ void main(){
   vec4 sortie=vec4(0.0);
   // halo : la couleur du bord de l'orbe, qui tourne lentement et respire
   if(d>0.9){
-    float ang=atan(q.y,q.x) + t*(0.12+0.6*uReflexion);
+    float ang=atan(q.y,q.x) + t*0.12 + (uPhase-t)*0.6;
     vec3 cBord=flou(vec2(cos(ang),sin(ang))*0.82).rgb*1.6;
     float force=(0.30 + 0.22*uEveil + 0.35*uReflexion + 0.05*sin(t*1.7))*(1.0+uPression);
     float halo=exp(-max(r-R,0.0)*(9.0-3.0*uEveil-3.0*uReflexion))*force*smoothstep(0.97,1.02,d)*smoothstep(1.0,0.8,r);
@@ -44,10 +48,10 @@ void main(){
     float z=sqrt(max(0.0,1.0-d*d));
     // seul l'interieur bouge : le liseré et le grand reflet (en haut a gauche) restent nets
     float interieur=smoothstep(0.97,0.70,d)*smoothstep(0.10,0.36,length(q-vec2(-0.36,0.60)));
-    float v=1.0 + 0.4*uEveil + 0.9*uReflexion;
+    float tv=uPhase;
     vec2 dq;
-    dq.y = 0.050*sin(q.x*3.1 - t*0.9*v) + 0.022*sin(q.x*6.3 + t*1.3*v + q.y*2.5);
-    dq.x = 0.028*sin(q.y*4.2 + t*0.7*v) + 0.012*sin(q.y*9.0 - t*1.6*v);
+    dq.y = 0.050*sin(q.x*3.1 - tv*0.9) + 0.022*sin(q.x*6.3 + tv*1.3 + q.y*2.5);
+    dq.x = 0.028*sin(q.y*4.2 + tv*0.7) + 0.012*sin(q.y*9.0 - tv*1.6);
     vec2 q2 = rot((0.05*sin(t*0.37) + 0.22*uReflexion*sin(t*1.9))*(1.0-d)) * q;
     q2 += dq*interieur*(1.0 + 0.5*uReflexion);
     // onde du clic
@@ -63,7 +67,7 @@ void main(){
     // scintillement des couleurs (leger), plus marque quand l'IA reflechit
     col=teinte(col, (0.22*sin(t*0.31) + 0.10*sin(t*0.83+q.x*2.0) + 0.2*uReflexion*sin(t*0.9))*interieur);
     float lum=dot(col,vec3(0.30,0.59,0.11));
-    float vague=0.5+0.5*sin(q.x*4.0 - t*2.2*v + q.y*1.5);
+    float vague=0.5+0.5*sin(q.x*4.0 - tv*2.2 + q.y*1.5);
     col += col*smoothstep(0.30,0.85,lum)*(0.10 + 0.12*uEveil + 0.22*uReflexion)*vague*interieur;
     col += col*abs(onde)*0.35;
     // reflets d'eau qui glissent dans le verre (caustiques)
@@ -106,7 +110,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = n => gl.getUniformLocation(prog, n);
-    const u = { res: U('uRes'), t: U('uT'), eveil: U('uEveil'), reflexion: U('uReflexion'), pression: U('uPression'), pointeur: U('uPointeur'), onde: U('uOnde'), tex: U('uTex') };
+    const u = { phase: U('uPhase'), res: U('uRes'), t: U('uT'), eveil: U('uEveil'), reflexion: U('uReflexion'), pression: U('uPression'), pointeur: U('uPointeur'), onde: U('uOnde'), tex: U('uTex') };
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     let pret = false;
     chargerImage().then(img => {
@@ -125,7 +129,7 @@ void main(){
     conteneur.appendChild(canvas);
     const cible = { eveil: 0, reflexion: 0, px: 0, py: 0, pression: 0 }, actuel = { ...cible };
     const onde = { x: 0, y: 0, debut: -10 };
-    let debut = performance.now() - Math.random() * 40000, image = 0, visible = true, precedent = performance.now();
+    let phase = Math.random() * 60, debut = performance.now() - Math.random() * 60, image = 0, visible = true, precedent = performance.now();
     const dimension = () => {
       const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
       const l = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
@@ -136,12 +140,16 @@ void main(){
       if (!visible || !pret) return;
       // lissage independant de la frequence de l'ecran (60, 90, 120 Hz)
       const dt = Math.min(0.1, (maintenant - precedent) / 1000); precedent = maintenant;
-      const k = 1 - Math.exp(-dt * 4), kp = 1 - Math.exp(-dt * 7);
+      const k = 1 - Math.exp(-dt * 2.2), kp = 1 - Math.exp(-dt * 5);
       for (const c in cible) actuel[c] += (cible[c] - actuel[c]) * (c === 'pression' ? kp : k);
-      cible.pression *= Math.exp(-dt * 4);
+      cible.pression *= Math.exp(-dt * 3);
       dimension();
       gl.uniform2f(u.res, canvas.width, canvas.height);
-      gl.uniform1f(u.t, (maintenant - debut) / 1000);
+      // temps gardé petit (précision du GPU) et phase intégrée : l'animation accélère en douceur, sans saut
+      phase += dt * (1 + 0.35 * actuel.eveil + 0.8 * actuel.reflexion);
+      if (phase > 3600) phase -= 3600;
+      gl.uniform1f(u.t, ((maintenant - debut) / 1000) % 3600);
+      gl.uniform1f(u.phase, phase);
       gl.uniform1f(u.eveil, actuel.eveil); gl.uniform1f(u.reflexion, actuel.reflexion); gl.uniform1f(u.pression, actuel.pression);
       gl.uniform2f(u.pointeur, actuel.px, actuel.py);
       gl.uniform3f(u.onde, onde.x, onde.y, (maintenant - onde.debut) / 1000);

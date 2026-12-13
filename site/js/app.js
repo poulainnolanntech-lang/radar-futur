@@ -551,7 +551,16 @@
     // Produits du comparateur cités dans l'article
     P()?.index().then(idx => {
       const t = norm(`${a.titre} ${(a.corps || []).join(' ')}`);
-      const cites = idx.filter(p => { const m = norm(p.nom).split(/\s+/).filter(x => x.length > 1); return m.length > 1 && m.slice(1).every(x => t.includes(x)); }).slice(0, 4);
+      // un produit n'est « cité » que si son nom apparaît vraiment (mots entiers), pas un simple bout de mot
+      // (avant : « Model » était trouvé dans « modèle », et des voitures s'affichaient sous des articles sans rapport)
+      const mot = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const present = (txt, mots) => new RegExp(`(^|[^a-z0-9])${mots.map(mot).join('[\\s-]*')}($|[^a-z0-9])`).test(txt);
+      const cites = idx.filter(p => {
+        const m = norm(p.nom).split(/[\s-]+/).filter(Boolean);
+        if (m.length < 2) return false;
+        const reste = m.slice(1), distinctif = reste.join('').length >= 4 || reste.some(x => /\d/.test(x));
+        return distinctif && present(t, reste) && (present(t, [m[0]]) || reste.some(x => /\d/.test(x)) && reste.join('').length >= 3);
+      }).slice(0, 4);
       const z = $('#produits-cites'); if (!z || !cites.length) return;
       z.innerHTML = `<h2 class="titre-bloc">Les produits de l’article dans le comparateur</h2><div class="liste-produits compacte">${cites.map(P().carteProduit).join('')}</div>`;
     });
@@ -1450,7 +1459,7 @@
 
   // Transition douce entre les pages (navigateurs récents), sinon changement direct
   function router(garder) {
-    if (!garder && document.startViewTransition && !mouvementReduit() && router.pret) { document.startViewTransition(() => routerSansTransition(garder)); return; }
+    if (!garder && document.startViewTransition && !mouvementReduit() && router.pret) { try { const vt = document.startViewTransition(() => routerSansTransition(garder)); vt.finished?.catch(() => {}); vt.ready?.catch(() => {}); vt.updateCallbackDone?.catch(() => {}); } catch { routerSansTransition(garder); } return; }
     routerSansTransition(garder);
   }
   function routerSansTransition(garder) {
