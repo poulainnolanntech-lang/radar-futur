@@ -3,7 +3,7 @@
 name: Installation
 on:
   push:
-    paths: ["*.zip"]
+    paths: ["*.zip", "*.png", "*.webp", "*.jpg"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,6 +28,27 @@ jobs:
             for f in *.zip; do unzip -o "$f" -d . && git rm -q "$f"; done
             git add -A
             git commit -m "Installation de la mise a jour"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi
+      - name: Illustrations meteo (images ChatGPT deposees a la racine)
+        run: |
+          if ls *.png *.webp *.jpg >/dev/null 2>&1; then
+            mkdir -p site/images-site/meteo
+            noms="soleil-jour soleil-nuit nuages-soleil-jour nuages-jour nuages-nuit pluie-jour pluie-nuit neige orage brouillard"
+            set -- $noms
+            echo "{" > /tmp/carte.json; sep=""
+            ls -1 *.png *.webp *.jpg 2>/dev/null | sort > /tmp/liste
+            while IFS= read -r f; do
+              base=$(printf '%s' "$f" | sed 's/\.[^.]*$//' | iconv -f utf-8 -t ascii//TRANSLIT 2>/dev/null | tr -cs 'A-Za-z0-9' '-' | sed 's/^-*//;s/-*$//' | cut -c1-60)
+              convert "$f" -resize '1000x1500>' -quality 80 "site/images-site/meteo/$base.webp" || cp "$f" "site/images-site/meteo/$base.webp"
+              git rm -q "$f" 2>/dev/null || rm -f "$f"
+              if [ -n "$1" ]; then echo "$sep \"$1\": \"$base.webp\"" >> /tmp/carte.json; sep=","; shift; fi
+            done < /tmp/liste
+            echo "}" >> /tmp/carte.json
+            [ -f site/images-site/meteo/carte.json ] || cp /tmp/carte.json site/images-site/meteo/carte.json
+            ls -1 site/images-site/meteo
+            git add -A
+            git commit -m "Illustrations meteo"
             for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
           fi
       - name: Ajouter les voix des articles
