@@ -25,6 +25,18 @@ function fournisseurs(reglages) {
       leger: { id: 'openai/gpt-oss-20b', rpd: 1000, tpd: 200000, tpm: 8000 }
     }
   });
+  // Google AI Studio (offre gratuite) : Gemma 4 (14 400 requetes/jour) et Gemini Flash / Flash-Lite
+  if (process.env.GEMINI_API_KEY) liste.push({
+    nom: 'gemini', cle: process.env.GEMINI_API_KEY,
+    adresse: process.env.RADAR_IA_ADRESSE_GEMINI || f.gemini?.adresse || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    modeles: f.gemini?.modeles || {
+      gemFort: { id: 'gemini-3.8-flash', rpd: 10, tpd: 5e6, tpm: 240000, tpmEntree: true },
+      gemLite: { id: 'gemini-3.5-flash-lite', rpd: 480, tpd: 5e7, tpm: 240000, tpmEntree: true },
+      gemma: { id: 'gemma-4-31b-it', rpd: 14000, tpd: 1e9, tpm: 15000, tpmEntree: true },
+      gemLite2: { id: 'gemini-3.1-flash-lite', rpd: 480, tpd: 5e7, tpm: 240000, tpmEntree: true },
+      gemma2: { id: 'gemma-4-26b-a4b-it', rpd: 14000, tpd: 1e9, tpm: 15000, tpmEntree: true }
+    }
+  });
   if (process.env.OPENROUTER_API_KEY) liste.push({
     nom: 'openrouter', cle: process.env.OPENROUTER_API_KEY,
     adresse: f.openrouter?.adresse || 'https://openrouter.ai/api/v1/chat/completions',
@@ -39,11 +51,13 @@ function fournisseurs(reglages) {
 }
 
 // Ordre d'essai selon l'etage demande.
+// Gemini (Google AI Studio) d'abord pour le robot : Groq garde ainsi ses quotas pour l'assistant du site.
+// Les plus intelligentes pour les articles importants, les plus legeres pour les petites taches.
 const CHAINES = {
-  fort: ['fortPayant', 'fort', 'moyen', 'leger', 'appoint'],
-  moyen: ['fortPayant', 'moyen', 'fort', 'leger', 'appoint'],
-  bref: ['leger', 'appoint', 'moyen', 'fortPayant'],
-  outil: ['leger', 'appoint', 'moyen']
+  fort: ['fortPayant', 'gemFort', 'gemma', 'fort', 'gemLite', 'moyen', 'gemLite2', 'gemma2', 'leger', 'appoint'],
+  moyen: ['fortPayant', 'gemma', 'gemLite', 'moyen', 'gemLite2', 'fort', 'gemma2', 'leger', 'appoint'],
+  bref: ['gemma2', 'gemLite2', 'gemma', 'leger', 'appoint', 'moyen'],
+  outil: ['gemma2', 'gemLite2', 'gemma', 'leger', 'appoint', 'moyen']
 };
 
 export function iaDisponible(reglages) {
@@ -85,14 +99,17 @@ function extraireJSON(texte) {
 async function appelerModele(fournisseur, modele, systeme, utilisateur, maxTokens) {
   const c = compteur(modele.id);
   const besoin = estimerTokens(systeme, utilisateur) + maxTokens;
+  const besoinMinute = modele.tpmEntree ? estimerTokens(systeme, utilisateur) : besoin;
   if (c.epuise || c.requetes + 1 > modele.rpd || c.tokens + besoin > modele.tpd) { c.epuise = true; return { saute: true }; }
-  await attendreMinute(modele.id, besoin, modele.tpm);
+  await attendreMinute(modele.id, besoinMinute, modele.tpm);
+  let simple = false;   // reessai sans les options avancees si le modele les refuse
   for (let essai = 0; essai < 4; essai++) {
     const corps = {
       model: modele.id, temperature: 0.4, max_tokens: maxTokens,
       messages: [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }]
     };
-    if (fournisseur.nom !== 'openrouter') corps.response_format = { type: 'json_object' };
+    if (fournisseur.nom !== 'openrouter' && !simple) corps.response_format = { type: 'json_object' };
+    if (fournisseur.nom === 'gemini' && /^gemini/.test(modele.id) && !simple) corps.reasoning_effort = 'low';
     // reflexion reduite au minimum : les tokens du quota servent a ecrire (documentation Groq, decembre 2026)
     if (fournisseur.nom === 'groq' && /gpt-oss/.test(modele.id)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
     if (fournisseur.nom === 'groq' && /qwen/.test(modele.id)) corps.reasoning_effort = 'none';
@@ -114,6 +131,7 @@ async function appelerModele(fournisseur, modele, systeme, utilisateur, maxToken
       await pause(Math.min(60, attente) * 1000);
       continue;
     }
+    if (rep.status === 400 && !simple && fournisseur.nom === 'gemini') { simple = true; continue; }
     if (rep.status === 401 || rep.status === 402 || rep.status === 403 || rep.status === 404) {
       c.epuise = true; return { erreur: `${fournisseur.nom} ${modele.id} : ${rep.status} ${brut.slice(0, 140)}` };
     }
@@ -182,6 +200,7 @@ Règles absolues :
 - Écris en français, avec tes propres mots : ne recopie pas de phrases, ne traduis pas mot à mot.
 - Style clair et vivant, accessible à un lycéen curieux, sans exagération ni ton publicitaire.
 - "motsCles" : 2 à 4 mots-clés en anglais qui décrivent l'objet principal (pour chercher une photo).
+- "lieu" : l'endroit du monde où se passe l'actualité (ville et pays, ex. « Shanghai, Chine »), sinon le siège de l'entreprise concernée, avec ses coordonnées approximatives : {"nom":"","lat":0,"lon":0} ; null si aucun lieu n'a de sens.
 - "sujetWikipedia" : le nom exact de l'objet, de l'entreprise ou de la technologie principale tel qu'il s'appelle sur Wikipédia (ex. « Renault 5 E-Tech », « OpenAI », « Starship »), ou "" si aucun.
 - "promptImage" : description en anglais d'une PHOTO réaliste de reportage qui montre concrètement le sujet (l'objet, son usage, le lieu, la scène), comme dans un magazine : cadrage, lumière naturelle, détails matériels. Pas de style futuriste, néon ou science-fiction sauf si le sujet l'est vraiment. Sans texte, sans logo, sans personne réelle identifiable.
 - "produits" : UNIQUEMENT si l'article parle d'un ou deux produits commerciaux précis (smartphone, ordinateur, tablette, montre, écouteurs, processeur, carte graphique, voiture électrique, robot, casque VR, écran, console...) : leur nom exact complet, la marque, la catégorie (en français, au singulier) et la gamme (entrée de gamme, milieu de gamme, haut de gamme). Le nom doit désigner UN modèle qu'on peut acheter, avec sa marque et son nom de modèle (ex. « Samsung Galaxy S26 Ultra », « Apple MacBook Air M5 13 pouces ») : jamais un logiciel, un système d'exploitation, un service, une gamme entière ou une description vague (« écran Samsung 5K », « Windows 11 », « les iPhone »). Produit pas encore annoncé officiellement ou simple rumeur : ne pas le mettre. Sinon une liste vide.
@@ -194,18 +213,18 @@ Tu écris un article COMPLET et détaillé. Titre accrocheur mais fidèle (90 ca
 "corps" : 4 à 6 paragraphes (la nouvelle, le contexte, pourquoi c'est important, la suite possible).
 "lexique" : 2 à 4 termes techniques expliqués.
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_MOYEN = `${REGLES}
 Tu écris un article de taille moyenne. Titre accrocheur mais fidèle (90 caractères maximum).
 "corps" : 2 ou 3 paragraphes. "lexique" : 1 ou 2 termes techniques expliqués (ou liste vide).
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_BREFS = `${REGLES}
 Tu reçois plusieurs petites actualités. Pour CHACUNE, écris une brève en français : un titre (80 caractères maximum),
 un résumé de 2 phrases et un court paragraphe d'explication.
-Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"sujetWikipedia":"","promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false}]}
+Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false}]}
 Pour une actualité hors sujet, renvoie seulement {"id":"...","horsSujet":true}.`;
 
 /* ---------- Choix de l'etage selon l'importance ---------- */
@@ -344,4 +363,17 @@ On te donne des articles (id, titre, résumé). Réponds en JSON : {"horsSujet":
 // Appel generique a un etage de modeles (utilise par les tests et comparatifs)
 export async function appelerEtage(reglages, etage, systeme, utilisateur, maxTokens = 3000) {
   return (await appeler(reglages, etage, systeme, utilisateur, maxTokens)).json;
+}
+
+// Carte du monde : l'IA situe en une fois plusieurs articles deja publies (ville et coordonnees approximatives).
+export async function situerArticles(articles, reglages) {
+  if (!articles.length) return {};
+  const r = (await appeler(reglages, 'outil', `Pour chaque article high-tech, indique l'endroit du monde où se passe l'actualité (ville et pays), sinon le siège de l'entreprise principale concernée, avec des coordonnées approximatives (latitude, longitude en degrés décimaux). null si aucun lieu n'a de sens.
+Réponds en JSON : {"lieux":[{"id":"","nom":"Ville, Pays","lat":0,"lon":0}]}`, JSON.stringify(articles.map(a => ({ id: a.id, titre: a.titre, resume: String(a.resume || '').slice(0, 220) }))), 1800)).json;
+  const res = {};
+  for (const l of Array.isArray(r?.lieux) ? r.lieux : []) {
+    const lat = Number(l?.lat), lon = Number(l?.lon);
+    if (l?.id && l.nom && isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && (lat || lon)) res[String(l.id)] = { nom: String(l.nom).slice(0, 60), lat: +lat.toFixed(3), lon: +lon.toFixed(3) };
+  }
+  return res;
 }

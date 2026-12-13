@@ -1,0 +1,185 @@
+// Vraies photos des articles : on privilegie les photos de presse qui accompagnent le sujet.
+//
+//  1. la photo principale (og:image) de chaque article source, et les grandes photos du corps de l'article ;
+//  2. les photos des autres medias qui couvrent le meme sujet (Bing Actualites : liens directs + vignettes) ;
+//  3. la photo de la page Wikipedia du produit ou de l'entreprise ;
+//  4. en dernier recours seulement, une recherche d'images Bing sur le nom exact du produit.
+//
+// Chaque photo est verifiee (elle repond, elle est assez grande) et les doublons sont ecartes
+// grace a une empreinte visuelle (dHash 64 bits calcule avec ImageMagick).
+import { execFile } from 'node:child_process';
+import { texteBrut, decoderEntites, motsSignificatifs, memeSujet } from './texte.mjs';
+
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+const INTERDITS = /logo|icon|favicon|avatar|sprite|placeholder|default[-_.]|blank|pixel|spacer|banner|banniere|\bpub\b|ads?[-_/]|advert|gravatar|emoji|author|auteur|profil|newsletter|badge|button|bouton|share|social|tracking|1x1|loader|lazy\.|\.svg|\.gif(\?|$)/i;
+
+function absolue(url, base) {
+  try { const u = new URL(decoderEntites(String(url).trim()), base); return /^https?:$/.test(u.protocol) ? u.href.replace(/^http:/, 'https:') : ''; } catch { return ''; }
+}
+const meta = (html, nom) => {
+  const re1 = new RegExp(`<meta[^>]+(?:property|name)=["']${nom}["'][^>]*content=["']([^"']+)["']`, 'i');
+  const re2 = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']${nom}["']`, 'i');
+  return (html.match(re1) || html.match(re2) || [])[1] || '';
+};
+
+// Photos d'une page d'article (HTML deja telecharge)
+export function extraireImages(html, urlPage) {
+  const res = [];
+  const ajouter = (url, alt = '', largeur = 0, principale = false) => {
+    if (!url || !String(url).trim()) return;
+    const u = absolue(url, urlPage);
+    if (u === urlPage) return;
+    if (!u || INTERDITS.test(u) || res.some(x => x.url === u)) return;
+    if (largeur && largeur < 480) return;
+    res.push({ url: u, alt: texteBrut(alt).slice(0, 160), principale });
+  };
+  ajouter(meta(html, 'og:image:secure_url') || meta(html, 'og:image'), meta(html, 'og:image:alt') || meta(html, 'og:title'), Number(meta(html, 'og:image:width')) || 0, true);
+  ajouter(meta(html, 'twitter:image') || meta(html, 'twitter:image:src'), meta(html, 'twitter:image:alt'), 0, true);
+  // JSON-LD (NewsArticle.image)
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const pile = [JSON.parse(m[1])];
+      while (pile.length) {
+        const o = pile.pop();
+        if (!o || typeof o !== 'object') continue;
+        if (Array.isArray(o)) { pile.push(...o); continue; }
+        if (/Article|BlogPosting/i.test(String(o['@type'] || '')) && o.image) {
+          for (const im of [].concat(o.image)) ajouter(typeof im === 'string' ? im : im?.url, '', Number(im?.width) || 0, true);
+        }
+        if (o['@graph']) pile.push(o['@graph']);
+      }
+    } catch { /* JSON-LD abime */ }
+  }
+  // Grandes images du corps de l'article
+  let zone = html.replace(/<(script|style|noscript|nav|header|footer|aside|form)[\s\S]*?<\/\1>/gi, ' ');
+  const art = zone.match(/<article[\s\S]*<\/article>/i); if (art) zone = art[0];
+  for (const m of zone.matchAll(/<img\b([^>]+)>/gi)) {
+    const a = m[1], attr = n => (a.match(new RegExp(`\\s${n}=["']([^"']+)["']`, 'i')) || [])[1] || '';
+    let src = attr('data-src') || attr('data-lazy-src') || attr('data-original') || attr('src');
+    const srcset = attr('data-srcset') || attr('srcset');
+    if (srcset) {
+      const grand = srcset.split(',').map(x => x.trim().split(/\s+/)).map(([u, w]) => [u, parseInt(w) || 0]).sort((x, y) => y[1] - x[1])[0];
+      if (grand && grand[1] >= 600) src = grand[0];
+    }
+    if (!src || src.startsWith('data:')) continue;
+    const largeur = Number(attr('width')) || 0;
+    if (largeur && largeur < 480) continue;
+    ajouter(src, attr('alt'), largeur);
+    if (res.length >= 10) break;
+  }
+  return res;
+}
+
+// Autres medias qui parlent du meme sujet (Bing Actualites, flux RSS : liens directs vers les articles)
+export async function bingActualites(requete, langue = 'fr') {
+  const marche = langue === 'fr' ? 'fr-FR' : 'en-US';
+  try {
+    const rep = await fetch(`https://www.bing.com/news/search?q=${encodeURIComponent(requete)}&format=rss&setmkt=${marche}&setlang=${langue}`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(12000) });
+    if (!rep.ok) return [];
+    const xml = await rep.text();
+    const res = [];
+    for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+      const b = m[1], champ = n => texteBrut((b.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)<\\/${n}>`)) || [])[1] || '');
+      let lien = decoderEntites(champ('link'));
+      const vrai = lien.match(/[?&]url=([^&]+)/); if (vrai) { try { lien = decodeURIComponent(vrai[1]); } catch { continue; } }
+      let vignette = decoderEntites(champ('News:Image')).replace(/^http:/, 'https:');
+      if (vignette) vignette = vignette.replace(/&pid=News.*$/, '') + '&w=1200&h=675&c=7&rs=1&pid=News';
+      res.push({ titre: champ('title'), lien, media: champ('News:Source') || (() => { try { return new URL(lien).hostname.replace(/^www\./, ''); } catch { return 'Presse'; } })(), vignette });
+    }
+    return res.filter(x => x.titre && /^https?:\/\//.test(x.lien));
+  } catch { return []; }
+}
+
+// Recherche d'images Bing (dernier recours, pour un nom de produit precis)
+export async function bingImages(requete, n = 6) {
+  try {
+    const rep = await fetch(`https://www.bing.com/images/search?q=${encodeURIComponent(requete)}&qft=+filterui:imagesize-large+filterui:photo-photo&form=IRFLTR&setlang=fr&cc=FR`, { headers: { 'User-Agent': UA, 'Accept-Language': 'fr-FR,fr;q=0.9' }, signal: AbortSignal.timeout(12000) });
+    if (!rep.ok) return [];
+    const html = await rep.text();
+    const res = [];
+    for (const m of html.matchAll(/\sm="(\{[^"]+\})"/g)) {
+      try {
+        const o = JSON.parse(decoderEntites(m[1]));
+        if (o.murl && !INTERDITS.test(o.murl)) res.push({ url: o.murl.replace(/^http:/, 'https:'), lien: o.purl || o.murl, titre: texteBrut(o.t || ''), media: (() => { try { return new URL(o.purl).hostname.replace(/^www\./, ''); } catch { return 'Web'; } })() });
+      } catch { /* entree illisible */ }
+      if (res.length >= n) break;
+    }
+    return res;
+  } catch { return []; }
+}
+
+// Telecharge la photo (directement, sinon via le proxy d'images gratuit wsrv.nl), verifie sa taille
+// et calcule son empreinte visuelle. Renvoie null si la photo est inutilisable.
+export async function analyserPhoto(url) {
+  for (const adresse of [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=1400&we`]) {
+    try {
+      const rep = await fetch(adresse, { headers: { 'User-Agent': UA, 'Accept': 'image/avif,image/webp,image/*,*/*;q=0.8', 'Referer': (() => { try { return new URL(url).origin + '/'; } catch { return ''; } })() }, signal: AbortSignal.timeout(15000) });
+      if (!rep.ok || !/^image\//.test(rep.headers.get('content-type') || '')) continue;
+      const octets = Buffer.from(await rep.arrayBuffer());
+      if (octets.length < 9000) continue;
+      const infos = await dimensionsEtEmpreinte(octets);
+      if (!infos) return { largeur: 0, hauteur: 0, empreinte: '' };   // ImageMagick absent : on garde la photo sans controle
+      if (infos.largeur < 560 || infos.hauteur < 300 || infos.largeur / infos.hauteur > 3.2 || infos.hauteur / infos.largeur > 1.6) return null;
+      return infos;
+    } catch { /* essai suivant */ }
+  }
+  return null;
+}
+
+async function dimensionsEtEmpreinte(octets) {
+  try {
+    const lancer = (args) => new Promise((resolve, reject) => {
+      const p = execFile('convert', args, { encoding: 'buffer', maxBuffer: 1 << 20, timeout: 15000 }, (e, out) => e ? reject(e) : resolve(out));
+      p.stdin.end(octets);
+    });
+    const dims = String(await lancer(['-[0]', '-format', '%w %h', 'info:'])).trim().split(/\s+/).map(Number);
+    const gris = await lancer(['-[0]', '-colorspace', 'gray', '-resize', '9x8!', '-depth', '8', 'gray:-']);
+    let bits = '';
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits += gris[y * 9 + x] > gris[y * 9 + x + 1] ? '1' : '0';
+    return { largeur: dims[0], hauteur: dims[1], empreinte: bits };
+  } catch { return null; }
+}
+const distance = (a, b) => { if (!a || !b || a.length !== b.length) return 64; let d = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) d++; return d; };
+
+// Rassemble et verifie les photos d'un article.
+//  pages : [{ source: {nom, url}, html }] deja lues ; titre : titre original ; langue : fr/en
+//  options.lirePage(url) -> html ; options.interdites : Set d'URL d'images « par defaut » des sites
+export async function photosArticle({ titre, sourcesLues = [], sujets = [], langue = 'fr', interdites = new Set(), lireHtml, max = 7, wiki = [] }) {
+  const candidats = [];
+  const pousser = (url, credit, lien, rang, alt = '') => { if (url && !interdites.has(url) && !candidats.some(c => c.url === url)) candidats.push({ url, credit, lien, rang, alt }); };
+  // 1. les sources de l'article
+  for (const [i, s] of sourcesLues.entries()) {
+    const images = s.images || (s.html ? extraireImages(s.html, s.url) : []);
+    for (const [k, im] of images.entries()) pousser(im.url, `Photo : ${s.nom}`, s.url, (im.principale ? 0 : 3) + i * 0.1 + k * 0.01, im.alt);
+  }
+  // 2. les autres medias qui couvrent le sujet
+  const mots = motsSignificatifs(titre);
+  const actus = (await bingActualites(titre.split(/\s+/).slice(0, 14).join(' '), langue)).filter(x => memeSujet(motsSignificatifs(x.titre), mots) && !sourcesLues.some(s => s.url === x.lien)).slice(0, 4);
+  const pages = await Promise.all(actus.map(x => lireHtml(x.lien).catch(() => null)));
+  actus.forEach((x, i) => {
+    const ims = pages[i] ? extraireImages(pages[i], x.lien) : [];
+    const p = ims.find(im => im.principale) || ims[0];
+    if (p) pousser(p.url, `Photo : ${x.media}`, x.lien, 1 + i * 0.1, x.titre);
+    else if (x.vignette) pousser(x.vignette, `Photo : ${x.media}`, x.lien, 1.5 + i * 0.1, x.titre);
+  });
+  // 3. Wikipedia (produit, entreprise) deja trouve par le robot
+  for (const w of wiki) pousser(w.url, w.credit, w.lien, 2, w.description || '');
+  // 4. dernier recours : recherche d'images sur le nom exact du produit
+  if (candidats.filter(c => c.rang < 2).length === 0 && sujets[0]) {
+    for (const [i, b] of (await bingImages(sujets[0], 5)).entries()) pousser(b.url, `Photo : ${b.media}`, b.lien, 4 + i * 0.1, b.titre);
+  }
+  candidats.sort((a, b) => a.rang - b.rang);
+  // verification + doublons
+  const gardees = [];
+  for (let i = 0; i < candidats.length && gardees.length < max; i += 4) {
+    const lot = candidats.slice(i, i + 4);
+    const infos = await Promise.all(lot.map(c => analyserPhoto(c.url)));
+    lot.forEach((c, k) => {
+      const inf = infos[k];
+      if (!inf || gardees.length >= max) return;
+      if (inf.empreinte && gardees.some(g => distance(g.empreinte, inf.empreinte) <= 10)) return;
+      gardees.push({ ...c, empreinte: inf.empreinte, largeur: inf.largeur, hauteur: inf.hauteur });
+    });
+  }
+  return gardees.map(({ url, credit, lien, largeur, hauteur, empreinte }) => ({ url, credit, lien, ia: false, ...(largeur ? { largeur, hauteur } : {}), empreinte }));
+}

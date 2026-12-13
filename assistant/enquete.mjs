@@ -133,6 +133,56 @@ export async function tavily(cle, requete, n = 6) {
   } catch { return []; }
 }
 
+/* ---------- 5. Recherche web generale (assistant) : Tavily, sinon sources gratuites sans cle ---------- */
+// Bing Actualites (flux RSS, liens directs vers les articles) + lecture des 2 premieres pages via le lecteur Jina,
+// et le resume Wikipedia du sujet. Sert quand l'article du site ne contient pas la reponse.
+export async function bingActualites(requete, { langue = 'fr', n = 8 } = {}) {
+  const marche = langue === 'fr' ? 'fr-FR' : 'en-US';
+  const xml = await lire(`https://www.bing.com/news/search?q=${encodeURIComponent(requete)}&format=rss&setmkt=${marche}&setlang=${langue}`);
+  if (!xml) return [];
+  const res = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const b = m[1], champ = n => decoder((b.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)<\\/${n}>`)) || [])[1]);
+    let lien = champ('link');
+    const vrai = lien.match(/[?&]url=([^&]+)/); if (vrai) { try { lien = decodeURIComponent(vrai[1]); } catch { /* lien Bing */ } }
+    const image = champ('News:Image');
+    res.push({ titre: champ('title'), url: lien, contenu: champ('description'), media: champ('News:Source'), date: champ('pubDate'), image: image ? image.replace(/^http:/, 'https:') : '' });
+    if (res.length >= n) break;
+  }
+  return res.filter(x => x.titre && /^https?:/.test(x.url));
+}
+export async function lirePageTexte(url, max = 2500) {
+  try {
+    const r = await fetch(`https://r.jina.ai/${url}`, { headers: { ...UA, 'X-Return-Format': 'text' }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) return '';
+    return coupe((await r.text()).replace(/\s+/g, ' '), max);
+  } catch { return ''; }
+}
+async function resumeWikipedia(requete) {
+  for (const langue of ['fr', 'en']) {
+    const s = await lire(`https://${langue}.wikipedia.org/w/api.php?format=json&origin=*&action=query&list=search&srlimit=1&srsearch=${encodeURIComponent(requete)}`, { json: true });
+    const titre = s?.query?.search?.[0]?.title; if (!titre) continue;
+    const p = await lire(`https://${langue}.wikipedia.org/w/api.php?format=json&origin=*&action=query&prop=extracts&exintro=1&explaintext=1&exchars=1500&titles=${encodeURIComponent(titre)}`, { json: true });
+    const page = Object.values(p?.query?.pages || {})[0];
+    if (page?.extract) return { titre: `${titre} — Wikipédia`, url: `https://${langue}.wikipedia.org/wiki/${encodeURIComponent(titre.replace(/ /g, '_'))}`, contenu: coupe(page.extract, 1500) };
+  }
+  return null;
+}
+export async function rechercheWeb(requetes, { tavilyCle = '', n = 8 } = {}) {
+  const liste = (Array.isArray(requetes) ? requetes : [requetes]).filter(Boolean).slice(0, 3);
+  let res = [];
+  for (const q of liste) res.push(...await tavily(tavilyCle, q, 5));
+  if (res.length < 3) {
+    const [actus, wiki] = await Promise.all([Promise.all(liste.map(q => bingActualites(q, { n: 5 }))).then(t => t.flat()), resumeWikipedia(liste[0])]);
+    const uniques = actus.filter((x, i, t) => t.findIndex(y => y.url === x.url) === i);
+    const pages = await Promise.all(uniques.slice(0, 2).map(x => lirePageTexte(x.url)));
+    uniques.forEach((x, i) => { if (pages[i] && pages[i].length > 300) x.contenu = pages[i]; });
+    res.push(...uniques.map(x => ({ titre: x.titre, url: x.url, contenu: coupe(x.contenu, 2500) })));
+    if (wiki) res.push(wiki);
+  }
+  return res.filter((x, i, t) => x.contenu && t.findIndex(y => y.url === x.url) === i).slice(0, n);
+}
+
 /* ---------- Dossier complet ---------- */
 export async function enqueter(nom, idCategorie, { tavilyCle = '', avecTavily = true } = {}) {
   const cat = categorie(idCategorie);

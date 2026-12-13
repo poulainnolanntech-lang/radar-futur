@@ -2,12 +2,12 @@
 // Pages, styles et scripts : la version en mémoire tout de suite, mise à jour en arrière-plan.
 // Données (articles, tests...) : le réseau d'abord, la mémoire si pas de connexion.
 // V doit être la même que le « ?v= » des fichiers dans index.html : ainsi un ancien fichier ne se mélange jamais au nouveau.
-const V = '2026-12-13-r8';
+const V = '2026-12-13-r9';
 const VERSION = `rf-${V}`;
-const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
+const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/extras.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-2.webp',
   'images-site/orbe-ia-grande.webp', 'images-site/logo-site.webp', 'mentions-legales.html', '404.html'];
-const DONNEES = ['data/articles.json', 'data/rubriques.json', 'data/tests.json', 'data/comparatifs.json', 'data/meta.json'];
+const DONNEES = ['data/articles.json', 'data/rubriques.json', 'data/tests.json', 'data/comparatifs.json', 'data/meta.json', 'data/brief.json'];
 
 self.addEventListener('install', e => {
   // chaque fichier est ajouté séparément : un fichier manquant ne bloque plus l'installation de l'application
@@ -59,9 +59,9 @@ self.addEventListener('periodicsync', e => {
 let nettoyage = 0;
 function nettoyerPlusTard() { clearTimeout(nettoyage); nettoyage = setTimeout(nettoyerImages, 5000); }
 async function nettoyerImages() {
-  const c = await caches.open(VERSION), cles = (await c.keys()).filter(r => /\.(jpe?g|png|webp|avif)(\?|$)/i.test(r.url) && !/images-site|icones/.test(r.url));
+  const c = await caches.open(VERSION), cles = (await c.keys()).filter(r => (/\.(jpe?g|png|webp|avif)(\?|$)/i.test(r.url) || /wsrv\.nl/.test(r.url)) && !/images-site|icones/.test(r.url));
   const ici = cles.filter(r => new URL(r.url).origin === location.origin), ailleurs = cles.filter(r => new URL(r.url).origin !== location.origin);
   // les images d'autres sites prennent beaucoup de place en mémoire (réponses « opaques ») : on en garde moins
-  for (const r of [...ici.slice(0, Math.max(0, ici.length - 300)), ...ailleurs.slice(0, Math.max(0, ailleurs.length - 60))]) await c.delete(r);
+  for (const r of [...ici.slice(0, Math.max(0, ici.length - 300)), ...ailleurs.slice(0, Math.max(0, ailleurs.length - 160))]) await c.delete(r);
 }
 self.addEventListener('message', e => { if (e.data === 'nettoyer') nettoyerImages(); });

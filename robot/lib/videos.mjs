@@ -17,8 +17,57 @@ const enFrancais = v => {
 };
 
 // verifierIA(article, candidats) -> index du bon candidat ou -1 (optionnel)
-export async function chercherVideo(article, { produits = [], verifierIA = null } = {}) {
-  const cle = process.env.YOUTUBE_API_KEY;
+// Recherche SANS quota : la page de resultats de YouTube (donnees ytInitialData), quand la cle est absente ou epuisee.
+export async function rechercheYouTubeLibre(q) {
+  const rep = await fetch(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=EgIQAQ%253D%253D&hl=fr&gl=FR`, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept-Language': 'fr-FR,fr;q=0.9', 'Cookie': 'CONSENT=YES+cb; SOCS=CAI' },
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!rep.ok) throw new Error(`recherche YouTube libre impossible (${rep.status})`);
+  const html = await rep.text();
+  const m = html.match(/var ytInitialData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/) || html.match(/ytInitialData"\]\s*=\s*(\{[\s\S]*?\});/);
+  if (!m) return [];
+  let data; try { data = JSON.parse(m[1]); } catch { return []; }
+  const res = [], pile = [data];
+  while (pile.length && res.length < 12) {
+    const o = pile.pop();
+    if (!o || typeof o !== 'object') continue;
+    if (o.videoRenderer?.videoId) {
+      const v = o.videoRenderer, t = v.lengthText?.simpleText || '';
+      const parts = t.split(':').map(Number), sec = parts.reduce((a, b) => a * 60 + (b || 0), 0);
+      res.push({ id: v.videoId, titre: (v.title?.runs || []).map(r => r.text).join(''), chaine: (v.ownerText?.runs || [])[0]?.text || '', secondes: sec,
+        description: (v.detailedMetadataSnippets?.[0]?.snippetText?.runs || []).map(r => r.text).join('').slice(0, 200) });
+      continue;
+    }
+    for (const k in o) if (o[k] && typeof o[k] === 'object') pile.push(o[k]);
+  }
+  return res;
+}
+
+export async function chercherVideo(article, { produits = [], verifierIA = null, sansCle = false } = {}) {
+  const cle = sansCle ? '' : process.env.YOUTUBE_API_KEY;
+  if (!cle) {
+    const produitL = (produits || []).map(p => p?.nom).find(n => n && n.length > 3);
+    const motsT = motsDe(article.titre).slice(0, 6);
+    const ql = produitL || motsT.slice(0, 5).join(' ');
+    if (!ql) return null;
+    const trouvees = (await rechercheYouTubeLibre(ql)).filter(v => v.secondes >= 60 && v.secondes <= 2400);
+    const clesP = produitL ? motsDe(produitL) : [];
+    const pert = trouvees.filter(v => {
+      const t = norm(v.titre);
+      if (/\b(the|with|review|unboxing|hands[- ]on|first look)\b/.test(t) && !MOTS_FR.test(t)) return false;   // titre en anglais : on ecarte
+      if (clesP.length) return clesP.every(m => t.includes(m));
+      return motsT.filter(m => t.includes(m)).length >= Math.min(2, motsT.length);
+    }).slice(0, 5);
+    if (!pert.length) return null;
+    if (verifierIA) {
+      try {
+        const i = await verifierIA(article, pert.map(v => ({ titre: v.titre, chaine: v.chaine, description: v.description })));
+        return Number.isInteger(i) && i >= 0 && pert[i] ? pert[i].id : null;
+      } catch { /* controle par mots */ }
+    }
+    return pert[0].id;
+  }
   const produit = (produits || []).map(p => p?.nom).find(n => n && n.length > 3);
   const motsTitre = motsDe(article.titre).slice(0, 6);
   const q = produit || motsTitre.slice(0, 5).join(' ');

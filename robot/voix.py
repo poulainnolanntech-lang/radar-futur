@@ -108,6 +108,16 @@ def principal():
     index = recuperer_branche()
     # on ne garde que les voix des articles récents encore sur le site
     gardes = {a["id"] for a in sorted(articles, key=lambda a: a.get("date", ""), reverse=True)[:GARDER]}
+    # le brief du matin est lu en priorité (texte complet : intro, sujets, conclusion)
+    brief_f = ARTICLES.parent / "brief.json"
+    if brief_f.exists():
+        try:
+            b = json.loads(brief_f.read_text("utf-8"))
+            corps = [b.get("intro", "")] + [s.get("texte", "") for s in b.get("sujets", [])] + [b.get("conclusion", "")]
+            articles = [{"id": b["id"], "titre": "", "corps": [c for c in corps if c], "niveau": "exceptionnel", "date": "9999"}] + articles
+            gardes.add(b["id"])
+        except Exception as e:
+            print(f"! brief illisible : {e}")
     for ident in list(index):
         if ident not in gardes:
             index.pop(ident, None)

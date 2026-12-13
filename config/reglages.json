@@ -146,12 +146,13 @@
     "au cinéma"
   ],
   "images": {
-    "_aide": "Pour chaque article : image libre de droits (Wikimedia Commons) si elle correspond vraiment au sujet, sinon image generee par IA (Cloudflare si ses cles existent, sinon Pollinations, gratuit et sans compte).",
+    "_aide": "Vraies photos en priorite : photos de presse des sources et des autres medias qui couvrent le sujet (Bing Actualites), photo Wikipedia du produit, recherche d'images sur le nom du produit. Image generee par IA seulement si generationIA vaut true.",
+    "generationIA": false,
     "modele": "@cf/black-forest-labs/flux-1-schnell",
-    "maxGenereesParPassage": 14,
+    "maxGenereesParPassage": 6,
+    "rattrapagePhotos": 30,
     "noteMinimale": 8,
     "correspondanceMinimale": 0.5,
-    "rattrapageParPassage": 8,
     "noteGalerie": 7
   },
   "sources": {
@@ -192,5 +193,11 @@
     "maxParJour": 140,
     "tavilyParJour": 12,
     "rafraichirApresJours": 45
+  },
+  "notifications": {
+    "_aide": "Grosses annonces envoyées sur le téléphone par ntfy.sh (gratuit, sans compte). Suivre le sujet ci-dessous dans l'application ntfy.",
+    "actives": true,
+    "sujet": "radar-futur-gpq8m9nf0ci0",
+    "maxParJour": 5
   }
 }

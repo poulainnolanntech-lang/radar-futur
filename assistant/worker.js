@@ -11,7 +11,7 @@
 //  - verdict     : avis de l'IA sur une comparaison de produits d'une MEME categorie (le tableau est calcule par le site)
 //  - outil       : outils IA des articles (points cles, impact, pour/contre, quiz, contexte, FAQ, traduction, explication)
 import { categorie, CATEGORIES } from './categories.mjs';
-import { ficheComplete, trouverCategorie, correspondance, identifiantProduit, tavily, wikipedia } from './enquete.mjs';
+import { ficheComplete, trouverCategorie, correspondance, identifiantProduit, tavily, wikipedia, rechercheWeb } from './enquete.mjs';
 const MODELES = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 let cacheArticles = { quand: 0, liste: [] };
 const UA = { 'User-Agent': 'RadarFutur/1.0 (https://poulainnolanntech-lang.github.io/radar-futur/; assistant du site)' };
@@ -70,20 +70,30 @@ async function quotaDepasse(env) {
   compteurMemoire.n++;
   return compteurMemoire.n > limite;
 }
-async function demanderIA(env, messages, { json = false, max = 900 } = {}) {
+// Les plus intelligentes pour les taches difficiles, les plus legeres pour les petites taches.
+const NIVEAUX = {
+  fort: [['gemini', 'gemini-3.8-flash'], ['groq', 'openai/gpt-oss-120b'], ['gemini', 'gemma-4-31b-it'], ['groq', 'qwen/qwen3.8-27b'], ['gemini', 'gemini-3.5-flash-lite'], ['gemini', 'gemma-4-26b-a4b-it'], ['groq', 'openai/gpt-oss-20b']],
+  moyen: [['groq', 'openai/gpt-oss-120b'], ['gemini', 'gemma-4-31b-it'], ['groq', 'qwen/qwen3.8-27b'], ['gemini', 'gemini-3.5-flash-lite'], ['gemini', 'gemini-3.1-flash-lite'], ['gemini', 'gemma-4-26b-a4b-it'], ['groq', 'openai/gpt-oss-20b']],
+  leger: [['groq', 'openai/gpt-oss-20b'], ['gemini', 'gemma-4-26b-a4b-it'], ['gemini', 'gemini-3.1-flash-lite'], ['groq', 'qwen/qwen3.8-27b'], ['gemini', 'gemma-4-31b-it']]
+};
+async function demanderIA(env, messages, { json = false, max = 900, niveau = 'moyen' } = {}) {
   let derniere = '';
-  for (const modele of MODELES) {
+    const essais = (NIVEAUX[niveau] || NIVEAUX.moyen).filter(([f]) => f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY);
+  for (const [fournisseur, modele] of essais) {
     const corps = { model: modele, temperature: 0.3, max_tokens: max, messages };
     if (/gpt-oss/.test(modele)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
     if (/qwen/.test(modele)) corps.reasoning_effort = 'none';
-    if (json) corps.response_format = { type: 'json_object' };
-    const rep = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST', headers: { 'Authorization': `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps)
-    });
-    if (rep.status === 429 || rep.status === 413 || rep.status === 403 || rep.status === 404 || rep.status >= 500) { derniere = `${modele} : ${rep.status}`; continue; }
-    if (!rep.ok) throw new Error(`IA : ${rep.status}`);
-    const data = await rep.json();
-    const texte = (data.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+    if (/^gemini/.test(modele)) corps.reasoning_effort = 'low';
+    if (json && fournisseur === 'groq') corps.response_format = { type: 'json_object' };
+    const adresse = fournisseur === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
+    const cle = fournisseur === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
+    let rep;
+    try { rep = await fetch(adresse, { method: 'POST', headers: { 'Authorization': `Bearer ${cle}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps) }); }
+    catch (e) { derniere = `${modele} : réseau`; continue; }
+    if (!rep.ok) { derniere = `${modele} : ${rep.status}`; continue; }
+    const data = await rep.json().catch(() => null);
+    const texte = (data?.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^```(?:json)?|```$/gm, '').trim();
+    if (!texte) { derniere = `${modele} : vide`; continue; }
     if (!json) return texte;
     try { return JSON.parse(texte.slice(texte.indexOf('{'), texte.lastIndexOf('}') + 1)); } catch { derniere = `${modele} : JSON`; continue; }
   }
@@ -110,7 +120,7 @@ function chercherDansCatalogue(index, nom, cat) {
 }
 
 const STYLE = `Tu es l'assistant de Radar Futur, un média high-tech francophone. Réponds toujours en français, clairement, sans exagération.
-N'invente aucun fait, chiffre ou caractéristique : utilise seulement les informations fournies. Si une information manque, dis-le.`;
+N'invente aucun fait, chiffre ou caractéristique : utilise seulement les informations fournies et tes connaissances sûres.`;
 const coupe = (s, n) => String(s || '').slice(0, n);
 const texteArticle = a => coupe([`Titre : ${a.titre}`, a.chapo, a.resume, ...(Array.isArray(a.corps) ? a.corps : [])].filter(Boolean).join('\n'), 9000);
 const ficheTexte = (f, n = 2200) => coupe(JSON.stringify(f.specs ? { produit: f.nom, gamme: f.gamme, note: f.note, notes: f.notes, caracteristiques: f.specs, presse: (f.notesPresse || []).map(x => `${x.media} ${x.note}`), forts: f.pointsForts, faibles: f.pointsFaibles }
@@ -123,25 +133,26 @@ function similaires(index, f) {
 }
 
 // Quand l'article ne donne pas la réponse, l'IA cherche sur Internet (Tavily, sinon Wikipédia) puis complète, sources à l'appui.
-const MANQUE = /ne (le )?pr[ée]cise pas|pas pr[ée]cis[ée]|non pr[ée]cis[ée]|ne mentionne pas|n['’]indique pas|ne dit pas|aucune information|pas d['’]information|je ne sais pas|n['’]est pas (mentionn|indiqu|pr[ée]cis)|ne permet pas de (le )?(dire|savoir)|inconnu[es]? à ce jour/i;
+const MANQUE = /RECHERCHE\s*:|n['’](en )?(parle|évoque|aborde|donne|explique) pas|ne (donne|fournit|détaille|précise|indique|mentionne) (pas|aucun)|pas de (détails?|précisions?|chiffres?|données)|rien n['’]est (dit|précisé|indiqué)|non mentionn|on ne sait pas|n['’]est pas (encore )?connu|reste (flou|inconnu)|ne (le )?pr[ée]cise pas|pas pr[ée]cis[ée]|non pr[ée]cis[ée]|ne mentionne pas|n['’]indique pas|ne dit pas|aucune information|pas d['’]information|je ne sais pas|n['’]est pas (mentionn|indiqu|pr[ée]cis)|ne permet pas de (le )?(dire|savoir)|inconnu[es]? à ce jour/i;
+const SI_MANQUE = `Si une information utile n'est PAS dans l'article, n'écris jamais « l'article ne précise pas » : réponds avec ce que tu as, puis ajoute à la toute fin une ligne « RECHERCHE: requête web courte | autre requête » décrivant ce qu'il faudrait chercher sur Internet.`;
 async function completerParLeWeb(env, { titre, question, brouillon, consigne }) {
   if (!MANQUE.test(brouillon)) return null;
-  let requetes = [];
+  const marquees = (brouillon.match(/RECHERCHE\s*:\s*(.+)$/m) || [])[1];
+  brouillon = brouillon.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim();
+  let requetes = marquees ? marquees.split('|').map(x => x.trim()).filter(x => x.length > 2).slice(0, 2) : [];
   try {
+    if (requetes.length) throw 0;
     const r = await demanderIA(env, [{ role: 'system', content: `On te donne une réponse qui contient des points sans réponse (« l'article ne précise pas… »). Écris 1 ou 2 requêtes de recherche web courtes (en français, ou en anglais si plus pertinent) pour trouver ces informations manquantes. Réponds en JSON : {"requetes":[""]}` },
-      { role: 'user', content: `Sujet : ${titre}\n${question ? 'Question : ' + question + '\n' : ''}Réponse incomplète :\n${coupe(brouillon, 2500)}` }], { json: true, max: 200 });
-    requetes = (Array.isArray(r.requetes) ? r.requetes : []).map(enTexte).filter(Boolean).slice(0, 2);
-  } catch { requetes = [titre]; }
+      { role: 'user', content: `Sujet : ${titre}\n${question ? 'Question : ' + question + '\n' : ''}Réponse incomplète :\n${coupe(brouillon, 2500)}` }], { json: true, max: 200, niveau: 'leger' });
+    if (!requetes.length) requetes = (Array.isArray(r.requetes) ? r.requetes : []).map(enTexte).filter(Boolean).slice(0, 2);
+  } catch { if (!requetes.length) requetes = [titre]; }
   if (!requetes.length) requetes = [titre];
-  let resultats = [];
-  for (const q of requetes) resultats.push(...await tavily(env.TAVILY_API_KEY, q, 5));
-  if (!resultats.length) { const w = await wikipedia(requetes[0]); if (w) resultats.push({ titre: w.titre, url: w.lien, contenu: coupe(w.texte, 1500) }); }
-  resultats = resultats.filter((x, i, t) => t.findIndex(y => y.url === x.url) === i).slice(0, 8);
-  if (!resultats.length) return null;
+  const resultats = await rechercheWeb(requetes, { tavilyCle: env.TAVILY_API_KEY, n: 8 });
+  if (!resultats.length) return { reponse: brouillon };
   const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consigne}
 Ta première réponse laissait des points sans réponse. Voici des résultats de recherche sur Internet : réécris la réponse COMPLÈTE en comblant ces manques grâce à eux.
-Ne dis plus « l'article ne précise pas » quand les résultats donnent l'information ; indique alors la source entre parenthèses (nom du site). Si même Internet ne permet pas de répondre, dis-le en une phrase.` },
-    { role: 'user', content: `${question ? 'Question : ' + question + '\n\n' : ''}Première réponse :\n${coupe(brouillon, 2500)}\n\nRésultats web :\n${resultats.map((x, i) => `[${i + 1}] ${x.titre} (${(() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })()}) : ${coupe(x.contenu, 700)}`).join('\n')}` }], { max: 900 });
+N'écris JAMAIS « l'article ne précise pas » ni « l'article ne dit pas » : utilise les résultats web et indique la source entre parenthèses (nom du site). Si même Internet ne permet pas de répondre sur un point, dis simplement que l'information n'est pas encore connue publiquement. N'ajoute pas de ligne RECHERCHE.` },
+    { role: 'user', content: `${question ? 'Question : ' + question + '\n\n' : ''}Première réponse :\n${coupe(brouillon, 2500)}\n\nRésultats web :\n${resultats.map((x, i) => `[${i + 1}] ${x.titre} (${(() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })()}) : ${coupe(x.contenu, 700)}`).join('\n')}` }], { max: 900, niveau: 'fort' });
   return { reponse: texte, sourcesWeb: resultats.map(x => ({ titre: x.titre, url: x.url, nom: (() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })() })) };
 }
 
@@ -153,11 +164,11 @@ async function traiter(env, corps) {
     const consignes = {
       resume: 'Résume cet article en 4 à 6 points courts et clairs (une liste de points commençant par « • »), puis une phrase « En bref : … ».',
       simplifier: 'Explique cet article simplement, comme à un collégien curieux : 2 courts paragraphes, avec une comparaison de la vie de tous les jours. Explique les mots techniques.',
-      approfondir: 'Aide le lecteur à aller plus loin : 1) le contexte (ce qui s\'est passé avant), 2) pourquoi c\'est important, 3) trois questions à se poser. Reste fidèle à l\'article, signale ce qui n\'y est pas précisé.',
-      impact: 'Explique concrètement ce que cette actualité change pour un lecteur en France : au quotidien, pour son portefeuille, pour ses appareils, et à quelle échéance. 3 à 5 points « • ». Si l\'article ne permet pas de le dire, dis-le honnêtement.',
+      approfondir: 'Aide le lecteur à aller plus loin : 1) le contexte (ce qui s\'est passé avant), 2) pourquoi c\'est important, 3) trois questions à se poser. Appuie-toi sur l\'article et sur tes connaissances générales.',
+      impact: 'Explique concrètement ce que cette actualité change pour un lecteur en France : au quotidien, pour son portefeuille, pour ses appareils, et à quelle échéance. 3 à 5 points « • ».',
       'pour-contre': 'Présente les arguments POUR (ce qui est prometteur) et CONTRE (limites, risques, inconnues) de ce que décrit l\'article. Deux titres « Pour » et « Contre », 3 points « • » chacun, puis une phrase d\'équilibre.',
       contexte: 'Raconte en 4 à 6 dates ou étapes (format « • Année ou période : fait ») l\'histoire qui mène à cette actualité, avec tes connaissances générales, puis une phrase sur la suite probable. Signale si tu n\'es pas sûr d\'une date.',
-      faq: 'Écris 4 questions qu\'un lecteur se poserait sur cet article, avec une réponse courte (2 phrases) chacune. Format : « Q : … » puis « R : … ». Si l\'article ne donne pas la réponse, dis-le.',
+      faq: 'Écris 4 questions qu\'un lecteur se poserait sur cet article, avec une réponse courte (2 phrases) chacune. Format : « Q : … » puis « R : … ».',
       anglais: 'Traduis le titre et le résumé de cet article en anglais naturel, puis donne 5 mots de vocabulaire technique utiles (anglais = français).',
       expliquer: `Explique simplement le terme ou le passage suivant, dans le contexte de l'article, en 3 phrases maximum : « ${coupe(corps.passage, 300)} ».`,
       tweet: 'Écris un message court (moins de 280 caractères) et neutre pour partager cet article, sans emoji ni hashtag excessif.'
@@ -165,24 +176,51 @@ async function traiter(env, corps) {
     if (type === 'quiz') {
       const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
 Crée un quiz de 4 questions à choix multiples pour vérifier qu'on a compris cet article (3 réponses chacune, une seule juste, basée sur l'article).
-Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"explication":"une phrase"}]}` }, { role: 'user', content: texteArticle(a) }], { json: true, max: 900 });
+Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"explication":"une phrase"}]}` }, { role: 'user', content: texteArticle(a) }], { json: true, max: 900, niveau: 'moyen' });
       return { quiz: (Array.isArray(r.questions) ? r.questions : []).filter(q => q && q.question && Array.isArray(q.options) && q.options.length >= 2).slice(0, 5)
         .map(q => ({ question: enTexte(q.question), options: q.options.map(enTexte).slice(0, 4), bonne: indice(q.bonne, Math.min(4, q.options.length)), explication: enTexte(q.explication) })) };
     }
     if (!consignes[type]) throw new Error('Outil inconnu');
-    const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consignes[type]}` }, { role: 'user', content: texteArticle(a) }], { max: type === 'expliquer' || type === 'tweet' ? 300 : 750 });
-    if (type !== 'tweet' && type !== 'anglais' && type !== 'resume') {
+    const avecWeb = type !== 'tweet' && type !== 'anglais';
+    const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consignes[type]}${avecWeb ? '\n' + SI_MANQUE : ''}` }, { role: 'user', content: texteArticle(a) }], { max: type === 'expliquer' || type === 'tweet' ? 340 : 800, niveau: ['tweet', 'anglais', 'expliquer'].includes(type) ? 'leger' : 'moyen' });
+    if (avecWeb) {
       const web = await completerParLeWeb(env, { titre: a.titre || '', question: type === 'expliquer' ? corps.passage : '', brouillon: texte, consigne: consignes[type] }).catch(() => null);
       if (web) return web;
     }
-    return { reponse: texte };
+    return { reponse: texte.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim() };
+  }
+  // Frise : l'histoire d'une technologie, de ses débuts à aujourd'hui (recherche web + articles du site)
+  if (action === 'frise') {
+    const a = corps.article || {};
+    let sujet = coupe(corps.sujet, 80).trim();
+    if (!sujet) {
+      const r = await demanderIA(env, [{ role: 'system', content: `Quelle est la technologie (ou la famille de produits) au cœur de cet article, dont on pourrait raconter l'histoire ? Nom court et général (ex. « voiture électrique », « puce Apple Silicon », « fusée réutilisable », « IA générative »). Réponds en JSON : {"sujet":""}` }, { role: 'user', content: texteArticle(a).slice(0, 2500) }], { json: true, max: 80, niveau: 'leger' });
+      sujet = coupe(enTexte(r.sujet), 80).trim() || coupe(a.titre, 80);
+    }
+    const cle = `frise:${norm(sujet)}`, deja = lireCache(cle); if (deja) return deja;
+    const [web, liste] = await Promise.all([rechercheWeb([`histoire ${sujet} dates clés`, `${sujet} chronologie`], { tavilyCle: env.TAVILY_API_KEY, n: 8 }), articles(env)]);
+    const mots = norm(sujet).split(/\s+/).filter(m => m.length > 3);
+    const surLeSite = liste.filter(x => mots.length && mots.every(m => norm(x.titre).includes(m))).slice(0, 6);
+    const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
+Tu racontes l'histoire de « ${sujet} » sous forme de frise chronologique, des débuts jusqu'à aujourd'hui, pour un lecteur curieux.
+8 à 12 étapes marquantes, dans l'ordre chronologique, avec la date (année, ou mois et année), un titre court et 2 phrases claires.
+Appuie-toi sur les résultats web et les articles du site fournis (pour les étapes récentes), et sur tes connaissances sûres pour l'histoire ancienne. N'invente aucune date.
+Pour chaque étape, indique l'indice du résultat web utilisé (-1 si aucun) et l'id d'un article du site s'il en parle.
+Réponds en JSON : {"titre":"","intro":"2 phrases","etapes":[{"date":"","titre":"","texte":"","source":-1,"article":""}],"avenir":"2 phrases sur la suite probable"}` },
+      { role: 'user', content: `Résultats web :\n${web.map((x, i) => `[${i}] ${x.titre} : ${coupe(x.contenu, 600)}`).join('\n')}\n\nArticles du site :\n${surLeSite.map(x => `[${x.id}] ${(x.date || '').slice(0, 10)} ${x.titre} — ${coupe(x.resume, 200)}`).join('\n')}` }], { json: true, max: 2600, niveau: 'fort' });
+    const etapes = (Array.isArray(r.etapes) ? r.etapes : []).filter(e => e && e.date && e.titre).slice(0, 14).map(e => {
+      const src = web[Number(e.source)];
+      return { date: enTexte(e.date), titre: enTexte(e.titre), texte: enTexte(e.texte), ...(src ? { source: { nom: (() => { try { return new URL(src.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })(), url: src.url } } : {}), ...(surLeSite.some(x => x.id === e.article) ? { article: e.article } : {}) };
+    });
+    if (etapes.length < 4) throw new Error('Pas assez d’informations pour raconter cette histoire');
+    return ecrireCache(cle, { frise: { sujet, titre: enTexte(r.titre) || `L’histoire de ${sujet}`, intro: enTexte(r.intro), etapes, avenir: enTexte(r.avenir) } });
   }
   if (action === 'formulaire') {
     const fiches = (corps.produits || []).slice(0, 12);
     const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
 On te donne les fiches de produits comparés. Crée un court questionnaire pour aider un lecteur à savoir lequel est fait pour lui.
 4 à 5 questions, chacune avec 3 ou 4 réponses courtes, spécifiques à ces produits (usage, budget, priorités, critères qui les départagent vraiment).
-Réponds en JSON : {"questions":[{"id":"q1","question":"","options":[""]}]}` }, { role: 'user', content: fiches.map(f => ficheTexte(f, Math.min(2200, Math.floor(12000 / fiches.length)))).join('\n') }], { json: true, max: 900 });
+Réponds en JSON : {"questions":[{"id":"q1","question":"","options":[""]}]}` }, { role: 'user', content: fiches.map(f => ficheTexte(f, Math.min(2200, Math.floor(12000 / fiches.length)))).join('\n') }], { json: true, max: 900, niveau: 'moyen' });
     return { questions: (Array.isArray(r.questions) ? r.questions : []).filter(q => q && q.question && Array.isArray(q.options) && q.options.length >= 2).slice(0, 6).map((q, i) => ({ id: `q${i + 1}`, question: enTexte(q.question), options: q.options.map(enTexte).filter(Boolean).slice(0, 5) })) };
   }
   if (action === 'conseil') {
@@ -190,7 +228,7 @@ Réponds en JSON : {"questions":[{"id":"q1","question":"","options":[""]}]}` }, 
     const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}
 On te donne les fiches de produits et les réponses d'un lecteur à un questionnaire. Recommande-lui LE produit le plus adapté, en t'adressant à lui (« pour vous… »).
 Format : une première ligne « Notre conseil : <produit> », puis 3 à 4 phrases qui justifient le choix avec ses réponses, puis une phrase sur l'alternative.` },
-      { role: 'user', content: `Produits :\n${fiches.map(f => ficheTexte(f, Math.min(2200, Math.floor(12000 / fiches.length)))).join('\n')}\n\nRéponses du lecteur :\n${coupe(JSON.stringify(corps.reponses || {}), 1500)}` }], { max: 600 });
+      { role: 'user', content: `Produits :\n${fiches.map(f => ficheTexte(f, Math.min(2200, Math.floor(12000 / fiches.length)))).join('\n')}\n\nRéponses du lecteur :\n${coupe(JSON.stringify(corps.reponses || {}), 1500)}` }], { max: 600, niveau: 'fort' });
     return { reponse: texte };
   }
   if (action === 'comparer') {
@@ -199,7 +237,7 @@ Format : une première ligne « Notre conseil : <produit> », puis 3 à 4 phrase
     const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
 Compare ces produits critère par critère à partir de leurs fiches (garde-les tous, dans l'ordre reçu). Pour chaque critère, désigne le meilleur (son numéro dans la liste, en partant de 0) ou -1 en cas d'égalité.
 Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""],"meilleur":0}],"verdict":"","pourQui":[""]}` },
-      { role: 'user', content: fiches.map((f, i) => `[${i}] ${ficheTexte(f, Math.min(2000, Math.floor(9000 / fiches.length)))}`).join('\n') }], { json: true, max: Math.min(3000, 800 + 300 * fiches.length) });
+      { role: 'user', content: fiches.map((f, i) => `[${i}] ${ficheTexte(f, Math.min(2000, Math.floor(9000 / fiches.length)))}`).join('\n') }], { json: true, max: Math.min(3000, 800 + 300 * fiches.length), niveau: 'fort' });
     return { comparaison: nettoyerComparaison(r, fiches.length) };
   }
   if (action === 'fiche' || action === 'noter') {
@@ -214,7 +252,7 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
       if (f) return { fiche: f, depuisCatalogue: true, similaires: similaires(index, f) };
     }
     const cle = `fiche:${catDemandee}:${norm(nom)}`, deja = lireCache(cle); if (deja) return deja;
-    const demander = (systeme, utilisateur, max) => demanderIA(env, [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }], { json: true, max });
+    const demander = (systeme, utilisateur, max) => demanderIA(env, [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }], { json: true, max, niveau: 'fort' });
     // 2. categorie : celle demandee par le comparateur, sinon devinee
     const cat = catDemandee || await trouverCategorie(nom, demander);
     if (!cat) throw new Error(`« ${nom} » ne correspond à aucune catégorie high-tech prise en charge (smartphones, PC, TV, audio, voitures électriques…). Précisez le modèle.`);
@@ -234,7 +272,7 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
 Tu compares des ${cat.nom.toLowerCase()} pour un lecteur français, à partir de leurs fiches (caractéristiques, notes par critère, avis de la presse).
 Sois concret : cite les chiffres qui font la différence. Ne parle que des produits fournis, dans l'ordre reçu (numérotés à partir de 0).
 Réponds en JSON : {"titre":"","intro":"2 phrases","verdict":"3 à 4 phrases","gagnant":0,"meilleurPrix":0,"pourQui":["une phrase par produit : pour quel profil il est le meilleur choix"],"differences":["3 à 5 différences clés"]}` },
-      { role: 'user', content: fiches.map((f, i) => `[${i}] ${ficheTexte(f, Math.floor(9000 / fiches.length))}`).join('\n') }], { json: true, max: Math.min(2200, 700 + 260 * fiches.length) });
+      { role: 'user', content: fiches.map((f, i) => `[${i}] ${ficheTexte(f, Math.floor(9000 / fiches.length))}`).join('\n') }], { json: true, max: Math.min(2200, 700 + 260 * fiches.length), niveau: 'fort' });
     const n = fiches.length;
     return ecrireCache(cle, { verdict: { titre: enTexte(r.titre), intro: enTexte(r.intro), verdict: enTexte(r.verdict), gagnant: indice(r.gagnant, n), meilleurPrix: indice(r.meilleurPrix, n),
       pourQui: Array.from({ length: n }, (_, i) => enTexte((r.pourQui || [])[i] || '')), differences: (Array.isArray(r.differences) ? r.differences : []).map(enTexte).filter(Boolean).slice(0, 6) } });
@@ -252,16 +290,17 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","verdict":"3 à 4 phrases","g
   const historique = (Array.isArray(corps.historique) ? corps.historique : []).filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').slice(-6).map(m => ({ role: m.role, content: m.content.slice(0, 1500) }));
   const systeme = `${STYLE}
 Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus). Appuie-toi en priorité sur les articles du site ci-dessous ; pour l'actualité récente, n'utilise QUE ces articles.
-Tu peux expliquer des notions générales avec tes connaissances. Termine par la liste des identifiants d'articles utilisés, sur une dernière ligne au format : ARTICLES: id1, id2
+Tu peux expliquer des notions générales avec tes connaissances. ${SI_MANQUE}
+Termine par la liste des identifiants d'articles utilisés, sur une dernière ligne au format : ARTICLES: id1, id2
 
 Articles du site :
 ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site :\n${fichesProduits.map(f => ficheTexte(f, 1500)).join('\n')}` : ''}`;
-  const texte = await demanderIA(env, [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }], { max: 700 });
+  const texte = await demanderIA(env, [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }], { max: 700, niveau: 'fort' });
   const ligne = texte.match(/ARTICLES:\s*(.*)$/m);
   const ids = ligne ? ligne[1].split(/[,\s]+/).filter(id => choisis.some(a => a.id === id)) : [];
   const brouillon = texte.replace(/ARTICLES:.*$/m, '').trim();
   const web = await completerParLeWeb(env, { titre: choisis[0]?.titre || question, question, brouillon, consigne: 'Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus).' }).catch(() => null);
-  return web ? { ...web, articles: ids } : { reponse: brouillon, articles: ids };
+  return web ? { ...web, articles: ids } : { reponse: brouillon.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim(), articles: ids };
 }
 
 export default {

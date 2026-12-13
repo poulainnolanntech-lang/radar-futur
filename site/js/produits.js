@@ -105,7 +105,7 @@
   const euro = v => typeof v === 'number' ? `${v.toLocaleString('fr-FR', { maximumFractionDigits: 0 })} €` : '';
   function vignette(f, t = 64) {
     const { esc } = R();
-    return f.image ? `<span class="vignette" style="--t:${t}px"><img src="${esc(typeof f.image === 'string' ? f.image : f.image.url)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.innerHTML='${iconeCat(f.categorie).replace(/"/g, '&quot;')}'"></span>`
+    return f.image ? `<span class="vignette" style="--t:${t}px"><img src="${esc((window.RFphoto || (x => x))(typeof f.image === 'string' ? f.image : f.image.url, 480))}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.parentNode.innerHTML='${iconeCat(f.categorie).replace(/"/g, '&quot;')}'"></span>`
       : `<span class="vignette sans" style="--t:${t}px">${iconeCat(f.categorie)}</span>`;
   }
   function valeur(spec, v) {
@@ -243,8 +243,9 @@
       <header class="pp-tete lentille">${vignette(f, 168)}<div class="pp-titre"><p class="surtitre"><span class="rub">${esc(c.singulier)}</span>${f.gamme ? `<span class="marque">${esc(f.gamme)}</span>` : ''}${f.aLaDemande ? '<span class="marque">Analysé à la demande</span>' : ''}</p>
         <h1>${esc(f.nom)}</h1>${f.resume ? `<p class="pp-resume">${esc(f.resume)}</p>` : ''}
         <div class="pp-chiffres">${f.specs?.prix ? `<span><b>${euro(f.specs.prix)}</b> au lancement</span>` : ''}${f.specs?.sortie ? `<span>Sorti en <b>${esc(f.specs.sortie)}</b></span>` : ''}${confiance(f)}</div>
-        <div class="pp-actions">${boutonComparer(f)}<a class="bouton" href="#/comparer/${catId}/${encodeURIComponent(f.id)}${sim[0] ? ',' + encodeURIComponent(sim[0].id) : ''}">Comparer avec ${sim[0] ? esc(court(sim[0].nom)) : 'un autre'}</a><button type="button" class="bouton discret" id="pp-partager">Partager</button></div></div>
+        <div class="pp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, catId, f.id) : ''}<a class="bouton" href="#/comparer/${catId}/${encodeURIComponent(f.id)}${sim[0] ? ',' + encodeURIComponent(sim[0].id) : ''}">Comparer avec ${sim[0] ? esc(court(sim[0].nom)) : 'un autre'}</a><button type="button" class="bouton discret" id="pp-partager">Partager</button></div></div>
         <div class="pp-note">${note(f.note, 92) || '<span class="note-vide">Note à venir</span>'}<small>${f.moyennePresse !== null && f.moyennePresse !== undefined ? `Presse ${String(f.moyennePresse).replace('.', ',')} · IA ${f.noteCriteres !== null && f.noteCriteres !== undefined ? String(f.noteCriteres).replace('.', ',') : '—'}` : 'Note de l’IA'}</small></div></header>
+      <div id="x-prix"></div>
       <div class="pp-grille">
         <section class="pp-bloc"><h2>Notes par critère</h2><ul class="notes-criteres">${c.criteres.map(k => `<li><span>${esc(k.nom)}</span>${barreNote(f.notes?.[k.cle])}</li>`).join('')}</ul>
           ${f.notesPresse?.length ? `<h3>Ce qu’en dit la presse</h3><ul class="notes-presse">${f.notesPresse.map(n => `<li><b>${esc(n.media)}</b><span>${esc(n.note)}</span></li>`).join('')}</ul>` : ''}</section>
@@ -262,6 +263,7 @@
         <p class="avertissement">Fiche établie par l’IA à partir des sources ci-dessus${f.majLe ? `, mise à jour ${R().dateRelative(f.majLe)}` : ''}. Le produit n’a pas été eu en main par Radar Futur. ${f.image?.credit ? `Photo : ${esc(f.image.credit)}.` : ''}</p></section>
     </article>`;
     document.getElementById('pp-partager').onclick = () => R().partagerLien(f.nom, location.href);
+    window.RFExtras?.blocPrix(document.getElementById('x-prix'), f);
     majBarre();
   }
 

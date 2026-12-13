@@ -65,7 +65,7 @@
   const favoris = new Set(memoire.lire('favoris', []));
   let copiesFavoris = memoire.lire('favoris-copies', {});      // copie des articles enregistrés : lisibles même archivés ou hors ligne
   const estFavori = id => favoris.has(id);
-  const allege = a => ({ id: a.id, titre: a.titre, chapo: a.chapo, resume: a.resume, corps: a.corps, rubrique: a.rubrique, date: a.date, sources: a.sources, image: a.image, format: a.format, redaction: a.redaction, details: a.details, lexique: a.lexique, maturite: a.maturite, langueOrigine: a.langueOrigine });
+  const allege = a => ({ id: a.id, titre: a.titre, chapo: a.chapo, resume: a.resume, corps: a.corps, rubrique: a.rubrique, date: a.date, sources: a.sources, image: a.image, galerie: a.galerie, format: a.format, redaction: a.redaction, details: a.details, lexique: a.lexique, maturite: a.maturite, langueOrigine: a.langueOrigine });
   const basculerFavori = a => {
     if (favoris.has(a.id)) { favoris.delete(a.id); delete copiesFavoris[a.id]; } else { favoris.add(a.id); copiesFavoris[a.id] = allege(a); }
     memoire.ecrire('favoris', [...favoris]); memoire.ecrire('favoris-copies', copiesFavoris);
@@ -130,9 +130,16 @@
   }
 
   /* ======================= Morceaux d'interface ======================= */
+  // Photos de presse : servies par le proxy d'images gratuit wsrv.nl (redimensionnées en WebP, en cache, sans blocage
+  // des sites d'origine). Si le proxy échoue, on charge la photo directement, puis on affiche l'illustration de rubrique.
+  const photo = (url, largeur = 960) => /^https:\/\//.test(url || '') && !/^https:\/\/wsrv\.nl/.test(url) ? `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${largeur}&output=webp&q=80&we` : url;
+  window.RFphoto = photo;
+  const SECOURS_IMG = `if(!this.dataset.d&&this.dataset.o){this.dataset.d=1;this.referrerPolicy='no-referrer';this.src=this.dataset.o}else{this.replaceWith(Object.assign(document.createElement('div'),{className:'sans-image'}))}`;
+  const imgPhoto = (url, largeur, attrs = '') => `<img src="${esc(photo(url, largeur))}" data-o="${/^https:/.test(url) ? esc(url) : ''}" alt="" referrerpolicy="no-referrer" ${attrs} onerror="${SECOURS_IMG}">`;
+  window.RFimg = imgPhoto;
   function visuel(image, id, rub, opts = {}) {
     if (image && image.url && /^(https:\/\/|images\/)/.test(image.url)) {
-      return `<div class="visuel"><img src="${esc(image.url)}" alt="" ${opts.prioritaire ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'sans-image'}))">${image.ia && opts.badge ? '<span class="badge-ia">Image générée par IA</span>' : ''}</div>`;
+      return `<div class="visuel">${imgPhoto(image.url, opts.prioritaire ? 1280 : 720, `${opts.prioritaire ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`)}${image.ia && opts.badge ? '<span class="badge-ia">Image générée par IA</span>' : ''}</div>`;
     }
     return `<div class="visuel"><div class="sans-image" data-rub="${esc(rub)}">${icone(rub)}</div></div>`;
   }
@@ -280,7 +287,8 @@
     const derniers = recentsDabord(arts).filter(a => !pris.has(a.id)).slice(0, 6);
     const liste = filtrer(arts);
     const tests = etat.tests.slice(0, 8), comps = etat.comparatifs.slice(0, 6).map(normComparatif);
-    main.innerHTML = `${banniereDemo()}${bienvenue()}${filDirect()}${puceRubriques('')}
+    main.innerHTML = `${banniereDemo()}${bienvenue()}${filDirect()}<div id="x-stories"></div>${puceRubriques('')}
+      <div id="x-brief"></div>
       <section class="une" aria-label="À la une">
         <a class="une-principale${lus[principal.id] ? ' lu' : ''}" href="${lienArticle(principal)}">${visuel(principal.image, principal.id, principal.rubrique, { prioritaire: true })}
           ${surtitre(principal)}<h2>${esc(principal.titre)}</h2><p>${esc(principal.chapo || principal.resume)}</p>${meta(principal)}</a>
@@ -291,10 +299,12 @@
       ${pointDuJour()}
       <section class="section duo">
         <div><div class="tete-section"><h2>Les plus importants</h2><span class="tete-note">sur 3 jours</span></div>
-          <ol class="classement">${[...arts].filter(a => age(a) < 72).sort((a, b) => importance(b) - importance(a)).filter(a => !pris.has(a.id)).slice(0, 5).map((a, i) => `<li><a href="${lienArticle(a)}"><span class="rang">${i + 1}</span><span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court)} · ${dateRelative(a.date)}</small></span>${a.image ? `<img src="${esc(a.image.url)}" alt="" loading="lazy">` : ''}</a></li>`).join('')}</ol></div>
+          <ol class="classement">${[...arts].filter(a => age(a) < 72).sort((a, b) => importance(b) - importance(a)).filter(a => !pris.has(a.id)).slice(0, 5).map((a, i) => `<li><a href="${lienArticle(a)}"><span class="rang">${i + 1}</span><span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court)} · ${dateRelative(a.date)}</small></span>${a.image ? imgPhoto(a.image.url, 240, 'loading="lazy"') : ''}</a></li>`).join('')}</ol></div>
         <div><div class="tete-section"><h2>Les rubriques</h2></div>
           <div class="tuiles">${etat.rubriques.filter(r => !masquees.has(r.id)).map(r => { const l = recentsDabord(etat.articles.filter(a => a.rubrique === r.id)); return l.length ? `<a class="tuile" data-rub="${esc(r.id)}" href="#/rubrique/${esc(r.id)}"><span class="tuile-icone">${icone(r.id)}</span><span class="tuile-texte"><b>${esc(r.nom)}</b><small>${esc(l[0].titre)}</small></span><span class="tuile-n">${l.length}</span></a>` : ''; }).join('')}</div></div>
       </section>
+      <div id="x-suivis"></div>
+      <div id="x-jeux"></div>
       ${blocLabo()}
       <section class="section" id="bloc-comparateur"></section>
       <section class="section" id="bloc-videos" hidden></section>
@@ -308,6 +318,7 @@
     brancherBlocLabo(); brancherRadar(); brancherSelection();
     P()?.blocAccueil($('#bloc-comparateur'));
     blocVideos($('#bloc-videos'));
+    window.RFExtras?.accueil();
     if (garder) scrollTo(0, y);
   }
 
@@ -388,7 +399,7 @@
       ${encadres ? `<div class="encadres">${encadres}</div>` : ''}
       ${iMat >= 0 ? `<h2 class="titre-bloc">Où en est cette technologie ?</h2><div class="maturite">${MATURITES.map(([, t], i) => `<span class="${i === iMat ? 'actif' : i < iMat ? 'fait' : ''}">${t}</span>`).join('')}</div>` : ''}
       ${videos.length ? `<h2 class="titre-bloc">En vidéo</h2>${videos.map(v => `<div class="video"><button type="button" class="video-facade" data-video="${v}" style="background-image:url(https://i.ytimg.com/vi/${v}/hqdefault.jpg)" aria-label="Lire la vidéo"></button></div>`).join('')}` : ''}
-      ${Array.isArray(a.galerie) && a.galerie.length ? `<h2 class="titre-bloc">En images</h2><div class="galerie">${a.galerie.filter(g => /^https:\/\//.test(g.url || '')).map(g => `<figure><button type="button" class="galerie-img" data-grand="${esc(g.url)}"><img src="${esc(g.url)}" alt="" loading="lazy" decoding="async"></button><figcaption>${g.lien ? `<a href="${esc(lienSur(g.lien))}" target="_blank" rel="noopener noreferrer">${esc(g.credit || '')}</a>` : esc(g.credit || '')}</figcaption></figure>`).join('')}</div>` : ''}
+      ${Array.isArray(a.galerie) && a.galerie.length ? `<h2 class="titre-bloc">En images</h2><div class="galerie">${a.galerie.filter(g => /^https:\/\//.test(g.url || '')).map(g => `<figure><button type="button" class="galerie-img" data-grand="${esc(photo(g.url, 1800))}">${imgPhoto(g.url, 640, 'loading="lazy" decoding="async"')}</button><figcaption>${g.lien ? `<a href="${esc(lienSur(g.lien))}" target="_blank" rel="noopener noreferrer">${esc(g.credit || '')}</a>` : esc(g.credit || '')}</figcaption></figure>`).join('')}</div>` : ''}
       <div id="produits-cites"></div>
       ${Array.isArray(a.lexique) && a.lexique.length ? `<h2 class="titre-bloc">Les mots à connaître</h2><div class="lexique">${a.lexique.map(l => `<details><summary>${esc(l.terme)}</summary><p>${esc(l.definition)}</p></details>`).join('')}</div>` : ''}
       <section class="outils-ia" aria-labelledby="t-outils">
@@ -405,7 +416,7 @@
         <div class="choix-ia" data-groupe="analyser" hidden>
           <button type="button" data-ia="impact">Ce que ça change pour moi<small>Concrètement, en France</small></button>
           <button type="button" data-ia="pour-contre">Pour et contre<small>Promesses, limites et risques</small></button>
-          <button type="button" data-ia="contexte">L’histoire en dates<small>Ce qui a mené à cette annonce</small></button>
+          <button type="button" data-ia="frise">Frise de l’histoire<small>De l’invention de cette techno à aujourd’hui</small></button>
           <button type="button" data-ia="approfondir">Aller plus loin<small>Enjeux et questions à se poser</small></button>
         </div>
         <div class="choix-ia" data-groupe="jouer" hidden>
@@ -493,6 +504,7 @@
       $$('.choix-ia button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       const action = b.dataset.ia;
       if (action === 'resume') { zone.innerHTML = ''; resumerArticle(a, true); return; }
+      if (action === 'frise') { window.RFExtras?.frise(zone, articlePourIA(a)); return; }
       if (action === 'expliquer-selection') {
         zone.innerHTML = '<div class="reponse-ia"><p>Sélectionnez un mot ou une phrase dans le texte de l’article : un bouton « Expliquer » apparaîtra juste à côté.</p></div>';
         $('#texte').scrollIntoView({ behavior: mouvementReduit() ? 'auto' : 'smooth', block: 'start' }); return;
@@ -503,9 +515,13 @@
         $('#q-article').onsubmit = async ev => {
           ev.preventDefault(); const q = $('#q-art').value.trim(); if (!q) return;
           const rep = $('#rep-question');
-          rep.innerHTML = `<div class="reponse-ia"><div class="attente"><span class="roue"></span>L’IA lit l’article…</div></div>`;
-          try { const r = await appelIA('question', { question: `${q} (à propos de l’article « ${a.titre} »)`, articles: [a.id] }); rep.innerHTML = `<div class="reponse-ia">${texteIA(r.reponse)}</div>`; }
-          catch (err) { rep.innerHTML = `<div class="reponse-ia erreur">${esc(err.message)}</div>`; }
+          rep.innerHTML = '<div class="reponse-ia"></div>';
+          const finQ = reflexionIA($('.reponse-ia', rep), ['L’IA lit l’article…', 'Recherche sur Internet si l’article ne suffit pas…', 'Rédaction de la réponse…']);
+          try {
+            const r = await appelIA('question', { question: `${q} (à propos de l’article « ${a.titre} »)`, articles: [a.id] }).finally(finQ);
+            rep.innerHTML = `<div class="reponse-ia"><div class="corps-ia">${texteIA(r.reponse)}</div>${sourcesWeb(r.sourcesWeb)}</div>`;
+            revelerTexte($('.corps-ia', rep));
+          } catch (err) { rep.innerHTML = `<div class="reponse-ia erreur">${esc(err.message)}</div>`; }
         };
         return;
       }
@@ -538,6 +554,7 @@
       const cites = idx.filter(p => { const m = norm(p.nom).split(/\s+/).filter(x => x.length > 1); return m.length > 1 && m.slice(1).every(x => t.includes(x)); }).slice(0, 4);
       const z = $('#produits-cites'); if (!z || !cites.length) return;
       z.innerHTML = `<h2 class="titre-bloc">Les produits de l’article dans le comparateur</h2><div class="liste-produits compacte">${cites.map(P().carteProduit).join('')}</div>`;
+      if (window.RFExtras) z.insertAdjacentHTML('beforeend', `<div class="suivre-cites">${cites.map(p => window.RFExtras.boutonSuivre(p.nom, p.categorie, p.id)).join('')}</div>`);
     });
   }
 
@@ -1380,7 +1397,7 @@
     if (grande) {
       bouton.addEventListener('pointerenter', () => grande.eveil(true));
       bouton.addEventListener('pointerleave', () => grande.eveil(!$('#assistant').hidden));
-      bouton.addEventListener('pointerdown', () => grande.pression());
+      bouton.addEventListener('pointerdown', e => grande.pression(e));
       addEventListener('pointermove', e => {
         const r = bouton.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         grande.pointeur((e.clientX - cx) / 420, -(e.clientY - cy) / 420);
@@ -1409,6 +1426,7 @@
   document.addEventListener('click', e => { if (e.target.closest?.('a[href^="#"]')) sauverPosition(); }, true);
   // Outils partagés avec site/js/produits.js (comparateur, fiches produits, Labo IA)
   window.RF = { $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, dateRelative, pluriel, questionnaire,
+    etat, lecteur, voix: () => voixSite, rubrique, lienArticle, icone, mouvementReduit, revelerTexte, reflexionIA, sourcesWeb, imgPhoto, photo,
     ORBE: (t = 20) => ORBE(t),
     partagerLien: async (titre, url) => { try { if (navigator.share) await navigator.share({ title: titre, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié'); } } catch { /* partage annulé */ } } };
   const P = () => window.RFProduits;
@@ -1441,6 +1459,7 @@
     else if (page === 'comparateur') P().pageComparateur(p);
     else if (page === 'produit') P().pageProduit(param);
     else if (page === 'comparer') P().pageComparer(param);
+    else if (window.RFExtras?.pages?.[page]) window.RFExtras.pages[page](p);
     else pageAccueil(garder);
     if (memo) { scrollTo(0, memo.y); requestAnimationFrame(() => scrollTo(0, memo.y)); }
     else if (!garder) scrollTo(0, 0);
@@ -1610,12 +1629,29 @@
 
   /* ======================= Démarrage ======================= */
   const debut = performance.now();
+  // Sortie de l'ouverture : le logo s'envole jusqu'au logo de l'en-tête, le fond se referme dessus, la page arrive.
+  function sortieDemarrage() {
+    const d = $('#demarrage'); if (!d || d.classList.contains('fini')) return;
+    const cible = $('.entete .logo-img'), logo = $('.dm-logo', d);
+    if (cible && logo) {
+      const a = cible.getBoundingClientRect(), b = logo.getBoundingClientRect();
+      if (a.width) {
+        d.style.setProperty('--lx', `${a.left + a.width / 2 - (b.left + b.width / 2)}px`);
+        d.style.setProperty('--ly', `${a.top + a.height / 2 - (b.top + b.height / 2)}px`);
+        d.style.setProperty('--ls', String(a.width / b.width));
+        d.style.setProperty('--fx', `${a.left + a.width / 2}px`); d.style.setProperty('--fy', `${a.top + a.height / 2}px`);
+      }
+    }
+    d.classList.add('fini');
+    document.body.classList.add('entree');
+    setTimeout(() => { d.remove(); document.body.classList.remove('entree'); }, 1000);
+  }
   function finirDemarrage() {
     const d = $('#demarrage'); if (!d) return;
     if (racine.classList.contains('sans-demarrage')) { d.remove(); return; }
-    setTimeout(() => { d.classList.add('fini'); setTimeout(() => d.remove(), 600); }, Math.max(0, 900 - (performance.now() - debut)));
+    setTimeout(sortieDemarrage, Math.max(0, 1650 - (performance.now() - debut)));
   }
-  setTimeout(() => { const d = $('#demarrage'); if (d) { d.classList.add('fini'); setTimeout(() => d.remove(), 600); } }, 4000);
+  setTimeout(sortieDemarrage, 4200);
   async function chargerVoix() {
     try { const r = await fetch(`audio/index.json?v=${Date.now() / 6e4 | 0}`); if (r.ok) voixSite = await r.json() || {}; } catch { /* pas encore de voix */ }
     // article déjà affiché : on indique la durée de la voix sur le bouton Écouter
@@ -1629,7 +1665,7 @@
     const maj = () => document.body.classList.toggle('hors-ligne', !navigator.onLine);
     addEventListener('online', maj); addEventListener('offline', () => { maj(); toast('Hors connexion : les articles déjà chargés restent lisibles'); }); maj();
     if (!('serviceWorker' in navigator) || !navigator.onLine) return;
-    const lancer = () => etat.articles.slice(0, 30).map(a => a.image?.url).filter(Boolean).forEach((u, i) => setTimeout(() => fetch(u, { mode: /^https?:/.test(u) ? 'no-cors' : 'same-origin' }).catch(() => {}), i * 300));
+    const lancer = () => etat.articles.slice(0, 30).map(a => a.image?.url && photo(a.image.url, 720)).filter(Boolean).forEach((u, i) => setTimeout(() => fetch(u, { mode: /^https?:/.test(u) ? 'no-cors' : 'same-origin' }).catch(() => {}), i * 300));
     ('requestIdleCallback' in window ? requestIdleCallback : f => setTimeout(f, 4000))(lancer);
     navigator.serviceWorker.ready.then(reg => reg.periodicSync?.register('articles', { minInterval: 4 * 3600e3 })).catch(() => {});
   }
@@ -1691,7 +1727,7 @@
   // Reflet qui suit le pointeur sur les cartes
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.addEventListener('pointermove', e => {
-      const c = e.target.closest?.('.carte-produit, .tuile-cat, .carte-test, .carte-comp, .ac-meilleur'); if (!c) return;
+      const c = e.target.closest?.('.carte-produit, .tuile-cat, .carte-test, .carte-comp, .ac-meilleur, .tuile, .une-cote, .section.duo > div, .point-jour'); if (!c) return;
       if (!c.classList.contains('reflet')) c.classList.add('reflet');
       const r = c.getBoundingClientRect(); c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
     }, { passive: true });

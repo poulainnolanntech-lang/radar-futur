@@ -15,10 +15,13 @@ import { fileURLToPath } from 'node:url';
 import { lireFlux } from './lib/rss.mjs';
 import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from './lib/texte.mjs';
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
-import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme, appelerEtage } from './lib/ia.mjs';
+import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme, appelerEtage, situerArticles } from './lib/ia.mjs';
 import { corroborer } from './lib/verif.mjs';
 import { ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
-import { lirePage } from './lib/page.mjs';
+import { lirePage, lireHtml } from './lib/page.mjs';
+import { photosArticle } from './lib/photos.mjs';
+import { majBrief, notifier } from './lib/extras.mjs';
+import { majPrix } from './lib/prix.mjs';
 import { chercherVideo } from './lib/videos.mjs';
 import { majCatalogue } from './lib/catalogue.mjs';
 import { majVideos, candidatsVideo } from './lib/chaines.mjs';
@@ -268,6 +271,7 @@ async function principal() {
         const page = await lirePage(a.lien);
         if (!page) return;
         a.texteComplet = page.texte;
+        a.images = page.images;
       }));
     }
     redactions = await rediger(aRediger, reglages, journal, echeance);
@@ -301,6 +305,9 @@ async function principal() {
         applications: r.applications, limites: r.limites
       } : null,
       format: r?.format || 'extrait',
+      ...(r?.sujetWikipedia ? { sujetWikipedia: couper(r.sujetWikipedia, 80) } : {}),
+      ...(r?.lieu && isFinite(Number(r.lieu.lat)) && isFinite(Number(r.lieu.lon)) && (Number(r.lieu.lat) || Number(r.lieu.lon)) && r.lieu.nom ? { lieu: { nom: couper(r.lieu.nom, 60), lat: +Number(r.lieu.lat).toFixed(3), lon: +Number(r.lieu.lon).toFixed(3) } } : {}),
+      ...(Array.isArray(r?.produits) && r.produits.length ? { produitsCites: r.produits.filter(p => p && p.nom).slice(0, 2).map(p => ({ nom: couper(p.nom, 80) })) } : {}),
       modeleIA: r?.modele || null,
       maturite: r?.maturite || 'non précisé',
       redaction: r ? 'ia' : 'extrait',
@@ -380,43 +387,58 @@ async function principal() {
     } catch (e) { journal.push(`Contrôle du thème : ${e.message}`); }
   }
 
-  // 7 ter. Illustrations : image libre de droits si elle correspond vraiment, sinon image generee par IA
+  // 7 ter. Illustrations : de VRAIES photos en priorite (photos de presse des sources et des autres medias
+  // qui couvrent le sujet, Wikipedia, recherche d'images sur le produit). L'image IA n'est qu'un dernier recours (desactivable).
   const dossierImages = join(DOSSIER, '..', 'images');
-  let generation = generationDisponible();
-  let nbImages = 0, nbGenerees = 0;
+  let generation = reglages.images?.generationIA === true && generationDisponible();
+  let nbImages = 0, nbGenerees = 0, nbPhotos = 0;
+  etat.photosVues = etat.photosVues || {};
+  // une meme photo reprise par 3 articles differents = image « par defaut » d'un site (logo, bandeau) : on l'ecarte
+  const interdites = new Set(Object.entries(etat.photosVues).filter(([, n]) => n >= 3).map(([u]) => u));
+  const illustrer = async (article, { sourcesLues, r = {} }) => {
+    const produitsNoms = (Array.isArray(r.produits) ? r.produits : []).map(p => p && p.nom).filter(Boolean);
+    const sujets = [...new Set([...produitsNoms, r.sujetWikipedia].filter(x => x && String(x).length > 2))].slice(0, 2);
+    const wiki = await candidatsWikipedia(sujets).catch(() => []);
+    const photos = await photosArticle({ titre: article.titreOriginal || article.titre, sourcesLues, sujets, langue: article.langueOrigine === 'en' ? 'en' : 'fr', interdites, lireHtml, wiki, max: r.format === 'breve' ? 4 : 7 });
+    if (!photos.length) return false;
+    for (const p of photos) etat.photosVues[p.url] = (etat.photosVues[p.url] || 0) + 1;
+    const [principale, ...autres] = photos.map(({ empreinte, ...p }) => p);
+    if (article.image?.url && /^images\//.test(article.image.url)) await unlink(join(dossierImages, article.image.url.replace(/^images\//, ''))).catch(() => {});
+    article.image = principale;
+    article.galerie = autres;
+    article.photosOK = 2;
+    nbImages++; nbPhotos += photos.length;
+    return true;
+  };
   for (const { article, r } of aIllustrer) {
-    if (article.image) continue;
-    let image = null;
-    // Candidats libres de droits : photo principale de la page Wikipedia du sujet (souvent l'objet exact),
-    // puis Wikimedia Commons et Openverse. L'IA note chaque image : seule une image qui montre vraiment le sujet est gardee.
-    try {
-      const produitsNoms = (Array.isArray(r.produits) ? r.produits : []).map(p => p && p.nom).filter(Boolean);
-      const sujets = [...new Set([...produitsNoms, r.sujetWikipedia].filter(x => x && String(x).length > 2))].slice(0, 2);
-      const [wiki, commons, openverse] = await Promise.all([candidatsWikipedia(sujets), candidatsCommons(r.motsCles), candidatsOpenverse(r.motsCles)]);
-      const candidats = [...wiki, ...commons, ...openverse].filter((c, i, t) => t.findIndex(x => x.url === c.url) === i).slice(0, 12);
-      const choix = await choisirImage(article, candidats, reglages, r.motsCles, tempsRestant());
-      if (choix.principale >= 0) image = candidats[choix.principale];
-      const galerie = choix.galerie.map(i => candidats[i]).filter(Boolean).map(({ description, ...g }) => g);
-      if (galerie.length && r.format !== 'breve') article.galerie = galerie;
-    } catch (e) { journal.push(`Choix d'image : ${e.message}`); }
-    if (image) delete image.description;
-    if (!image && generation && tempsRestant() && r.promptImage && nbGenerees < (reglages.images?.maxGenereesParPassage ?? 12)) {
-      try { image = await genererImage(article, r.promptImage, dossierImages, reglages); nbGenerees++; }
+    if (!tempsRestant()) break;
+    if (article.image && !article.image.ia && article.photosOK) continue;
+    const sujet = candidats.find(s => s.id === article.id);
+    const sourcesLues = (sujet?.articles || []).filter(a => !a.verification).slice(0, 3).map(a => ({ nom: a.source.nom, url: a.lien, images: a.images || [] }));
+    let ok = false;
+    try { ok = await illustrer(article, { sourcesLues, r }); } catch (e) { journal.push(`Photos : ${e.message}`); }
+    if (!ok && !article.image && generation && r.promptImage && nbGenerees < (reglages.images?.maxGenereesParPassage ?? 12)) {
+      try { article.image = await genererImage(article, r.promptImage, dossierImages, reglages); nbGenerees++; nbImages++; }
       catch (e) { journal.push(`Images IA : ${e.message}`); generation = false; }
     }
-    if (image) { article.image = image; nbImages++; }
   }
-  // Rattrapage des illustrations : les articles deja en ligne sans image en recoivent une (quelques-uns par passage)
-  if (generation && tempsRestant()) {
-    const sansImage = publies.filter(a => !a.image && a.redaction === 'ia').slice(0, reglages.images?.rattrapageParPassage ?? 3);
-    for (const a of sansImage) {
-      if (!tempsRestant()) break;
-      try {
-        const prompt = `Realistic magazine photo illustrating this technology news: ${a.titreOriginal || a.titre}. ${String(a.resume || '').slice(0, 220)}. Natural light, realistic materials and setting, no text, no logo, no identifiable real person`;
-        a.image = await genererImage(a, prompt, dossierImages, reglages); nbImages++; nbGenerees++;
-      } catch (e) { journal.push(`Images IA (rattrapage) : ${e.message}`); break; }
+  // Rattrapage : les articles deja en ligne sans photo, avec une image IA ou sans galerie recoivent de vraies photos
+  {
+    const aReprendre = publies.filter(a => (a.photosOK || 0) < 2 && (a.sources || []).some(x => !x.verification && x.url))
+      .sort((a, b) => (!!a.image - !!b.image) || (!!(b.image?.ia) - !!(a.image?.ia)) || Date.parse(b.date) - Date.parse(a.date))
+      .slice(0, reglages.images?.rattrapagePhotos ?? 30);
+    for (let i = 0; i < aReprendre.length && tempsRestant(); i += 3) {
+      await Promise.all(aReprendre.slice(i, i + 3).map(async a => {
+        try {
+          const srcs = (a.sources || []).filter(x => !x.verification && x.url).slice(0, 2);
+          const htmls = await Promise.all(srcs.map(x => lireHtml(x.url)));
+          const ok = await illustrer(a, { sourcesLues: srcs.map((x, k) => ({ nom: x.nom, url: x.url, html: htmls[k] })), r: { format: a.format, sujetWikipedia: a.sujetWikipedia, produits: a.produitsCites } });
+          if (!ok) a.photosOK = (a.photosOK || 0) + 1;   // deux essais au plus
+        } catch (e) { journal.push(`Photos (rattrapage) : ${e.message}`); a.photosOK = (a.photosOK || 0) + 1; }
+      }));
     }
   }
+  etat.photosVues = Object.fromEntries(Object.entries(etat.photosVues).slice(-4000));
 
   // 7 quater. Video YouTube explicative (si la source n'en a pas) : 100 recherches gratuites par jour
   let nbVideos = 0;
@@ -451,18 +473,20 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
   const ordreFormat = { complet: 0, moyen: 1, breve: 2 };
   for (const { article, r } of [...aIllustrer].sort((x, y) => (ordreFormat[x.r.format] ?? 3) - (ordreFormat[y.r.format] ?? 3))) {
     if (!tempsRestant()) break;
-    if (!process.env.YOUTUBE_API_KEY || article.videos?.length || !publies.includes(article)) continue;
-    if (etat.youtube.n >= (reglages.videos?.maxParJour ?? 90) || nbVideos >= (reglages.videos?.maxParPassage ?? 4)) break;
+    if (article.videos?.length || !publies.includes(article)) continue;
+    if (nbVideos >= (reglages.videos?.maxParPassage ?? 4) + 4) break;
+    // quota de l'API YouTube (100 recherches/jour) epuise ou cle absente : recherche libre sur la page de YouTube
+    const sansCle = !process.env.YOUTUBE_API_KEY || etat.youtube.n >= (reglages.videos?.maxParJour ?? 90);
     try {
-      etat.youtube.n++;
+      if (!sansCle) etat.youtube.n++;
       const verifierIA = avecIA ? async (art, candidats) => {
         const j = await appelerEtage(reglages, 'outil', `Tu vérifies des vidéos YouTube pour un article high-tech. Choisis la vidéo qui parle VRAIMENT du même sujet précis que l'article (même produit, même annonce), en français. Pas de vidéo générale, publicitaire, d'un autre produit ou trop ancienne. Si aucune ne convient, réponds -1.
 Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre, resume: art.resume }, videos: candidats.map((c, i) => ({ i, ...c })) }), 300);
         return Number(j?.choix);
       } : null;
-      const v = await chercherVideo(article, { produits: r.produits, verifierIA });
+      const v = await chercherVideo(article, { produits: r.produits, verifierIA, sansCle });
       if (v) { article.videos = [v]; article.videoFr = true; nbVideos++; }
-    } catch (e) { journal.push(`Vidéo YouTube : ${e.message}`); break; }
+    } catch (e) { journal.push(`Vidéo YouTube${sansCle ? ' (recherche libre)' : ''} : ${e.message}`); if (!sansCle) etat.youtube.n = 1e6; }
   }
 
   // 7 quinquies. Tests et comparatifs : catalogue des produits cites, fiches notees et comparatifs ecrits par l'IA
@@ -588,6 +612,23 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
   }
   attente = attente.filter(x => MAINTENANT - Date.parse(x.recuLe) < 14 * 864e5);
 
+  // 9 quater. Prix vus dans les bons plans (flux RSS publics, sans IA)
+  try { await majPrix({ racine: RACINE, dossierDonnees: DOSSIER, journal }); } catch (e) { journal.push(`Prix : ${e.message}`); }
+  // 9 ter. Carte du monde : les articles sans lieu sont situés par lots (une requête pour 25 articles)
+  if (avecIA && tempsRestant()) {
+    const aSituer = garder.filter(a => !a.lieu && !a.lieuEssai).slice(0, reglages.carte?.parPassage ?? 50);
+    for (let i = 0; i < aSituer.length && tempsRestant(); i += 25) {
+      const lot = aSituer.slice(i, i + 25);
+      try { const lieux = await situerArticles(lot, reglages); for (const a of lot) { if (lieux[a.id]) a.lieu = lieux[a.id]; else a.lieuEssai = 1; } }
+      catch (e) { journal.push(`Carte : ${e.message}`); break; }
+    }
+  }
+  // 9 bis. Brief du matin et notifications des grosses annonces
+  if (avecIA && tempsRestant()) {
+    const appelerExtra = (etage, systeme, utilisateur, max) => appelerEtage(reglages, etage, systeme, utilisateur, max);
+    try { await majBrief({ dossier: DOSSIER, articles: garder, etat, appeler: appelerExtra, journal }); } catch (e) { journal.push(`Brief du matin : ${e.message}`); }
+  }
+  try { const n = await notifier({ articles: garder, etat, reglages, journal }); if (n) journal.push(`Notifications envoyées : ${n}`); } catch (e) { journal.push(`Notifications : ${e.message}`); }
   await nettoyerImages(dossierImages, new Set([...garder, ...attente].map(a => a.id)));
   await ecrireJSON(join(DOSSIER, 'articles.json'), garder);
   await ecrireJSON(join(DOSSIER, 'produits.json'), catalogue.slice(-600));
@@ -614,16 +655,17 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     modelesIA: [...modelesUtilises],
     imagesAjoutees: nbImages,
     imagesGenerees: nbGenerees,
+    photos: nbPhotos,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues, photosVues: etat.photosVues, briefEssai: etat.briefEssai, notifs: etat.notifs });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);
   console.log(`Articles récupérés : ${bruts.length}, nouveaux : ${nouveaux.length}, sujets : ${sujets.length}`);
   console.log(`Publiés : ${nbPublies}, en attente : ${nbAttente}, reportés au prochain passage : ${new Set([...reportes]).size}, articles complétés par une nouvelle source : ${misAJour}`);
   console.log(`Rédaction IA : ${redactions.size} nouveau(x) sujet(s), ${nbRattrapes} ancien(s) réécrit(s), avec ${[...modelesUtilises].join(', ') || 'aucun modèle'}`);
-  console.log(`Images : ${nbImages} (dont ${nbGenerees} générée(s) par IA)`);
+  console.log(`Images : ${nbImages} article(s) illustré(s), ${nbPhotos} vraie(s) photo(s), ${nbGenerees} image(s) IA`);
   for (const l of journal) console.log(`  ${l}`);
 }
 
