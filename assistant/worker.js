@@ -91,11 +91,14 @@ async function demanderIA(env, messages, { json = false, max = 900, niveau = 'mo
   let derniere = '';
   const niveaux = await organisationIA(env);
   const essais = (niveaux[niveau] || niveaux.moyen).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !(enPause.get(m) > Date.now()));
+  let secours = '';   // réponse coupée nettement à la fin d'une phrase, si aucun modèle ne fait mieux
   for (const [fournisseur, modele] of essais) {
     const corps = { model: modele, temperature: 0.3, max_tokens: max, messages };
     if (/gpt-oss/.test(modele)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
     if (/qwen/.test(modele)) corps.reasoning_effort = 'none';
     if (/^gemini/.test(modele)) corps.reasoning_effort = 'low';   // réflexion courte : réponse en quelques secondes
+    // chez Google, la réflexion est comptée dans max_tokens : on ajoute une marge, sinon la réponse est coupée en plein milieu
+    if (fournisseur === 'gemini') corps.max_tokens = max + 4096;
     if (json && fournisseur === 'groq') corps.response_format = { type: 'json_object' };
     const adresse = fournisseur === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
     const cle = fournisseur === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
@@ -110,11 +113,19 @@ async function demanderIA(env, messages, { json = false, max = 900, niveau = 'mo
       continue;
     }
     const data = await rep.json().catch(() => null);
+    // réponse coupée (limite de longueur atteinte) : on essaie le modèle suivant plutôt que d'afficher une phrase tronquée
+    if (data?.choices?.[0]?.finish_reason === 'length' && !json) {
+      const brut = (data.choices[0].message?.content || '').trim();
+      derniere = `${modele} : coupé`;
+      if (brut.length > 200) { const fin = Math.max(brut.lastIndexOf('. '), brut.lastIndexOf('.\n'), brut.lastIndexOf('!'), brut.lastIndexOf('?')); if (fin > brut.length * 0.6) secours = secours || brut.slice(0, fin + 1); }
+      continue;
+    }
     const texte = (data?.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^```(?:json)?|```$/gm, '').trim();
     if (!texte) { derniere = `${modele} : vide`; continue; }
     if (!json) return texte;
     try { return JSON.parse(texte.slice(texte.indexOf('{'), texte.lastIndexOf('}') + 1)); } catch { derniere = `${modele} : JSON`; continue; }
   }
+  if (secours) return secours;
   throw new Error(`IA saturée pour le moment (${derniere})`);
 }
 

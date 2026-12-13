@@ -122,6 +122,8 @@ async function appelerModele(fournisseur, modele, systeme, utilisateur, maxToken
     };
     if (fournisseur.nom !== 'openrouter' && !simple) corps.response_format = { type: 'json_object' };
     if (fournisseur.nom === 'gemini' && /^gemini/.test(modele.id) && !simple) corps.reasoning_effort = modele.reflexion || 'low';
+    // chez Google, la réflexion du modèle est comptée dans max_tokens : sans marge, la réponse était coupée en plein milieu
+    if (fournisseur.nom === 'gemini') corps.max_tokens = maxTokens + ((modele.reflexion || 'low') === 'medium' ? 8192 : 4096);
     // reflexion reduite au minimum : les tokens du quota servent a ecrire (documentation Groq, decembre 2026)
     if (fournisseur.nom === 'groq' && /gpt-oss/.test(modele.id)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
     if (fournisseur.nom === 'groq' && /qwen/.test(modele.id)) corps.reasoning_effort = 'none';

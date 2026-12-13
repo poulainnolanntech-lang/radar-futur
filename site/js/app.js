@@ -1668,7 +1668,13 @@
 
   /* ======================= Application installable ======================= */
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    // toujours vérifier s'il existe une nouvelle version ; dès qu'elle est prête, la page se recharge une fois toute seule
+    const avait = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update().catch(() => {})).catch(() => {});
+    let recharge = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (avait && !recharge) { recharge = true; location.reload(); } });
+  }
   let invitation = null;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const safariIOS = ios && !/crios|fxios|edgios/i.test(navigator.userAgent);
