@@ -128,7 +128,7 @@
   });
   function carteProduit(f) {
     const { esc, note } = R();
-    return `<article class="carte-produit"><a class="cp-lien" href="#/produit/${f.categorie}/${encodeURIComponent(f.id)}">${vignette(f, 84)}<div class="cp-texte"><h3>${esc(f.nom)}</h3><div class="cp-meta">${f.gamme ? `<span>${esc(f.gamme)}</span>` : ''}${f.prix || f.specs?.prix ? `<span>${euro(f.prix ?? f.specs.prix)}</span>` : ''}${f.sortie || f.specs?.sortie ? `<span>${esc(String(f.sortie || f.specs.sortie).slice(0, 4))}</span>` : ''}</div></div>${note(f.note, 46) || '<span class="note-vide">Note à venir</span>'}</a>${boutonComparer(f)}</article>`;
+    return `<article class="carte-produit"><a class="cp-lien" href="#/produit/${f.categorie}/${encodeURIComponent(f.id)}">${vignette(f, 84)}<div class="cp-texte"><h3>${esc(f.nom)}</h3><div class="cp-meta">${f.gamme ? `<span>${esc(f.gamme)}</span>` : ''}${f.prix || f.specs?.prix ? `<span>${euro(f.prix ?? f.specs.prix)}</span>` : ''}${f.sortie || f.specs?.sortie ? `<span>${esc(String(f.sortie || f.specs.sortie).slice(0, 4))}</span>` : ''}</div></div>${note(f.note, 46) || '<span class="note-vide">Note à venir</span>'}</a><div class="x-cp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, f.categorie, f.id) : ''}</div></article>`;
   }
 
   /* ---------- #/comparateur : les catégories ---------- */

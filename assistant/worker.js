@@ -95,13 +95,14 @@ async function demanderIA(env, messages, { json = false, max = 900, niveau = 'mo
     const corps = { model: modele, temperature: 0.3, max_tokens: max, messages };
     if (/gpt-oss/.test(modele)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
     if (/qwen/.test(modele)) corps.reasoning_effort = 'none';
-    if (/^gemini/.test(modele)) corps.reasoning_effort = niveau === 'fort' ? 'medium' : 'low';
+    if (/^gemini/.test(modele)) corps.reasoning_effort = 'low';   // réflexion courte : réponse en quelques secondes
     if (json && fournisseur === 'groq') corps.response_format = { type: 'json_object' };
     const adresse = fournisseur === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
     const cle = fournisseur === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
     let rep;
-    try { rep = await fetch(adresse, { method: 'POST', headers: { 'Authorization': `Bearer ${cle}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps) }); }
-    catch (e) { derniere = `${modele} : réseau`; continue; }
+    // un modèle trop lent cède sa place au suivant (l'assistant doit répondre vite)
+    try { rep = await fetch(adresse, { method: 'POST', headers: { 'Authorization': `Bearer ${cle}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: AbortSignal.timeout(max > 1200 ? 30000 : 16000) }); }
+    catch (e) { derniere = `${modele} : ${e.name === 'TimeoutError' ? 'trop lent' : 'réseau'}`; enPause.set(modele, Date.now() + 120e3); continue; }
     if (!rep.ok) {
       derniere = `${modele} : ${rep.status}`;
       if (rep.status === 429) { const t = await rep.text().catch(() => ''); if (/PerDay|per day|tokens per day|limit:\s*0\b/i.test(t)) enPause.set(modele, Date.now() + 3600e3); }
@@ -320,6 +321,52 @@ ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site
   return web ? { ...web, articles: ids } : { reponse: brouillon.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim(), articles: ids };
 }
 
+// ---------- Voix du site à la demande (Gemini TTS), quand le fichier audio n'est pas encore prêt ----------
+let modelesVoix = { quand: 0, liste: [] };
+async function listeVoix(env) {
+  if (modelesVoix.liste.length && Date.now() - modelesVoix.quand < 6 * 3600e3) return modelesVoix.liste;
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key=${encodeURIComponent(env.GEMINI_API_KEY)}`);
+    const ids = ((await r.json()).models || []).map(m => String(m.name).replace(/^models\//, '')).filter(id => /tts/i.test(id));
+    // les plus récentes d'abord (numéro de version le plus haut), « lite » après les autres
+    ids.sort((a, b) => (parseFloat((b.match(/(\d+(?:\.\d+)?)/) || [])[1]) || 0) - (parseFloat((a.match(/(\d+(?:\.\d+)?)/) || [])[1]) || 0) || /lite/.test(a) - /lite/.test(b));
+    modelesVoix = { quand: Date.now(), liste: ids };
+  } catch { /* liste indisponible */ }
+  return modelesVoix.liste.length ? modelesVoix.liste : ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'];
+}
+function wav(pcm, frequence = 24000) {
+  const t = new Uint8Array(44 + pcm.length), v = new DataView(t.buffer);
+  const ecrire = (o, x) => { for (let i = 0; i < x.length; i++) t[o + i] = x.charCodeAt(i); };
+  ecrire(0, 'RIFF'); v.setUint32(4, 36 + pcm.length, true); ecrire(8, 'WAVE'); ecrire(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, frequence, true); v.setUint32(28, frequence * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); ecrire(36, 'data'); v.setUint32(40, pcm.length, true);
+  t.set(pcm, 44); return t;
+}
+async function voixDuSite(env, texte, h) {
+  texte = coupe(String(texte || '').replace(/\s+/g, ' ').trim(), 2600);
+  if (texte.length < 5) throw new Error('Texte vide');
+  // même texte déjà lu : réponse en cache (n'use pas le quota)
+  const cle = new Request(`https://voix.radar-futur.invalid/${encodeURIComponent(norm(texte).slice(0, 180))}/${texte.length}`);
+  const cache = caches.default, deja = await cache.match(cle);
+  if (deja) return new Response(deja.body, { headers: { ...h, 'Content-Type': 'audio/wav' } });
+  for (const modele of await listeVoix(env)) {
+    if (enPause.get(modele) > Date.now()) continue;
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
+      method: 'POST', headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: `Lis ce texte en français, d'une voix naturelle et posée de présentatrice d'actualités : ${texte}` }] }],
+        generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } } } }),
+      signal: AbortSignal.timeout(60000)
+    }).catch(() => null);
+    if (!r || !r.ok) { if (r && (r.status === 429 || r.status === 404)) enPause.set(modele, Date.now() + 3600e3); continue; }
+    const b64 = (await r.json())?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+    if (!b64) continue;
+    const bin = atob(b64), pcm = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) pcm[i] = bin.charCodeAt(i);
+    const audio = wav(pcm);
+    await cache.put(cle, new Response(audio, { headers: { 'Content-Type': 'audio/wav', 'Cache-Control': 'public, max-age=604800' } })).catch(() => {});
+    return new Response(audio, { headers: { ...h, 'Content-Type': 'audio/wav' } });
+  }
+  throw new Error('La voix du site est très demandée aujourd’hui : réessayez un peu plus tard');
+}
+
 export default {
   async fetch(request, env) {
     const h = entetes(env);
@@ -327,6 +374,7 @@ export default {
     if (request.method !== 'POST') return new Response(JSON.stringify({ erreur: 'Méthode non autorisée' }), { status: 405, headers: h });
     try {
       const corps = await request.json();
+      if (corps.action === 'voix') return await voixDuSite(env, corps.texte, h);
       if (await quotaDepasse(env)) return new Response(JSON.stringify({ erreur: 'Limite de questions atteinte pour aujourd’hui' }), { status: 429, headers: h });
       return new Response(JSON.stringify(await traiter(env, corps)), { headers: h });
     } catch (e) {

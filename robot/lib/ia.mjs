@@ -69,10 +69,13 @@ export function iaDisponible(reglages) {
 let quotas = { jour: '', modeles: {}, dernierGroupage: 0 };
 // les quotas gratuits de Google repartent à minuit, heure de Californie (9 h à Paris en hiver)
 const aujourdhui = () => new Intl.DateTimeFormat('fr-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
-export function chargerQuotas(q) { if (q && typeof q === 'object') quotas = { dernierGroupage: 0, ...q, modeles: q.modeles || {} }; }
+// version 3 : les anciennes versions marquaient à tort un modèle « épuisé pour la journée » sur une simple limite à la minute
+export function chargerQuotas(q) {
+  if (q && typeof q === 'object') quotas = { dernierGroupage: 0, ...q, modeles: q.version === 3 ? (q.modeles || {}) : {}, version: 3 };
+}
 export function lireQuotas() { return quotas; }
 function compteur(id) {
-  if (quotas.jour !== aujourdhui()) quotas = { jour: aujourdhui(), modeles: {}, dernierGroupage: quotas.dernierGroupage || 0 };
+  if (quotas.jour !== aujourdhui()) quotas = { jour: aujourdhui(), modeles: {}, dernierGroupage: quotas.dernierGroupage || 0, version: 3 };
   return (quotas.modeles[id] ||= { requetes: 0, tokens: 0, epuise: false });
 }
 const estimerTokens = (...textes) => Math.ceil(textes.reduce((n, t) => n + String(t).length, 0) / 3.2);

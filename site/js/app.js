@@ -403,7 +403,7 @@
       <div id="produits-cites"></div>
       ${Array.isArray(a.lexique) && a.lexique.length ? `<h2 class="titre-bloc">Les mots à connaître</h2><div class="lexique">${a.lexique.map(l => `<details><summary>${esc(l.terme)}</summary><p>${esc(l.definition)}</p></details>`).join('')}</div>` : ''}
       <section class="outils-ia" aria-labelledby="t-outils">
-        <div class="outils-ia-tete">${ORBE(36)}<div><h2 id="t-outils">Aller plus loin avec l’IA</h2><p>Basé uniquement sur cet article et ses sources.</p></div></div>
+        <div class="outils-ia-tete">${ORBE(36)}<div><h2 id="t-outils">Aller plus loin avec l’IA</h2><p>À partir de l’article, complété par une recherche sur Internet si besoin.</p></div></div>
         <div class="onglets-ia" role="tablist" aria-label="Familles d’outils">
           <button type="button" role="tab" data-groupe="comprendre" aria-selected="true">Comprendre</button><button type="button" role="tab" data-groupe="analyser" aria-selected="false">Analyser</button><button type="button" role="tab" data-groupe="jouer" aria-selected="false">S’entraîner et partager</button>
         </div>
@@ -554,7 +554,6 @@
       const cites = idx.filter(p => { const m = norm(p.nom).split(/\s+/).filter(x => x.length > 1); return m.length > 1 && m.slice(1).every(x => t.includes(x)); }).slice(0, 4);
       const z = $('#produits-cites'); if (!z || !cites.length) return;
       z.innerHTML = `<h2 class="titre-bloc">Les produits de l’article dans le comparateur</h2><div class="liste-produits compacte">${cites.map(P().carteProduit).join('')}</div>`;
-      if (window.RFExtras) z.insertAdjacentHTML('beforeend', `<div class="suivre-cites">${cites.map(p => window.RFExtras.boutonSuivre(p.nom, p.categorie, p.id)).join('')}</div>`);
     });
   }
 
@@ -562,7 +561,7 @@
      1. Voix du site : fichier audio créé à l'avance par une IA de voix libre (Pocket TTS de Kyutai), très naturelle.
      2. Sinon, voix installée sur l'appareil (la plus naturelle disponible). */
   let voixSite = {};                                   // articles qui ont leur fichier audio (audio/index.json)
-  const voixDispo = a => memoire.lire('source-voix', 'site') !== 'appareil' && !!voixSite[a.id];
+  const voixDispo = a => !!voixSite[a.id];
   const lecteurAppareil = (() => {
     const ok = 'speechSynthesis' in window;
     let morceaux = [], i = 0, article = null, barre = null, actif = false, jeton = 0, dernierP = null, echecs = 0;   // jeton : ignore les fins de phrases annulées
@@ -689,10 +688,10 @@
       $('#b-ecouter')?.setAttribute('aria-pressed', 'false');
       if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
     }
-    function lancer(a) {
+    function lancer(a, source) {
       arreter(); lecteurAppareil.arreter();
       article = a; preparerSegments(a);
-      audio = new Audio(`audio/${encodeURIComponent(a.id)}.mp3?v=${voixSite[a.id].h || ''}`);
+      audio = new Audio(source || `audio/${encodeURIComponent(a.id)}.mp3?v=${voixSite[a.id].h || ''}`);
       audio.preload = 'auto'; audio.playbackRate = Number(memoire.lire('vitesse', '1')) || 1;
       barre = document.createElement('div'); barre.className = 'lecteur lecteur-fichier lentille'; barre.setAttribute('role', 'region'); barre.setAttribute('aria-label', 'Lecture de l’article');
       barre.innerHTML = `<button type="button" class="icone-bouton principal" data-l="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
@@ -711,7 +710,7 @@
       $('#l-vitesse', barre).onchange = e => { memoire.ecrire('vitesse', e.target.value); if (audio) audio.playbackRate = Number(e.target.value); };
       ['timeupdate', 'play', 'pause', 'loadedmetadata'].forEach(t => audio.addEventListener(t, () => { majBarre(); surligner(); }));
       audio.addEventListener('ended', arreter);
-      audio.addEventListener('error', () => { const art = article; arreter(); toast('La voix du site n’a pas pu être chargée : lecture avec la voix de l’appareil'); lecteurAppareil.basculer(art); });
+      audio.addEventListener('error', () => { arreter(); toast('La voix du site n’a pas pu être chargée. Réessayez dans un instant.'); });
       audio.play().catch(() => { majBarre(); });
       $('#b-ecouter')?.setAttribute('aria-pressed', 'true');
       // commandes sur l'écran verrouillé et dans le centre de contrôle du téléphone
@@ -724,12 +723,30 @@
         act('seekforward', () => { if (audio) audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
       }
     }
-    return { basculer(a) { if (audio && article?.id === a.id) arreter(); else lancer(a); }, arreter, ouvert: () => !!barre, articleId: () => article?.id };
+    return { basculer(a, source) { if (audio && article?.id === a.id) arreter(); else lancer(a, source); }, arreter, ouvert: () => !!barre, articleId: () => article?.id };
   })();
 
   // Façade : la voix du site si l'article en a une, sinon celle de l'appareil
+  // Toujours la voix du site : le fichier préparé à l'avance (Pocket TTS), sinon la voix IA du site créée à la demande (Gemini).
+  // La voix de l'appareil n'est plus jamais utilisée.
+  const voixDemandees = new Map();
+  async function voixALaDemande(a) {
+    if (voixDemandees.has(a.id)) return voixDemandees.get(a.id);
+    const texte = [a.titre, a.chapo, ...(Array.isArray(a.corps) && a.corps.length ? a.corps : [a.resume])].filter(Boolean).join('. ').replace(/\bIA\b/g, 'I.A.');
+    if (!assistantURL) throw new Error('La voix du site n’est pas disponible pour le moment.');
+    const r = await fetch(assistantURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'voix', texte }) });
+    if (!r.ok) { let m = 'La voix du site n’est pas disponible pour le moment.'; try { m = (await r.json()).erreur || m; } catch { /* réponse audio vide */ } throw new Error(m); }
+    const url = URL.createObjectURL(await r.blob()); voixDemandees.set(a.id, url); return url;
+  }
   const lecteur = {
-    basculer(a) { if (voixDispo(a) && !lecteurAppareil.ouvert()) lecteurFichier.basculer(a); else { lecteurFichier.arreter(); lecteurAppareil.basculer(a); } },
+    async basculer(a) {
+      if (lecteurFichier.ouvert() && lecteurFichier.articleId() === a.id) { lecteurFichier.arreter(); return; }
+      if (voixDispo(a)) { lecteurFichier.basculer(a); return; }
+      const b = $('#b-ecouter'); b?.classList.add('chargement'); toast('La voix du site se prépare…');
+      try { lecteurFichier.basculer(a, await voixALaDemande(a)); }
+      catch (e) { toast(e.message); }
+      finally { b?.classList.remove('chargement'); }
+    },
     arreter() { lecteurFichier.arreter(); lecteurAppareil.arreter(); },
     ouvert: () => lecteurFichier.ouvert() || lecteurAppareil.ouvert(),
     articleId: () => lecteurFichier.articleId() || lecteurAppareil.articleId(),
@@ -1186,8 +1203,8 @@
     if (cle === 'verre' || cle === 'lecture') lentilles.actualiser();
     marquerReglages();
   });
-  $('#choix-voix').onchange = e => { memoire.ecrire('voix', e.target.value); lecteur.essai(); };
-  $('#essai-voix').onclick = () => lecteur.essai();
+  const choixVoix = $('#choix-voix'); if (choixVoix) choixVoix.onchange = e => { memoire.ecrire('voix', e.target.value); lecteur.essai(); };
+  $('#essai-voix')?.addEventListener('click', () => lecteur.essai());
   $('#partager-site')?.addEventListener('click', async () => {
     const url = baseSite();
     try { if (navigator.share) await navigator.share({ title: 'Radar Futur', text: 'L’actualité high-tech expliquée par l’IA, avec des tests et un Labo pour comparer les produits.', url }); else { await navigator.clipboard.writeText(url); toast('Lien du site copié'); } } catch { /* partage annulé */ }
@@ -1446,6 +1463,7 @@
     const section = { test: 'tests', comparatif: 'tests', comparatifs: 'tests', produit: 'comparateur', comparer: 'comparateur', rubrique: '', recherche: null, article: null }[page] ?? page;
     $$('#nav-principale a, #barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === section));
     document.body.classList.toggle('page-article', page === 'article');
+    if (page === 'article' && !memo) setTimeout(() => proposerReprise(p), 1200);
     $('#entete').classList.remove('recherche-ouverte');
     if (page === 'rubrique') pageRubrique(p, garder);
     else if (page === 'article') pageArticle(p);
@@ -1586,6 +1604,40 @@
   $('#bouton-chercher').onclick = () => { $('#entete').classList.add('recherche-ouverte'); $('#champ-recherche').focus(); };
   champRecherche.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== champRecherche) { $('#entete').classList.remove('recherche-ouverte'); boiteSugg.hidden = true; } }, 150));
 
+  /* ======================= Reprendre la lecture ======================= */
+  // On retient où l'on s'est arrêté dans chaque article ; en y revenant, une pastille propose d'y retourner.
+  let minuterieLecture = 0;
+  function memoriserLecture(y) {
+    clearTimeout(minuterieLecture);
+    minuterieLecture = setTimeout(() => {
+      const id = decodeURIComponent((location.hash.match(/^#\/article\/(.+)$/) || [])[1] || ''), h = document.documentElement.scrollHeight - innerHeight;
+      if (!id || h < 400) return;
+      const pos = memoire.lire('lecture-pos', {}), r = y / h;
+      if (r > .12 && r < .9) pos[id] = { r: +r.toFixed(3), t: Date.now() }; else delete pos[id];
+      const cles = Object.keys(pos).sort((a, b) => pos[b].t - pos[a].t).slice(0, 40), garde = {};
+      cles.forEach(k => { garde[k] = pos[k]; }); memoire.ecrire('lecture-pos', garde);
+    }, 400);
+  }
+  function proposerReprise(id) {
+    const p = memoire.lire('lecture-pos', {})[id]; $('.reprise')?.remove();
+    if (!p || Date.now() - p.t > 14 * 864e5) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'reprise lentille';
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Reprendre où vous en étiez <small>${Math.round(p.r * 100)} %</small>`;
+    b.onclick = () => { scrollTo({ top: p.r * (document.documentElement.scrollHeight - innerHeight), behavior: mouvementReduit() ? 'auto' : 'smooth' }); b.remove(); };
+    document.body.appendChild(b);
+    setTimeout(() => b.classList.add('part'), 9000); setTimeout(() => b.remove(), 9600);
+    addEventListener('hashchange', () => b.remove(), { once: true });
+  }
+  // vibration très courte au toucher (Android) : sensation d'appli
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' && e.target.closest('.barre-app a, .puce, .bouton, .x-meteo, .orbe')) navigator.vibrate?.(6);
+  }, { passive: true });
+  // « / » ouvre la recherche (ordinateur)
+  addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return;
+    const champ = $('.recherche input'); if (!champ) return;
+    e.preventDefault(); if (!champ.offsetParent) $('#bouton-chercher')?.click(); setTimeout(() => champ.focus(), 50);
+  });
   /* ======================= Défilement ======================= */
   const barreLecture = $('#progression');
   let dernierY = scrollY, attenteDefil = false;
@@ -1594,6 +1646,7 @@
     requestAnimationFrame(() => {
       attenteDefil = false; const y = scrollY;
       if (document.body.classList.contains('page-article')) { const h = document.documentElement.scrollHeight - innerHeight; barreLecture.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`; }
+      if (document.body.classList.contains('page-article')) memoriserLecture(y);
       if (y > dernierY + 6 && y > 240) document.body.classList.add('barre-rangee'); else if (y < dernierY - 6) document.body.classList.remove('barre-rangee');
       dernierY = y;
     });
@@ -1627,6 +1680,8 @@
   $('#installer-non').onclick = () => { $('#installer').hidden = true; memoire.ecrire('installer-refuse', Date.now()); };
   window.addEventListener('appinstalled', () => { $('#installer').hidden = true; toast('Radar Futur est installé'); });
 
+  // En-tête : toujours visible, un peu plus compact quand on fait défiler la page
+  { let enCours = false; addEventListener('scroll', () => { if (enCours) return; enCours = true; requestAnimationFrame(() => { document.body.classList.toggle('defile', scrollY > 40); enCours = false; }); }, { passive: true }); }
   /* ======================= Démarrage ======================= */
   const debut = performance.now();
   // Sortie de l'ouverture : le logo s'envole jusqu'au logo de l'en-tête, le fond se referme dessus, la page arrive.
@@ -1656,7 +1711,7 @@
     try { const r = await fetch(`audio/index.json?v=${Date.now() / 6e4 | 0}`); if (r.ok) voixSite = await r.json() || {}; } catch { /* pas encore de voix */ }
     // article déjà affiché : on indique la durée de la voix sur le bouton Écouter
     const b = $('#b-ecouter'), id = decodeURIComponent((location.hash.match(/^#\/article\/(.+)$/) || [])[1] || '');
-    if (b && voixSite[id]?.d && memoire.lire('source-voix', 'site') !== 'appareil' && !$('.duree', b)) b.insertAdjacentHTML('beforeend', ` <small class="duree">${Math.max(1, Math.round(voixSite[id].d / 60))} min</small>`);
+    if (b && voixSite[id]?.d && !$('.duree', b)) b.insertAdjacentHTML('beforeend', ` <small class="duree">${Math.max(1, Math.round(voixSite[id].d / 60))} min</small>`);
   }
   async function charger(f, defaut) {
     try { const r = await fetch(`data/${f}?v=${Date.now() / 6e4 | 0}`); return r.ok ? await r.json() : defaut; } catch { return defaut; }

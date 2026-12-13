@@ -170,24 +170,125 @@
     const b = donnees.brief; if (!b) { z.innerHTML = ''; return; }
     const { esc } = R(), duree = R().voix()[b.id]?.d;
     const aujourdhui = b.jour === jour();
-    z.innerHTML = `<a class="x-brief-carte" href="#/brief"><div class="x-brief-gauche"><span class="x-etiquette">${aujourdhui ? 'Le brief du matin' : 'Le dernier brief'}</span><h2>${salut()} !</h2>
+    z.innerHTML = `<a class="x-brief-carte" href="#/brief"><div class="x-brief-gauche"><span class="x-etiquette">${!aujourdhui ? 'Le dernier brief' : new Date().getHours() < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</span><h2>${new Date().getHours() < 12 ? 'Bonjour !' : `${salut()}, voici l’essentiel`}</h2>
       <p>${esc(b.titre)} · ${b.sujets.length} sujets${duree ? ` · ${Math.max(1, Math.round(duree / 60))} min à écouter` : ''}</p></div>
       <div class="x-brief-vignettes">${b.sujets.filter(s => s.image).slice(0, 3).map(s => `<span>${R().imgPhoto(s.image, 200, 'loading="lazy"')}</span>`).join('')}</div>
       <span class="x-brief-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>`;
+    puceMeteo(z.querySelector('.x-brief-carte'));
   }
-  const METEO = { 0: ['Grand soleil', '☀️'], 1: ['Plutôt ensoleillé', '🌤️'], 2: ['Éclaircies', '⛅'], 3: ['Couvert', '☁️'], 45: ['Brouillard', '🌫️'], 48: ['Brouillard givrant', '🌫️'], 51: ['Bruine', '🌦️'], 53: ['Bruine', '🌦️'], 55: ['Bruine', '🌦️'], 61: ['Pluie faible', '🌧️'], 63: ['Pluie', '🌧️'], 65: ['Forte pluie', '🌧️'], 71: ['Neige faible', '🌨️'], 73: ['Neige', '🌨️'], 75: ['Forte neige', '❄️'], 80: ['Averses', '🌦️'], 81: ['Averses', '🌧️'], 82: ['Fortes averses', '⛈️'], 95: ['Orages', '⛈️'], 96: ['Orages et grêle', '⛈️'], 99: ['Orages et grêle', '⛈️'] };
-  async function meteo(zone) {
-    const pos = R().memoire.lire('meteo-position', null);
-    if (!pos) {
-      zone.innerHTML = `<div class="x-meteo-vide"><span>Ajoutez la météo de chez vous à votre brief.</span><button type="button" class="bouton" id="x-meteo-ok">Afficher la météo</button></div>`;
-      document.getElementById('x-meteo-ok').onclick = () => navigator.geolocation?.getCurrentPosition(p => { R().memoire.ecrire('meteo-position', { lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2) }); meteo(zone); }, () => R().toast('Position refusée : la météo reste masquée'), { timeout: 10000, maximumAge: 36e5 });
-      return;
-    }
+  // petite pastille météo sur la carte du brief (seulement si la ville est déjà connue)
+  async function puceMeteo(carte) {
+    const pos = R().memoire.lire('meteo-position', null); if (!carte || !pos) return;
     try {
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`);
-      const j = await r.json(), c = j.current, d = j.daily, [txt, ico] = METEO[c.weather_code] || ['Temps variable', '🌡️'];
-      zone.innerHTML = `<div class="x-meteo"><span class="x-meteo-ico" aria-hidden="true">${ico}</span><div><b>${Math.round(c.temperature_2m)}°</b><span>${txt}</span></div><small>Max ${Math.round(d.temperature_2m_max[0])}° · min ${Math.round(d.temperature_2m_min[0])}°${d.precipitation_probability_max?.[0] != null ? ` · pluie ${d.precipitation_probability_max[0]} %` : ''}</small><a class="x-credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>`;
-    } catch { zone.innerHTML = ''; }
+      const [j, ville] = await Promise.all([donneesMeteo(pos), nomVille(pos)]), c = j.current, [txt, type] = ciel(c.weather_code);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'x-puce-meteo'; b.setAttribute('aria-label', `Météo : ${Math.round(c.temperature_2m)} degrés, ${txt}. Voir les prévisions`);
+      b.innerHTML = `${iconeMeteo(type, !!c.is_day, 24)}<b>${Math.round(c.temperature_2m)}°</b>`;
+      b.onclick = e => { e.preventDefault(); e.stopPropagation(); grandeMeteo(pos, j, ville); };
+      carte.querySelector('.x-brief-gauche .x-etiquette')?.after(b);
+    } catch { /* pas de météo : la carte reste telle quelle */ }
+  }
+  /* =================== Météo (façon Samsung) : tuile + grande fenêtre animée =================== */
+  // Open-Meteo (gratuit, sans clé) pour les prévisions, OpenStreetMap pour le nom de la ville.
+  const CIEL = { 0: ['Ensoleillé', 'soleil'], 1: ['Plutôt ensoleillé', 'soleil'], 2: ['Éclaircies', 'nuages-soleil'], 3: ['Couvert', 'nuages'], 45: ['Brouillard', 'brouillard'], 48: ['Brouillard givrant', 'brouillard'],
+    51: ['Bruine légère', 'pluie'], 53: ['Bruine', 'pluie'], 55: ['Bruine forte', 'pluie'], 56: ['Bruine verglaçante', 'pluie'], 57: ['Bruine verglaçante', 'pluie'], 61: ['Pluie faible', 'pluie'], 63: ['Pluie', 'pluie'], 65: ['Forte pluie', 'pluie'],
+    66: ['Pluie verglaçante', 'pluie'], 67: ['Pluie verglaçante', 'pluie'], 71: ['Neige faible', 'neige'], 73: ['Neige', 'neige'], 75: ['Forte neige', 'neige'], 77: ['Grains de neige', 'neige'], 80: ['Averses', 'pluie'], 81: ['Averses', 'pluie'], 82: ['Fortes averses', 'orage'],
+    85: ['Averses de neige', 'neige'], 86: ['Averses de neige', 'neige'], 95: ['Orages', 'orage'], 96: ['Orages et grêle', 'orage'], 99: ['Orages et grêle', 'orage'] };
+  const ciel = code => CIEL[code] || ['Temps variable', 'nuages'];
+  // petites icônes animées dessinées en SVG
+  function iconeMeteo(type, jour = true, taille = 44) {
+    const soleil = `<g class="xm-soleil"><circle cx="24" cy="24" r="9" fill="url(#xm-or)"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="24" y1="7" x2="24" y2="11" transform="rotate(${a} 24 24)" stroke="#ffc94d" stroke-width="2.6" stroke-linecap="round"/>`).join('')}</g>`;
+    const lune = `<path class="xm-lune" d="M30 10a14 14 0 1 0 8 25 12 12 0 0 1-8-25z" fill="#dfe6ff"/>`;
+    const nuage = (x = 0, y = 0, o = 1) => `<path class="xm-nuage" transform="translate(${x} ${y})" opacity="${o}" d="M14 36h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2A8 8 0 0 0 14 36z" fill="url(#xm-nuage)"/>`;
+    const gouttes = `<g class="xm-gouttes" stroke="#7cc8ff" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="38" x2="16" y2="44"/><line x1="25" y1="38" x2="23" y2="44"/><line x1="32" y1="38" x2="30" y2="44"/></g>`;
+    const flocons = `<g class="xm-gouttes" fill="#fff"><circle cx="18" cy="41" r="2"/><circle cx="25" cy="43" r="2"/><circle cx="32" cy="41" r="2"/></g>`;
+    const eclair = `<path class="xm-eclair" d="M25 34l-5 8h4l-2 6 7-9h-4l3-5z" fill="#ffd34d"/>`;
+    const brume = `<g stroke="#cfd8ea" stroke-width="2.6" stroke-linecap="round" class="xm-brume"><line x1="8" y1="30" x2="40" y2="30"/><line x1="12" y1="36" x2="36" y2="36"/><line x1="8" y1="42" x2="34" y2="42"/></g>`;
+    const astre = jour ? soleil : lune;
+    const dessin = { soleil: astre, 'nuages-soleil': `<g transform="translate(-6 -6) scale(.8)">${astre}</g>${nuage(2, 2)}`, nuages: `${nuage(-4, -4, .7)}${nuage(2, 2)}`, pluie: `${nuage(0, -4)}${gouttes}`, neige: `${nuage(0, -4)}${flocons}`, orage: `${nuage(0, -6)}${eclair}`, brouillard: `${nuage(0, -10, .8)}${brume}` }[type] || nuage();
+    return `<svg class="xm-icone" width="${taille}" height="${taille}" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="xm-or" cx=".4" cy=".35"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb020"/></radialGradient><linearGradient id="xm-nuage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdd7ee"/></linearGradient></defs>${dessin}</svg>`;
+  }
+  const pointsCardinaux = d => ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
+  const heure = iso => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  async function donneesMeteo(pos) {
+    const cle = `meteo-${pos.lat},${pos.lon}`, deja = sessionStorage.getItem(cle);
+    if (deja) { try { const d = JSON.parse(deja); if (Date.now() - d.t < 15 * 6e4) return d.j; } catch { /* cache abîmé */ } }
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day,precipitation&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=7`);
+    if (!r.ok) throw new Error('météo indisponible');
+    const j = await r.json(); try { sessionStorage.setItem(cle, JSON.stringify({ t: Date.now(), j })); } catch { /* stockage plein */ }
+    return j;
+  }
+  async function nomVille(pos) {
+    if (pos.ville) return pos.ville;
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${pos.lat}&lon=${pos.lon}&zoom=10&accept-language=fr`);
+      const a = (await r.json()).address || {};
+      const v = a.city || a.town || a.village || a.municipality || a.county || '';
+      if (v) R().memoire.ecrire('meteo-position', { ...pos, ville: v });
+      return v;
+    } catch { return ''; }
+  }
+  function choisirLieu(zone, ensuite) {
+    zone.innerHTML = `<div class="x-meteo-vide"><span>La météo de chez vous, dans votre brief.</span>
+      <div class="xm-choix"><button type="button" class="bouton plein" id="xm-gps">Me localiser</button><form id="xm-ville"><input class="champ" placeholder="ou tapez une ville" aria-label="Ville" autocomplete="off"></form></div><div id="xm-sugg"></div></div>`;
+    const garder = p => { R().memoire.ecrire('meteo-position', p); ensuite(); };
+    document.getElementById('xm-gps').onclick = () => navigator.geolocation?.getCurrentPosition(p => garder({ lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2) }), () => R().toast('Position refusée : tapez plutôt votre ville'), { timeout: 10000, maximumAge: 36e5 });
+    document.getElementById('xm-ville').onsubmit = async e => {
+      e.preventDefault(); const q = e.target.querySelector('input').value.trim(); if (!q) return;
+      try {
+        const res = (await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=fr`)).json()).results || [];
+        const z = document.getElementById('xm-sugg');
+        z.innerHTML = res.length ? res.map((v, i) => `<button type="button" class="bouton discret" data-i="${i}">${R().esc(v.name)}${v.admin1 ? `, ${R().esc(v.admin1)}` : ''} (${R().esc(v.country_code || '')})</button>`).join('') : '<p class="aide">Ville introuvable.</p>';
+        z.onclick = ev => { const b = ev.target.closest('[data-i]'); if (b) { const v = res[+b.dataset.i]; garder({ lat: +v.latitude.toFixed(2), lon: +v.longitude.toFixed(2), ville: v.name }); } };
+      } catch { R().toast('Recherche de ville impossible'); }
+    };
+  }
+  // la tuile (brief) : ville, température, icône animée ; un appui ouvre la grande météo
+  async function meteo(zone) {
+    if (!zone) return;
+    const pos = R().memoire.lire('meteo-position', null);
+    if (!pos) { choisirLieu(zone, () => meteo(zone)); return; }
+    try {
+      const [j, ville] = await Promise.all([donneesMeteo(pos), nomVille(pos)]);
+      const c = j.current, d = j.daily, [txt, type] = ciel(c.weather_code);
+      zone.innerHTML = `<button type="button" class="x-meteo" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
+        <img class="xm-illu" alt="" src="images-site/meteo/${type}-${c.is_day ? 'jour' : 'nuit'}.webp" onload="this.classList.add('ok')" onerror="this.remove()"><span class="xm-ville">${R().esc(ville || 'Chez vous')}</span>${iconeMeteo(type, !!c.is_day, 52)}<b>${Math.round(c.temperature_2m)}°</b>
+        <span class="xm-txt">${txt}</span><small>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · voir les prévisions</small></button>`;
+      zone.querySelector('.x-meteo').onclick = () => grandeMeteo(pos, j, ville);
+    } catch { zone.innerHTML = '<p class="aide">Météo indisponible pour le moment.</p>'; }
+  }
+  // la grande fenêtre : fond animé selon le ciel et l'heure, prochaines heures, 7 jours, détails
+  function grandeMeteo(pos, j, ville) {
+    const c = j.current, d = j.daily, h = j.hourly, [txt, type] = ciel(c.weather_code), { esc } = R();
+    const maintenant = Date.now(), i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= maintenant - 36e5));
+    const heures = h.time.slice(i0, i0 + 24).map((t, k) => ({ t, temp: h.temperature_2m[i0 + k], code: h.weather_code[i0 + k], pluie: h.precipitation_probability?.[i0 + k], jour: h.is_day?.[i0 + k] }));
+    const min = Math.min(...d.temperature_2m_min), max = Math.max(...d.temperature_2m_max), plage = Math.max(1, max - min);
+    const jours = d.time.map((t, k) => ({ nom: k === 0 ? 'Aujourd’hui' : new Date(t).toLocaleDateString('fr-FR', { weekday: 'long' }), code: d.weather_code[k], bas: d.temperature_2m_min[k], haut: d.temperature_2m_max[k], pluie: d.precipitation_probability_max?.[k] }));
+    const uv = d.uv_index_max?.[0] ?? null, niveauUV = uv == null ? '' : uv < 3 ? 'faible' : uv < 6 ? 'modéré' : uv < 8 ? 'élevé' : 'très élevé';
+    const fond = document.createElement('div'); fond.className = 'xm-fenetre'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', 'Météo');
+    fond.innerHTML = `<div class="xm-ciel" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
+      <div class="xm-decor" aria-hidden="true"><img class="xm-illu" alt="" src="images-site/meteo/${type}-${c.is_day ? 'jour' : 'nuit'}.webp" onload="this.classList.add('ok')" onerror="this.remove()"><i class="xm-astre"></i><i class="xm-n1"></i><i class="xm-n2"></i><i class="xm-n3"></i><div class="xm-precip"></div></div>
+      <div class="xm-contenu">
+        <div class="xm-haut"><button type="button" class="icone-bouton xm-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="bouton discret xm-changer">Changer de ville</button></div>
+        <div class="xm-actuel"><span class="xm-lieu">${esc(ville || 'Chez vous')}</span><div class="xm-gros">${Math.round(c.temperature_2m)}°</div><b>${txt}</b><span>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · ressenti ${Math.round(c.apparent_temperature)}°</span></div>
+        <section class="xm-bloc"><h3>Prochaines heures</h3><div class="xm-heures">${(() => { const ts = heures.map(x => x.temp), lo = Math.min(...ts), hi = Math.max(...ts), pt = (v, k) => `${k * 58 + 29},${8 + (hi - v) / Math.max(1, hi - lo) * 30}`; return `<svg class="xm-courbe" width="${heures.length * 58}" height="46" aria-hidden="true"><polyline points="${ts.map(pt).join(' ')}"/>${ts.map((v, k) => `<circle cx="${pt(v, k).split(',')[0]}" cy="${pt(v, k).split(',')[1]}" r="3"/>`).join('')}</svg>`; })()}${heures.map((x, k) => `<div><small>${k === 0 ? 'Maint.' : new Date(x.t).getHours() + ' h'}</small>${iconeMeteo(ciel(x.code)[1], !!x.jour, 30)}<b>${Math.round(x.temp)}°</b>${x.pluie ? `<em>${x.pluie} %</em>` : '<em></em>'}</div>`).join('')}</div></section>
+        <section class="xm-bloc"><h3>7 jours</h3><ul class="xm-jours">${jours.map(x => `<li><span>${esc(x.nom)}</span>${iconeMeteo(ciel(x.code)[1], true, 28)}<em>${x.pluie ? `${x.pluie} %` : ''}</em><small>${Math.round(x.bas)}°</small><i class="xm-barre"><b style="left:${(x.bas - min) / plage * 100}%;right:${(max - x.haut) / plage * 100}%"></b></i><small>${Math.round(x.haut)}°</small></li>`).join('')}</ul></section>
+        <div class="xm-details">
+          <div class="xm-bloc"><h3>Vent</h3><b>${Math.round(c.wind_speed_10m)} km/h</b><small>${pointsCardinaux(c.wind_direction_10m)}</small></div>
+          <div class="xm-bloc"><h3>Humidité</h3><b>${Math.round(c.relative_humidity_2m)} %</b><small>${c.precipitation ? `${c.precipitation} mm en ce moment` : 'pas de pluie en ce moment'}</small></div>
+          <div class="xm-bloc"><h3>Indice UV</h3><b>${uv == null ? '—' : Math.round(uv)}</b><small>${niveauUV}</small></div>
+          <div class="xm-bloc"><h3>Soleil</h3><b>${heure(d.sunrise[0])}</b><small>coucher ${heure(d.sunset[0])}</small></div>
+        </div>
+        <p class="xm-credit">Prévisions <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · lieu © OpenStreetMap</p>
+      </div></div>`;
+    const precip = fond.querySelector('.xm-precip');
+    if (type === 'pluie' || type === 'orage' || type === 'neige') precip.innerHTML = Array.from({ length: 36 }, (_, k) => `<i style="left:${(k * 37) % 100}%;animation-delay:${(k * 0.13) % 1.5}s;animation-duration:${type === 'neige' ? 4 + (k % 4) : 0.7 + (k % 5) * 0.12}s"></i>`).join('');
+    document.body.appendChild(fond); document.body.classList.add('x-sans-defilement');
+    const fermer = () => { fond.classList.add('xm-sort'); document.body.classList.remove('x-sans-defilement'); removeEventListener('keydown', cl); setTimeout(() => fond.remove(), 300); };
+    const cl = e => { if (e.key === 'Escape') fermer(); };
+    addEventListener('keydown', cl);
+    fond.querySelector('.xm-fermer').onclick = fermer;
+    fond.addEventListener('click', e => { if (e.target === fond) fermer(); });
+    fond.querySelector('.xm-changer').onclick = () => { fermer(); R().memoire.ecrire('meteo-position', null); meteo(document.getElementById('x-meteo')); };
   }
   async function pageBrief() {
     const { main, esc, lienArticle, etat } = R();
@@ -198,10 +299,10 @@
     const date = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     const n = suivis.nouveautes().filter(x => x.nouveaux.length), m = motDuJour();
     main.innerHTML = `<div class="x-brief">
-      <header class="x-brief-tete"><span class="x-etiquette">${esc(date)}</span><h1>${salut()} !</h1><p>${b ? esc(b.titre) : 'Le brief arrive chaque matin vers 6 h.'}</p></header>
+      <header class="x-brief-tete"><span class="x-etiquette">${esc(date)} · ${b && b.jour === jour() ? 'le brief du jour' : 'le dernier brief'}</span><h1>${salut()} !</h1><p>${b ? esc(b.titre) : 'Le brief arrive chaque matin vers 6 h.'}</p></header>
       <div class="x-brief-grille">
         <div class="x-tuile lentille x-tuile-meteo" id="x-meteo"></div>
-        ${b ? `<button type="button" class="x-tuile x-tuile-ecoute" id="x-ecouter"><span class="x-brief-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Écouter le brief</b><small>${R().voix()[b.id]?.d ? `${Math.max(1, Math.round(R().voix()[b.id].d / 60))} min, voix du site` : 'Lecture par la voix de l’appareil'}</small></button>` : ''}
+        ${b ? `<button type="button" class="x-tuile x-tuile-ecoute" id="x-ecouter"><span class="x-brief-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Écouter le brief</b><small>${R().voix()[b.id]?.d ? `${Math.max(1, Math.round(R().voix()[b.id].d / 60))} min, voix du site` : 'Voix du site, préparée en quelques secondes'}</small></button>` : ''}
         ${n.length ? `<a class="x-tuile lentille" href="#/suivis"><span class="x-etiquette">Vos suivis</span><b>${n.reduce((s, x) => s + x.nouveaux.length, 0)} nouvelle(s) actu(s)</b><small>${esc(n.map(x => x.p.nom).slice(0, 3).join(', '))}</small></a>` : ''}
         ${m ? `<a class="x-tuile lentille" href="${lienArticle(m.article)}"><span class="x-etiquette">Le mot du jour</span><b>${esc(m.terme)}</b><small>${esc(m.definition.slice(0, 90))}${m.definition.length > 90 ? '…' : ''}</small></a>` : ''}
       </div>

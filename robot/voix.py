@@ -25,7 +25,7 @@ DOSSIER = RACINE / ".voix"                       # contenu de la branche « audi
 MAX_PAR_PASSAGE = int(os.environ.get("VOIX_MAX", "40"))   # en pratique, limité par le temps (VOIX_MINUTES)
 MODELE = os.environ.get("VOIX_MODELE", "french_24l")   # modèle français de meilleure qualité
 VOIX = os.environ.get("VOIX_NOM", "estelle")
-GARDER = int(os.environ.get("VOIX_GARDER", "80"))      # nombre d'articles récents dont on garde la voix
+GARDER = int(os.environ.get("VOIX_GARDER", "200"))      # nombre d'articles récents dont on garde la voix
 FIN = time.time() + int(os.environ.get("VOIX_MINUTES", "28")) * 60
 
 
