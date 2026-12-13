@@ -11,7 +11,7 @@
 //  - verdict     : avis de l'IA sur une comparaison de produits d'une MEME categorie (le tableau est calcule par le site)
 //  - outil       : outils IA des articles (points cles, impact, pour/contre, quiz, contexte, FAQ, traduction, explication)
 import { categorie, CATEGORIES } from './categories.mjs';
-import { ficheComplete, trouverCategorie, correspondance, identifiantProduit } from './enquete.mjs';
+import { ficheComplete, trouverCategorie, correspondance, identifiantProduit, tavily, wikipedia } from './enquete.mjs';
 const MODELES = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 let cacheArticles = { quand: 0, liste: [] };
 const UA = { 'User-Agent': 'RadarFutur/1.0 (https://poulainnolanntech-lang.github.io/radar-futur/; assistant du site)' };
@@ -92,35 +92,6 @@ async function demanderIA(env, messages, { json = false, max = 900 } = {}) {
 
 // ---------- Recherche d'informations sur un produit (Google Actualites, Wikipedia, tests deja publies sur le site) ----------
 const decoder = t => String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-async function presse(nom) {
-  const res = [];
-  for (const [q, fr] of [[`${nom} test`, true], [`${nom} review`, false]]) {
-    try {
-      const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=${fr ? 'fr' : 'en-US'}&gl=${fr ? 'FR' : 'US'}&ceid=${fr ? 'FR:fr' : 'US:en'}`, { headers: { 'User-Agent': 'Mozilla/5.0 (RadarFutur)' } });
-      if (!r.ok) continue;
-      const xml = await r.text();
-      for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
-        const titre = decoder((m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1]);
-        const lien = decoder((m[1].match(/<link>([\s\S]*?)<\/link>/) || [])[1]);
-        if (titre) res.push({ titre, lien });
-        if (res.length >= 16) break;
-      }
-    } catch { /* recherche suivante */ }
-  }
-  return res;
-}
-async function wikipedia(nom) {
-  for (const langue of ['fr', 'en']) {
-    try {
-      const s = await (await fetch(`https://${langue}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(nom)}&srlimit=1&format=json`, { headers: UA })).json();
-      const titre = s?.query?.search?.[0]?.title; if (!titre) continue;
-      const e = await (await fetch(`https://${langue}.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exchars=2500&titles=${encodeURIComponent(titre)}&format=json`, { headers: UA })).json();
-      const page = Object.values(e?.query?.pages || {})[0];
-      if (page?.extract) return { titre, lien: `https://${langue}.wikipedia.org/wiki/${encodeURIComponent(titre.replace(/ /g, '_'))}`, texte: page.extract };
-    } catch { /* langue suivante */ }
-  }
-  return null;
-}
 async function testsDuSite(env) {
   try { const r = await fetch(new URL('data/tests.json', env.SITE), { cf: { cacheTtl: 300 } }); return r.ok ? await r.json() : []; } catch { return []; }
 }
@@ -137,13 +108,6 @@ function chercherDansCatalogue(index, nom, cat) {
   const id = identifiantProduit(nom);
   return index.filter(p => !cat || p.categorie === cat).map(p => [p.id === id ? 2 : Math.min(correspondance(nom, p.nom), correspondance(p.nom, nom)), p]).sort((a, b) => b[0] - a[0]).find(x => x[0] >= 0.85)?.[1] || null;
 }
-async function infosProduit(env, nom, tests) {
-  const cle = norm(nom).replace(/[^a-z0-9]+/g, ' ').trim();
-  const dejaTeste = tests.find(t => norm(t.produit).replace(/[^a-z0-9]+/g, ' ').trim() === cle);
-  if (dejaTeste) return { nom, fiche: dejaTeste };
-  const [avis, wiki] = await Promise.all([presse(nom), wikipedia(nom)]);
-  return { nom, presse: avis, ficheTechnique: wiki ? { titre: wiki.titre, texte: wiki.texte } : null, sources: [...(wiki ? [{ nom: 'Wikipédia', titre: wiki.titre, url: wiki.lien }] : []), ...avis.slice(0, 6).map(a => ({ nom: (a.titre.match(/\s[-–]\s([^-–]+)$/) || [])[1] || 'Presse', titre: a.titre.replace(/\s[-–]\s[^-–]+$/, ''), url: a.lien }))].filter((x, i, t) => x.url && t.findIndex(y => y.url === x.url) === i) };
-}
 
 const STYLE = `Tu es l'assistant de Radar Futur, un média high-tech francophone. Réponds toujours en français, clairement, sans exagération.
 N'invente aucun fait, chiffre ou caractéristique : utilise seulement les informations fournies. Si une information manque, dis-le.`;
@@ -156,6 +120,29 @@ function similaires(index, f) {
   const prix = typeof f.specs?.prix === 'number' ? f.specs.prix : null;
   return index.filter(p => p.categorie === f.categorie && p.id !== f.id && p.note !== null)
     .map(p => [(p.gamme === f.gamme ? 0 : 1) + (prix && p.prix ? Math.abs(Math.log(p.prix / prix)) : 0.8), p]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
+}
+
+// Quand l'article ne donne pas la réponse, l'IA cherche sur Internet (Tavily, sinon Wikipédia) puis complète, sources à l'appui.
+const MANQUE = /ne (le )?pr[ée]cise pas|pas pr[ée]cis[ée]|non pr[ée]cis[ée]|ne mentionne pas|n['’]indique pas|ne dit pas|aucune information|pas d['’]information|je ne sais pas|n['’]est pas (mentionn|indiqu|pr[ée]cis)|ne permet pas de (le )?(dire|savoir)|inconnu[es]? à ce jour/i;
+async function completerParLeWeb(env, { titre, question, brouillon, consigne }) {
+  if (!MANQUE.test(brouillon)) return null;
+  let requetes = [];
+  try {
+    const r = await demanderIA(env, [{ role: 'system', content: `On te donne une réponse qui contient des points sans réponse (« l'article ne précise pas… »). Écris 1 ou 2 requêtes de recherche web courtes (en français, ou en anglais si plus pertinent) pour trouver ces informations manquantes. Réponds en JSON : {"requetes":[""]}` },
+      { role: 'user', content: `Sujet : ${titre}\n${question ? 'Question : ' + question + '\n' : ''}Réponse incomplète :\n${coupe(brouillon, 2500)}` }], { json: true, max: 200 });
+    requetes = (Array.isArray(r.requetes) ? r.requetes : []).map(enTexte).filter(Boolean).slice(0, 2);
+  } catch { requetes = [titre]; }
+  if (!requetes.length) requetes = [titre];
+  let resultats = [];
+  for (const q of requetes) resultats.push(...await tavily(env.TAVILY_API_KEY, q, 5));
+  if (!resultats.length) { const w = await wikipedia(requetes[0]); if (w) resultats.push({ titre: w.titre, url: w.lien, contenu: coupe(w.texte, 1500) }); }
+  resultats = resultats.filter((x, i, t) => t.findIndex(y => y.url === x.url) === i).slice(0, 8);
+  if (!resultats.length) return null;
+  const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consigne}
+Ta première réponse laissait des points sans réponse. Voici des résultats de recherche sur Internet : réécris la réponse COMPLÈTE en comblant ces manques grâce à eux.
+Ne dis plus « l'article ne précise pas » quand les résultats donnent l'information ; indique alors la source entre parenthèses (nom du site). Si même Internet ne permet pas de répondre, dis-le en une phrase.` },
+    { role: 'user', content: `${question ? 'Question : ' + question + '\n\n' : ''}Première réponse :\n${coupe(brouillon, 2500)}\n\nRésultats web :\n${resultats.map((x, i) => `[${i + 1}] ${x.titre} (${(() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })()}) : ${coupe(x.contenu, 700)}`).join('\n')}` }], { max: 900 });
+  return { reponse: texte, sourcesWeb: resultats.map(x => ({ titre: x.titre, url: x.url, nom: (() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })() })) };
 }
 
 async function traiter(env, corps) {
@@ -184,6 +171,10 @@ Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"
     }
     if (!consignes[type]) throw new Error('Outil inconnu');
     const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consignes[type]}` }, { role: 'user', content: texteArticle(a) }], { max: type === 'expliquer' || type === 'tweet' ? 300 : 750 });
+    if (type !== 'tweet' && type !== 'anglais' && type !== 'resume') {
+      const web = await completerParLeWeb(env, { titre: a.titre || '', question: type === 'expliquer' ? corps.passage : '', brouillon: texte, consigne: consignes[type] }).catch(() => null);
+      if (web) return web;
+    }
     return { reponse: texte };
   }
   if (action === 'formulaire') {
@@ -268,7 +259,9 @@ ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site
   const texte = await demanderIA(env, [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }], { max: 700 });
   const ligne = texte.match(/ARTICLES:\s*(.*)$/m);
   const ids = ligne ? ligne[1].split(/[,\s]+/).filter(id => choisis.some(a => a.id === id)) : [];
-  return { reponse: texte.replace(/ARTICLES:.*$/m, '').trim(), articles: ids };
+  const brouillon = texte.replace(/ARTICLES:.*$/m, '').trim();
+  const web = await completerParLeWeb(env, { titre: choisis[0]?.titre || question, question, brouillon, consigne: 'Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus).' }).catch(() => null);
+  return web ? { ...web, articles: ids } : { reponse: brouillon, articles: ids };
 }
 
 export default {

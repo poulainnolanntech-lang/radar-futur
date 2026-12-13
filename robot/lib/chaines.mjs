@@ -13,8 +13,15 @@ const VIDES = new Set('les des une un le la de du et en pour avec sur dans par e
 export const motsCles = s => [...new Set(norm(s).replace(/[^a-z0-9+ ]+/g, ' ').split(/\s+/).filter(m => m.length > 2 && !VIDES.has(m) || /\d/.test(m) && m.length > 1))];
 const lireJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
 
+// YouTube refuse parfois les machines de GitHub : on passe alors par le lecteur public Jina (gratuit)
 async function lire(url) {
-  try { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(12000) }); return r.ok ? await r.text() : null; } catch { return null; }
+  for (const u of [url, `https://r.jina.ai/${url}`]) {
+    try {
+      const r = await fetch(u, { headers: { ...UA, ...(u.startsWith('https://r.jina.ai/') ? { 'X-Return-Format': 'html' } : {}) }, signal: AbortSignal.timeout(15000) });
+      if (r.ok) { const t = await r.text(); if (t && t.length > 200) return t; }
+    } catch { /* essai suivant */ }
+  }
+  return null;
 }
 
 // Identifiant UC... d'une chaine a partir de son @handle (page publique de la chaine), garde en memoire
@@ -69,7 +76,8 @@ export async function majVideos({ racine, dossierDonnees, etat, journal, tempsRe
   // on garde 90 jours, 2 000 videos au plus
   base = base.filter(v => Date.now() - Date.parse(v.date || 0) < 90 * 864e5).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 2000);
   await writeFile(fichier, JSON.stringify(base) + '\n');
-  if (nouvelles) journal.push(`Vidéos : ${nouvelles} nouvelle(s) vidéo(s) de chaînes tech françaises (${base.length} en base)`);
+  const lues = ordre.filter(c => memo[c.cle]?.lu && !memo[c.cle]?.erreurs && (memo[c.cle]?.id || c.id)).length;
+  journal.push(`Vidéos : ${lues}/${ordre.length} chaîne(s) lue(s), ${nouvelles} nouvelle(s) vidéo(s), ${base.length} en base`);
   return base;
 }
 

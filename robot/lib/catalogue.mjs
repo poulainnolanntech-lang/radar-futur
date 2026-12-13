@@ -61,7 +61,7 @@ export async function majCatalogue({ racine, dossierDonnees, etat, reglages, jou
       const titres = [...await presse(`meilleur ${c.singulier} 2026`), ...await presse(`test ${c.singulier}`)].map(t => t.titre).filter((t, i, l) => l.indexOf(t) === i).slice(0, 30);
       if (titres.length) {
         const r = await appelerEtage(reglages, 'outil', `On te donne des titres d'articles de la presse française sur les ${c.nom.toLowerCase()}.
-Extrais les modèles PRÉCIS de produits cités (nom commercial complet avec la marque, ex. « Samsung Galaxy S26 Ultra »), uniquement de la catégorie ${c.nom}, sortis depuis 2024.
+Extrais les modèles PRÉCIS de produits cités (nom commercial complet avec la marque, ex. « Samsung Galaxy S26 Ultra »), uniquement de la catégorie ${c.nom}, sortis depuis 2024 et DÉJÀ commercialisés en France (pas de rumeur ni de modèle seulement annoncé ou attendu).
 Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en JSON : {"produits":["..."]}`, titres.join('\n'), 600);
         let n = 0;
         for (const nom of (Array.isArray(r?.produits) ? r.produits : []).slice(0, 12)) if (ajouter(String(nom), c.id, 'presse')) n++;
@@ -83,7 +83,11 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
       x = { nom: vieilles[0].f.nom, cat: vieilles[0].cat, origine: 'rafraichissement' };
     }
     try {
-      const fiche = await ficheComplete(x.nom, x.cat, demander, { tavilyCle: E.tavily < R.tavilyParJour ? process.env.TAVILY_API_KEY : '' });
+      // une fiche ne doit jamais bloquer le robot (le travail GitHub est coupe a 30 minutes)
+      const fiche = await Promise.race([
+        ficheComplete(x.nom, x.cat, demander, { tavilyCle: E.tavily < R.tavilyParJour ? process.env.TAVILY_API_KEY : '' }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('trop long (plus de 90 s), reessai plus tard')), 90000))
+      ]);
       if (fiche.tavily) E.tavily++;
       fiche.origine = x.origine;
       const liste = fiches[x.cat];

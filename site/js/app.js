@@ -88,7 +88,13 @@
 
   /* ======================= IA (Worker Cloudflare, Groq gratuit) ======================= */
   const assistantURL = (window.RADAR_CONFIG && window.RADAR_CONFIG.assistant) || '';
+  let appelsEnCours = 0;
   async function appelIA(action, donnees) {
+    appelsEnCours++; document.body.classList.add('ia-reflechit');
+    try { return await appelIABrut(action, donnees); }
+    finally { if (--appelsEnCours <= 0) { appelsEnCours = 0; document.body.classList.remove('ia-reflechit'); } }
+  }
+  async function appelIABrut(action, donnees) {
     if (!assistantURL) throw new Error('L’IA n’est pas branchée sur cette version du site.');
     let rep;
     try {
@@ -442,8 +448,9 @@
     }
     texte.classList.remove('vague', 'floute');
     $('.texte-original', texte).hidden = true;
-    texte.insertAdjacentHTML('beforeend', `<div class="resume-ia"><h3>${ORBE(20)}L’essentiel en bref</h3>${html}<button type="button" class="bouton" id="lire-tout">Lire l’article complet</button><p class="mention-ia">${esc(mention)}</p></div>`);
+    texte.insertAdjacentHTML('beforeend', `<div class="resume-ia"><h3>${ORBE(20)}L’essentiel en bref</h3><div class="corps-ia">${html}</div><button type="button" class="bouton" id="lire-tout">Lire l’article complet</button><p class="mention-ia">${esc(mention)}</p></div>`);
     texte.dataset.etat = 'resume';
+    revelerTexte($('.resume-ia .corps-ia', texte));
     $('#b-resumer')?.setAttribute('aria-pressed', 'true');
     $('#lire-tout').onclick = () => { $('.resume-ia', texte).remove(); $('.texte-original', texte).hidden = false; texte.dataset.etat = ''; $('#b-resumer')?.setAttribute('aria-pressed', 'false'); };
   }
@@ -457,11 +464,13 @@
       $$('.choix-ia').forEach(c => { c.hidden = c.dataset.groupe !== t.dataset.groupe; });
     });
     const lancer = async (type, extra = {}) => {
-      zone.innerHTML = `<div class="reponse-ia"><div class="attente"><span class="roue"></span>${attente[type] || 'L’IA réfléchit…'}</div></div>`;
+      zone.innerHTML = '<div class="reponse-ia"></div>';
+      const finR = reflexionIA($('.reponse-ia', zone), [attente[type] || 'L’IA réfléchit…', 'Lecture de l’article et de ses sources…', 'Recherche sur Internet de ce qui manque…', 'Mise en forme…']);
       try {
-        const r = await appelIA('outil', { type, article: articlePourIA(a), ...extra });
+        const r = await appelIA('outil', { type, article: articlePourIA(a), ...extra }).finally(finR);
         if (type === 'quiz') return afficherQuiz(r.quiz || []);
-        zone.innerHTML = `<div class="reponse-ia">${extra.passage ? `<p class="passage-cite">« ${esc(extra.passage)} »</p>` : ''}${texteIA(r.reponse)}</div>${type === 'tweet' ? '<button type="button" class="bouton" id="copier-ia">Copier le message</button>' : ''}<p class="mention-ia">Généré par IA à partir de l’article : vérifiez les points importants dans les sources.</p>`;
+        zone.innerHTML = `<div class="reponse-ia">${extra.passage ? `<p class="passage-cite">« ${esc(extra.passage)} »</p>` : ''}<div class="corps-ia">${texteIA(r.reponse)}</div>${sourcesWeb(r.sourcesWeb)}</div>${type === 'tweet' ? '<button type="button" class="bouton" id="copier-ia">Copier le message</button>' : ''}<p class="mention-ia">Généré par IA à partir de l’article : vérifiez les points importants dans les sources.</p>`;
+        revelerTexte($('.corps-ia', zone));
         $('#copier-ia')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(`${r.reponse.trim()} ${baseSite()}a/${a.id}.html`); toast('Message copié'); } catch { toast('Copie impossible'); } });
       } catch (err) { zone.innerHTML = `<div class="reponse-ia erreur">${esc(err.message)}</div>`; }
     };
@@ -1277,26 +1286,75 @@
     $('#assistant-messages').appendChild(d); $('#assistant-messages').scrollTop = 1e9; return d;
   }
   const liensArticles = liste => liste.length ? `<div class="liens">${liste.map(a => `<a href="${lienArticle(a)}">${esc(a.titre)}</a>`).join('')}</div>` : '';
+  // L'IA réfléchit : texte lumineux qui raconte ce qu'elle fait, puis réponse qui apparaît mot par mot
+  function reflexionIA(zone, etapes) {
+    zone.innerHTML = `<div class="reflexion-ia"><span class="ri-aura" aria-hidden="true"></span><span class="ri-texte">${esc(etapes[0])}</span></div>`;
+    const t = $('.ri-texte', zone); let i = 0;
+    const m = setInterval(() => { i = Math.min(etapes.length - 1, i + 1); t.classList.add('change'); setTimeout(() => { t.textContent = etapes[i]; t.classList.remove('change'); }, 220); if (i === etapes.length - 1) clearInterval(m); }, 1500);
+    return () => clearInterval(m);
+  }
+  const sourcesWeb = l => Array.isArray(l) && l.length ? `<div class="sources-web"><span>Complété par une recherche sur Internet</span>${l.slice(0, 6).map(x => `<a href="${esc(lienSur(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.nom || 'source')}</a>`).join('')}</div>` : '';
+  function revelerTexte(el, { suivre = null } = {}) {
+    if (!el || mouvementReduit()) return;
+    const marcheur = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const noeuds = []; while (marcheur.nextNode()) noeuds.push(marcheur.currentNode);
+    let i = 0; const total = noeuds.reduce((n, x) => n + x.nodeValue.split(/\s+/).length, 0), pas = Math.max(9, Math.min(34, 2600 / Math.max(1, total)));
+    for (const n of noeuds) {
+      const frag = document.createDocumentFragment();
+      for (const morceau of n.nodeValue.split(/(\s+)/)) {
+        if (!morceau) continue;
+        if (/^\s+$/.test(morceau)) { frag.appendChild(document.createTextNode(morceau)); continue; }
+        const s = document.createElement('span'); s.className = 'mot-ia'; s.style.animationDelay = `${Math.round(i++ * pas)}ms`; s.textContent = morceau; frag.appendChild(s);
+      }
+      n.parentNode.replaceChild(frag, n);
+    }
+    el.classList.add('revelation-ia');
+    // le texte reste visible pendant qu'il s'écrit
+    if (suivre) { const fin = performance.now() + i * pas + 600; const boucle = () => { suivre.scrollTop = suivre.scrollHeight; if (performance.now() < fin) requestAnimationFrame(boucle); }; requestAnimationFrame(boucle); }
+    setTimeout(() => el.classList.add('revelee'), i * pas + 900);
+  }
+
   async function demander(q) {
     bulle('moi', esc(q));
-    const attente = bulle('ia', '<span class="points"><span></span><span></span><span></span></span>');
+    const attente = bulle('ia', '');
+    const finReflexion = reflexionIA(attente, ['Recherche dans les articles du site…', 'Lecture des sources…', 'Vérification sur Internet si besoin…', 'Rédaction de la réponse…']);
     document.body.classList.add('ia-reflechit');
     const trouves = rechercheLocale(q);
     const versLabo = /\b(compar\w*|vs|versus|note[rz]?|test\w*|lequel|laquelle|meilleur\w*|acheter|choisir)\b/i.test(q) ? `<p style="margin-top:8px"><a href="#/labo/${/compar|\bvs\b|versus|lequel|laquelle|choisir/i.test(q) ? 'comparer' : 'noter'}/">Pour noter ou comparer des produits précis, ouvrez le Labo IA</a></p>` : '';
     try {
       const json = await appelIA('question', { question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) });
       const lies = (json.articles || []).map(id => etat.articles.find(a => a.id === id)).filter(Boolean);
-      attente.innerHTML = texteIA(json.reponse) + liensArticles(lies.length ? lies : trouves.slice(0, 3)) + versLabo;
+      finReflexion();
+      attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + liensArticles(lies.length ? lies : trouves.slice(0, 3)) + versLabo;
+      revelerTexte($('.corps-ia', attente), { suivre: $('#assistant-messages') });
       historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
     } catch (e) {
+      finReflexion();
       attente.innerHTML = (trouves.length ? `<p>${esc(e.message)} Voici les articles du site qui en parlent :</p>` : `<p>${esc(e.message)}</p><p>Je n’ai pas trouvé d’article sur ce sujet. Essayez un autre mot.</p>`) + liensArticles(trouves) + versLabo;
     } finally { document.body.classList.remove('ia-reflechit'); $('#assistant-messages').scrollTop = 1e9; }
   }
+  let orbes = [];
   function basculerAssistant(vis) {
     const p = $('#assistant'), o = $('#assistant-ouvrir'); if (!p) return;
+    // l'assistant jaillit de l'orbe : point de départ de l'animation = centre de l'orbe
+    const r = o.getBoundingClientRect(), pr = p.hidden ? null : p.getBoundingClientRect();
+    p.style.setProperty('--ox', `${r.left + r.width / 2}px`); p.style.setProperty('--oy', `${r.top + r.height / 2}px`);
+    if (!vis && !p.hidden && !mouvementReduit()) {
+      p.classList.add('se-ferme'); o.setAttribute('aria-expanded', 'false');
+      setTimeout(() => { p.hidden = true; p.classList.remove('se-ferme'); }, 320);
+      orbes.forEach(x => x.eveil(false)); return;
+    }
     p.hidden = !vis; o.setAttribute('aria-expanded', String(vis));
+    document.body.classList.toggle('assistant-ouvert', vis);
+    if (vis) { const pr2 = p.getBoundingClientRect(); p.style.setProperty('--ax', `${pr2.left}px`); p.style.setProperty('--ay', `${pr2.top}px`); }
     if (vis) {
-      if (!mouvementReduit()) { const v = document.createElement('div'); v.className = 'vague-ia'; v.setAttribute('aria-hidden', 'true'); document.body.appendChild(v); setTimeout(() => v.remove(), 1100); }
+      orbes.forEach(x => x.pression());
+      if (!mouvementReduit()) {
+        const onde = document.createElement('div'); onde.className = 'onde-orbe'; onde.setAttribute('aria-hidden', 'true');
+        onde.style.left = `${r.left + r.width / 2}px`; onde.style.top = `${r.top + r.height / 2}px`;
+        document.body.appendChild(onde); setTimeout(() => onde.remove(), 1100);
+        const v = document.createElement('div'); v.className = 'vague-ia'; v.setAttribute('aria-hidden', 'true'); document.body.appendChild(v); setTimeout(() => v.remove(), 1100);
+      }
       if (matchMedia('(min-width: 861px)').matches) $('#assistant-question').focus();
     }
   }
@@ -1305,7 +1363,7 @@
       <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant">
         <img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="128" height="128"><img class="orbe-img orbe-img-2" src="images-site/orbe-ia-2.webp" alt="" width="128" height="128"><span class="etiquette-orbe">Une question sur l’actu ?</span></button>
       <section class="assistant" id="assistant" hidden aria-label="Assistant Radar Futur">
-        <div class="assistant-tete"><img src="images-site/orbe-ia.webp" alt="" width="34" height="34"><div><strong>Assistant</strong><small>Retrouve et explique les articles du site</small></div>
+        <div class="assistant-tete"><span class="orbe-tete"><img src="images-site/orbe-ia.webp" alt="" width="34" height="34"></span><div><strong>Assistant</strong><small>Retrouve et explique les articles du site</small></div>
           <button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
           <div class="bulle ia"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
@@ -1315,7 +1373,22 @@
           <textarea id="assistant-question" placeholder="Votre question…" maxlength="500" rows="1" enterkeyhint="send"></textarea>
           <button class="bouton plein" type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       </section>`);
-    $('#assistant-ouvrir').onclick = () => basculerAssistant($('#assistant').hidden);
+    // Orbe vivante (WebGL) : sur le bouton et dans l'en-tête de l'assistant
+    const bouton = $('#assistant-ouvrir');
+    const grande = window.RFOrbe?.monter(bouton), petite = window.RFOrbe?.monter($('.assistant-tete .orbe-tete'));
+    orbes = [grande, petite].filter(Boolean);
+    if (grande) {
+      bouton.addEventListener('pointerenter', () => grande.eveil(true));
+      bouton.addEventListener('pointerleave', () => grande.eveil(!$('#assistant').hidden));
+      bouton.addEventListener('pointerdown', () => grande.pression());
+      addEventListener('pointermove', e => {
+        const r = bouton.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        grande.pointeur((e.clientX - cx) / 420, -(e.clientY - cy) / 420);
+      }, { passive: true });
+      // l'IA réfléchit (n'importe où sur le site) : l'orbe tourbillonne
+      new MutationObserver(() => orbes.forEach(x => x.reflexion(document.body.classList.contains('ia-reflechit')))).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+    bouton.onclick = () => basculerAssistant($('#assistant').hidden);
     $('#assistant-fermer').onclick = () => basculerAssistant(false);
     $('#assistant-messages').addEventListener('click', e => {
       const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent);
@@ -1623,6 +1696,43 @@
       const r = c.getBoundingClientRect(); c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
     }, { passive: true });
   }
+  // Cartes qui s'inclinent légèrement vers le pointeur
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !mouvementReduit()) {
+    let carteActive = null;
+    document.addEventListener('pointermove', e => {
+      const c = e.target.closest?.('.carte-produit, .tuile-cat, .carte-test, .carte-comp, .ac-meilleur, .carte-video');
+      if (carteActive && carteActive !== c) { carteActive.style.removeProperty('--rx'); carteActive.style.removeProperty('--ry'); carteActive.style.removeProperty('--ty'); }
+      carteActive = c; if (!c) return;
+      c.classList.add('incline');
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`); c.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`); c.style.setProperty('--ty', '-3px');
+    }, { passive: true });
+  }
+  // Apparitions au défilement, notes qui se remplissent, chiffres qui défilent
+  const revelation = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches ? new IntersectionObserver(entrees => {
+    for (const e of entrees) {
+      if (!e.isIntersecting) continue;
+      const el = e.target; revelation.unobserve(el);
+      el.classList.add('vu');
+      el.querySelectorAll('.a-remplir').forEach((n, i) => setTimeout(() => n.classList.remove('a-remplir'), 80 + i * 60));
+      el.querySelectorAll('[data-compte]').forEach(b => {
+        const fin = +b.dataset.compte, t0 = performance.now();
+        const pas = t => { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); };
+        requestAnimationFrame(pas);
+      });
+    }
+  }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  if (revelation) document.documentElement.classList.add('js-revele');
+  function preparerRevelations() {
+    if (!revelation) return;
+    $$('main .section, main .point-jour, main .une-secondaires, main .labo-bandeau, main .pp-bloc, main .famille, main .liste-produits, main .accueil-comparateur, main .tableau-defilant, main .verdict-ia, main .encadres, main .outils-ia, main .galerie')
+      .forEach(el => { if (el.classList.contains('revele')) return; el.classList.add('revele'); revelation.observe(el); });
+    $$('main .note, main .barre-note').forEach(n => { if (!n.dataset.anime) { n.dataset.anime = '1'; n.classList.add('a-remplir'); } });
+    $$('main .point-jour b').forEach(b => { if (!b.dataset.compte && /^\d+$/.test(b.textContent)) { b.dataset.compte = b.textContent; b.textContent = '0'; } });
+  }
+  // le contenu des pages arrive parfois en deux temps (comparateur, vidéos) : on observe main
+  new MutationObserver(() => { clearTimeout(preparerRevelations.m); preparerRevelations.m = setTimeout(preparerRevelations, 30); }).observe(main, { childList: true, subtree: true });
+
   // Barre de progression de lecture (articles et fiches)
   const progression = document.createElement('div'); progression.className = 'progression-lecture'; progression.hidden = true; document.body.appendChild(progression);
   addEventListener('scroll', () => {

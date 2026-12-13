@@ -34,7 +34,7 @@ const FICHIER_ETAT = resolve(option('--etat', join(RACINE, 'data/etat.json')));
 const SANS_IA = args.includes('--sans-ia');
 const MAINTENANT = option('--maintenant') ? new Date(option('--maintenant')).getTime() : Date.now();
 const DEBUT = Date.now();
-const LIMITE_TOTALE = DEBUT + 22 * 60000;   // le travail GitHub est coupe a 30 min : au-dela de 22 min, on saute les etapes lentes et on enregistre
+const LIMITE_TOTALE = DEBUT + 19 * 60000;   // le travail GitHub est coupe a 30 min : au-dela de 19 min, on saute les etapes lentes et on enregistre
 const tempsRestant = () => Date.now() < LIMITE_TOTALE;
 
 async function lireJSON(f, defaut) {
@@ -545,11 +545,11 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
   }
 
   // 7 sexies. Catalogue des produits (comparateur et Labo IA) : fiches techniques et notes, quelques-unes par passage.
-  // Il dispose de 3 minutes de plus que les autres etapes, pour avancer meme quand l'actualite est chargee.
+  // Il dispose d'une minute de plus que les autres etapes ; chaque fiche est limitee a 90 secondes.
   if (avecIA) {
     try {
       const produitsArticles = aIllustrer.filter(({ article }) => publies.includes(article)).flatMap(({ r }) => Array.isArray(r.produits) ? r.produits.filter(p => p && p.nom) : []);
-      const c = await majCatalogue({ racine: RACINE, dossierDonnees: DOSSIER, etat, reglages, journal, produitsArticles, tempsRestant: () => Date.now() < LIMITE_TOTALE + 3 * 60000 });
+      const c = await majCatalogue({ racine: RACINE, dossierDonnees: DOSSIER, etat, reglages, journal, produitsArticles, tempsRestant: () => Date.now() < LIMITE_TOTALE + 60000 });
       journal.push(`Catalogue : ${c.fiches} fiches, ${c.faites} traitée(s) ce passage, ${c.enFile} en file`);
     } catch (e) { journal.push(`Catalogue : ${e.message}`); }
   }
