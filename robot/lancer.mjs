@@ -55,20 +55,28 @@ async function ecrirePagesPartage(dossierSite, elements, memo = {}) {
   const dossier = join(dossierSite, 'a');
   await mkdir(dossier, { recursive: true });
   const maintenant = new Date(MAINTENANT).toISOString();
-  for (const { fichier, route, titre, description, image } of elements) {
+  for (const { fichier, route, titre, description, image, corps = [], date = '', sources = [], rubrique = '' } of elements) {
     memo[fichier] = maintenant;
     const img = image ? (/^https:\/\//.test(image) ? image : SITE_URL + image.replace(/^\.?\//, '')) : `${SITE_URL}images-site/partage.jpg`;
     const cible = `${SITE_URL}#/${route}`, adresse = `${SITE_URL}a/${fichier}`;
+    // Vraie page lisible (et indexable par Google) : titre, chapeau, texte complet, sources, puis lien vers le site complet
+    const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: String(titre).slice(0, 110), description, image: [img], inLanguage: 'fr', ...(date && { datePublished: date }),
+      publisher: { '@type': 'Organization', name: 'Radar Futur', logo: { '@type': 'ImageObject', url: `${SITE_URL}icones/icone-512.png` } }, mainEntityOfPage: adresse };
     const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${echapper(titre)} — Radar Futur</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${echapper(description)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Radar Futur"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${echapper(titre)}"><meta property="og:description" content="${echapper(description)}">
 <meta property="og:url" content="${adresse}"><meta property="og:image" content="${echapper(img)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${echapper(titre)}"><meta name="twitter:description" content="${echapper(description)}"><meta name="twitter:image" content="${echapper(img)}">
-<link rel="canonical" href="${adresse}"><link rel="icon" href="${SITE_URL}icones/favicon-64.png"><meta name="theme-color" content="#16181b">
-<script>location.replace(${JSON.stringify(cible)})</script>
-<style>body{margin:0;font:17px/1.6 system-ui,sans-serif;background:#16181b;color:#eceef0;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:620px}h1{font-size:1.6rem;line-height:1.2}p{color:#a1a8b0}a{color:#ff9152;font-weight:700}</style>
-</head><body><main><h1>${echapper(titre)}</h1><p>${echapper(description)}</p><p><a href="${cible}">Lire sur Radar Futur</a></p></main></body></html>\n`;
+<link rel="canonical" href="${adresse}"><link rel="icon" href="${SITE_URL}icones/favicon-64.png"><link rel="apple-touch-icon" href="${SITE_URL}icones/apple-touch-icon.png"><meta name="theme-color" content="#0b1020">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<style>body{margin:0;font:18px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b1020;color:#eceef0}header{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto;padding:18px 22px}header img{width:40px;height:40px;border-radius:12px}header a{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}main{max-width:760px;margin:0 auto;padding:6px 22px 60px}h1{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.15;margin:.3em 0}.rub{color:#ff7aa0;font-weight:700;font-size:.9rem}.chapo{font-size:1.15rem;color:#c9ced4}figure{margin:22px 0}figure img{width:100%;border-radius:16px}p{color:#d5d9de}.bouton{display:inline-block;margin:26px 0;padding:14px 22px;border-radius:999px;background:linear-gradient(110deg,#ff6a2b,#ff3d7f 50%,#13b5a6);color:#fff;font-weight:800;text-decoration:none}.sources{font-size:.9rem;color:#a1a8b0}.sources a{color:#9fe5dc}footer{max-width:760px;margin:0 auto;padding:0 22px 40px;color:#7d858e;font-size:.85rem}</style>
+</head><body><header><img src="${SITE_URL}images-site/logo-site.webp" alt=""><a href="${SITE_URL}">Radar Futur</a></header>
+<main><article>${rubrique ? `<div class="rub">${echapper(rubrique)}</div>` : ''}<h1>${echapper(titre)}</h1>${date ? `<p class="sources">Publié le ${new Date(date).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</p>` : ''}<p class="chapo">${echapper(description)}</p>
+${image ? `<figure><img src="${echapper(img)}" alt=""></figure>` : ''}${corps.map(p => `<p>${echapper(p)}</p>`).join('')}
+<a class="bouton" href="${cible}">Ouvrir dans Radar Futur : écouter, résumer, poser une question à l’IA</a>
+${sources.length ? `<p class="sources">Sources : ${sources.slice(0, 8).map(x => `<a href="${echapper(x.url)}" rel="nofollow noopener">${echapper(x.nom || x.titre || 'source')}</a>`).join(', ')}</p>` : ''}</article></main>
+<footer>Radar Futur — l’actualité high-tech expliquée en français par l’IA, à partir des meilleurs médias.</footer></body></html>\n`;
     let avant = ''; try { avant = await readFile(join(dossier, fichier), 'utf8'); } catch { /* nouvelle page */ }
     if (avant !== html) await writeFile(join(dossier, fichier), html);
   }
@@ -79,6 +87,14 @@ async function ecrirePagesPartage(dossierSite, elements, memo = {}) {
     if (Date.parse(memo[f]) < limite) { await unlink(join(dossier, f)).catch(() => {}); delete memo[f]; }
   }
   return memo;
+}
+
+// Plan du site pour Google : accueil + toutes les pages d'articles, de tests et de comparatifs encore en ligne
+async function ecrireSitemap(dossierSite, memo) {
+  const urls = [`<url><loc>${SITE_URL}</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>`,
+    ...Object.entries(memo).sort((a, b) => b[1].localeCompare(a[1])).slice(0, 4000).map(([f, d]) => `<url><loc>${SITE_URL}a/${f}</loc><lastmod>${d.slice(0, 10)}</lastmod></url>`),
+    `<url><loc>${SITE_URL}mentions-legales.html</loc><changefreq>monthly</changefreq><priority>0.2</priority></url>`];
+  await writeFile(join(dossierSite, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 }
 
 // Flux RSS des 40 derniers articles (pour les lecteurs de flux comme Feedly ou NetNewsWire)
@@ -581,11 +597,12 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
   await ecrireJSON(join(DOSSIER, 'rubriques.json'), rubriques.map(({ id, nom, court }) => ({ id, nom, court })));
   try {
     etat.pagesPartage = await ecrirePagesPartage(dirname(DOSSIER), [
-      ...garder.map(a => ({ fichier: `${a.id}.html`, route: `article/${encodeURIComponent(a.id)}`, titre: a.titre, description: a.chapo || a.resume, image: a.image?.url })),
+      ...garder.map(a => ({ fichier: `${a.id}.html`, route: `article/${encodeURIComponent(a.id)}`, titre: a.titre, description: a.chapo || a.resume, image: a.image?.url, corps: [a.chapo ? a.resume : '', ...(Array.isArray(a.corps) ? a.corps : [])].filter(Boolean), date: a.date, sources: (a.sources || []).filter(x => !x.verification), rubrique: (rubriques.find(r => r.id === a.rubrique) || {}).nom || '' })),
       ...tests.slice(-400).map(t => ({ fichier: `test-${t.id}.html`, route: `test/${encodeURIComponent(t.id)}`, titre: t.titre || `${t.produit} : test et note`, description: t.verdict || t.resume, image: t.image?.url })),
       ...comparatifs.slice(-300).map(c => ({ fichier: `comparatif-${c.id}.html`, route: `comparatif/${encodeURIComponent(c.id)}`, titre: c.titre, description: c.intro, image: c.image?.url }))
     ], etat.pagesPartage || {});
     await ecrireRSS(dirname(DOSSIER), garder);
+    await ecrireSitemap(dirname(DOSSIER), etat.pagesPartage);
   } catch (e) { journal.push(`Pages de partage : ${e.message}`); }
   await ecrireJSON(join(DOSSIER, 'meta.json'), {
     derniereMiseAJour: new Date(MAINTENANT).toISOString(),
