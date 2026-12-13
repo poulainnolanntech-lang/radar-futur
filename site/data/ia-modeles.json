@@ -1,0 +1,597 @@
+{
+ "maj": "2026-12-13T18:24:22.061Z",
+ "modeles": [
+  {
+   "cle": "gemini:gemini-4-hydrogen",
+   "fournisseur": "gemini",
+   "id": "gemini-4-hydrogen",
+   "note": 51,
+   "rpd": 20,
+   "tpm": 250000
+  },
+  {
+   "cle": "gemini:gemini-3.8-flash",
+   "fournisseur": "gemini",
+   "id": "gemini-3.8-flash",
+   "note": 31,
+   "rpd": 20,
+   "tpm": 250000
+  },
+  {
+   "cle": "gemini:gemini-3.7-flash",
+   "fournisseur": "gemini",
+   "id": "gemini-3.7-flash",
+   "note": 30,
+   "rpd": 20,
+   "tpm": 250000,
+   "estime": true
+  },
+  {
+   "cle": "gemini:gemini-3.6-flash",
+   "fournisseur": "gemini",
+   "id": "gemini-3.6-flash",
+   "note": 27,
+   "rpd": 20,
+   "tpm": 250000
+  },
+  {
+   "cle": "gemini:gemini-3-flash-preview",
+   "fournisseur": "gemini",
+   "id": "gemini-3-flash-preview",
+   "note": 25,
+   "rpd": 20,
+   "tpm": 250000,
+   "estime": true
+  },
+  {
+   "cle": "groq:qwen/qwen3.8-27b",
+   "fournisseur": "groq",
+   "id": "qwen/qwen3.8-27b",
+   "note": 24,
+   "rpd": 1000,
+   "tpd": 200000,
+   "tpm": 8000
+  },
+  {
+   "cle": "gemini:gemini-3.5-flash-lite",
+   "fournisseur": "gemini",
+   "id": "gemini-3.5-flash-lite",
+   "note": 22,
+   "rpd": 500,
+   "tpm": 250000
+  },
+  {
+   "cle": "gemini:gemini-3.1-flash-lite-preview",
+   "fournisseur": "gemini",
+   "id": "gemini-3.1-flash-lite-preview",
+   "note": 20,
+   "rpd": 500,
+   "tpm": 250000,
+   "estime": true
+  },
+  {
+   "cle": "gemini:gemma-4-31b-it",
+   "fournisseur": "gemini",
+   "id": "gemma-4-31b-it",
+   "note": 16,
+   "rpd": 14400,
+   "tpm": 16000
+  },
+  {
+   "cle": "groq:openai/gpt-oss-120b",
+   "fournisseur": "groq",
+   "id": "openai/gpt-oss-120b",
+   "note": 13,
+   "rpd": 1000,
+   "tpd": 200000,
+   "tpm": 8000
+  },
+  {
+   "cle": "gemini:gemini-3.1-flash-lite",
+   "fournisseur": "gemini",
+   "id": "gemini-3.1-flash-lite",
+   "note": 12,
+   "rpd": 500,
+   "tpm": 250000
+  },
+  {
+   "cle": "gemini:gemma-4-26b-a4b-it",
+   "fournisseur": "gemini",
+   "id": "gemma-4-26b-a4b-it",
+   "note": 11,
+   "rpd": 14400,
+   "tpm": 16000
+  },
+  {
+   "cle": "gemini:gemini-2.5-flash-lite",
+   "fournisseur": "gemini",
+   "id": "gemini-2.5-flash-lite",
+   "note": 9,
+   "rpd": 20,
+   "tpm": 250000
+  },
+  {
+   "cle": "groq:openai/gpt-oss-20b",
+   "fournisseur": "groq",
+   "id": "openai/gpt-oss-20b",
+   "note": 8,
+   "rpd": 1000,
+   "tpd": 200000,
+   "tpm": 8000
+  },
+  {
+   "cle": "groq:allam-2-7b",
+   "fournisseur": "groq",
+   "id": "allam-2-7b",
+   "note": 7,
+   "rpd": 1000,
+   "tpd": 200000,
+   "tpm": 8000,
+   "estime": true
+  }
+ ],
+ "organisation": {
+  "assistant": [
+   {
+    "cle": "gemini:gemini-4-hydrogen",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.8-flash",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.7-flash",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.6-flash",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3-flash-preview",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "groq:qwen/qwen3.8-27b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash-lite",
+    "garde": 0,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite-preview",
+    "garde": 0,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemma-4-31b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "groq:openai/gpt-oss-120b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite",
+    "garde": 0,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemma-4-26b-a4b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "gemini:gemini-2.5-flash-lite",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "groq:openai/gpt-oss-20b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "groq:allam-2-7b",
+    "garde": 0,
+    "rpd": 1000
+   }
+  ],
+  "premium": [
+   {
+    "cle": "gemini:gemini-3.8-flash",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.7-flash",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.6-flash",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3-flash-preview",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "groq:qwen/qwen3.8-27b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash-lite",
+    "garde": 0,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite-preview",
+    "garde": 0,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemma-4-31b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "groq:openai/gpt-oss-120b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite",
+    "garde": 0,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemma-4-26b-a4b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "groq:openai/gpt-oss-20b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "groq:allam-2-7b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-4-hydrogen",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-2.5-flash-lite",
+    "garde": 20,
+    "rpd": 20
+   }
+  ],
+  "fort": [
+   {
+    "cle": "groq:qwen/qwen3.8-27b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash-lite",
+    "garde": 0,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite-preview",
+    "garde": 0,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemma-4-31b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "groq:openai/gpt-oss-120b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite",
+    "garde": 0,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemma-4-26b-a4b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "groq:openai/gpt-oss-20b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "groq:allam-2-7b",
+    "garde": 0,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-4-hydrogen",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.8-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.7-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.6-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3-flash-preview",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-2.5-flash-lite",
+    "garde": 20,
+    "rpd": 20
+   }
+  ],
+  "moyen": [
+   {
+    "cle": "groq:qwen/qwen3.8-27b",
+    "garde": 300,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash-lite",
+    "garde": 150,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite-preview",
+    "garde": 150,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemma-4-31b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "groq:openai/gpt-oss-120b",
+    "garde": 300,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite",
+    "garde": 150,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemma-4-26b-a4b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "groq:openai/gpt-oss-20b",
+    "garde": 300,
+    "rpd": 1000
+   },
+   {
+    "cle": "groq:allam-2-7b",
+    "garde": 300,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-4-hydrogen",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.8-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.7-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.6-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3-flash-preview",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-2.5-flash-lite",
+    "garde": 20,
+    "rpd": 20
+   }
+  ],
+  "bref": [
+   {
+    "cle": "gemini:gemma-4-31b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "gemini:gemma-4-26b-a4b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "groq:qwen/qwen3.8-27b",
+    "garde": 400,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash-lite",
+    "garde": 200,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite-preview",
+    "garde": 200,
+    "rpd": 500
+   },
+   {
+    "cle": "groq:openai/gpt-oss-120b",
+    "garde": 400,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite",
+    "garde": 200,
+    "rpd": 500
+   },
+   {
+    "cle": "groq:openai/gpt-oss-20b",
+    "garde": 400,
+    "rpd": 1000
+   },
+   {
+    "cle": "groq:allam-2-7b",
+    "garde": 400,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-4-hydrogen",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.8-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.7-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.6-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3-flash-preview",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-2.5-flash-lite",
+    "garde": 20,
+    "rpd": 20
+   }
+  ],
+  "outil": [
+   {
+    "cle": "gemini:gemma-4-26b-a4b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "gemini:gemma-4-31b-it",
+    "garde": 0,
+    "rpd": 14400
+   },
+   {
+    "cle": "groq:qwen/qwen3.8-27b",
+    "garde": 500,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash-lite",
+    "garde": 250,
+    "rpd": 500
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite-preview",
+    "garde": 250,
+    "rpd": 500
+   },
+   {
+    "cle": "groq:openai/gpt-oss-120b",
+    "garde": 500,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.1-flash-lite",
+    "garde": 250,
+    "rpd": 500
+   },
+   {
+    "cle": "groq:openai/gpt-oss-20b",
+    "garde": 500,
+    "rpd": 1000
+   },
+   {
+    "cle": "groq:allam-2-7b",
+    "garde": 500,
+    "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-4-hydrogen",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.8-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.7-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.6-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3-flash-preview",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-2.5-flash-lite",
+    "garde": 20,
+    "rpd": 20
+   }
+  ]
+ }
+}
