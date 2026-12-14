@@ -1,5 +1,229 @@
 [
  {
+  "id": "6406a5d9f0",
+  "titre": "Discord Phoenix : la refonte en Rust divise la consommation mémoire par cinq",
+  "titreOriginal": "☕️ Discord Phoenix : la version native en Rust est en test chez les abonnés Nitro",
+  "chapo": "Discord teste sa nouvelle application native « Phoenix », réécrite en Rust, qui promet des performances radicalement améliorées par rapport à l'ancienne version basée sur Electron.",
+  "resume": "L'application Discord est en cours de réécriture complète en Rust sous le nom de code Phoenix, actuellement accessible aux abonnés Nitro. Cette version native réduit drastiquement la consommation de mémoire et accélère le démarrage du logiciel.",
+  "corps": [
+   "Discord déploie depuis le 10 décembre une nouvelle version de son client, baptisée Phoenix, pour Windows, macOS, Linux, Android et iOS. Contrairement à la version actuelle qui utilise le framework Electron (basé sur Chromium et Node.js), cette nouvelle itération est intégralement codée en Rust. Réservée pour l'instant aux abonnés Nitro, cette mise à jour est facultative et coexiste avec l'ancienne application. L'objectif principal est de résoudre les problèmes de lourdeur de l'application classique, qui consomme entre 600 Mo et 1 Go de mémoire, au point que Discord avait dû implémenter un redémarrage automatique si la consommation atteignait 4 Go sous Windows.",
+   "Selon les retours des utilisateurs testeurs, la différence est significative : le lancement est quasi instantané et la consommation de mémoire est divisée par cinq environ. Techniquement, Phoenix s'appuie sur GPUI pour le rendu de l'interface et sur AccessKit pour l'accessibilité système. GPUI est une bibliothèque encore jeune, n'ayant pas atteint sa version 1.0 stable, ce qui implique des risques de changements d'API. De nombreux bugs sont encore signalés sur les forums, et Discord n'a pas encore annoncé de date pour une disponibilité plus large ou une version stable, préférant attendre que le logiciel soit « prêt ».",
+   "Le passage à Rust, langage connu pour sa sécurité mémoire et ses performances élevées, marque un tournant dans l'architecture de Discord. Bien que le langage soit déjà utilisé pour certaines routines internes, c'est la première fois qu'il structure l'ensemble de l'application. Cette refonte vise à offrir une expérience plus fluide et plus légère, un enjeu majeur pour une plateforme de communication utilisée massivement par les gamers et les professionnels."
+  ],
+  "lexique": [
+   {
+    "terme": "Electron",
+    "definition": "Framework permettant de créer des applications de bureau en utilisant des technologies web (HTML, CSS, JavaScript), souvent au prix d'une consommation de ressources élevée."
+   },
+   {
+    "terme": "Rust",
+    "definition": "Langage de programmation système réputé pour sa sécurité mémoire, ses performances élevées et sa fiabilité, de plus en plus utilisé pour les applications critiques."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Pigeon_ex3_discord_bot.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Sparkfire298 — Public domain, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Pigeon_ex3_discord_bot.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'application utilise le langage Rust pour le cœur du code, GPUI pour le rendu graphique et AccessKit pour l'interface utilisateur, remplaçant l'architecture Electron/Chromium/Node.js.",
+   "applications": "Messagerie instantanée, voix et vidéo, communautés en ligne."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Discord",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T11:14:52.984Z",
+  "dateOriginale": "2026-12-14T11:08:06.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/brief-article/discord-phoenix-la-version-native-en-rust-est-en-test-chez-les-abonnes-nitro/",
+    "titre": "☕️ Discord Phoenix : la version native en Rust est en test chez les abonnés Nitro",
+    "date": "2026-12-14T11:08:06.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "11023897cc",
+  "titre": "Ariane 6 choisie pour lancer la constellation européenne IRIS²",
+  "titreOriginal": "L'Europe compte sur l'Europe : Ariane 6 devrait être le seul et unique lanceur de la constellation IRIS²",
+  "chapo": "L'Union européenne s'apprête à confier l'intégralité du déploiement de sa future constellation sécurisée IRIS² à Arianespace et son lanceur Ariane 6.",
+  "resume": "La Commission européenne prévoit d'utiliser exclusivement la fusée Ariane 6 pour lancer les 348 satellites de la constellation IRIS². Vingt-deux tirs sont programmés entre 2029 et 2032 pour garantir l'indépendance spatiale de l'Europe.",
+  "corps": [
+   "Le programme de la constellation IRIS² franchit une étape décisive pour son avenir opérationnel. Conçu pour permettre aux États européens de communiquer de manière totalement sécurisée en toutes circonstances, ce réseau comptera à terme 348 satellites. Pour acheminer ces engins en orbite, la Commission européenne a choisi de s'appuyer uniquement sur le lanceur européen Ariane 6, écartant ainsi toute mise en concurrence de prestataires.",
+   "Un accord préliminaire a été scellé début octobre 2026 entre Arianespace et les responsables du programme pour un total de 22 lancements. Le calendrier prévoit trois vagues distinctes s'étalant de 2029 à 2032. Une première phase placera 66 satellites en orbite basse, suivie par 18 engins en orbite moyenne, tandis que les 264 satellites restants viendront compléter le dispositif en orbite basse.",
+   "Ce contrat massif offre à Arianespace un second client d'envergure après Amazon et sécurise la charge de travail du lanceur pour plusieurs années. D'un point de vue stratégique, l'Europe affirme ainsi sa souveraineté technologique en maîtrisant l'ensemble de la chaîne, depuis le pas de tir en Guyane jusqu'aux liaisons sécurisées, sans dépendre d'acteurs extérieurs comme SpaceX."
+  ],
+  "lexique": [
+   {
+    "terme": "Orbite basse",
+    "definition": "Zone de l'espace située entre 160 et 2 000 kilomètres d'altitude, très utilisée pour les constellations de satellites de télécommunication."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2486857/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Des lanceurs Ariane 6 acheminent par vagues successives les satellites de la constellation IRIS² vers l'orbite basse et l'orbite moyenne de la Terre.",
+   "applications": "Sécurisation des communications institutionnelles, militaires et gouvernementales des États membres de l'Union européenne face aux crises et catastrophes."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Ariane 6",
+  "lieu": {
+   "nom": "Kourou, France",
+   "lat": 5.158,
+   "lon": -52.646
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "projet",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "spatial",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T11:14:52.984Z",
+  "dateOriginale": "2026-12-14T11:14:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
+    "titre": "L'Europe compte sur l'Europe : Ariane 6 devrait être le seul et unique lanceur de la constellation IRIS²",
+    "date": "2026-12-14T11:14:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Ariane_6_on_pad.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "ESA — CC BY-SA 3.0 igo, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Ariane_6_on_pad.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/0d278a1d2486857/1600x900/smart/ariane-6.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2403631/raw.webp?fit=smartCrop&width=720&height=300&hash=d2520b966b5b035d75e378e3830fb939ff8ecf1d",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2395021/raw.webp?fit=smartCrop&width=720&height=300&hash=112325f7f1abc1a4f1324ea2b9a7a538b9c9c734",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "9cdd362620",
+  "titre": "Microsoft prépare une mise à jour majeure de Windows pour 2027",
+  "titreOriginal": "Microsoft gomme Windows 11 27H2 de ses docs, mais confirme déjà sa grosse mise à jour de 2027",
+  "chapo": "Microsoft a discrètement modifié ses documentations techniques, remplaçant la mention explicite « Windows 11 27H2 » par une formule plus neutre, tout en confirmant l'arrivée d'une mise à jour majeure en 2027.",
+  "resume": "Microsoft a effacé la mention « Windows 11 27H2 » de ses documents destinés aux fabricants de PC pour la remplacer par « la prochaine mise à jour annuelle de Windows prévue pour 2027 ». Cette future version intégrera notamment une sécurité renforcée grâce à la cryptographie post-quantique.",
+  "corps": [
+   "Repéré par le site spécialisé Windows Latest, le changement est intervenu dans un guide consacré au démarrage sécurisé, ou Secure Boot. Microsoft a remplacé à trois reprises l'appellation « Windows 27H2 » par « la prochaine mise à jour annuelle de Windows prévue pour 2027 ». L'entreprise n'a fourni aucune explication officielle sur ce retrait, qui pourrait simplement viser à effacer le nom d'une version non encore officialisée, ou laisser la porte ouverte à une autre nomenclature.",
+   "Prévue pour octobre 2027, cette mise à jour devrait unifier les différentes branches du système d'exploitation. Surtout, elle marquera un tournant en matière de cybersécurité en adoptant la cryptographie post-quantique pour le Secure Boot, une technologie de signature conçue pour contrer les futurs ordinateurs quantiques. L'échéance de 2028 reste fixée pour que ce nouveau standard devienne obligatoire sur les nouveaux PC compatibles."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptographie post-quantique",
+    "definition": "Ensemble d'algorithmes cryptographiques conçus pour résister aux attaques menées par des ordinateurs quantiques."
+   }
+  ],
+  "videos": [
+   "YlXPLgjSONE"
+  ],
+  "image": {
+   "url": "https://img-19.commentcamarche.net/4hugvSXR52d-LAravNtgPiz0NMw=/1500x/smart/2ccff8d8e1614dedb39de47d4a6eb0ef/ccmcms-commentcamarche/39510124.png",
+   "credit": "Photo : Comment Ça Marche",
+   "lien": "https://www.commentcamarche.net/informatique/windows/39469-windows-27h2/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le Secure Boot vérifie que les composants logiciels chargés avant le système d'exploitation sont signés par un éditeur de confiance, une vérification qui s'appuiera sur des algorithmes de cryptographie post-quantique résistants aux calculateurs quantiques.",
+   "applications": "Sécurisation des ordinateurs personnels contre les cybermenaces avancées et anticipation des capacités de décryptage des futurs ordinateurs quantiques."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 11",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T11:14:52.984Z",
+  "dateOriginale": "2026-12-14T11:07:09.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/microsoft/3363791_microsoft-gomme-windows-11-27h2-de-ses-docs-mais-confirme-deja-sa-grosse-mise-a-jour-de-2027",
+    "titre": "Microsoft gomme Windows 11 27H2 de ses docs, mais confirme déjà sa grosse mise à jour de 2027",
+    "date": "2026-12-14T11:07:09.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/v1/images/2471290/raw",
+    "credit": "Photo : Télécharger",
+    "lien": "https://www.clubic.com/actualite-637984-microsoft-preparerait-une-grosse-mise-a-jour-de-windows-11-pour-2027-et-ca-n-est-toujours-pas-windows-12.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "480d672d4e",
   "titre": "OpenAI : GPT-6.2 Astra déçoit, les clients fuient et les revenus chutent",
   "titreOriginal": "OpenAI : derrière la course aux nouveaux modèles d'IA, une urgence commerciale que GPT-6.2 Astra a rendue visible",
@@ -234,7 +458,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "6eb21852ae",
@@ -289,7 +513,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "214e5f3609",
@@ -67726,216 +67950,6 @@
    "nom": "Detroit, USA",
    "lat": 42.331,
    "lon": -83.046
-  }
- },
- {
-  "id": "552c52ccde",
-  "titre": "Einride déploie un char de neige autonome électrique de niveau 4 en Suède",
-  "titreOriginal": "E-quipment highlight: Einride reveals Level 4 autonomous snow tank",
-  "chapo": "La suédoise Einride a présenté un véhicule chenillé autonome capable de livrer des colis dans les zones reculées et enneigées, démontrant la polyvalence de sa technologie de conduite autonome.",
-  "resume": "Einride a équipé le Hägglunds BV 206, un véhicule chenillé électrique articulé, de son système de conduite autonome de niveau 4. Cette démonstration pilote a permis de livrer des colis à Vindeln, en Suède, prouvant l'efficacité de la technologie dans des conditions hivernales extrêmes.",
-  "corps": [
-   "Spécialiste de l'autonomie pour poids lourds, Einride élargit son champ d'action avec le lancement d'un véhicule chenillé entièrement électrique et articulé, le Hägglunds BV 206. Conçu pour traverser des terrains impraticables comme la neige profonde, la boue et le sable, ce véhicule est équipé de la suite de capteurs Einride Driver. Cette intégration lui confère une capacité de conduite autonome de niveau 4, lui permettant de transporter des personnes et des marchandises sans conducteur humain, même dans les conditions les plus hostiles des hauts plateaux nordiques.",
-   "La démonstration a eu lieu dans la région de Vindeln, où le véhicule a effectué une livraison locale en déposant un casier à colis dans la place du village, accessible par code. Cette opération pilote vise à montrer que la technologie Einride est agnostique quant au type de véhicule, s'adaptant aussi bien aux semi-remorques électriques qu'aux plateformes chenillées. Le BV 206 est propulsé par une batterie d'environ 85 kWh, offrant une autonomie d'une journée de travail complète et résistant à des températures allant jusqu'à -40°C. Il atteint une vitesse de 35 km/h et peut être rechargé à 80 % en moins de 30 minutes via la norme de recharge rapide CCS DC, une infrastructure coordonnée avec le distributeur électrique suédois Vattenfall Eldistribution."
-  ],
-  "lexique": [
-   {
-    "terme": "Niveau 4 (L4)",
-    "definition": "Niveau de conduite autonome où le véhicule gère toutes les tâches de conduite dans un domaine d'application défini (comme une zone géographique ou un type de terrain spécifique) sans intervention humaine, bien que des limitations puissent exister."
-   },
-   {
-    "terme": "CCS DC",
-    "definition": "Combined Charging System en courant continu, une norme de recharge rapide pour véhicules électriques permettant de recharger la batterie en une fraction du temps nécessaire à une recharge domestique."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "images/552c52ccde.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": {
-   "fonctionnement": "Le véhicule utilise une suite de capteurs intégrée au système Einride Driver pour naviguer de manière autonome (niveau 4) sur des terrains difficiles. La propulsion est assurée par une batterie électrique de 85 kWh, compatible avec la recharge rapide CCS DC, permettant des opérations continues dans des environnements froids (jusqu'à -40°C).",
-   "applications": "Livraison de fournitures essentielles et de colis dans les zones peu peuplées et difficiles d'accès, notamment en hiver. Le projet offre également des retours d'expérience pour la préparation civile et militaire, ainsi que pour la maintenance des infrastructures critiques comme le réseau électrique."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "automobile",
-  "score": 46,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-06T23:15:35.698Z",
-  "dateOriginale": "2026-12-06T23:02:56.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Electrek",
-    "url": "https://electrek.co/2026/12/06/e-quipment-highlight-einride-reveals-level-4-autonomous-snow-tank/",
-    "titre": "E-quipment highlight: Einride reveals Level 4 autonomous snow tank",
-    "date": "2026-12-06T23:02:56.000Z",
-    "langue": "en"
-   }
-  ],
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Vindeln, Suède",
-   "lat": 64.86,
-   "lon": 19.23
-  }
- },
- {
-  "id": "80184e5b53",
-  "titre": "Mercedes C électrique : 1 200 km en 1 jour, coûts et avantages comparés à la thermique",
-  "titreOriginal": "J’ai roulé 1 200 km en 1 jour en Mercedes Classe C électrique : voici la durée, les coûts, et les avantages par rapport à une thermique",
-  "chapo": null,
-  "resume": "Un trajet de 1 200 km en une journée a été réalisé en Mercedes C électrique, démontrant la faisabilité des longs voyages en VE. Les coûts et bénéfices sont comparés aux véhicules thermiques.",
-  "corps": [
-   "L’article rapporte qu’un conducteur a parcouru 1 200 km en une seule journée avec une Mercedes C électrique, illustrant la capacité des véhicules électriques à réaliser de longs trajets. Bien que les données détaillées sur la durée, les coûts et les avantages par rapport à une voiture thermique ne soient pas entièrement précisées, l’expérience met en lumière la performance des VE sur de longues distances."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-06T21:11:32.622Z",
-  "dateOriginale": "2026-12-06T15:02:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/mercedes-benz/3343215_jai-roule-1-200-km-en-1-jour-en-mercedes-classe-c-electrique-voici-la-duree-les-couts-et-les-avantages-par-rapport-a-une-thermique",
-    "titre": "J’ai roulé 1 200 km en 1 jour en Mercedes Classe C électrique : voici la durée, les coûts, et les avantages par rapport à une thermique",
-    "date": "2026-12-06T15:02:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Stuttgart, Allemagne",
-   "lat": 48.776,
-   "lon": 9.183
-  }
- },
- {
-  "id": "e64ce90441",
-  "titre": "Intel avoue un bug matériel persistant sur quatre générations de processeurs Core",
-  "titreOriginal": "Intel reconnaît un bug matériel sur quatre générations de processeurs Core, et il ne sera jamais corrigé",
-  "chapo": "Un défaut lié à l'Hyper-Threading affecte les Core de 12e à 14e génération ainsi que certains Core Ultra. Intel confirme qu'aucune correction matérielle ne sera apportée.",
-  "resume": "Intel a documenté un erratum où un thread peut être retardé par l'autre sur les processeurs équipés de l'Hyper-Threading. Le fondeur indique que ce problème ne sera pas corrigé dans le silicium, se contentant d'une éventuelle atténation via le BIOS.",
-  "corps": [
-   "Intel a ajouté une nouvelle entrée dans ses spécifications techniques, révélant un défaut de fonctionnement interne sur plusieurs familles de processeurs. Ce bug, identifié par des codes tels que RPL081 ou ADL095, concerne les Core de 12e génération (Alder Lake), les 13e et 14e générations (Raptor Lake), ainsi que certains Core Ultra 200U. Le problème survient lorsque l'Hyper-Threading est activé : si un thread exécute des instructions à longue latence, il peut monopoliser le cœur physique et provoquer un retard sur le thread voisin, entraînant un comportement logiciel inattendu.",
-   "La nouvelle est décevante pour les utilisateurs, car Intel classe cet erratum comme « No Fix ». Cela signifie qu'aucune nouvelle révision du silicium ne corrigera ce défaut. Le fondeur suggère uniquement qu'une mise à jour du BIOS pourrait atténuer le phénomène, sans fournir de calendrier ni de détails techniques sur l'ampleur du problème. Contrairement aux failles de sécurité comme Spectre ou Meltdown, ce bug ne permet pas de voler des données et ne nécessite pas de désactiver la fonction, mais il rappelle les limites de l'architecture actuelle d'Intel, qui a d'ailleurs abandonné l'Hyper-Threading sur ses récents processeurs Lunar Lake et Arrow Lake."
-  ],
-  "lexique": [
-   {
-    "terme": "Hyper-Threading",
-    "definition": "Technologie qui permet à un cœur physique du processeur de traiter deux fils d'exécution (threads) simultanément en partageant ses unités de calcul."
-   },
-   {
-    "terme": "Erratum",
-    "definition": "Écart constaté entre le comportement réel d'une puce et ses spécifications théoriques, documenté par le fabricant."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2152252/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-643018-intel-reconnait-un-bug-lie-a-l-hyper-threading-sur-quatre-generations-de-core-et-ne-le-corrigera-pas.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'Hyper-Threading permet à un cœur physique de gérer deux threads logiques en parallèle. Le bug consiste en une asynchronisation où l'exécution d'instructions à longue latence sur un thread retarde l'autre, causant des comportements système imprévus.",
-   "applications": "Affecte les ordinateurs de bureau et portables équipés de processeurs Intel Core de 12e à 14e génération et certains Core Ultra. Impact potentiel sur la stabilité des logiciels système, sans risque de fuite de données."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-06T21:11:32.622Z",
-  "dateOriginale": "2026-12-06T15:45:00.000Z",
-  "majLe": "2026-12-07T09:40:42.281Z",
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/intel/3354591_intel-reconnait-un-bug-materiel-sur-quatre-generations-de-processeurs-core-et-il-ne-sera-jamais-corrige",
-    "titre": "Intel reconnaît un bug matériel sur quatre générations de processeurs Core, et il ne sera jamais corrigé",
-    "date": "2026-12-06T15:45:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-643018-intel-reconnait-un-bug-lie-a-l-hyper-threading-sur-quatre-generations-de-core-et-ne-le-corrigera-pas.html",
-    "titre": "Intel reconnaît un bug lié à l'Hyper-Threading sur quatre générations de Core, et ne le corrigera pas",
-    "date": "2026-12-07T09:38:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "themeOK": true,
-  "sourcesRedigees": 2,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.FeWzPAUglwTp79pI01-O8w&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : iPhonote",
-    "lien": "https://www.iphonote.com/actu/389041/intel-bug-hyper-threading-core",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.mNEsJTF2mqiP82z1tK36kw&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Frandroid via MSN",
-    "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/intel-reconna%C3%AEt-un-bug-mat%C3%A9riel-sur-quatre-g%C3%A9n%C3%A9rations-de-processeurs-core-et-il-ne-sera-jamais-corrig%C3%A9/ar-AA2iYVxt",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/0f4a10032152252/1920x1080/smart/intel-core-i9-14900k.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643018-intel-reconnait-un-bug-lie-a-l-hyper-threading-sur-quatre-generations-de-core-et-ne-le-corrigera-pas.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2485063/raw.webp?fit=smartCrop&width=720&height=300&hash=f94ba2f1cd9ecf09790d4a57fdef5d7e3e1e28b7",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643018-intel-reconnait-un-bug-lie-a-l-hyper-threading-sur-quatre-generations-de-core-et-ne-le-corrigera-pas.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2269694/raw.webp?fit=smartCrop&width=720&height=300&hash=8911a1c21815591fdaee927156dece6aba5f7419",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643018-intel-reconnait-un-bug-lie-a-l-hyper-threading-sur-quatre-generations-de-core-et-ne-le-corrigera-pas.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2443630/raw.webp?fit=smartCrop&width=720&height=300&hash=526726f8492f064adec89f039338d11097ff7583",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643018-intel-reconnait-un-bug-lie-a-l-hyper-threading-sur-quatre-generations-de-core-et-ne-le-corrigera-pas.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Santa Clara, USA",
-   "lat": 37.354,
-   "lon": -121.955
   }
  }
 ]
