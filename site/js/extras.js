@@ -214,20 +214,15 @@
   function choixIllu(type, jour) {
     const m = jour ? 'jour' : 'nuit', t = type === 'nuages-soleil' && !jour ? 'nuages' : type;
     const nom = ILLUS[`${t}-${m}`] ? `${t}-${m}` : ILLUS[t] ? t : ILLUS[`${t}-jour`] ? `${t}-jour` : '';
-    return nom ? { nom, url: `images-site/meteo/${encodeURIComponent(ILLUS[nom])}`, nuit: !jour && nom.endsWith('-jour') } : null;
+    return nom ? { nom, url: `images-site/meteo/${encodeURIComponent(ILLUS[nom])}`, nuit: !jour && !nom.endsWith('-nuit') && nom !== 'orage' } : null;
   }
   function illu(type, jour) {
     const c = choixIllu(type, jour);
     return c ? `<img class="xm-illu${c.nuit ? ' xm-nuit' : ''}" alt="" decoding="async" src="${c.url}" onload="this.classList.add('ok')" onerror="this.remove()">` : '';
   }
-  // intensité de la pluie ou de la neige selon le code météo (bruine légère → averse forte)
-  const intensite = code => [51, 56, 61, 71, 77, 80, 85].includes(code) ? 0.55 : [53, 63, 73, 81].includes(code) ? 0.85 : 1.15;
-  // scène vivante (WebGL) par-dessus l'illustration : nuages qui avancent, pluie, neige, éclairs, étoiles…
-  function animerCiel(zone, type, jour, code, ancre) {
-    const c = choixIllu(type, jour); if (!c || !window.RFMeteoScene || !zone) return null;
-    const scene = window.RFMeteoScene.monter(zone, { url: c.url, scene: c.nom === 'soleil-jour' && type === 'nuages-soleil' ? 'nuages-soleil-jour' : c.nom, nuit: c.nuit, ancre, intensite: intensite(code) });
-    if (scene) zone.closest('.x-meteo, .xm-ciel')?.classList.add('vivant');
-    return scene;
+  function animerCiel(zone, type, jour) {
+    const choix = choixIllu(type, jour);
+    return choix && zone && window.RFMeteoScene?.monter(zone, choix);
   }
   const pointsCardinaux = d => ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
   const heure = iso => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -277,7 +272,7 @@
         <span class="xm-txt">${txt}</span><small>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · voir les prévisions</small></button>`;
       const tuile = zone.querySelector('.x-meteo');
       tuile.onclick = () => grandeMeteo(pos, j, ville);
-      animerCiel(tuile, type, !!c.is_day, c.weather_code, [0.5, 0.6]);
+
     } catch { zone.innerHTML = '<p class="aide">Météo indisponible pour le moment.</p>'; }
   }
   // la grande fenêtre : fond animé selon le ciel et l'heure, prochaines heures, 7 jours, détails
@@ -304,13 +299,8 @@
         </div>
         <p class="xm-credit">Prévisions <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · lieu © OpenStreetMap</p>
       </div></div>`;
-    const precip = fond.querySelector('.xm-precip');
-    if (type === 'pluie' || type === 'orage' || type === 'neige') precip.innerHTML = Array.from({ length: 36 }, (_, k) => `<i style="left:${(k * 37) % 100}%;animation-delay:${(k * 0.13) % 1.5}s;animation-duration:${type === 'neige' ? 4 + (k % 4) : 0.7 + (k % 5) * 0.12}s"></i>`).join('');
     document.body.appendChild(fond); document.body.classList.add('x-sans-defilement');
-    const scene = animerCiel(fond.querySelector('.xm-decor'), type, !!c.is_day, c.weather_code, [0.5, 1]);
-    // en faisant défiler les prévisions, le ciel se floute et s'assombrit légèrement (comme sur les téléphones)
-    const contenu = fond.querySelector('.xm-contenu'), decor = fond.querySelector('.xm-decor');
-    contenu.addEventListener('scroll', () => { const k = Math.min(1, contenu.scrollTop / 320); decor.style.setProperty('--flou', `${(k * 14).toFixed(1)}px`); decor.style.setProperty('--sombre', (1 - k * 0.25).toFixed(3)); }, { passive: true });
+    const scene = animerCiel(fond.querySelector('.xm-decor'), type, !!c.is_day);
     const fermer = () => { setTimeout(() => scene?.arreter(), 320); fond.classList.add('xm-sort'); document.body.classList.remove('x-sans-defilement'); removeEventListener('keydown', cl); setTimeout(() => fond.remove(), 300); };
     const cl = e => { if (e.key === 'Escape') fermer(); };
     addEventListener('keydown', cl);

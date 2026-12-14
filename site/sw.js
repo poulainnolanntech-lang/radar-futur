@@ -2,7 +2,7 @@
 // Pages, styles et scripts : la version en mémoire tout de suite, mise à jour en arrière-plan.
 // Données (articles, tests...) : le réseau d'abord, la mémoire si pas de connexion.
 // V doit être la même que le « ?v= » des fichiers dans index.html : ainsi un ancien fichier ne se mélange jamais au nouveau.
-const V = '2026-12-14-r18';
+const V = '2026-12-14-r19';
 const VERSION = `rf-${V}`;
 const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/extras.js?v=${V}`, `js/meteo-scene.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-2.webp',
@@ -27,7 +27,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || req.destination === 'video' || req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) {
     // polices Google et images : mémoire d'abord

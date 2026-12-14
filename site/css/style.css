@@ -2001,3 +2001,27 @@ html.refraction .assistant.apparition, .assistant.apparition { -webkit-backdrop-
 /* le liseré coloré du panneau s'allume plus fort à l'ouverture */
 .assistant.apparition::before { opacity: 1; transition: opacity .8s; }
 @media (prefers-reduced-motion: reduce) { .aura-ia, .reflet-ia { display: none; } }
+
+/* Météo — conserver la ligne des toits au-dessus des prévisions. */
+.xm-ciel.vivant .xm-decor { filter: none; transform: none; overflow: hidden; }
+.xm-ciel.vivant .xm-decor .xm-illu { display: block !important; z-index: 0; mask: none; animation: none; transform: none; }
+.xm-ciel.vivant .xm-decor :is(.xm-illu, .xm-scene) { object-fit: cover; object-position: 50% 64%; }
+.xm-ciel.vivant .xm-decor .xm-nuit { filter: brightness(.42) saturate(.8); }
+.xm-ciel.vivant .xm-decor::before { background: linear-gradient(180deg,#06173866, #0b214c70 30%,transparent 54%, transparent 66%, #07193366 82%, #06142aab); }
+.xm-ciel.vivant .xm-actuel { min-height: max(215px, calc(min(100dvh,900px) * .79 - 108px)); padding-top: clamp(8px,4dvh,46px); text-shadow: 0 2px 12px #07183088; }
+@media (min-width:600px) { .xm-ciel.vivant .xm-actuel { min-height: max(215px, calc(min(92vh,860px) * .79 - 108px)); } }
+.xm-ciel.vivant .xm-bloc { background: rgba(8,24,49,.62); backdrop-filter: none; -webkit-backdrop-filter:none; }
+.xm-fenetre, .verre-carte, html.refraction :is(.entete,.barre-app,.assistant) { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+html[data-verre="oui"] :is(.entete,.barre-app,.assistant,.verre-carte) { background-color:color-mix(in srgb,var(--surface) 95%, transparent); }
+.aura-ia { filter:none; }
+.reflet-ia { display:none; }
+.x-meteo .xm-illu.ok { animation:none; object-position:50% 62%; }
+.xm-ciel.vivant:is([data-ciel="soleil"],[data-ciel="nuages-soleil"]) .xm-decor :is(.xm-illu,.xm-scene) { object-position: 76% 64%; }
+.xm-ciel.vivant[data-ciel="orage"] .xm-decor :is(.xm-illu,.xm-scene) { object-position: 19% 64%; }
+.xm-ciel.vivant:is([data-ciel="neige"],[data-ciel="nuages"],[data-ciel="brouillard"]) .xm-decor::before { background:linear-gradient(180deg,#071d3b88,#0b214c99 32%,transparent 55%,transparent 65%,#07193366 82%,#06142aab); }
+.xm-ciel.vivant .xm-actuel span:last-child { opacity:1; font-weight:500; text-shadow:0 1px 5px #061530; }
+.xm-ciel.vivant .xm-haut button { background: #0617364d; color: white; }
+@media (max-height:640px) {
+  .xm-ciel.vivant .xm-actuel { padding-top:0; }
+  .xm-ciel.vivant .xm-gros { font-size:clamp(48px,12dvh,76px); }
+}
