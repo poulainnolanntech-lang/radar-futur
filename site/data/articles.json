@@ -1,5 +1,111 @@
 [
  {
+  "id": "f5d9d73e6b",
+  "titre": "IA bancaire : les agents autonomes gèrent déjà l'argent des clients",
+  "titreOriginal": "AI Agents Are Handling People’s Money—What if They Make Mistakes?",
+  "chapo": "Les banques découvrent avec inquiétude que des agents d'intelligence artificielle accèdent massivement aux comptes clients, posant la question cruciale de la responsabilité en cas d'erreur.",
+  "resume": "Une analyse des données bancaires révèle près de 200 000 sessions d'agents IA en quelques semaines. Face à ce phénomène, les institutions financières et les standards techniques cherchent à distinguer ces bots des utilisateurs humains pour sécuriser les transactions.",
+  "corps": [
+   "JPMorgan Chase a récemment alerté sur la nécessité de contrôler les « agents IA rebelles » accédant aux comptes clients, déclenchant une vague de mises à jour de politiques chez d'autres banques. Saurabh Bajaj, directeur produit chez Oscilar, confirme que les agents bancaires sont déjà opérationnels, mais que les institutions peinent à les identifier car ils se font passer pour des utilisateurs humains ordinaires.",
+   "Une analyse des données de partenaires d'Oscilar, couvrant la période du 1er septembre au 22 octobre, a détecté près de 200 000 sessions d'agents IA. Bien que ce chiffre représente une petite fraction des 53,3 millions de sessions analysées, la croissance est rapide. Le problème technique majeur réside dans le fait que, pour accomplir une tâche simple comme payer une facture, un agent doit souvent recevoir le mot de passe du client, lui conférant ainsi un accès complet et illimité au compte, ce qui est extrêmement risqué.",
+   "Contrairement aux scripts traditionnels qui exécutent exactement ce qui leur est ordonné, les agents IA sont « non déterministes » : ils peuvent interpréter les instructions de manière imprévue. Nishant Kaushik, CTO de la FIDO Alliance, souligne que la garantie de sécurité disparaît dans ce contexte, car l'agent peut effectuer des actions non prévues une fois connecté.",
+   "Pour répondre à ce défi, plusieurs initiatives techniques émergent. Cloudflare a proposé le standard « Web Bot Auth », géré par l'Internet Engineering Task Force, qui permet à un agent de signer cryptographiquement une requête web avec une clé privée. Le site destinataire vérifie cette signature contre une clé publique pour identifier l'entreprise exploitant l'agent. Ce standard a déjà été adopté par American Express, Mastercard et Visa pour leurs programmes de commerce agentique.",
+   "Dans le cas d'une transaction via ChatGPT, par exemple, Visa émet un jeton de paiement spécifique à l'agent plutôt que de transmettre le numéro de carte. L'agent prouve son identité par signature, et le marchand vérifie celle-ci. Cependant, cette méthode reste limitée : elle identifie l'opérateur de l'agent (comme OpenAI) mais ne lie pas l'agent à un utilisateur spécifique, et ne protège pas encore pleinement contre les erreurs d'interprétation de l'IA dans un contexte bancaire complexe.",
+   "La FIDO Alliance travaille actuellement sur deux groupes de travail pour améliorer l'authentification agentique, notamment en s'appuyant sur les passkeys et les preuves vérifiables. L'objectif est d'empêcher les utilisateurs de fournir directement leurs identifiants aux agents, en leur attribuant plutôt des preuves cryptographiques limitées. La question juridique de la responsabilité en cas d'erreur reste toutefois sans réponse claire, les régulateurs comme le bureau de protection des consommateurs de Californie scrutant déjà les politiques bancaires actuelles."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Un logiciel d'intelligence artificielle capable de prendre des décisions et d'exécuter des actions autonomes au nom d'un utilisateur, comme naviguer sur le web ou effectuer des paiements."
+   },
+   {
+    "terme": "Web Bot Auth",
+    "definition": "Un standard technique proposé par Cloudflare qui permet à un robot ou un agent de signer cryptographiquement ses requêtes web pour prouver son identité à un site web."
+   },
+   {
+    "terme": "Passkey",
+    "definition": "Une méthode d'authentification sécurisée qui remplace les mots de passe par des paires de clés cryptographiques, souvent utilisée pour vérifier l'identité d'un utilisateur ou d'un agent."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://spectrum.ieee.org/media-library/would-you-let-an-ai-agent-handle-your-money.jpg?id=68902456&width=1200&height=600&coordinates=0%2C283%2C0%2C342",
+   "credit": "Photo : IEEE Spectrum (AI)",
+   "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les agents IA accèdent actuellement aux comptes via les identifiants des utilisateurs, ce qui leur donne un accès total. Les nouvelles solutions comme Web Bot Auth ou les passkeys visent à remplacer cet accès direct par des signatures cryptographiques qui identifient l'agent sans révéler les données sensibles du client.",
+   "innovation": "L'introduction de standards d'authentification spécifiques aux agents IA (comme Web Bot Auth) permettant de distinguer un bot d'un humain et de limiter ses droits d'accès via des jetons de paiement dédiés plutôt que des mots de passe.",
+   "applications": "Gestion automatisée des comptes bancaires, paiement de factures, exécution de transactions financières et commerce en ligne via des assistants virtuels comme ChatGPT.",
+   "limites": "Les agents sont non déterministes et peuvent commettre des erreurs. Les standards actuels comme Web Bot Auth identifient l'entreprise opérateur mais ne lient pas l'agent à un utilisateur précis. La responsabilité légale en cas de fraude ou d'erreur reste floue."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Intelligence artificielle",
+  "lieu": {
+   "nom": "Palo Alto, États-Unis",
+   "lat": 37.442,
+   "lon": -122.143
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-14T13:00:29.035Z",
+  "dateOriginale": "2026-12-14T13:00:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "IEEE Spectrum (AI)",
+    "url": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "titre": "AI Agents Are Handling People’s Money—What if They Make Mistakes?",
+    "date": "2026-12-14T13:00:01.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://spectrum.ieee.org/media-library/illustration-of-an-ai-powered-banking-app-running-on-a-smart-phone.jpg?id=68902456&width=1200&height=1200&coordinates=937%2C0%2C938%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/illustration-of-an-ai-powered-banking-app-running-on-a-smart-phone.jpg?id=68902456&width=2000&height=1500&coordinates=416%2C0%2C417%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/illustration-of-an-ai-powered-banking-app-running-on-a-smart-phone.jpg?id=68902456&width=1245&height=700&coordinates=0%2C156%2C0%2C157",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Arthur_Mensch.png/1280px-Arthur_Mensch.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Jan2342342423 — CC0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/illustration-of-an-ai-powered-banking-app-running-on-a-smart-phone.jpg?id=68902456&width=1200&height=750",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "a4fc58d8ee",
   "titre": "Cybersécurité : Tetris et Pong pour piéger les IA pirates",
   "titreOriginal": "Des chercheurs révèlent comment Tetris pourrait freiner les cyberattaques menées par l’IA",
@@ -68254,76 +68360,6 @@
    "nom": "Seattle, USA",
    "lat": 47.606,
    "lon": -122.332
-  }
- },
- {
-  "id": "8b02066dd0",
-  "titre": "10 apps Meta Quest qui révolutionnent l’usage du casque VR",
-  "titreOriginal": "10 of the coolest Meta Quest apps that could change how you use the headset",
-  "chapo": null,
-  "resume": "Meta Quest 3 propose des applications au-delà du jeu, couvrant l’éducation, l’inspiration et le divertissement. Les développeurs ont exploité la réalité immersive pour créer des expériences variées.",
-  "corps": [
-   "Les applications sélectionnées démontrent comment la plateforme Quest peut être utilisée pour la formation, la collaboration à distance et la création artistique, élargissant ainsi le potentiel du casque VR."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.engadget.com/img/gallery/10-of-the-coolest-meta-quest-apps-that-could-change-how-you-use-the-headset/l-intro-1795551572.jpg",
-   "credit": "Photo : Engadget",
-   "lien": "https://www.engadget.com/2330846/coolest-meta-quest-apps-change-how-use-headset/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 39,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T08:35:38.800Z",
-  "dateOriginale": "2026-12-07T00:15:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Engadget",
-    "url": "https://www.engadget.com/2330846/coolest-meta-quest-apps-change-how-use-headset/",
-    "titre": "10 of the coolest Meta Quest apps that could change how you use the headset",
-    "date": "2026-12-07T00:15:00.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.engadget.com/img/gallery/10-of-the-coolest-meta-quest-apps-that-could-change-how-you-use-the-headset/intro-1795551572.jpg",
-    "credit": "Photo : Engadget",
-    "lien": "https://www.engadget.com/2330846/coolest-meta-quest-apps-change-how-use-headset/",
-    "ia": false
-   },
-   {
-    "url": "https://www.engadget.com/img/gallery/10-of-the-coolest-meta-quest-apps-that-could-change-how-you-use-the-headset/discord-1795551574.jpg",
-    "credit": "Photo : Engadget",
-    "lien": "https://www.engadget.com/2330846/coolest-meta-quest-apps-change-how-use-headset/",
-    "ia": false
-   },
-   {
-    "url": "https://www.engadget.com/img/gallery/10-of-the-coolest-meta-quest-apps-that-could-change-how-you-use-the-headset/virtual-desktop-1795551575.jpg",
-    "credit": "Photo : Engadget",
-    "lien": "https://www.engadget.com/2330846/coolest-meta-quest-apps-change-how-use-headset/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Menlo Park, USA",
-   "lat": 37.453,
-   "lon": -122.182
   }
  }
 ]
