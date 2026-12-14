@@ -1,5 +1,335 @@
 [
  {
+  "id": "5ce6b25805",
+  "titre": "Un bras robotisé guidé par l'IA reproduit le coup de pinceau humain",
+  "titreOriginal": "AI Agents Guide Robot to Paint With More Dynamic Brushstrokes",
+  "chapo": "Des chercheurs ont mis au point un système multi-agents qui permet à un robot peintre d'adapter ses mouvements à chaque détail de la toile.",
+  "resume": "Des scientifiques de l'Académie chinoise des sciences ont conçu une intelligence artificielle capable de piloter un bras robotisé pour peindre de manière plus expressive. Grâce à une planification adaptative et des cycles d'auto-correction, la machine imite la variété des touches humaines bien mieux que les méthodes précédentes.",
+  "corps": [
+   "Reproduire la complexité d'un coup de pinceau sur une toile reste l'un des défis les plus ardus de la robotique. Alors que des chefs-d'œuvre célèbres doivent leur intensité au rythme et à la texture des touches de peinture, la plupart des robots peintres se contentent d'appliquer des motifs prédéfinis de manière mécanique, allant simplement des aplats grossiers vers les détails fins. Une équipe de l'Institut d'automatisation de l'Académie chinoise des sciences, menée par le professeur Chao Guo, a franchi une étape en publiant dans la revue IEEE/ASME Transactions on Mechatronics une approche multi-agents bien plus proche de la sensibilité humaine.",
+   "Le dispositif repose sur une organisation collaborative où plusieurs agents d'intelligence artificielle se partagent le travail. Dès qu'une image cible est soumise au système, un premier module décompose l'ensemble en sous-tâches ordonnées. Un autre analyse la composition sémantique pour définir la stratégie générale : le robot ne traitera pas de la même façon la surface géométrique d'une table en bois et la texture du pelage d'un chat. Des cycles successifs de génération, d'évaluation et de révision permettent ensuite d'affiner l'ordre et l'orientation exacte de chaque trait avant l'exécution.",
+   "Sur le plan matériel, un bras robotique muni d'un pinceau se charge de transposer physiquement ces instructions sur la toile. Pour évaluer la qualité du résultat, l'équipe a comparé ses toiles avec celles produites par six autres méthodes robotiques concurrentes. Un panel de 80 observateurs humains, dont 37 professionnels des arts visuels, a jugé les œuvres sur des critères d'expressivité, d'attrait visuel et de ressemblance avec un geste humain. Avec une note moyenne de 69,5 sur 100, le nouveau modèle a surpassé l'ensemble de ses rivaux, une tendance confirmée par des outils d'évaluation algorithmiques.",
+   "Malgré ces progrès notables, la machine montre encore des faiblesses inhérentes au monde physique. Le système a tendance à accumuler un nombre très élevé de coups de pinceau, parfois redondants, ce qui allonge considérablement la durée de réalisation d'un tableau. De plus, les frottements et la déformation des poils du pinceau créent des écarts entre la trajectoire théorique calculée par l'algorithme et la trace réellement déposée sur la toile. Les chercheurs prévoient désormais d'intégrer une boucle de rétroaction visuelle pour corriger ces imperfections en temps réel, à l'image du peintre qui ajuste son geste au fur et à mesure."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Programme autonome spécialisé capable de percevoir son environnement, de prendre des décisions et d'accomplir des tâches précises pour atteindre un objectif."
+   },
+   {
+    "terme": "Bras robotique",
+    "definition": "Mécanisme articulé motorisé programmable servant à manipuler des outils ou des objets avec une grande précision spatiale."
+   },
+   {
+    "terme": "Sémantique visuelle",
+    "definition": "Compréhension par un algorithme du sens et de la nature des différents éléments composant une image (objets, textures, contours)."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://spectrum.ieee.org/media-library/close-up-of-an-industrial-robotic-arm-using-a-paint-brush-to-create-a-landscape-scene-on-paper.jpg?id=68899896&width=1200&height=600&coordinates=0%2C361%2C0%2C889",
+   "credit": "Photo : IEEE Spectrum (AI)",
+   "lien": "https://spectrum.ieee.org/ai-painting-dynamic-brushstroke",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Un planificateur décompose l'image en sous-tâches, tandis qu'un agent analyse la sémantique des formes pour choisir les types de touches appropriés. Un module optimise la trajectoire par des cycles de génération-évaluation-révision, avant qu'un bras robotique n'applique physiquement la peinture sur le support.",
+   "innovation": "L'adaptation contextuelle du geste : au lieu d'exécuter un balayage mécanique uniforme, l'IA adapte l'orientation, la texture et la longueur des coups de pinceau à la nature de chaque élément de l'image.",
+   "applications": "Création d'assistants artistiques personnalisés pour démocratiser la pratique picturale, fabrication de reproductions physiques d'œuvres d'art avec conservation du relief de la touche, et perfectionnement de la dextérité des manipulateurs robotiques industriels.",
+   "limites": "Temps d'exécution très long en raison de nombreux mouvements redondants et imprécisions physiques entre la planification numérique et le contact réel du pinceau sur la toile."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Robotique",
+  "lieu": {
+   "nom": "Pékin, Chine",
+   "lat": 39.904,
+   "lon": 116.407
+  },
+  "modeleIA": "gemini-3.8-flash",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "robotique",
+  "verifieWeb": true,
+  "score": 82,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T15:55:36.977Z",
+  "dateOriginale": "2026-12-14T15:30:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "IEEE Spectrum (AI)",
+    "url": "https://spectrum.ieee.org/ai-painting-dynamic-brushstroke",
+    "titre": "AI Agents Guide Robot to Paint With More Dynamic Brushstrokes",
+    "date": "2026-12-14T15:30:01.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "IEEE Spectrum",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4wdlpOX1NZUHZ2RE5lbVVZREhaMi1fVC1qaVNXWHRtNkNEYkdLYUJZS1JqbFNDR254SENabTI1NzZmcDNkbnpXX3dZN0tzUEt4RUxfWk5PTTVhQWZOVzNtbDBhOXNRRk42?oc=5",
+    "titre": "AI Agents Guide Robot to Paint With More Dynamic Brushstrokes",
+    "date": "2026-12-12T08:00:00.000Z",
+    "langue": "en",
+    "extrait": "AI Agents Guide Robot to Paint With More Dynamic Brushstrokes. AI Agents Guide Robot to Paint With More Dynamic Brushstrokes IEEE Spectrum",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://spectrum.ieee.org/media-library/close-up-of-an-industrial-robotic-arm-using-a-paint-brush-to-create-a-landscape-scene-on-paper.jpg?id=68899896&width=1200&height=1200&coordinates=625%2C0%2C625%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/ai-painting-dynamic-brushstroke",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/close-up-of-an-industrial-robotic-arm-using-a-paint-brush-to-create-a-landscape-scene-on-paper.jpg?id=68899896&width=2000&height=1500&coordinates=0%2C0%2C0%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/ai-painting-dynamic-brushstroke",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/close-up-of-an-industrial-robotic-arm-using-a-paint-brush-to-create-a-landscape-scene-on-paper.jpg?id=68899896&width=1245&height=700&coordinates=0%2C469%2C0%2C469",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/ai-painting-dynamic-brushstroke",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.HCquwgWe_1SG8QHAhIyF5g&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : IEEE Spectrum on MSN",
+    "lien": "https://www.msn.com/en-us/news/other/ai-agents-guide-robot-to-paint-with-more-dynamic-brushstrokes/ar-AA2jwGVY",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Additive_manufacturing_%286790413239%29.jpg/1280px-Additive_manufacturing_%286790413239%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Oak Ridge National Laboratory — CC BY 2.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Additive_manufacturing_(6790413239).jpg",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/close-up-of-an-industrial-robotic-arm-using-a-paint-brush-to-create-a-landscape-scene-on-paper.jpg?id=68899896&width=1200&height=900",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/ai-painting-dynamic-brushstroke",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "78bd45ed4e",
+  "titre": "DNS publics : Cisco et Cloudflare se retirent de Belgique face aux obligations de blocage",
+  "titreOriginal": "Enjoints au blocage, les DNS publics réagissent en ordre dispersé",
+  "chapo": "Face à une injonction judiciaire imposant le blocage dynamique de sites de streaming illégal, les fournisseurs de DNS OpenDNS (Cisco) et Cloudflare ont choisi de suspendre leurs services en Belgique.",
+  "resume": "Des décisions de justice obligent les fournisseurs de DNS à bloquer sélectivement des sites de streaming sportif. Face à cette contrainte technique, Cisco et Cloudflare préfèrent retirer leurs services du territoire belge plutôt que de modifier leur architecture réseau.",
+  "corps": [
+   "La justice belge a ordonné aux fournisseurs de DNS publics, dont Cisco (OpenDNS), Cloudflare et Google, de bloquer l'accès à plus d'une centaine de noms de domaine liés à la diffusion illégale de matchs de football. Cette mesure, validée par le SPF Économie, impose un blocage dynamique et géolocalisé, activable une heure et demie avant chaque rencontre sportive. Le non-respect de cette injonction expose les opérateurs à des astreintes financières pouvant atteindre 20 millions d'euros.",
+   "Pour Cisco et Cloudflare, cette exigence se heurte à des limites techniques majeures. Cisco a notamment souligné que l'architecture actuelle de son DNS public mondial ne permet pas de réaliser un filtrage sélectif, dynamique et géolocalisé sans compromettre l'intégrité du service. En conséquence, OpenDNS cessera ses activités en Belgique le 17 décembre 2026, suivi par Cloudflare le 2 janvier 2027, en attendant l'issue de leurs recours en appel."
+  ],
+  "lexique": [
+   {
+    "terme": "DNS (Domain Name System)",
+    "definition": "Système permettant de faire correspondre un nom de domaine lisible par l'humain à une adresse IP numérique utilisée par les machines pour communiquer sur le réseau."
+   },
+   {
+    "terme": "Blocage dynamique",
+    "definition": "Méthode de filtrage réseau qui active ou désactive l'accès à certaines ressources en temps réel, souvent en fonction d'un calendrier précis."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le DNS (Domain Name System) agit comme un annuaire d'Internet, traduisant les noms de domaine (ex: site.com) en adresses IP. Le blocage DNS consiste à empêcher cette résolution pour des domaines spécifiques, rendant les sites inaccessibles via ces serveurs.",
+   "applications": "Filtrage de contenu, cybersécurité, contrôle d'accès réseau, conformité aux injonctions judiciaires."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Domain Name System",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T15:55:36.977Z",
+  "dateOriginale": "2026-12-14T15:39:10.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/business-1367/dns-public-blocage-cisco-cloudflare-google-231121",
+    "titre": "Enjoints au blocage, les DNS publics réagissent en ordre dispersé",
+    "date": "2026-12-14T15:39:10.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "8d9422982d",
+  "titre": "Cryptographie post-quantique : l'ANSSI impose la bascule avant 2030",
+  "titreOriginal": "Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain",
+  "chapo": "Face à la menace des futurs ordinateurs quantiques, les normes de sécurité informatique évoluent déjà pour protéger les données sensibles.",
+  "resume": "La NSA et l'ANSSI accélèrent la transition vers la cryptographie post-quantique pour contrer la stratégie « récolter maintenant, déchiffrer plus tard ». Les entreprises doivent migrer leurs systèmes avant 2030 pour protéger les données à vie longue, comme les e-mails confidentiels.",
+  "corps": [
+   "Le 2 décembre, la NSA a demandé aux opérateurs de systèmes de sécurité nationale américains d'adopter immédiatement la cryptographie post-quantique. Cette décision s'inscrit dans une stratégie de défense contre les futurs ordinateurs quantiques, capables théoriquement de casser les algorithmes de chiffrement actuels, comme RSA et les courbes elliptiques, en quelques heures. Huit grands acteurs de la technologie ont soutenu cet appel, signalant l'urgence de la transition.",
+   "La menace principale n'est pas l'attaque immédiate, mais la stratégie dite « récolter maintenant, déchiffrer plus tard ». Des attaquants copient et stockent aujourd'hui des données chiffrées, dans l'espoir de les déchiffrer le jour où la puissance quantique sera suffisante, un événement surnommé le « Q-day ». Les estimations situent ce jour dans la décennie 2030, mais la durée de confidentialité requise par certaines données, comme les e-mails de direction ou les dossiers médicaux, dépasse souvent ce délai.",
+   "En France, l'Agence nationale de la sécurité des systèmes d'information (ANSSI) a fixé un calendrier strict. Elle prévoit d'imposer la cryptographie post-quantique pour la qualification de certains produits dès 2027. Après 2030, il ne sera plus raisonnable d'acquérir des équipements ne respectant pas ces nouvelles normes. À l'échelle européenne, la feuille de route vise une migration complète des usages à haut risque d'ici fin 2030, et une transition aussi totale que possible d'ici 2035.",
+   "Pour sécuriser cette transition, l'ANSSI recommande l'hybridation des algorithmes. Il s'agit de combiner un algorithme classique éprouvé avec un nouvel algorithme post-quantique, tel que ML-KEM publié par le NIST en août 2024. Cette double protection garantit la sécurité tant que l'un des deux mécanismes résiste, réduisant le risque lié à la jeunesse des nouveaux standards mathématiques.",
+   "La migration technique est complexe car elle touche l'ensemble de la chaîne : serveurs, passerelles, postes de travail et partenaires extérieurs. De plus, le chiffrement actuel protège souvent le trajet des données mais pas toujours le message lui-même, qui peut être lu par les relais. Les organisations doivent donc auditer leurs systèmes dès maintenant pour identifier les données à vie longue et préparer leur bascule avant les échéances de 2027 et 2030."
+  ],
+  "lexique": [
+   {
+    "terme": "Q-day",
+    "definition": "Jour théorique où un ordinateur quantique sera suffisamment puissant pour casser les algorithmes de chiffrement classiques actuels."
+   },
+   {
+    "terme": "Cryptographie post-quantique",
+    "definition": "Ensemble de nouveaux algorithmes de chiffrement conçus pour résister aux attaques menées par des ordinateurs quantiques."
+   },
+   {
+    "terme": "Hybridation",
+    "definition": "Méthode consistant à utiliser simultanément un algorithme de chiffrement classique et un algorithme post-quantique pour renforcer la sécurité."
+   },
+   {
+    "terme": "ML-KEM",
+    "definition": "Standard post-quantique publié par le NIST en 2024 pour l'établissement de clés de chiffrement."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/IBM_Q_system_%28Fraunhofer_2%29.jpg/1280px-IBM_Q_system_%28Fraunhofer_2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "IBM Research — CC BY 2.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:IBM_Q_system_(Fraunhofer_2).jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La cryptographie post-quantique utilise de nouveaux algorithmes mathématiques (comme ML-KEM) conçus pour résister aux attaques des ordinateurs quantiques. L'approche recommandée est l'hybridation, qui combine ces nouveaux algorithmes avec les standards classiques actuels pour assurer une sécurité redondante.",
+   "innovation": "L'adoption de standards post-quantiques normalisés par le NIST et l'intégration de l'hybridation algorithmique dans les infrastructures de sécurité nationales et européennes.",
+   "applications": "Protection de la messagerie électronique, des paiements, des données de santé et des secrets industriels à vie longue contre les futures capacités de calcul quantique.",
+   "limites": "Les nouveaux algorithmes sont récents et n'ont pas encore subi l'épreuve du temps. La migration est longue et coûteuse, touchant de nombreux équipements et partenaires. Le chiffrement actuel reste vulnérable si les données ont déjà été interceptées et stockées."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Cryptographie post-quantique",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T15:55:36.977Z",
+  "dateOriginale": "2026-12-14T15:30:13.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/tribune/stephane-bouche-secuserve-ordinateur-quantique-vos-e-mails-daujourdhui-pourraient-etre-lus-demain-509487.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain",
+    "date": "2026-12-14T15:30:13.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdzJ1cmNRazlUc2FBX253S0NyXzlYdFByaEl1eWFNNlJDbjZLNDBJekJPcDBucEJTRVlWcWt6VGRZT09NbnFOc1lUa25yUl84ZnFQaFVKZUUydUxsNUtBRmw1Y0xMTEU1VHE4Sm84Y1FBWk5VcC1zcHlMdmg3YS16RTBrZVhlTktDZ1ZlMm1TVkdIcnVSbHRxVWdZaHRxWW5URHpic1JHaS1ENnJEcUhING5OeHY0Wkg3ZVRyRGVzeTNac1RCS01IVGk3Zm05cWk3MFRz?oc=5",
+    "titre": "Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain",
+    "date": "2026-12-14T15:30:13.000Z",
+    "langue": "fr",
+    "extrait": "Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain. Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "d6fc3732cc",
+  "titre": "Ciment : une cuisson express au micro-ondes pour réduire le CO2",
+  "titreOriginal": "Des chercheurs fabriquent du ciment en 20 secondes au micro-ondes, au lieu d’une heure de four",
+  "chapo": "Des chercheurs américains ont mis au point une méthode pour produire du clinker, l'ingrédient clé du ciment, en seulement 20 secondes grâce aux micro-ondes.",
+  "resume": "Cette innovation permet de réduire drastiquement l'empreinte carbone de la production de ciment. Le procédé utilise des fibres de carbone pour créer un plasma chauffant la matière instantanément.",
+  "corps": [
+   "La fabrication du ciment est une industrie extrêmement polluante, responsable de près de 7,5 % des émissions mondiales de CO2. Habituellement, le clinker est obtenu en chauffant du calcaire et de l'argile à 1 400 °C pendant une heure dans des fours rotatifs gourmands en énergie fossile. Des chercheurs de l'université de Berkeley et de Stanford ont radicalement changé la donne en utilisant des micro-ondes. En mélangeant la matière première à de fines fibres de carbone, ils parviennent à générer un plasma atteignant 2 400 °C en quelques secondes seulement.",
+   "Ce procédé offre un double avantage : une rapidité de production record et une efficacité énergétique accrue, consommant environ 30 % d'énergie en moins qu'un four traditionnel. En utilisant du béton recyclé et de l'électricité renouvelable, cette technologie permettrait de réduire les émissions de CO2 liées à la production de clinker de 90 %. Bien que la production actuelle soit limitée à quelques grammes par lot, le développement de réacteurs à plus grande échelle est déjà en cours pour industrialiser cette méthode prometteuse."
+  ],
+  "lexique": [
+   {
+    "terme": "Clinker",
+    "definition": "Constituant principal du ciment obtenu par cuisson de calcaire et d'argile."
+   },
+   {
+    "terme": "Plasma",
+    "definition": "État de la matière hautement énergétique et ionisée, ici généré par l'interaction entre micro-ondes et fibres de carbone."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.VHXN2ePIhU5wFsf-3DCXlQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : 01net",
+   "lien": "https://www.01net.com/actualites/20-secondes-au-lieu-dune-heure-de-four-des-chercheurs-fabriquent-du-ciment-au-micro-ondes.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La matière première (calcaire, argile ou béton recyclé) est mélangée à de fines fibres de carbone. Sous l'effet des micro-ondes, ces fibres concentrent l'énergie électrique pour générer un plasma atteignant 2 400 °C, transformant la poudre en clinker en 20 secondes.",
+   "applications": "Production industrielle de ciment bas carbone, recyclage du béton de démolition."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Ciment",
+  "lieu": {
+   "nom": "Berkeley, États-Unis",
+   "lat": 37.871,
+   "lon": -122.273
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "emergentes",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T15:55:36.977Z",
+  "dateOriginale": "2026-12-14T15:31:41.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/14/des-chercheurs-fabriquent-du-ciment-en-20-secondes-au-micro-ondes-au-lieu-dune-heure-de-four/",
+    "titre": "Des chercheurs fabriquent du ciment en 20 secondes au micro-ondes, au lieu d’une heure de four",
+    "date": "2026-12-14T15:31:41.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "cf400ba58a",
   "titre": "Stag : simuler les changements logiciels pour éviter les pannes",
   "titreOriginal": "Stag lève 10,2 M$ pour anticiper les défaillances liées au code généré par IA",
@@ -134,7 +464,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "509a1fb3d0",
@@ -68965,220 +69295,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "b9eef8638b",
-  "titre": "Tesla Model 3 : l’électrique gagne les passionnés de sport",
-  "titreOriginal": "Témoignage – Passionné de sport auto, Luc en est à sa deuxième Tesla Model 3 et ne regrette pas le thermique",
-  "chapo": null,
-  "resume": "Luc, passionné de sport automobile, passe de l’hybride rechargeable à la Tesla Model 3. Il ne regrette pas son choix, même après deux modèles.",
-  "corps": [
-   "Luc, passionné de sports automobiles, a quitté les moteurs thermiques pour l’électrique, d’abord via une Hyundai Ioniq PHEV, puis en adoptant la Tesla Model 3. Après deux exemplaires, il affirme que la performance et la technologie de la Model 3 surpassent ses attentes, prouvant que l’électrique peut séduire les amateurs de vitesse."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 33,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T08:53:58.163Z",
-  "dateOriginale": "2026-12-06T12:02:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/communaute/temoignages/temoignages-automobiles/355623-temoignage-passionne-de-sport-auto-luc-en-est-a-sa-deuxieme-tesla-model-3-et-ne-regrette-pas-le-thermique/",
-    "titre": "Témoignage – Passionné de sport auto, Luc en est à sa deuxième Tesla Model 3 et ne regrette pas le thermique",
-    "date": "2026-12-06T12:02:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "2d5e4277a5",
-  "titre": "Recyclage des batteries : un défi mondial",
-  "titreOriginal": "Le monde croule sous les batteries usagées et personne ne sait pas quoi en faire",
-  "chapo": null,
-  "resume": "Un rapport des Nations unies montre que près de la moitié des déchets de batteries ne sont pas traités. 7,4 millions de tonnes restent non récupérées.",
-  "corps": [
-   "Les batteries, essentielles pour la transition énergétique, génèrent aujourd’hui un volume de déchets difficile à gérer. Le Global Batteries Monitor indique que 43 % des déchets de batteries n’ont pas été pris en charge par des installations conformes, laissant 7,4 millions de tonnes non recyclées, un problème qui nécessite des solutions technologiques innovantes."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "emergentes",
-  "verifieWeb": false,
-  "score": 33,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T08:53:58.163Z",
-  "dateOriginale": "2026-12-06T15:02:40.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/06/le-monde-croule-sous-les-batteries-usagees-et-personne-ne-sait-pas-quoi-en-faire/",
-    "titre": "Le monde croule sous les batteries usagées et personne ne sait pas quoi en faire",
-    "date": "2026-12-06T15:02:40.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "30980d142d",
-  "titre": "DirectX 12 unifie le rendu IA sur GPU NVIDIA, AMD et Intel",
-  "titreOriginal": "DirectX 12 ouvre le rendu par IA aux GeForce, Radeon et Arc : la fin du chacun pour soi ?",
-  "chapo": null,
-  "resume": "Microsoft introduit le Shader Model 6.10, permettant aux studios d’utiliser les unités IA de toutes les cartes graphiques. Cela démocratise le rendu par IA dans les jeux.",
-  "corps": [
-   "Avec le Shader Model 6.10, DirectX 12 ouvre une interface commune aux cœurs Tensor de NVIDIA, aux accélérateurs IA d’AMD et aux unités XMX d’Intel. Les développeurs peuvent désormais implémenter des réseaux de neurones dans leurs moteurs de jeu sans créer des versions spécifiques pour chaque fabricant, accélérant l’adoption du rendu par IA."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2269694/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-642937-directx-12-ouvre-le-rendu-par-ia-aux-geforce-radeon-et-arc-la-fin-du-chacun-pour-soi.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 32,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T08:53:58.163Z",
-  "dateOriginale": "2026-12-06T09:02:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-642937-directx-12-ouvre-le-rendu-par-ia-aux-geforce-radeon-et-arc-la-fin-du-chacun-pour-soi.html",
-    "titre": "DirectX 12 ouvre le rendu par IA aux GeForce, Radeon et Arc : la fin du chacun pour soi ?",
-    "date": "2026-12-06T09:02:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/6f47bf002269694/4529x2401/smart/directx-12-illustration.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-642937-directx-12-ouvre-le-rendu-par-ia-aux-geforce-radeon-et-arc-la-fin-du-chacun-pour-soi.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2459503/raw.webp?fit=smartCrop&width=720&height=300&hash=03b0023c6e60f760022964d8370b7ddd558e2ff1",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-642937-directx-12-ouvre-le-rendu-par-ia-aux-geforce-radeon-et-arc-la-fin-du-chacun-pour-soi.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2486746/raw.webp?fit=smartCrop&width=720&height=300&hash=507cd0905c29e0754ada086b0f6398cc41d79489",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-642937-directx-12-ouvre-le-rendu-par-ia-aux-geforce-radeon-et-arc-la-fin-du-chacun-pour-soi.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "f76c4595fd",
-  "titre": "Micron se retire du marché mobile NAND pour smartphones",
-  "titreOriginal": "Micron exits mobile NAND storage business for smartphones after dropping its Crucial retail sales",
-  "chapo": null,
-  "resume": "Micron a décidé de se concentrer sur les SSDs pour data‑center, abandonnant la production de NAND mobile. Cette décision reflète un virage stratégique vers des applications à haute capacité.",
-  "corps": [
-   "Micron a progressivement délaissé la fabrication de NAND 3D destinée aux smartphones et aux appareils mobiles, se tournant désormais vers des SSDs à haute capacité pour les data‑centers. Cette évolution vise à maximiser les profits en se concentrant sur les marchés les plus rentables."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.mos.cms.futurecdn.net/WTvZgSjoaa4tWDcMHV5ZQD-1920-80.jpg",
-   "credit": "Photo : Tom's Hardware",
-   "lien": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 31,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T08:53:58.163Z",
-  "dateOriginale": "2026-12-05T11:30:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Tom's Hardware",
-    "url": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
-    "titre": "Micron exits mobile NAND storage business for smartphones after dropping its Crucial retail sales",
-    "date": "2026-12-05T11:30:00.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/WTvZgSjoaa4tWDcMHV5ZQD-1200-80.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:420,cw:1080,ch:1080,q:80,w:1080/WTvZgSjoaa4tWDcMHV5ZQD.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:240,cw:1440,ch:1080,q:80,w:1440/WTvZgSjoaa4tWDcMHV5ZQD.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
-    "ia": false
-   }
-  ],
   "photosOK": 2,
   "lieuEssai": 1
  }
