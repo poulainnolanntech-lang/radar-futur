@@ -1,5 +1,489 @@
 [
  {
+  "id": "9a29006041",
+  "titre": "OpenAI face au ralentissement de ses ventes aux entreprises",
+  "titreOriginal": "OpenAI accuse un retard de 42 % sur ses objectifs de ventes aux entreprises",
+  "chapo": "L'éditeur de ChatGPT rencontre des difficultés sur le marché professionnel, marqué par un retard de ses objectifs et une concurrence accrue.",
+  "resume": "OpenAI accuse un retard important sur ses objectifs de vente aux entreprises malgré des revenus globalement stables. L'entreprise tente de rebondir avec le lancement d'un nouveau modèle, GPT-6.3 Astra.",
+  "corps": [
+   "En novembre 2026, OpenAI enregistrait un retard de 42 % par rapport à ses objectifs de chiffre d'affaires trimestriel destinés aux entreprises. Les revenus de cette branche n'ont progressé que de 1 % entre octobre et novembre, traduisant un net ralentissement de la croissance face à une expansion passée très rapide.",
+   "Ce coup de frein coïncide avec l'accueil mitigé réservé au modèle GPT-6.2 Astra et la réduction des dépenses de clients majeurs tels que GitHub ou Jane Street. Pour inverser la tendance, OpenAI a présenté le 11 décembre la version GPT-6.3 Astra, misant sur de meilleures performances et une optimisation des coûts."
+  ],
+  "lexique": [
+   {
+    "terme": "API",
+    "definition": "Interface de programmation permettant à des logiciels tiers d'interagir avec les services d'OpenAI."
+   },
+   {
+    "terme": "Programmation agentique",
+    "definition": "Capacité pour une intelligence artificielle d'agir de manière autonome pour accomplir des suites de tâches complexes."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/Sam_Altman_speaking_b8cdbe7728.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/openai-accuse-un-retard-de-42-sur-ses-objectifs-de-ventes-aux-entreprises",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les clients professionnels accèdent aux modèles d'intelligence artificielle via des interfaces de programmation (API) pour automatiser des tâches complexes et de la programmation agentique.",
+   "applications": "Développement logiciel, trading, assistance automatisée et traitement de données pour les entreprises."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T08:39:42.297Z",
+  "dateOriginale": "2026-12-14T08:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/openai-accuse-un-retard-de-42-sur-ses-objectifs-de-ventes-aux-entreprises",
+    "titre": "OpenAI accuse un retard de 42 % sur ses objectifs de ventes aux entreprises",
+    "date": "2026-12-14T08:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/v1/images/2456518/raw",
+    "credit": "Photo : Télécharger",
+    "lien": "https://www.clubic.com/actualite-642721-accueil-mitige-de-gpt-6-2-openai-rate-ses-objectifs-de-20-et-seme-le-doute-chez-nvidia-et-amd.html",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg/1280px-Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "HaeB — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/bill_gates_soutien_openai_anthropic_encadrement_ia_a3c5c4bf00.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/openai-accuse-un-retard-de-42-sur-ses-objectifs-de-ventes-aux-entreprises",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/openai_gpt_6_3_astra_visuel_lancement_c29cbea3b7.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/openai-accuse-un-retard-de-42-sur-ses-objectifs-de-ventes-aux-entreprises",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "f38db40e5d",
+  "titre": "Home Assistant : coupure d'accès distant suite à des failles",
+  "titreOriginal": "Home Assistant coupe l'accès à distance des versions 2026.12.1 et antérieures après la découverte de failles critiques",
+  "chapo": "Nabu Casa a suspendu l'accès à distance aux anciennes versions de Home Assistant après la découverte de failles critiques dans une bibliothèque Python.",
+  "resume": "Des failles de sécurité critiques ont été découvertes dans la bibliothèque orjson utilisée par Home Assistant. Nabu Casa a temporairement désactivé l'accès à distance pour les installations non mises à jour afin de protéger les utilisateurs.",
+  "corps": [
+   "Suite à la divulgation de failles de sécurité par la société Trail of Bits concernant la bibliothèque orjson, l'éditeur Nabu Casa a pris la décision radicale de couper l'accès à distance pour toutes les versions de Home Assistant antérieures ou égales à 2026.12.1. Cette bibliothèque, employée pour lire et écrire des données JSON, présentait des vulnérabilités permettant potentiellement l'exécution de code arbitraire.",
+   "Pour rétablir la connexion à distance, les équipes ont rapidement publié la mise à jour 2026.12.2, qui remplace orjson par un fork correctif nommé meteorjson. D'autres projets associés comme Music Assistant et ESPHome ont également reçu des correctifs. L'organisation précise qu'aucune exploitation malveillante n'a été constatée à ce jour sur les instances."
+  ],
+  "lexique": [
+   {
+    "terme": "Bibliothèque",
+    "definition": "En programmation, un ensemble de fonctions prêtes à l'emploi que les développeurs peuvent intégrer dans leurs logiciels."
+   },
+   {
+    "terme": "JSON",
+    "definition": "Format léger d'échange de données textuelles, très couramment utilisé sur Internet et dans les logiciels connectés."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2486836/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644200-home-assistant-coupe-l-acces-a-distance-des-versions-2026-12-1-et-anterieures-apres-la-decouverte-de-failles-critiques.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La mise à jour vers la version 2026.12.2 remplace la bibliothèque vulnérable orjson par meteorjson, un fork sécurisé publié par Trail of Bits.",
+   "applications": "Domotique et gestion centralisée d'objets connectés pour la maison intelligente."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Home Assistant",
+  "lieu": {
+   "nom": "Delaware, États-Unis",
+   "lat": 39.158,
+   "lon": -75.524
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T08:39:42.297Z",
+  "dateOriginale": "2026-12-14T08:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644200-home-assistant-coupe-l-acces-a-distance-des-versions-2026-12-1-et-anterieures-apres-la-decouverte-de-failles-critiques.html",
+    "titre": "Home Assistant coupe l'accès à distance des versions 2026.12.1 et antérieures après la découverte de failles critiques",
+    "date": "2026-12-14T08:30:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOTmNKTUowcXBVRVJxWVc3Vk9nX3NlRC1tLXh4SFJnZjZQVXF5X1N5ZEZWN2RaLXd3R3BQbWZiak84bE8ybm1Ma3FQRjRZd00yblZFamJwM1kzZWxlT0xrcHhxaFJ2RVhTeXp0Zl9EUFhPb1k0cjh6SnhYcGZxN3BJbnlPVTBfNzZTb3c0T3dIaGNjUjF4N0pPQ3RsaUU1WFU1bkJhaVktQjJjUkduNUgtYVBDT2xfMWtHanpNenU4MU5iR05UOG1FX0FiYU1yWmduUHRMNjBhbWxqOUhJWnpJS1g1RlktR3A3aGRabFdvVEp1R3ZyTXc?oc=5",
+    "titre": "Home Assistant coupe l'accès à distance des versions 2026.12.1 et antérieures après la découverte de failles critiques",
+    "date": "2026-12-14T08:30:00.000Z",
+    "langue": "fr",
+    "extrait": "Home Assistant coupe l'accès à distance des versions 2026.12.1 et antérieures après la découverte de failles critiques. Home Assistant coupe l'accès à distance des versions 2026.12.1 et antérieures après la découverte de failles critiques Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.IEnahj1dj_-rSAzKOMW2fw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : WeAreMobians",
+    "lien": "https://wearemobians.com/2026/12/home-assistant-2026-12-2-mise-a-jour-securite-orjson/",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/9c2c12172486836/1600x900/smart/home-assistant-connexion.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644200-home-assistant-coupe-l-acces-a-distance-des-versions-2026-12-1-et-anterieures-apres-la-decouverte-de-failles-critiques.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2484976/raw.webp?fit=smartCrop&width=720&height=300&hash=25f31d4bda1ad50eae02f3dc41cc4849f013067b",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644200-home-assistant-coupe-l-acces-a-distance-des-versions-2026-12-1-et-anterieures-apres-la-decouverte-de-failles-critiques.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486038/raw.webp?fit=smartCrop&width=720&height=300&hash=579bbaf52b09276aca3dc36c91c2d0b08d30566f",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644200-home-assistant-coupe-l-acces-a-distance-des-versions-2026-12-1-et-anterieures-apres-la-decouverte-de-failles-critiques.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2485111/raw.webp?fit=smartCrop&width=720&height=300&hash=6ec6035f60bd6d92be2ffdb2484e3a6d1dd2e7e1",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644200-home-assistant-coupe-l-acces-a-distance-des-versions-2026-12-1-et-anterieures-apres-la-decouverte-de-failles-critiques.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "7abe999024",
+  "titre": "Voitures électriques en hiver : l'impact du froid sur l'autonomie",
+  "titreOriginal": "Autonomie des voitures électriques à -7 °C : une étude révèle de gros écarts… et une astuce pour gagner jusqu’à 141 km",
+  "chapo": "Une étude de Green NCAP révèle que le froid hivernal peut doubler la consommation des voitures électriques lors de petits trajets, mais qu'un préchauffage permet de récupérer de précieux kilomètres.",
+  "resume": "Green NCAP a testé l'impact d'une température de -7 °C sur l'autonomie de 21 voitures électriques. L'étude montre que le préchauffage de l'habitacle et de la batterie permet de gagner jusqu'à 141 km d'autonomie.",
+  "corps": [
+   "Réalisée sur une période de deux ans en laboratoire, l'étude de Green NCAP s'est penchée sur les petits trajets du quotidien avec des véhicules laissés à l'extérieur par -7 °C. Les résultats indiquent que toutes les voitures testées perdent au moins un quart de leur autonomie estivale lors de départs à froid, la consommation grimpant fortement pour réchauffer l'habitacle et la batterie.",
+   "La Mercedes CLA 250+ électrique se classe en tête pour l'autonomie hivernale grâce à son architecture 800 volts et son aérodynamique. À l'inverse, les petites citadines dotées de batteries plus modestes, comme la Citroën ë-C3 ou la Dacia Spring, subissent des baisses d'autonomie plus prononcées."
+  ],
+  "lexique": [
+   {
+    "terme": "Cycle WLTC",
+    "definition": "Procédure d'essai harmonisée à l'échelle mondiale pour les véhicules légers, utilisée pour mesurer la consommation de carburant et l'autonomie."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Mercedes-Benz_CLA-Class_timeline.jpg/1280px-Mercedes-Benz_CLA-Class_timeline.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Kev22 — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLA-Class_timeline.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le chauffage de l'habitacle et de la mise en température de la batterie par temps froid mobilisent une quantité importante d'énergie, réduisant d'autant l'électricité disponible pour la propulsion du véhicule.",
+   "applications": "Optimisation de la gestion thermique des véhicules électriques et utilisation programmée du préchauffage avant le départ."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Green NCAP",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.352
+  },
+  "produitsCites": [
+   {
+    "nom": "Mercedes CLA 250+"
+   },
+   {
+    "nom": "Dacia Spring"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T08:39:42.297Z",
+  "dateOriginale": "2026-12-14T08:28:02.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/survoltes/voitures-electriques/3363337_autonomie-des-voitures-electriques-a-7-c-une-etude-revele-de-gros-ecarts-et-une-astuce-pour-gagner-jusqua-141-km",
+    "titre": "Autonomie des voitures électriques à -7 °C : une étude révèle de gros écarts… et une astuce pour gagner jusqu’à 141 km",
+    "date": "2026-12-14T08:28:02.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Dacia_Spring_Extreme_IMG_7667.jpg/1280px-Dacia_Spring_Extreme_IMG_7667.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Alexander-93 — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Dacia_Spring_Extreme_IMG_7667.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pictures.dealer.com/m/mercedesbenzoffortlauderdalemb/1234/35c85030b0964ea281aef0f0b88eec26.png",
+    "credit": "Photo : mercedesbenzofpembrokepines.com",
+    "lien": "https://www.mercedesbenzofpembrokepines.com/research/mercedes-benz-cla.htm",
+    "ia": false
+   },
+   {
+    "url": "https://ev-database.org/img/auto/Mercedes_CLA/Mercedes_CLA-01@2x.jpg",
+    "credit": "Photo : ev-database.org",
+    "lien": "https://ev-database.org/car/3139/Mercedes-Benz-CLA-250plus",
+    "ia": false
+   },
+   {
+    "url": "https://ev-database.org/img/auto/Mercedes_CLA/Mercedes_CLA-03@2x.jpg",
+    "credit": "Photo : ev-database.org",
+    "lien": "https://ev-database.org/de/pkw/3139/Mercedes-Benz-CLA-250plus",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.motor1.com/images/mgl/Qebon7/s1/mercedes-cla-250-2025-im-test.jpg",
+    "credit": "Photo : press24.net",
+    "lien": "https://press24.net/news/46035520/mercedes-cla-250-eq-2025-im-test-sparwunder-und-blitzlader",
+    "ia": false
+   },
+   {
+    "url": "https://ev-database.org/img/auto/Mercedes_CLA/Mercedes_CLA-04@2x.jpg",
+    "credit": "Photo : ev-database.org",
+    "lien": "https://ev-database.org/car/3139/Mercedes-Benz-CLA-250plus",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "d8095cae3e",
+  "titre": "Android 18 préparerait le blocage natif des appels par préfixe",
+  "titreOriginal": "Démarchage téléphonique : Android 18 préparerait enfin l’arme que tout le monde attend",
+  "chapo": "Google intégrerait directement dans Android 18 un système de filtrage par indicatif pour contrer le démarchage téléphonique abusif.",
+  "resume": "Une analyse du code d'Android 18 Beta 1 révèle que Google développe un outil natif pour bloquer les appels et SMS indésirables par préfixe. Cette fonction transversale permettrait d'écarter automatiquement des tranches entières de numéros.",
+  "corps": [
+   "Le blocage des numéros indésirables sur smartphone s'apparente souvent à un jeu sans fin, les démarcheurs modifiant constamment les derniers chiffres de leurs lignes pour contourner les filtres actuels. Bien que certains constructeurs intègrent des solutions similaires dans leurs surcouches, Google envisage d'implanter cette protection directement au cœur du système d'exploitation avec Android 18.",
+   "En fouillant dans le code de la première version bêta, des indices montrent qu'il suffirait d'inscrire les premiers chiffres d'un indicatif pour rejeter l'ensemble des appels et messages correspondants. Le système analyserait à la fois les formats nationaux et internationaux pour centraliser cette liste noire partagée entre toutes les applications de téléphonie.",
+   "Puisque ces éléments proviennent de fichiers d'installation en cours de développement, aucune annonce officielle n'a été formulée par Google pour l'instant. Rien ne garantit donc que cette fonctionnalité de blocage par préfixe sera conservée jusqu'à la sortie de la version finale du système d'exploitation."
+  ],
+  "lexique": [
+   {
+    "terme": "Préfixe",
+    "definition": "Suite de chiffres située au début d'un numéro de téléphone permettant d'identifier une zone géographique, un opérateur ou un type de service."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/AOSP_Android_Stack.png/330px-AOSP_Android_Stack.png",
+   "credit": "Photo : wikiland.org",
+   "lien": "https://wikiland.org/fr/Android_(operating_system)",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système analyse les premiers chiffres d'un numéro entrant (indicatif ou préfixe) pour rejeter automatiquement les appels et les messages provenant de cette séquence, qu'il s'agisse d'un format classique ou international.",
+   "applications": "Filtrage et blocage automatisé des campagnes de démarchage téléphonique et des spams par SMS."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Android",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T08:39:42.297Z",
+  "dateOriginale": "2026-12-14T08:34:57.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/demarchage-telephonique-android-18-preparerait-enfin-arme-que-tout-le-monde-attend.html",
+    "titre": "Démarchage téléphonique : Android 18 préparerait enfin l’arme que tout le monde attend",
+    "date": "2026-12-14T08:34:57.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://io-fsly-sfractus.cdn.nextradiotv.com/unsafe/0x330:2048x1354/2000x0/images/Android-4056.jpg",
+    "credit": "Photo : actus.sfr.fr",
+    "lien": "https://actus.sfr.fr/tech/news/android-12-les-nouveautes-prevues-dont-le-partage-du-wifi_AN-202101250001.html",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/831772869/original/1bc352b38c/1?v=1",
+    "credit": "Photo : fr.scribd.com",
+    "lien": "https://fr.scribd.com/document/831772869/D-veloppement-sous-Android",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/617194913/original/029e469c93/1?v=1",
+    "credit": "Photo : scribd.com",
+    "lien": "https://www.scribd.com/document/617194913/Cours-Mr-rhofir-Android-Initiation",
+    "ia": false
+   },
+   {
+    "url": "https://gbaike-image.cdn.bcebos.com/730e0cf3d7ca7bcb0416c6abbe096b63f724a8c0/730e0cf3d7ca7bcb0416c6abbe096b63f724a8c0_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_400,limit_1",
+    "credit": "Photo : baike.baidu.com",
+    "lien": "https://baike.baidu.com/fr/item/Android/1542755",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "e506925a52",
+  "titre": "L'outil de code IA de Google use prématurément les SSD",
+  "titreOriginal": "L'outil de code IA de Google userait les SSD à toute vitesse : jusqu'à 210 To écrits chez un développeur",
+  "chapo": "Un bug dans l'environnement de programmation Google Antigravity entraîne une réécriture excessive de données, réduisant rapidement la durée de vie des disques SSD des développeurs.",
+  "resume": "L'outil de code Google Antigravity souffre d'un défaut majeur qui provoque l'écriture massive et répétée de fichiers journaux en arrière-plan. Cette surconsommation anormale des disques SSD inquiète la communauté des développeurs, sans réaction officielle de Google pour le moment.",
+  "corps": [
+   "Plusieurs développeurs ont sonné l'alerte concernant Google Antigravity, un environnement de programmation piloté par intelligence artificielle. En cause, un fichier journal qui est réécrit en intégralité chaque seconde lorsqu'une tâche tourne en arrière-plan, provoquant une usure prématurée et massive des composants de stockage.",
+   "Sur certaines machines, les volumes de données écrits atteignent des sommets, grignotant une part importante de l'endurance garantie des SSD en seulement quelques mois d'utilisation. Le problème a pu être reproduit sur différents systèmes d'exploitation, de macOS à Windows en passant par Linux, mettant en lumière un défaut de conception persistant dans la gestion des processus de l'application."
+  ],
+  "lexique": [
+   {
+    "terme": "SSD",
+    "definition": "Disque de stockage électronique à mémoire flash, rapide mais dont l'usure dépend du volume total de données écrites."
+   },
+   {
+    "terme": "TBW",
+    "definition": "Téraoctets écrits, un indicateur qui mesure la quantité maximale de données qu'un SSD peut encaisser avant que son fabricant ne garantisse plus son bon fonctionnement."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2416006/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'application réécrit l'intégralité d'un fichier journal à chaque modification en arrière-plan, générant un volume d'écritures disproportionné par rapport aux données réellement ajoutées.",
+   "applications": "Développement logiciel et programmation assistée par intelligence artificielle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T08:39:42.297Z",
+  "dateOriginale": "2026-12-14T08:37:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
+    "titre": "L'outil de code IA de Google userait les SSD à toute vitesse : jusqu'à 210 To écrits chez un développeur",
+    "date": "2026-12-14T08:37:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/58b955f12416006/6800x5100/smart/ssd-nvme.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2476897/raw.webp?fit=smartCrop&width=720&height=300&hash=2f155b29c275c0a2d825313b58d92b1294c93ca8",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2481916/raw.webp?fit=smartCrop&width=720&height=300&hash=a783d3dfd31ffecc5ba82ed667335bdb8075903a",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2484091/raw.webp?fit=smartCrop&width=720&height=300&hash=5041c5180da40f50642881000ec892fa70325e94",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2484781/raw.webp?fit=smartCrop&width=720&height=300&hash=a9e35e2cd0cbd354ed0cc0bd7bb4bdeba4858e54",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "89e3b4fc48",
   "titre": "Volkswagen lance son programme de puces automobiles pour contrer les Chinois",
   "titreOriginal": "Face à BYD et Xpeng, Volkswagen sort une carte inattendue",
@@ -20,7 +504,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.jlA6oXq2D2wj4nsMivtdLw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Prix",
+   "lien": "https://www.autoplus.fr/actualite/face-a-byd-et-xpeng-volkswagen-sort-une-carte-inattendue-1481184.html",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Les puces développées dans le cadre du projet Lambda 51° sont des systèmes sur puce (SoC) qui intègrent plusieurs fonctions électroniques sur un seul circuit. Elles gèrent le traitement des données pour les aides à la conduite, l'affichage, la connectivité et l'exécution des algorithmes d'intelligence artificielle à bord du véhicule.",
    "applications": "Ces puces seront intégrées dans les futurs véhicules de Volkswagen pour améliorer les performances des systèmes d'aide à la conduite, l'expérience utilisateur via l'info-divertissement, la télématique et les fonctions d'intelligence artificielle embarquée."
@@ -56,7 +545,8 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": []
  },
  {
   "id": "8dc8757216",
