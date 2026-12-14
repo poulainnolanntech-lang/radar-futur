@@ -1,5 +1,64 @@
 [
  {
+  "id": "cf4c8b8e4d",
+  "titre": "OVHcloud détaille la conception de ses LLM Olala",
+  "titreOriginal": "6 choix d’OVHcloud qui ont guidé la conception des LLM Olala",
+  "chapo": "L'hébergeur français OVHcloud dévoile les choix architecturaux et énergétiques qui ont guidé le développement de ses modèles de langage Olala.",
+  "resume": "L'entraînement complet du modèle Olala 1.0 mini a nécessité 1,16 GWh en s'appuyant sur trois supercalculateurs européens. OVHcloud a opté pour une architecture hybride et innovante afin de réduire la consommation énergétique et d'optimiser les performances.",
+  "corps": [
+   "Pour concevoir son modèle, OVHcloud a fait appel à trois supercalculateurs EuroHPC : JUPITER, Jean Zay et MeluXina. L'entraînement d'Olala 1.0 mini a ainsi consommé 1,16 GWh au total, en mobilisant des milliards de tokens pour le préentraînement, le recuit et l'extension de la fenêtre de contexte.",
+   "Côté architecture, l'entreprise a retenu un agencement hybride et séquentiel mêlant des couches d'attention linéaire et globale. L'intégration d'une conception LatentMoE permet quant à elle de réduire la taille des matrices de poids pour chaque expert, autorisant ainsi un nombre d'experts actifs multiplié par quatre à budget de calcul égal."
+  ],
+  "lexique": [
+   {
+    "terme": "LLM",
+    "definition": "Modèle de langage de grande taille capable de comprendre et de générer du texte."
+   },
+   {
+    "terme": "MoE",
+    "definition": "Architecture de réseau de neurones (Mixture of Experts) où seule une fraction des sous-réseaux est activée pour chaque tâche."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le modèle associe 29 couches d'attention linéaire et 7 couches d'attention globale de manière séquentielle. La technique LatentMoE projette le signal d'entrée à dimension réduite pour chaque expert, diminuant la quantité de données à transférer et le nombre de paramètres par expert.",
+   "applications": "Génération de texte et traitement automatisé du langage naturel optimisés pour la Frugalité énergétique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "OVHcloud",
+  "lieu": {
+   "nom": "Roubaix, France",
+   "lat": 50.69,
+   "lon": 3.175
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T07:21:18.601Z",
+  "dateOriginale": "2026-12-14T07:09:17.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/data-ia-1372/ovhcloud-olala-choix-231088",
+    "titre": "6 choix d’OVHcloud qui ont guidé la conception des LLM Olala",
+    "date": "2026-12-14T07:09:17.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "16e4a53b43",
   "titre": "IBM mise 10 milliards sur l'avenir de l'informatique quantique",
   "titreOriginal": "IBM vise 30 milliards de dollars de revenus annuels dans le quantique d'ici 2036",
@@ -64,7 +123,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "themeOK": true
  },
  {
   "id": "b588b48e24",
@@ -125,68 +185,8 @@
   ],
   "sourcesRedigees": 1,
   "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "17b977a777",
-  "titre": "Le Brésil instaure une taxe de 5 % sur les géants du numérique",
-  "titreOriginal": "☕️ Le Brésil taxe les géants du numérique",
-  "chapo": "Le Congrès brésilien a voté une nouvelle taxe visant les géants de la tech réalisant d'importants chiffres d'affaires mondiaux et locaux.",
-  "resume": "Le Brésil a voté une taxe de 5 % sur les services numériques pour les entreprises technologiques mondiales réalisant des seuils spécifiques de revenus. Cette mesure cible notamment la publicité en ligne, les plateformes de mise en relation et les boutiques d'applications.",
-  "corps": [
-   "Le Congrès du Brésil a validé la mise en place d'une taxe sur le numérique qui prélèvera 5 % des recettes réalisées dans le pays. Cette contribution concerne les entreprises dont le chiffre d'affaires brut mondial atteint au moins 750 millions d'euros et dont les revenus tirés des services numériques au Brésil s'élèvent à un minimum de 100 millions de reais, soit environ 16 millions d'euros.",
-   "Sont concernées les plateformes mettant en relation des vendeurs et des acheteurs, celles effectuant du commerce de données, proposant de la publicité en ligne ou autorisant le partage de contenu. Cela englobe les boutiques d'applications, les régies publicitaires, ainsi que les services de petites annonces, de VTC et de livraison à domicile. Des exceptions sont toutefois prévues, notamment pour la vente directe, les services financiers, les télécommunications et la cybersécurité.",
-   "Le gouvernement brésilien anticipe des recettes de 7 milliards de reais pour l'année 2027, soit environ 1,1 milliard d'euros. Ces fonds doivent servir à financer la protection des enfants en ligne et des données personnelles, à lutter contre la cybercriminalité et la fraude, et à soutenir le journalisme."
-  ],
-  "lexique": [
-   {
-    "terme": "Taxe sur les services numériques",
-    "definition": "Imposition prélevée sur les revenus générés par certaines activités numériques, telles que la publicité en ligne et l'intermédiation."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Jean-Ren%C3%A9_Lecerf.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "credit": "Max59116 — CC BY-SA 3.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Jean-Ren%C3%A9_Lecerf.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Prélèvement de 5 % sur les recettes de services numériques réalisées au Brésil par des entreprises franchissant des seuils de chiffre d'affaires mondial et local.",
-   "applications": "Financement de la protection des données personnelles, de la sécurité en ligne et du journalisme."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Taxe sur les services numériques",
-  "lieu": {
-   "nom": "Brasilia, Brésil",
-   "lat": -15.797,
-   "lon": -47.892
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T07:06:54.456Z",
-  "dateOriginale": "2026-12-14T07:03:59.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/le-bresil-taxe-les-geants-du-numerique/",
-    "titre": "☕️ Le Brésil taxe les géants du numérique",
-    "date": "2026-12-14T07:03:59.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2
+  "photosOK": 2,
+  "themeOK": true
  },
  {
   "id": "a23c4e5587",
@@ -205,7 +205,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Capture_d%27%C3%A9cran_-_Firefox_162.0.png/1280px-Capture_d%27%C3%A9cran_-_Firefox_162.0.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Opsec — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Capture_d%27%C3%A9cran_-_Firefox_162.0.png",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "La mise à jour bloque le paramètre de configuration qui permettait de désactiver l'interface Nova et introduit des fonctions de nettoyage d'URL et de migration de données.",
    "applications": "Navigation web sur ordinateurs et appareils mobiles."
@@ -249,7 +254,9 @@
    }
   ],
   "sourcesRedigees": 2,
-  "photosOK": 1
+  "photosOK": 2,
+  "themeOK": true,
+  "galerie": []
  },
  {
   "id": "678bde04b4",
@@ -346,7 +353,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "themeOK": true
  },
  {
   "id": "5565cad5ec",
@@ -40805,7 +40813,8 @@
    "nom": "Séoul, Corée du Sud",
    "lat": 37.566,
    "lon": 126.978
-  }
+  },
+  "themeOK": true
  },
  {
   "id": "4c6210ca2f",

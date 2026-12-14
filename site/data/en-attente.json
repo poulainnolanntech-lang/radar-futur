@@ -2623,5 +2623,62 @@
    "Formulation forte à vérifier (premiere mondiale) avec une seule source"
   ],
   "recuLe": "2026-12-13T19:17:15.742Z"
+ },
+ {
+  "id": "26796b5bf4",
+  "titre": "Panne majeure sur le cloud Microsoft Azure",
+  "titreOriginal": "☕️ Une panne de la couche de stockage Azure a entraîné celle de nombreux services",
+  "chapo": "Une défaillance de la couche de stockage a provoqué d'importantes perturbations sur les services Microsoft Azure.",
+  "resume": "Une panne majeure a frappé l'infrastructure cloud Microsoft Azure le 13 décembre, perturbant de nombreux services pendant plusieurs heures. Le dysfonctionnement est lié à une corruption mémoire du composant logiciel RDAgent après un déploiement.",
+  "corps": [
+   "De nombreux services de l'infrastructure Microsoft Azure ont connu d'importants dysfonctionnements le 13 décembre dans la soirée. L'incident, qui s'est prolongé jusqu'à tard dans la nuit, trouve son origine dans un problème affectant le composant logiciel RDAgent, qui assure la liaison entre les machines virtuelles et l'infrastructure physique de stockage.",
+   "Selon Microsoft, l'agent s'arrêtait inopinément ou refusait de démarrer, plaçant les serveurs dans un état défaillant. Les premières investigations pointent vers une corruption mémoire au niveau de ce composant, vraisemblablement déclenchée par une mise à jour. Un déploiement en cours a rapidement été suspendu pour stopper la propagation, permettant un retour progressif à la normale vers 5h30 le lendemain matin."
+  ],
+  "lexique": [
+   {
+    "terme": "Machine virtuelle",
+    "definition": "Émulation logicielle d'un ordinateur qui s'exécute sur un serveur physique."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le composant logiciel RDAgent fait la liaison entre les machines virtuelles et l'infrastructure physique de stockage, mais une défaillance de cet agent empêche les serveurs de traiter les requêtes de stockage.",
+   "applications": "Hébergement de machines virtuelles, bases de données et services cloud pour les entreprises."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft Azure",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T07:21:18.601Z",
+  "dateOriginale": "2026-12-14T07:18:22.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/brief-article/une-panne-de-la-couche-de-stockage-azure-a-entraine-celle-de-nombreux-services/",
+    "titre": "☕️ Une panne de la couche de stockage Azure a entraîné celle de nombreux services",
+    "date": "2026-12-14T07:18:22.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (historique) avec une seule source"
+  ],
+  "recuLe": "2026-12-14T07:21:18.601Z"
  }
 ]
