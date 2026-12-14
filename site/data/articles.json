@@ -1,5 +1,142 @@
 [
  {
+  "id": "cf400ba58a",
+  "titre": "Stag : simuler les changements logiciels pour éviter les pannes",
+  "titreOriginal": "Stag lève 10,2 M$ pour anticiper les défaillances liées au code généré par IA",
+  "chapo": "Avec l'IA générant toujours plus de code, les risques de bugs en production explosent. La start-up Stag lève 10,2 millions de dollars pour une plateforme capable de prédire les conséquences d'une mise à jour avant qu'elle ne soit déployée.",
+  "resume": "La jeune pousse Stag propose une solution de simulation pour anticiper les défaillances logicielles et d'infrastructure cloud. Cette technologie analyse en temps réel les dépendances complexes pour prévenir les erreurs avant la mise en production.",
+  "corps": [
+   "Le développement logiciel assisté par IA permet de produire du code à une vitesse inédite, mais cette accélération complique la vérification. Une simple modification peut impacter des services distants et provoquer des pannes en cascade. Pour répondre à ce défi, Stag a mis au point une plateforme qui modélise l'infrastructure cloud et les environnements Kubernetes des entreprises.",
+   "En s'appuyant sur un modèle causal, l'outil simule les effets d'une modification — comme un changement de règle réseau — avant son application réelle. Les équipes techniques peuvent ainsi identifier les ruptures de dépendances potentielles en amont. Cette approche, développée par une équipe issue de chez Tesla, vise à devenir un complément indispensable aux tests de code traditionnels dans des systèmes à haute fréquence de déploiement."
+  ],
+  "lexique": [
+   {
+    "terme": "Kubernetes",
+    "definition": "Système open-source permettant d'automatiser le déploiement, la mise à l'échelle et la gestion des applications conteneurisées."
+   },
+   {
+    "terme": "Modèle causal",
+    "definition": "Représentation mathématique qui permet de comprendre les relations de cause à effet au sein d'un système complexe."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/code_a7a24eb509.webp",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Utilise un modèle causal en temps réel de l'infrastructure cloud et des environnements Kubernetes pour analyser les interactions entre services et charges de travail.",
+   "applications": "Sécurisation des déploiements logiciels, prévention des pannes d'infrastructure, validation de configurations réseau complexes."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Orlando, États-Unis",
+   "lat": 28.538,
+   "lon": -81.379
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T15:29:29.958Z",
+  "dateOriginale": "2026-12-14T15:24:27.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+    "titre": "Stag lève 10,2 M$ pour anticiper les défaillances liées au code généré par IA",
+    "date": "2026-12-14T15:24:27.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/1784620871075_246b445089.jpeg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/images_c98c86a28b.jpeg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/ey_france_pole_defense_securite_siege_5c17f3bf23.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "f760878c2d",
+  "titre": "iLovePDF victime d'une intrusion : les données utilisateurs exposées",
+  "titreOriginal": "iLovePDF victime d’un piratage : voici les données concernées et ce qu’il faut surveiller",
+  "chapo": "La plateforme de gestion de fichiers PDF a confirmé, par courriel, avoir subi un accès non autorisé à ses systèmes informatiques début décembre 2026.",
+  "resume": "Une intrusion informatique a touché les systèmes d'iLovePDF le 3 décembre 2026, exposant potentiellement les identités et adresses e-mail de ses utilisateurs. L'entreprise assure toutefois que les fichiers traités et les données bancaires sont restés sécurisés.",
+  "corps": [
+   "La plateforme en ligne iLovePDF, largement utilisée pour la conversion et la manipulation de documents PDF, a été la cible d'une cyberattaque. Selon les informations transmises par l'entreprise à ses clients, un tiers non autorisé a réussi à accéder à une partie de ses serveurs le 3 décembre 2026. Si les outils de surveillance internes ont permis de bloquer l'intrusion, des données personnelles telles que les noms, prénoms et adresses électroniques des utilisateurs pourraient avoir été exfiltrées.",
+   "Malgré l'inquiétude légitime concernant la confidentialité des documents traités, iLovePDF se veut rassurant. L'entreprise indique qu'aucun fichier utilisateur, mot de passe ou donnée de paiement n'a été compromis lors de cet incident. Cette sécurité s'expliquerait par la politique de suppression automatique des documents deux heures après leur traitement sur les serveurs, ou par l'utilisation de leur application de bureau qui traite les données localement. L'entreprise, basée à Barcelone, n'a pas publié de communiqué officiel sur son site web."
+  ],
+  "lexique": [
+   {
+    "terme": "Hameçonnage",
+    "definition": "Technique frauduleuse visant à tromper un utilisateur pour lui soutirer des informations sensibles en se faisant passer pour un tiers de confiance."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'incident concerne une intrusion informatique sur les serveurs de la plateforme, permettant potentiellement l'accès à une base de données d'utilisateurs.",
+   "applications": "Non précisé"
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Barcelone, Espagne",
+   "lat": 41.385,
+   "lon": 2.173
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T15:29:29.958Z",
+  "dateOriginale": "2026-12-14T15:22:19.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2401345-ilovepdf-victime-dun-piratage-voici-les-donnees-concernees-et-ce-quil-faut-surveiller.html",
+    "titre": "iLovePDF victime d’un piratage : voici les données concernées et ce qu’il faut surveiller",
+    "date": "2026-12-14T15:22:19.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "509a1fb3d0",
   "titre": "Le Kazakhstan, berceau de la fusée soviétique, signe les Accords Artemis de la NASA",
   "titreOriginal": "The Soviet space program was born there—now it's part of NASA's new Moon program",
@@ -168,7 +305,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyZDdkMGFiMTI4MGQ0NzI0OTQwYjY4NWIzOTE0NmM3Njk?width=1260&height=708&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=cdd9d4123e948398df5f90253b8d5ebc3a5bffb3bf12585e4ac69f351bdedfc3",
+   "credit": "Photo : ouest-france.fr",
+   "lien": "https://www.ouest-france.fr/shopping/marques/back-market/le-samsung-galaxy-passe-de-1337-a-315-euros-ce-jeudi-plus-de-1-000-euros-rayes-dun-coup-sur-ce-smartphone-qui-deborde-de-puissance-eb5a6034-ed6c-11f1-abac-4b71c6510ef6",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Le module utilise les capteurs de mouvement et l'interface de gestion des boutons physiques du système d'exploitation pour détecter des pressions ou des tapotements spécifiques, lesquels sont ensuite mappés vers des commandes logicielles définies par l'utilisateur.",
    "applications": "Lancement rapide d'applications, capture d'écran, activation de la lampe torche ou déclenchement de fonctions système via des gestes physiques."
@@ -204,7 +346,33 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyZWI3Y2I2MmUyNTA4OTg2MTE4ZjJhNzY4Y2Y1Yzk2Y2U?width=1260&height=708&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=defa1de0ae6da8aa18422054f84621ece582c6ebc0659a3fec34bd59c291e475",
+    "credit": "Photo : ouest-france.fr",
+    "lien": "https://www.ouest-france.fr/shopping/marques/back-market/ce-samsung-galaxy-passe-de-1-072-a-296-euros-ce-dimanche-un-concentre-de-puissance-qui-encaisse-jeux-photos-et-applis-sans-jamais-faiblir-4ae1a9aa-ef15-11f1-a017-cdc15e202018",
+    "ia": false
+   },
+   {
+    "url": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyZGNmYjNlNGNlMDdmMzZkNjVkZDdmNWI4YjUyYTBmYTc?width=1260&height=708&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=8be37d7b155f347f793716b81d7053a91ec81963558d1553956e6458762295bf",
+    "credit": "Photo : ouest-france.fr",
+    "lien": "https://www.ouest-france.fr/shopping/marques/back-market/ce-smartphone-samsung-galaxy-passe-de-1337-a-315-euros-a-ce-prix-difficile-de-trouver-plus-puissant-pour-remplacer-un-telephone-fatigue-2fdb98ce-eefb-11f1-a017-cdc15e202018",
+    "ia": false
+   },
+   {
+    "url": "https://img.20mn.fr/Vcc-HZfORUmg7kRbVDjY7ik/1444x920_pourquoi-payer-1000-pour-le-dernier-smartphone-samsung-quand-le-galaxy-s20-fe-est-a-seulement-160",
+    "credit": "Photo : 20minutes.fr",
+    "lien": "https://www.20minutes.fr/guide-achat/high-tech-image/4268900-20261210-pourquoi-payer-1000-dernier-smartphone-samsung-quand-galaxy-s20-fe-seulement-160",
+    "ia": false
+   },
+   {
+    "url": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyNDY1NWFiMDcyYzAzNGMyNDRkZjc2ODg1ZmIwYjVjYzI?width=630&height=354&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=eef68437058358e93570c2f942622eb07311725aa44b84a018fb8a21b21b0f6a",
+    "credit": "Photo : ouest-france.fr",
+    "lien": "https://www.ouest-france.fr/shopping/high-tech/smartphone/le-tout-dernier-samsung-galaxy-sorti-en-2026-croule-sous-les-commandes-ce-vendredi-11-decembre-depuis-quil-est-a-ce-prix-jamais-vu-1831b326-f4bd-11f1-af69-3079f260c458",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "1e1401af21",
@@ -227,7 +395,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.hSAhQ8SvoS4lcM8SE42Ryg&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/technologie/%C3%A9lectronique-grand-public/netflix-d%C3%A9crypt%C3%A9-en-4k-par-une-ia-des-cl%C3%A9s-hdcp-oubli%C3%A9es-dans-303-moniteurs-ont-suffi-%C3%A0-casser-hdcp/ar-AA2jwwXW",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "L'agent IA analyse automatiquement les firmwares pour détecter des certificats et clés privées HDCP laissés par erreur par les fabricants. Ces données, couplées à la constante secrète LC128, permettent de simuler un récepteur légitime et de déchiffrer le flux vidéo protégé.",
    "applications": "Analyse de vulnérabilités matérielles, recherche en cryptographie, tests de sécurité sur les protocoles de protection des contenus numériques."
@@ -263,7 +436,8 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": []
  },
  {
   "id": "bc256a134d",
@@ -288,7 +462,12 @@
   "videos": [
    "MLBNe61-VME"
   ],
-  "image": null,
+  "image": {
+   "url": "https://d.dlnws.com/64599/1795623102-71wputg5vkl.jpg?h=1024&w=1024",
+   "credit": "Photo : dealnews.com",
+   "lien": "https://www.dealnews.com/Alienware-16-X-Aurora-Core-Ultra-9-290-HX-16-Laptop-for-2-975-free-shipping/22431174.html",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Les GPU Nvidia GeForce RTX 50 utilisent l'architecture Blackwell et la mémoire GDDR7 pour accélérer le rendu graphique 3D, le ray tracing et les calculs liés à l'intelligence artificielle, en augmentant la vitesse de transfert des données entre la mémoire vidéo et le processeur graphique.",
    "applications": "Traitement graphique intensif, rendu 3D, simulation, jeu vidéo haute fidélité et calculs liés à l'IA générative sur plateforme mobile."
@@ -332,8 +511,34 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1,
-  "videoFr": true
+  "photosOK": 2,
+  "videoFr": true,
+  "galerie": [
+   {
+    "url": "https://i.ebayimg.com/images/g/hBgAAeSwCNhrHtTn/s-l960.png",
+    "credit": "Photo : ebay.com.au",
+    "lien": "https://www.ebay.com.au/itm/880103561405",
+    "ia": false
+   },
+   {
+    "url": "https://sp628.liverpool.com.mx/i/1221723798.jpg",
+    "credit": "Photo : liverpool.com.mx",
+    "lien": "https://www.liverpool.com.mx/tienda/pdp/laptop-gamer-alienware-aurora-16-16-pulgadas-2560-x-1600-intel-core-7-240h-nvidia-geforce-rtx-5050-32-gb-ram-2-tb/999701761944",
+    "ia": false
+   },
+   {
+    "url": "https://i.ebayimg.com/images/g/TDcAAeSwIwxrHDGJ/s-l960.png",
+    "credit": "Photo : ebay.com.au",
+    "lien": "https://www.ebay.com.au/itm/880103561405",
+    "ia": false
+   },
+   {
+    "url": "https://i.ebayimg.com/images/g/R1sAAeSw0mxrHDGJ/s-l400.jpg",
+    "credit": "Photo : ebay.com.au",
+    "lien": "https://www.ebay.com.au/itm/880103561405",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "ec837d98ee",
@@ -352,7 +557,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Renault_4F4_1993_-_Mondial_de_l'Automobile_de_Paris_2016_-_001.jpg/960px-Renault_4F4_1993_-_Mondial_de_l'Automobile_de_Paris_2016_-_001.jpg",
+   "credit": "Photo : wikiwand.com",
+   "lien": "https://www.wikiwand.com/fr/articles/La_Poste_(entreprise_française)",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Le système repose sur une chaîne logistique automatisée de tri des colis couplée à un réseau de points de retrait digitaux (consignes automatiques) permettant une gestion décentralisée des flux.",
    "applications": "Optimisation de la chaîne logistique, automatisation du tri postal, gestion du dernier kilomètre via des points de retrait connectés."
@@ -388,7 +598,27 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Patio%2C_poste_centrale_du_Louvre.jpg/1280px-Patio%2C_poste_centrale_du_Louvre.jpg",
+    "credit": "Photo : fr.wikipedia.org",
+    "lien": "https://fr.wikipedia.org/wiki/La_Poste_(entreprise_française)",
+    "ia": false
+   },
+   {
+    "url": "https://c8.alamy.com/compfr/mpcjr1/la-poste-le-service-postal-francais-en-dehors-de-signer-la-vente-au-detail-mpcjr1.jpg",
+    "credit": "Photo : alamyimages.fr",
+    "lien": "https://www.alamyimages.fr/photos-images/logo-de-la-poste-française.html",
+    "ia": false
+   },
+   {
+    "url": "https://fr-academic.com/pictures/frwiki/80/Paris_musee_de_la_poste02.jpg",
+    "credit": "Photo : fr-academic.com",
+    "lien": "https://fr-academic.com/dic.nsf/frwiki/1923155",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "e5c9257296",
@@ -68949,94 +69179,6 @@
     "ia": false
    }
   ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "8b1774031c",
-  "titre": "BMW lance une mise à jour logicielle majeure pour ses véhicules électriques",
-  "titreOriginal": "BMW prépare une grosse mise à jour : voici ce qui va changer pour les propriétaires de voitures électriques",
-  "chapo": null,
-  "resume": "À partir de décembre 2026, BMW déploiera une mise à jour logicielle 11/2026.3 sur 16 millions de véhicules. La mise à jour vise à améliorer la gestion des stations de recharge saturées.",
-  "corps": [
-   "BMW prévoit d’installer une mise à jour à distance sur ses voitures électriques, introduisant 24 nouvelles fonctionnalités. Parmi celles‑ci, un système de navigation intelligent utilisera l’historique de fréquentation des bornes pour estimer la disponibilité des stations de recharge."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/04/bmw-ix3-essai-paris-nice-64.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/354696-bmw-prepare-une-grosse-mise-a-jour-voici-ce-qui-va-changer-pour-les-proprietaires-de-voitures-electriques/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 31,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T08:53:58.163Z",
-  "dateOriginale": "2026-12-06T14:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/354696-bmw-prepare-une-grosse-mise-a-jour-voici-ce-qui-va-changer-pour-les-proprietaires-de-voitures-electriques/",
-    "titre": "BMW prépare une grosse mise à jour : voici ce qui va changer pour les propriétaires de voitures électriques",
-    "date": "2026-12-06T14:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "d55c1ce6a9",
-  "titre": "Windows 3.1 tourne sur PC moderne",
-  "titreOriginal": "Windows 3.1 sur un PC récent : cette prouesse technique va ravir les nostalgiques",
-  "chapo": null,
-  "resume": "Un développeur a fait fonctionner Windows 3.1 sur un ordinateur récent, démontrant la compatibilité logicielle.",
-  "corps": [
-   "Le projet montre qu’il est possible de faire tourner des systèmes d’exploitation vieux de plus de 40 ans sur du matériel moderne, grâce à des émulateurs et des adaptations de pilotes. Cette prouesse technique ravira les nostalgiques et les passionnés de rétrogaming."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 31,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T08:53:58.163Z",
-  "dateOriginale": "2026-12-06T14:05:43.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/windows-3-1-sur-un-pc-recent-cette-prouesse-technique-va-ravir-les-nostalgiques.html",
-    "titre": "Windows 3.1 sur un PC récent : cette prouesse technique va ravir les nostalgiques",
-    "date": "2026-12-06T14:05:43.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
   "photosOK": 2,
   "lieuEssai": 1
  }
