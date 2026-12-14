@@ -2732,5 +2732,60 @@
    "Formulation forte à vérifier (record) avec une seule source"
   ],
   "recuLe": "2026-12-14T07:49:12.281Z"
+ },
+ {
+  "id": "265bf94cd2",
+  "titre": "Bram Studio intègre l'IA pour fusionner chat et interface graphique",
+  "titreOriginal": "Weaving interfaces that blend chat and GUI",
+  "chapo": "L'éditeur Bram Studio combine agents conversationnels et interface graphique pour automatiser l'annotation de podcasts et de vidéos.",
+  "resume": "Bram Studio est une application de bureau développée en Tauri qui permet d'utiliser plusieurs agents de codage pour annoter des podcasts. L'intelligence artificielle y est intégrée directement dans l'interface utilisateur pour automatiser la recherche et la création de liens explicatifs.",
+  "corps": [
+   "Présenté à l'origine comme un outil de capture d'écran, Bram Studio a évolué pour devenir un éditeur de podcasts et de vidéos. Construit sous forme de binaire unique grâce au framework Tauri et au langage Rust, le logiciel sert d'interface graphique unifiée pour interagir avec plusieurs agents de codage, tels que Claude Code, Codex, OpenCode et Antigravity. Les utilisateurs peuvent ainsi faire interagir ces agents pour relire et comparer leurs travaux respectifs.",
+   "L'une des fonctionnalités clés réside dans l'automatisation des annotations textuelles. Au lieu de rechercher manuellement des définitions ou des liens vers des pages web pour enrichir les transcriptions, l'utilisateur s'appuie sur un agent conversationnel intégré. En sélectionnant des passages précis, l'application transmet des identifiants de mots à l'agent, qui consulte des sources comme Wikipédia ou des profils professionnels pour générer automatiquement les annotations souhaitées."
+  ],
+  "lexique": [
+   {
+    "terme": "Tauri",
+    "definition": "Un framework logiciel permettant de concevoir des applications de bureau légères et sécurisées pour plusieurs systèmes d'exploitation."
+   },
+   {
+    "terme": "Agent de codage",
+    "definition": "Un programme basé sur l'intelligence artificielle capable d'assister les développeurs ou les utilisateurs dans des tâches textuelles et logicielles."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'application envoie les identifiants des mots sélectionnés par l'utilisateur à un agent d'IA, qui exécute des instructions pour chercher des sources pertinentes sur le web, rédiger les définitions et les intégrer dans l'interface graphique.",
+   "applications": "Édition assistée de podcasts et de vidéos, enrichissement automatique de transcriptions par des liens documentaires et pilotage d'agents conversationnels multiples."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-14T09:04:16.719Z",
+  "dateOriginale": "2026-12-14T09:01:56.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4259440/weaving-interfaces-that-blend-chat-and-gui.html",
+    "titre": "Weaving interfaces that blend chat and GUI",
+    "date": "2026-12-14T09:01:56.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-14T09:04:16.719Z"
  }
 ]

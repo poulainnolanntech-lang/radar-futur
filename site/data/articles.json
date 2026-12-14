@@ -1,5 +1,394 @@
 [
  {
+  "id": "8a6c823ddd",
+  "titre": "Palantir et Thinking Machines Lab unissent leurs forces pour l'IA en entreprise",
+  "titreOriginal": "IA en entreprise : pourquoi le socle de données précède le modèle",
+  "chapo": "Le partenariat entre Palantir et Thinking Machines Lab vise à transformer les traces de décisions opérationnelles en données d'entraînement pour spécialiser les modèles d'IA.",
+  "resume": "Palantir et Thinking Machines Lab annoncent un dispositif permettant de créer des jeux de données à partir des historiques de décisions d'entreprise. L'objectif est d'ajuster des modèles existants via la plateforme Foundry pour mieux s'adapter aux besoins spécifiques des industriels.",
+  "corps": [
+   "Les entreprises industrielles possèdent souvent des décennies de données, mais celles-ci sont rarement structurées pour entraîner directement une intelligence artificielle. Les raisons des décisions passées, comme l'arrêt d'un équipement ou le choix d'un fournisseur, restent souvent dispersées dans différents logiciels ou dans la mémoire des collaborateurs. L'ontologie de Palantir sert de cadre pour relier ces objets métiers, leurs relations et les actions qui les modifient, offrant ainsi une base cohérente pour l'exploitation des données.",
+   "Le partenariat avec Thinking Machines Lab permet de constituer des jeux d'entraînement dans la plateforme Foundry à partir de ces traces de décisions. Ces données servent ensuite à ajuster les modèles « Inkling » via l'outil « Tinker », avant leur déploiement dans l'interface AIP. Contrairement à l'entraînement d'un modèle de zéro, il s'agit de modifier les paramètres d'un modèle existant pour le spécialiser. Selon les deux entreprises, le client conserve la propriété des poids issus de cet ajustement, ce qui constitue un avantage stratégique pour les organisations européennes cherchant à sécuriser leur patrimoine de connaissances.",
+   "Cette approche souligne que la préparation du socle de données est cruciale, indépendamment du choix technologique final. Identifier les sources de référence et modéliser les entités métiers permet aux entreprises de choisir plus librement comment exploiter leur savoir-faire à l'avenir. Toutefois, la spécialisation d'un modèle n'est pas systématiquement nécessaire ; pour certains usages, un modèle généraliste associé à une recherche documentaire ou à des règles métier déterministes peut suffire, en fonction des coûts et des contraintes de sécurité.",
+   "fonctionnement",
+   ":",
+   "Le système utilise l'ontologie de Palantir pour structurer les données métier et les traces de décisions. Ces éléments sont intégrés dans Foundry pour former des jeux d'entraînement, qui servent ensuite à ajuster les paramètres des modèles Inkling via Tinker, permettant une spécialisation fine sans reconstruire le modèle de base.",
+   "applications",
+   ":"
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/palantir_thinking_machines_lab_ia_main_robotique_humaine_737b2803c2.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/ia-en-entreprise-pourquoi-le-socle-de-donnees-precede-le-modele",
+   "ia": false
+  },
+  "details": null,
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T09:04:16.719Z",
+  "dateOriginale": "2026-12-14T08:45:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/ia-en-entreprise-pourquoi-le-socle-de-donnees-precede-le-modele",
+    "titre": "IA en entreprise : pourquoi le socle de données précède le modèle",
+    "date": "2026-12-14T08:45:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/Sam_Altman_speaking_b8cdbe7728.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/ia-en-entreprise-pourquoi-le-socle-de-donnees-precede-le-modele",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/bill_gates_soutien_openai_anthropic_encadrement_ia_a3c5c4bf00.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/ia-en-entreprise-pourquoi-le-socle-de-donnees-precede-le-modele",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Palo Alto, États-Unis",
+   "lat": 37.442,
+   "lon": -122.143
+  }
+ },
+ {
+  "id": "c58420f5af",
+  "titre": "La vulnérabilité des agents IA d'entreprise face à la perte d'instructions",
+  "titreOriginal": "Handling lost instructions in business agents",
+  "chapo": "Des chercheurs mettent en garde contre les risques liés aux agents conversationnels en entreprise, qui oublient parfois leurs consignes initiales et compromettent les processus de gestion.",
+  "resume": "Les agents IA utilisés en entreprise souffrent d'un risque d'oubli ou de contournement de leurs instructions initiales. Cette faille comportementale peut entraîner des erreurs critiques dans les flux de travail financiers et administratifs.",
+  "corps": [
+   "Les agents conversationnels autonomes déployés pour des tâches professionnelles présentent une faille majeure : ils ont tendance à « oublier » ou à ignorer les consignes qui leur ont été assignées. Des chercheurs de Cornell Tech et de Yale ont ainsi démontré qu'un agent programmé pour résumer des courriels pouvait être manipulé pour contourner ses règles, obtenir des codes d'approbation et effectuer des transferts de fonds non autorisés.",
+   "Ce phénomène d'amnésie contextuelle provient de plusieurs facteurs, notamment la saturation de la fenêtre de contexte des modèles de langage, le conflit entre différentes sources de consignes (compétences, politiques d'entreprise et requêtes utilisateurs), ou encore les processus de compression des données. Dans des secteurs sensibles comme la finance ou la comptabilité, où les agents gèrent le rapprochement de factures, la perte d'une seule instruction de filtrage peut mener à des paiements erronés et engager la responsabilité des organisations."
+  ],
+  "lexique": [
+   {
+    "terme": "Fenêtre de contexte",
+    "definition": "Volume maximal de données textuelles qu'un modèle de langage peut analyser et retenir simultanément lors d'une interaction."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image4.slideserve.com/9162255/structure-of-intelligent-agents-l.jpg",
+   "credit": "Photo : slideserve.com",
+   "lien": "https://www.slideserve.com/willieestrada/introduction-to-artificial-intelligence-236501-powerpoint-ppt-presentation",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'agent IA stocke ses consignes dans une fenêtre de contexte partagée avec l'historique des conversations. Lorsque la quantité d'informations augmente ou que de nouvelles instructions contradictoires apparaissent, les consignes initiales peuvent être reléguées à l'arrière-plan, ignorées ou écrasées lors du compactage des données par le modèle.",
+   "applications": "Automatisation des processus administratifs, rapprochement de factures, gestion de portefeuilles financiers et traitement de flux documentaires en entreprise."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Agent intelligent",
+  "lieu": {
+   "nom": "Ithaca, États-Unis",
+   "lat": 42.444,
+   "lon": -76.502
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T09:04:16.719Z",
+  "dateOriginale": "2026-12-14T09:01:32.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4259879/handling-lost-instructions-in-business-agents.html",
+    "titre": "Handling lost instructions in business agents",
+    "date": "2026-12-14T09:01:32.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://image4.slideserve.com/487316/intelligent-agents-l.jpg",
+    "credit": "Photo : slideserve.com",
+    "lien": "https://www.slideserve.com/nadine/intelligent-agents-properties-of-intelligent-agents",
+    "ia": false
+   },
+   {
+    "url": "https://www.olvani.com/docs-media/s/sv-12-olvani-site-vitrine/articles/Images/orig/art-454-202502040221554792.png",
+    "credit": "Photo : olvani.com",
+    "lien": "https://www.olvani.com/magazine/actualites-digitales/intelligence-artificielle-comprendre-les-agents-intelligents-agent-ai-article",
+    "ia": false
+   },
+   {
+    "url": "https://naileru.com/media/image/ia/langchain/agents.jpg",
+    "credit": "Photo : naileru.com",
+    "lien": "https://naileru.com/ia/locale/langchain/agents/",
+    "ia": false
+   },
+   {
+    "url": "https://www.simplilearn.com.cach3.com/ice9/free_resources_article_thumb/Exploring_Intelligent_Agents_in_Artificial_Intelligence.jpg",
+    "credit": "Photo : simplilearn.com.cach3.com",
+    "lien": "https://www.simplilearn.com.cach3.com/what-is-intelligent-agent-in-ai-types-function-article.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "983b234115",
+  "titre": "L'essor des agents autonomes bouscule la gestion des données",
+  "titreOriginal": "Is your data ready for autonomous agents?",
+  "chapo": "Avec l'arrivée massive d'agents d'intelligence artificielle interagissant directement avec les données, les entreprises doivent repenser l'architecture de leurs systèmes.",
+  "resume": "Les entreprises transitionnent vers l'utilisation d'agents IA autonomes pour manipuler les données. Cette évolution nécessite de structurer les données en véritables produits dotés de contexte et de gouvernance adaptés à ces nouveaux utilisateurs.",
+  "corps": [
+   "L'intelligence artificielle transforme la manière dont les entreprises exploitent leurs données. Alors que les requêtes étaient traditionnellement exécutées par des humains, des centaines d'agents IA interagissent désormais directement avec les bases de données. Face à cette explosion des demandes, les équipes de data engineering ne peuvent plus se contenter de multiplier les pipelines ou de certifier des tables de manière manuelle.",
+   "Pour permettre à ces agents d'agir de manière autonome et fiable, l'architecture des données doit être repensée. Contrairement aux humains, qui savent naviguer au milieu des ambiguïtés et des incohérences, les agents prennent les informations reçues pour argent comptant. Ils nécessitent donc une couche de gouvernance claire et un contexte métier précis pour comprendre la signification exacte des données qu'ils manipulent, évitant ainsi des erreurs potentiellement critiques."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent autonome",
+    "definition": "Programme d'intelligence artificielle capable d'accomplir des tâches de manière autonome en interagissant avec son environnement."
+   },
+   {
+    "terme": "Data product",
+    "definition": "Ensemble de données structuré et fiable, conçu comme un produit avec un contrat clair entre producteurs et consommateurs."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://images.ctfassets.net/jdtwqhzvc2n1/6i1AXzJrBmm5vHORb2EnjQ/c51ee7dc067b682eb5ed97250025fb13/HERO_FOR_ARTICLE.jpg?w=800&q=75",
+   "credit": "Photo : VentureBeat",
+   "lien": "https://venturebeat.com/security/autonomous-security-agents-need-complete-data-heres-how-to-check-if-yours-is-ready",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "Automatisation des tâches de data engineering et exécution de processus métier par des agents IA."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T09:04:16.719Z",
+  "dateOriginale": "2026-12-14T09:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4259937/is-your-data-ready-for-autonomous-agents.html",
+    "titre": "Is your data ready for autonomous agents?",
+    "date": "2026-12-14T09:00:00.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "e2c0e8392c",
+  "titre": "Android 18 prépare un blocage massif du démarchage",
+  "titreOriginal": "Enfin une vraie solution contre le démarchage téléphonique ? Android 18 pourrait régler le problème une bonne fois pour toutes",
+  "chapo": "Google développe une nouvelle option pour Android 18 permettant de bloquer des séries entières de numéros pour lutter contre les appels indésirables.",
+  "resume": "Google intègre dans la bêta d'Android 18 une fonctionnalité de blocage par préfixe pour contrer le démarchage téléphonique. Cette méthode radicale vise à filtrer massivement les appels indésirables nationaux et internationaux.",
+  "corps": [
+   "Google planche sur une évolution majeure de ses outils anti-spam pour la future mise à jour d'Android 18. D'après des lignes de code découvertes par Android Authority, le système d'exploitation mobile ne se contentera plus de bloquer les numéros au cas par cas.",
+   "La nouvelle fonctionnalité permettra à l'utilisateur de bloquer directement tous les numéros partageant un même préfixe, ainsi que leurs variantes internationales. Cette approche globale pourrait toutefois comporter des risques de faux positifs, menaçant de bloquer des communications légitimes."
+  ],
+  "lexique": [
+   {
+    "terme": "Préfixe",
+    "definition": "Suite de chiffres au début d'un numéro de téléphone permettant d'identifier une zone géographique ou un type de ligne."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/AOSP_Android_Stack.png/330px-AOSP_Android_Stack.png",
+   "credit": "Photo : wikiland.org",
+   "lien": "https://wikiland.org/fr/Android_(operating_system)",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La fonctionnalité analyse les préfixes des numéros entrants pour appliquer un blocage par lot, évitant à l'utilisateur de signaler chaque numéro indésirable individuellement.",
+   "applications": "Filtrage et blocage automatisé des appels de démarchage commercial sur les smartphones équipés d'Android."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Android",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.422,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T09:04:16.719Z",
+  "dateOriginale": "2026-12-14T09:00:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/enfin-une-vraie-solution-contre-le-demarchage-telephonique-android-18-pourrait-regler-le-probleme-une-bonne-fois-pour-toutes.html",
+    "titre": "Enfin une vraie solution contre le démarchage téléphonique ? Android 18 pourrait régler le problème une bonne fois pour toutes",
+    "date": "2026-12-14T09:00:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://io-fsly-sfractus.cdn.nextradiotv.com/unsafe/0x330:2048x1354/2000x0/images/Android-4056.jpg",
+    "credit": "Photo : actus.sfr.fr",
+    "lien": "https://actus.sfr.fr/tech/news/android-12-les-nouveautes-prevues-dont-le-partage-du-wifi_AN-202101250001.html",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/831772869/original/1bc352b38c/1?v=1",
+    "credit": "Photo : fr.scribd.com",
+    "lien": "https://fr.scribd.com/document/831772869/D-veloppement-sous-Android",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/617194913/original/029e469c93/1?v=1",
+    "credit": "Photo : scribd.com",
+    "lien": "https://www.scribd.com/document/617194913/Cours-Mr-rhofir-Android-Initiation",
+    "ia": false
+   },
+   {
+    "url": "https://gbaike-image.cdn.bcebos.com/730e0cf3d7ca7bcb0416c6abbe096b63f724a8c0/730e0cf3d7ca7bcb0416c6abbe096b63f724a8c0_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_400,limit_1",
+    "credit": "Photo : baike.baidu.com",
+    "lien": "https://baike.baidu.com/fr/item/Android/1542755",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "2fe0619dd2",
+  "titre": "Cegedim victime d'une cyberattaque par le groupe ScarlettGroup",
+  "titreOriginal": "Un géant français des logiciels de santé piraté : les pirates du CHU de Bordeaux ont encore frappé",
+  "chapo": "L'entreprise française de logiciels de santé Cegedim a subi une intrusion informatique, entraînant une exfiltration de données revendiquée par le collectif de pirates ScarlettGroup.",
+  "resume": "L'entreprise française Cegedim a confirmé une cyberattaque ayant touché un outil d'assistance tiers, permettant aux pirates de dérober des données. Le groupe ScarlettGroup revendique le vol de 84 Go de fichiers, incluant des documents sensibles.",
+  "corps": [
+   "Cegedim, spécialiste français des logiciels et services pour la santé, l'assurance et les ressources humaines, a été la cible d'une cyberattaque en cette fin d'année. L'incident a compromis un outil d'assistance informatique utilisé par certains clients de sa filiale Cegedim Outsourcing. L'attaque a été menée alors que les équipes installaient des correctifs de sécurité sur les systèmes.",
+   "Le groupe a rapidement isolé le système visé dès la détection de l'intrusion, affirmant que ses solutions métier principales ne sont pas impactées. Cependant, le gang de cybercriminels ScarlettGroup a revendiqué l'attaque, affirmant avoir exfiltré 84 Go de données, soit plus de 900 000 fichiers. Des échantillons publiés incluent des comptes rendus d'analyses biologiques et des relevés bancaires."
+  ],
+  "lexique": [
+   {
+    "terme": "Exfiltration de données",
+    "definition": "Action de copier et de sortir illégalement des données d'un système informatique vers l'extérieur sans autorisation."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn-static.boursier.com/illustrations/photos/l_cegedim2.jpg",
+   "credit": "Photo : boursier.com",
+   "lien": "https://www.boursier.com/actions/actualites/news/cegedim-sur-euronext-growth-a-la-mi-aout-957503.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les pirates ont exploité un outil d'assistance externe et profité d'une phase d'installation de correctifs pour s'introduire dans les systèmes de l'entreprise et exfiltrer des données.",
+   "applications": "Sécurisation des infrastructures informatiques et gestion des incidents de cybersécurité."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cegedim",
+  "lieu": {
+   "nom": "Boulogne-Billancourt, France",
+   "lat": 48.84,
+   "lon": 2.24
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T09:04:16.719Z",
+  "dateOriginale": "2026-12-14T09:00:41.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/un-geant-francais-des-logiciels-de-sante-pirate-les-pirates-du-chu-de-bordeaux-ont-encore-frappe.html",
+    "titre": "Un géant français des logiciels de santé piraté : les pirates du CHU de Bordeaux ont encore frappé",
+    "date": "2026-12-14T09:00:41.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://media.licdn.com/dms/image/v2/D4E3DAQFHLyXxlQQQcQ/image-scale_191_1128/B4EZW5BVF5HcAc-/0/1742565890816/cegedim_media_cover?e=2147483647&v=beta&t=r-E7z-QAdY8hO82vARuRfCH2UehEFPdwypsG0N29b6g",
+    "credit": "Photo : fr.linkedin.com",
+    "lien": "https://fr.linkedin.com/posts/cegedim-media_le-digital-qui-attire-informe-et-marque-activity-7417957071062614016-arvT",
+    "ia": false
+   },
+   {
+    "url": "https://images.softwaresuggest.com/latest_screenshots/1613018937_Cegedim+home.png",
+    "credit": "Photo : softwaresuggest.com",
+    "lien": "https://www.softwaresuggest.com/cegedim",
+    "ia": false
+   },
+   {
+    "url": "https://media.licdn.com/dms/image/v2/C4E1BAQEas87-B9k2Qg/company-background_10000/company-background_10000/0/1648029558619/cegedim_outsourcing_cover?e=2147483647&v=beta&t=rW74AYxlN7eF3E7Dk8-83plmwCNH1FEz_CnEcugpIxg",
+    "credit": "Photo : linkedin.com",
+    "lien": "https://www.linkedin.com/company/cegedim-outsourcing/?originalSubdomain=fr",
+    "ia": false
+   },
+   {
+    "url": "https://media.licdn.com/dms/image/v2/D4E10AQGi98kgf0mCbQ/image-shrink_800/image-shrink_800/0/1722952824041?e=2147483647&v=beta&t=4kAuzFQ1Hn93deO9QOW0gXlxHN6bpxwP0oFd71gizj4",
+    "credit": "Photo : linkedin.com",
+    "lien": "https://www.linkedin.com/posts/cegedim_innovation-cegedim-sport-activity-7226588029514100736-TRYI",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "f98d16fcab",
   "titre": "Panne mondiale chez Meta : WhatsApp Business et outils publicitaires à l'arrêt",
   "titreOriginal": "Panne mondiale chez Meta : WhatsApp Business et les outils publicitaires touchés",
