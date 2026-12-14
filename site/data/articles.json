@@ -1,5 +1,345 @@
 [
  {
+  "id": "33e7db8a27",
+  "titre": "Urgence cybersécurité : Microsoft corrige une faille IIS activement exploitée",
+  "titreOriginal": "Microsoft publie un correctif de sécurité d'urgence pour les pros suite à une « exploitation active »",
+  "chapo": "Microsoft a publié hors cycle un correctif critique pour Internet Information Services (IIS) après la détection d'une exploitation active par des attaquants.",
+  "resume": "Une vulnérabilité critique (CVE-2026-105519) dans IIS permet à un attaquant non authentifié de contourner les restrictions d'accès et d'exécuter du code à distance. C'est la deuxième mise à jour urgente de Windows en une semaine, après une faille similaire dans ASP.NET.",
+  "corps": [
+   "Microsoft a alerté les professionnels de l'informatique sur une menace imminente en publiant une mise à jour de sécurité d'urgence pour Internet Information Services (IIS) sous Windows et Windows Server. Cette intervention hors du calendrier habituel est justifiée par la confirmation d'une « exploitation active » de la faille, identifiée sous le numéro CVE-2026-105519. Le géant de Redmond recommande l'installation immédiate du correctif, en priorité sur les serveurs exposés à Internet et hébergeant des applications critiques.",
+   "La vulnérabilité permet à un attaquant non authentifié de contourner certaines restrictions d'accès aux applications. Selon Microsoft, l'exploitation de cette faille peut entraîner l'exposition d'informations sensibles, l'accès à des fonctionnalités protégées, un déni de service ou, dans le pire des cas, l'exécution de code à distance. Cette capacité d'intrusion représente un risque majeur pour la confidentialité et l'intégrité des systèmes d'information des entreprises.",
+   "Cette alerte survient dans un contexte de tensions accrues sur la sécurité de l'écosystème Windows. Il s'agit de la deuxième mise à jour critique publiée en moins d'une semaine. Le 7 décembre, Microsoft avait déjà corrigé une vulnérabilité dans le framework ASP.NET, surnommée « NemesIIS », qui présentait un risque d'exécution de code à distance avec un indice de gravité de 8,1/10. Cette faille ciblait spécifiquement les applications utilisant l'authentification par formulaires ASP.NET avec des restrictions d'accès basées sur la configuration.",
+   "Pour les administrateurs systèmes, la procédure recommandée par Microsoft est stricte : prioriser les serveurs IIS accessibles depuis l'extérieur, notamment ceux gérant des fonctions d'administration ou des données confidentielles. Il est impératif d'installer les dernières mises à jour de Windows et du .NET Framework, puis de redémarrer les machines concernées. Microsoft souligne qu'il n'existe aucune solution de contournement efficace autre que l'application du correctif, même si des pare-feu d'application Web (WAF) peuvent temporairement limiter l'exposition.",
+   "Enfin, le constructeur met en garde contre les clés de machine potentiellement compromises. Même après l'installation du correctif, les attaquants pourraient utiliser des clés volées précédemment. Il est donc conseillé de renouveler les clés compromises pour sécuriser durablement l'infrastructure. Cette série d'incidents rappelle l'importance de la veille de sécurité et de la réactivité dans la gestion des vulnérabilités des systèmes d'exploitation et des serveurs web.",
+   "La rapidité avec laquelle ces failles sont exploitées souligne la nécessité pour les organisations de maintenir leurs systèmes à jour et de surveiller activement leurs environnements. La publication de ces correctifs hors cycle témoigne de la gravité de la situation et de la volonté de Microsoft de protéger ses clients professionnels contre des menaces concrètes et en cours."
+  ],
+  "lexique": [
+   {
+    "terme": "IIS (Internet Information Services)",
+    "definition": "Un serveur web développé par Microsoft qui permet d'héberger des sites web et des applications sur les systèmes d'exploitation Windows."
+   },
+   {
+    "terme": "Exploitation active",
+    "definition": "Terme utilisé par les éditeurs de sécurité pour indiquer qu'une vulnérabilité est déjà utilisée par des attaquants dans la nature, rendant la mise à jour urgente."
+   },
+   {
+    "terme": "Exécution de code à distance (RCE)",
+    "definition": "Une vulnérabilité qui permet à un attaquant d'exécuter du code malveillant sur un système distant sans interaction locale, compromettant ainsi le contrôle de la machine."
+   }
+  ],
+  "videos": [
+   "9z_fYMoBxZQ"
+  ],
+  "image": {
+   "url": "https://images.ginjfo.com/2025/09/Windows111080p.jpg",
+   "credit": "Photo : GinjFo",
+   "lien": "https://www.ginjfo.com/actualites/logiciels/windows-11/windows-11-kb5143579-kb5143578-correctif-urgence-faille-iis-20261211-20261211",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille CVE-2026-105519 exploite une logique de contournement des restrictions d'accès dans IIS. Un attaquant peut envoyer des requêtes spécifiques pour contourner les contrôles de sécurité et accéder à du code ou des données protégées, permettant potentiellement l'injection de code à distance.",
+   "innovation": "Aucune innovation technologique n'est associée à cette nouvelle, il s'agit d'une correction de sécurité (patch) pour un logiciel existant.",
+   "applications": "Serveurs web IIS sous Windows et Windows Server, applications d'entreprise hébergées sur ces serveurs, infrastructures critiques exposées à Internet.",
+   "limites": "Le correctif ne protège pas contre l'utilisation de clés de machine déjà volées avant l'application du patch. Les pare-feu d'application Web (WAF) ne remplacent pas la mise à jour du système d'exploitation et du serveur web."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Internet Information Services",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 67,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T11:30:09.590Z",
+  "dateOriginale": "2026-12-14T11:23:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/microsoft-publie-un-correctif-de-securite-durgence-pour-les-pros-suite-a-une-exploitation-active-510079.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Microsoft publie un correctif de sécurité d'urgence pour les pros suite à une « exploitation active »",
+    "date": "2026-12-14T11:23:55.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNeVJvUkZmZkNsX1dZVEVTYUdpT3RPdnlwR1FxOVI0anJNQll6ZEJaTngxUlBydms4Q2RfX2p0R1dWblE5M0lRTW5qWW9LSzdjRk53b0JVODE5SnJtdEg4MV9la2Q0LUxMOEp5cV9rR1k2YTJQNHdqbGFFcVM4UFdaTjNpbHNhakZrb3k4RnpYZXE4bTJvTlk4eTNJb21hanZKVHlQUTRqSGJWc18xaFlNSHV3OE5hUDdEUkZsNktuYXpIZzhsa1pkZ2hPaUZfOEFneEFIX3Vn?oc=5",
+    "titre": "Microsoft publie un correctif de sécurité d'urgence pour les pros suite à une « exploitation active",
+    "date": "2026-12-14T11:23:55.000Z",
+    "langue": "fr",
+    "extrait": "Microsoft publie un correctif de sécurité d'urgence pour les pros suite à une « exploitation active. Microsoft publie un correctif de sécurité d'urgence pour les pros suite à une « exploitation active ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "9a1eb910b9",
+  "titre": "Panne majeure sur Azure : la redondance cloud en question",
+  "titreOriginal": "Azure outage hits MongoDB, Snowflake, and others as cloud redundancy falls short",
+  "chapo": "Une panne de onze heures sur le cloud de Microsoft a frappé plusieurs services mondiaux et perturbé des secteurs clés, révélant les limites des architectures géographiques.",
+  "resume": "Une défaillance logicielle sur les serveurs de stockage Azure a provoqué une panne mondiale de onze heures, touchant des plateformes de données et des infrastructures critiques. Microsoft a réussi à stabiliser la situation après avoir stoppé ses déploiements et identifié un problème de corruption mémoire.",
+  "corps": [
+   "Une panne d'une ampleur rare a touché Microsoft Azure, privant de nombreux clients d'accès à leurs services de stockage pendant près de onze heures. L'incident a débuté à cause d'une défaillance du « Host Agent », connu sous le nom de RDAgent, qui gère les serveurs de stockage de l'infrastructure. D'après le rapport d'incident de l'entreprise, des problèmes de corruption de mémoire au sein de cet agent ont provoqué des arrêts inopinés, entraînant la mise hors ligne de machines virtuelles et de bases de données dépendantes dans plusieurs régions.",
+   "Plus d'une douzaine de services ont subi des perturbations, allant de SQL Database à Databricks en passant par Cosmos DB. L'impact s'est fait ressentir à l'échelle mondiale : la compagnie aérienne indienne IndiGo a dû annuler environ 12 % de ses vols programmés, tandis que des acteurs majeurs du logiciel et de la donnée tels que MongoDB, Snowflake et Elastic ont signalé des indisponibilités ou des ralentissements sur leurs clusters hébergés. Microsoft a indiqué avoir stoppé ses activités de déploiement pour limiter l'impact et stabiliser les serveurs, tout en écartant l'hypothèse d'une cyberattaque à ce stade de l'enquête."
+  ],
+  "lexique": [
+   {
+    "terme": "Redondance cloud",
+    "definition": "Duplication des données et des infrastructures sur plusieurs sites géographiques pour garantir la continuité des services en cas de panne."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.5VRjnamsWWJVyIG7Ap-SdQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Computerworld",
+   "lien": "https://www.computerworld.com/article/4260343/azure-outage-hits-mongodb-snowflake-and-others-as-cloud-redundancy-falls-short-2.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La panne est liée au logiciel de gestion des serveurs de stockage (Host Agent ou RDAgent) qui a subi une corruption de mémoire, rendant le stockage inaccessible et provoquant la chute en cascade des machines virtuelles et bases de données dépendantes.",
+   "applications": "Hébergement de données d'entreprise, infrastructures cloud, services logiciels en ligne et gestion de transports aériens."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft Azure",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.122
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T11:30:09.590Z",
+  "dateOriginale": "2026-12-14T11:23:10.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4260337/azure-outage-hits-mongodb-snowflake-and-others-as-cloud-redundancy-falls-short.html",
+    "titre": "Azure outage hits MongoDB, Snowflake, and others as cloud redundancy falls short",
+    "date": "2026-12-14T11:23:10.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "06132af1be",
+  "titre": "Android 18 intègre les bases du futur codec vidéo AV2 de Google",
+  "titreOriginal": "Android 18 prépare l'arrivée de l'AV2, le codec qui promet des vidéos YouTube 30 % plus légères",
+  "chapo": "Google intègre les premières références au codec vidéo AV2 dans la première version bêta d'Android 18, ouvrant la voie à des flux plus légers.",
+  "resume": "La première bêta d'Android 18 contient des indices sur la prise en charge future du codec AV2, successeur de l'AV1. Développé par l'Alliance for Open Media, il promet une compression améliorée de 30 % pour une qualité équivalente, bien que le décodeur matériel ne soit pas encore intégré au système d'exploitation mobile.",
+  "corps": [
+   "Google prépare discrètement l'avenir de la diffusion vidéo sur mobile. Des références au nouveau codec AV2 ont été découvertes dans le code de la première bêta d'Android 18, quelques mois seulement après la finalisation des spécifications de ce format par l'Alliance for Open Media.",
+   "Pour l'instant, le système d'exploitation mobile apprend tout juste à reconnaître les fichiers encodés en AV2, en identifiant notamment les pistes audio et vidéo ainsi que les profils HDR10 et HDR10+. Toutefois, aucun décodeur matériel ou logiciel n'est encore directement actif dans cette version d'essai, ce qui empêche pour l'instant la lecture effective de telles vidéos.",
+   "Ce nouveau format succède à l'AV1 avec l'ambition de réduire d'environ 30 % la quantité de données nécessaires pour une qualité d'image similaire. Un gain précieux pour les utilisateurs sur réseaux mobiles, alors que des plateformes comme YouTube envisagent des diffusions sur le Web dès le début de l'année 2027.",
+   "Cependant, la complexité de calcul de l'AV2 pose des défis techniques majeurs. Selon VideoLAN, qui a déjà conçu un décodeur logiciel nommé dav2d, l'AV2 se révèle environ cinq fois plus complexe à décoder que l'AV1, rendant indispensable l'intégration future de puces compatibles pour préserver la batterie des smartphones."
+  ],
+  "lexique": [
+   {
+    "terme": "Codec",
+    "definition": "Dispositif ou programme capable de coder et de décoder un flux de données, ici des fichiers vidéo."
+   },
+   {
+    "terme": "HDR10",
+    "definition": "Format de métadonnées pour la vidéo à grande plage dynamique, améliorant les contrastes et les couleurs."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2486920/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644275-android-18-prepare-l-arrivee-de-l-av2-le-codec-qui-promet-des-videos-youtube-30-plus-legeres.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le codec AV2 compresse les flux vidéo numériques pour réduire leur poids lors du transport sur les réseaux, en s'appuyant sur des algorithmes plus performants que son prédécesseur AV1.",
+   "innovation": "Une efficacité de compression accrue d'environ 30 % par rapport à l'AV1, permettant d'alléger le trafic de données sur les réseaux mobiles à qualité d'image égale.",
+   "applications": "Diffusion de vidéos en streaming sur Internet et les appareils mobiles, notamment via des plateformes comme YouTube et Netflix.",
+   "limites": "La complexité de décodage de l'AV2 est nettement supérieure à celle de l'AV1, ce qui nécessite une adaptation matérielle pour éviter une surconsommation de la batterie des smartphones."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Android 18",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 68,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-14T11:30:09.590Z",
+  "dateOriginale": "2026-12-14T11:20:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644275-android-18-prepare-l-arrivee-de-l-av2-le-codec-qui-promet-des-videos-youtube-30-plus-legeres.html",
+    "titre": "Android 18 prépare l'arrivée de l'AV2, le codec qui promet des vidéos YouTube 30 % plus légères",
+    "date": "2026-12-14T11:20:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOcEItTU11M2JUOVp5bmRXSjY4bDA1R2ZPblhtdDNBUy1YcmFwaVg1MFBvOG1VbHkzenVwaWdSbWpBb195QUFCM0NXbzQtc1NoZDFDT0l3SGk2RzhuSEZORnM0amJqUG1Ic0FCZGg3UkpLU3BNZjhlRmdQYlFGUXF0OXB5YllqT0ZubDY0UkY4dEZpTDJBSGQySWRtNHZNSXBvR2xQNE1MZjlmSnlvTjNyMXRIUm1nc3djYWU1SFR2RjVnQmw2Vkk1WmxLT1NzRTd4Y2pB?oc=5",
+    "titre": "Android 18 prépare l'arrivée de l'AV2, le codec qui promet des vidéos YouTube 30 % plus légères",
+    "date": "2026-12-14T11:20:00.000Z",
+    "langue": "fr",
+    "extrait": "Android 18 prépare l'arrivée de l'AV2, le codec qui promet des vidéos YouTube 30 % plus légères. Android 18 prépare l'arrivée de l'AV2, le codec qui promet des vidéos YouTube 30 % plus légères Clubic.com",
+    "verification": true
+   },
+   {
+    "nom": "labomobile.net",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5YeFRGM1JEeWtkZTlFNUNrRjBOWmt2eWxfQjdsY05JTGN5cGdHc2tYa2hoRW43Ul9zZlJSa0FxX042TElvWXUtWDBTWTlGd2phTE53bW5Fdw?oc=5",
+    "titre": "Android 18 prépare la prise en charge du codec AV2",
+    "date": "2026-12-14T10:47:53.000Z",
+    "langue": "fr",
+    "extrait": "Android 18 prépare la prise en charge du codec AV2. Android 18 prépare la prise en charge du codec AV2 labomobile.net",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.2xpakxUjBa_PGu7Q9CfigA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/android-18-pr%C3%A9pare-l-arriv%C3%A9e-de-l-av2-le-codec-qui-promet-des-vid%C3%A9os-youtube-30-plus-l%C3%A9g%C3%A8res/ar-AA2jw5et",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/C_18_dragon_ball_Z.jpg/1280px-C_18_dragon_ball_Z.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Miguel Discart — CC BY-SA 2.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:C_18_dragon_ball_Z.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/0ad741c02486920/3840x2160/smart/lecture-video-smartphone.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644275-android-18-prepare-l-arrivee-de-l-av2-le-codec-qui-promet-des-videos-youtube-30-plus-legeres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486056/raw.webp?fit=smartCrop&width=720&height=300&hash=943df2d18107e25edba5b6d4b60c2032c710c5b5",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644275-android-18-prepare-l-arrivee-de-l-av2-le-codec-qui-promet-des-videos-youtube-30-plus-legeres.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "e318fe9c6e",
+  "titre": "Démission chez Google : un ingénieur s'insurge contre l'IA",
+  "titreOriginal": "“Le rythme imprudent du développement de l'IA m'alarme” : après 14 ans chez Google, un ingénieur claque la porte",
+  "chapo": "Après quatorze ans passés chez Google, un ingénieur logiciel quitte l'entreprise en dénonçant le rythme de développement de l'intelligence artificielle et l'abandon des restrictions sur les armes autonomes.",
+  "resume": "Un ingénieur senior a démissionné de Google pour protester contre l'utilisation de l'intelligence artificielle dans des projets militaires et l'accélération des recherches sur les modèles capables de s'améliorer eux-mêmes. Il critique un revirement des engagements éthiques de l'entreprise concernant les armes autonomes.",
+  "corps": [
+   "Jeff Klingner, ingénieur logiciel senior qui a notamment contribué aux évolutions de Google Traduction, a officialisé sa démission dans une lettre ouverte. Il pointe du doigt la décision de l'entreprise de modifier ses principes éthiques en février 2025 et la signature d'un contrat avec le Pentagone autorisant l'usage de ses technologies dans des opérations classifiées.",
+   "L'ancien salarié s'inquiète également de la course aux armements technologiques internes, affirmant que l'entreprise déploie massivement des outils où l'intelligence artificielle participe à la conception des générations suivantes de logiciels, alimentant une dynamique qu'il juge imprudente."
+  ],
+  "lexique": [
+   {
+    "terme": "Armes autonomes",
+    "definition": "Systèmes d'armes capables de sélectionner et d'engager des cibles sans intervention humaine directe."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269602/617a2dbc-le-rythme-imprudent-du-developpement-de-l-ia-m-alarme-apres-14-ans-chez-google-un-ingenieur-claque-la-porte__1200_678__0-0-2580-1354.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/le-rythme-imprudent-du-developpement-de-l-ia-m-alarme-apres-14-ans-chez-google-un-ingenieur-claque-la-porte-n269602.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "Développement de logiciels par IA, applications militaires et systèmes automatisés."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.422,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T11:30:09.590Z",
+  "dateOriginale": "2026-12-14T11:19:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/le-rythme-imprudent-du-developpement-de-l-ia-m-alarme-apres-14-ans-chez-google-un-ingenieur-claque-la-porte-n269602.html",
+    "titre": "“Le rythme imprudent du développement de l'IA m'alarme” : après 14 ans chez Google, un ingénieur claque la porte",
+    "date": "2026-12-14T11:19:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269602/617a2dbc-le-rythme-imprudent-du-developpement-de-l-ia-m-alarme-apres-14-ans-chez-google-un-ingenieur-claque-la-porte__1200_678__0-0-2580-1454.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/le-rythme-imprudent-du-developpement-de-l-ia-m-alarme-apres-14-ans-chez-google-un-ingenieur-claque-la-porte-n269602.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269602/617a2dbc-le-rythme-imprudent-du-developpement-de-l-ia-m-alarme-apres-14-ans-chez-google-un-ingenieur-claque-la-porte__1200_1200__396-0-2112-1716.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/le-rythme-imprudent-du-developpement-de-l-ia-m-alarme-apres-14-ans-chez-google-un-ingenieur-claque-la-porte-n269602.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269602/617a2dbc-le-rythme-imprudent-du-developpement-de-l-ia-m-alarme-apres-14-ans-chez-google-un-ingenieur-claque-la-porte__1200_900__0-0-2580-1454.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/le-rythme-imprudent-du-developpement-de-l-ia-m-alarme-apres-14-ans-chez-google-un-ingenieur-claque-la-porte-n269602.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "6406a5d9f0",
   "titre": "Discord Phoenix : la refonte en Rust divise la consommation mémoire par cinq",
   "titreOriginal": "☕️ Discord Phoenix : la version native en Rust est en test chez les abonnés Nitro",
@@ -67721,235 +68061,6 @@
    "nom": "Shenzhen, China",
    "lat": 22.543,
    "lon": 114.058
-  }
- },
- {
-  "id": "c7cbbc053c",
-  "titre": "Windows Explorer révèlera l’application bloquant la suppression de fichiers",
-  "titreOriginal": "L’explorateur de fichier Windows va enfin vous dire quelle est l’appli qui vous empêche de supprimer ce fichier récalcitrant",
-  "chapo": null,
-  "resume": "Microsoft prévoit d’ajouter une fonction dans Windows 11 pour identifier l’application qui empêche la suppression d’un fichier. Cette mise à jour simplifiera la gestion des erreurs de suppression.",
-  "corps": [
-   "La prochaine mise à jour de Windows 11, annoncée par Neowin, introduira une nouvelle fenêtre pop‑up dans l’Explorateur de fichiers. Elle indiquera le nom de l’application qui utilise le fichier, permettant aux utilisateurs de le fermer directement ou de prendre les mesures nécessaires pour libérer la ressource. Cette amélioration vise à réduire les frustrations liées aux erreurs de suppression fréquentes."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.vDVkjJlOgBSvzYxlyq_gVA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/logiciel/l-explorateur-de-fichier-windows-va-enfin-vous-dire-quelle-est-l-appli-qui-vous-emp%C3%AAche-de-supprimer-ce-fichier-r%C3%A9calcitrant/ar-AA2j00l6",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "score": 39,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T06:43:11.586Z",
-  "dateOriginale": "2026-12-07T06:38:31.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/microsoft/3354637_lexplorateur-de-fichier-windows-va-enfin-vous-dire-quelle-est-lappli-qui-vous-empeche-de-supprimer-ce-fichier-recalcitrant",
-    "titre": "L’explorateur de fichier Windows va enfin vous dire quelle est l’appli qui vous empêche de supprimer ce fichier récalcitrant",
-    "date": "2026-12-07T06:38:31.000Z",
-    "langue": "fr"
-   }
-  ],
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Redmond, USA",
-   "lat": 47.674,
-   "lon": -122.121
-  }
- },
- {
-  "id": "8ace608a68",
-  "titre": "Princeton : des neurones vivants intègrent un ordinateur pour réduire la conso",
-  "titreOriginal": "Des neurones vivants pour faire fonctionner un ordinateur : une technologie qui pourrait révolutionner l’IA ?",
-  "chapo": "Face à la voracité énergétique des data centers, des chercheurs de Princeton ont associé des cellules cérébrales vivantes à des composants électroniques microscopiques.",
-  "resume": "Une équipe de l'Université de Princeton a développé un dispositif 3D combinant des dizaines de milliers de neurones vivants et de l'électronique. L'objectif est d'exploiter l'efficacité énergétique du cerveau humain pour créer des systèmes de calcul futurs beaucoup moins gourmands en électricité.",
-  "corps": [
-   "Les systèmes d'intelligence artificielle actuels, comme Gemini et ses concurrents, s'appuient sur des serveurs massifs qui consomment des quantités considérables d'énergie. Selon l'Agence internationale de l'énergie, les centres de données ont absorbé environ 415 térawattheures en 2024, une figure qui pourrait plus que doubler d'ici 2030. Pour Tian-Ming Fu, professeur adjoint à Princeton, l'énergie est le véritable goulot d'étranglement de l'IA, le cerveau humain ne consommant qu'un millionième de l'énergie des systèmes actuels pour des tâches similaires.",
-   "Pour répondre à ce défi, les chercheurs ont conçu un dispositif informatique tridimensionnel qui intègre des dizaines de milliers de neurones vivants à des composants électroniques microscopiques. Ce système hybride vise à exploiter les capacités naturelles de traitement de l'information des cellules cérébrales. L'ambition est de fusionner la biologie et l'électronique pour obtenir des architectures de calcul plus performantes et radicalement moins énergivores, ouvrant la voie à une nouvelle ère de l'informatique biologique.",
-   "Ce projet s'inscrit dans une tendance plus large visant à repenser les fondements matériels de l'informatique face aux limites physiques de la silicium. En s'inspirant de l'efficacité biologique, les scientifiques espèrent surmonter les contraintes thermiques et énergétiques qui freinent le développement de l'IA à grande échelle. Bien que cette technologie en soit encore à ses débuts, elle pourrait redéfinir la manière dont nous concevons les processeurs de demain."
-  ],
-  "lexique": [
-   {
-    "terme": "Neurones vivants",
-    "definition": "Cellules cérébrales biologiques cultivées en laboratoire et intégrées à un circuit électronique pour effectuer des opérations de calcul."
-   },
-   {
-    "terme": "Térawattheure (TWh)",
-    "definition": "Unité de mesure de l'énergie électrique équivalente à un million de mégawattheures, utilisée pour quantifier la consommation des grands réseaux et data centers."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "images/8ace608a68.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": {
-   "fonctionnement": "Le dispositif associe physiquement des neurones vivants à des composants électroniques microscopiques dans une structure 3D. Les cellules cérébrales traitent l'information en s'appuyant sur leurs propriétés biologiques naturelles, tandis que l'électronique gère l'interface et le contrôle du système, permettant un traitement de données plus efficace sur le plan énergétique.",
-   "applications": "Développement de futurs systèmes d'intelligence artificielle et de centres de données nécessitant une consommation électrique drastiquement réduite, ainsi que création de nouveaux types de processeurs bio-électroniques."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T06:33:56.618Z",
-  "dateOriginale": "2026-12-07T06:30:44.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/neurones-vivants-ordinateur-ia.html",
-    "titre": "Des neurones vivants pour faire fonctionner un ordinateur : une technologie qui pourrait révolutionner l’IA ?",
-    "date": "2026-12-07T06:30:44.000Z",
-    "langue": "fr"
-   }
-  ],
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Princeton, USA",
-   "lat": 40.343,
-   "lon": -74.655
-  }
- },
- {
-  "id": "8bcce6bb89",
-  "titre": "Peugeot 208 électrique : recharge en 15 minutes",
-  "titreOriginal": "Rechargée en 15 minutes chrono : la future Peugeot 208 électrique va changer la donne",
-  "chapo": null,
-  "resume": "Peugeot prépare la 208 électrique avec une recharge 10‑80 % en 15 min grâce à la plateforme STLA One 800 V. Le modèle promet une autonomie de 400 km et une recharge rapide de 100 kW.",
-  "corps": [
-   "Peugeot travaille sur la prochaine version de la 208 électrique, intégrant la plateforme STLA One à 800 V pour permettre une recharge 10‑80 % en 15 minutes. Le véhicule maintiendra une autonomie de 400 km, tandis que la recharge rapide sera limitée à 100 kW, offrant un 20‑80 % en une demi‑heure. Cette évolution vise à concurrencer les modèles les plus récents du marché.",
-   "non précisé"
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/VinFast_taxis_charging_at_an_electric_vehicle_charging_station.jpg/1280px-VinFast_taxis_charging_at_an_electric_vehicle_charging_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lien": "https://commons.wikimedia.org/wiki/File:VinFast_taxis_charging_at_an_electric_vehicle_charging_station.jpg",
-   "ia": false,
-   "credit": "Baoothersks — CC BY 4.0, via Wikimedia Commons"
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "score": 40,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T06:02:02.043Z",
-  "dateOriginale": "2026-12-07T06:00:37.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/rechargee-15-minutes-chrono-future-peugeot-208-electrique-va-changer-donne.html",
-    "titre": "Rechargée en 15 minutes chrono : la future Peugeot 208 électrique va changer la donne",
-    "date": "2026-12-07T06:00:37.000Z",
-    "langue": "fr"
-   }
-  ],
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Poissy, France",
-   "lat": 48.814,
-   "lon": 1.963
-  }
- },
- {
-  "id": "3d83166f02",
-  "titre": "GM brevète un chauffage de cabine utilisant la chaleur des freins",
-  "titreOriginal": "New GM patent extends winter range by using brakes to heat the cabin",
-  "chapo": "Pour réduire la perte d'autonomie des véhicules électriques par grand froid, General Motors a obtenu un brevet qui récupère la chaleur générée par le freinage pour chauffer l'habitacle.",
-  "resume": "Ce système détourne la chaleur perdue lors du freinage vers le circuit de climatisation de la voiture. Il vise à diminuer l'usage du chauffage électrique, principal facteur de réduction d'autonomie en hiver.",
-  "corps": [
-   "Les véhicules électriques perdent jusqu'à 30 ou 40 % de leur autonomie par temps froid, principalement à cause de l'énergie nécessaire pour chauffer l'habitacle. General Motors a obtenu le 19 novembre le brevet US20260364997A1, intitulé « Electric Vehicle Cabin Heating Using Brake Waste Heat ». Ce système récupère la chaleur générée par la friction des plaquettes sur les disques de frein, une énergie qui est normalement dissipée dans l'air.",
-   "Lorsque la température extérieure descend sous les 5 °C, une ventilation aspire l'air réchauffé par les freins et le canalise à travers des tuyaux vers le système de chauffage, ventilation et climatisation (HVAC) du véhicule. Cette approche permet de compléter le chauffage électrique standard, réduisant ainsi la consommation de batterie. Bien que son efficacité soit limitée pour les conducteurs qui utilisent peu les freins, comme en conduite sur autoroute ou avec le mode une pédale, cette innovation offre une solution ingénieuse pour valoriser une énergie autrement perdue.",
-   "Ce brevet s'inscrit dans une démarche d'optimisation énergétique globale des véhicules électriques. En réutilisant la chaleur résiduelle du système de freinage mécanique, GM cherche à améliorer le confort des passagers sans impacter négativement l'autonomie. Cette technologie pourrait devenir un atout majeur pour les constructeurs souhaitant rassurer les clients sur les performances hivernales de leurs modèles électriques."
-  ],
-  "lexique": [
-   {
-    "terme": "HVAC",
-    "definition": "Système de chauffage, ventilation et climatisation (Heating, Ventilation, and Air Conditioning) d'un véhicule, responsable du contrôle de la température et de la qualité de l'air dans l'habitacle."
-   },
-   {
-    "terme": "Chaleur de freinage",
-    "definition": "Énergie thermique générée par la conversion de l'énergie cinétique du véhicule en chaleur lors de la friction entre les plaquettes et les disques de frein."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.2wpp5JMUz6zlVRzcdZzjPA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : The Cool Down on MSN",
-   "lien": "https://www.msn.com/en-us/autos/electric-cars/gm-patent-targets-winter-ev-range-loss-by-redirecting-wasted-brake-heat-into-the-cabin/ar-AA2jqssm",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système capte la chaleur produite par la friction des freins à chaque décélération. Un ventilateur pousse cet air réchauffé à travers des conduites vers le réseau HVAC du véhicule, permettant de préchauffer l'air de l'habitacle lorsque les températures sont inférieures à 5 °C.",
-   "applications": "Réduction de la consommation d'énergie pour le chauffage des véhicules électriques par temps froid, amélioration de l'autonomie en hiver, valorisation des énergies de récupération dans l'automobile."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "concept",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "automobile",
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T00:45:33.991Z",
-  "dateOriginale": "2026-12-07T00:45:24.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Electrek",
-    "url": "https://electrek.co/2026/12/06/new-gm-patent-extends-winter-range-by-using-brakes-to-heat-the-cabin/",
-    "titre": "New GM patent extends winter range by using brakes to heat the cabin",
-    "date": "2026-12-07T00:45:24.000Z",
-    "langue": "en"
-   }
-  ],
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.tOO0R6S-iQ0R2rvy18AqsQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : InsideEVs on MSN",
-    "lien": "https://www.msn.com/en-ca/news/other/gm-thinks-heat-from-ev-brakes-could-boost-winter-range/ar-AA2j7uUY",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Detroit, USA",
-   "lat": 42.331,
-   "lon": -83.046
   }
  }
 ]
