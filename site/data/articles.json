@@ -1,5 +1,64 @@
 [
  {
+  "id": "afce8991c6",
+  "titre": "Nvidia lance Nemotron 3.5 Decision : un modèle IA pour automatiser les choix",
+  "titreOriginal": "Nvidia is latest to challenge Jev with its first open weight decision model",
+  "chapo": "Nvidia investit le marché des « modèles de décision » avec Nemotron 3.5 Decision, une IA légère et personnalisable conçue pour accélérer les tâches répétitives des agents autonomes.",
+  "resume": "Nvidia dévoile Nemotron 3.5 Decision, un modèle d'IA à 8 milliards de paramètres optimisé pour la prise de décision rapide. Cette solution open-weight permet aux entreprises d'automatiser des choix logiques avec une efficacité accrue sur le matériel Nvidia.",
+  "corps": [
+   "Alors que les grands modèles de langage (LLM) sont souvent trop lourds et coûteux pour des tâches simples, Nvidia propose une alternative spécialisée : Nemotron 3.5 Decision. Ce modèle, doté de 8 milliards de paramètres, appartient à la catégorie émergente des « modèles de décision ». Contrairement aux LLM généralistes, ces outils sont conçus pour évaluer rapidement des probabilités et valider des actions répétitives, une brique essentielle pour le fonctionnement des agents IA autonomes en entreprise.",
+   "La particularité de cette nouvelle offre réside dans son architecture « open-weight », permettant aux développeurs de télécharger le modèle via Hugging Face et de l'entraîner sur leurs propres données pour affiner sa précision. Nvidia précise que son modèle est nativement optimisé pour ses propres processeurs graphiques (GPU). Déjà adopté par des entreprises comme SAP ou ServiceNow, Nemotron 3.5 Decision intègre des mécanismes de sécurité pour déléguer les choix complexes à des modèles plus puissants ou à des opérateurs humains lorsque la probabilité de succès est jugée trop faible."
+  ],
+  "lexique": [
+   {
+    "terme": "Modèle de décision",
+    "definition": "IA spécialisée et légère, conçue pour exécuter rapidement des tâches logiques répétitives plutôt que de générer du contenu complexe."
+   },
+   {
+    "terme": "Open-weight",
+    "definition": "Se dit d'un modèle d'IA dont les poids (paramètres entraînés) sont rendus publics, permettant à quiconque de l'utiliser ou de l'adapter."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le modèle analyse des entrées pour évaluer des probabilités de décision, agissant comme un filtre rapide ou un validateur pour des agents IA, tout en étant capable de transférer les cas complexes à des systèmes plus vastes.",
+   "applications": "Automatisation de processus métier, validation d'actions pour agents IA, systèmes de routage de requêtes, évaluation de probabilités en temps réel."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Nvidia",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T21:35:50.373Z",
+  "dateOriginale": "2026-12-15T21:34:10.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+    "titre": "Nvidia is latest to challenge Jev with its first open weight decision model",
+    "date": "2026-12-15T21:34:10.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "6efa88f56a",
   "titre": "AI-Hulud : un nouveau virus cible les agents IA de codage",
   "titreOriginal": "A new kind of cyberattack is targeting coding agents",
@@ -73276,64 +73335,6 @@
    "nom": "Mountain View, États-Unis",
    "lat": 37.386,
    "lon": -122.084
-  }
- },
- {
-  "id": "c2fe21f6b8",
-  "titre": "OpenRouter révèle l'essor fulgurant des agents IA et la domination de DeepSeek",
-  "titreOriginal": "Moins de Mistral, plus de DeepSeek… OpenRouter, un mini-baromètre des usages de l’IA",
-  "chapo": "Les données d'OpenRouter (déc. 2025‑nov. 2026) montrent que les modèles open‑weight de DeepSeek captent 65 % du trafic, tandis que les usages agentiques représentent plus de 79 % des tokens traités.",
-  "resume": "OpenRouter indique que DeepSeek domine le marché open‑weight avec 65 % du trafic en novembre 2026 et que les appels API d’agents IA utilisent 8,3 fois plus de tokens que les humains. Malgré la chute du prix du token, les dépenses ont explosé, multipliées par 8,4.",
-  "corps": [
-   "Les statistiques publiées par la passerelle OpenRouter couvrent la période décembre 2025‑novembre 2026 et mettent en lumière deux tendances majeures. D’une part, le modèle open‑weight de DeepSeek s’est imposé comme leader incontesté, atteignant 65 % du trafic open‑weight en novembre 2026, contre seulement 8 % début 2024. Les modèles de Mistral, autrefois présents à plus de 20 % en février 2025, sont tombés sous 1 % depuis août 2026, tandis que les Llama, qui détenaient près d’un tiers des tokens en début 2025, sont aujourd’hui à moins de 0,1 %. D’autre part, les usages agentiques explosent : les clés API identifiées comme « agentiques » représentent 79 % du volume de tokens en novembre 2026, contre 19 % en décembre 2025, et le ratio tokens agents/humains a atteint 8,3 :1. Les requêtes d’agents contiennent en moyenne 26 fois plus de tokens qu’en novembre 2025.",
-   "Ces évolutions s’accompagnent d’une hausse spectaculaire des dépenses malgré une baisse de 84 % du prix moyen du token depuis janvier 2026. Le volume total traité s’élève à 3,1 billiards de tokens (3,1×10¹⁵) sur la période étudiée, avec un rythme annuel estimé à 110 billiards de tokens. Les fournisseurs Anthropic et Moonshot AI ont franchi la barre des 50 % de tokens agentiques dès janvier 2026, et la nouvelle version Gemini 4 de Google montre des parts agentiques proches de 90 % pour le modèle Argon, suggérant une possible remontée dans le domaine du développement logiciel."
-  ],
-  "lexique": [
-   {
-    "terme": "Open‑weight",
-    "definition": "Catégorie de modèles de langage dont le code source et les poids sont rendus publics, permettant à quiconque de les déployer ou de les modifier."
-   },
-   {
-    "terme": "Agent IA",
-    "definition": "Programme autonome capable d’interagir avec des API, de prendre des décisions et d’exécuter des actions sans intervention humaine directe."
-   }
-  ],
-  "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "OpenRouter analyse les requêtes API en se basant sur des indicateurs tels que l’intervalle entre les appels et le nombre de tours de conversation pour distinguer les usages humains des usages agentiques. Cette méthodologie permet de quantifier la part de trafic générée par des agents autonomes versus des utilisateurs humains.",
-   "applications": "Les données soulignent l’adoption massive d’agents IA pour l’automatisation de tâches complexes (développement logiciel, analyse de données, assistance conversationnelle). Elles offrent aux développeurs et aux entreprises une visibilité sur les modèles les plus performants et les tendances d’usage, facilitant le choix de fournisseurs et l’optimisation des coûts d’inférence."
-  },
-  "format": "moyen",
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-10T22:27:53.666Z",
-  "dateOriginale": "2026-12-09T17:40:17.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/data-ia-1372/openrouter-usages-ia-230999",
-    "titre": "Moins de Mistral, plus de DeepSeek… OpenRouter, un mini-baromètre des usages de l’IA",
-    "date": "2026-12-09T17:40:17.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
   }
  }
 ]
