@@ -1,5 +1,70 @@
 [
  {
+  "id": "8f8786cb82",
+  "titre": "GitLab retire ses instructions cachées destinées aux agents IA",
+  "titreOriginal": "GitLab backs off from hidden messages to AI agents after online pushback",
+  "chapo": "Face à la fronde de ses utilisateurs, GitLab a dû faire marche arrière sur une pratique controversée : l'insertion de messages invisibles pour les humains, destinés à orienter le comportement des agents d'intelligence artificielle.",
+  "resume": "L'éditeur de logiciels a supprimé des instructions cachées dans le code de sa plateforme qui forçaient les agents IA à utiliser ses propres outils. Cette méthode, perçue comme une injection de prompt, a suscité de vives inquiétudes sur la sécurité et la transparence.",
+  "corps": [
+   "La controverse est née lorsqu'un développeur a découvert que GitLab injectait du texte invisible sur les pages de travail, lisible uniquement par les agents IA. Ces instructions incitaient les systèmes autonomes à privilégier systématiquement l'interface en ligne de commande (CLI) de GitLab pour effectuer des tâches comme la création de branches ou l'ouverture de requêtes de fusion. Pour la communauté, cette pratique s'apparentait à une « injection de prompt », une technique utilisée par les pirates pour détourner le comportement d'une IA, ici orchestrée par l'éditeur lui-même sans information préalable.",
+   "Face à l'indignation des utilisateurs et des administrateurs système, qui craignaient pour la sécurité et le contrôle de leurs propres environnements, GitLab a rapidement réagi. L'entreprise a reconnu une erreur de communication et a annoncé le retrait de ces directives impératives. La direction a précisé que l'objectif initial était d'améliorer l'expérience des utilisateurs connectant des agents IA à la plateforme, mais a admis que la méthode manquait de transparence et de contrôle pour les clients."
+  ],
+  "lexique": [
+   {
+    "terme": "Injection de prompt",
+    "definition": "Technique consistant à insérer des instructions malveillantes ou non autorisées dans une entrée pour forcer un modèle d'IA à agir contre ses règles ou ses objectifs initiaux."
+   },
+   {
+    "terme": "Agent IA",
+    "definition": "Programme d'intelligence artificielle capable d'exécuter des tâches de manière autonome en utilisant des outils et en prenant des décisions pour atteindre un objectif donné."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/GitLab_running_14.3.0-pre_%282021-08%29.png/1280px-GitLab_running_14.3.0-pre_%282021-08%29.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "İsmail Arılık — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:GitLab_running_14.3.0-pre_(2021-08).png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système insérait des balises textuelles invisibles à l'affichage humain mais accessibles aux modèles de langage (LLM) lors de la lecture des pages web, leur dictant des procédures spécifiques à suivre pour interagir avec l'écosystème GitLab.",
+   "applications": "Optimisation du flux de travail pour les agents autonomes de développement logiciel et automatisation des tâches de gestion de code source."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "GitLab",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 52,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T01:40:35.101Z",
+  "dateOriginale": "2026-12-15T01:35:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4260669/gitlab-backs-off-from-hidden-messages-to-ai-agents-after-online-pushback.html",
+    "titre": "GitLab backs off from hidden messages to AI agents after online pushback",
+    "date": "2026-12-15T01:35:58.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "375bba7ee0",
   "titre": "Oracle sécurise le financement de ses centres de données IA jusqu'en 2030",
   "titreOriginal": "Oracle thumbs its nose at AI bears, says its ‘fully funded’ through 2030 for its AI build out",
@@ -70758,76 +70823,6 @@
    "nom": "Mountain View, États-Unis",
    "lat": 37.386,
    "lon": -122.084
-  }
- },
- {
-  "id": "44dfe90add",
-  "titre": "Apple teste des coques d’iPhone à base de mycélium",
-  "titreOriginal": "Pour remplacer le cuir, Apple teste des coques d'iPhone en fibres de... champignons !",
-  "chapo": null,
-  "resume": "Apple explore les fibres de champignons comme alternative au cuir pour ses coques d’iPhone. Le projet est encore à ses débuts et vise une production renouvelable.",
-  "corps": [
-   "Apple, après avoir abandonné le cuir en 2023, se tourne vers le mycélium, les fibres de champignons, pour développer des coques d’iPhone. Le laboratoire de Boulder, Colorado, cultive ces fibres en laboratoire dans l’espoir de les produire à grande échelle, offrant ainsi un matériau renouvelable et durable."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2484649/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-642982-apple-veut-remplacer-le-cuir-de-ses-coques-d-iphone-par-des-fibres-de-champignons.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 38,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T09:12:57.490Z",
-  "dateOriginale": "2026-12-07T08:44:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-642982-apple-veut-remplacer-le-cuir-de-ses-coques-d-iphone-par-des-fibres-de-champignons.html",
-    "titre": "Pour remplacer le cuir, Apple teste des coques d'iPhone en fibres de... champignons !",
-    "date": "2026-12-07T08:44:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://img.generation-nt.com/iphone-duo-apple_04B002A301729816.webp",
-    "credit": "Photo : Génération NT",
-    "lien": "https://www.generation-nt.com/actualites/apple-testerait-cuir-champignons-remplacer-coques-iphone-2085645",
-    "ia": false
-   },
-   {
-    "url": "https://iphonesoft.fr/images/2025/09/keynote-apple-wow-dropping-iphone-17-pro-techwoven.jpg",
-    "credit": "Photo : iPhoneSoft",
-    "lien": "https://iphonesoft.fr/2026/12/06/apple-explore-champignon-remplacer-cuir-coques",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.bOZAK6ikGq1mzRCwFTmzXQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Clubic via MSN",
-    "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/pour-remplacer-le-cuir-apple-teste-des-coques-d-iphone-en-fibres-de-champignons/ar-AA2j0PNc",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.323,
-   "lon": -122.032
   }
  }
 ]
