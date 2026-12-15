@@ -10474,5 +10474,524 @@
   ],
   "photosOK": 2,
   "lieuEssai": 1
+ },
+ {
+  "id": "770b8f29dd",
+  "titre": "Android 18 en bêta : gestion souple de la mémoire et nouvelles fonctions pour les Pixel",
+  "titreOriginal": "Android 18 est disponible en bêta : nouveautés, date de sortie et comment l’installer…",
+  "chapo": "Google lance la première bêta d’Android 18, réservée à 22 modèles Pixel, avec une gestion plus flexible de la mémoire et d’autres améliorations système.",
+  "resume": "Le 4 décembre 2026, Google a mis à disposition la bêta 1 d’Android 18, code‑nom Daifuku, pour 22 appareils Pixel. Parmi les nouveautés, la mémoire des applications en arrière‑plan devient « souple », le décodage PNG passe à Rust et un sélecteur de photos convertit HEIF en JPEG à la volée. La version finale est attendue au deuxième trimestre 2027.",
+  "corps": [
+   "Google a annoncé le 4 décembre 2026 le déploiement de la première bêta d’Android 18, nom de code Daifuku, sur 22 appareils Pixel compatibles. Cette version précède la sortie finale prévue pour le deuxième trimestre 2027, après une phase de stabilité des API prévue en février 2027. Le nouveau mode de développement d’Android supprime les « Developer Previews » au profit de bêta toutes les deux semaines, afin d’accélérer les retours des développeurs.",
+   "Parmi les changements les plus notables, la gestion de la mémoire en arrière‑plan a été rendue plus souple : les applications qui consomment de la RAM sans interface visible (synchronisation, lecture audio, localisation…) ne sont plus immédiatement fermées lorsqu’elles dépassent leurs limites, mais voient leur mémoire compressée. Cette approche vise à améliorer la continuité des services tout en préservant les ressources du système.",
+   "Le décodage des images PNG a été réécrit en Rust, un langage réputé pour éliminer les failles de mémoire, renforçant ainsi la sécurité du système. Un nouveau sélecteur de photos permet de convertir automatiquement les fichiers HEIF en JPEG pour les applications qui ne supportent pas le format, sans altérer l’image originale. D’autres améliorations incluent un mode bureau plus fluide, la prise en charge native des applications web et la possibilité pour les constructeurs de remplacer la police système.",
+   "L’accès à la bêta reste limité aux appareils Pixel listés (Pixel 10, 10 Pro, 10 Pro XL, 10 Pro Fold, 10a, etc.). L’installation se fait via le site officiel ou Android Flash Tool, avec recommandation de sauvegarde préalable. Google précise que la bêta n’est pas destinée au grand public, les fonctionnalités visibles restant limitées et plusieurs bugs encore présents.",
+   "Si Android 18 poursuit son évolution, on peut s’attendre à l’intégration de Gemini Intelligence, annoncée avec Android 17, ainsi qu’à de futures mises à jour mineures chaque trimestre après la version finale. Ces innovations pourraient renforcer la compétitivité d’Android face à iOS, notamment sur la gestion de la mémoire et la sécurité du code."
+  ],
+  "lexique": [
+   {
+    "terme": "Rust",
+    "definition": "Langage de programmation système conçu pour garantir la sécurité mémoire et prévenir les vulnérabilités comme les dépassements de tampon."
+   },
+   {
+    "terme": "HEIF",
+    "definition": "Format d’image haute efficacité qui offre une meilleure compression que le JPEG, mais qui n’est pas encore supporté par toutes les applications Android."
+   },
+   {
+    "terme": "Compression de RAM",
+    "definition": "Technique qui réduit la taille des données en mémoire vive sans les supprimer, permettant de libérer de l’espace tout en conservant l’état de l’application."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Android 18 introduit une gestion dynamique de la RAM : lorsqu’une application en arrière‑plan dépasse sa quota, le système compresse ses données au lieu de la fermer, libérant ainsi de la mémoire sans interrompre le service. Le décodage PNG, désormais écrit en Rust, élimine les vulnérabilités liées aux dépassements de tampon, améliorant la robustesse du système.",
+   "innovation": "Gestion souple de la mémoire en arrière‑plan, décodage PNG en Rust, conversion HEIF→JPEG à la volée, mode bureau amélioré, activation native des applications web et personnalisation de la police système.",
+   "applications": "Optimisation de la batterie et des performances pour les appareils Android, meilleure compatibilité des formats d’image pour les développeurs d’apps, expérience plus fluide en mode multitâche et sur les écrans pliables, renforcement de la sécurité des applications qui manipulent des images.",
+   "limites": "Bêta réservée à 22 modèles Pixel, fonctionnalités encore incomplètes et bugs signalés, certaines améliorations (ex. Gemini Intelligence) non encore déployées, besoin de sauvegarde et de connaissances techniques pour installer la version complète via Android Flash Tool."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 72,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T09:45:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2394199-android-18-nouveautes-date-de-sortie-compatibilite-comment-linstaller.html",
+    "titre": "Android 18 est disponible en bêta : nouveautés, date de sortie et comment l’installer…",
+    "date": "2026-12-07T09:45:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "KultureGeek",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaWRSYTZpblFwU2pBc1pnNEVyak5lazl4ems3MlFZQnp2Y2haVWhLcXZ6NmJEQzhyMzhyWUxSREtySUJIRkUySkNOWjdBcVVmWUREUjRmVU8tQ2htVTA4S05fN0pYUjRIUFNCWUxUOVdDNnFDYzRwalRvc1JnNTN0MkhWVGF4Zw?oc=5",
+    "titre": "Android 18 est officialisé : voici les nouveautés et la bêta",
+    "date": "2026-12-05T07:00:00.000Z",
+    "langue": "fr",
+    "extrait": "Android 18 est officialisé : voici les nouveautés et la bêta. Android 18 est officialisé : voici les nouveautés et la bêta KultureGeek",
+    "verification": true
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcVY0SWRFbG9QRFAtMnZzemZkdEFjN1ZyaVNlTllkZWxrQWdkN0NEbmhLa19lVGNxSWd4VTFYbkMwaTRzc1lDNnRRMjZQTWhpbVoweUNpenRRUG1MN3U3R2dqSVZya3NPa253UVBKcXNfcFFQaEdwQXhWMGZUT2tBS0ozbndTa0VScXpTYldTaGlvZFZfek5qM2d2Um1XZHhKbDEwd1ZCTTZtMllQTWNnU2g5NV9CSFBtRTdPUGNGSQ?oc=5",
+    "titre": "Android 18 Beta : nouveautés et fonctions pour Pixel",
+    "date": "2026-12-05T08:23:55.000Z",
+    "langue": "fr",
+    "extrait": "Android 18 Beta : nouveautés et fonctions pour Pixel. Android 18 Beta : nouveautés et fonctions pour Pixel KarloBag.eu",
+    "verification": true
+   },
+   {
+    "nom": "Meteora Web",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRHU3YXFBWmFxMThHa0lNdXpYajlBT1NyaERjbUxyUDlSQkhWV3ppSzA1OVZsRTF0R2pIOW1EcktSOHlXNHNSYThyeG5zckhzbFhsczN4RDJsdWRnU1luVU9xZ0E2b1VqYkZfNG5zRjlTR0ppT0VMMEVVdUFzRGFZTGlOd1RmTlBhaGJMZXExbVdiQQ?oc=5",
+    "titre": "Android 18 Beta 1 sur Pixel, nouveautés et installation",
+    "date": "2026-12-06T00:34:59.000Z",
+    "langue": "fr",
+    "extrait": "Android 18 Beta 1 sur Pixel, nouveautés et installation. Android 18 Beta 1 sur Pixel, nouveautés et installation Meteora Web",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.39,
+   "lon": -122.08
+  }
+ },
+ {
+  "id": "d5090625ed",
+  "titre": "Cryptographie internet : OpenAI et Anthropic dévoilent des failles face aux navigateurs post‑quantique",
+  "titreOriginal": "OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256",
+  "chapo": "Les géants de l'IA confirment que les algorithmes actuels, dont le P‑256, sont vulnérables aux nouvelles attaques découvertes par l'IA.",
+  "resume": "OpenAI et Anthropic ont publié des preuves de failles dans les protocoles cryptographiques largement utilisés sur le web. Ces découvertes accélèrent la transition vers la cryptographie post‑quantique (PQC) recommandée par les gouvernements et les acteurs de la cybersécurité.",
+  "corps": [
+   "Les deux leaders de l’intelligence artificielle, OpenAI et Anthropic, ont annoncé avoir identifié des vulnérabilités exploitables dans les algorithmes de courbe elliptique P‑256, encore très répandus dans les navigateurs web. Les failles, découvertes à l’aide de modèles d’IA capables de générer des attaques cryptographiques, permettent de réduire la sécurité des échanges HTTPS et des signatures numériques.",
+   "Ce constat intervient alors que les autorités publiques et les grands fournisseurs technologiques incitent à migrer vers des schémas de cryptographie post‑quantique (PQC). La communauté de la cybersécurité voit dans ces révélations un signal fort : les algorithmes classiques ne résisteront pas aux capacités de calcul croissantes, notamment celles offertes par les ordinateurs quantiques et les IA avancées.",
+   "L’importance de ces découvertes réside dans le fait qu’elles démontrent concrètement que les méthodes de chiffrement actuelles peuvent être compromises sans nécessiter de super‑ordinateurs. Les modèles d’IA, en analysant de grandes quantités de données cryptographiques, ont pu identifier des patterns et des faiblesses que les analyses humaines n’avaient pas détectées.",
+   "Face à ces risques, les acteurs du secteur accélèrent leurs programmes de migration vers les algorithmes PQC standardisés par le NIST. Les navigateurs devront intégrer de nouveaux suites cryptographiques, et les fournisseurs de services en ligne devront mettre à jour leurs certificats et protocoles.",
+   "À moyen terme, la recherche se concentre sur la validation de la robustesse des algorithmes PQC et sur la création d’outils d’audit automatisés basés sur l’IA, afin de détecter rapidement toute nouvelle faiblesse avant qu’elle ne soit exploitée."
+  ],
+  "lexique": [
+   {
+    "terme": "P‑256",
+    "definition": "Algorithme de courbe elliptique (secp256r1) largement utilisé pour le chiffrement et les signatures numériques sur Internet."
+   },
+   {
+    "terme": "Cryptographie post‑quantique (PQC)",
+    "definition": "Ensemble d’algorithmes conçus pour résister aux attaques d’ordinateurs quantiques, notamment les codes‑basés, les réseaux‑lattices et les signatures à hachage."
+   },
+   {
+    "terme": "IA générative",
+    "definition": "Modèle d’intelligence artificielle capable de créer de nouvelles données (ex. texte, code) à partir d’un entraînement sur de larges corpus."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.CJMU6u9VNnR--Ep3dU1CaQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Crypto Briefing",
+   "lien": "https://cryptobriefing.com/openai-anthropic-confirm-cryptographic-flaws-browsers-shift-from-p-256-standard/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les modèles d’IA analysent des millions de combinaisons de clés et de paramètres cryptographiques, cherchant des corrélations qui permettent de réduire la complexité de la résolution du problème mathématique sous‑jacent (ex. le logarithme discret).",
+   "innovation": "Utilisation d’IA générative pour automatiser la recherche d’attaques cryptographiques, révélant des vecteurs d’exploitation invisibles aux méthodes traditionnelles.",
+   "applications": "Audit de sécurité automatisé, renforcement des protocoles TLS, validation de nouvelles courbes elliptiques et algorithmes PQC avant déploiement commercial.",
+   "limites": "Les attaques démontrées restent théoriques et nécessitent des ressources importantes ; la plupart des systèmes restent protégés tant que les clés sont régulièrement renouvelées. De plus, la migration vers PQC implique des coûts d’infrastructure et de compatibilité."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T09:35:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "SecurityWeek",
+    "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
+    "titre": "OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256",
+    "date": "2026-12-07T09:35:00.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "Pasquale Pillitteri",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNd1BkTmZkcmJISHQzYzZCS0ViTGlnWXFQemM5ampwLUlFbWVFd1ZrWDlGWklHVV9GaURnVDVPWm4yWjdBVjEzZG1ITF8yazFqOU5MOVYzenhPRl9XcUhIZEJydnVMT1lLVEM4MEVwR1BJbXQtZEQ3SWtUamptUERIeTUtV2FoSWNYVlRNMHc2X0o3VHdDMjFDem1NaGk?oc=5",
+    "titre": "Anthropic and OpenAI confirm flaws in internet cryptography",
+    "date": "2026-12-05T18:25:37.000Z",
+    "langue": "en",
+    "extrait": "Anthropic and OpenAI confirm flaws in internet cryptography. Anthropic and OpenAI confirm flaws in internet cryptography Pasquale Pillitteri",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.77,
+   "lon": -122.42
+  }
+ },
+ {
+  "id": "f8e56bf17d",
+  "titre": "Anthropic et OpenAI accélèrent la migration vers la cryptographie post‑quantique après des failles…",
+  "titreOriginal": "Anthropic et OpenAI accélèrent leur migration post-quantique après des découvertes cryptographiques",
+  "chapo": "Les deux géants de l'IA annoncent une transition anticipée de leurs systèmes vers des algorithmes résistants aux ordinateurs quantiques, suite à la découverte de vulnérabilités cryptographiques internes.",
+  "resume": "Anthropic et OpenAI ont identifié des faiblesses dans certains mécanismes cryptographiques grâce à leurs modèles d'IA. Bien que non détaillées, ces failles ne menacent pas les standards post‑quantique du NIST. Les deux entreprises prévoient donc de migrer leurs infrastructures vers la cryptographie post‑quantique dès le premier semestre 2027.",
+  "corps": [
+   "Dans une déclaration conjointe du 5 décembre 2026, Anthropic et OpenAI ont confirmé que leurs chercheurs, en testant des modèles d'IA non commercialisés, ont mis en évidence des faiblesses mathématiques dans certains algorithmes de chiffrement actuellement utilisés sur Internet. Les détails techniques (algorithmes concernés, conditions d’exploitation) restent confidentiels, mais les entreprises assurent que ces vulnérabilités ne concernent pas les nouveaux standards post‑quantiques définis par le NIST.",
+   "Ces révélations font suite aux alertes de la NSA du 2 décembre, qui incitaient les acteurs du secteur à accélérer la transition vers des schémas cryptographiques résistants aux futurs ordinateurs quantiques. Anthropic et OpenAI, déjà engagés dans la recherche sur la cryptographie à base de réseaux euclidiens, précisent que les failles découvertes sont distinctes de ces travaux et n’affectent pas les standards en cours d’adoption.",
+   "Conscients de l’impact potentiel sur la sécurité des communications, les deux laboratoires ont annoncé qu’ils migreront leurs systèmes critiques vers la cryptographie post‑quantique au premier semestre 2027, bien avant les échéances initiales prévues sur plusieurs années. Cette accélération implique la mise à jour de signatures de micrologiciels et de racines de confiance matérielles, des opérations complexes qui pourraient nécessiter le renouvellement d’équipements.",
+   "Parallèlement, Anthropic et OpenAI renforcent les restrictions d’accès à leurs modèles et aux découvertes associées, limitant la diffusion des méthodes de recherche. Cette politique de divulgation contrôlée laisse toutefois la communauté de la cybersécurité dans l’attente d’informations plus précises pour évaluer l’ampleur du risque.",
+   "La décision d’avancer la migration post‑quantique montre comment l’intelligence artificielle devient un outil de découverte de vulnérabilités, mais aussi un facteur de précipitation des stratégies de défense. Si les failles restent confidentielles, elles soulignent l’urgence d’adopter des algorithmes résistants aux attaques quantiques avant que les ordinateurs quantiques ne deviennent opérationnels."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptographie post‑quantique",
+    "definition": "Ensemble d'algorithmes de chiffrement conçus pour résister aux attaques d'ordinateurs quantiques, basés sur des problèmes mathématiques jugés difficiles même pour ces machines."
+   },
+   {
+    "terme": "Racine de confiance matérielle (Root of Trust)",
+    "definition": "Composant matériel intégré dans un dispositif qui stocke de manière sécurisée des clés cryptographiques et assure l’intégrité du démarrage et des mises à jour."
+   },
+   {
+    "terme": "Cryptographie à base de réseaux euclidiens (lattice‑based)",
+    "definition": "Famille d'algorithmes de chiffrement reposant sur la difficulté de résoudre des problèmes liés aux réseaux (lattices) dans des espaces multidimensionnels, considérée comme résistante aux ordinateurs quantiques."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/encryption_lettres_papier_dechire_anthropic_openai_post_quantique_6b5c162861.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/anthropic-et-openai-accelerent-leur-migration-post-quantique-apres-des-decouvertes-cryptographiques",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les modèles d'IA ont été employés pour analyser de grandes quantités de données cryptographiques et identifier des patterns faibles dans les mathématiques sous‑jacentes de certains algorithmes classiques, révélant ainsi des points d’exploitation théoriques.",
+   "innovation": "Utilisation de l’intelligence artificielle comme laboratoire de test cryptographique, capable de découvrir des faiblesses que les méthodes traditionnelles n’avaient pas détectées.",
+   "applications": "Renforcement des protocoles de chiffrement des services cloud, des communications internes et des API publiques des deux entreprises ; incitation du secteur à adopter plus rapidement les standards post‑quantiques du NIST.",
+   "limites": "Absence de détails sur les algorithmes affectés et sur les conditions d’exploitation, ce qui empêche une évaluation précise du risque ; la migration nécessite des mises à jour matérielles lourdes et peut entraîner des incompatibilités temporaires."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 68,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 5,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T08:00:00.000Z",
+  "majLe": "2026-12-07T10:14:01.953Z",
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/anthropic-et-openai-accelerent-leur-migration-post-quantique-apres-des-decouvertes-cryptographiques",
+    "titre": "Anthropic et OpenAI accélèrent leur migration post-quantique après des découvertes cryptographiques",
+    "date": "2026-12-07T08:00:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Unite.AI",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNUc4X3VUZUMzYzY0d2cwTllEbU9sSFdYeHJOQVh3T3pqazR5WFdGazJoWnZ3Z3hxTThVU3dNMGJQYk51ZEduZnIxOFFxamFOeTdLZ2dhY3FuNUJVQ2VYX3pkRDczU0lJcjVOQzlVNU5NRHBXQjlZeTJSdUZKYTRpdERHZWNsc2VXcVFCMFBkVjJLVXRtTF9YYkZSMlVYQQ?oc=5",
+    "titre": "Anthropic et OpenAI accélèrent la migration post-quantique après des découvertes liées à l’IA",
+    "date": "2026-12-05T17:46:09.000Z",
+    "langue": "fr",
+    "extrait": "Anthropic et OpenAI accélèrent la migration post-quantique après des découvertes liées à l’IA. Anthropic et OpenAI accélèrent la migration post-quantique après des découvertes liées à l’IA Unite.AI",
+    "verification": true
+   },
+   {
+    "nom": "Brief IA",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZjZTNUxjR25YaFBjeWNCVTNLX2hPa19RQVlhMHhpQ25CRTgxajEzQ1RvZk02ZmM3d1hGbDlVbGkwSGozNVpoYnJJUmU5YkxGelRsVHhPcU54TnhFRmg2ZFNJVFpQNUJRSHItRVlBSEtWVGJGc3Fsd0ZTT19kaXEyZzQ0OHJ0YXBzLXc2Q2t5Qm9zUG8?oc=5",
+    "titre": "OpenAI et Anthropic signalent des failles cryptographiques",
+    "date": "2026-12-05T18:04:58.000Z",
+    "langue": "fr",
+    "extrait": "OpenAI et Anthropic signalent des failles cryptographiques. OpenAI et Anthropic signalent des failles cryptographiques Brief IA",
+    "verification": true
+   },
+   {
+    "nom": "FinanceFeeds",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVzdsbnM1ZmNWRTVhR2dDZ1FzdHJZT0wzbnZ1Q002azQ0UU9zWUdscFd2amZjSHRFSmRrNWoyRDUyMVUwYVowQ0k1OFVJXzlZbzlpUmh2eEN6eDJKNVJJS1hlMzF1MWFoR1dNdko1c0ZlR0FOZmszNHVya1Nia0J3TW51aWc4Y2dvaVM3Uk5FMA?oc=5",
+    "titre": "OpenAI et Anthropic : faiblesses cryptographiques confirmées",
+    "date": "2026-12-06T01:55:06.000Z",
+    "langue": "fr",
+    "extrait": "OpenAI et Anthropic : faiblesses cryptographiques confirmées. OpenAI et Anthropic : faiblesses cryptographiques confirmées FinanceFeeds",
+    "verification": true
+   },
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2394107-ces-failles-ont-toujours-existe-openai-et-anthropic-en-disent-plus-sur-leurs-decouvertes-qui-inquietent-la-nsa.html",
+    "titre": "Ces failles ont « toujours existé » : OpenAI et Anthropic en disent plus sur leurs découvertes qui inquiètent la NSA",
+    "date": "2026-12-07T10:07:45.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 5,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.G6oFDP13SlZY_HnO6idJvA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : InformatiqueNews.fr",
+    "lien": "https://www.informatiquenews.fr/chiffrement-post-quantique-migration-ia-anthropic-openai-252216",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.pGA5F7VNitrSaD4-ubP6bA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : dcod",
+    "lien": "https://dcod.ch/2026/12/06/openai-et-anthropic-post-quantique/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.FbE_-GTaOPlmmMbiMWV50A&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Les Echos",
+    "lien": "https://www.lesechos.fr/tech-medias/intelligence-artificielle/anthropic-et-openai-accelerent-sur-le-chiffrement-post-quantique-2266439",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.-h8E49yscJbVugxu3M8LVg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Unite.AI",
+    "lien": "https://www.unite.ai/fr/anthropic-and-openai-move-up-post-quantum-migration-after-ai-discoveries/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.77,
+   "lon": -122.42
+  }
+ },
+ {
+  "id": "4526a3dcec",
+  "titre": "L'inférence IA impose une révolution de l'efficacité énergétique des serveurs",
+  "titreOriginal": "Power isn't enough — the shift to AI inference means enterprises need to focus on maximum efficiency",
+  "chapo": "La fin de l'ère du calcul massif par la force brute pousse les entreprises à repenser leurs infrastructures. L'optimisation de l'énergie devient cruciale pour rentabiliser les modèles d'IA en continu.",
+  "resume": "Le basculement des charges de travail IA vers l'inférence rend l'efficacité énergétique un enjeu financier majeur pour les entreprises. Les constructeurs comme Fujitsu développent des processeurs Arm sur mesure pour réduire la consommation électrique des serveurs dédiés à l'IA.",
+  "corps": [
+   "La stratégie des centres de données évolue radicalement : l'inférence, c'est-à-dire l'exécution des requêtes par les modèles d'IA déjà entraînés, devient la charge de travail dominante, dépassant l'entraînement. Contrairement aux phases de formation ponctuelles, l'inférence fonctionne en continu, transformant chaque watt consommé en coût opérationnel récurrent. Cette transition oblige les entreprises à optimiser chaque cycle de calcul pour éviter que les dépenses énergétiques ne dévorent leurs budgets d'innovation, surtout dans un contexte où la capacité électrique des réseaux européens est limitée et où la concurrence avec d'autres secteurs, comme les véhicules électriques, est forte.",
+   "Face à ces contraintes, des acteurs comme Fujitsu misent sur des architectures matérielles spécifiques, notamment des processeurs Arm sur mesure, pour maximiser le rapport performance sur consommation. L'objectif est de repatrier les infrastructures IA sur du matériel contrôlé par l'entreprise, réduisant ainsi la dépendance aux coûts imprévisibles du cloud public et répondant aux nouvelles réglementations européennes sur la transparence énergétique des datacenters. Cette approche permet de traiter un volume plus important de requêtes avec moins d'énergie, un avantage décisif à l'heure où la croissance de la capacité installée en Europe est freinée par la disponibilité du réseau électrique.",
+   "Ce changement de paradigme signifie que la simple accumulation de cartes graphiques (GPU) n'est plus la seule métrique de performance. L'efficacité par watt devient le critère central de la compétitivité technologique. Les équipes d'exploitation doivent désormais auditer non seulement la puissance brute de leurs serveurs, mais aussi la finesse de leur silicium pour garantir la viabilité économique de leurs services d'IA à long terme."
+  ],
+  "lexique": [
+   {
+    "terme": "Inférence",
+    "definition": "Phase d'utilisation d'un modèle d'IA entraîné pour générer des réponses ou des prédictions en temps réel, contrairement à l'entraînement qui consiste à apprendre le modèle."
+   },
+   {
+    "terme": "Arm",
+    "definition": "Architecture de processeur réputée pour son efficacité énergétique, souvent utilisée dans les mobiles et de plus en plus dans les serveurs pour réduire la consommation électrique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image.theregister.com/5314592.jpg?imageId=5314592&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+   "credit": "Photo : The Register",
+   "lien": "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les nouveaux serveurs intègrent des processeurs Arm optimisés spécifiquement pour les tâches d'inférence, permettant d'exécuter les modèles d'IA avec une consommation électrique réduite par rapport aux architectures généralistes ou aux configurations GPU massives.",
+   "applications": "Centres de données d'entreprise, services d'IA en temps réel, applications cloud nécessitant une faible latence et une gestion stricte des coûts opérationnels."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T09:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "The Register",
+    "url": "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579",
+    "titre": "Power isn't enough — the shift to AI inference means enterprises need to focus on maximum efficiency",
+    "date": "2026-12-07T09:00:00.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://image.theregister.com/5314592.webp?width=1200",
+    "credit": "Photo : The Register",
+    "lien": "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579",
+    "ia": false
+   },
+   {
+    "url": "https://image.theregister.com/5316057.jpg?imageId=5316057&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg",
+    "credit": "Photo : The Register",
+    "lien": "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579",
+    "ia": false
+   },
+   {
+    "url": "https://image.theregister.com/5314566.jpg?imageId=5314566&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg",
+    "credit": "Photo : The Register",
+    "lien": "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Kawasaki, Japon",
+   "lat": 35.52,
+   "lon": 139.65
+  }
+ },
+ {
+  "id": "355d6bf176",
+  "titre": "Binance lance un programme de 10 M$ pour sécuriser les cryptomonnaies face aux ordinateurs quantiques",
+  "titreOriginal": "Binance engage 10 M$ pour préparer les cryptomonnaies au risque quantique",
+  "chapo": "Conscient du risque que représente l’informatique quantique, Binance crée le Post‑Quantum Support Program, un fonds de 10 M$ dédié à la recherche, aux outils de migration et aux projets pilotes de blockchains résistantes aux futures attaques quantiques.",
+  "resume": "Binance investit 10 M$ dans un programme post‑quantique visant à soutenir la recherche cryptographique, développer des outils de migration et tester des solutions sur des blockchains actives. Le projet sera piloté par un comité indépendant et les résultats seront publiés en open source.",
+  "corps": [
+   "Le géant de la cryptomonnaie a annoncé le Post‑Quantum Support Program, une enveloppe d’au moins 10 M$ destinée à préparer les infrastructures cryptographiques aux menaces quantiques. Le programme s’articule autour de trois axes : financement de chercheurs et de développeurs open source (notamment les équipes de Bitcoin Core et d’Ethereum), création d’outils de migration, de tests de compatibilité et d’audits, puis lancement de projets pilotes sur des blockchains en activité, avec publication open source des méthodes et des résultats. Un comité indépendant, majoritairement composé d’experts externes, sélectionnera les projets et assurera la transparence des montants alloués. ",
+   "Parallèlement, Binance prévoit de transférer progressivement les actifs de ses cold wallets vers de nouvelles adresses jamais exposées sur la blockchain, afin de réduire les risques d’exploitation future. Aucun geste n’est requis de la part des utilisateurs et les preuves de réserves seront mises à jour après ces opérations. Le programme s’inscrit dans un contexte d’alerte de la NSA sur l’accélération de la cryptanalyse grâce à l’IA, même si aucune attaque quantique n’a encore été démontrée contre les signatures utilisées par Bitcoin ou Ethereum."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptographie post‑quantique",
+    "definition": "Ensemble d’algorithmes de chiffrement et de signature conçus pour résister aux capacités de calcul des ordinateurs quantiques."
+   },
+   {
+    "terme": "Signature numérique",
+    "definition": "Mécanisme cryptographique qui garantit l’authenticité et l’intégrité d’une transaction numérique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/pexels_shutter_speed_9169177_4f60509247.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/binance-engage-10-m-pour-preparer-les-cryptomonnaies-au-risque-quantique",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le programme finance la recherche en cryptographie post‑quantique, le développement d’algorithmes de signature résistants aux ordinateurs quantiques et la création d’outils permettant de migrer les protocoles blockchain existants sans perdre la compatibilité avec les portefeuilles et les validateurs.",
+   "applications": "Renforcement de la sécurité des blockchains majeures (Bitcoin, Ethereum), mise à disposition d’outils open source pour les développeurs, migration sécurisée des actifs numériques vers des adresses post‑quantique, amélioration de la confiance des utilisateurs face aux menaces futures."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "emergentes",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T07:00:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/binance-engage-10-m-pour-preparer-les-cryptomonnaies-au-risque-quantique",
+    "titre": "Binance engage 10 M$ pour préparer les cryptomonnaies au risque quantique",
+    "date": "2026-12-07T07:00:01.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "bbe009ba25",
+  "titre": "DeepSeek durcit la sécurité de ses modèles d'IA ouverts",
+  "titreOriginal": "DeepSeek pourrait restreindre l'ouverture de ses modèles d'IA les plus puissants",
+  "chapo": "Le laboratoire chinois envisage de restreindre la diffusion des poids de ses modèles les plus puissants pour limiter les risques systémiques.",
+  "resume": "DeepSeek a dévoilé une nouvelle politique de gestion des risques qui pourrait limiter l'accès libre à ses modèles d'IA les plus avancés. Cette approche introduit un système de classification en trois niveaux de sécurité pour évaluer les capacités réelles des modèles hors de leurs filtres de sécurité.",
+  "corps": [
+   "Contrairement à une rupture totale avec l'open source, DeepSeek réaffirme son engagement envers les modèles à poids ouverts, permettant aux développeurs de télécharger et d'adapter les paramètres sur leurs propres infrastructures. Toutefois, l'entreprise chinoise a publié un document de gestion des risques systémiques le 3 décembre 2026, qui subordonne la publication de certains modèles à une évaluation préalable. Cette politique distingue clairement les modèles téléchargeables des services accessibles par API ou interface web, reconnaissant que les protections appliquées en ligne ne sont pas présentes lorsque le modèle est exécuté localement.",
+   "Pour déterminer les conditions de diffusion, le laboratoire a établi un système à trois niveaux de sécurité couvrant quatre catégories de risques : les cyberattaques, les menaces chimiques et biologiques, la manipulation préjudiciable et la perte de contrôle des systèmes. Les modèles dont les capacités dépassent les références du marché dans au moins une de ces catégories ne pourront être publiés qu'après une analyse démontrant une marge de sécurité suffisante. Un comité d'éthique technologique, composé d'au moins sept membres, supervisera ce processus, avec la possibilité de conserver certains modèles sous accès contrôlé si les seuils de danger sont atteints."
+  ],
+  "lexique": [
+   {
+    "terme": "Poids ouverts (open weights)",
+    "definition": "Approche permettant aux utilisateurs de télécharger les paramètres (poids) d'un modèle d'IA pour l'exécuter et l'adapter sur leurs propres serveurs, sans dépendre d'une API externe."
+   },
+   {
+    "terme": "Risque systémique",
+    "definition": "Enseignement potentiel d'un système technologique (comme une IA) de causer des dommages majeurs sur l'ensemble de la société ou de l'économie, par exemple via des cyberattaques massives ou une perte de contrôle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/deepseek_interface_politique_gestion_risques_poids_ouverts_de58414772.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/deepseek-pourrait-restreindre-l-ouverture-de-ses-modeles-d-ia-les-plus-puissants",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système évalue séparément les capacités des modèles dans quatre domaines de risque. Trois niveaux de sécurité sont définis : le premier pour les modèles inférieurs aux références ouvertes, le deuxième pour ceux qui les égalent ou les dépassent (nécessitant des analyses supplémentaires), et le troisième pour les modèles de pointe (exigeant une preuve de marge de sécurité). L'évaluation se fait sans les filtres de sécurité des services en ligne pour mesurer les capacités réelles.",
+   "applications": "Cette politique vise à sécuriser la diffusion des modèles d'IA avancés tout en maintenant une partie de l'écosystème open source. Elle s'applique aux développeurs et entreprises souhaitant télécharger les poids des modèles DeepSeek pour une exécution sur infrastructure propre."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T08:10:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/deepseek-pourrait-restreindre-l-ouverture-de-ses-modeles-d-ia-les-plus-puissants",
+    "titre": "DeepSeek pourrait restreindre l'ouverture de ses modèles d'IA les plus puissants",
+    "date": "2026-12-07T08:10:01.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/deepseek-chine_04B002A301708343.webp",
+    "credit": "Photo : Génération NT",
+    "lien": "https://www.generation-nt.com/actualites/deepseek-securite-modeles-ia-open-source-2085537",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
  }
 ]
