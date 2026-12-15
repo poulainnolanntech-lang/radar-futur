@@ -3888,5 +3888,67 @@
    "Doute signalé par l'IA : L'information provient de fuites de code et de commentaires sur GitHub, et n'a pas été confirmée officiellement par Nvidia."
   ],
   "recuLe": "2026-12-15T06:41:17.233Z"
+ },
+ {
+  "id": "a49873e94f",
+  "titre": "Windows 11 : Microsoft abandonne définitivement le BIOS Legacy",
+  "titreOriginal": "Microsoft enterre le BIOS historique dans Windows 11 : qui est vraiment concerné ?",
+  "chapo": "Le géant américain retire le support du mode de démarrage historique BIOS dans les prochaines versions de Windows 11, imposant ainsi l'usage exclusif de l'UEFI.",
+  "resume": "Microsoft supprimera les composants Legacy BIOS dès janvier 2027 pour les testeurs Insider. Cette mesure bloquera l'installation des futures mises à jour sur les anciens PC et certaines machines virtuelles.",
+  "corps": [
+   "Bien que Windows 11 exige déjà l'UEFI et une puce TPM depuis 2021, Microsoft conservait jusqu'ici le code du BIOS traditionnel (également appelé PC/AT ou CSM). Ce reliquat permettait d'installer le système sur des machines officiellement non supportées. Cependant, selon l'avis de support KB5142933 publié le 12 décembre 2026, ces composants seront retirés, rendant l'UEFI strictement obligatoire pour les futures versions.",
+   "Le déploiement de ce changement débutera en janvier 2027 avec les versions Windows Insider. Pour le grand public, l'impact devrait être limité puisque la majorité des PC récents utilisent l'UEFI et qu'Intel a cessé le support du module CSM dès 2020. En revanche, les utilisateurs de machines virtuelles Hyper-V de génération 1 seront touchés, seules les VM de génération 2 restant compatibles.",
+   "Pour vérifier leur compatibilité, les utilisateurs peuvent utiliser l'outil msinfo32 : la mention « UEFI » confirme la compatibilité, tandis que « Hérité » indique que la machine sera bloquée. Microsoft a annoncé la publication prochaine de guides et d'outils pour aider les utilisateurs à convertir leur système vers l'UEFI."
+  ],
+  "lexique": [
+   {
+    "terme": "UEFI",
+    "definition": "Interface moderne remplaçant le BIOS pour gérer le démarrage du matériel avant le lancement du système d'exploitation."
+   },
+   {
+    "terme": "CSM",
+    "definition": "Module de support de compatibilité permettant à une carte mère UEFI de simuler un ancien BIOS."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'installateur de Windows vérifiera la présence d'un firmware UEFI compatible Secure Boot. Si le système détecte un mode BIOS Legacy ou CSM, le processus d'installation s'interrompra automatiquement.",
+   "applications": "Mise à jour du système d'exploitation, gestion des machines virtuelles et sécurisation du démarrage des PC."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 11",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.64,
+   "lon": -122.12
+  },
+  "modeleIA": "gemma-4-31b-it",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T06:58:57.166Z",
+  "dateOriginale": "2026-12-15T06:56:47.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/3365023_microsoft-enterre-le-bios-historique-dans-windows-11-qui-est-vraiment-concerne",
+    "titre": "Microsoft enterre le BIOS historique dans Windows 11 : qui est vraiment concerné ?",
+    "date": "2026-12-15T06:56:47.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (historique) avec une seule source"
+  ],
+  "recuLe": "2026-12-15T06:58:57.166Z"
  }
 ]
