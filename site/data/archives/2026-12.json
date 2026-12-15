@@ -11849,5 +11849,417 @@
    "lat": 37.32,
    "lon": -122.03
   }
+ },
+ {
+  "id": "73dc732888",
+  "titre": "Alphabrand : une plateforme IA pour exploiter les données marketing",
+  "titreOriginal": "Alphabrand veut accélérer l'IA dans le marketing",
+  "chapo": "La startup française Alphabrand propose une solution logicielle qui structure les données internes des entreprises et les enrichit d'informations externes pour alimenter des agents d'intelligence artificielle spécialisés en marketing.",
+  "resume": "Alphabrand développe une plateforme qui transforme les données marketing brutes en actifs exploitables par l'IA. Elle combine une architecture de données structurée avec des agents IA capables d'analyser les comportements consommateurs et les actions concurrentielles.",
+  "corps": [
+   "Face à la difficulté des entreprises à exploiter efficacement leurs bases de données, Alphabrand a conçu une solution qui organise et corrige les informations existantes (ventes, distribution, médias) avant de les connecter à des sources externes. Cette approche permet de créer une base cohérente où les données internes sont enrichies par des informations sur les comportements des consommateurs, leurs recherches sur les réseaux sociaux et les campagnes publicitaires des concurrents, rendant l'ensemble directement accessible aux algorithmes.",
+   "La technologie repose sur trois piliers : des agents d'IA spécialisés dans l'analyse marketing, une architecture de données basée sur une ontologie et un modèle sémantique, et l'expertise métier. Contrairement à un simple agent qui consulte le web, cette plateforme rapproche des millions de données externes des informations propres à l'entreprise, permettant une analyse plus fine et documentée des opportunités de croissance.",
+   "Selon les cofondateurs, cette exploitation intelligente des données représente un enjeu économique majeur, estimant que chaque milliard d'euros de chiffre d'affaires pourrait générer entre 15 et 18 millions d'euros d'opportunités supplémentaires. La solution vise ainsi à combler le fossé entre la simple collecte de données et leur transformation en décisions stratégiques concrètes pour le marketing."
+  ],
+  "lexique": [
+   {
+    "terme": "Ontologie",
+    "definition": "Structure logique qui définit les concepts et les relations entre les données pour permettre une interprétation cohérente par les machines."
+   },
+   {
+    "terme": "Modèle sémantique",
+    "definition": "Représentation formelle du sens des données qui facilite leur interopérabilité et leur analyse par les systèmes d'intelligence artificielle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/alphabrand_adopt_ai_ia_marketing_knapik_berard_f5c85dbe7f.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/alphabrand-veut-accelerer-l-ia-dans-le-marketing",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La plateforme collecte et structure les données internes de l'entreprise, puis les enrichit avec des données externes (réseaux sociaux, prix, concurrents) via une architecture sémantique. Des agents d'IA analysent ensuite cette base unifiée pour fournir des insights marketing.",
+   "applications": "Optimisation des stratégies marketing, analyse des comportements consommateurs, veille concurrentielle et identification des opportunités de croissance."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T09:56:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/alphabrand-veut-accelerer-l-ia-dans-le-marketing",
+    "titre": "Alphabrand veut accélérer l'IA dans le marketing",
+    "date": "2026-12-07T09:56:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.77,
+   "lon": -122.42
+  }
+ },
+ {
+  "id": "64e88a95b1",
+  "titre": "L'IA fragilise la cryptographie : la NSA impose l'hybridation post-quantique",
+  "titreOriginal": "L’IA mathématicienne fragilise aussi la cryptographie classique",
+  "chapo": "Face aux avancées de l'intelligence artificielle en mathématiques, les standards de sécurité évoluent. La NSA recommande désormais une combinaison d'algorithmes classiques et post-quantiques pour protéger les échanges de clés.",
+  "resume": "La NSA modifie ses recommandations en invitant à l'implémentation de l'hybride X25519 + ML-KEM-768, signalant une fragilisation des courbes elliptiques de 256 bits par l'IA. Des acteurs majeurs comme Mozilla et Google accélèrent leur migration vers des standards plus robustes ou post-quantiques.",
+  "corps": [
+   "La National Security Agency (NSA) opère un revirement stratégique majeur en recommandant explicitement l'usage de la cryptographie hybride, combinant l'algorithme classique X25519 et le standard post-quantique ML-KEM-768. Cette décision s'inscrit dans un contexte d'inquiétude croissante concernant l'impact de l'intelligence artificielle mathématique sur la sécurité des systèmes actuels. Selon des experts comme Filippo Valsoria, cette recommandation sous-entend que les courbes elliptiques de 256 bits, telles que P-256 et Ed25519, ne sont plus considérées comme suffisamment sûres à long terme, bien qu'aucune faille immédiate permettant de casser les systèmes opérationnels n'ait été confirmée.",
+   "Des cryptographes comme Bruce Schneier et Alfred Menezes suggèrent que l'IA a pu découvrir des méthodes réduisant la complexité des calculs nécessaires pour casser ces algorithmes, rendant les attaques « faisables, mais de justesse » pour des acteurs étatiques. En réaction, Mozilla accélère son calendrier de déploiement post-quantique dans Firefox, envisageant de remplacer P-256 par P-384 ou des solutions hybrides. Google adopte une posture plus radicale : à partir de mars 2027, Chrome refusera les certificats utilisant P-256, forçant une migration massive vers des standards plus résistants pour garantir la sécurité du web.",
+   "fonctionnement",
+   ":",
+   "La cryptographie hybride combine un algorithme classique (comme X25519) et un algorithme post-quantique (comme ML-KEM-768) pour l'échange de clés. Cette double couche assure que même si l'un des deux systèmes est compromis par une future avancée (quantique ou IA), l'autre maintient la sécurité de la connexion.",
+   "applications",
+   ":",
+   "Sécurisation des connexions TLS/SSL sur le web, protection des échanges de données sensibles entre serveurs et navigateurs, et renforcement de la sécurité des infrastructures critiques face aux menaces étatiques et aux progrès de l'IA mathématique."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:04:45.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cybersecurite-1371/ia-cryptographie-ecc-256-230897",
+    "titre": "L’IA mathématicienne fragilise aussi la cryptographie classique",
+    "date": "2026-12-07T10:04:45.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Fort Meade, États-Unis",
+   "lat": 39.09,
+   "lon": -76.78
+  }
+ },
+ {
+  "id": "87c7e4d633",
+  "titre": "Chiffrement post-quantique : les VPN accélèrent la migration face aux menaces",
+  "titreOriginal": "« Nous ne reviendrons jamais au chiffrement pré-quantique » : pourquoi les VPN accélèrent-ils sur le chiffrement post-quantique ?",
+  "chapo": "Face à l'alerte conjointe de la NSA et des géants de la tech, les fournisseurs de VPN généralisent le chiffrement post-quantique pour sécuriser les données contre les futures capacités des ordinateurs quantiques.",
+  "resume": "Une alerte conjointe de la NSA et de grandes entreprises technologiques a déclenché une urgence pour migrer vers la cryptographie post-quantique. Des fournisseurs comme NordVPN et IPVanish déploient déjà ces nouvelles protections pour contrer la stratégie de « récolter maintenant, déchiffrer plus tard ».",
+  "corps": [
+   "Jusqu'à récemment, le chiffrement post-quantique était perçu comme une fonctionnalité marginale, l'informatique quantique étant encore loin de la maturité. La situation a basculé le 2 décembre dernier avec une alerte conjointe de la NSA, du NCSC britannique et de poids lourds de la tech américaine (Google, Microsoft, Apple, etc.), appelant à accélérer la transition. La Commission européenne avait déjà fixé une feuille de route demandant aux États membres de commencer la migration d'ici fin 2025.",
+   "Cette urgence découle de la stratégie dite « Harvest now, decrypt later » (récolter maintenant, déchiffrer plus tard). Des acteurs malveillants interceptent et stockent déjà le trafic chiffré actuel, espérant le décrypter une fois que les ordinateurs quantiques seront suffisamment puissants. Pour y faire face, IPVanish et NordVPN ont annoncé la généralisation du chiffrement post-quantique pour tous leurs utilisateurs, rejoignant Mullvad, ExpressVPN et Surfshark. Proton VPN prévoit également de lancer son déploiement en décembre via sa nouvelle architecture Proton Protocols."
+  ],
+  "lexique": [
+   {
+    "terme": "Chiffrement post-quantique",
+    "definition": "Ensemble d'algorithmes de cryptographie conçus pour être sécurisés même face à la puissance de calcul des futurs ordinateurs quantiques."
+   },
+   {
+    "terme": "Harvest now, decrypt later",
+    "definition": "Stratégie d'attaque où des données chiffrées sont interceptées et stockées aujourd'hui pour être déchiffrées plus tard, lorsque la technologie quantique le permettra."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.zDMVziVGiTZg9hyyHZ7Deg&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/nous-ne-reviendrons-jamais-au-chiffrement-pr%C3%A9-quantique-pourquoi-les-vpn-acc%C3%A9l%C3%A8rent-ils-sur-le-chiffrement-post-quantique/ar-AA2j1gdT",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le chiffrement post-quantique utilise des algorithmes mathématiques conçus pour résister aux attaques des futurs ordinateurs quantiques, contrairement aux standards actuels comme RSA qui pourraient être vulnérables.",
+   "applications": "Sécurisation des connexions VPN, protection des données sensibles contre l'interception différée, conformité aux nouvelles directives de cybersécurité internationales."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:08:03.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/services/vpn/3354741_nous-ne-reviendrons-jamais-au-chiffrement-pre-quantique-pourquoi-les-vpn-accelerent-ils-sur-le-chiffrement-post-quantique",
+    "titre": "« Nous ne reviendrons jamais au chiffrement pré-quantique » : pourquoi les VPN accélèrent-ils sur le chiffrement post-quantique ?",
+    "date": "2026-12-07T10:08:03.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "galerie": [],
+  "lieu": {
+   "nom": "Fort Meade, États-Unis",
+   "lat": 39.09,
+   "lon": -76.78
+  }
+ },
+ {
+  "id": "7fce6bb283",
+  "titre": "GM veut chauffer ses électriques avec la chaleur des freins",
+  "titreOriginal": "General Motors veut chauffer ses voitures électriques en utilisant des freins presque inutiles",
+  "chapo": "Le constructeur américain a déposé un brevet pour récupérer la chaleur des freins afin de chauffer l'habitacle, une solution qui pourrait limiter la perte d'autonomie par grand froid.",
+  "resume": "General Motors propose un système de récupération de chaleur des freins pour chauffer les voitures électriques. Cette innovation vise à réduire la consommation de batterie en hiver, notamment lors des fortes gelées.",
+  "corps": [
+   "General Motors a déposé une demande de brevet auprès de l'office américain des brevets (USPTO) pour un dispositif innovant : chauffer l'habitacle de ses véhicules électriques en récupérant la chaleur dégagée par les freins. Le système, décrit dans le document publié le 19 novembre 2026, utilise un ventilateur pour aspirer l'air chaud autour des disques et le diriger vers le circuit de chauffage via des tuyaux isolés. Des filtres sont intégrés pour retenir la poussière de frein, particule nocive, avant qu'elle ne pénètre dans l'habitacle. Ce mécanisme se déclencherait automatiquement lorsque la température extérieure descend sous un seuil de 5 °C et que le chauffage est activé.",
+   "Cependant, cette solution présente des inconvénients énergétiques notables. Sur les véhicules électriques, les freins mécaniques sont peu sollicités car le freinage régénératif (qui recharge la batterie) prend le relais la plupart du temps. Pour générer de la chaleur, le système de GM devrait désactiver ce freinage régénératif, forçant les plaquettes à travailler et dissipant ainsi l'énergie qui aurait pu recharger la batterie. Bien que les pompes à chaleur actuelles soient plus efficaces (produisant 3 à 4 unités de chaleur pour 1 unité d'électricité), l'approche de GM pourrait s'avérer pertinente par grand froid (sous 0 °C), période où les batteries, notamment celles à chimie LFP, acceptent difficilement la recharge au freinage."
+  ],
+  "lexique": [
+   {
+    "terme": "Freinage régénératif",
+    "definition": "Technique qui transforme l'énergie cinétique du véhicule en électricité lors du ralentissement, rechargeant ainsi la batterie."
+   },
+   {
+    "terme": "Pompe à chaleur",
+    "definition": "Système de chauffage qui transfère la chaleur d'un milieu froid à un milieu chaud, offrant un rendement supérieur à un simple résistif électrique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2485006/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-643132-et-si-les-prochaines-voitures-electriques-utilisaient-leurs-freins-pour-chauffer-l-habitacle.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Un ventilateur aspire l'air chauffé par les freins, le filtre pour éliminer la poussière, puis l'achemine vers le système de chauffage de l'habitacle en désactivant temporairement le freinage régénératif.",
+   "applications": "Chauffage des habitacles des voitures électriques par temps très froid, réduction de la sollicitation de la batterie pour le chauffage."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:05:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/vroom/2394057-general-motors-veut-chauffer-ses-voitures-electriques-en-utilisant-des-freins-presque-inutiles.html",
+    "titre": "General Motors veut chauffer ses voitures électriques en utilisant des freins presque inutiles",
+    "date": "2026-12-07T10:05:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.Zx2CWvIuYSKb-uZ5yoMDrA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Numerama via MSN",
+    "lien": "https://www.msn.com/fr-fr/auto/voitures-%C3%A9lectriques/general-motors-veut-chauffer-ses-voitures-%C3%A9lectriques-en-utilisant-des-freins-presque-inutiles/ar-AA2j1F7H",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Detroit, États-Unis",
+   "lat": 42.33,
+   "lon": -83.05
+  }
+ },
+ {
+  "id": "d0eefe7016",
+  "titre": "WhatsApp ouvre ses groupes aux applications tierces en Europe",
+  "titreOriginal": "Des années plus tard, WhatsApp ouvre enfin ses groupes aux applis tierces, mais un seul rival répond à l’appel",
+  "chapo": null,
+  "resume": "Depuis le 4 décembre, les utilisateurs européens peuvent créer ou rejoindre des groupes WhatsApp incluant des membres d’une autre messagerie, Balsio. Cette première étape d’interopérabilité est prévue par le DMA, tandis que les appels vocaux et vidéo resteront fermés jusqu’en 2027.",
+  "corps": [
+   "WhatsApp a étendu ses groupes à une seule application tierce, Balsio, permettant aux utilisateurs européens de mélanger des contacts de différentes plateformes. Les groupes mixtes sont limités à 20 participants et exigent que tous activent les discussions tierces. Cette évolution répond au deuxième palier d’interopérabilité du Digital Markets Act, et l’ouverture des appels vocaux et vidéo est attendue d’ici à l’automne 2027."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://iphonesoft.fr/images/2026/12/whatsapp-balsio.webp",
+   "credit": "Photo : iPhoneSoft",
+   "lien": "https://iphonesoft.fr/2026/12/04/whatsapp-ouvre-groupes-apps-tierces-europe",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "modeleIA": "openai/gpt-oss-20b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 41,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:10:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2394169-des-annees-plus-tard-whatsapp-ouvre-enfin-ses-groupes-aux-applis-tierces-mais-un-seul-rival-repond-a-lappel.html",
+    "titre": "Des années plus tard, WhatsApp ouvre enfin ses groupes aux applis tierces, mais un seul rival répond à l’appel",
+    "date": "2026-12-07T10:10:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/whatsapp_04B002A301713924.webp",
+    "credit": "Photo : Génération NT",
+    "lien": "https://www.generation-nt.com/actualites/whatsapp-interoperabilite-conversations-groupe-europe-balsio-2085560",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.jsxU7IK7uGjNAea6O7KaXg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Numerama via MSN",
+    "lien": "https://www.msn.com/fr-fr/technologie/logiciel/des-ann%C3%A9es-plus-tard-whatsapp-ouvre-enfin-ses-groupes-aux-applis-tierces-mais-un-seul-rival-r%C3%A9pond-%C3%A0-l-appel/ar-AA2j1q7J",
+    "ia": false
+   }
+  ],
+  "lieu": {
+   "nom": "Munich, Allemagne",
+   "lat": 48.14,
+   "lon": 11.58
+  }
+ },
+ {
+  "id": "e21181d1e7",
+  "titre": "DAISY transforme les jeux Windows en natifs ARM64 pour Mac",
+  "titreOriginal": "C’est quoi DAISY, cet outil gratuit qui convertit les jeux Windows en natif sur Mac ?",
+  "chapo": null,
+  "resume": "NullMoth Systems a lancé DAISY, un outil gratuit qui réécrit les exécutables Windows en code ARM64 pour les puces Apple Silicon. La version 1.2 relie désormais les jeux convertis à Steam.",
+  "corps": [
+   "DAISY permet de convertir un jeu Windows en une application Mac native sans émulation, en réécrivant l’exécutable en code ARM64. Les utilisateurs peuvent ainsi lancer des titres comme Chocolate Doom directement sur un MacBook Pro M1 Pro. La version 1.2, sortie le 4 décembre, intègre une connexion à Steam pour faciliter l’installation et la mise à jour des jeux."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.DVxcnFBGeQwU0BB99lQGKg&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/c-est-quoi-daisy-cet-outil-gratuit-qui-convertit-les-jeux-windows-en-natif-sur-mac/ar-AA2j1nzQ",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "modeleIA": "openai/gpt-oss-20b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 40,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:11:59.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/produits-android/console/3354899_cest-quoi-daisy-cet-outil-gratuit-qui-convertit-les-jeux-windows-en-natif-sur-mac",
+    "titre": "C’est quoi DAISY, cet outil gratuit qui convertit les jeux Windows en natif sur Mac ?",
+    "date": "2026-12-07T10:11:59.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.32,
+   "lon": -122.03
+  }
+ },
+ {
+  "id": "a1f2014cff",
+  "titre": "ZenHook, l’outil gratuit qui booste les performances de Windows 10 et 11",
+  "titreOriginal": "Jeu vidéo PC : boostez les performances de Windows 10 et 11 avec ce programme gratuit",
+  "chapo": null,
+  "resume": "ZenHook est un utilitaire open-source qui termine les processus inutiles en arrière‑plan pour libérer de la mémoire RAM. Il est régulièrement mis à jour via GitHub et peut améliorer les performances en jeu sur Windows 10 et 11.",
+  "corps": [
+   "ZenHook permet de terminer automatiquement les processus en arrière-plan qui ne sont pas nécessaires, ce qui libère de la RAM et améliore les performances. Disponible sur GitHub, il est régulièrement mis à jour et fonctionne sur Windows 10 et 11, notamment pour les jeux vidéo. L’utilitaire cible les processus qui consomment de la mémoire sans apporter de valeur ajoutée au système."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "breve",
+  "modeleIA": "openai/gpt-oss-20b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 39,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T10:14:01.953Z",
+  "dateOriginale": "2026-12-07T10:10:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/jeu-video-pc-boostez-les-performances-de-windows-10-et-11-avec-ce-programme-gratuit.html",
+    "titre": "Jeu vidéo PC : boostez les performances de Windows 10 et 11 avec ce programme gratuit",
+    "date": "2026-12-07T10:10:01.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.67,
+   "lon": -122.12
+  }
  }
 ]
