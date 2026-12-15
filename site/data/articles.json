@@ -1,5 +1,234 @@
 [
  {
+  "id": "c8211fa74e",
+  "titre": "IA : la startup Neuralwatt veut doubler la capacité des puces sans consommer plus",
+  "titreOriginal": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
+  "chapo": "La jeune pousse américaine Neuralwatt lève 7 millions de dollars pour déployer un logiciel capable d'optimiser la consommation énergétique des puces IA dans les centres de données.",
+  "resume": "Fondée par d'anciens cadres de Microsoft, la startup Neuralwatt propose d'optimiser l'exécution des modèles d'IA en régulant l'alimentation des processeurs graphiques. Selon l'entreprise, cette approche logicielle pourrait doubler la capacité d'inférence disponible sans augmenter la consommation d'électricité. Un test en conditions réelles a montré une baisse de 23,3 % de la consommation d'un groupe de serveurs sans ralentir le service.",
+  "corps": [
+   "L'essor de l'intelligence artificielle générative se heurte à d'importantes contraintes d'infrastructure et d'approvisionnement en électricité. Face à la hausse des requêtes adressées aux modèles de langage et aux chatbots, les exploitants de centres de données cherchent à obtenir davantage de puissance sans nécessairement construire de nouvelles centrales électriques. La startup américaine Neuralwatt propose une réponse exclusivement logicielle pour optimiser l'utilisation du matériel informatique déjà en place.",
+   "Fondée par Chad Gibson et Scott Chamberlain, deux anciens collaborateurs de Microsoft, la jeune entreprise concentre ses efforts sur l'inférence, l'étape où le modèle d'IA répond aux sollicitations des utilisateurs. Leur approche s'appuie sur une propriété physique des composants électroniques : les puces informatiques s'avèrent nettement plus efficaces sur le plan énergétique lorsqu'elles fonctionnent à une fraction de leur capacité maximale plutôt qu'à plein régime.",
+   "Pour tirer parti de ce fonctionnement, Neuralwatt a développé une suite logicielle dont le cœur est le produit Optimize. Il agit comme un régulateur de puissance qui ajuste, toutes les 100 millisecondes, la quantité d'électricité consommée par les cartes graphiques (GPU). En prenant en compte la variation du flux de requêtes et la tolérance des utilisateurs à d'infimes variations de temps de réponse, le logiciel réduit la puissance appelée par les puces afin d'économiser l'énergie tout en respectant les limites de vitesse fixées.",
+   "Les premiers résultats annoncés par l'entreprise témoignent de l'intérêt de la démarche. Lors d'un essai récent mené en partenariat avec Mercury Computing et un grand fournisseur d'électricité américain, l'utilisation du logiciel sur un groupe de serveurs a permis de réduire la consommation d'énergie de 23,3 % sans impacter les temps de réponse. Pour étendre le déploiement de sa gamme, qui comprend également les outils Deploy et Cloud, Neuralwatt a réuni 7 millions de dollars lors d'un tour de table d'amorçage mené par Blue Bear Capital."
+  ],
+  "lexique": [
+   {
+    "terme": "Inférence",
+    "definition": "Phase durant laquelle un modèle d'intelligence artificielle entraîné répond aux requêtes en effectuant des déductions à partir de données entrantes."
+   },
+   {
+    "terme": "GPU",
+    "definition": "Processeur graphique conçu pour exécuter simultanément de multiples calculs complexes, très utilisé pour faire tourner les modèles d'IA."
+   },
+   {
+    "terme": "Régulateur de puissance",
+    "definition": "Dispositif matériel ou logiciel ajustant la quantité d'électricité fournie à un composant pour optimiser son fonctionnement."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/CERN_Server_03.jpg/1280px-CERN_Server_03.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Florian Hirzinger - www.fh-ap.com — CC BY-SA 3.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le logiciel Optimize régule dynamiquement la puissance électrique fournie aux puces GPU en effectuant des ajustements toutes les 100 millisecondes. En tirant parti du rendement énergétique supérieur des processeurs lorsqu'ils tournent sous leur puissance maximale, l'outil réduit la consommation électrique globale tout en garantissant des temps de réponse stables pour l'utilisateur.",
+   "innovation": "L'application d'un contrôle logiciel dynamique de l'alimentation électrique appliqué directement aux processeurs graphiques lors des opérations d'inférence en centre de données.",
+   "applications": "Gestion énergétique des infrastructures de calcul pour l'intelligence artificielle, optimisation des centres de données existants et réduction de la pression sur les réseaux électriques.",
+   "limites": "Le gain d'efficacité repose sur la possibilité de faire varier la vitesse d'exécution lors de la charge de travail ; les tâches nécessitant une puissance brute maximale continue sans aucune variation de délai pourraient moins en bénéficier."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Centre de données",
+  "lieu": {
+   "nom": "États-Unis",
+   "lat": 37.09,
+   "lon": -95.713
+  },
+  "modeleIA": "gemini-3.6-flash",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 72,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-15T12:29:03.945Z",
+  "dateOriginale": "2026-12-15T12:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/",
+    "titre": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
+    "date": "2026-12-15T12:00:00.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "TechCrunch",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUk1xQUwwMFZYUnpNTUdNSmVuRGxoNEtvajk2YXBleW1hWFNHMHgtaVBkRUJhUDE2cThzMVhQd1gxcHZnTGdUWFVuVDRVT0pFRWVQVDJuM2F0WlRZNGhuUWNDTEw0bzNPN3FsdTBfb1A2SDE4WExISERKaENjNWdpendmR3NRVmtZUGZKRXJ5ZURzWHFvcWVFRWw0ckxzd2J6RmZGV2lMZnVMTmJseENqbGt6X3BvaFNZRXc?oc=5",
+    "titre": "Exclusive: Neuralwatt says it can double inference capacity without new power plants — here’s how",
+    "date": "2026-12-15T12:00:00.000Z",
+    "langue": "en",
+    "extrait": "Exclusive: Neuralwatt says it can double inference capacity without new power plants — here’s how. Exclusive: Neuralwatt says it can double inference capacity without new power plants — here’s how TechCrunch",
+    "verification": true
+   },
+   {
+    "nom": "www.tokenpost.com",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAzT2NZWlFQQldaV2VzeGR4ZkNrVnVOTHRCYjhvVjcyMGNBTmRzc2p6RXlaclQ1c3dVMTQxVE5URTJPUm9uT3QyaVJneFRJUi1rLWFHV20tQTA5Ums?oc=5",
+    "titre": "Neuralwatt Says Software Could Double AI Inference Capacity",
+    "date": "2026-12-15T12:05:31.000Z",
+    "langue": "en",
+    "extrait": "Neuralwatt Says Software Could Double AI Inference Capacity. Neuralwatt Says Software Could Double AI Inference Capacity www.tokenpost.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.freepik.com/photos-premium/centre-donnees-occupe-plusieurs-racks-serveurs-soigneusement-alignes-rangees-presentant-infrastructure-informatique-avancee-installation-vue-large-angle-enorme-ferme-serveurs-generee-par-ia_538213-20686.jpg?w=2000",
+    "credit": "Photo : fr.freepik.com",
+    "lien": "https://fr.freepik.com/photos-premium/centre-donnees-occupe-plusieurs-racks-serveurs-soigneusement-alignes-rangees-presentant-infrastructure-informatique-avancee-installation-vue-large-angle-enorme-ferme-serveurs-generee-par-ia_138390147.htm",
+    "ia": false
+   },
+   {
+    "url": "https://img.20mn.fr/BmmIZwymSVyUN8R-iD5wzik/1444x920_interieur-data-center",
+    "credit": "Photo : 20minutes.fr",
+    "lien": "https://www.20minutes.fr/high-tech/3161183-20211030-donnees-numeriques-quebec-nouvel-eldorado-data-centers",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.pixabay.com/photo/2025/07/24/16/15/data-center-9733151_1280.jpg",
+    "credit": "Photo : pixabay.com",
+    "lien": "https://pixabay.com/fr/illustrations/centre-de-données-racks-de-serveurs-9733151/",
+    "ia": false
+   },
+   {
+    "url": "https://img.freepik.com/photos-premium/centre-donnees-plusieurs-rangees-racks-serveurs-entierement-operationnels-artific-moderne-telecommunications_721969-1145.jpg",
+    "credit": "Photo : fr.freepik.com",
+    "lien": "https://fr.freepik.com/photos-premium/centre-donnees-plusieurs-rangees-racks-serveurs-entierement-operationnels-artific-moderne-telecommunications_98078152.htm",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.prod.website-files.com/65c0cd3f2acb33427e35b1f6/675974b73b52e4b5d3b18191_6759745db3cc7c3eb44721ca_1.webp",
+    "credit": "Photo : hivenet.com",
+    "lien": "https://www.hivenet.com/fr/post/understanding-the-data-center-inside-and-out",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "9eb48f9693",
+  "titre": "Claude permet désormais de générer des widgets sur mesure sur iOS et Android",
+  "titreOriginal": "Claude now lets you create widgets on iOS and Android",
+  "chapo": "L'assistant d'Anthropic s'enrichit d'un outil capable d'engendrer des mini-applications pour l'écran d'accueil de votre smartphone à partir d'une simple description.",
+  "resume": "Anthropic déploie une fonction permettant d'éditer des widgets personnalisés pour smartphones sous iOS et Android via son IA Claude. Il suffit de décrire le composant souhaité pour le voir apparaître sur son écran d'accueil sans passer par les magasins d'applications traditionnels. Cette nouveauté s'inscrit dans la tendance des interfaces mobiles dynamiques générées à la volée par l'intelligence artificielle.",
+  "corps": [
+   "Anthropic a déployé une nouvelle fonctionnalité pour son assistant d'intelligence artificielle Claude, permettant aux utilisateurs d'appareils iOS et Android de concevoir leurs propres widgets personnalisés. Ces derniers fonctionnent comme de véritables mini-applications hébergées directement sur l'écran d'accueil du smartphone, sans nécessiter la publication d'une application dédiée sur l'App Store d'Apple ou le Play Store de Google.",
+   "La création s'effectue de manière intuitive en langage naturel. Il suffit de décrire l'outil souhaité dans la fenêtre de discussion avec Claude pour que l'IA génère le composant graphique correspondant. Une fois généré, le widget devient immédiatement disponible et peut être ajouté à l'écran d'accueil soit directement depuis le chat, soit via le menu classique d'ajout de widgets du système d'exploitation.",
+   "Selon Anthropic, ces widgets générés par l'IA peuvent s'appuyer sur des services, applications ou sites web connectés à l'écosystème Claude afin de s'alimenter en données fraîches, tout en tirant parti du modèle de langage principal. Cela permet de centraliser et d'afficher en temps réel des informations spécifiques tirées de multiples sources sans ouvrir une application complète.",
+   "Cette initiative s'inscrit dans une course aux interfaces dynamiques générées à la volée. Bien que les magasins d'applications n'adoptent pas encore massivement ce format pour le grand public, plusieurs constructeurs explorent cette voie : le fabricant Nothing a lancé un outil de création de widgets l'année dernière, Google a intégré une fonction analogue avec Gemini sur Android en début d'année, et Samsung préparerait une mise à jour similaire pour sa propre interface."
+  ],
+  "lexique": [
+   {
+    "terme": "Widget",
+    "definition": "Petit composant logiciel interactif intégré directement à l'interface d'un système d'exploitation, permettant de visualiser des informations ou d'effectuer des actions rapides sans ouvrir une application complète."
+   },
+   {
+    "terme": "Interface dynamique",
+    "definition": "Interface utilisateur capable de s'adapter, de se modifier ou de se régénérer en temps réel selon les besoins ou les requêtes de l'utilisateur."
+   },
+   {
+    "terme": "Base de connaissances",
+    "definition": "Ensemble structuré de données et de sources d'information auquel une IA se réfère pour fournir des réponses précises et contextualisées."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/15/thumb/fitandfill/1200X628/1797314878-258.jpg",
+   "credit": "Photo : Business Standard",
+   "lien": "https://www.business-standard.com/technology/tech-news/now-claude-lets-you-create-custom-widgets-on-android-and-ios-check-how-to-126121500407_1.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'utilisateur saisit une description textuelle de ce qu'il souhaite obtenir. L'assistant Claude traite le prompt, génère le code et l'interface visuelle d'un widget personnalisé, puis propose de l'ancrer sur l'écran d'accueil mobile tout en le liant aux sources de données autorisées.",
+   "innovation": "Création instantanée d'éléments d'interface mobile personnalisés (widgets) sans écrire de code ni publier d'application sur un magasin officiel, directement depuis un assistant conversationnel.",
+   "applications": "Affichage personnalisé de données en temps réel, création d'outils de suivi spécifiques sur l'écran d'accueil du téléphone, agrégation d'informations issues de sites ou services connectés à l'IA.",
+   "limites": "La dépendance au modèle d'IA de Claude et aux connecteurs disponibles pour alimenter le widget en données."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Claude (intelligence artificielle)",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.6-flash",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 70,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-15T12:29:03.945Z",
+  "dateOriginale": "2026-12-15T12:24:20.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
+    "titre": "Claude now lets you create widgets on iOS and Android",
+    "date": "2026-12-15T12:24:20.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "TechCrunch",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMzRxaTJ0UW03SnIza0V3VGtVOFhNdWNOa2FmUmdtY1Q2R01nTHBpYzVaUm9GZ0dvbEsyRG5rcm1kQ2RwUEpEVDRPT0x5Ykc3NDZnNGM3OXloRWFsd19QbHFyMFM4X3ZvREpvOW9nNGdwUEVLbnJkUTlVeTVNTFdQSVpfdVhiWFBMaHNZMm5ZNWVnQQ?oc=5",
+    "titre": "Claude now lets you create widgets on iOS and Android",
+    "date": "2026-12-15T12:24:20.000Z",
+    "langue": "en",
+    "extrait": "Claude now lets you create widgets on iOS and Android. Claude now lets you create widgets on iOS and Android TechCrunch",
+    "verification": true
+   },
+   {
+    "nom": "The Verge",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMkNNalpPcktHbF94WWZEYk8yMWx5OHRLZVR3VkxPUTlqM214TGxENnVUdXhtMy1Kd2d0aGRaWDRjZUJ5NzhoM3pZZmdnTEpyZHdfTkZmY0NxakZYZHhMczBIZEhFTTMwSVUzM2cwMlR4eWFLREdOZkZvekstQjdfSk1hclZRc1dGWnU4YW45R29KdEY4M0hGZ1hQWDB4X2Y5bmM0akU1U1FnampjeDlOMA?oc=5",
+    "titre": "Claude now lets you make iOS and Android widgets using AI.",
+    "date": "2026-12-14T19:45:44.000Z",
+    "langue": "en",
+    "extrait": "Claude now lets you make iOS and Android widgets using AI.. Claude now lets you make iOS and Android widgets using AI. The Verge",
+    "verification": true
+   },
+   {
+    "nom": "Business Standard",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQNnppT1VsRGVzaWJoMnRGMGRQMERaV2pkekZiSXQ2b3Q1dnRZSjFzS0tjTEhKczIzYnBCMWxETWdZUkJvTzU2MzVmYW15a3BHZTNtZnQwODVmTWZyb2NjVlY5bjNzOHhTdU14LXcyWXU3WTFKX2NlQi13ckFqZ0lzOU5lMnQ5MWJpaUl4V21kejQ2WEt2S2tLeVluVVhmaW00dUFFSDllbFMxNk5IYWMwUGhJbVc5U2lldkt4QlhoZ1o3WUdIeVljUFd2ZUFoMXV5Nl81d1RyRmhnVFRoVFBqQV9n0gHnAUFVX3lxTFBmbS1MMmROOGtrQ3pMWXEyLS0yX0wtU0Nfal9xQXNQYW1hM1VrYnNxU2t6ZzRrME50bXljZnR1eGV0T2Frc0pWUGdjSk9VR2V6OUt5QTJXeERocWlqdXdDQjF4N3lnSXJMQV9JOFFoZFBiRk5SRHNrNGNhMDhQRkdBeVJwZzRsazRPT0c5ZF9DZzZJeXZZSkZNa2tyeWpicGUzbE1BX3BuS2RCRm8tTEd6X21ZTHg0eTJ2OE5RbTgwRF8xUlVyVFZuMER6aVlDZjlmalVZQndsaFRkV2hVZ2JhcE9ua3VNdw?oc=5",
+    "titre": "Now, Claude lets you create custom widgets on Android and iOS: Check how to",
+    "date": "2026-12-15T06:08:16.000Z",
+    "langue": "en",
+    "extrait": "Now, Claude lets you create custom widgets on Android and iOS: Check how to. Now, Claude lets you create custom widgets on Android and iOS: Check how to Business Standard",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.0AoWEcnTJjzej3ZAmxroiA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Engadget on MSN",
+    "lien": "https://www.msn.com/en-us/news/other/claude-can-build-widgets-for-ios-and-android-devices/ar-AA2jxKAS",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "562b1eb699",
   "titre": "Cyberattaques sur 700 supermarchés : l'UE sanctionne l'unité iranienne Shahid Kaveh",
   "titreOriginal": "Cyberattaques contre 700 supermarchés : l'UE sanctionne une unité iranienne",
@@ -7904,29 +8133,29 @@
  },
  {
   "id": "640b0a9ea9",
-  "titre": "Apple Watch : le mode « Live Rewind » repoussé face aux craintes de vie privée",
+  "titre": "Apple Watch : le mode « Live Rewind » et Siri Recap reportés pour cause de vie privée",
   "titreOriginal": "Apple retarde la sortie de son mode « Live Rewind » sur Apple Watch sur fond de craintes pour la vie privée",
-  "chapo": "Apple a décidé de retarder le déploiement de ses fonctions d'IA capables d'enregistrer et de résumer les conversations, après une polémique sur le consentement des tiers.",
-  "resume": "La firme de Cupertino suspend le lancement de Siri Recap et Live Rewind sur watchOS 27.3. Cette décision fait suite à des critiques sur la capacité de la montre à capturer des échanges publics sans consentement et à des performances jugées inférieures à la concurrence.",
+  "chapo": "Face aux critiques sur la confidentialité et à des performances jugées insuffisantes, Apple met en pause le déploiement de ses fonctions d'IA capables de résumer les conversations captées par la montre.",
+  "resume": "Apple a annoncé le report sans date précise des fonctionnalités Siri Recap et Live Rewind sur watchOS. Ces outils d'IA, censés résumer les conversations entendues par l'utilisateur, ont fait polémique après des démonstrations montrant qu'ils pouvaient enregistrer des échanges d'inconnus dans l'espace public. La décision s'inscrit dans une stratégie prudente du géant américain face aux enjeux de protection des données et à la concurrence accrue dans le domaine de l'IA embarquée.",
   "corps": [
-   "Apple a officiellement annoncé le report du déploiement de deux fonctionnalités d'intelligence artificielle majeures pour l'Apple Watch : Siri Recap et Live Rewind. Initialement prévues avec la mise à jour watchOS 27.3, ces fonctions permettaient à l'assistant vocal de capter les conversations environnantes pour générer des résumés de la journée ou de restituer sous forme de texte les quinze dernières secondes d'un échange. La société a indiqué vouloir peaufiner ces outils et intégrer les retours de sa communauté avant une éventuelle sortie publique.",
-   "Ce revirement s'explique principalement par une vive polémique autour de la vie privée. Des investigations, notamment menées par 404Media, ont démontré que la montre était capable d'enregistrer et de traiter des conversations d'inconnus dans des lieux publics, sans que ces derniers en soient informés. Bien qu'Apple ait assuré que le traitement était effectué localement sur l'appareil et qu'aucune trace audio n'était conservée sur ses serveurs, cette capacité d'écoute passive a soulevé des inquiétudes similaires à celles entourant les lunettes connectées, poussant même l'État du Delaware à s'intéresser de près à la question.",
-   "Au-delà des aspects éthiques, la qualité technique des versions bêta aurait également pesé dans la décision. Selon Bloomberg, les performances de Siri Recap et Live Rewind se seraient révélées inférieures à celles de solutions concurrentes spécialisées, comme Otter ou des services d'Amazon. Face à cette concurrence et à la nécessité de rester compétitif dans le domaine de l'IA générative, Apple a choisi la prudence pour ne pas nuire à sa réputation, historiquement fondée sur la protection des données des utilisateurs.",
-   "Pour le moment, ces fonctionnalités restent accessibles uniquement dans les versions bêta destinées aux développeurs et au public, sans date de sortie définitive. Ce report intervient dans un contexte où les fabricants d'équipements connectés multiplient les initiatives pour intégrer des capacités d'IA dans les objets du quotidien. Apple doit désormais trouver un équilibre délicat entre l'innovation technologique et le respect strict des normes de confidentialité, notamment en Europe où les lois sur la protection des données sont plus strictes.",
-   "La situation met en lumière les défis auxquels sont confrontés les géants de la tech : comment déployer des outils d'IA contextuels sans transformer les appareils personnels en dispositifs de surveillance involontaires ? Alors que des acteurs comme OpenAI ou Amazon accélèrent sur les assistants conversationnels, Apple temporise, consciente que son argumentaire commercial repose sur la confiance des utilisateurs. La suite des événements dépendra de la capacité de la firme à proposer une solution qui respecte le consentement des tiers tout en offrant une valeur ajoutée réelle."
+   "Apple a officiellement confirmé le retardement de la sortie publique de deux fonctionnalités majeures de son système d'exploitation pour montres connectées, watchOS. Initialement prévues pour être déployées aux États-Unis à la fin de l'année dans le cadre de la mise à jour watchOS 27.3, Siri Recap et Live Rewind ne verront pas le jour pour le moment. Le groupe a indiqué vouloir prendre le temps de « peaufiner ces fonctionnalités » et d'intégrer les retours de sa communauté, sans communiquer de nouvelle échéance.",
+   "Ces outils reposent sur une analyse locale des conversations captées par le microphone de l'Apple Watch. Siri Recap génère des synthèses des échanges importants de la journée, tandis que Live Rewind permet de récupérer sous forme de texte les 15 dernières secondes d'une conversation. Le principe, bien que séduisant pour ne rien oublier, soulève de vives interrogations éthiques et légales, notamment concernant le consentement des personnes présentes à proximité qui ne sont pas au courant de l'enregistrement.",
+   "La polémique a été exacerbée par un article du média 404Media, qui a démontré que la montre était capable d'enregistrer et de résumer des conversations d'inconnus dans des lieux publics sans avertissement. Malgré les assurances d'Apple selon lesquelles aucun audio n'est conservé sur les serveurs et que le traitement est effectué localement, cette capacité a attiré l'attention des autorités, notamment dans le Delaware. Par ailleurs, des tests bêta ont révélé que la qualité des résumés était inférieure à celle de solutions concurrentes comme Otter ou Amazon, ce qui a pesé dans la décision de report.",
+   "Ce recul stratégique intervient dans un contexte où Apple cherche à concilier son positionnement historique sur la protection de la vie privée avec la nécessité de rattraper son retard en matière d'intelligence artificielle générative. Alors que des acteurs comme OpenAI, Anthropic et Amazon progressent rapidement sur les assistants conversationnels, Apple doit trouver un équilibre délicat pour ne pas aliéner sa clientèle tout en restant compétitif. La France et l'Europe, plus strictes sur la protection des données, ne sont pas encore concernées par ce déploiement, qui reste pour l'instant cantonné aux versions bêta.",
+   "Pour l'instant, les fonctionnalités restent accessibles aux développeurs et aux testeurs bêta, mais aucune date de lancement commercial n'est fixée. Apple devra redéfinir son approche pour garantir un consentement explicite et une transparence totale, afin d'éviter les comparaisons défavorables avec d'autres dispositifs connectés controversés, comme les lunettes intelligentes de Meta. Ce report illustre la complexité d'intégrer l'IA dans des objets portables omniprésents, où la frontière entre assistance utile et surveillance intrusive est ténue."
   ],
   "lexique": [
    {
     "terme": "Traitement local",
-    "definition": "Processus informatique effectué directement sur l'appareil de l'utilisateur (ici la montre) plutôt que sur des serveurs distants, limitant ainsi l'exposition des données personnelles."
+    "definition": "Exécution des calculs d'intelligence artificielle directement sur l'appareil (ici la montre) plutôt que sur des serveurs distants, afin de préserver la confidentialité des données."
    },
    {
     "terme": "watchOS",
-    "definition": "Système d'exploitation développé par Apple spécifiquement pour ses montres connectées Apple Watch."
+    "definition": "Système d'exploitation développé par Apple exclusivement pour ses montres connectées Apple Watch, gérant les applications, les capteurs et les fonctions de base de l'appareil."
    },
    {
     "terme": "IA générative",
-    "definition": "Type d'intelligence artificielle capable de produire du contenu nouveau, comme du texte ou des résumés, à partir de données d'entrée."
+    "definition": "Type d'intelligence artificielle capable de produire du contenu nouveau, comme du texte, à partir de données d'entrée, utilisé ici pour résumer des conversations."
    }
   ],
   "videos": [],
@@ -7937,10 +8166,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Les fonctionnalités utilisent le micro de l'Apple Watch pour capter les conversations environnantes. L'analyse est réalisée localement sur le processeur de la montre via des modèles d'IA, permettant de générer des résumés textuels (Siri Recap) ou de transcrire les dernières secondes d'audio (Live Rewind) sans envoyer les données brutes sur les serveurs d'Apple.",
-   "innovation": "L'intégration de l'IA générative directement dans un wearable pour l'analyse contextuelle en temps réel des interactions vocales, avec un traitement entièrement localisé pour préserver la confidentialité des données brutes.",
-   "applications": "Prise de notes automatique lors de réunions ou de discussions, rappel des informations entendues, et assistance à la mémoire pour les utilisateurs qui souhaitent retrouver des détails précis d'une conversation récente.",
-   "limites": "Risque de captation involontaire de conversations d'inconnus sans leur consentement, performances de transcription jugées inférieures aux spécialistes du marché, et complexité juridique liée à la protection de la vie privée dans les espaces publics."
+   "fonctionnement": "Les fonctionnalités utilisent le microphone de l'Apple Watch pour capter les conversations environnantes. L'analyse est effectuée localement sur l'appareil grâce à des modèles d'IA intégrés, sans envoi des données audio vers les serveurs d'Apple. Siri Recap identifie les moments clés et génère des résumés textuels, tandis que Live Rewind transcrit les 15 dernières secondes d'échange pour permettre une consultation rapide.",
+   "innovation": "L'innovation réside dans l'intégration d'une IA conversationnelle contextuelle directement dans un wearable, permettant une capture et une synthèse d'informations en temps réel sans dépendance au cloud. C'est une tentative de créer un assistant proactif qui mémorise et structure l'information sonore ambiante pour l'utilisateur.",
+   "applications": "Ces outils sont destinés aux professionnels ou aux utilisateurs qui souhaitent ne pas manquer d'informations lors de réunions, de conférences ou d'échanges informels. Ils permettent de récupérer rapidement le contenu d'une discussion sans avoir à prendre de notes manuelles, servant d'aide à la mémoire à court terme.",
+   "limites": "La principale limite est éthique et légale : la capacité à enregistrer des conversations sans le consentement des tiers dans l'espace public pose un problème de vie privée majeur. De plus, la précision de la transcription et de la synthèse a été jugée inférieure aux standards du marché par certains testeurs, ce qui remet en question l'utilité réelle de la fonctionnalité dans un environnement bruyant ou complexe."
   },
   "format": "complet",
   "sujetWikipedia": "Apple Watch",
@@ -7958,15 +8187,15 @@
   "maturite": "prototype",
   "redaction": "ia",
   "langueOrigine": "fr",
-  "rubrique": "ia",
+  "rubrique": "electronique",
   "verifieWeb": true,
   "score": 57,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 4,
+  "nbSources": 5,
   "date": "2026-12-15T07:45:33.023Z",
   "dateOriginale": "2026-12-15T07:36:13.000Z",
-  "majLe": "2026-12-15T10:10:16.787Z",
+  "majLe": "2026-12-15T12:29:03.945Z",
   "sources": [
    {
     "nom": "Frandroid",
@@ -7997,9 +8226,16 @@
     "titre": "Apple met en pause les fonctions IA qui écoutent vos conversations sur l’Apple Watch",
     "date": "2026-12-15T10:04:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/polemique-sur-lapple-watch-apple-decide-de-reporter-deux-fonctions-ia.html",
+    "titre": "Polémique sur l’Apple Watch : Apple décide de reporter deux fonctions IA",
+    "date": "2026-12-15T12:27:25.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 4,
+  "sourcesRedigees": 5,
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
@@ -72604,120 +72840,6 @@
     "ia": false
    }
   ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "9f3da37f56",
-  "titre": "Gmail supprime l’envoi depuis des adresses tierces : fin d’« Envoyer en tant que » en 2027",
-  "titreOriginal": "Gmail : plus que quelques semaines avant la suppression de cette option très pratique",
-  "chapo": "Google met fin à la fonction « Envoyer en tant que » de Gmail, qui permettait d’écrire depuis une adresse externe. À compter du 1er janvier 2027, seuls les comptes @gmail.com resteront utilisables via l’interface web et mobile.",
-  "resume": "À partir de 2027, Gmail ne permettra plus d’envoyer des messages depuis des adresses tierces via son interface. Les utilisateurs devront recourir à des clients de messagerie externes ou à Google Workspace payant pour garder cette fonctionnalité.",
-  "corps": [
-   "Google a annoncé que, dès le 1er janvier 2027, la fonction « Envoyer en tant que » disparaîtra de Gmail. Cette option, très prisée des utilisateurs disposant d’un domaine personnalisé ou d’une adresse externe (Outlook, etc.), ne sera plus disponible dans les versions web et mobile. La réception et la redirection des courriels resteront possibles, mais toute réponse sera automatiquement affichée avec l’adresse @gmail.com. La suppression s’accompagne également de la fin de Gmailify et de la prise en charge du protocole POP3 sur le web.",
-   "Pour les professionnels, la seule alternative pour conserver l’envoi depuis une adresse personnalisée via l’interface Gmail est de souscrire à Google Workspace Business Starter, au coût de 6,80 € HT par mois et par utilisateur. Les utilisateurs peuvent aussi migrer vers des clients de messagerie classiques (Apple Mail, Outlook, Thunderbird) configurés avec un serveur SMTP externe, ou recourir à des services comme Cloudflare Email Sending (5 € / mois pour 3 000 mails). Ces solutions permettent de contourner la restriction tout en conservant la gestion centralisée des messages."
-  ],
-  "lexique": [
-   {
-    "terme": "SMTP",
-    "definition": "Protocole d’envoi de courriels qui permet à un client de transmettre un message à un serveur de messagerie."
-   },
-   {
-    "terme": "Google Workspace",
-    "definition": "Suite d’outils collaboratifs et de productivité de Google, incluant Gmail avec des fonctionnalités avancées pour les entreprises."
-   }
-  ],
-  "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "La fonction « Envoyer en tant que » utilisait le protocole SMTP pour transmettre les messages avec l’adresse d’expéditeur définie par l’utilisateur, tout en conservant l’interface Gmail pour la rédaction et la gestion des courriels.",
-   "applications": "Cette évolution impacte les particuliers et les petites entreprises qui utilisent Gmail comme interface unique pour plusieurs adresses. Elle pousse les utilisateurs vers des solutions de messagerie tierces ou vers les offres payantes de Google Workspace, favorisant ainsi la monétisation du service et le recours à des serveurs SMTP dédiés."
-  },
-  "format": "moyen",
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T11:37:49.312Z",
-  "dateOriginale": "2026-12-07T11:36:04.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/gmail-bientot-bloquer-envoi-emails-avec-autre-adresse.html",
-    "titre": "Gmail : plus que quelques semaines avant la suppression de cette option très pratique",
-    "date": "2026-12-07T11:36:04.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "ec5d227dfa",
-  "titre": "Radars antibruit : vers la verbalisation automatique des conducteurs dès 2027",
-  "titreOriginal": "Quels sont ces nouveaux radars qui pourront verbaliser les automobilistes dès mai 2027 ?",
-  "chapo": "Des radars équipés de micros et de caméras testés à Tours mesurent le bruit des véhicules et pourraient bientôt infliger des amendes sans intervention humaine.",
-  "resume": "Installés depuis février 2026, ces radars de bruit affichent le niveau sonore et sont prêts pour la verbalisation automatique dès mai 2027. L’amendement du budget 2027 ouvre la voie à leur déploiement dans certaines villes françaises.",
-  "corps": [
-   "À Tours, deux radars antibruit ont été mis en service en février 2026. Munis d’un écran, d’un microphone, d’un capteur de bruit ambiant et d’une caméra de lecture de plaque, ils mesurent le niveau sonore des véhicules et affichent le résultat aux conducteurs. Pour l’instant, la verbalisation ne s’effectue que si un agent de police valide les données, mais le dispositif est déjà homologué pour une utilisation automatisée.",
-   "Le Sénat prévoit d’intégrer la verbalisation automatique dans le budget 2027, avec un déploiement possible à partir du 1 mai 2027, sous réserve d’une autorisation préfectorale. Le seuil envisagé est de 85 dB pour les routes limitées à 50 km/h, avec une amende forfaitaire de 135 €, parfois accompagnée d’une immobilisation du véhicule. Ces radars s’inscrivent dans la tendance de la mobilité intelligente, où les capteurs urbains renforcent la sécurité et la conformité environnementale."
-  ],
-  "lexique": [
-   {
-    "terme": "radar antibruit",
-    "definition": "Capteur routier qui mesure le niveau sonore d’un véhicule et associe cette donnée à son immatriculation."
-   },
-   {
-    "terme": "décibel (dB)",
-    "definition": "Unité de mesure de l’intensité sonore, utilisée ici pour fixer le seuil de verbalisation."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.FsR9_TPdWJLbbXdWBH66fQ&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Caradisiac",
-   "lien": "https://www.caradisiac.com/quels-sont-ces-nouveaux-radars-qui-pourront-verbaliser-les-automobilistes-des-mai-2027-225418.htm",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le dispositif combine un microphone pour capter le bruit, un capteur d’ambiance pour calibrer le niveau, et une caméra à lecture de plaque pour identifier le véhicule. Les données sont traitées en temps réel et affichées sur l’écran du radar.",
-   "applications": "Contrôle du bruit routier, incitation à l’utilisation de véhicules plus silencieux, amélioration de la qualité de vie urbaine, base de données pour les politiques de mobilité durable."
-  },
-  "format": "moyen",
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 53,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T11:30:59.792Z",
-  "dateOriginale": "2026-12-07T11:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Caradisiac",
-    "url": "https://www.caradisiac.com/quels-sont-ces-nouveaux-radars-qui-pourront-verbaliser-les-automobilistes-des-mai-2027-225418.htm#xtor=RSS-40",
-    "titre": "Quels sont ces nouveaux radars qui pourront verbaliser les automobilistes dès mai 2027 ?",
-    "date": "2026-12-07T11:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
   "photosOK": 2,
   "lieuEssai": 1
  }
