@@ -21603,5 +21603,80 @@
    "lat": 39.904,
    "lon": 116.407
   }
+ },
+ {
+  "id": "74ee4f701f",
+  "titre": "Campagne de plus de 3 500 dépôts GitHub malveillants : une faille de la chaîne d'approvisionnement logicielle",
+  "titreOriginal": "Over 3,500 malicious GitHub repos expose blind spots in supply chain defenses",
+  "chapo": "Des acteurs malveillants ont exploité la popularité des dépôts GitHub pour diffuser des logiciels de vol d’identifiants, révélant des points faibles majeurs de la sécurité des chaînes d'approvisionnement.",
+  "resume": "Plus de 3 500 dépôts GitHub, créés en quelques heures, ont servi à diffuser le malware Mops Stealer. La campagne cible les développeurs, vole des credentials et expose les entreprises à des compromissions de CI/CD. Les experts appellent à renforcer la validation des téléchargements et la gestion des privilèges.",
+  "corps": [
+   "Une étude de la société de cybersécurité Socket, relayée par InfoWorld, a identifié une campagne massive qui a utilisé plus de 3 500 dépôts GitHub pour diffuser un logiciel de vol d’identifiants nommé Mops Stealer. Les dépôts, souvent des forks de projets légitimes, ont été créés en grande partie en 22 heures les 24‑25 novembre, accumulant rapidement des étoiles (jusqu’à 206) pour donner l’impression d’une activité réelle. Les archives, protégées par mot de passe, contenaient des exécutables Windows capables d’obtenir les privilèges d’administrateur et de désactiver Microsoft Defender.",
+   "Le malware vise les informations d’identification stockées dans les navigateurs, les clients VPN et les dossiers de configuration d’assistants de codage IA tels que Claude Code, Codex ou Gemini CLI. En compromettant un seul ordinateur de développeur, les attaquants peuvent récupérer des tokens CI/CD et accéder aux dépôts d’entreprise ou aux environnements cloud, ouvrant la porte à l’injection de code malveillant dans les livrables destinés aux clients.",
+   "Les chercheurs soulignent que les outils classiques d’analyse de composition logicielle (SCA) peinent à détecter ces menaces, car ils se concentrent sur les dépendances des projets plutôt que sur les téléchargements autonomes. Ils recommandent de restreindre les privilèges d’administration, de surveiller les tentatives de suppression du « Mark of the Web », et d’utiliser des environnements isolés pour tester les outils provenant de sources non vérifiées.",
+   "Cette campagne montre que la confiance accordée aux métriques sociales de GitHub (étoiles, forks, commits) peut être manipulée à des fins malveillantes. Les entreprises doivent repenser leurs stratégies de sécurité de la chaîne d’approvisionnement, en incluant la validation des téléchargements directs, la rotation régulière des clés et la mise en place de politiques de moindre privilège pour les postes de travail des développeurs."
+  ],
+  "lexique": [
+   {
+    "terme": "Supply chain attack",
+    "definition": "Attaque visant les processus de création, de distribution ou de mise à jour d’un logiciel afin d’insérer du code malveillant à un stade de la chaîne d’approvisionnement."
+   },
+   {
+    "terme": "CI/CD token",
+    "definition": "Clé d’accès automatisée utilisée par les systèmes d’intégration continue et de déploiement continu pour authentifier les actions sur les dépôts et les environnements cloud."
+   },
+   {
+    "terme": "Mark of the Web",
+    "definition": "Métadonnée Windows indiquant qu’un fichier provient d’Internet, permettant aux protections de l’OS de le traiter avec plus de prudence."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Mops Stealer s’installe via une archive protégée par mot de passe. Une fois exécuté, il demande les droits d’administrateur, désactive les protections de Microsoft Defender et supprime le « Mark of the Web » pour masquer son origine. Il extrait ensuite les fichiers de configuration des navigateurs, VPN et assistants IA, récupérant les tokens d’authentification stockés.",
+   "innovation": "Utilisation de la popularité artificielle (étoiles, forks) sur GitHub pour légitimer la diffusion de logiciels malveillants, combinée à la cible précise des credentials d’outils d’IA et de CI/CD.",
+   "applications": "Vol de credentials de développeurs, compromission de pipelines CI/CD, injection de code malveillant dans des produits logiciels, accès non autorisé aux services cloud et aux API d’assistants IA.",
+   "limites": "Dépendance à la coopération de GitHub pour la suppression rapide des dépôts, difficulté à détecter les archives protégées, besoin d’une vigilance constante des développeurs et des équipes de sécurité."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-10T05:51:38.774Z",
+  "dateOriginale": "2026-12-09T11:06:12.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4258460/over-3500-malicious-github-repos-expose-blind-spots-in-supply-chain-defenses-2.html",
+    "titre": "Over 3,500 malicious GitHub repos expose blind spots in supply chain defenses",
+    "date": "2026-12-09T11:06:12.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "CSO Online",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNFlOVGlsd1RoQ2VFYmxtOHJkZkJaa0NxT3JLVU5NNWpSUmVlTE1fMGJ3bF8wSFh6N24wWFhRLUhyOUp5WW05NlRxWDM1Y2xlRE1Ra1RHaXBpSjlhQW9VQ2ZIZTJHMkV2NG5ZUWRxUjc0Z0tfR2VHMWhOZTkzUmVPT3lhd0xRVzFfdmhuNnlFOVNhTjU5aFZPc05wS2dVbnV3MG1DNktIOGZWRUo5aVRvSzBhdzhaME5BWXNxM01vOUM?oc=5",
+    "titre": "Over 3,500 malicious GitHub repos expose blind spots in supply chain defenses",
+    "date": "2026-12-09T11:03:10.000Z",
+    "langue": "en",
+    "extrait": "Over 3,500 malicious GitHub repos expose blind spots in supply chain defenses. Over 3,500 malicious GitHub repos expose blind spots in supply chain defenses CSO Online",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  }
  }
 ]
