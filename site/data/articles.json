@@ -834,22 +834,18 @@
  },
  {
   "id": "a5f0d6e7d0",
-  "titre": "Une IA détecte des données frauduleuses dans des centaines d'études scientifiques",
+  "titre": "Une IA traque les données fictives dans la recherche scientifique",
   "titreOriginal": "Une IA découvre des données inventées dans 500 études scientifiques, dont une d’un prix Nobel",
-  "chapo": "La start-up Blacklight Science a mis au point un outil d'intelligence artificielle capable de repérer des nombres générés aléatoirement dans des publications de recherche.",
-  "resume": "En analysant les signatures numériques de générateurs de nombres aléatoires, une IA a identifié 500 études scientifiques contenant des données probablement inventées. Cette technologie met en lumière une faille majeure dans l'intégrité des données publiées.",
+  "chapo": "Une start-up a développé un outil d'analyse automatisé capable de repérer les fraudes aux données dans les publications scientifiques en identifiant les empreintes numériques de générateurs aléatoires.",
+  "resume": "L'outil, conçu avec l'IA Claude, a déjà identifié 500 études suspectes où des simulations informatiques étaient présentées comme des mesures expérimentales réelles. Cette technologie de détection pourrait devenir un standard pour garantir l'intégrité de la recherche.",
   "corps": [
-   "L'outil, développé par la start-up Blacklight Science, utilise l'intelligence artificielle pour scanner les bases de données scientifiques à la recherche d'anomalies statistiques. Son fonctionnement repose sur une faille technique : les logiciels de calcul comme Python ou MATLAB utilisent des générateurs de nombres aléatoires qui, s'ils sont mal configurés, laissent une « empreinte » numérique unique. En comparant les résultats publiés avec les séquences produites par ces algorithmes, l'IA peut confirmer si les données expérimentales proviennent d'une simulation logicielle plutôt que d'une observation réelle.",
-   "Cette technologie a déjà révélé des incohérences dans plus de 500 articles, dont certains publiés dans des revues prestigieuses comme Nature. Parmi les cas soulevés figure une étude cosignée par le prix Nobel de chimie David Baker. Cette méthode de détection, qui s'appuie sur la capacité de l'IA à traiter des volumes massifs de données pour identifier des motifs répétitifs, pourrait devenir un standard dans le processus de relecture par les pairs pour garantir la fiabilité des travaux scientifiques à l'avenir."
+   "La start-up Blacklight Science, basée à San Francisco, a mis au point une méthode automatisée pour auditer la fiabilité des publications scientifiques. En utilisant l'intelligence artificielle Claude, le fondateur Derik Kauffman a analysé plus d'un million d'articles. Le programme identifie des anomalies statistiques précises : les \"empreintes\" laissées par les générateurs de nombres aléatoires (RNG) intégrés dans des logiciels comme Python ou MATLAB. Lorsque ces suites numériques, utilisées pour des simulations, apparaissent dans des tableaux de données présentés comme des mesures réelles, le logiciel les détecte immédiatement.",
+   "Cette technologie a permis de révéler que 500 études, dont certaines publiées dans des revues prestigieuses comme Nature, contenaient des données artificielles non déclarées. Parmi les cas notables, une étude cosignée par le prix Nobel de chimie David Baker a été épinglée, poussant le chercheur à présenter ses excuses. Cette innovation souligne l'importance croissante de l'IA dans la vérification et l'intégrité des données, offrant aux éditeurs scientifiques un nouvel outil puissant pour valider la véracité des travaux soumis avant leur publication."
   ],
   "lexique": [
    {
-    "terme": "Graine (seed)",
-    "definition": "Valeur initiale utilisée par un algorithme pour démarrer la génération d'une suite de nombres pseudo-aléatoires. Avec la même graine, le générateur produira toujours la même séquence."
-   },
-   {
-    "terme": "NumPy",
-    "definition": "Bibliothèque logicielle fondamentale pour le langage de programmation Python, largement utilisée pour le calcul scientifique et la manipulation de grands ensembles de données."
+    "terme": "Générateur de nombres aléatoires (RNG)",
+    "definition": "Algorithme informatique capable de produire une suite de nombres qui semblent aléatoires. En réalité, si l'on utilise la même \"graine\" (point de départ), le programme générera toujours exactement la même séquence."
    }
   ],
   "videos": [],
@@ -860,8 +856,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "L'IA compare les données numériques des études publiées avec les séquences générées par les bibliothèques logicielles courantes (comme NumPy). Si les données correspondent exactement à une suite issue d'un générateur de nombres aléatoires avec une « graine » spécifique, l'outil signale une probabilité élevée de fraude.",
-   "applications": "Audit d'intégrité scientifique, vérification automatisée des données de recherche, détection de fraudes statistiques dans les publications académiques."
+   "fonctionnement": "Le logiciel compare les données publiées dans les études avec les séquences numériques générées par des algorithmes standards (type NumPy ou MATLAB). Si les chiffres correspondent parfaitement à une suite générée par une \"graine\" (seed) informatique, l'outil signale une probabilité élevée de données simulées plutôt qu'expérimentales.",
+   "applications": "Audit de l'intégrité scientifique, vérification automatisée des données de recherche, lutte contre la fraude académique, contrôle qualité pour les revues scientifiques."
   },
   "format": "moyen",
   "sujetWikipedia": "Intégrité scientifique",
@@ -879,10 +875,10 @@
   "score": 47,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-15T17:26:58.667Z",
   "dateOriginale": "2026-12-15T17:13:08.000Z",
-  "majLe": null,
+  "majLe": "2026-12-15T19:47:21.267Z",
   "sources": [
    {
     "nom": "Journal du Geek",
@@ -890,9 +886,16 @@
     "titre": "Une IA découvre des données inventées dans 500 études scientifiques, dont une d’un prix Nobel",
     "date": "2026-12-15T17:13:08.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/il-analyse-plus-d-un-million-d-etudes-scientifiques-avec-l-aide-de-claude-repere-des-donnees-suspectes-dans-500-publications-et-pousse-un-prix-nobel-de-chimie-a-presenter-ses-excuses-n269685.html",
+    "titre": "Il analyse plus d'un million d'études scientifiques avec l'aide de Claude, repère des données suspectes dans 500 publications et pousse un prix Nobel de chimie à présenter ses excuses",
+    "date": "2026-12-15T19:45:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
