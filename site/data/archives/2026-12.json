@@ -10140,5 +10140,339 @@
   "galerie": [],
   "photosOK": 2,
   "lieuEssai": 1
+ },
+ {
+  "id": "3fa2f626fe",
+  "titre": "Phishing Microsoft 365 : 305 organisations compromises via les codes d'appareil",
+  "titreOriginal": "Microsoft 365 : une campagne de phishing compromet 305 organisations",
+  "chapo": "Une campagne de phishing sophistiquée exploite l'authentification par code d'appareil pour installer des accès persistants dans les environnements professionnels.",
+  "resume": "Les chercheurs de Huntress ont identifié 305 organisations compromises en novembre 2026 par le détournement de l'authentification par code d'appareil. Cette technique permet aux attaquants de maintenir un accès durable aux services Microsoft 365, même après un changement de mot de passe.",
+  "corps": [
+   "Selon une analyse publiée le 3 décembre, les experts en cybersécurité de Huntress ont recensé 468 enregistrements frauduleux d'appareils liés à 326 identités compromises, touchant 305 organisations distinctes au cours du seul mois de novembre 2026. La campagne, toujours active au moment de la publication, ne repose pas sur une faille logicielle classique, mais sur l'exploitation d'une fonctionnalité légitime de Microsoft : l'authentification par code d'appareil. Les attaquants utilisent un leurre, souvent un faux document protégé par Adobe, pour inciter les victimes à saisir un code sur une page d'authentification Microsoft authentique, leur octroyant ainsi des jetons d'accès sans connaître les mots de passe.",
+   "Une fois la session initiale obtenue, les pirates déploient des outils open source comme ROADtools pour enregistrer leurs propres machines Windows dans les annuaires Microsoft Entra ID des victimes. Cette étape cruciale leur permet d'obtenir un Primary Refresh Token (PRT), un jeton qui facilite l'authentification unique et assure la persistance de l'accès. Cette méthode complique considérablement la remédiation pour les équipes de sécurité, car le simple changement de mot de passe ne suffit pas à déloger les attaquants tant que l'appareil compromis reste enregistré dans l'environnement de l'organisation."
+  ],
+  "lexique": [
+   {
+    "terme": "Authentification par code d'appareil",
+    "definition": "Procédure permettant de se connecter à un service depuis un appareil sans clavier ou avec une interface limitée, en saisissant un code généré sur un autre écran."
+   },
+   {
+    "terme": "Primary Refresh Token (PRT)",
+    "definition": "Jeton stocké localement sur un appareil qui permet de renouveler automatiquement les jetons d'accès sans ressaisir les identifiants, assurant la persistance de la session."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/outlook_smartphone_0ffe56c7d1.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-365-une-campagne-de-phishing-compromet-305-organisations",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'attaquant induit l'utilisateur en erreur via un phishing pour qu'il valide un code d'appareil sur une page Microsoft légitime. L'attaquant récupère des jetons d'authentification, utilise des outils comme ROADtools pour enregistrer un appareil malveillant dans l'annuaire Entra ID, et obtient un Primary Refresh Token (PRT) pour maintenir un accès persistant aux services.",
+   "applications": "Cybersécurité d'entreprise, gestion des identités et des accès (IAM), protection des environnements Microsoft 365 et Microsoft Entra ID."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T07:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-365-une-campagne-de-phishing-compromet-305-organisations",
+    "titre": "Microsoft 365 : une campagne de phishing compromet 305 organisations",
+    "date": "2026-12-07T07:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "1b9bb53b15",
+  "titre": "CISA alerte sur une faille Azure activement exploitée pour voler des API",
+  "titreOriginal": "CISA warns of actively exploited Microsoft Azure vulnerability",
+  "chapo": "Une vulnérabilité critique dans Azure API Management a permis à des attaquants de voler des identifiants sensibles, notamment chez des acteurs énergétiques norvégiens.",
+  "resume": "La CISA a classé la faille CVE-2026-139934 comme activement exploitée, permettant le vol de secrets d'API via des requêtes réseau malveillantes. Microsoft a corrigé le problème, mais recommande vivement la rotation des identifiants exposés.",
+  "corps": [
+   "La Cybersecurity and Infrastructure Security Agency (CISA) a ordonné aux agences gouvernementales américaines de sécuriser leurs systèmes d'ici le 7 décembre face à une faille critique dans Microsoft Azure API Management (CVE-2026-139934). Cette vulnérabilité, qui affectait les instances APIM Classic (niveaux Developer, Basic, Standard et Premium), permettait à un attaquant d'envoyer des requêtes réseau spécialement conçues pour effectuer des opérations administratives non autorisées. L'objectif principal était le vol de secrets sensibles, incluant les valeurs nommées, les secrets de clients liés aux fournisseurs d'identité, les clés d'abonnement et les jetons d'accès aux API de gestion directe.",
+   "L'exploitation active de cette faille a été confirmée par les autorités norvégiennes, qui ont signalé des ciblages spécifiques contre des entreprises énergétiques comme Equinor et Skagerak Energi. Bien que Microsoft ait appliqué un correctif fin novembre, la CISA a ajouté la vulnérabilité à son catalogue des failles activement exploitées. Les clients Azure sont désormais tenus de vérifier leurs journaux d'activité pour détecter tout accès anormal et de procéder à la rotation immédiate des identifiants et secrets stockés dans APIM ou Azure Key Vault, sauf si cette opération a déjà été effectuée après les premières notifications de santé du service.",
+   "Parallèlement, Microsoft a également publié un correctif pour une faille zéro-jour dans Exchange Server (CVE-2026-145693), exploitée via des attaques par injection de code (XSS) ciblant les utilisateurs d'Outlook Web Access. Ces deux incidents soulignent la pression croissante sur les infrastructures cloud majeures, où la gestion des identifiants d'API devient un vecteur d'attaque privilégié par les cybercriminels et les groupes étatiques."
+  ],
+  "lexique": [
+   {
+    "terme": "Azure API Management (APIM)",
+    "definition": "Service cloud de Microsoft permettant de publier, sécuriser, surveiller et gérer les interfaces de programmation applicatives (API) qui connectent les applications, les services et les données."
+   },
+   {
+    "terme": "Faille zéro-jour",
+    "definition": "Vulnérabilité logicielle inconnue du fabricant, exploitée par des attaquants avant qu'un correctif officiel ne soit disponible."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bleepstatic.com/content/hl-images/2026/12/07/Microsoft-Azure.jpg",
+   "credit": "Photo : BleepingComputer",
+   "lien": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'attaquant envoie des requêtes réseau malveillantes vers une instance Azure API Management vulnérable. Si l'exploitation réussit, il peut exécuter des commandes administratives pour extraire les secrets et identifiants stockés dans la configuration de l'API.",
+   "applications": "Sécurité des infrastructures cloud, protection des interfaces de programmation applicatives (API), cybersécurité gouvernementale et industrielle."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T09:34:17.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+    "titre": "CISA warns of actively exploited Microsoft Azure vulnerability",
+    "date": "2026-12-07T09:34:17.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bleepstatic.com/c/w/CTOGuide-to-AI_970.jpg",
+    "credit": "Photo : BleepingComputer",
+    "lien": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bleepstatic.com/c/t/ask-us-anything.jpg",
+    "credit": "Photo : BleepingComputer",
+    "lien": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "a39fd4d55d",
+  "titre": "Standard Chartered suspend ses services en ligne pour renforcer la cybersécurité",
+  "titreOriginal": "Standard Chartered suspend ses services bancaires en ligne pour renforcer sa cybersécurité",
+  "chapo": "La banque britannique a interrompu ses plateformes numériques dans plusieurs pays afin de sécuriser ses systèmes face aux menaces croissantes, notamment celles liées à l'IA.",
+  "resume": "Standard Chartered a mis hors ligne ses services bancaires en ligne et mobiles dans une dizaine de pays pour appliquer des mesures de sécurité. L'opération s'inscrit dans un contexte de vigilance accrue face aux risques que l'intelligence artificielle fait peser sur les protocoles cryptographiques.",
+  "corps": [
+   "La banque a suspendu, à titre préventif, ses services numériques dans des marchés clés comme Singapour, Hong Kong, l'Inde ou le Kenya. Les clients ont pu continuer à utiliser les canaux classiques – agences, centres de contact et services automatisés – pendant la remise en service progressive. Aucun détail n’a été fourni sur les composantes techniques concernées, que ce soit les protocoles de chiffrement, les systèmes d’authentification ou d’autres mécanismes de protection.",
+   "Le contexte souligne l’inquiétude du secteur financier face aux capacités de l’intelligence artificielle à identifier des vulnérabilités dans les infrastructures critiques. Bien que Standard Chartered précise que ses mesures ne sont pas directement liées à l’IA, les autorités comme la Monetary Authority of Singapore surveillent de près l’incident pour en déterminer les causes et les leçons à tirer pour la résilience des systèmes bancaires."
+  ],
+  "lexique": [
+   {
+    "terme": "cryptographie",
+    "definition": "Ensemble de techniques permettant de protéger les données en les chiffrant, garantissant confidentialité et intégrité lors des échanges numériques."
+   },
+   {
+    "terme": "IA générative",
+    "definition": "Type d'intelligence artificielle capable de créer du contenu (texte, code, images) et d’analyser de grandes quantités de données pour détecter des vulnérabilités."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/standard_chartered_facade_suspension_services_bancaires_en_ligne_58fd070d2f.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/standard-chartered-suspend-ses-services-bancaires-en-ligne-pour-renforcer-sa-cybersecurite",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "services bancaires en ligne et mobiles, authentification des clients, transactions sécurisées"
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T07:45:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/standard-chartered-suspend-ses-services-bancaires-en-ligne-pour-renforcer-sa-cybersecurite",
+    "titre": "Standard Chartered suspend ses services bancaires en ligne pour renforcer sa cybersécurité",
+    "date": "2026-12-07T07:45:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.ZoB_ucwV8l3do7Q8DrZz0A&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Yahoo Finance",
+    "lien": "https://fr.finance.yahoo.com/actualites/standard-chartered-suspend-services-bancaires-174353304.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.2H3FE21DYRArW16AnWgFMg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Zonebourse",
+    "lien": "https://www.zonebourse.com/actualite-bourse/standard-chartered-suspend-temporairement-ses-services-bancaires-numeriques-sur-certains-marches-dan-ce7851d2d089f323",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "c729356084",
+  "titre": "Google dévoile un nœud C4NX capable de 10 To/s pour le cloud",
+  "titreOriginal": "Google Cloud Managed Lustre 10TBps C4NX Node on Display at SC26",
+  "chapo": "Présenté lors du SC26, ce serveur dédié au stockage Lustre promet des débits massifs pour les clusters de calcul haute performance.",
+  "resume": "Google a exposé un nœud physique C4NX conçu pour son offre Cloud Managed Lustre. L'objectif est d'atteindre 10 To/s de débit pour alimenter les clusters de calcul.",
+  "corps": [
+   "Sur le stand de Google au SC26, un serveur C4NX a attiré l'attention par sa configuration agressive. Ce nœud est spécifiquement conçu pour l'offre Google Cloud Managed Lustre, visant à fournir 10 To/s de débit de stockage vers les clusters de calcul. Pour donner une échelle, cela équivaut à la capacité de 200 cartes réseau 400 Gbps combinées.",
+   "Le matériel visible suggère une plateforme basée sur des processeurs Intel Xeon Scalable de 4e ou 5e génération (probablement Emerald Rapids), couplés à huit canaux mémoire DDR5. La particularité réside dans la présence de huit NICs/DPUs, potentiellement des Intel E2200 IPUs, qui intègrent des SSDs directement sur la carte. Cette architecture permet de maximiser le flux de données des SSD vers le réseau via des liaisons PCIe Gen5, réduisant ainsi les goulots d'étranglement pour les charges de travail intensives en données."
+  ],
+  "lexique": [
+   {
+    "terme": "Lustre",
+    "definition": "Un système de fichiers distribué conçu pour les supercalculateurs, permettant à de nombreux nœuds d'accéder simultanément à un même stockage avec une très haute bande passante."
+   },
+   {
+    "terme": "DPU",
+    "definition": "Unité de traitement de données, une puce spécialisée qui décharge le processeur principal des tâches réseau et de stockage pour accélérer le flux d'informations."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.uVoErbFaiRrgKBxzlqGIaw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Crypto Briefing",
+   "lien": "https://cryptobriefing.com/google-cloud-c4nx-managed-lustre-sc26/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le nœud utilise des DPUs (Data Processing Units) intégrant à la fois la connectivité réseau 400 Gbps et des SSDs locaux, connectés au processeur via PCIe Gen5. Cela permet un transfert direct et ultra-rapide des données du stockage vers le réseau du cluster, sans passer par des chemins logiciels complexes.",
+   "applications": "Calcul haute performance (HPC), entraînement de modèles d'IA nécessitant un accès massif aux données, et simulations scientifiques sur le cloud."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-06T22:09:03.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ServeTheHome",
+    "url": "https://www.servethehome.com/google-cloud-managed-lustre-10tbps-c4nx-node-on-display-at-sc26/",
+    "titre": "Google Cloud Managed Lustre 10TBps C4NX Node on Display at SC26",
+    "date": "2026-12-06T22:09:03.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "38bd20f3f4",
+  "titre": "Chrome et Firefox préparent l'abandon de la courbe cryptographique P-256",
+  "titreOriginal": "Google et Mozilla accélèrent l'abandon de P-256 après l'alerte de la NSA",
+  "chapo": "Face aux alertes de la NSA sur des vulnérabilités potentielles, Google et Mozilla réduisent leur confiance dans P-256, une norme cryptographique essentielle au web sécurisé.",
+  "resume": "Google et Mozilla ont annoncé des mesures pour limiter l'usage de la courbe elliptique P-256 dans les certificats web, suite à des avertissements de la NSA. Chrome ne fera plus confiance aux chaînes de certification utilisant cette clé à partir de mars 2027.",
+  "corps": [
+   "Le 3 décembre, Google et Mozilla ont confirmé des initiatives pour réduire la dépendance du web à P-256 (secp256r1), une courbe elliptique fondamentale pour les signatures numériques et les connexions HTTPS. Ces décisions font suite à des mises en garde récentes de la National Security Agency (NSA) concernant des découvertes susceptibles d'affaiblir certains systèmes cryptographiques. Bien que les ingénieurs de Mozilla précisent ne pas disposer d'informations privilégiées sur la nature exacte de ces avancées, la prudence s'impose dans les infrastructures de sécurité.",
+   "La migration est d'envergure car P-256 est omniprésente : en novembre 2026, plus de la moitié des nouveaux certificats TLS émis contenaient cette clé, avec environ 27,5 % signés directement par des autorités de certification l'utilisant. Google a fixé une échéance au 15 mars 2027, date à laquelle Chrome refusera les chaînes de certificats dont les clés ECDSA P-256 appartiennent à des autorités de certification racines ou intermédiaires. Les utilisateurs des sites concernés verront apparaître une page d'avertissement de sécurité, tandis que Mozilla coordonne ses efforts avec les autorités de certification sans calendrier précis pour l'instant."
+  ],
+  "lexique": [
+   {
+    "terme": "Courbe elliptique (ECC)",
+    "definition": "Méthode cryptographique asymétrique qui utilise les propriétés mathématiques des courbes elliptiques pour générer des paires de clés publiques et privées, permettant des échanges sécurisés avec des clés plus courtes que les méthodes traditionnelles."
+   },
+   {
+    "terme": "PKI (Infrastructure à Clés Publiques)",
+    "definition": "Système qui gère les certificats numériques et les autorités de certification pour vérifier l'identité des utilisateurs, des serveurs ou des appareils sur un réseau."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/000000083983_4669bc2686.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-et-mozilla-accelerent-l-abandon-de-p-256-apres-l-alerte-de-la-nsa",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "P-256 est utilisée en cryptographie sur courbes elliptiques (ECC) pour générer des signatures numériques et échanger des clés. Elle garantit l'authenticité des sites web via les infrastructures à clés publiques (PKI). La décision de Google cible spécifiquement les clés des autorités de certification (racines et intermédiaires) plutôt que l'ensemble des certificats de serveur, ce qui signifie qu'un site utilisant P-256 pour son propre certificat ne sera pas automatiquement bloqué si sa chaîne de confiance est propre.",
+   "applications": "Sécurité des connexions HTTPS, authentification des sites web, intégrité des certificats numériques dans les navigateurs Chrome et Firefox."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 42,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-07T09:46:27.735Z",
+  "dateOriginale": "2026-12-07T08:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-et-mozilla-accelerent-l-abandon-de-p-256-apres-l-alerte-de-la-nsa",
+    "titre": "Google et Mozilla accélèrent l'abandon de P-256 après l'alerte de la NSA",
+    "date": "2026-12-07T08:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/cybersecurite_projet_opa_exclusive_networks_bourse_54cd17cc_f0c10ab8fa.webp",
+    "credit": "Photo : Le Revenu",
+    "lien": "https://www.lerevenu.com/reussir-bourse/actualite-societe/cybersecurite-google-et-mozilla-lachent-p-256-apres-l-alerte-de-la-nsa/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
  }
 ]
