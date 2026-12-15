@@ -21106,5 +21106,83 @@
    "lat": 37.386,
    "lon": -122.084
   }
+ },
+ {
+  "id": "97ab3d137e",
+  "titre": "Reflection Robotics dévoile RM-1, l'IA pour automatiser l'électronique",
+  "titreOriginal": "Reflection Robotics’ new model aims to one-shot electronics manufacturing",
+  "chapo": "La startup Reflection Robotics lance RM-1, un modèle de fondation capable d'apprendre des tâches de fabrication précises après une seule démonstration, visant à équiper des millions de bras robotiques industriels.",
+  "resume": "Reflection Robotics a levé 12 millions de dollars pour développer RM-1, un modèle d'IA basé sur les transformers destiné à l'automatisation industrielle. Contrairement aux approches par simulation, ce modèle s'appuie sur des données réelles pour apprendre des tâches complexes comme le vissage de circuits.",
+  "corps": [
+   "Reflection Robotics, fondée en 2025 par d'anciens chercheurs de Nvidia et Meta, a révélé son premier modèle de fondation, RM-1. Ce système d'intelligence artificielle est conçu pour être compatible avec des millions de bras robotiques existants dans les usines. L'objectif est de permettre à ces machines d'exécuter des tâches de manipulation précises, telles que le tri et le vissage de composants électroniques, après avoir observé une brève démonstration humaine ou robotique. Les fondateurs, Arsalan Mousavian, Clemens Eppner et Christopher Xie, misent sur une approche plus pragmatique que celle des « mondes modèles » souvent vantés dans le secteur.",
+   "La particularité de RM-1 réside dans son efficacité data. Plutôt que de recourir à des simulations physiques complexes et coûteuses, le modèle est entraîné sur un jeu de données relativement restreint de plusieurs dizaines de milliers d'heures de vidéo réelle. Selon Mousavian, cette méthode permet de progresser plus rapidement en rendant le modèle plus efficace dans l'exploitation de la supervision limitée. Le système a été testé sur des lignes de production plaçant des cartes Arduino dans des dissipateurs thermiques, prouvant sa capacité à gérer la variabilité du monde réel, un défi que les bras robotiques traditionnels peinent à surmonter sans aide contextuelle.",
+   "Le modèle RM-1 est qualifié par ses créateurs de « nouvelle catégorie de modèle de fondation robotique », distinct des paradigmes actuels combinant vision, langage et action. La startup a sécurisé un financement de série A de 12 millions de dollars, co-mené par Cota Capital et Fusion Fund, pour accélérer le développement de cette technologie. Les investisseurs soulignent leur préférence pour les modèles spécialisés et précis, évitant les promesses trop ambitieuses liées aux mondes modèles, jugés encore immatures. Cette approche vise à rendre l'automatisation de la fabrication électronique plus accessible et adaptable aux contraintes des usines actuelles."
+  ],
+  "lexique": [
+   {
+    "terme": "Modèle de fondation",
+    "definition": "Un modèle d'IA très large et flexible, entraîné sur de grandes quantités de données, qui peut être adapté à diverses tâches spécifiques avec peu de données supplémentaires."
+   },
+   {
+    "terme": "Transformers",
+    "definition": "Une architecture de réseau de neurones profond, initialement développée pour le traitement du langage, qui excelle dans la gestion de séquences et de contextes, désormais utilisée en vision par ordinateur et en robotique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.wzgf3sbUhvojmxPok3DxsA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : TechCrunch on MSN",
+   "lien": "https://www.msn.com/en-us/news/other/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/ar-AA2jbnM7",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "RM-1 est un modèle de fondation basé sur l'architecture des transformers. Il est entraîné sur des vidéos réelles de manipulation plutôt que sur des simulations. Le modèle apprend à percevoir le contexte et à exécuter des actions précises (comme le placement ou le vissage) à partir d'une démonstration unique, en optimisant l'utilisation de données limitées grâce à des techniques d'entraînement avancées.",
+   "applications": "Automatisation des lignes de production électronique, placement de circuits imprimés, vissage de composants, tri de pièces, et adaptation de bras robotiques industriels existants à des tâches variées sans reprogrammation lourde."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "robotique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-10T05:51:38.774Z",
+  "dateOriginale": "2026-12-09T12:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/",
+    "titre": "Reflection Robotics’ new model aims to one-shot electronics manufacturing",
+    "date": "2026-12-09T12:00:00.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.m7BhEWcC2Hxmo4baCGeEsw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : SiliconANGLE",
+    "lien": "https://siliconangle.com/2026/12/09/reflection-robotics-launches-with-new-model-to-revolutionize-electronics-manufacturing/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.TRhlJ4LFqT_3ThZwLCCsNQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Crypto Briefing",
+    "lien": "https://cryptobriefing.com/reflection-robotics-rm1-electronics-manufacturing/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Boston, États-Unis",
+   "lat": 42.36,
+   "lon": -71.059
+  }
  }
 ]
