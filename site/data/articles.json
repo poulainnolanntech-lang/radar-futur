@@ -1,5 +1,1035 @@
 [
  {
+  "id": "a164ce9106",
+  "titre": "Migration de Chroma Cloud : les défis cachés",
+  "titreOriginal": "Your vectors are portable. Are your search results?",
+  "chapo": "Suite au rachat de Chroma par Replit et à la fermeture de son service cloud, les développeurs font face à la complexité de migrer leurs bases de données vectorielles.",
+  "resume": "Le rachat de Chroma par Replit entraîne la fermeture de Chroma Cloud, obligeant les utilisateurs à migrer vers d'autres solutions. Cependant, les différences entre services gérés rendent cette transition technique complexe et chronophage.",
+  "corps": [
+   "En octobre, le rachat de Chroma par Replit a contraint les clients de Chroma Cloud à trouver une alternative, le service cloud étant appelé à fermer. Bien que le code open source reste disponible, sa gestion en autonomie ne correspond pas aux attentes initiales des utilisateurs ayant opté pour une solution cloud gérée.",
+   "La migration vers d'autres plateformes de bases de données vectorielles, telles que Pinecone ou Oracle, s'avère plus délicate qu'il n'y paraît. Malgré la portabilité des vecteurs, les spécificités techniques et les fonctionnalités propres à chaque fournisseur impliquent souvent de réécrire certaines requêtes ou d'adapter l'infrastructure."
+  ],
+  "lexique": [
+   {
+    "terme": "Base de données vectorielles",
+    "definition": "Système de stockage conçu pour gérer des données représentées sous forme de vecteurs numériques, largement utilisé en intelligence artificielle."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La migration implique le transfert de données vectorielles et l'adaptation des requêtes aux capacités techniques du nouveau fournisseur de service cloud.",
+   "applications": "Gestion et migration de bases de données vectorielles pour des applications basées sur l'intelligence artificielle."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 56,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:01:41.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4260011/your-vectors-are-portable-are-your-search-results.html",
+    "titre": "Your vectors are portable. Are your search results?",
+    "date": "2026-12-15T09:01:41.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "a2ee3d2e75",
+  "titre": "Ericsson déploie l'IA sur plus de 60 000 sites 5G mondiaux",
+  "titreOriginal": "Ericsson déploie l'IA sur plus de 60 000 sites 5G dans le monde",
+  "chapo": "L'équipementier suédois intègre l'intelligence artificielle à ses infrastructures mobiles pour optimiser les performances des réseaux 5G.",
+  "resume": "Ericsson a rendu ses fonctionnalités d'IA opérationnelles sur plus de 60 000 sites 5G dans le monde grâce à de simples mises à jour logicielles. En France, une expérimentation menée avec Bouygues Telecom a permis d'enregistrer des gains notables sur les débits descendants.",
+  "corps": [
+   "L'équipementier Ericsson a annoncé le déploiement de fonctionnalités d'intelligence artificielle sur plus de 60 000 sites commerciaux en Amérique du Nord, en Europe, en Asie et au Moyen-Orient. Cette mise en œuvre s'effectue par le biais de mises à jour logicielles sur des équipements compatibles, sans nécessiter l'ajout d'infrastructures de calcul dédiées ni de nouvelles fréquences.",
+   "Les résultats communiqués font état d'une amélioration des performances, avec des gains atteignant jusqu'à 25 % sur les débits descendants et 15 % sur l'efficacité spectrale selon les configurations. En France, un test mené avec Bouygues Telecom entre fin septembre et début octobre 2026 sur la bande 3,5 GHz a montré une progression moyenne de 13 % des débits descendants en Île-de-France. L'opérateur français prévoit de généraliser cette technologie à l'échelle nationale en 2027.",
+   "Pour porter ces calculs, Ericsson s'appuie sur son architecture propriétaire Ericsson Many-Core Architecture, intégrée à sa plateforme Ericsson Silicon. Cette solution associe des processeurs de traitement numérique du signal et des accélérateurs programmables de réseaux neuronaux afin d'exécuter simultanément les traitements radio et l'inférence des modèles d'IA."
+  ],
+  "lexique": [
+   {
+    "terme": "Beamforming",
+    "definition": "Technique de traitement du signal qui permet de concentrer les ondes radio vers un appareil spécifique plutôt que de les diffuser dans toutes les directions."
+   },
+   {
+    "terme": "Efficacité spectrale",
+    "definition": "Mesure de la quantité de données qu'il est possible de transmettre sur une bande de fréquence donnée."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/ericsson_ia_ran_60000_sites_5g_antennes_c749591ea7.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/ericsson-deploie-l-ia-sur-plus-de-60-000-sites-5g-dans-le-monde",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La technologie repose sur une mise à jour logicielle des équipements existants. L'intelligence artificielle ajuste en temps réel les paramètres de modulation et de codage en fonction des conditions radio et pilote le beamforming pour orienter les faisceaux vers les utilisateurs.",
+   "applications": "Optimisation des débits descendants, amélioration de l'efficacité spectrale, prédiction de la couverture réseau et localisation plus précise des utilisateurs."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Ericsson",
+  "lieu": {
+   "nom": "Stockholm, Suède",
+   "lat": 59.329,
+   "lon": 18.069
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T08:56:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/ericsson-deploie-l-ia-sur-plus-de-60-000-sites-5g-dans-le-monde",
+    "titre": "Ericsson déploie l'IA sur plus de 60 000 sites 5G dans le monde",
+    "date": "2026-12-15T08:56:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/cloudflare_contrat_8_6_milliards_calcul_cpu_agents_ia_jpg_7fca785378.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/ericsson-deploie-l-ia-sur-plus-de-60-000-sites-5g-dans-le-monde",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_14_a_13_55_57_7cdf4b21c8.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/ericsson-deploie-l-ia-sur-plus-de-60-000-sites-5g-dans-le-monde",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/openai_c86e0c1a3f.webp",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/ericsson-deploie-l-ia-sur-plus-de-60-000-sites-5g-dans-le-monde",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "1979c3ec65",
+  "titre": "L'UE classe AWS et Azure parmi les contrôleurs d'accès",
+  "titreOriginal": "The cloud gatekeeper paradox",
+  "chapo": "La Commission européenne désigne Amazon Web Services et Microsoft Azure comme des contrôleurs d'accès au titre du règlement sur les marchés numériques.",
+  "resume": "La Commission européenne a officiellement désigné les géants du cloud AWS et Microsoft Azure comme des contrôleurs d'accès sous le régime du Digital Markets Act. Cette décision vise à lutter contre les pratiques de verrouillage subies par les entreprises, tout en imposant de nouvelles obligations réglementaires.",
+  "corps": [
+   "La Commission européenne a récemment fait parler d'elle en qualifiant Amazon Web Services et Microsoft Azure de contrôleurs d'accès en vertu du Digital Markets Act. Alors que ce terme peut sembler prestigieux dans le monde de l'entreprise, il équivaut en droit de la concurrence européen à un encadrement strict des activités pour éviter les abus de position dominante.",
+   "L'Union européenne a mis en place ce cadre ex-ante pour contrer la lenteur des enquêtes antitrust traditionnelles face à la rapidité du secteur numérique. En étendant cette désignation aux infrastructures cloud, les régulateurs reconnaissent que ces plateformes sont devenues des services essentiels incontournables pour l'économie moderne, tout en cherchant à limiter les tactiques de verrouillage technologique."
+  ],
+  "lexique": [
+   {
+    "terme": "Digital Markets Act",
+    "definition": "Règlement européen visant à rendre les marchés numériques plus équitables et contestables."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://digital-markets-act.ec.europa.eu/sites/default/files/2024-04/DMA_flyer_business-users_A4.jpg",
+   "credit": "Photo : digital-markets-act.ec.europa.eu",
+   "lien": "https://digital-markets-act.ec.europa.eu/about-dma_en",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La législation impose automatiquement des obligations comportementales strictes aux plateformes d'une certaine échelle qui font office de goulets d'étranglement incontournables entre les utilisateurs professionnels et les clients finaux.",
+   "applications": "Gestion des infrastructures cloud et régulation des services numériques à l'échelle européenne."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Digital Markets Act",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:03:15.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4260756/the-cloud-gatekeeper-paradox.html",
+    "titre": "The cloud gatekeeper paradox",
+    "date": "2026-12-15T09:03:15.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://digital-markets-act.ec.europa.eu/sites/default/files/2025-11/DMA_flyer_consumers_A4.jpg",
+    "credit": "Photo : digital-markets-act.ec.europa.eu",
+    "lien": "https://digital-markets-act.ec.europa.eu/about-dma_en",
+    "ia": false
+   },
+   {
+    "url": "https://miro.medium.com/v2/resize:fit:1050/1*gwK5uH7Rb95rhI2sIRamrA.png",
+    "credit": "Photo : rosenfaszination.de",
+    "lien": "https://rosenfaszination.de/digital-markets-act-die-kommission-benennt-torwachter/",
+    "ia": false
+   },
+   {
+    "url": "https://images.prismic.io/secure-privacy/5cf655f6-745c-45d9-8348-886d30d86991_The EU Digital Markets Act (DMA) blog.png?ixlib=gatsbyFP&auto=compress%2Cformat&fit=max&q=45",
+    "credit": "Photo : secureprivacy.ai",
+    "lien": "https://secureprivacy.ai/blog/eu-digital-markets-act-dma",
+    "ia": false
+   },
+   {
+    "url": "https://a.storyblok.com/f/47007/1200x628/443018be01/digital-markets-act-meta.png/m/2880x0/filters:quality(80)",
+    "credit": "Photo : adjust.com",
+    "lien": "https://www.adjust.com/glossary/digital-markets-act/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "0a200ec70e",
+  "titre": "Apple Safari 27 bloque les identifiants publicitaires",
+  "titreOriginal": "Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers",
+  "chapo": "La dernière version du navigateur d'Apple renforce la protection de la vie privée en bloquant plusieurs solutions d'identifiants publicitaires alternatifs.",
+  "resume": "Apple déploie Safari 27 avec de nouvelles restrictions qui bloquent des identifiants publicitaires majeurs comme ID5, UID2 et LiveRamp dès la navigation standard. Cette évolution complique la monétisation des éditeurs de presse et pousse l'écosystème publicitaire à explorer des architectures server-side encadrées par le RGPD.",
+  "corps": [
+   "La nouvelle version du navigateur d'Apple, Safari 27, introduit des mesures strictes visant à bloquer les identifiants publicitaires alternatifs aux cookies tiers. Des tests menés en novembre 2026 auprès d'éditeurs de presse en ligne français par la société Didomi révèlent ainsi que des solutions reconnues telles que ID5, UID2 et LiveRamp sont désormais interceptées dès la navigation standard.",
+   "Pour les acteurs de l'AdTech et les éditeurs de sites web, cette mise à jour fragilise la valorisation des inventaires publicitaires, tant sur les appareils mobiles que sur les ordinateurs de bureau. L'architecture de WebKit laisse par ailleurs présager une incertitude quant à la pérennité des rares identifiants qui échappent encore à ce blocage, comme First ID et EUID, susceptibles d'être ciblés lors de futures mises à jour des listes de filtrage d'Apple.",
+   "Face à cette restriction opérée directement au niveau du terminal, certains fournisseurs d'identité tentent de s'adapter en documentant des architectures dites server-side. Cette méthode consiste à générer et à transmettre l'identifiant publicitaire depuis les serveurs de l'éditeur et non plus depuis le navigateur de l'internaute, contournant ainsi le blocage initial.",
+   "Cependant, cette transition technique soulève d'importantes questions juridiques en Europe. Selon la doctrine de la CNIL et les exigences du RGPD, un identifiant créé à partir d'une adresse électronique hachée demeure une donnée à caractère personnel pseudonymisée, ce qui oblige les entreprises à maintenir un recueil strict du consentement préalable des utilisateurs, indépendamment du traitement réalisé côté serveur."
+  ],
+  "lexique": [
+   {
+    "terme": "Cookie tiers",
+    "definition": "Traceur déposé sur un site par un domaine tiers, souvent utilisé pour le suivi publicitaire à travers différents sites web."
+   },
+   {
+    "terme": "Server-side",
+    "definition": "Architecture informatique où les traitements de données et les requêtes sont effectués sur un serveur distant plutôt que sur l'appareil de l'utilisateur."
+   },
+   {
+    "terme": "RGPD",
+    "definition": "Règlement général sur la protection des données encadrant le traitement des données personnelles sur le territoire de l'Union européenne."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.tpISRnMjoAWCg41vbKYXCw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/apple-safari-27-bloque-les-identifiants-publicitaires-alternatifs-aux-cookies-tiers/ar-AA2jzL0R",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Safari 27 analyse et bloque les requêtes et scripts associés aux solutions d'identifiants publicitaires alternatifs lors de la navigation sur le web.",
+   "innovation": "Le blocage étendu des identifiants publicitaires alternatifs au niveau du navigateur pour renforcer la protection des données.",
+   "applications": [
+    "Navigation web sur iOS et macOS",
+    "Gestion de la publicité ciblée et de la conformité RGPD pour les éditeurs"
+   ],
+   "limites": [
+    "Impact négatif sur la monétisation publicitaire des éditeurs de contenus",
+    "Nécessité de trouver des alternatives conformes comme le traitement server-side"
+   ]
+  },
+  "format": "complet",
+  "sujetWikipedia": "Safari (navigateur web)",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.332,
+   "lon": -122.031
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T08:57:08.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/apple-safari-27-bloque-les-identifiants-publicitaires-alternatifs-aux-cookies-tiers-510136.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers",
+    "date": "2026-12-15T08:57:08.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdXVzakt3VzBWaG1VWWJaNnJTeG04MHZUYzZyZWQwYXlNaXZEVzQySHNGX2hVRkFBX2Q0VnVZTlNQUURfaGM0SUVSaVdNeUVOMUN5VHIzbi1kMHB4djVaWFRkbDVPMTh2RC05b0VBYjZxX1JfSW83dmJzMGJzRmU3SS1UV3FYbVNIYlRLYUJJWkFUWU54WERFRkVyeEt2Mmd0b1VmdnRxQ0VMbWJkdG5tZnZmbE9vVi1YNnl1VkozcXVqaTJm?oc=5",
+    "titre": "Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers",
+    "date": "2026-12-15T08:57:08.000Z",
+    "langue": "fr",
+    "extrait": "Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers. Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "6147f9a6c9",
+  "titre": "Nio permet d'augmenter l'autonomie de sa voiture électrique",
+  "titreOriginal": "Changer la batterie de sa voiture électrique pour gagner 140 km d’autonomie après l’achat : l’idée géniale de Nio pour sa Firefly… qui a un prix",
+  "chapo": "La marque Firefly de Nio lance un service en Chine permettant aux propriétaires de remplacer leur batterie pour un modèle offrant plus d'autonomie.",
+  "resume": "La marque Firefly du constructeur Nio propose désormais un service en Chine pour échanger la batterie de ses voitures électriques contre un modèle de capacité supérieure. Cette mise à niveau s'adresse aussi bien aux clients ayant loué leur batterie qu'à ceux l'ayant achetée.",
+  "corps": [
+   "Le constructeur automobile Nio innove pour ses clients en introduisant une solution de mise à niveau de la batterie sur sa gamme Firefly. Les propriétaires peuvent ainsi remplacer leur pack initial de 42 kWh par une version plus grande de 60 kWh, gagnant ainsi en distance de trajet. Cette offre est accessible via l'application mobile de la marque pour les conducteurs abonnés au service de location de batterie (BaaS) ainsi que pour ceux ayant acquis leur véhicule avec la batterie incluse.",
+   "Techniquement, la batterie d'origine de 42 kWh utilise la chimie LFP et offre une autonomie de 420 kilomètres selon le cycle CLTC. Le nouveau modèle de 60 kWh, développé avec la technologie Qilin de CATL et une chimie NMC, permet d'atteindre 560 kilomètres CLTC. Les deux formats partagent les mêmes dimensions et points de fixation, simplifiant l'opération qui s'effectue directement dans les stations d'échange dédiées de l'entreprise."
+  ],
+  "lexique": [
+   {
+    "terme": "BaaS",
+    "definition": "Battery as a Service : modèle économique où la batterie d'un véhicule électrique est louée séparément de la voiture."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image.tmdb.org/t/p/original/te4VJNMipsFQofCkiytuyswGDlV.jpg",
+   "credit": "Photo : themoviedb.org",
+   "lien": "https://www.themoviedb.org/tv/1437-firefly/images/backdrops",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le propriétaire commande un pack de batterie supérieur via l'application mobile de la marque et se rend dans une station d'échange dédiée dans un créneau pré-réservé pour effectuer le remplacement physique.",
+   "applications": "Permettre aux conducteurs de véhicules électriques d'adapter l'autonomie de leur voiture à l'évolution de leurs besoins après l'achat."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Nio (entreprise)",
+  "lieu": {
+   "nom": "Shanghai, Chine",
+   "lat": 31.23,
+   "lon": 121.474
+  },
+  "produitsCites": [
+   {
+    "nom": "Firefly"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:16:04.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/firefly/3365083_changer-la-batterie-de-sa-voiture-electrique-pour-gagner-140-km-dautonomie-apres-lachat-lidee-geniale-de-nio-pour-sa-firefly",
+    "titre": "Changer la batterie de sa voiture électrique pour gagner 140 km d’autonomie après l’achat : l’idée géniale de Nio pour sa Firefly… qui a un prix",
+    "date": "2026-12-15T09:16:04.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.wallpapersafari.com/47/93/pbdWLN.jpg",
+    "credit": "Photo : wallpapersafari.com",
+    "lien": "https://wallpapersafari.com/w/pbdWLN",
+    "ia": false
+   },
+   {
+    "url": "https://wallpapers.com/images/hd/tv-show-firefly-vusyi0r0y4antqdl.jpg",
+    "credit": "Photo : wallpapers.com",
+    "lien": "https://wallpapers.com/tv-show-firefly",
+    "ia": false
+   },
+   {
+    "url": "https://images2.alphacoders.com/111/1117350.jpg",
+    "credit": "Photo : wall.alphacoders.com",
+    "lien": "https://wall.alphacoders.com/big.php?i=1117350",
+    "ia": false
+   },
+   {
+    "url": "https://images2.fanpop.com/images/photos/4200000/Serenity-crew-firefly-4248146-1152-864.jpg",
+    "credit": "Photo : pinterest.com",
+    "lien": "https://www.pinterest.com/chuckkim946/firefly/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "6f898471d1",
+  "titre": "Timekettle dote ses traducteurs d'une mémoire contextuelle",
+  "titreOriginal": "Timekettle veut que ses traducteurs gardent la conversation en mémoire",
+  "chapo": "La marque Timekettle introduit AI Memory+, une fonction conçue pour retenir les termes spécifiques et le contexte d'une conversation à l'autre lors de traductions en direct.",
+  "resume": "Timekettle présente AI Memory+, une nouveauté pour ses traducteurs connectés qui retient le contexte des échanges précédents afin d'éviter les erreurs récurrentes. Cette technologie sera dévoilée au salon CES de Las Vegas et déployée au premier semestre 2027.",
+  "corps": [
+   "Utiliser des écouteurs traducteurs facilite les échanges multilingues, mais ces appareils peinent souvent à restituer correctement les noms propres ou les termes techniques spécifiques. Pour résoudre ce problème, Timekettle lance AI Memory+. Ce système analyse en arrière-plan les expressions difficiles à identifier et mémorise le contexte pour les corriger lors des discussions ultérieures.",
+   "Par défaut, cette fonction sera désactivée et les données mémorisées pourront être consultées, modifiées ou supprimées depuis l'application dédiée. L'entreprise indique que ces informations seront stockées dans le cloud sans servir à l'entraînement de modèles d'intelligence artificielle publics. Le déploiement de cette nouveauté sur les appareils de la marque est programmé pour le premier semestre 2027."
+  ],
+  "lexique": [
+   {
+    "terme": "Traduction automatique",
+    "definition": "Processus par lequel un logiciel traduit un texte ou une parole d'une langue vers une autre à l'aide de l'intelligence artificielle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269623/ae5aa000-15-12-10h-timekettle-veut-que-ses-traducteurs-gardent-la-conversation-en-memoire__1200_678__0-416-1200-1046.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/objet-connecte/timekettle-veut-que-ses-traducteurs-gardent-la-conversation-en-memoire-n269623.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système vérifie en arrière-plan les expressions mal reconnues pendant la conversation, s'appuie sur le contexte pour les corriger, puis réutilise ces corrections lors des occurrences futures dans les échanges.",
+   "applications": "Amélioration de la traduction instantanée lors de visioconférences ou de conversations professionnelles multilingues, en évitant les erreurs répétées sur les noms propres et le jargon technique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Timekettle",
+  "lieu": {
+   "nom": "Las Vegas, États-Unis",
+   "lat": 36.17,
+   "lon": -115.14
+  },
+  "produitsCites": [
+   {
+    "nom": "Timekettle W4 Plus"
+   },
+   {
+    "nom": "Timekettle LiveTalk"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "annonce",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/objet-connecte/timekettle-veut-que-ses-traducteurs-gardent-la-conversation-en-memoire-n269623.html",
+    "titre": "Timekettle veut que ses traducteurs gardent la conversation en mémoire",
+    "date": "2026-12-15T09:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269623/ae5aa000-15-12-10h-timekettle-veut-que-ses-traducteurs-gardent-la-conversation-en-memoire__1200_678__0-397-1200-1073.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/objet-connecte/timekettle-veut-que-ses-traducteurs-gardent-la-conversation-en-memoire-n269623.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269623/ae5aa000-15-12-10h-timekettle-veut-que-ses-traducteurs-gardent-la-conversation-en-memoire__1200_1200__172-344-1132-1304.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/objet-connecte/timekettle-veut-que-ses-traducteurs-gardent-la-conversation-en-memoire-n269623.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269623/ae5aa000-15-12-10h-timekettle-veut-que-ses-traducteurs-gardent-la-conversation-en-memoire__1200_900__0-397-1200-1073.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/objet-connecte/timekettle-veut-que-ses-traducteurs-gardent-la-conversation-en-memoire-n269623.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "11e235bb1b",
+  "titre": "Salesforce et Google Cloud unissent leurs outils dans Gemini",
+  "titreOriginal": "Salesforce et Google Cloud intègrent leurs outils métier dans Gemini",
+  "chapo": "Un nouveau partenariat baptisé Geminiforce intègre les environnements Salesforce, Slack et Tableau à l'agent d'intelligence artificielle de Google.",
+  "resume": "Salesforce et Google Cloud renforcent leur collaboration pour connecter les applications métier à l'agent Gemini. Cette initiative permet aux professionnels d'accéder à leurs données et de réaliser des actions directement depuis leur interface de travail unifiée.",
+  "corps": [
+   "Baptisée Geminiforce, cette initiative vise à rapprocher les environnements de travail et l'intelligence artificielle. La première concrétisation, nommée Salesforce in Gemini, prend la forme d'une extension disponible en version bêta dans Google Workspace. Elle permet aux commerciaux de consulter et de mettre à jour les informations de leur CRM directement depuis l'agent de Google, tout en respectant les droits d'accès en vigueur.",
+   "Le partenariat prévoit également des intégrations poussées avec Slack et Tableau. Les utilisateurs pourront ainsi transformer des conversations Slack en documents de travail, ou encore interroger des données analytiques en langage naturel pour générer des graphiques via Tableau, en s'appuyant sur les règles de sécurité des entreprises."
+  ],
+  "lexique": [
+   {
+    "terme": "CRM",
+    "definition": "Logiciel de gestion de la relation client permettant de centraliser les interactions, les données et l'historique des clients."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_15_a_10_04_44_ce07911889.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/poste-travail/salesforce-et-google-cloud-integrent-leurs-outils-metier-dans-gemini",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'initiative connecte les environnements logiciels existants à l'agent Gemini de Google à l'aide d'extensions et de connecteurs, tout en préservant les droits d'accès, la sécurité et la conformité des données des entreprises.",
+   "applications": "Préparation de rendez-vous commerciaux, rédaction d'e-mails, mise à jour de bases CRM, transformation de conversations en documents et analyse de données en langage naturel."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Salesforce",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:06:04.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/poste-travail/salesforce-et-google-cloud-integrent-leurs-outils-metier-dans-gemini",
+    "titre": "Salesforce et Google Cloud intègrent leurs outils métier dans Gemini",
+    "date": "2026-12-15T09:06:04.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/000000101424_6105cfd7de.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/poste-travail/salesforce-et-google-cloud-integrent-leurs-outils-metier-dans-gemini",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_02_a_10_21_35_a9574cb434.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/poste-travail/salesforce-et-google-cloud-integrent-leurs-outils-metier-dans-gemini",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_09_a_09_55_11_9657b81fc0.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/poste-travail/salesforce-et-google-cloud-integrent-leurs-outils-metier-dans-gemini",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_08_a_14_51_50_c159c83bb2.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/poste-travail/salesforce-et-google-cloud-integrent-leurs-outils-metier-dans-gemini",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/gemini_5c78a66c03.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/poste-travail/salesforce-et-google-cloud-integrent-leurs-outils-metier-dans-gemini",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "ea87bd9bb3",
+  "titre": "Apple repousse le lancement de ses fonctions IA controversées",
+  "titreOriginal": "Apple reporte la sortie de Siri Recap et Live Rewind afin de « tenir compte des commentaires des utilisateurs »",
+  "chapo": "Face aux critiques sur la confidentialité, Apple retarde la sortie officielle de ses outils d'intelligence artificielle « toujours à l'écoute » pour ses montres connectées.",
+  "resume": "Apple a décidé de reporter le lancement public de ses fonctionnalités audio basées sur l'intelligence artificielle, initialement prévu pour la fin de l'année. Cette décision intervient après de nombreuses réactions négatives concernant la vie privée et l'utilité réelle de ces outils d'écoute.",
+  "corps": [
+   "Les fonctionnalités concernées, baptisées Siri Recap et Live Rewind, font partie de la suite « Audio Intelligence » intégrée à certains modèles de montres connectées de la marque. Conçues pour assister les utilisateurs en analysant l'environnement sonore, ces options permettent notamment de résumer des conversations ou de rembobiner de courts extraits audio. Toutefois, leur mode de fonctionnement « toujours à l'écoute » a suscité un net sentiment de malaise et des interrogations légitimes sur la protection des données personnelles.",
+   "Dans un communiqué, l'entreprise a indiqué vouloir prendre le temps d'affiner ces outils et d'intégrer les retours d'expérience de la communauté. Si le grand public devra patienter, les testeurs inscrits aux programmes bêta peuvent toujours expérimenter ces technologies en cours de développement. Les versions définitives ne seront donc pas déployées tant que des améliorations significatives n'auront pas été apportées."
+  ],
+  "lexique": [
+   {
+    "terme": "Intelligence artificielle",
+    "definition": "Ensemble de techniques permettant à des machines d'imiter des capacités cognitives humaines, comme la compréhension du langage ou l'analyse audio."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.lZ_8evYNB-CvJNWuayQoYA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Fredzone",
+   "lien": "https://www.fredzone.org/apple-reporte-siri-recap-et-live-rewind-mais-enrichit-considerablement-siri-ai/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Ces outils utilisent l'intelligence artificielle pour analyser en continu l'environnement sonore capté par la montre, générant des résumés de conversations ou permettant de rejouer les dernières secondes d'un enregistrement audio.",
+   "applications": "Assistance aux personnes malentendantes, résumé automatique de réunions et identification de sons ou de morceaux de musique en arrière-plan."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Apple",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.323,
+   "lon": -122.032
+  },
+  "produitsCites": [
+   {
+    "nom": "Apple Watch Series 12"
+   },
+   {
+    "nom": "Apple Watch Ultra 4"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:06:45.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/apple-reporte-la-sortie-de-siri-recap-et-live-rewind-afin-de-tenir-compte-des-commentaires-des-utilisateurs-510138.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Apple reporte la sortie de Siri Recap et Live Rewind afin de « tenir compte des commentaires des utilisateurs »",
+    "date": "2026-12-15T09:06:45.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.Nv-IVUVpzu50kU2_AwiizQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : appsystem",
+    "lien": "https://www.appsystem.fr/266519/apple-watch-report-siri-recap-live-rewind/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "9a8ac871cb",
+  "titre": "Microsoft Solitaire : astuces pour jouer sans pub",
+  "titreOriginal": "Comment obtenir Microsoft Solitaire gratuitement et sans publicité, 4 méthodes",
+  "chapo": "Le célèbre jeu de cartes de Microsoft impose désormais un abonnement payant pour supprimer les publicités, mais des alternatives existent.",
+  "resume": "Microsoft facture désormais l'absence de publicité sur sa collection Solitaire à un tarif annuel de 19,99 dollars. Des solutions de contournement permettent toutefois de continuer à jouer sans frais.",
+  "corps": [
+   "La collection Microsoft Solitaire rassemble des millions de joueurs mensuels, mais sa dernière version intègre de nombreuses publicités intempestives. Pour s'en affranchir officiellement, les utilisateurs doivent souscrire un abonnement mensuel ou annuel, dont le prix a récemment augmenté.",
+   "Plusieurs méthodes permettent d'échapper à cette facturation. Les abonnés au Xbox Game Pass sur PC peuvent notamment accéder à la version premium sans publicité. D'autres options consistent à utiliser des versions alternatives sur navigateur web ou à installer d'anciens jeux de Windows sur les systèmes récents."
+  ],
+  "lexique": [],
+  "videos": [],
+  "image": {
+   "url": "https://g.clc2l.com/d/microsoft-solitaire-collection-609a593c01eac976746621.jpg",
+   "credit": "Photo : lesnumeriques.com",
+   "lien": "https://www.lesnumeriques.com/telecharger/microsoft-solitaire-collection-50388",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "Jouer au jeu de cartes Solitaire sur ordinateur ou appareil mobile sans être interrompu par des publicités."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft Solitaire Collection",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:17:14.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/comment-obtenir-microsoft-solitaire-gratuitement-et-sans-publicite-4-methodes-510141.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Comment obtenir Microsoft Solitaire gratuitement et sans publicité, 4 méthodes",
+    "date": "2026-12-15T09:17:14.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://dordle.io/data/image/microsoft-solitaire-collection.jpeg",
+    "credit": "Photo : dordle.io",
+    "lien": "https://dordle.io/microsoft-solitaire-collection",
+    "ia": false
+   },
+   {
+    "url": "https://upload.mguwp.net/store/MSC/1.png",
+    "credit": "Photo : mguwp.com",
+    "lien": "https://www.mguwp.com/MicrosoftSolitaireCollection",
+    "ia": false
+   },
+   {
+    "url": "https://images.launchbox-app.com/506d8dab-123c-4554-af58-0203b3fd61e7.jpg",
+    "credit": "Photo : gamesdb.launchbox-app.com",
+    "lien": "https://gamesdb.launchbox-app.com/games/images/66687-microsoft-solitaire-collection",
+    "ia": false
+   },
+   {
+    "url": "https://store-images.microsoft.com/image/apps.16268.9007199266246761.3361b583-8710-4cc2-a6da-33a09d02f09f.bbcae0b8-a655-405f-a173-ad6e423c96e7?w=1200&h=800&q=100",
+    "credit": "Photo : winbeta.org",
+    "lien": "http://www.winbeta.org/news/microsoft-solitaire-collection-updates-with-new-modes-and-features",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "a03e7bee5f",
+  "titre": "Bug de connexion Microsoft 365 : un correctif en préparation",
+  "titreOriginal": "Microsoft Office : vous devez vous reconnecter sans arrêt ? C’est un bug et Microsoft a la solution",
+  "chapo": "Microsoft a identifié l'origine technique des déconnexions intempestives affectant sa suite bureautique sur Windows et déploie une solution.",
+  "resume": "Une mise à jour serveur défectueuse provoque des déconnexions répétées sur les applications Microsoft 365 sous Windows. Microsoft a confirmé l'incident et finalise actuellement le déploiement d'un correctif logiciel.",
+  "corps": [
+   "Les utilisateurs de la suite Microsoft 365, incluant Word, Excel, PowerPoint et Outlook, ont rencontré des difficultés d'authentification persistantes. Le problème, qui contraint les utilisateurs à se reconnecter à chaque ouverture d'application malgré l'option « Rester connecté », a été officiellement reconnu par Microsoft. Certains utilisateurs ont également rapporté un basculement inopiné vers un mode lecture seule, suggérant une erreur de validation de licence liée à ce dysfonctionnement.",
+   "L'origine du bug a été localisée au sein d'une mise à jour logicielle effectuée côté serveur, impactant spécifiquement les environnements Windows. Microsoft a confirmé avoir développé un correctif technique et procède actuellement à sa phase de test avant une distribution généralisée. Le calendrier précis du déploiement reste à définir, mais l'éditeur assure que la résolution est en cours pour restaurer l'accès normal aux services."
+  ],
+  "lexique": [
+   {
+    "terme": "Mise à jour côté serveur",
+    "definition": "Modification logicielle effectuée directement sur les serveurs de l'éditeur, sans nécessiter d'intervention ou de téléchargement de la part de l'utilisateur final."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://tecnetone.com/hubfs/Microsoft 365 Conoce los planes y escoge el ideal para ti.png",
+   "credit": "Photo : blog.tecnetone.com",
+   "lien": "https://blog.tecnetone.com/microsoft-365-conoce-los-planes-y-escoge-el-ideal-para-ti",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le bug provient d'une erreur dans le code d'une mise à jour serveur qui perturbe le jeton d'authentification et la vérification de licence des applications Microsoft 365 sur le système d'exploitation Windows.",
+   "applications": "Suite bureautique Microsoft 365, incluant Word, Excel, PowerPoint et Outlook."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft 365",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:18:29.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/microsoft-office-vous-devez-vous-reconnecter-sans-arret-cest-un-bug-et-microsoft-a-la-solution.html",
+    "titre": "Microsoft Office : vous devez vous reconnecter sans arrêt ? C’est un bug et Microsoft a la solution",
+    "date": "2026-12-15T09:18:29.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "e7736a6ab0",
+  "titre": "Microsoft corrige un bug critique du « hotpatching » sur Windows",
+  "titreOriginal": "Windows : Microsoft déploie deux correctifs hors cycle pour prévenir un nouveau bug du hotpatching",
+  "chapo": "Face à un risque de blocage au démarrage, Microsoft a déployé deux correctifs d'urgence pour Windows 11 et Windows Server 2025, visant à stabiliser sa technologie de mise à jour à chaud.",
+  "resume": "Microsoft a publié des correctifs hors cycle pour résoudre un bug affectant le démarrage des systèmes utilisant le « hotpatching ». Ce problème empêchait la vérification des signatures numériques de certains pilotes.",
+  "corps": [
+   "Le géant de Redmond a dû réagir rapidement après avoir identifié un dysfonctionnement lié à sa technologie de « hotpatching » (mise à jour à chaud). Ce système, conçu pour appliquer des correctifs de sécurité directement en mémoire sans interrompre l'activité des serveurs ou des postes de travail, provoquait une erreur au démarrage (code 0xC0000428). Le système échouait à vérifier la signature numérique des pilotes ayant reçu ces correctifs, bloquant ainsi le processus de lancement de Windows.",
+   "Bien que Microsoft affirme que ce bug a été détecté sur un nombre limité de machines, deux mises à jour correctives (KB5144098 pour Windows 11 et KB5143994 pour Windows Server 2025) ont été déployées le 14 décembre. Ces correctifs sont eux-mêmes appliqués via la technologie de hotpatching, permettant une installation automatique sans nécessiter de redémarrage. Les utilisateurs bénéficiant des mises à jour de sécurité classiques ne sont pas impactés par cet incident."
+  ],
+  "lexique": [
+   {
+    "terme": "Hotpatching",
+    "definition": "Technique permettant d'appliquer des correctifs logiciels sur un système en cours d'exécution sans avoir à redémarrer l'ordinateur ou le serveur."
+   },
+   {
+    "terme": "Signature numérique",
+    "definition": "Procédé cryptographique garantissant l'authenticité et l'intégrité d'un fichier ou d'un pilote, prouvant qu'il provient bien d'une source fiable et qu'il n'a pas été altéré."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2456428/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644440-windows-microsoft-deploie-deux-correctifs-hors-cycle-pour-prevenir-un-nouveau-bug-du-hotpatching.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le hotpatching permet d'injecter des correctifs de sécurité directement dans la mémoire vive (RAM) du système d'exploitation en cours d'exécution, évitant ainsi le redémarrage complet de la machine habituellement requis pour appliquer des modifications au niveau du noyau ou des pilotes.",
+   "applications": "Cette technologie est principalement utilisée dans les environnements professionnels et les centres de données (Windows Server) pour maintenir une disponibilité maximale des services en évitant les interruptions liées aux mises à jour de sécurité."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 11",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:18:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644440-windows-microsoft-deploie-deux-correctifs-hors-cycle-pour-prevenir-un-nouveau-bug-du-hotpatching.html",
+    "titre": "Windows : Microsoft déploie deux correctifs hors cycle pour prévenir un nouveau bug du hotpatching",
+    "date": "2026-12-15T09:18:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/e133e5602456428/2500x1407/smart/windows-11.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644440-windows-microsoft-deploie-deux-correctifs-hors-cycle-pour-prevenir-un-nouveau-bug-du-hotpatching.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "622ed47594",
+  "titre": "One UI 9.5 : Samsung déploie une nouvelle bêta",
+  "titreOriginal": "One UI 9.5 : Samsung déploie la 3e bêta de One UI 9.5 sur ses Galaxy S26, de nombreux bugs résolus",
+  "chapo": "Samsung déploie la troisième version bêta de sa mise à jour One UI 9.5 pour ses smartphones Galaxy S26, axée principalement sur la correction de bugs.",
+  "resume": "Samsung déploie la troisième bêta de One UI 9.5 pour les Galaxy S26 en Allemagne, au Royaume-Uni, en Corée du Sud et en Inde. Cette mise à jour de 1,2 Go se concentre sur la résolution de nombreux bugs et l'amélioration de la stabilité du système.",
+  "corps": [
+   "Près d'un mois après le lancement de la première version d'essai, Samsung poursuit la préparation de sa mise à jour One UI 9.5. Alors que les premières versions avaient introduit quelques nouveautés comme le mode Vidéo Portrait ou des rappels de charge, cette troisième bêta se focalise essentiellement sur la correction de bugs et l'optimisation des performances.",
+   "Portant le numéro de version S94xBXXU7ZZLC et pesant environ 1,2 Go, ce correctif résout divers problèmes touchant le volume multimédia, la connexion Wi-Fi, la stabilité du Bluetooth ou encore des erreurs d'affichage et de l'appareil photo. Pour l'instant, cette mise à jour est accessible uniquement aux utilisateurs de Galaxy S26 dans quelques régions sélectionnées."
+  ],
+  "lexique": [
+   {
+    "terme": "Surcouche logicielle",
+    "definition": "Interface utilisateur personnalisée développée par un constructeur pour s'ajouter au système d'exploitation de base."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.gz20Ou61X9cjVSdAYYmM_g&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Android-MT",
+   "lien": "https://android-mt.ouest-france.fr/news/one-ui-9-5-beta-2-samsung-corrige-dix-bugs-sur-les-galaxy-s26/233836/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La mise à jour logicielle modifie la surcouche système pour corriger les erreurs de code et améliorer la stabilité générale du système d'exploitation.",
+   "applications": "Utilisation quotidienne sur les smartphones de la gamme Galaxy S26 pour optimiser l'expérience utilisateur et corriger les dysfonctionnements logiciels."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Samsung",
+  "lieu": {
+   "nom": "Séoul, Corée du Sud",
+   "lat": 37.566,
+   "lon": 126.978
+  },
+  "produitsCites": [
+   {
+    "nom": "Samsung Galaxy S26"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T08:56:54.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/one-ui-9-5-samsung-deploie-la-3e-beta-de-one-ui-9-5-sur-ses-galaxy-s26-de-nombreux-bugs-resolus.html",
+    "titre": "One UI 9.5 : Samsung déploie la 3e bêta de One UI 9.5 sur ses Galaxy S26, de nombreux bugs résolus",
+    "date": "2026-12-15T08:56:54.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "edc9b4f19b",
+  "titre": "Amazon Echo Show 8 : un hub domotique dopé à l'IA",
+  "titreOriginal": "La version la plus récente de l’Amazon Echo Show 8 revient à moitié prix pour Noël",
+  "chapo": "Amazon met à jour son écran connecté Echo Show 8, intégrant désormais l'assistant Alexa+ et une connectivité étendue pour la gestion de la maison intelligente.",
+  "resume": "L'Amazon Echo Show 8 évolue avec un design repensé, un écran plus grand et une compatibilité native avec les protocoles domotiques modernes. Il intègre également Alexa+, la nouvelle version de l'assistant vocal boostée par l'intelligence artificielle générative.",
+  "corps": [
+   "Le nouvel Amazon Echo Show 8 se distingue par son écran tactile HD de 8,7 pouces, offrant une surface d'affichage accrue de 15 % par rapport à la génération précédente. Au-delà de ses fonctions multimédias, l'appareil se positionne comme un hub domotique complet. Il intègre la technologie Omnisense, qui utilise la caméra de 13 mégapixels pour détecter la présence des utilisateurs, personnaliser l'affichage et déclencher des automatisations basées sur l'environnement, comme la température ambiante.",
+   "Côté connectivité, l'appareil assure une interopérabilité étendue en supportant nativement les protocoles Zigbee, Thread et Matter, en plus du Wi-Fi 6E. Cette architecture permet de centraliser le contrôle des objets connectés du foyer sans nécessiter de passerelle tierce. L'intégration d'Alexa+, la nouvelle itération de l'assistant vocal d'Amazon, marque une évolution vers l'usage de l'intelligence artificielle générative pour des interactions plus fluides et contextuelles."
+  ],
+  "lexique": [
+   {
+    "terme": "Matter",
+    "definition": "Standard de connectivité domotique universel permettant aux appareils de différents fabricants de communiquer entre eux de manière sécurisée et locale."
+   },
+   {
+    "terme": "Thread",
+    "definition": "Protocole réseau sans fil à basse consommation, conçu pour les objets connectés, permettant de créer un réseau maillé robuste et rapide."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6562/6562249_sd.jpg",
+   "credit": "Photo : bestbuy.com",
+   "lien": "https://www.bestbuy.com/site/reviews/amazon-echo-show-8-3rd-generation-8-inch-smart-display-with-alexa-charcoal/11422805",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'appareil utilise la technologie Omnisense couplée à une caméra de 13 MP pour la détection de présence et l'ajustement de l'interface. Il agit comme une passerelle domotique locale en supportant les protocoles Zigbee, Thread et Matter pour centraliser les objets connectés.",
+   "applications": "Gestion centralisée de la maison intelligente (domotique), visioconférence avec cadrage automatique, assistance vocale par IA générative, contrôle d'appareils IoT."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Amazon Echo",
+  "lieu": {
+   "nom": "Seattle, États-Unis",
+   "lat": 47.606,
+   "lon": -122.332
+  },
+  "produitsCites": [
+   {
+    "nom": "Echo Show 8"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:07:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/bons-plans/3324887_la-version-la-plus-recente-de-lamazon-echo-show-8-revient-a-moitie-prix-pour-noel",
+    "titre": "La version la plus récente de l’Amazon Echo Show 8 revient à moitié prix pour Noël",
+    "date": "2026-12-15T09:07:01.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc3/Echo-Show-8-shelf-copy.jpeg",
+    "credit": "Photo : notebookcheck.net",
+    "lien": "https://www.notebookcheck.net/New-Amazon-Echo-Show-8-features-proximity-based-display-spatial-audio-and-room-calibration.753468.0.html",
+    "ia": false
+   },
+   {
+    "url": "https://m.media-amazon.com/images/G/02/kindle/journeys/D22IPr0JhQk97lBLpnD90nyN83AvPIc2u4ZRLIA9J1k3D/ZGY0MGM5ZTIt",
+    "credit": "Photo : amazon.co.uk",
+    "lien": "https://www.amazon.co.uk/echo-show-8-2nd-generation-2021-release/dp/B084TNK1NL",
+    "ia": false
+   },
+   {
+    "url": "https://sm.pcmag.com/pcmag_uk/photo/default/03jwnfodkpnvimvh7tnzru3-3_a7c8.jpg",
+    "credit": "Photo : atoz.com.mt",
+    "lien": "https://atoz.com.mt/amazon-echo-show-8-4th-gen-8-7-smart-display/",
+    "ia": false
+   },
+   {
+    "url": "https://assets.aboutamazon.com/dims4/default/712896a/2147483647/strip/true/crop/2000x1125+0+0/resize/1320x743!/quality/90/?url=https%3A%2F%2Famazon-blogs-brightspot.s3.amazonaws.com%2Fbf%2F31%2F8816a5c8413fa12d51759c86fbbf%2Fecho-show-11-echo-show-8-2.png",
+    "credit": "Photo : aboutamazon.com",
+    "lien": "https://www.aboutamazon.com/news/devices/amazon-new-echo-devices-alexa-plus",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "599fbaf3f3",
   "titre": "Gemini Agent : Google lance un assistant capable de lire vos mails et payer vos factures",
   "titreOriginal": "Google veut que Gemini lise vos mails et vous rappelle de payer vos factures",
@@ -403,7 +1433,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://img.generation-nt.com/whatsapp-payant-06_0298000001721954.jpg",
+   "credit": "Photo : generation-nt.com",
+   "lien": "https://www.generation-nt.com/actualites/whatsapp-qualite-origine-photos-videos-plus-2086047",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Lors d'un appel entrant, l'application demande à l'appelant le motif de sa communication et retranscrit la réponse par écrit sur l'écran du destinataire.",
    "applications": "Lutter contre le démarchage téléphonique abusif et les appels frauduleux sur l'application de messagerie."
@@ -439,7 +1474,33 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA2iND0k.img?w=1300&h=866&m=4&q=81",
+    "credit": "Photo : msn.com",
+    "lien": "https://www.msn.com/fr-fr/technologie/logiciel/whatsapp-demande-une-nouvelle-version-d-ios-et-%C3%A7a-ne-change-absolument-rien-pour-les-utilisateurs-d-iphone/ar-AA2iND0m",
+    "ia": false
+   },
+   {
+    "url": "https://img.generation-nt.com/whatsapp_0298000001713924.jpg",
+    "credit": "Photo : generation-nt.com",
+    "lien": "https://www.generation-nt.com/actualites/whatsapp-teste-ia-locale-pour-supprimer-vos-captures-ecran-2085921",
+    "ia": false
+   },
+   {
+    "url": "https://images.femina.fr/08x048zy0gz9/3OCGEfvZoJLffIIcu6bAxS/e983da2f41e69252072a21ebdb456d91/GettyImages-2284376694.jpg?q=80&fm=webp&w=1200&h=806",
+    "credit": "Photo : femina.fr",
+    "lien": "https://www.femina.fr/societe/conso/whatsapp-cette-nouvelle-fonctionnalite-pourrait-bientot-vous-aider-a-eviter-les-arnaques",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/f3cc5a152485231/1600x900/smart/whatsapp.jpg",
+    "credit": "Photo : clubic.com",
+    "lien": "https://www.clubic.com/actualite-644188-whatsapp-prepare-l-envoi-de-photos-en-qualite-originale-mais-le-telechargement-exige-deja-un-abonnement-plus.html",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "495b24dd1a",
@@ -4238,29 +5299,29 @@
  },
  {
   "id": "681d2528c0",
-  "titre": "Skydive : ChatGPT prend le contrôle de votre Mac en temps réel",
+  "titre": "OpenAI lance Skydive : ChatGPT pilote votre Mac en temps réel",
   "titreOriginal": "Vous lui parlez, il clique : avec Skydive, ChatGPT peut désormais piloter votre Mac en direct",
-  "chapo": "OpenAI lance Skydive, un mode qui permet à l'IA de piloter votre ordinateur en analysant le flux vidéo de votre écran, dix fois plus vite que les agents précédents.",
-  "resume": "Skydive transforme ChatGPT en copilote actif pour macOS en remplaçant les captures d'écran ponctuelles par un flux vidéo et audio continu. Cette approche permet à l'IA de réagir en temps réel aux actions de l'utilisateur et d'automatiser des tâches complexes avec une précision accrue, bien que des questions de confidentialité subsistent.",
+  "chapo": "L'assistant d'OpenAI passe à la vitesse supérieure avec Skydive, capable de cliquer et taper sur votre Mac en analysant le flux vidéo de votre écran en continu.",
+  "resume": "OpenAI déploie Skydive, un nouveau mode de ChatGPT pour macOS qui permet à l'IA de contrôler l'ordinateur en temps réel. En recevant un flux vidéo et audio continu plutôt que des captures d'écran isolées, l'agent est jusqu'à 26 fois plus rapide que les versions précédentes. Disponible d'abord pour les abonnés Pro hors Europe et les clients Business Premium, la fonction soulève des questions sur la confidentialité des données transmises aux serveurs.",
   "corps": [
-   "OpenAI a dévoilé Skydive, une nouvelle fonctionnalité intégrée à l'application ChatGPT pour macOS. Contrairement aux agents IA précédents qui devaient attendre une capture d'écran complète avant d'agir, Skydive reçoit un flux vidéo et audio en continu du bureau de l'utilisateur. Cela lui permet de comprendre l'interface en temps réel, de détecter l'ouverture d'un menu ou d'une fenêtre, et d'enchaîner les actions (clics, saisie au clavier) sans interruption. L'utilisateur peut donner ses consignes à la voix ou à l'écrit, et l'IA peut même commencer à exécuter une tâche avant que la phrase ne soit terminée.",
-   "Selon OpenAI, cette méthode rend l'agent jusqu'à dix fois plus rapide que la fonction de contrôle d'ordinateur existante. Sur le banc d'essai OSWorld 2.1, Skydive accomplit une tâche type en deux minutes, contre onze minutes auparavant, avec une précision comparable. Bien que ces chiffres soient fournis par l'entreprise, ils illustrent un bond en avant significatif dans la fluidité des interactions homme-machine. L'IA peut également annoter l'écran pour guider l'utilisateur ou expliquer une manipulation, agissant comme un véritable tuteur visuel.",
-   "L'aspect sécurité et confidentialité est central dans cette annonce. OpenAI assure ne conserver ni les images, ni la vidéo, ni le son captés. Cependant, en cas de problème détecté par ses contrôles de sécurité, l'entreprise peut garder une transcription textuelle des demandes, un résumé de l'écran et le journal des actions. L'utilisateur garde toujours le contrôle : un simple mouvement de la souris reprend la main sur l'agent, et des pauses sont imposées avant les actions sensibles comme l'envoi d'un message ou la suppression de fichiers.",
-   "Le déploiement est progressif et restreint. À partir du 14 décembre, Skydive est disponible pour les abonnés Pro hors de l'Espace économique européen, du Royaume-Uni et de la Suisse, ainsi que pour les clients Business Premium dans le monde entier. En France, seuls les utilisateurs Business Premium y ont accès pour le moment. Une version Windows et un élargissement aux abonnés Pro européens sont annoncés « bientôt », sans date précise. L'accès est limité en temps d'utilisation : de 5 heures par semaine pour les offres d'entrée de gamme jusqu'à 25 heures pour les abonnements Pro les plus élevés.",
-   "Cette innovation s'appuie sur le modèle GPT-6.1 Terra, un choix inattendu alors que des modèles plus récents existent, mais justifié par la nécessité d'optimiser la rapidité de traitement du flux vidéo. Le système puise dans le quota global de l'utilisateur, partagé avec ChatGPT et Codex. Pour les lecteurs français, cette attente offre le temps de réfléchir à l'acceptabilité de confier le contrôle de son poste de travail à une IA, une question de confiance qui reste entière malgré les garanties techniques d'OpenAI."
+   "OpenAI introduit Skydive, une évolution majeure de son assistant pour macOS. Contrairement aux agents précédents qui fonctionnaient par à-coups en demandant des captures d'écran successives, Skydive reçoit un flux vidéo et audio en direct du bureau de l'utilisateur. Cette approche permet à l'IA de détecter instantanément l'ouverture d'un menu ou d'une fenêtre et d'enchaîner les actions sans latence. L'utilisateur peut donner ses instructions à la voix ou à l'écrit, et l'agent peut même commencer à agir avant la fin de la phrase.",
+   "Côté performance, les gains sont significatifs. Sur le banc d'essai OSWorld 2.1, Skydive accomplit une tâche complète en environ deux minutes, contre onze minutes pour l'ancienne méthode. OpenAI annonce une réactivité jusqu'à 26 fois supérieure en mode « Fastest » et 17 fois supérieure par défaut. Le système s'appuie sur le modèle GPT-6.1 Terra, choisi pour sa capacité à traiter ce flux continu avec la rapidité nécessaire, bien que le modèle plus récent GPT-6.3 existe déjà.",
+   "La sécurité et le contrôle restent entre les mains de l'utilisateur. Il suffit de bouger la souris pour reprendre le contrôle immédiatement. Avant des actions sensibles comme l'envoi d'un message ou la suppression d'un fichier, Skydive marque une pause pour validation. OpenAI affirme ne conserver ni les images de l'écran, ni l'audio, mais peut garder une transcription textuelle et un journal des actions si des contrôles de sécurité détectent un problème. Cette transmission de données en continu aux serveurs d'OpenAI reste un point de vigilance pour la vie privée.",
+   "Le déploiement est progressif et géographiquement limité. À partir du 14 décembre, Skydive est accessible aux abonnés Pro hors de l'Espace économique européen, du Royaume-Uni et de la Suisse, ainsi qu'aux clients Business Premium dans le monde entier. En France, seuls les utilisateurs Business Premium y ont accès pour le moment. Une version Windows et un élargissement aux abonnés Pro européens sont annoncés « bientôt », sans date précise.",
+   "L'usage de Skydive est soumis à des quotas de temps partagés avec d'autres fonctions de ChatGPT. Les abonnés Pro 100 et Business Premium disposent de 5 heures par semaine, un plafond qui monte à 25 heures pour les Pro 500. Cette limitation s'explique par la charge computationnelle importante liée au traitement vidéo en temps réel. La fonctionnalité marque un pas de plus vers des assistants IA véritablement autonomes sur poste de travail, tout en rappelant les défis techniques et éthiques liés à la surveillance continue de l'écran."
   ],
   "lexique": [
    {
     "terme": "Flux vidéo continu",
-    "definition": "Transmission en temps réel des images de l'écran vers le serveur IA, permettant une analyse instantanée de l'interface sans attendre de captures d'écran ponctuelles."
+    "definition": "Transmission en temps réel de l'image de l'écran, contrairement à des images fixes (captures) envoyées à intervalles réguliers."
+   },
+   {
+    "terme": "Agent IA",
+    "definition": "Programme capable de percevoir son environnement (ici l'écran) et d'agir de manière autonome (cliquer, taper) pour atteindre un objectif."
    },
    {
     "terme": "OSWorld 2.1",
-    "definition": "Banc d'essai standardisé utilisé pour évaluer la capacité des agents IA à accomplir des tâches concrètes sur un système d'exploitation réel."
-   },
-   {
-    "terme": "EEE (Espace économique européen)",
-    "definition": "Zone géographique incluant l'Union européenne et certains pays voisins, où les règles de protection des données sont strictes, entraînant souvent un retard de disponibilité des services numériques."
+    "definition": "Banc d'essai standard utilisé pour évaluer la capacité des IA à accomplir des tâches réelles sur un système d'exploitation."
    }
   ],
   "videos": [
@@ -4273,10 +5334,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Skydive remplace les captures d'écran statiques par un flux vidéo et audio continu envoyé aux serveurs d'OpenAI. L'IA analyse ce flux en temps réel pour comprendre l'état de l'interface et exécute des actions via la souris et le clavier. Les instructions vocales sont traitées en continu, permettant une exécution anticipée des commandes.",
-   "innovation": "La principale innovation est la latence réduite grâce à l'analyse vidéo continue plutôt que séquentielle, permettant une interaction fluide et réactive de l'IA avec le système d'exploitation, ainsi que la capacité d'annoter l'écran pour l'éducation utilisateur.",
-   "applications": "Automatisation de tâches bureautiques répétitives, navigation web complexe, génération de documents, et assistance en temps réel pour l'apprentissage de nouveaux logiciels.",
-   "limites": "Disponibilité limitée aux Mac et à certaines zones géographiques (hors EEE/UK/CH pour les Pro) et offres (Business Premium). Quotas de temps d'utilisation restreints. Dépendance à la vitesse de chargement des applications et sites web. Questions persistantes sur la confidentialité des données transmises aux serveurs."
+   "fonctionnement": "Skydive analyse un flux vidéo et audio continu du bureau macOS. L'IA identifie les éléments de l'interface et exécute des commandes souris et clavier en temps réel, sans attendre de captures d'écran statiques.",
+   "innovation": "Le passage d'un traitement par captures d'écran isolées à un traitement de flux vidéo en continu, permettant une réactivité 10 à 26 fois supérieure et des interactions fluides avec l'interface utilisateur.",
+   "applications": "Automatisation de tâches bureautiques complexes, navigation web assistée, génération de documents, et apprentissage des logiciels via des annotations visuelles en direct.",
+   "limites": "Disponibilité limitée aux Mac et à certaines zones géographiques (hors EEE pour les Pro). Quotas de temps hebdomadaires. Dépendance à la vitesse de chargement des applications. Questions de confidentialité liées à la transmission du flux vidéo aux serveurs d'OpenAI."
   },
   "format": "complet",
   "sujetWikipedia": "OpenAI",
@@ -4294,10 +5355,10 @@
   "score": 66,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 6,
+  "nbSources": 7,
   "date": "2026-12-14T20:13:11.993Z",
   "dateOriginale": "2026-12-14T20:06:00.000Z",
-  "majLe": "2026-12-15T08:54:07.035Z",
+  "majLe": "2026-12-15T09:18:37.592Z",
   "sources": [
    {
     "nom": "Clubic",
@@ -4342,9 +5403,16 @@
     "titre": "De la parole aux actes : ChatGPT pilote désormais votre Mac à la voix, en temps réel",
     "date": "2026-12-15T08:46:47.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3365231_pourquoi-commander-son-mac-a-la-voix-avec-chatgpt-skydive-reste-une-fausse-bonne-idee-au-quotidien",
+    "titre": "Pourquoi commander son Mac à la voix avec ChatGPT Skydive reste une fausse bonne idée au quotidien",
+    "date": "2026-12-15T09:16:36.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 6,
+  "sourcesRedigees": 7,
   "themeOK": true,
   "galerie": [
    {
@@ -70719,862 +71787,6 @@
    "nom": "Redmond, États-Unis",
    "lat": 47.67,
    "lon": -122.12
-  }
- },
- {
-  "id": "6e9e8a3946",
-  "titre": "GL.iNet utilise des shells inverses pour répondre à une brèche",
-  "titreOriginal": "GL.iNet admits using reverse shells on routers during breach response",
-  "chapo": null,
-  "resume": "Le fabricant de routeurs a confirmé avoir ouvert des connexions shell inverses vers les appareils clients lors de la gestion d’une brèche. Cette pratique soulève des questions de sécurité et d’autorisation des utilisateurs.",
-  "corps": [
-   "GL.iNet a admis avoir initié des connexions shell inverses vers les routeurs de ses clients pour répondre à une brèche de sécurité survenue en novembre. L’entreprise a utilisé une adresse IP déjà signalée comme suspecte par des chercheurs. Cette opération soulève des interrogations sur la manière dont l’éditeur a pu accéder à distance aux appareils, si les utilisateurs l’avaient autorisée, et si ces connexions ont exposé les dispositifs à des risques supplémentaires."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bleepstatic.com/content/hl-images/2026/11/22/routers-kvms.jpg",
-   "credit": "Photo : BleepingComputer",
-   "lien": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 32,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-05T15:05:15.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-    "titre": "GL.iNet admits using reverse shells on routers during breach response",
-    "date": "2026-12-05T15:05:15.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bleepstatic.com/c/w/IR-Starter-Pack_970.jpg",
-    "credit": "Photo : BleepingComputer",
-    "lien": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bleepstatic.com/c/t/ask-us-anything.jpg",
-    "credit": "Photo : BleepingComputer",
-    "lien": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Shenzhen, Chine",
-   "lat": 22.54,
-   "lon": 114.06
-  }
- },
- {
-  "id": "25ccf90f4c",
-  "titre": "Mémoire des agents : leçon amère sur la recherche générale",
-  "titreOriginal": "The bitter lesson for agent memory",
-  "chapo": null,
-  "resume": "Les chercheurs soulignent que les systèmes de mémoire pour agents IA fonctionnent mieux lorsqu’ils utilisent des méthodes générales comme la recherche et l’apprentissage plutôt que des connaissances spécifiques. Cette approche est illustrée par l’utilisation de requêtes SQL et de journaux d’événements.",
-  "corps": [
-   "Dans un article inspiré du film Memento, les auteurs comparent la mémoire des agents IA à la mémoire anterograde des humains. Ils montrent que les systèmes de mémoire construits sur des méthodes générales, telles que la recherche et l’apprentissage, surpassent ceux reposant sur des connaissances spécifiques. En pratique, permettre à un agent d’exécuter des requêtes SQL et de parcourir son propre journal d’événements peut égaler ou dépasser les performances de systèmes de mémoire spécialisés."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory/opengraph-image",
-   "credit": "Photo : Hacker News",
-   "lien": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 32,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-06T00:06:28.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Hacker News",
-    "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-    "titre": "The bitter lesson for agent memory",
-    "date": "2026-12-06T00:06:28.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "e12224da60",
-  "titre": "AMD prépare FSR Diamond, son rival direct du DLSS 5 de Nvidia",
-  "titreOriginal": "AMD’s upcoming FSR Diamond might compete with DLSS 5",
-  "chapo": "Le vice-président d'AMD confirme le développement d'une technologie de rendu neuronal avancée pour ses futures cartes graphiques, visant à démocratiser le photoréalisme dans les jeux vidéo.",
-  "resume": "AMD développe FSR Diamond, une technologie de rendu neuronal destinée à concurrencer le DLSS 5 de Nvidia. Cette innovation, basée sur l'intelligence artificielle, vise à améliorer le réalisme visuel des jeux au-delà de la simple augmentation de la résolution.",
-  "corps": [
-   "Jack Huynh, Senior Vice President d'AMD, a confirmé lors d'une interview avec Geoff Keighley que l'entreprise travaille activement sur des technologies de rendu neuronal. Cette annonce valide les rumeurs circulant depuis septembre, notamment celles du fuyard Kepler_L2, qui évoquait une version AMD du « Neural Lighting » présent dans le DLSS 5. Contrairement aux précédentes versions de FSR qui se concentraient sur l'upscaling et la génération d'images, FSR Diamond ambitionne de modifier directement l'apparence des scènes pour un rendu plus photoréaliste, en s'appuyant sur des décisions algorithmiques plutôt que sur des shaders traditionnels.",
-   "La stratégie d'AMD se distingue par sa volonté d'accessibilité. Alors que le DLSS 5 de Nvidia est souvent restreint aux GPU récents, Huynh a indiqué que l'entreprise avait l'habitude de rétrograder (« backporting ») ses fonctionnalités FSR sur des générations antérieures de cartes graphiques « par amour » pour la communauté. Bien qu'il n'ait pas précisé quelles générations exactes bénéficieront de ce rendu neuronal avancé, l'objectif affiché est de rendre le photoréalisme abordable pour un plus large public de joueurs, face à une réception initiale mitigée du DLSS 5 due à des effets parfois jugés trop invasifs."
-  ],
-  "lexique": [
-   {
-    "terme": "Rendu neuronal (Neural Rendering)",
-    "definition": "Technique d'IA qui utilise des réseaux de neurones pour générer ou améliorer les visuels d'une image, remplaçant les calculs graphiques traditionnels."
-   },
-   {
-    "terme": "Backporting",
-    "definition": "Processus consistant à rendre une nouvelle fonctionnalité disponible sur des versions antérieures d'un logiciel ou d'un matériel."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.mos.cms.futurecdn.net/YjtBVCNuum6BCZPuyuczxP-2560-80.jpg",
-   "credit": "Photo : Tom's Hardware",
-   "lien": "https://www.tomshardware.com/pc-components/gpus/amds-upcoming-fsr-diamond-might-compete-with-dlss-5-amd-wants-to-give-gamers-affordable-photorealism-potentially-offering-neural-rendering-to-older-gpus",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La technologie utilise des modèles d'intelligence artificielle pour analyser et modifier directement l'apparence visuelle des scènes de jeu, allant au-delà de l'augmentation de la résolution ou du taux de rafraîchissement pour optimiser le réalisme lumineux et textural.",
-   "applications": "Jeux vidéo sur PC, amélioration de la qualité visuelle sur des GPU AMD (actuellement RDNA 5/RX 10000, potentiellement rétrocompatible)."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "concept",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-07T10:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Tom's Hardware",
-    "url": "https://www.tomshardware.com/pc-components/gpus/amds-upcoming-fsr-diamond-might-compete-with-dlss-5-amd-wants-to-give-gamers-affordable-photorealism-potentially-offering-neural-rendering-to-older-gpus",
-    "titre": "AMD’s upcoming FSR Diamond might compete with DLSS 5",
-    "date": "2026-12-07T10:00:00.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/YjtBVCNuum6BCZPuyuczxP-1200-80.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/gpus/amds-upcoming-fsr-diamond-might-compete-with-dlss-5-amd-wants-to-give-gamers-affordable-photorealism-potentially-offering-neural-rendering-to-older-gpus",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:560,cw:1440,ch:1440,q:80,w:1440/YjtBVCNuum6BCZPuyuczxP.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/gpus/amds-upcoming-fsr-diamond-might-compete-with-dlss-5-amd-wants-to-give-gamers-affordable-photorealism-potentially-offering-neural-rendering-to-older-gpus",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:320,cw:1920,ch:1440,q:80,w:1920/YjtBVCNuum6BCZPuyuczxP.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/gpus/amds-upcoming-fsr-diamond-might-compete-with-dlss-5-amd-wants-to-give-gamers-affordable-photorealism-potentially-offering-neural-rendering-to-older-gpus",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.R_568Og1FqWBOtmRHov4qw&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Tom's Hardware on MSN",
-    "lien": "https://www.msn.com/en-us/gaming/general/amd-s-upcoming-fsr-diamond-might-compete-with-dlss-5/ar-AA2j254J",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/YjtBVCNuum6BCZPuyuczxP-1920-80.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/gpus/amds-upcoming-fsr-diamond-might-compete-with-dlss-5-amd-wants-to-give-gamers-affordable-photorealism-potentially-offering-neural-rendering-to-older-gpus",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/7cUTDmN2PHNRiNBVqbKf56-676-80.png",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/gpus/amds-upcoming-fsr-diamond-might-compete-with-dlss-5-amd-wants-to-give-gamers-affordable-photorealism-potentially-offering-neural-rendering-to-older-gpus",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Santa Clara, États-Unis",
-   "lat": 37.35,
-   "lon": -121.96
-  }
- },
- {
-  "id": "b91ab094ff",
-  "titre": "BYD : ses chargeurs 1,5 MW tiennent leurs promesses à -22 °C",
-  "titreOriginal": "BYD's Megawatt Chargers Faced -22°F Cold. They Still Charged EVs In 12 Minutes",
-  "chapo": "Testés dans le froid extrême du nord de la Chine, les chargeurs Flash de BYD ont rechargé des véhicules électriques en moins de 12 minutes, validant leur robustesse hors laboratoire.",
-  "resume": "BYD a installé ses chargeurs Flash de 1,5 MW à Mohe, où les températures chutent sous -40 °F. Quatre véhicules équipés de batteries Blade LFP ont atteint 97 % de charge en environ 12 minutes après un refroidissement réel.",
-  "corps": [
-   "Pour prouver la fiabilité de sa technologie de recharge ultra-rapide, le constructeur chinois BYD a déployé ses chargeurs Flash dans la ville de Mohe, en Heilongjiang, une région où l'hiver est rigoureux. Contrairement aux tests réalisés en chambre froide contrôlée, cette expérience a eu lieu en conditions réelles. Quatre véhicules électriques, tous équipés de la deuxième génération de la batterie Blade LFP, ont été laissés à l'extérieur pour se refroidir jusqu'à environ -22 °C avant d'être branchés sur un chargeur délivrant jusqu'à 1 500 kilowatts.",
-   "Les résultats confirment les annonces précédentes du constructeur : trois des quatre véhicules ont atteint 97 % de leur capacité en environ 12 minutes, tandis que le quatrième, doté d'une batterie de plus petite capacité, a mis 10 minutes et 33 secondes. Cette performance, bien que légèrement inférieure aux 9 minutes annoncées en conditions idéales, démontre que le couple batterie-chargeur reste efficace même par grand froid. BYD prévoit d'installer plus de 20 000 de ces bornes en Chine, avec des milliers d'unités destinées à l'Europe et au Canada.",
-   "Ce test met en lumière la capacité de la batterie Blade LFP à absorber de très fortes puissances sans dégradation significative des performances, même lorsque la température ambiante est très basse. Pour BYD, cette validation terrain est cruciale pour rassurer les consommateurs sur l'autonomie et la rapidité de recharge de ses véhicules électriques dans des climats nordiques ou hivernaux."
-  ],
-  "lexique": [
-   {
-    "terme": "Batterie Blade LFP",
-    "definition": "Type de batterie au lithium-fer-phosphate développée par BYD, connue pour sa densité énergétique et sa capacité à accepter des taux de charge élevés."
-   },
-   {
-    "terme": "Flash Charger",
-    "definition": "Dénomination commerciale des chargeurs ultra-rapides de BYD, capables de délivrer jusqu'à 1 500 kW de puissance."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.motor1.com/images/mgl/nA8kXl/s1/byd-flash-chargers-in-freezing-cold.jpg",
-   "credit": "Photo : InsideEVs",
-   "lien": "https://insideevs.com/news/817950/byd-flash-charger-freezing-cold-real-world-test/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système combine une batterie au lithium-fer-phosphate (LFP) de type 'Blade' capable d'accepter des courants élevés et un chargeur haute puissance (jusqu'à 1,5 MW) qui délivre l'énergie nécessaire pour recharger rapidement la batterie, même si celle-ci est froide.",
-   "applications": "Recharge ultra-rapide des véhicules électriques sur autoroutes et stations-service, notamment dans les régions à climat froid, réduisant les temps d'attente à moins de 15 minutes."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 46,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-07T09:57:50.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "InsideEVs",
-    "url": "https://insideevs.com/news/817950/byd-flash-charger-freezing-cold-real-world-test/",
-    "titre": "BYD's Megawatt Chargers Faced -22°F Cold. They Still Charged EVs In 12 Minutes",
-    "date": "2026-12-07T09:57:50.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.motor1.com/images/mgl/nA8kXl/s3/byd-flash-chargers-in-freezing-cold.jpg",
-    "credit": "Photo : InsideEVs",
-    "lien": "https://insideevs.com/news/817950/byd-flash-charger-freezing-cold-real-world-test/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.motor1.com/images/mgl/nA8kXl/s1/byd-flash-chargers-in-freezing-cold.webp",
-    "credit": "Photo : InsideEVs",
-    "lien": "https://insideevs.com/news/817950/byd-flash-charger-freezing-cold-real-world-test/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.motor1.com/images/mgl/nA8kXl/240:0:1440:1080/byd-flash-chargers-in-freezing-cold.webp",
-    "credit": "Photo : InsideEVs",
-    "lien": "https://insideevs.com/news/817950/byd-flash-charger-freezing-cold-real-world-test/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.motor1.com/images/mgl/nA8kXl/210:0:1080:1080/byd-flash-chargers-in-freezing-cold.webp",
-    "credit": "Photo : InsideEVs",
-    "lien": "https://insideevs.com/news/817950/byd-flash-charger-freezing-cold-real-world-test/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.Si2xfjgxeB1xNjNSW1f81A&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : InsideEVs on MSN",
-    "lien": "https://www.msn.com/en-nz/news/other/byd-s-megawatt-chargers-faced-22-f-cold-they-still-charged-evs-in-12-minutes/ar-AA2j6HHT",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Mohe, Chine",
-   "lat": 53.45,
-   "lon": 122.38
-  }
- },
- {
-  "id": "ea0d27623e",
-  "titre": "Souveraineté numérique : maîtriser ses dépendances IA et cloud",
-  "titreOriginal": "Souveraineté numérique : comment accélérer l'IA sans perdre le contrôle ?",
-  "chapo": "Loin d'être une simple question de localisation des données, la souveraineté numérique implique de cartographier l'ensemble des dépendances technologiques, de l'énergie à la cybersécurité, pour garantir la résilience des entreprises face aux risques stratégiques.",
-  "resume": "La souveraineté numérique dépasse le simple choix d'un fournisseur de cloud pour englober un écosystème complexe incluant l'IA, les réseaux et l'énergie. Les entreprises doivent identifier leurs vulnérabilités pour conserver leur autonomie stratégique sans se couper des innovations extérieures.",
-  "corps": [
-   "Selon Nicolas Gaudillière, vice-président Tech chez Capgemini, la souveraineté ne se limite pas à la localisation des données ou au choix d'un hébergeur. Elle concerne l'ensemble du marché du numérique, englobant les infrastructures, les logiciels, l'intelligence artificielle, les réseaux, les centres de données, l'énergie et la cybersécurité. L'objectif n'est pas de tout maîtriser en interne, mais de comprendre précisément de quelles technologies dépend l'entreprise, quels risques elles représentent et quelles alternatives existent en cas de difficulté, afin de préserver une autonomie stratégique et une résilience opérationnelle.",
-   "Cette approche n'est pas binaire et dépend du contexte de chaque organisation, que ce soit une administration française ou un groupe international. L'enjeu est de définir les risques acceptables et de conserver la capacité de changer de fournisseur, plutôt que de viser une autonomie absolue qui pourrait freiner l'innovation. Une étude du Capgemini Research Institute met en lumière un décalage majeur : si 93 % des organisations ont abordé la souveraineté numérique au niveau du conseil d'administration, seules 14 % disposent d'une visibilité complète sur leurs dépendances technologiques."
-  ],
-  "lexique": [
-   {
-    "terme": "Souveraineté numérique",
-    "definition": "Capacité d'une organisation ou d'un État à contrôler son environnement technologique, ses données et ses infrastructures pour garantir son autonomie stratégique et sa résilience."
-   },
-   {
-    "terme": "Résilience",
-    "definition": "Capacité d'un système technologique à absorber les chocs, à maintenir ses fonctions essentielles et à se rétablir rapidement en cas de défaillance ou de rupture de chaîne d'approvisionnement."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/adopt_ai_conference_souverainete_numerique_capgemini_bleu_microsoft_cfed36a72f.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/souverainete-numerique-comment-accelerer-l-ia-sans-perdre-le-controle",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La souveraineté numérique repose sur l'identification et la gestion des dépendances technologiques. Il s'agit de cartographier les infrastructures, les logiciels et les services (cloud, IA, énergie) pour évaluer les risques et maintenir la capacité de substitution des fournisseurs, garantissant ainsi la continuité des services essentiels.",
-   "applications": "Cette stratégie s'applique à la gouvernance des entreprises et des administrations, notamment dans la gestion des risques liés aux fournisseurs de cloud, à l'intégration de l'intelligence artificielle et à la sécurisation des infrastructures critiques."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-07T09:37:01.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/souverainete-numerique-comment-accelerer-l-ia-sans-perdre-le-controle",
-    "titre": "Souveraineté numérique : comment accélérer l'IA sans perdre le contrôle ?",
-    "date": "2026-12-07T09:37:01.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "b7d42d166c",
-  "titre": "BMW i3 atteint 666 km sur autoroute à 3 °C",
-  "titreOriginal": "666 km sur autoroute par 3°C : la BMW i3 prouve qu’on peut voyager loin en électrique l’hiver face aux Tesla, Mercedes et Volkswagen",
-  "chapo": null,
-  "resume": "La BMW i3 a parcouru 666 km sur autoroute malgré des températures de 3 °C, démontrant la robustesse des batteries électriques en hiver. Le test comparatif a montré que l’i3 surpasse ses concurrents Tesla, Mercedes et Volkswagen sur les longs trajets.",
-  "corps": [
-   "Le test, réalisé par Carwow, a mis à l’épreuve cinq berlines électriques, dont la BMW i3, la Mercedes Classe C, la Volkswagen ID 7, la Tesla Model 3 et la BYD Seal. L’i3 a prouvé qu’elle pouvait parcourir de longues distances même dans des conditions hivernales, un avantage notable pour les conducteurs cherchant une autonomie fiable."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.HDp_WnwMiY2ltzK2R4TSng&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/666-km-sur-autoroute-par-3-c-la-bmw-i3-prouve-qu-on-peut-voyager-loin-en-%C3%A9lectrique-l-hiver-face-aux-tesla-mercedes-et-volkswagen/ar-AA2j0QoO",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 40,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-07T10:03:24.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/bmw/3354749_666-km-sur-autoroute-par-3c-la-bmw-i3-prouve-quon-peut-voyager-loin-en-electrique-lhiver-face-aux-tesla-mercedes-et-volkswagen",
-    "titre": "666 km sur autoroute par 3°C : la BMW i3 prouve qu’on peut voyager loin en électrique l’hiver face aux Tesla, Mercedes et Volkswagen",
-    "date": "2026-12-07T10:03:24.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Munich, Allemagne",
-   "lat": 48.14,
-   "lon": 11.58
-  }
- },
- {
-  "id": "beb5460132",
-  "titre": "AllTrails rend le téléchargement GPX payant pour Garmin et Coros",
-  "titreOriginal": "AllTrails rend le téléchargement GPX payant et coupe la dernière option gratuite pour les montres Garmin et Coros",
-  "chapo": null,
-  "resume": "AllTrails a interdit le téléchargement gratuit de fichiers GPX, obligeant les utilisateurs à souscrire aux formules Plus ou Peak. Cette décision affecte les montres Garmin et Coros qui lisent les parcours GPS.",
-  "corps": [
-   "La fonction de téléchargement GPX, essentielle pour exporter les itinéraires de randonnée, était auparavant gratuite. Depuis le 5 novembre, elle est réservée aux abonnés payants, ce qui limite l’accès aux utilisateurs non abonnés."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.k-cVxHoQUN5bh5_6nQRUlA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/g%C3%A9n%C3%A9ral/alltrails-rend-le-t%C3%A9l%C3%A9chargement-gpx-payant-et-coupe-la-derni%C3%A8re-option-gratuite-pour-les-montres-garmin-et-coros/ar-AA2j13ot",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 39,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-07T10:00:37.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/3354885_alltrails-rend-le-telechargement-gpx-payant-et-coupe-la-derniere-option-gratuite-pour-les-montres-garmin-et-coros",
-    "titre": "AllTrails rend le téléchargement GPX payant et coupe la dernière option gratuite pour les montres Garmin et Coros",
-    "date": "2026-12-07T10:00:37.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.77,
-   "lon": -122.42
-  }
- },
- {
-  "id": "e215f4bea8",
-  "titre": "Microsoft corrige un vieux problème de suppression de fichiers sur Windows 11",
-  "titreOriginal": "Windows 11 : Microsoft s’apprête enfin à régler l’un des plus vieux problèmes de son OS et c’est un vrai soulagement",
-  "chapo": null,
-  "resume": "Microsoft travaille à résoudre le bug qui empêche la suppression de fichiers utilisés par un processus sur Windows 11. La mise à jour est en phase de test auprès des Insiders.",
-  "corps": [
-   "Le problème, présent depuis plusieurs versions, bloque l’éjection de disques et la suppression de fichiers. Microsoft annonce une correction prochaine, visant à améliorer l’expérience utilisateur et la gestion des ressources système."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 39,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-07T10:05:07.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/windows-11-microsoft-sapprete-enfin-a-regler-lun-des-plus-vieux-problemes-de-son-os-et-cest-un-vrai-soulagement.html",
-    "titre": "Windows 11 : Microsoft s’apprête enfin à régler l’un des plus vieux problèmes de son OS et c’est un vrai soulagement",
-    "date": "2026-12-07T10:05:07.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.67,
-   "lon": -122.12
-  }
- },
- {
-  "id": "b1c9b2bbb0",
-  "titre": "Proton Mail introduit le chiffrement post-quantique pour tous ses comptes",
-  "titreOriginal": "Proton Mail introduit le chiffrement post-quantique pour ses comptes gratuits",
-  "chapo": null,
-  "resume": "Proton Mail propose désormais des clés post-quantiques sur ses comptes gratuits, protégeant les nouveaux e-mails chiffrés. Les anciens messages resteront chiffrés avec les clés RSA ou ECC jusqu’à réchiffrement futur.",
-  "corps": [
-   "Le chiffrement post-quantique, résistant aux ordinateurs quantiques, est désormais disponible pour tous les utilisateurs, y compris les comptes gratuits. Proton Mail anticipe les futures menaces quantiques en sécurisant les communications dès maintenant."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2324274/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-642988-proton-mail-introduit-le-chiffrement-post-quantique-pour-tous.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 38,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-07T09:47:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-642988-proton-mail-introduit-le-chiffrement-post-quantique-pour-tous.html",
-    "titre": "Proton Mail introduit le chiffrement post-quantique pour ses comptes gratuits",
-    "date": "2026-12-07T09:47:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.2LUZVsDCSATBV5zML3FuyA&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : IT for Business",
-    "lien": "https://www.itforbusiness.fr/chiffrement-post-quantique-plus-de-temps-a-perdre-111057",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/5c509e652324274/1600x900/smart/proton-mail.png",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-642988-proton-mail-introduit-le-chiffrement-post-quantique-pour-tous.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2456722/raw.webp?fit=smartCrop&width=720&height=300&hash=a945b38df96e0c81cfb970e7d8b69c795af21e8b",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-642988-proton-mail-introduit-le-chiffrement-post-quantique-pour-tous.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Genève, Suisse",
-   "lat": 46.2,
-   "lon": 6.14
-  }
- },
- {
-  "id": "5336b3a767",
-  "titre": "Revolut migre 9 millions de clients français vers sa banque française",
-  "titreOriginal": "9 millions de Français ont changé de banque sans le savoir, voici ce que Revolut a fait le 2 décembre",
-  "chapo": null,
-  "resume": "Revolut a transféré ses 9 millions de clients français vers Revolut Bank S.A. le 2 décembre 2026, assurant la garantie des dépôts française. La migration a été réalisée en une seule opération sans intervention des clients.",
-  "corps": [
-   "La nouvelle banque française est agréée par l’ACPR et la BCE, offrant une protection accrue aux dépôts. Les comptes précédemment tenus par Revolut Bank UAB en Lituanie sont désormais sous la supervision française."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-07T09:42:22.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/07/9-millions-de-francais-ont-change-de-banque-sans-le-savoir-voici-ce-que-revolut-a-fait-le-2-decembre/",
-    "titre": "9 millions de Français ont changé de banque sans le savoir, voici ce que Revolut a fait le 2 décembre",
-    "date": "2026-12-07T09:42:22.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.86,
-   "lon": 2.35
-  }
- },
- {
-  "id": "3901f185e1",
-  "titre": "France riposte à l’attaque de hackers sur les frigos de supermarchés",
-  "titreOriginal": "Cyberattaque contre les frigos de supermarchés : la France a-t-elle « rendu la monnaie de leur pièce » aux pirates ?",
-  "chapo": null,
-  "resume": "La France a mené une riposte secrète contre les hackers iraniens qui ont détourné les systèmes de réfrigération de supermarchés. L’attaque a compromis plus de 700 sites, exposant des équipements aux défauts de sécurité.",
-  "corps": [
-   "Les pirates ont exploité des interfaces de contrôle faibles, augmentant les températures jusqu’à 50 °C et provoquant des pertes alimentaires massives. L’ANSSI a identifié des mots de passe faibles et des équipements exposés, et la France a attribué l’attaque aux Gardiens de la révolution iraniens."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pictures.laprovence.com/cdn-cgi/image/width=1200,quality=80,format=auto,/media/melody/2026/10/21/frigo-supermarche-illlustration-1792580196_4e2516483eca6423516483ecaf6351v_.jpg",
-   "credit": "Photo : La Provence",
-   "lien": "https://www.laprovence.com/article/faits-divers-justice/1364063482278714/pourquoi-la-cyberattaque-contre-des-frigos-de-supermarches-en-france-a-t-elle-ete-possible",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T10:05:03.836Z",
-  "dateOriginale": "2026-12-07T10:00:51.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/cyberattaque-contre-frigos-supermarches-france-rendu-monnaie-piece-pirates.html",
-    "titre": "Cyberattaque contre les frigos de supermarchés : la France a-t-elle « rendu la monnaie de leur pièce » aux pirates ?",
-    "date": "2026-12-07T10:00:51.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.86,
-   "lon": 2.35
-  }
- },
- {
-  "id": "ccb482b6b2",
-  "titre": "Zero‑day Exchange Server : une faille XSS critique exploitée en pleine campagne",
-  "titreOriginal": "Microsoft Warns of Exploited Exchange Zero-Day",
-  "chapo": "Microsoft signale l'exploitation active d'une vulnérabilité zero‑day (CVE‑2026‑145693) sur Exchange Server, sans correctif disponible.",
-  "resume": "Une faille XSS affectant Outlook Web Access permet l'exécution de JavaScript arbitraire via un e‑mail spécialement conçu. Microsoft propose une atténuation d'urgence, mais aucune mise à jour permanente n'est encore publiée.",
-  "corps": [
-   "Microsoft a confirmé le 6 décembre 2026 que la vulnérabilité CVE‑2026‑145693, notée 9,3/10 au CVSS, est déjà exploitée dans la nature. Il s'agit d'un XSS de type spoofing qui s'active lorsqu'un utilisateur ouvre un e‑mail malveillant dans Outlook Web Access (OWA). Aucun compte ni identifiant n'est requis, ce qui rend l'attaque très attractive pour les cybercriminels.",
-   "La faille touche toutes les versions on‑premises d'Exchange Server Subscription Edition (SE) ainsi que les anciennes versions 2016 et 2019, qui ne recevront plus de correctif. Exchange Online reste épargné, mais les environnements hybrides restent exposés si le serveur local est compromis.",
-   "Microsoft a réactivé la même atténuation utilisée contre la faille CVE‑2026‑42897 en mai 2026. Cette mesure repose sur la Content Security Policy (CSP) et est déployée automatiquement via le service Exchange Emergency Mitigation (EEMS) ou manuellement avec l'Exchange On‑premises Mitigation Tool (EOMT). Elle bloque l'exécution de scripts dans OWA, mais ne protège pas les sessions IE/Edge en mode IE.",
-   "L'atténuation entraîne plusieurs limitations fonctionnelles : impression de calendriers, affichage d'images inline et santé du service OWA‑Calendar peuvent être affectés. Microsoft travaille à un correctif permanent, tandis que les administrateurs doivent surveiller les alertes et appliquer les contournements recommandés (ex. utilisation du client Outlook desktop)."
-  ],
-  "lexique": [
-   {
-    "terme": "Zero‑day",
-    "definition": "Vulnérabilité inconnue du fabricant et exploitée avant la publication d'un correctif."
-   },
-   {
-    "terme": "Content Security Policy (CSP)",
-    "definition": "Mécanisme de sécurité des navigateurs qui restreint les sources de scripts et de contenus exécutés dans une page web."
-   },
-   {
-    "terme": "Exchange Emergency Mitigation Service (EEMS)",
-    "definition": "Service Windows intégré aux serveurs Exchange SE qui applique automatiquement des mitigations d'urgence pour des vulnérabilités critiques."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bleepstatic.com/content/hl-images/2026/10/19/0_Microsoft_Exchange_Server.jpg",
-   "credit": "Photo : BleepingComputer",
-   "lien": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La faille exploite une injection de JavaScript dans le rendu HTML d'OWA. En l'absence de CSP stricte, le script s'exécute dans le contexte de l'utilisateur authentifié, permettant la lecture de courriels, le vol de cookies de session et l'envoi d'e‑mails usurpés.",
-   "innovation": "Réactivation d'une atténuation d'urgence basée sur CSP, déployée automatiquement via le service EEMS, montrant une approche d'intervention rapide pour les vulnérabilités critiques sans correctif disponible.",
-   "applications": "Attaque de type Business Email Compromise, vol de données confidentielles, propagation de phishing interne, prise de contrôle de comptes Exchange pour des campagnes de ransomware.",
-   "limites": "L'atténuation ne couvre pas les navigateurs IE/Edge en mode IE, provoque des dysfonctionnements d'OWA (impression, images, calendrier) et reste une mesure temporaire en attendant un correctif officiel."
-  },
-  "format": "complet",
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 66,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-07T09:46:27.735Z",
-  "dateOriginale": "2026-12-07T07:48:45.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "SecurityWeek",
-    "url": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
-    "titre": "Microsoft Warns of Exploited Exchange Zero-Day",
-    "date": "2026-12-07T07:48:45.000Z",
-    "langue": "en"
-   },
-   {
-    "nom": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-    "titre": "Microsoft warns of Exchange Server zero-day exploited in attacks",
-    "date": "2026-12-07T08:30:41.000Z",
-    "langue": "en"
-   },
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-exchange-une-faille-zero-day-critique-activement-exploitee",
-    "titre": "Microsoft Exchange : une faille zero-day critique activement exploitée",
-    "date": "2026-12-07T09:12:29.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bleepstatic.com/c/w/CTOGuide-to-AI_970.jpg",
-    "credit": "Photo : BleepingComputer",
-    "lien": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bleepstatic.com/images/news/u/1109292/2026/Internet-exposed%20Exchage%20servers%20vulnerable%20to%C2%A0CVE-2026-42897%20attacks.jpg",
-    "credit": "Photo : BleepingComputer",
-    "lien": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bleepstatic.com/c/t/ask-us-anything.jpg",
-    "credit": "Photo : BleepingComputer",
-    "lien": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.67,
-   "lon": -122.12
-  }
- },
- {
-  "id": "208e2114c4",
-  "titre": "Faire tourner des LLM et VLM sur un MacBook Pro M4 : IA locale à portée de main",
-  "titreOriginal": "Hosting free open AI models on a MacBook Pro",
-  "chapo": "Les puces Apple M‑series permettent désormais d’héberger des modèles de langage et de vision directement sur un ordinateur portable.",
-  "resume": "Apple a intégré l’Apple Neural Engine depuis 2017, et les Mac M‑series offrent une architecture mémoire unifiée, du GPU Metal et le framework MLX pour accélérer l’inférence. Avec des runtimes comme Ollama, les utilisateurs peuvent exécuter des LLM et VLM localement, sans serveur cloud.",
-  "corps": [
-   "L’article décrit comment un MacBook Pro 2024 équipé du processeur M4 Pro (12 cœurs CPU, 16 cœurs GPU, 16‑cœur Neural Engine, 24 Go de RAM unifiée) peut servir de plateforme d’inférence pour de gros modèles de langage (LLM) et de vision‑langage (VLM). Le texte souligne que, contrairement aux exigences passées d’une carte graphique NVIDIA, l’écosystème Apple propose désormais des solutions logicielles (Metal, MLX) et matérielles intégrées pour l’IA.",
-   "Le contexte technologique montre l’évolution de l’accélération IA sur les appareils grand public : l’Apple Neural Engine, introduit avec l’A11 Bionic en 2017, a été progressivement déployé sur les puces M‑series, offrant une exécution efficace des réseaux neuronaux. Le MacBook Pro M4 Pro bénéficie d’une bande passante mémoire de 273 GB/s et d’un SSD interne rapide, complété par un SSD Thunderbolt 5 externe de 5 000 MB/s pour le stockage des modèles.",
-   "Cette capacité est importante car elle rend l’IA locale accessible aux développeurs et aux utilisateurs soucieux de la confidentialité ou du coût du cloud. Les runtimes comme Ollama, compatibles avec les API Metal et MLX, permettent d’exécuter des modèles en ligne de commande ou via des interfaces graphiques, offrant ainsi une alternative aux services hébergés.",
-   "Les perspectives d’évolution incluent l’adoption de puces M5 avec une bande passante mémoire supérieure (ex. 546 GB/s) et davantage de RAM, ce qui permettrait de charger des modèles plus volumineux et d’augmenter le débit de tokens. L’écosystème logiciel pourrait également voir de nouveaux runtimes optimiser davantage l’utilisation du Neural Engine."
-  ],
-  "lexique": [
-   {
-    "terme": "Apple Neural Engine (ANE)",
-    "definition": "Processeur spécialisé intégré aux puces Apple, dédié à l’accélération des réseaux neuronaux."
-   },
-   {
-    "terme": "Metal",
-    "definition": "API propriétaire d’Apple pour le calcul GPU à faible latence, utilisée pour l’IA et le rendu graphique."
-   },
-   {
-    "terme": "MLX",
-    "definition": "Framework open‑source d’Apple, similaire à NumPy, optimisé pour la mémoire unifiée des puces M‑series et permettant l’exécution de modèles ML."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "images/208e2114c4.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": {
-   "fonctionnement": "Le processeur M‑series combine CPU, GPU et Neural Engine sur le même die, partageant une mémoire unifiée. Metal donne un accès bas‑niveau au GPU, tandis que le framework MLX fournit une API de type NumPy optimisée pour cette architecture, permettant d’exécuter les opérations de tenseurs et la différentiation automatique directement sur le GPU ou le Neural Engine.",
-   "innovation": "Intégration d’une architecture mémoire unifiée avec un moteur neuronal dédié, couplée à des frameworks open‑source (MLX) et à des runtimes locaux (Ollama) qui exploitent pleinement le matériel Apple pour l’inférence IA.",
-   "applications": "Développement d’applications de chat IA, génération de code, analyse d’images, prototypage de modèles de recherche, et exécution d’assistants personnels sans dépendance au cloud.",
-   "limites": "Capacité de RAM limitée (24 Go sur le modèle testé) restreint la taille des modèles pouvant être chargés ; la bande passante mémoire, bien que élevée, reste un facteur de performance ; les performances restent inférieures aux GPU dédiés de type NVIDIA/AMD pour les très gros modèles."
-  },
-  "format": "complet",
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 62,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-07T09:46:27.735Z",
-  "dateOriginale": "2026-12-07T09:01:27.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "InfoWorld",
-    "url": "https://www.infoworld.com/article/4255966/hosting-free-open-ai-models-on-a-macbook-pro.html",
-    "titre": "Hosting free open AI models on a MacBook Pro",
-    "date": "2026-12-07T09:01:27.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.32,
-   "lon": -122.03
   }
  }
 ]
