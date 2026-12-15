@@ -4559,5 +4559,75 @@
    "Doute signalé par l'IA : L'information repose sur des traces de code dans un dépôt open-source et des rumeurs de forums, sans annonce officielle de Nvidia. La date de sortie et les spécifications exactes ne sont pas confirmées."
   ],
   "recuLe": "2026-12-15T12:37:52.198Z"
+ },
+ {
+  "id": "4103e071e2",
+  "titre": "PMAOS : l'IA qui tourne sur des téléphones 2G et des micro-robots",
+  "titreOriginal": "Chinese Startup Builds AI Micro-Models for 2G Phones, Small Robots",
+  "chapo": "La startup chinoise PMAOS démontre qu'il est possible d'exécuter des modèles d'intelligence artificielle sur du matériel ultra-restrictif, comme les téléphones à clapet ou les petits robots.",
+  "resume": "PMAOS a présenté son système d'exploitation ZNN μOS, capable de faire fonctionner des micro-modèles d'IA avec seulement 8 Mo de RAM. Cette technologie vise à rendre l'IA accessible sur les téléphones d'entrée de gamme et à réduire drastiquement le coût des robots autonomes.",
+  "corps": [
+   "PMAOS, une startup basée à Shenzhen avec des équipes aux États-Unis, a dévoilé le 24 novembre son premier système d'exploitation mobile pour l'IA, baptisé ZNN (Zillion/Zero Neural Network). L'objectif est de briser la barrière matérielle : là où les smartphones actuels nécessitent plusieurs gigaoctets de mémoire pour exécuter des assistants vocaux, la configuration standard de PMAOS se contente de 8 Mo de RAM et 16 Mo de mémoire flash. Une variante hybride pour assistant vocal descend même à 4 Mo par composant, rendant l'IA viable sur des téléphones 2G simples, sans connexion internet haut débit.",
+   "L'architecture repose sur une approche radicalement différente de celle des grands modèles de langage (LLM). Plutôt que de charger un modèle géant, le système utilise un noyau temps réel accompagné de centaines de micro-réseaux de neurones de quelques kilooctets. Un moteur d'intention réveille le modèle spécifique nécessaire à la tâche (suppression de bruit, navigation, amélioration d'image) pour une exécution brève d'environ 100 millisecondes, avant de le remettre en veille. Cette méthode permet une réponse quasi instantanée localement, contrairement aux environ 1 seconde requise pour un appel au cloud.",
+   "Cette optimisation extrême a des implications majeures pour la robotique. En remplaçant les processeurs multicœurs et les 2 Go de RAM habituels par un simple microcontrôleur dual-core avec 64 Mo de RAM, PMAOS réduit le coût matériel d'un petit robot d'environ 250 dollars à 50 dollars. L'entreprise a même développé le Nanobot, un robot de la taille d'un centimètre capable de marcher et sauter sans fil externe, servant de preuve de concept pour des applications comme la recherche de survivants sous les décombres grâce à des réseaux maillés de robots bon marché.",
+   "Le contexte est celui de l'inclusion numérique : selon la GSMA, 3,4 milliards de personnes n'avaient pas accès à internet mobile en 2025, souvent faute de pouvoir s'offrir un smartphone haut de gamme. PMAOS cible ces marchés en permettant à des téléphones basiques de gérer des tâches utiles comme les rappels de médicaments, la navigation ou les paiements mobiles (WeChat, WhatsApp), sans dépendre d'une infrastructure cloud coûteuse ou d'un appareil récent.",
+   "La suite du développement prévoit l'intégration d'environ 200 micro-modèles d'ici l'année prochaine, contre une trentaine actuellement. L'entreprise teste déjà des fonctions de cartographie et envisage d'équiper des deux-roues électriques low-cost d'aides à la conduite. Bien que le système puisse tourner sur des smartphones haut de gamme, les experts comme Thomas Kenny de Stanford soulignent que l'intérêt réside dans l'optimisation des ressources pour le matériel contraint, rappelant l'efficacité des ordinateurs de guidage d'Apollo qui fonctionnaient avec des dizaines de kilooctets."
+  ],
+  "lexique": [
+   {
+    "terme": "Micro-modèles (Micro-models)",
+    "definition": "Des réseaux de neurones de très petite taille (quelques kilooctets) optimisés pour exécuter une tâche unique et spécifique très rapidement sur du matériel limité."
+   },
+   {
+    "terme": "Moteur d'intention",
+    "definition": "Un composant logiciel qui analyse la demande de l'utilisateur ou du contexte pour déterminer quel micro-modèle précis doit être activé, minimisant ainsi la consommation de ressources."
+   },
+   {
+    "terme": "Nanobot",
+    "definition": "Un robot expérimental de PMAOS de la taille d'un centimètre, capable de se déplacer sans fil externe, servant de démonstration de la viabilité de l'IA sur des plateformes miniatures et bon marché."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système ZNN μOS utilise un noyau temps réel et un moteur d'intention qui active sélectivement des micro-réseaux de neurones (de quelques Ko) pour des tâches spécifiques. Ces modèles s'exécutent localement en ~100 ms, tandis que les tâches lourdes sont déléguées au cloud via un service OS résident pour éviter les poignées de main réseau répétées.",
+   "innovation": "La capacité à faire tourner une IA fonctionnelle sur du matériel 2G avec moins de 10 Mo de RAM, et à réduire le coût électronique des robots autonomes de 80 % grâce à l'abandon des processeurs puissants au profit de microcontrôleurs.",
+   "applications": "Téléphones d'entrée de gamme (navigation, appels, paiements), robots ménagers low-cost, robots de sauvetage de très petite taille (Nanobot), deux-roues électriques autonomes.",
+   "limites": "Les modèles locaux sont limités aux tâches simples ou spécifiques ; les requêtes complexes nécessitent toujours le cloud. La technologie est encore en phase de test sur les téléphones 2G et les robots avancés."
+  },
+  "format": "complet",
+  "sujetWikipedia": "PMAOS",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-15T13:02:44.050Z",
+  "dateOriginale": "2026-12-15T13:00:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "IEEE Spectrum (AI)",
+    "url": "https://spectrum.ieee.org/tiny-ai-models-china-startup",
+    "titre": "Chinese Startup Builds AI Micro-Models for 2G Phones, Small Robots",
+    "date": "2026-12-15T13:00:01.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-15T13:02:44.050Z"
  }
 ]
