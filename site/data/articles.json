@@ -1,5 +1,65 @@
 [
  {
+  "id": "71e8c05957",
+  "titre": "Tweed : le nouveau protocole sans fil pour le bâtiment",
+  "titreOriginal": "Le consortium Thread dévoile Tweed, pensé pour le bâtiment connecté",
+  "chapo": "Le consortium Thread lance Tweed, un standard de réseau maillé sans fil spécialement conçu pour les environnements professionnels et industriels.",
+  "resume": "Le consortium Thread a présenté Tweed, un protocole sans fil destiné aux bâtiments professionnels et industriels. En utilisant des fréquences inférieures au gigahertz, il améliore la portée du signal à travers les murs par rapport au réseau Thread classique.",
+  "corps": [
+   "Douze ans après la création du protocole Thread, largement utilisé dans la maison connectée, le Thread Group s'attaque au marché professionnel avec un nouveau projet nommé Tweed. Ce standard ouvert vise à proposer une alternative aux solutions propriétaires pour la création de réseaux IoT dans les installations industrielles et les bâtiments tertiaires.",
+   "Contrairement à Thread qui utilise la bande des 2,4 GHz partagée avec le Wi-Fi et le Bluetooth, Tweed exploite des fréquences sous le gigahertz, notamment autour de 868 ou 915 MHz. Ce choix technique réduit le débit brut à 100 Kb/s mais offre une bien meilleure portée et traverse plus efficacement les obstacles en intérieur.",
+   "Le protocole conserve une compatibilité IPv6 et s'appuie sur une architecture réseau similaire à celle de ses prédécesseurs. Les réseaux Tweed peuvent ainsi s'intégrer facilement sur des infrastructures IP standard grâce à des routeurs de bordure dédiés."
+  ],
+  "lexique": [
+   {
+    "terme": "Réseau maillé",
+    "definition": "Architecture réseau où chaque appareil connecté peut relayer les informations aux autres, augmentant ainsi la portée et la fiabilité de la couverture."
+   },
+   {
+    "terme": "Routeur de bordure",
+    "definition": "Équipement qui permet de relier un réseau local sans fil spécifique à une infrastructure IP standard."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Tweed combine l'architecture réseau de Thread avec une couche physique IEEE 802.15.4 Sub-GHz. Il utilise des fréquences inférieures au gigahertz (868 ou 915 MHz) et assure une compatibilité IPv6 pour s'intégrer aux infrastructures IP via des routeurs de bordure.",
+   "applications": "Création de réseaux d'objets connectés (IoT) dans les installations industrielles, les bâtiments tertiaires et pour des usages tels que l'éclairage connecté."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Thread (network protocol)",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-15T13:30:30.760Z",
+  "dateOriginale": "2026-12-15T13:26:20.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274078/le-consortium-thread-devoile-tweed-pense-pour-le-batiment-connecte/",
+    "titre": "Le consortium Thread dévoile Tweed, pensé pour le bâtiment connecté",
+    "date": "2026-12-15T13:26:20.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "lieu": {
+   "nom": "San Ramon, États-Unis",
+   "lat": 37.78,
+   "lon": -121.978
+  }
+ },
+ {
   "id": "4486583f38",
   "titre": "Puces mémoire : un retournement de marché attendu dès 2028",
   "titreOriginal": "Les puces mémoire attendues en baisse à partir de 2028",
@@ -72935,66 +72995,6 @@
     "url": "https://www.zdnet.fr/actualites/attention-a-toi-whoop-les-ventes-du-fitbit-air-sans-ecran-et-du-garmin-cirqa-battent-tous-les-records-509419.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
     "titre": "Attention à toi, Whoop : les ventes du Fitbit Air sans écran et du Garmin Cirqa battent tous les records",
     "date": "2026-12-07T14:15:02.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "6b561cb9e8",
-  "titre": "Cybersécurité : l'IA détecte vite, mais la décision humaine reste le frein",
-  "titreOriginal": "Chris Bonavita, GTT Communications : A l’ère de l’IA, le temps de décision est le nouveau goulot d’étranglement en matière de sécurité",
-  "chapo": "Si l'intelligence artificielle accélère la détection des menaces, c'est le temps de décision humaine qui devient le nouveau goulot d'étranglement. Les experts recommandent de rapprocher DSI et RSSI pour réduire le temps de réparation.",
-  "resume": "L'IA permet de détecter les cybermenaces à la vitesse des machines, mais la réponse finale nécessite une validation humaine. Cette étape manuelle ralentit la résolution des incidents et crée un décalage entre la détection et la correction définitive.",
-  "corps": [
-   "Selon Chris Bonavita, Vice-Président Stratégie et Technologie chez GTT Communications, l'intelligence artificielle transforme la cybersécurité en accélérant la détection des menaces. Les hackers utilisent désormais l'IA pour agir à la vitesse des machines, et les outils de défense font de même pour identifier les risques. Cependant, malgré cette rapidité algorithmique, la décision de remédier à une faille reste un processus humain, souvent long et complexe.",
-   "Le principal obstacle ne vient pas de la technologie, mais des processus organisationnels. Par exemple, lorsqu'une équipe sécurité bloque une attaque via un périphérique VPN obsolète, la correction définitive (mise à jour ou remplacement) dépend de l'équipe réseau, qui suit ses propres priorités. Ce décalage crée une boucle où l'attaque est stoppée temporairement, mais la faille persiste. Pour briser ce cycle, il est essentiel de rapprocher les prises de décision des Directeurs des Systèmes d'Information (DSI) et des Responsables de la Sécurité des Systèmes d'Information (RSSI) afin de réduire le temps moyen de réparation (MTTR)."
-  ],
-  "lexique": [
-   {
-    "terme": "MTTR",
-    "definition": "Mean Time To Repair (Temps Moyen de Réparation) : durée moyenne nécessaire pour identifier, diagnostiquer et corriger une panne ou une faille de sécurité."
-   },
-   {
-    "terme": "RSSI",
-    "definition": "Responsable de la Sécurité des Systèmes d'Information : cadre chargé de la stratégie et de la mise en œuvre de la sécurité informatique au sein d'une organisation."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.v2Zy2dfwH619dh824Ff6xg&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : ZDNet",
-   "lien": "https://www.zdnet.fr/tribune/chris-bonavita-gtt-communications-a-lere-de-lia-le-temps-de-decision-est-le-nouveau-goulot-detranglement-en-matiere-de-securite-509041.htm",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les systèmes d'IA analysent les flux de données en temps réel pour identifier les anomalies et les menaces. Ils génèrent des alertes et proposent des options de résolution. L'humain doit ensuite valider l'action, ce qui introduit un délai dû aux processus de validation et à la coordination entre les équipes techniques et de sécurité.",
-   "applications": "Optimisation des processus de réponse aux incidents de sécurité, réduction du temps moyen de réparation (MTTR), intégration des workflows entre équipes IT et sécurité, automatisation de la détection des vulnérabilités."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 47,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-08T04:57:23.202Z",
-  "dateOriginale": "2026-12-07T15:31:03.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/tribune/chris-bonavita-gtt-communications-a-lere-de-lia-le-temps-de-decision-est-le-nouveau-goulot-detranglement-en-matiere-de-securite-509041.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Chris Bonavita, GTT Communications : A l’ère de l’IA, le temps de décision est le nouveau goulot d’étranglement en matière de sécurité",
-    "date": "2026-12-07T15:31:03.000Z",
     "langue": "fr"
    }
   ],
