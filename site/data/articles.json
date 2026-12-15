@@ -1,5 +1,144 @@
 [
  {
+  "id": "296ecd9eea",
+  "titre": "Volkswagen développe Lambda 51°, sa propre gamme de microprocesseurs",
+  "titreOriginal": "En s'inspirant des constructeurs chinois, Volkswagen veut maîtriser ce composant clé de ses voitures",
+  "chapo": "Pour réduire sa dépendance envers les géants des puces comme Nvidia ou Qualcomm, le constructeur allemand Volkswagen lance le développement de ses propres processeurs pour ses futurs véhicules.",
+  "resume": "Volkswagen crée la gamme de processeurs Lambda 51° pour équiper ses modèles d'ici 2030. La conception sera basée à Dresde, en Allemagne, tandis que la production sera externalisée.",
+  "corps": [
+   "Le groupe Volkswagen transforme son ancienne usine de la Gläserne Manufaktur à Dresde en un campus de recherche et d'innovation, en partenariat avec l'Université Technique de Dresde. C'est au sein de ce centre que sera conçue la gamme de microprocesseurs baptisée Lambda 51°, un nom qui fait référence à la latitude Nord de la ville de Dresde.",
+   "Cette orientation stratégique s'inspire des modèles adoptés par Tesla et plusieurs constructeurs chinois, notamment Nio, Xpeng et LI Auto. En maîtrisant la conception de ses composants électroniques, Volkswagen souhaite diminuer ses coûts et s'affranchir de la domination des fournisseurs américains Nvidia et Qualcomm. Le microprocesseur devient ainsi un élément aussi stratégique que la batterie pour les voitures modernes."
+  ],
+  "lexique": [
+   {
+    "terme": "Microprocesseur",
+    "definition": "Circuit intégré complexe qui agit comme le cerveau d'un système électronique en traitant les données et en exécutant des instructions."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Conception interne de microprocesseurs optimisés pour les besoins spécifiques des véhicules du groupe, avec une fabrication confiée à des partenaires externes.",
+   "applications": "Intégration dans les futurs modèles de voitures du groupe Volkswagen à l'horizon 2030."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Volkswagen",
+  "lieu": {
+   "nom": "Dresde, Allemagne",
+   "lat": 51.05,
+   "lon": 13.737
+  },
+  "modeleIA": "gemma-4-31b-it",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T07:11:48.862Z",
+  "dateOriginale": "2026-12-15T06:58:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/innovation/356907-en-sinspirant-des-constructeurs-chinois-volkswagen-veut-maitriser-ce-composant-cle-de-ses-voitures/",
+    "titre": "En s'inspirant des constructeurs chinois, Volkswagen veut maîtriser ce composant clé de ses voitures",
+    "date": "2026-12-15T06:58:55.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "14d3222e92",
+  "titre": "Cloud : des centaines d'entreprises françaises victimes de détournements DNS",
+  "titreOriginal": "341 entreprises françaises ont vu leurs noms de domaine détournés à cause d'un simple oubli dans le cloud",
+  "chapo": "Une faille liée à la gestion des zones DNS orphelines a permis à des cybercriminels de prendre le contrôle de milliers de sous-domaines d'entreprises, dont 341 en France.",
+  "resume": "Des entreprises oublient de supprimer des enregistrements NS après la fermeture de projets cloud. Des attaquants indonésiens exploitent ce vide pour héberger des sites de paris illégaux.",
+  "corps": [
+   "Une enquête menée par les sociétés Scovery, ONYPHE et Epieos a révélé une campagne de détournement massive active depuis la mi-2023. Plus de 3 000 noms de domaine ont été touchés, dont 341 appartiennent à des sociétés françaises. Un groupe basé en Asie du Sud-Est, vraisemblablement en Indonésie, utilise ces accès pour diffuser des pages frauduleuses, notamment des sites de paris en ligne en langue thaïlandaise, sans que les victimes ne s'en aperçoivent.",
+   "La technique ne repose sur aucune intrusion ni vol d'identifiants, mais sur une simple erreur de configuration. Lorsqu'une entreprise clôture un projet sur des services comme AWS Route 53, Microsoft Azure ou DigitalOcean, elle peut oublier de retirer les enregistrements NS de sa zone DNS principale. Ces indicateurs continuent alors de renvoyer vers des serveurs qui ne sont plus gérés par l'entreprise, laissant la porte ouverte à des tiers pour reprendre le contrôle du sous-domaine."
+  ],
+  "lexique": [
+   {
+    "terme": "DNS",
+    "definition": "Système d'annuaire d'Internet qui traduit les noms de domaine lisibles par l'humain en adresses IP compréhensibles par les machines."
+   },
+   {
+    "terme": "Enregistrement NS",
+    "definition": "Enregistrement qui désigne les serveurs de noms faisant autorité pour un domaine ou un sous-domaine spécifique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487238/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644404-entreprises-francaises-ont-vu-leurs-noms-de-domaine-detournes-a-cause-d-un-simple-oubli-dans-le-cloud.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'entreprise délègue un sous-domaine à un fournisseur cloud via des enregistrements NS. Si elle supprime la zone chez le fournisseur sans supprimer l'enregistrement NS dans sa zone principale, le sous-domaine devient 'orphelin'. Un attaquant peut alors configurer sa propre zone sur les serveurs désignés et devenir le nouveau gestionnaire du sous-domaine.",
+   "applications": "L'attaque permet d'héberger des sites de paris illégaux, de créer des pages de phishing crédibles (ex: login.projet.exemple.com) ou d'utiliser des enregistrements 'wildcard' pour diriger une multitude d'adresses vers des serveurs malveillants."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Système de noms de domaine",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemma-4-31b-it",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T07:11:48.862Z",
+  "dateOriginale": "2026-12-15T07:01:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644404-entreprises-francaises-ont-vu-leurs-noms-de-domaine-detournes-a-cause-d-un-simple-oubli-dans-le-cloud.html",
+    "titre": "341 entreprises françaises ont vu leurs noms de domaine détournés à cause d'un simple oubli dans le cloud",
+    "date": "2026-12-15T07:01:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.Ikg3IpuijTPhxLfaNuoM_Q&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/341-entreprises-fran%C3%A7aises-ont-vu-leurs-noms-de-domaine-d%C3%A9tourn%C3%A9s-%C3%A0-cause-d-un-simple-oubli-dans-le-cloud/ar-AA2jzYE3",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/104ebe7e2487238/1920x1080/smart/dns.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644404-entreprises-francaises-ont-vu-leurs-noms-de-domaine-detournes-a-cause-d-un-simple-oubli-dans-le-cloud.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486584/raw.webp?fit=smartCrop&width=720&height=300&hash=97b2eb67cb35f953511beead95673b3b0310e3fb",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644404-entreprises-francaises-ont-vu-leurs-noms-de-domaine-detournes-a-cause-d-un-simple-oubli-dans-le-cloud.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "1f38f5bcb7",
   "titre": "MSI Venture 15 : l'Intel Core Ultra X7 mise sur l'IA et l'intégration graphique",
   "titreOriginal": "Jouer sur un PC portable de travail ? Ce que change l’Intel Core Ultra X7 dans le MSI Venture 15 [Sponso]",
@@ -61,7 +200,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "ea48e1a3af",
@@ -1594,27 +1733,29 @@
  },
  {
   "id": "681d2528c0",
-  "titre": "Skydive : ChatGPT peut désormais piloter votre Mac en direct",
+  "titre": "Skydive : ChatGPT prend le contrôle de votre Mac en direct",
   "titreOriginal": "Vous lui parlez, il clique : avec Skydive, ChatGPT peut désormais piloter votre Mac en direct",
-  "chapo": "OpenAI lance Skydive, un mode pour l'application ChatGPT sur Mac qui permet à l'IA de contrôler le système en temps réel.",
-  "resume": "OpenAI dévoile Skydive, une nouvelle fonction pour l'application ChatGPT sur macOS. Grâce à un flux vidéo et audio continu, l'assistant peut interagir directement avec le clavier et la souris de l'ordinateur dix fois plus vite qu'auparavant. Le déploiement est en cours pour certains abonnés professionnels, tandis que sa disponibilité en Europe reste restreinte.",
+  "chapo": "OpenAI lance Skydive, un mode pour ChatGPT sur Mac qui permet à l'IA de piloter les logiciels en temps réel grâce à un flux vidéo et audio continu.",
+  "resume": "OpenAI introduit Skydive, une nouvelle interface pour l'application ChatGPT sur macOS permettant de contrôler un ordinateur à la voix ou par écrit. Grâce à un flux vidéo continu, l'IA agit directement sur la souris et le clavier beaucoup plus rapidement que les méthodes par captures d'écran successives. Le déploiement débute pour certains abonnés, tandis que sa disponibilité en Europe reste pour l'instant limitée aux clients professionnels.",
   "corps": [
-   "OpenAI introduit Skydive, un mode inédit intégré à l'application ChatGPT pour macOS. Contrairement aux méthodes classiques qui enchaînent les captures d'écran de manière saccadée, cette technologie traite en continu un flux vidéo et audio du bureau, permettant à l'IA d'agir directement sur les logiciels à l'aide de la souris et du clavier.",
-   "Côté performances, le système se montre particulièrement véloce. D'après les données communiquées, Skydive réalise une tâche sur le banc d'essai OSWorld 2.1 en environ deux minutes, contre onze auparavant, tout en maintenant un niveau de précision élevé. L'utilisateur peut interagir à la voix ou à l'écrit, et l'assistant est même capable d'annoter l'écran pour guider son utilisateur.",
-   "Pour des raisons de sécurité, le contrôle humain reste prioritaire à tout moment. Il suffit de bouger la souris pour interrompre l'IA, et un temps de pause est respecté avant d'exécuter des actions sensibles comme l'envoi d'un message ou la suppression de fichiers. OpenAI indique également ne pas conserver les flux multimédias capturés.",
-   "Le déploiement de Skydive a débuté le 14 décembre pour les abonnés Pro situés hors de l'Union européenne, du Royaume-Uni et de la Suisse, ainsi que pour les clients Business Premium mondiaux. En France, seuls ces derniers peuvent en profiter pour l'instant, une version Windows et une extension aux autres abonnés étant prévues ultérieurement avec des quotas d'utilisation définis."
+   "OpenAI vient de dévoiler Skydive, une nouvelle fonctionnalité intégrée à l'application ChatGPT pour macOS. Contrairement aux assistants traditionnels qui procèdent par captures d'écran successives, Skydive reçoit en continu un flux vidéo et audio du bureau de l'ordinateur. Cette méthode permet à l'intelligence artificielle d'agir directement sur la souris et le clavier en temps réel, selon les consignes données à l'orale ou à l'écrit par l'utilisateur.",
+   "Sur le plan des performances, OpenAI annonce une vitesse d'exécution considérablement accrue par rapport aux fonctions de contrôle précédentes. D'après les tests de l'entreprise sur le banc d'essai OSWorld 2.1, une tâche complexe est bouclée en deux minutes environ, contre onze minutes auparavant. L'outil est également capable d'annoter l'écran ou de guider l'utilisateur en dessinant par-dessus les applications, tout en réagissant parfois avant même que la fin d'une consigne vocale ne soit prononcée.",
+   "Pour des raisons de sécurité et de contrôle, l'utilisateur conserve la priorité absolue. Il suffit de bouger la souris pour reprendre immédiatement la main, et l'agent s'interrompt quelques secondes avant toute action sensible, comme l'envoi d'un message ou la suppression d'un fichier. OpenAI assure de son côté ne pas conserver les images, les vidéos ou les flux audio captés lors des sessions, bien que des transcriptions textuelles et des journaux d'actions puissent être gardés en cas d'alerte des filtres de sécurité.",
+   "Le déploiement de Skydive commence progressivement, mais l'Espace économique européen, le Royaume-Uni et la Suisse sont initialement exclus pour les abonnés Pro, seuls les clients Business Premium y ayant accès partout dans le monde. Une version compatible avec Windows ainsi qu'un élargissement à l'ensemble des utilisateurs Pro sont prévus pour plus tard, tandis que l'utilisation de la fonction est décomptée d'un quota horaire hebdomadaire."
   ],
   "lexique": [
    {
-    "terme": "Flux vidéo en continu",
-    "definition": "Transmission ininterrompue d'images vidéo permettant à un logiciel d'analyser l'activité d'un écran au fil de l'eau."
+    "terme": "Flux vidéo continu",
+    "definition": "Transmission ininterrompue d'images permettant à une IA d'observer les changements à l'écran sans demander de captures d'écran successives."
    },
    {
-    "terme": "Agent conversationnel",
-    "definition": "Programme intelligent capable d'interagir avec un utilisateur et d'exécuter des actions de manière autonome."
+    "terme": "Agent virtuel",
+    "definition": "Programme capable d'interagir avec une interface logicielle ou un système d'exploitation à la place d'un utilisateur humain."
    }
   ],
-  "videos": [],
+  "videos": [
+   "nUJhjp0b0Gk"
+  ],
   "image": {
    "url": "https://pic.clubic.com/v1/images/2487214/raw",
    "credit": "Photo : Clubic",
@@ -1622,10 +1763,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Skydive reçoit en continu un flux vidéo et audio du bureau de l'ordinateur, ce qui lui permet d'analyser l'interface et d'agir en temps réel sur la souris et le clavier sans passer par de lentes captures d'écran successives.",
-   "innovation": "L'utilisation d'un flux vidéo et audio en temps réel pour permettre à une IA de piloter un système d'exploitation dix fois plus rapidement que les méthodes par captures d'écran.",
-   "applications": "Automatisation de tâches informatiques, assistance interactive et guidage visuel en direct sur ordinateur.",
-   "limites": "Le chargement des applications et des sites web constitue un facteur limitant pour la vitesse globale, et le temps d'utilisation est strictement limité selon les abonnements."
+   "fonctionnement": "Skydive analyse en continu un flux vidéo et audio du bureau du Mac pour exécuter des actions à la souris et au clavier en temps réel.",
+   "innovation": "Le passage d'un système de captures d'écran fixes et lentes à un flux vidéo continu permet à l'agent conversationnel d'agir dix fois plus rapidement.",
+   "applications": "Automatisation de tâches bureautiques, navigation assistée dans les logiciels et tutoriels interactifs guidés par la voix.",
+   "limites": "Le service dépend de la vitesse de réponse des applications et des sites web, et son usage est soumis à des quotas horaires stricts."
   },
   "format": "complet",
   "sujetWikipedia": "OpenAI",
@@ -1643,10 +1784,10 @@
   "score": 66,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 5,
   "date": "2026-12-14T20:13:11.993Z",
   "dateOriginale": "2026-12-14T20:06:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-15T07:11:48.862Z",
   "sources": [
    {
     "nom": "Clubic",
@@ -1663,9 +1804,30 @@
     "langue": "fr",
     "extrait": "Vous lui parlez, il clique : avec Skydive, ChatGPT peut désormais piloter votre Mac en direct. Vous lui parlez, il clique : avec Skydive, ChatGPT peut désormais piloter votre Mac en direct Clubic.com",
     "verification": true
+   },
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274021/avec-skydive-chatgpt-peut-piloter-un-mac-a-la-voix/",
+    "titre": "Avec Skydive, ChatGPT peut piloter un Mac à la voix",
+    "date": "2026-12-15T07:03:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/openai-devoile-skydive-un-chatgpt-qui-clique-pour-vous-au-rythme-de-la-voix-510116.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "OpenAI dévoile Skydive, un ChatGPT qui clique pour vous au rythme de la voix",
+    "date": "2026-12-15T07:01:41.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2401703-openai-devoile-skydive-un-logiciel-qui-transforme-votre-mac-en-ordinateur-controle-a-la-voix.html",
+    "titre": "OpenAI dévoile Skydive, un logiciel qui transforme votre Mac en ordinateur contrôlé à la voix",
+    "date": "2026-12-15T07:11:45.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2,
+  "sourcesRedigees": 5,
   "themeOK": true,
   "galerie": [
    {
@@ -1681,7 +1843,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "videoFr": true
  },
  {
   "id": "1cc3776612",
@@ -70932,145 +71095,5 @@
   "galerie": [],
   "photosOK": 2,
   "lieuEssai": 1
- },
- {
-  "id": "90a9181d9a",
-  "titre": "Monash IVF subit une fuite de données de fertilité",
-  "titreOriginal": "Monash IVF data breach exposes fertility, patient data",
-  "chapo": null,
-  "resume": "Des hackers ont exploité une vulnérabilité web et un phishing pour accéder aux informations sensibles des patients de Monash IVF.",
-  "corps": [
-   "La fuite a compromis des données de santé et de traitement, soulignant la nécessité de renforcer la sécurité des plateformes de santé numérique."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bleepstatic.com/content/hl-images/2026/12/04/monash.jpg",
-   "credit": "Photo : BleepingComputer",
-   "lien": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 35,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T09:46:27.735Z",
-  "dateOriginale": "2026-12-06T15:13:25.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
-    "titre": "Monash IVF data breach exposes fertility, patient data",
-    "date": "2026-12-06T15:13:25.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://d3lu3qnchgm3nw.cloudfront.net/AcuCustom/Sitename/DAM/048/Australian_IVF_giant_Genea_confirms_a_major_cyber_attack_on_1_Main.png",
-    "credit": "Photo : teiss",
-    "lien": "https://www.teiss.co.uk/news/monash-ivf-confirms-major-data-breach-patient-information-stolen-18606",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.Z6MI_OLJXTKxxeRoY_BWJg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Healthcare IT News",
-    "lien": "https://www.healthcareitnews.com/news/anz/sensitive-patient-data-copied-monash-ivf",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.pJBY8bmekcyU-Ll37vA4Kg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : The Advertiser",
-    "lien": "https://www.adelaidenow.com.au/health/family-health/fertility/monash-ivf-patient-records-accessed-in-major-data-breach/news-story/4fd73a5f1ae49cf672e2a1288250c900",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Melbourne, Australie",
-   "lat": -37.814,
-   "lon": 144.963
-  }
- },
- {
-  "id": "8a5a88edbf",
-  "titre": "Anthropic et OpenAI signalent des failles cryptographiques",
-  "titreOriginal": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
-  "chapo": null,
-  "resume": "Les deux entreprises ont découvert des vulnérabilités dans les algorithmes cryptographiques actuels, confirmant les avertissements de la NSA sur la nécessité de passer au post‑quantum.",
-  "corps": [
-   "Les failles, issues de la mathématique sous‑jacente, ont été signalées aux autorités américaines, qui travaillent à la migration vers des systèmes plus sûrs."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bleepstatic.com/content/hl-images/2022/05/12/ai-cybersecurity-hacker.jpg",
-   "credit": "Photo : BleepingComputer",
-   "lien": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 34,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T09:46:27.735Z",
-  "dateOriginale": "2026-12-05T19:29:11.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-    "titre": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
-    "date": "2026-12-05T19:29:11.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/openai-anthropic-verschluesselung-teaser.jpg",
-    "credit": "Photo : Notebookcheck",
-    "lien": "https://www.notebookcheck.net/OpenAI-and-Anthropic-confirm-AI-found-flaws-in-internet-encryption.1469898.0.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.DGSspbt_rO_eu0uiQHFt3w&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Forbes",
-    "lien": "https://www.forbes.com/sites/jonmarkman/2026/12/07/openai-and-anthropic-confirm-ai-found-flaws-in-internet-cryptography/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.oXjh9dV5rk4qHgQLK_MeoQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Geeky Gadgets",
-    "lien": "https://www.geeky-gadgets.com/openai-anthropic-cryptography-flaws-statement/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  }
  }
 ]
