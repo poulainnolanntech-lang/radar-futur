@@ -1,5 +1,64 @@
 [
  {
+  "id": "a145818bab",
+  "titre": "Cisco et Cloudflare retirent leurs services DNS de Belgique",
+  "titreOriginal": "Cisco and Cloudflare’s exit from Belgium exposes the fragility of DNS dependencies",
+  "chapo": "Face à une injonction judiciaire les obligeant à bloquer certains sites, Cisco et Cloudflare préfèrent suspendre leurs services DNS en Belgique, soulevant des inquiétudes sur la neutralité du net.",
+  "resume": "Cisco et Cloudflare ont annoncé l'arrêt de leurs services de résolution DNS en Belgique pour se conformer à une décision de justice locale. Cette mesure, visant à lutter contre le piratage, risque de provoquer des perturbations techniques majeures pour les utilisateurs belges.",
+  "corps": [
+   "Le tribunal de commerce de Bruxelles a ordonné à plusieurs fournisseurs de services DNS de bloquer l'accès à des sites de streaming sportif illégaux, sous peine d'amendes quotidiennes de 100 000 euros. En réponse, Cisco a annoncé la fin de son service OpenDNS en Belgique dès le 16 décembre, suivi par Cloudflare qui retirera son résolveur 1.1.1.1 le 2 janvier 2027. Les entreprises invoquent l'impossibilité technique de mettre en place ces blocages ciblés sans compromettre l'intégrité et la sécurité de leurs infrastructures.",
+   "Pour Cloudflare et Cisco, agir comme des « policiers du contenu » est incompatible avec leur rôle d'infrastructure réseau. Ils alertent sur les risques de déstabilisation de l'accès à Internet pour les utilisateurs belges, qui pourraient se retrouver privés de connexion vers des sites légitimes. Alors que les procédures judiciaires se poursuivent, cette décision souligne la tension croissante entre les législations nationales sur le droit d'auteur et le fonctionnement technique global et neutre du système de noms de domaine."
+  ],
+  "lexique": [
+   {
+    "terme": "DNS (Domain Name System)",
+    "definition": "Système permettant de faire correspondre un nom de domaine lisible par l'humain à une adresse IP numérique utilisée par les serveurs pour communiquer."
+   },
+   {
+    "terme": "Résolveur DNS",
+    "definition": "Serveur qui reçoit la requête de l'utilisateur et interroge la hiérarchie DNS pour trouver l'adresse IP correspondante au site demandé."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le DNS (Domain Name System) agit comme l'annuaire d'Internet : il traduit les noms de domaine (ex: google.com) en adresses IP compréhensibles par les machines. Les résolveurs publics comme ceux de Cloudflare ou Cisco offrent une alternative sécurisée et rapide aux DNS fournis par les opérateurs télécoms classiques.",
+   "applications": "Résolution de noms de domaine pour la navigation web, sécurisation des requêtes réseau et amélioration de la vitesse de connexion."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Domain Name System",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T02:24:16.797Z",
+  "dateOriginale": "2026-12-15T02:17:17.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4260724/cisco-and-cloudflares-exit-from-belgium-exposes-the-fragility-of-dns-dependencies.html",
+    "titre": "Cisco and Cloudflare’s exit from Belgium exposes the fragility of DNS dependencies",
+    "date": "2026-12-15T02:17:17.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "8f8786cb82",
   "titre": "GitLab retire ses instructions cachées destinées aux agents IA",
   "titreOriginal": "GitLab backs off from hidden messages to AI agents after online pushback",
@@ -70765,64 +70824,6 @@
    "nom": "Taipei, Taïwan",
    "lat": 25.033,
    "lon": 121.565
-  }
- },
- {
-  "id": "0f7e7bf22d",
-  "titre": "Chrome avertira les sites utilisant P‑256 à partir de mars 2027",
-  "titreOriginal": "Pourquoi Chrome va afficher des erreurs sur certains sites web à partir de mars prochain ?",
-  "chapo": null,
-  "resume": "Google annoncera un message d’avertissement sur les sites dont les certificats utilisent l’algorithme P‑256. Cette mesure vise à renforcer la sécurité des connexions HTTPS.",
-  "corps": [
-   "Chrome affichera un avertissement plein page dès le 15 mars 2027 pour les sites dont les certificats reposent sur l’algorithme P‑256, jugé insuffisant par Google. Cette décision s’inscrit dans la stratégie de l’entreprise pour renforcer la cybersécurité des utilisateurs en limitant l’usage de certificats vulnérables."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.VDDUtf9ZsQSGw8ouoLbx6w&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : TheSiteOueb",
-   "lien": "https://www.thesiteoueb.net/actualite/article-9839-securite-web-pourquoi-google-chrome-va-couper-l-acces-a-certains-sites-web-des-mars-2027.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 39,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-07T09:12:57.490Z",
-  "dateOriginale": "2026-12-07T08:49:57.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/culture-tech/securite-applications/3354715_pourquoi-chrome-va-afficher-des-erreurs-sur-certains-sites-web-a-partir-de-mars-prochain",
-    "titre": "Pourquoi Chrome va afficher des erreurs sur certains sites web à partir de mars prochain ?",
-    "date": "2026-12-07T08:49:57.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.AJzjq-NlcMdabJ3vEJn94w&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Frandroid via MSN",
-    "lien": "https://www.msn.com/fr-fr/technologie/cybers%C3%A9curit%C3%A9/pourquoi-chrome-va-afficher-des-erreurs-sur-certains-sites-web-%C3%A0-partir-de-mars-prochain/ar-AA2j1wPp",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
   }
  }
 ]
