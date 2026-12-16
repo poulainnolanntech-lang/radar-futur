@@ -449,20 +449,20 @@
   "id": "b272954bf8",
   "titre": "Google dévoile Gemini Titanium : une IA dédiée à la cybersécurité",
   "titreOriginal": "Google lance Gemini Titanium, une IA qui fait la chasse aux failles de sécurité",
-  "chapo": "Google renforce ses outils de défense avec Gemini Titanium, un nouveau modèle d'intelligence artificielle spécialisé dans la détection et la correction automatisée de vulnérabilités informatiques.",
-  "resume": "Ce modèle d'IA surpasse ses concurrents dans les tests de détection de failles critiques et de génération de correctifs. Déjà déployé en interne, il a permis d'identifier 140 vulnérabilités inédites dans le code source de Chromium.",
+  "chapo": "Google lance Gemini Titanium, un modèle d'intelligence artificielle spécialisé dans la détection et la correction automatisée de failles de sécurité critiques.",
+  "resume": "Ce nouveau modèle d'IA est conçu pour surpasser les solutions généralistes dans sept domaines clés de la cybersécurité, incluant le test d'intrusion et l'analyse de malwares. Il a déjà été déployé en interne pour sécuriser l'architecture du navigateur Chrome.",
   "corps": [
-   "Face à la sophistication croissante des cyberattaques automatisées, Google a présenté Gemini Titanium, un modèle d'IA conçu spécifiquement pour la cybersécurité. Contrairement aux modèles généralistes, Titanium est optimisé pour analyser des architectures complexes et identifier des failles de sécurité, y compris dans des environnements exigeants comme le code source C++ multiprocessus de Chromium. Selon Google, l'outil a démontré une efficacité supérieure, détectant cinq fois plus de vulnérabilités vérifiées que les modèles concurrents lors des tests internes.",
-   "Au-delà de la simple détection, Gemini Titanium propose des capacités de remédiation avancées, générant des correctifs de haute qualité dans plus de 97 % des cas. L'IA est déjà intégrée par WiZ, filiale de Google Cloud, au sein de sa solution 'Red Agent'. Lors d'une mise en situation, le modèle a réussi à contourner un système de sécurité en 15 minutes, là où des analyses classiques avaient échoué pendant plus de 370 heures, confirmant son potentiel pour les tests d'intrusion automatisés."
+   "Face à l'automatisation croissante des cyberattaques, Google a présenté Gemini Titanium, son premier modèle d'IA spécifiquement dédié à la cyberdéfense. Contrairement aux modèles généralistes, Titanium est optimisé pour sept missions précises : la découverte de vulnérabilités, l'exploitation, les tests d'intrusion, le patching (correction de bugs), la rétro-ingénierie de malwares, l'assistance aux opérations de sécurité et le « red teaming » (simulation d'attaques).",
+   "Les performances du modèle sont significatives : lors de tests internes sur le code source de Chromium, l'IA a identifié 140 vulnérabilités inédites. Google rapporte également que des partenaires utilisant Titanium ont découvert plus de 100 failles « zero-day » en seulement 48 heures. Le modèle ne se limite pas à la détection, puisqu'il est capable de générer des correctifs de code de haute qualité, surpassant les standards actuels sur des benchmarks comme SEC-bench Pro."
   ],
   "lexique": [
    {
-    "terme": "Pentesting",
-    "definition": "Test d'intrusion consistant à simuler une cyberattaque sur un système informatique pour en découvrir les failles de sécurité et les corriger avant qu'elles ne soient exploitées."
+    "terme": "Faille zero-day",
+    "definition": "Vulnérabilité informatique inconnue des développeurs du logiciel, et pour laquelle aucun correctif n'existe encore, ce qui la rend particulièrement dangereuse."
    },
    {
-    "terme": "Pass@1",
-    "definition": "Métrique utilisée pour évaluer la performance des modèles de génération de code : elle mesure la probabilité que le code généré soit correct dès la première tentative."
+    "terme": "Red teaming",
+    "definition": "Pratique consistant à simuler des attaques informatiques réelles contre un système pour en tester la résistance et identifier les failles de sécurité."
    }
   ],
   "videos": [],
@@ -473,8 +473,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Gemini Titanium utilise des algorithmes d'apprentissage automatique entraînés sur des benchmarks de cybersécurité (comme SEC-bench Pro et ExploitBench) pour analyser le code, identifier des failles logiques ou techniques, et proposer des correctifs de code automatisés.",
-   "applications": "Détection de vulnérabilités logicielles, automatisation des tests d'intrusion (pentesting), correction automatique de failles de sécurité et sécurisation d'infrastructures informatiques complexes."
+   "fonctionnement": "Gemini Titanium utilise des capacités d'analyse de code avancées pour identifier des failles dans des architectures complexes, comme le code C++ multiprocessus. Il automatise ensuite la génération de correctifs et peut être intégré dans des flux de travail de production pour des tests d'intrusion automatisés.",
+   "applications": "Détection et correction automatisée de failles de sécurité, tests d'intrusion (pentesting), rétro-ingénierie de logiciels malveillants, sécurisation d'infrastructures critiques."
   },
   "format": "moyen",
   "sujetWikipedia": "Google Gemini",
@@ -484,7 +484,7 @@
    "lon": -122.084
   },
   "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
+  "maturite": "experimentation",
   "redaction": "ia",
   "langueOrigine": "fr",
   "rubrique": "ia",
@@ -492,10 +492,10 @@
   "score": 57,
   "niveau": "standard",
   "meconnue": true,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-16T19:07:31.419Z",
   "dateOriginale": "2026-12-16T19:01:55.000Z",
-  "majLe": null,
+  "majLe": "2026-12-16T22:01:25.112Z",
   "sources": [
    {
     "nom": "Phonandroid",
@@ -503,9 +503,16 @@
     "titre": "Google lance Gemini Titanium, une IA qui fait la chasse aux failles de sécurité",
     "date": "2026-12-16T19:01:55.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+    "titre": "Google launches Titanium, its first dedicated frontier cyber model",
+    "date": "2026-12-16T22:01:11.000Z",
+    "langue": "en"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
