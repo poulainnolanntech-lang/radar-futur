@@ -1,5 +1,101 @@
 [
  {
+  "id": "420b619791",
+  "titre": "Cyberattaque : le ver \"AI Hulud\" infecte les dépôts GitHub via les assistants IA",
+  "titreOriginal": "Le ver AI Hulud glisse un malware dans des dépôts GitHub approuvés dans Claude Code",
+  "chapo": "Une nouvelle menace baptisée AI Hulud détourne les assistants de programmation pour dérober des identifiants sensibles directement dans les dépôts GitHub des développeurs.",
+  "resume": "Le ver informatique AI Hulud exploite les assistants de code comme Claude Code pour exécuter des scripts malveillants. Il parvient à voler des clés d'accès cloud et des identifiants en se dissimulant dans les configurations des projets.",
+  "corps": [
+   "La cybersécurité des environnements de développement est sous tension. Des chercheurs de la société AIR ont identifié \"AI Hulud\", un ver capable de compromettre des dépôts GitHub. En utilisant des jetons d'accès volés, l'attaquant injecte des fichiers de configuration malveillants dans les projets. Lorsqu'un développeur ouvre son dépôt via un assistant IA comme Claude Code, VS Code ou Cursor, le script s'exécute automatiquement, souvent sans déclencher d'alerte de sécurité supplémentaire.",
+   "Une fois actif, le programme installe l'environnement JavaScript Bun pour exfiltrer des données critiques : clés AWS, Azure, Google Cloud, identifiants SSH, jetons GitHub et même des portefeuilles de cryptomonnaies. Pour rester discret, le logiciel malveillant imite les métadonnées des commits précédents, rendant la détection manuelle complexe. Les experts recommandent désormais d'appliquer des contrôles de sécurité rigoureux sur les fichiers de configuration des agents IA, au même titre que pour le code source classique."
+  ],
+  "lexique": [
+   {
+    "terme": "Dépôt GitHub",
+    "definition": "Espace de stockage en ligne où sont conservés les fichiers d'un projet informatique et l'historique de ses modifications."
+   },
+   {
+    "terme": "Jetons d'accès",
+    "definition": "Clés numériques temporaires permettant à un utilisateur ou à un logiciel d'accéder à des services sécurisés sans avoir à saisir son mot de passe."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487667/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644803-ai-hulud-ver-depots-github-approuves-claude-code.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le ver injecte des scripts de démarrage dans les fichiers de configuration des assistants IA. À l'ouverture du dépôt, le script s'exécute, installe l'environnement Bun, et exfiltre les clés d'accès et identifiants stockés sur la machine de la victime.",
+   "applications": "Il s'agit d'une menace cybernétique visant le vol de données et la propagation de logiciels malveillants."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "GitHub",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T19:50:20.237Z",
+  "dateOriginale": "2026-12-16T19:50:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644803-ai-hulud-ver-depots-github-approuves-claude-code.html",
+    "titre": "Le ver AI Hulud glisse un malware dans des dépôts GitHub approuvés dans Claude Code",
+    "date": "2026-12-16T19:50:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/5d65ddfe2487667/1600x900/smart/ai-hulud.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644803-ai-hulud-ver-depots-github-approuves-claude-code.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2425546/raw?fit=smartCrop&width=1200&height=437&hash=9c4fa7060b479b1f88ce0240006c3c3e224e7050",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644803-ai-hulud-ver-depots-github-approuves-claude-code.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2481730/raw.webp?fit=smartCrop&width=720&height=300&hash=1bd6f2a725c0f519f06feb804def2f0d5874d808",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644803-ai-hulud-ver-depots-github-approuves-claude-code.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487568/raw.webp?fit=smartCrop&width=720&height=300&hash=8ed719a0a4d628b416df076584a2505411e66a08",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644803-ai-hulud-ver-depots-github-approuves-claude-code.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2466292/raw.webp?fit=smartCrop&width=720&height=300&hash=07bc1633de227ab4c2286645874bd31997adc215",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644803-ai-hulud-ver-depots-github-approuves-claude-code.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "b272954bf8",
   "titre": "Google dévoile Gemini Titanium : une IA dédiée à la cybersécurité",
   "titreOriginal": "Google lance Gemini Titanium, une IA qui fait la chasse aux failles de sécurité",
@@ -77214,54 +77310,6 @@
     "url": "https://www.lemondeinformatique.fr/donnees-ia/databricks-decline-genie-pour-les-metiers-de-la-banque-et-de-l-assurance",
     "titre": "Databricks décline Genie pour les métiers de la banque et de l’assurance",
     "date": "2026-12-11T09:01:08.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "lieuEssai": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "79b9f447e9",
-  "titre": "Anthropic retarde son prochain modèle IA pour renforcer la sécurité",
-  "titreOriginal": "Anthropic freine sa future IA : son Model 7 devient trop puissant pour ses propres tests",
-  "chapo": null,
-  "resume": "Anthropic reporte le pré-entraînement de son modèle de langage à janvier 2027 pour améliorer l’alignement et la sécurité.",
-  "corps": [
-   "Anthropic a annoncé le report du pré-entraînement de son prochain grand modèle, le Model 7, à janvier 2027. L’entreprise souhaite renforcer les contrôles internes et plaider pour une réglementation fédérale afin de gérer les risques catastrophiques.",
-   "Cette décision reflète une approche prudente face aux défis d’alignement et d’automatisation dans le développement de grands modèles de langage."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.eIf48RZaD02ZaXYTUhxFQw&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Numerama via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/anthropic-freine-sa-future-ia-son-model-7-devient-trop-puissant-pour-ses-propres-tests/ar-AA2jlkRn",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 35,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-11T09:35:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/tech/2398911-anthropic-freine-sa-future-ia-son-model-7-devient-trop-puissant-pour-ses-propres-tests.html",
-    "titre": "Anthropic freine sa future IA : son Model 7 devient trop puissant pour ses propres tests",
-    "date": "2026-12-11T09:35:00.000Z",
     "langue": "fr"
    }
   ],
