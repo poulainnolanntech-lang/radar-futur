@@ -22576,5 +22576,66 @@
    "lat": 41.063,
    "lon": -73.723
   }
+ },
+ {
+  "id": "3a3041b527",
+  "titre": "Google lance Nano Banana 3 : le nouveau modèle IA qui transforme la retouche d’images",
+  "titreOriginal": "Avec Nano Banana 3, Google transforme Gemini en véritable studio de création graphique",
+  "chapo": "Google intègre la retouche sélective à son IA générative d’images grâce à Nano Banana 3, disponible dans Gemini, Flow et via l’API Cloud.",
+  "resume": "Nano Banana 3, la troisième version du modèle de génération d’images de Google, ajoute la gestion par calques pour modifier un élément sans altérer le reste. Le service, déjà accessible aux comptes gratuits et aux abonnés AI Pro/Ultra, propose aussi le support du code couleur hexadécimal, l’export SVG et les fonds transparents PNG.",
+  "corps": [
+   "Google a déployé depuis le 8 décembre 2026 Nano Banana 3, son modèle de génération d’images le plus précis à ce jour. Contrairement aux versions précédentes, il intègre un système de calques qui sépare chaque composant d’une image, permettant de déplacer, redimensionner ou recolorer un objet sans toucher aux éléments voisins. Le modèle reconstruit automatiquement les parties d’arrière‑plan masquées, offrant ainsi une retouche quasi‑pixel‑perfect. Les améliorations portent également sur les textures, l’éclairage et la lisibilité du texte, avec la prise en charge native du format PNG transparent et l’export de fichiers SVG contenant du texte éditable.",
+   "Dans Gemini, les utilisateurs gratuits peuvent générer jusqu’à quatre images simultanément, tandis que les abonnés Google AI Pro et Ultra bénéficient de dix créations par lot. L’accès via l’API Google Cloud reste facturé à 0,034 $ pour 1 000 images, tarif identique à Nano Banana 2.1. Ces fonctionnalités visent les professionnels de la création graphique, qui gagnent en flexibilité et en rapidité pour ajuster des détails comme la couleur d’un objet (via code hexadécimal) ou la police de caractères."
+  ],
+  "lexique": [
+   {
+    "terme": "calque",
+    "definition": "Stratification d’une image qui sépare les différents éléments pour les éditer indépendamment."
+   },
+   {
+    "terme": "API",
+    "definition": "Interface de programmation permettant aux développeurs d’accéder à des services cloud, ici pour générer et modifier des images via Nano Banana 3."
+   }
+  ],
+  "videos": [
+   "vRMWyqdyG6A"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le modèle analyse l’image en créant des calques virtuels correspondant à chaque objet ou zone. Lorsqu’une modification est demandée (ex. changer la couleur d’un chapeau), l’IA ajuste uniquement le calque concerné et régénère les zones masquées en s’appuyant sur le contexte environnant, garantissant la cohérence visuelle globale.",
+   "applications": "Retouche publicitaire, création de visuels marketing, design de produits, illustration éditoriale, prototypage rapide d’interfaces graphiques, génération d’assets pour jeux vidéo ou réalité augmentée."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-10T22:27:53.666Z",
+  "dateOriginale": "2026-12-09T15:53:42.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Siècle Digital",
+    "url": "https://siecledigital.fr/2026/12/09/avec-nano-banana-3-google-transforme-gemini-en-veritable-studio-de-creation-graphique/",
+    "titre": "Avec Nano Banana 3, Google transforme Gemini en véritable studio de création graphique",
+    "date": "2026-12-09T15:53:42.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "videoFr": true,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  }
  }
 ]
