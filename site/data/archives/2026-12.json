@@ -23497,5 +23497,185 @@
    "lat": 42.36,
    "lon": -71.094
   }
+ },
+ {
+  "id": "0f84e936d7",
+  "titre": "Maserati dévoile le nouveau Levante : un SUV hybride et électrique pour 2028",
+  "titreOriginal": "Maserati dévoile officiellement son nouveau Levante et laisse entrevoir un programme alléchant",
+  "chapo": "Lors du Maserati Day à Modène, la marque italienne a présenté la prochaine génération du Levante, un SUV plus grand que le Grecale, qui combinera motorisations hybrides V6 Nettuno et versions 100 % électriques sur une nouvelle architecture.",
+  "resume": "Le nouveau Levante, prévu pour 2028, introduira un design épuré et un habitacle mêlant analogique et numérique. Il sera décliné en versions hybrides et électriques, s’appuyant sur la plateforme Giorgio Evo et une architecture développée avec des partenaires chinois.",
+  "corps": [
+   "Maserati a profité du Maserati Day du 10 décembre à Modène pour lever le voile sur la nouvelle génération du Levante, son SUV phare destiné à reconquérir le segment E. Plus spacieux que le Grecale, le Levante affichera un empattement de plus de 3 m tout en conservant une silhouette fine grâce à des lignes acérées. Le design intérieur sera repensé, avec un écran central adaptatif et des commandes physiques, reflétant le nouveau langage stylistique issu du concept Tridente.",
+   "Le modèle, attendu pour 2028, sera proposé en deux motorisations : une version hybride équipée du nouveau V6 Nettuno électrifié, montée sur la plateforme Giorgio Evo, et une version 100 % électrique reposant sur une architecture co‑développée avec les partenaires chinois HIMA, JAC et Yinwang. Maserati promet également des variantes électriques à autonomie étendue, ciblant le segment haut de gamme du marché SUV."
+  ],
+  "lexique": [
+   {
+    "terme": "Plateforme Giorgio Evo",
+    "definition": "Architecture modulaire développée par Stellantis pour les modèles haut de gamme, optimisant poids, rigidité et intégration de motorisations hybrides ou électriques."
+   },
+   {
+    "terme": "V6 Nettuno",
+    "definition": "Nouveau moteur V6 de Maserati, conçu pour être électrifié, combinant combustion interne et assistance électrique pour améliorer les performances et réduire les émissions."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.l643KwtHiPtawEzQzIOOvA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Autoplus",
+   "lien": "https://www.autoplus.fr/actualite/maserati-devoile-officiellement-son-nouveau-levante-et-laisse-entrevoir-un-programme-allechant-1480771.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le V6 Nettuno hybride combine un moteur à combustion optimisé et un moteur électrique intégré, offrant une puissance accrue et une meilleure efficacité énergétique. La version purement électrique utilisera une batterie haute densité et un groupe motopropulseur dédié, avec une architecture modulaire permettant d’ajuster l’autonomie selon les besoins.",
+   "applications": "Ce Levante hybride/électrique vise les clients recherchant un SUV de luxe alliant performances sportives et mobilité durable, tout en offrant des solutions de recharge rapides adaptées aux infrastructures européennes."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 52,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-11T11:49:07.099Z",
+  "dateOriginale": "2026-12-10T15:05:49.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/maserati-devoile-officiellement-son-nouveau-levante-et-laisse-entrevoir-un-programme-allechant-1480771.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Maserati dévoile officiellement son nouveau Levante et laisse entrevoir un programme alléchant",
+    "date": "2026-12-10T15:05:49.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "lieu": {
+   "nom": "Modène, Italie",
+   "lat": 44.647,
+   "lon": 10.926
+  },
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "fa86842a13",
+  "titre": "Construire des applications agentiques ouvertes : guide pour les développeurs IA",
+  "titreOriginal": "How to build agentic apps with an open ecosystem and your existing stack",
+  "chapo": "Les développeurs d'IA peuvent accélérer la création de produits innovants en adoptant des modèles, cadres et protocoles ouverts, tout en conservant leurs stacks existants.",
+  "resume": "Adopter des standards ouverts permet de combiner modèles, frameworks et données sans réécrire les pipelines. Microsoft Foundry illustre ce modèle avec un catalogue massif de modèles et des outils d’orchestration inter‑agents.",
+  "corps": [
+   "Les applications agentiques reposent sur l’intégration de modèles de langage, de cadres d’orchestration et d’outils externes. En choisissant des modèles « frontier », open‑weight ou spécialisés, et en les remplaçant dès qu’une version plus performante apparaît, les équipes évitent le verrouillage propriétaire. Les frameworks open‑source comme LangChain, LangGraph ou CrewAI offrent des blocs prêts à l’emploi pour créer des agents capables de dialoguer, de planifier et d’interagir avec des API. Le fine‑tuning sur des données internes, via des techniques telles que LoRA ou QLoRA, permet de différencier le comportement des agents sans rendre le modèle accessible aux concurrents.",
+   "Adopter des protocoles ouverts – Model Context Protocol (MCP) et Agent2Agent (A2A) – facilite la communication entre agents et outils, tout en restant compatible avec les environnements Linux déjà maîtrisés par les développeurs. Microsoft Foundry montre comment un écosystème ouvert peut être déployé à grande échelle : plus de 11 000 modèles (OpenAI, Anthropic, NVIDIA, etc.) et 10 000 modèles open‑source sont accessibles, avec un routeur de modèles qui optimise coûts et performances. La plateforme propose aussi le « Foundry Agent Service », capable d’héberger des agents construits avec le Microsoft Agent Framework ou d’autres SDK, assurant traçabilité et évaluation multi‑frameworks."
+  ],
+  "lexique": [
+   {
+    "terme": "LoRA",
+    "definition": "Low‑Rank Adaptation : technique de fine‑tuning qui ajuste un petit sous‑ensemble de paramètres du modèle, réduisant les besoins en calcul et en données."
+   },
+   {
+    "terme": "Agent2Agent (A2A)",
+    "definition": "Protocole ouvert permettant à deux agents d’échanger des messages et de coopérer sans dépendre d’une plateforme propriétaire."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les agents sont composés d’un modèle de langage (choisi parmi un catalogue ouvert), d’un cadre d’orchestration (ex. LangChain) et d’un ensemble de connecteurs (MCP, A2A) qui relient l’agent à des outils externes (API, bases de données). Le modèle peut être fine‑tuned sur des jeux de données internes pour spécialiser son comportement. Un routeur de modèles sélectionne dynamiquement le meilleur modèle selon la tâche, tandis que le service d’hébergement exécute le code de l’agent et collecte les métriques de performance.",
+   "applications": "Automatisation de processus métiers, assistants virtuels personnalisés, orchestration de services cloud, analyse de données en temps réel, support client intelligent, systèmes de recommandation adaptatifs."
+  },
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-11T11:49:07.099Z",
+  "dateOriginale": "2026-12-10T19:03:43.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4258117/how-to-build-agentic-apps-with-an-open-ecosystem-and-your-existing-stack.html",
+    "titre": "How to build agentic apps with an open ecosystem and your existing stack",
+    "date": "2026-12-10T19:03:43.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  }
+ },
+ {
+  "id": "6e322178d8",
+  "titre": "Microsoft Foundry unifie le développement d'agents IA pour accélérer la production",
+  "titreOriginal": "How to unify agentic development to accelerate AI from prompt to production",
+  "chapo": "Face à la fragmentation des outils dans l'ère des agents autonomes, Microsoft propose une plateforme intégrée reliant la conception, le test et la production.",
+  "resume": "L'intégration de multiples agents IA dans les cycles de développement crée des goulots d'étranglement dus à la multiplication des interfaces. Microsoft Foundry vise à résoudre ce problème en offrant un environnement unifié allant du premier prompt au déploiement en production.",
+  "corps": [
+   "Le développement assisté par des agents IA a accéléré la création de logiciels, mais introduit une complexité cachée : chaque passage de relais entre un agent de codage, un catalogue de modèles, une pipeline CI/CD et une console de surveillance ralentit l'intégration. L'ajout de composants tels que les prompts, la mémoire et la logique d'orchestration multiplie les points de friction, surtout dans les workflows multi-agents où le nombre de handoffs explose. Pour y remédier, les développeurs ont besoin d'un cycle de vie connecté qui maintient le code, les modèles et la télémétrie dans un flux unique.",
+   "Microsoft Foundry se positionne comme cette plateforme unifiée, regroupant plus de 11 000 modèles, des outils d'évaluation et de gouvernance au sein d'un même écosystème. L'outil Foundry Toolkit pour Visual Studio Code permet de découvrir et tester les modèles directement dans l'éditeur, tandis que GitHub Copilot gère les tâches complexes via son agent de codage. Le déploiement est facilité par l'intégration avec Azure DevOps et GitHub Actions, et le suivi en production est assuré par l'Azure SRE Agent, qui surveille les incidents et aide au dépannage sans quitter l'environnement de développement."
+  ],
+  "lexique": [
+   {
+    "terme": "Agentic workflow",
+    "definition": "Un processus de développement où plusieurs agents IA autonomes collaborent pour accomplir des tâches complexes, nécessitant une orchestration fine pour éviter les conflits ou les lenteurs."
+   },
+   {
+    "terme": "CI/CD",
+    "definition": "Intégration continue et livraison continue : une pratique de développement qui automatise la compilation, les tests et le déploiement du code pour garantir des mises à jour fréquentes et fiables."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La plateforme connecte les différents stades du cycle de vie du logiciel (conception, test, déploiement, monitoring) dans un seul flux. Elle utilise des agents spécifiques (Copilot, SRE Agent) pour automatiser les tâches répétitives et assure la continuité entre le prototype local et l'infrastructure cloud via des outils comme Azure Developer CLI.",
+   "applications": "Accélération du passage du prototype à la production, réduction des temps d'intégration, automatisation de la résolution de bugs et du tri des incidents en production, et simplification de la gestion des ressources Azure."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-11T11:49:07.099Z",
+  "dateOriginale": "2026-12-10T19:07:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4258114/how-to-unify-agentic-development-to-accelerate-ai-from-prompt-to-production.html",
+    "titre": "How to unify agentic development to accelerate AI from prompt to production",
+    "date": "2026-12-10T19:07:55.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  }
  }
 ]
