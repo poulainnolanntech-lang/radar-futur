@@ -1,5 +1,388 @@
 [
  {
+  "id": "9147b55202",
+  "titre": "GPT-6.3 Astra reconstitue des documents broyés en 20 minutes",
+  "titreOriginal": "GPT-6.3 Astra : l'IA d'OpenAI a reconstitué quatre documents passés à la broyeuse... en 20 minutes",
+  "chapo": "Le nouveau modèle d'OpenAI a réussi à assembler virtuellement des confettis issus d'une broyeuse sécurisée, posant de nouvelles questions sur la confidentialité des données physiques.",
+  "resume": "Un développeur a utilisé GPT-6.3 Astra pour reconstituer quatre documents détruits par une broyeuse de niveau P-4 en seulement 20 minutes. L'IA a analysé des photos des fragments pour recomposer les pages, une prouesse qui remet en cause l'efficacité de la destruction physique classique.",
+  "corps": [
+   "Le 15 décembre, le développeur thijs a partagé sur X une démonstration spectaculaire de GPT-6.3 Astra, le dernier modèle d'OpenAI disponible dans ChatGPT. Après avoir broyé quatre documents fictifs (une carte de sécurité sociale, une facture, un formulaire fiscal et une photo) avec une broyeuse à coupe croisée de niveau P-4, il a étalé les fragments sur une plaque de verre marquée de repères. En photographiant l'ensemble par-dessus et par-dessous, il a fourni à l'IA les données nécessaires pour reconstituer les originaux.",
+   "L'expérience a été menée via Codex, l'outil de programmation d'OpenAI. Grâce aux repères visuels, le modèle a superposé les deux vues avec une précision inférieure à un demi-pixel. Il a ensuite identifié la face la plus lisible de chaque lamelle, déterminé son orientation et recomposé les pages recto et verso. Le résultat a été livré en 20 minutes sous forme de fichiers organisés par page et colonne, avec un indice de confiance pour chaque fragment, et ce sans aucun contexte préalable sur le contenu ou le nombre de documents.",
+   "Cette performance met en lumière les limites de la norme DIN 66399, qui classe les broyeuses de P-1 à P-7. Le niveau P-4, le plus courant en entreprise et dans l'administration française pour détruire les données sensibles, produit des particules de 160 mm² maximum. Thijs estime que l'IA pourrait également reconstituer des documents broyés aux niveaux P-5 et P-6, ne laissant que le niveau P-7 (particules de 5 mm²) comme potentiellement sûr, bien que ces projections restent à confirmer par d'autres tests.",
+   "L'automatisation de cette tâche, qui prenait plusieurs jours de travail manuel, s'inscrit dans une série de défis relevés par la lignée Astra. Le modèle a déjà déchiffré une missive chiffrée de Napoléon en six heures et percé un code allemand de 1918. Cette capacité à résoudre des problèmes complexes de reconstruction et de décodage sans intervention humaine marque une étape significative dans l'évolution des modèles de langage multimodaux.",
+   "Pour les organisations, cette démonstration suggère que la « sécurité par l'opacité » physique ne suffit plus. Bien que l'expérience repose sur des documents fictifs et un seul testeur, elle souligne l'importance de revoir les protocoles de destruction des données. La disponibilité de GPT-6.3 Astra, réservée aux abonnements payants d'OpenAI, indique que ces capacités avancées sont déjà accessibles à un large public professionnel, accélérant potentiellement l'adoption de ces outils dans les workflows de traitement des documents."
+  ],
+  "lexique": [
+   {
+    "terme": "Broyeuse P-4",
+    "definition": "Niveau de sécurité de broyage défini par la norme DIN 66399, produisant des fragments d'une surface maximale de 160 mm², souvent utilisé pour les données sensibles en entreprise."
+   },
+   {
+    "terme": "Codex",
+    "definition": "Outil de développement et de programmation d'OpenAI qui permet d'interagir avec les modèles d'IA pour des tâches techniques et de reconstruction."
+   },
+   {
+    "terme": "Coupe croisée",
+    "definition": "Type de découpe des broyeuses qui produit des petits carrés ou rectangles, offrant un niveau de sécurité supérieur à la coupe droite (lanières)."
+   }
+  ],
+  "videos": [
+   "PIfnDFeE7No"
+  ],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269697/2032b2d1-gpt-6-3-astra-l-ia-d-openai-a-reconstitue-quatre-documents-passes-a-la-broyeuse-en-20-minutes__1200_678__0-0-2563-1345.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/gpt-6-3-astra-l-ia-d-openai-a-reconstitue-quatre-documents-passes-a-la-broyeuse-en-20-minutes-n269697.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'IA analyse des photos prises par-dessus et par-dessous des fragments étalés sur une plaque de verre avec des repères. Elle superpose les vues avec une haute précision, identifie l'orientation et la face lisible de chaque lamelle, puis utilise des algorithmes de reconstruction pour assembler virtuellement les pages et générer un fichier structuré avec les coordonnées de chaque fragment.",
+   "innovation": "La capacité à reconstituer des documents détruits physiquement de manière automatique et rapide (20 minutes) à partir de simples images, surpassant les méthodes manuelles qui prenaient des jours, et potentiellement contournant les niveaux de sécurité standard des broyeuses de bureau.",
+   "applications": "Archéologie numérique, restauration de documents anciens, investigations judiciaires, et potentiellement la cybersécurité défensive pour tester la robustesse des protocoles de destruction des données.",
+   "limites": "L'expérience a été réalisée sur des documents fictifs par un seul développeur et n'a pas encore été reproduite de manière indépendante. L'efficacité sur les niveaux de broyage supérieurs (P-5, P-6) reste une estimation non vérifiée. La méthode nécessite des conditions de prise de vue spécifiques (plaque de verre, repères, éclairage)."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 67,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-16T08:25:49.112Z",
+  "dateOriginale": "2026-12-16T08:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/gpt-6-3-astra-l-ia-d-openai-a-reconstitue-quatre-documents-passes-a-la-broyeuse-en-20-minutes-n269697.html",
+    "titre": "GPT-6.3 Astra : l'IA d'OpenAI a reconstitué quatre documents passés à la broyeuse... en 20 minutes",
+    "date": "2026-12-16T08:00:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Vietnam.vn",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdDA3cmdrZjNnZUxUeWxsYnRxNUVuQmNDMFVFZ002amtBX2dCRWdIb24zSU9iZU1kU1ZZTzJOQ0hYQW1hY0hhaERyUEowMC1nUGd6aG1PZkdOZk0taXZVVFdSZEVCc1l2eEJyencxU2Z1bktrRVA4WFhTUzBaQ1djamg4S0dzWmFTdEhHcXRMUQ?oc=5",
+    "titre": "L'IA reconstitue quatre documents détruits par une déchiqueteuse en 20 minutes.",
+    "date": "2026-12-16T07:36:27.000Z",
+    "langue": "fr",
+    "extrait": "L'IA reconstitue quatre documents détruits par une déchiqueteuse en 20 minutes.. L'IA reconstitue quatre documents détruits par une déchiqueteuse en 20 minutes. Vietnam.vn",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269697/2032b2d1-gpt-6-3-astra-l-ia-d-openai-a-reconstitue-quatre-documents-passes-a-la-broyeuse-en-20-minutes__1200_678__0-0-2552-1439.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/gpt-6-3-astra-l-ia-d-openai-a-reconstitue-quatre-documents-passes-a-la-broyeuse-en-20-minutes-n269697.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269697/2032b2d1-gpt-6-3-astra-l-ia-d-openai-a-reconstitue-quatre-documents-passes-a-la-broyeuse-en-20-minutes__1200_1200__543-2-1983-1442.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/gpt-6-3-astra-l-ia-d-openai-a-reconstitue-quatre-documents-passes-a-la-broyeuse-en-20-minutes-n269697.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269697/2032b2d1-gpt-6-3-astra-l-ia-d-openai-a-reconstitue-quatre-documents-passes-a-la-broyeuse-en-20-minutes__1200_900__0-0-2552-1439.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/gpt-6-3-astra-l-ia-d-openai-a-reconstitue-quatre-documents-passes-a-la-broyeuse-en-20-minutes-n269697.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "9596a79eda",
+  "titre": "Google dévoile Lyria 4, l'IA qui transforme vos fredonnements en chansons",
+  "titreOriginal": "Google dévoile une IA capable de transformer un air fredonné en chanson",
+  "chapo": "Google a présenté Lyria 4, son modèle d'intelligence artificielle le plus avancé pour la création musicale, capable de concevoir un morceau complet à partir d'un simple air fredonné.",
+  "resume": "Développé par Google DeepMind, Lyria 4 révolutionne la production musicale en faisant office d'outil de co-production. Il peut structurer un morceau de 45 secondes à 5 minutes, convertir une voix fredonnée en instrument et permettre des éditions ciblées sans réinitialiser toute la composition. Le modèle est d'ores et déjà intégré dans plusieurs services de l'écosystème Google, dont l'API Gemini et YouTube Dream Track.",
+  "corps": [
+   "Google franchit une nouvelle étape dans l'intelligence artificielle appliquée à la musique avec l'annonce de Lyria 4, conçu par son laboratoire Google DeepMind. Présenté comme le modèle le plus performant de l'entreprise dans ce domaine, il ne se contente plus de générer un simple flux audio aléatoire, mais se positionne comme un véritable assistant de co-production capable d'accompagner les créateurs étape par étape.",
+   "Avant de produire le moindre son, l'algorithme élabore un plan temporel structuré. Il détermine précisément les différentes parties d'un morceau, qu'il s'agisse de l'introduction, des couplets, des refrains, tout en planifiant les instruments et les paroles. Lyria 4 gère désormais des compositions d'une durée allant de 45 secondes jusqu'à 5 minutes, avec une qualité audio atteignant 48 kHz.",
+   "Le fonctionnement repose sur l'importation d'extraits sonores de base, qu'il s'agisse d'une boucle de batterie, d'un riff de guitare, d'une prise vocale ou simplement d'un air fredonné par l'utilisateur. Le système sait interpréter cette esquisse pour bâtir un arrangement complet, transformer la voix fredonnée en piste instrumentale ou s'appuyer sur le timbre d'une voix enregistrée pour concevoir une piste originale.",
+   "Le modèle intègre également des outils d'édition précis. Il est possible de cibler un passage particulier pour modifier les paroles ou la partie instrumentale sans détruire l'ensemble du travail ni tout régénérer. De plus, Lyria 4 peut isoler, remplacer ou réorchestrer des instruments, traduire des paroles en préservant le timbre vocal d'origine, et réimaginer une piste dans un autre style musical.",
+   "Cette technologie est déployée à grande échelle au sein des outils de l'entreprise américaine. Elle est accessible via l'API Gemini, Google AI Studio, l'application Gemini, les offres destinées aux entreprises ainsi que dans YouTube Dream Track, offrant ainsi de nouvelles perspectives aux créateurs de contenus et aux musiciens."
+  ],
+  "lexique": [
+   {
+    "terme": "Intelligence artificielle générative",
+    "definition": "Branche de l'IA capable de créer de nouveaux contenus (texte, image, son) à partir de données d'apprentissage."
+   },
+   {
+    "terme": "Fréquence d'échantillonnage (kHz)",
+    "definition": "Nombre d'échantillons audio capturés ou restitués par seconde, mesuré ici à 48 kHz pour une haute fidélité sonore."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Google-Deep_Mind_headquarters_in_London%2C_6_Pancras_Square.jpg/1280px-Google-Deep_Mind_headquarters_in_London%2C_6_Pancras_Square.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Gciriani — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Google-Deep_Mind_headquarters_in_London,_6_Pancras_Square.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Lyria 4 analyse un extrait audio ou un air fredonné importé par l'utilisateur, établit un plan temporel structuré du morceau (intro, couplet, refrain), puis génère un arrangement complet en 48 kHz tout en permettant des modifications ciblées par section.",
+   "innovation": "La capacité à transformer un simple fredonnement ou une piste vocale en un morceau structuré et orchestré de plusieurs minutes, tout en autorisant l'édition précise de sections spécifiques sans tout regénérer.",
+   "applications": "Création musicale assistée par IA, production de bandes sonores, composition rapide pour les créateurs de contenus via YouTube Dream Track et outils de développement via l'API Gemini.",
+   "limites": "Non précisé"
+  },
+  "format": "complet",
+  "sujetWikipedia": "Google DeepMind",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-16T08:25:49.112Z",
+  "dateOriginale": "2026-12-16T08:22:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/google-devoile-une-ia-capable-de-transformer-un-air-fredonne-en-chanson.html",
+    "titre": "Google dévoile une IA capable de transformer un air fredonné en chanson",
+    "date": "2026-12-16T08:22:28.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZXhpVE9KcFVzU050T0RBS19LWmF3T0ZoTWY1UGpfdVRPV19sZ3IxMnIyUnJkRUsxVjIwQTA0Sy1jM1gzN2QwVXNGN2tBTGhWbWVybmRHaWtHbVRLTkdzNGhTTkxmclJrbU9wRnJTZ1hiMk81NzVZdTY2dGVfM19kSFd3VmVOcDR2MzVNRXNtaDlGUHFQa2N4ODEwM0Y3QkpRelZ4VXpWd2ZYY0VRdXc?oc=5",
+    "titre": "Google dévoile une IA capable de transformer un air fredonné en chanson",
+    "date": "2026-12-16T08:22:28.000Z",
+    "langue": "fr",
+    "extrait": "Google dévoile une IA capable de transformer un air fredonné en chanson. Google dévoile une IA capable de transformer un air fredonné en chanson 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://articles-img.sftcdn.net/t_article_cover_xl/auto-mapping-folder/sites/2/2023/04/Google-DeepMind-210423.jpg",
+    "credit": "Photo : softonic.com",
+    "lien": "https://www.softonic.com/articulos/google-fusiona-divisiones-ia-deepmind-brain-se-convierten-google-deepmind",
+    "ia": false
+   },
+   {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/Panellists_from_Google_DeepMind_Economic_Development_Board_and_AI_Singapor.jpg",
+    "credit": "Photo : blog.google",
+    "lien": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/google-deepmind-is-opening-a-new-ai-research-lab-in-singapore-to-advance-ai-in-asia-pacific/",
+    "ia": false
+   },
+   {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/Google_DeepMinds_new_AI_research_lab_in_Singapore_1.jpg.jpg",
+    "credit": "Photo : blog.google",
+    "lien": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/google-deepmind-is-opening-a-new-ai-research-lab-in-singapore-to-advance-ai-in-asia-pacific/",
+    "ia": false
+   },
+   {
+    "url": "https://media.zenfs.com/en/the_independent_577/a4bd0512012a78c156de76fdda6f8efa",
+    "credit": "Photo : ca.yahoo.com",
+    "lien": "https://ca.yahoo.com/news/google-deepmind-ai-makes-breakthrough-165206979.html",
+    "ia": false
+   },
+   {
+    "url": "https://interestingengineering.com/_next/image?url=https:%2F%2Fcms.interestingengineering.com%2Fwp-content%2Fuploads%2F2024%2F07%2FUntitled-design-85-1.png&w=3840&q=75",
+    "credit": "Photo : interestingengineering.com",
+    "lien": "https://interestingengineering.com/innovation/google-deepminds-ai-silver-math-olympiad",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "a08a1d3bde",
+  "titre": "L'Europe veut ses propres vaisseaux pour envoyer des astronautes",
+  "titreOriginal": "L'heure est à l'action : l’Europe se prépare officiellement à envoyer elle-même ses astronautes dans l'espace",
+  "chapo": "L'Agence spatiale européenne a décidé de lancer le développement d'un système de transport habité pour s'affranchir des partenaires étrangers d'ici 2036.",
+  "resume": "L'Agence spatiale européenne a acté à l'unanimité le développement d'un système de transport spatial habité lors d'une réunion à Rome. Un premier budget de 100 millions d'euros est débloqué pour financer les études de ce futur véhicule, qui doit s'appuyer sur la fusée Ariane 6.",
+  "corps": [
+   "Jusqu'à présent dépendante des véhicules américains ou russes pour rejoindre l'orbite terrestre, l'Europe souhaite acquérir une autonomie totale en matière de vol habité. Réunis à Rome, les États membres de l'Agence spatiale européenne (ESA) ont validé un plan stratégique prévoyant un premier vol habité à l'horizon 2036. Pour préparer ce projet, 260 millions d'euros issus de fonds d'exploration réalloués seront mobilisés, dont 100 millions spécifiquement dédiés aux technologies du futur véhicule spatial.",
+   "Le lanceur européen Ariane 6 a d'ores et alémort été retenu comme fusée de référence pour ces travaux, tandis qu'un appel d'offres sera lancé auprès des industriels du secteur. L'ESA étudie également l'après-ISS à travers un avant-poste européen ou l'achat de services auprès de stations privées. Toutefois, le coût global du développement de ce vaisseau est estimé à environ 10 milliards d'euros d'ici 2037, et une décision financière décisive est attendue lors du conseil ministériel de 2028."
+  ],
+  "lexique": [
+   {
+    "terme": "Vol habité",
+    "definition": "Mission spatiale à bord de laquelle se trouvent des êtres humains."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487511/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644686-l-heure-est-a-l-action-l-europe-se-prepare-officiellement-a-envoyer-elle-meme-ses-astronautes-dans-l-espace.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le projet consiste à développer un véhicule spatial capable d'emporter des astronautes européens en orbite et de les ramener sur Terre, en s'appuyant notamment sur le lanceur Ariane 6.",
+   "applications": "Transport d'astronautes européens vers l'orbite terrestre, missions spatiales habitées et accès aux futures stations spatiales."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Agence spatiale européenne",
+  "lieu": {
+   "nom": "Rome, Italie",
+   "lat": 41.903,
+   "lon": 12.496
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "spatial",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T08:25:49.112Z",
+  "dateOriginale": "2026-12-16T08:16:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644686-l-heure-est-a-l-action-l-europe-se-prepare-officiellement-a-envoyer-elle-meme-ses-astronautes-dans-l-espace.html",
+    "titre": "L'heure est à l'action : l’Europe se prépare officiellement à envoyer elle-même ses astronautes dans l'espace",
+    "date": "2026-12-16T08:16:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/72a54e682487511/1600x900/smart/astronautes-europe-ens.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644686-l-heure-est-a-l-action-l-europe-se-prepare-officiellement-a-envoyer-elle-meme-ses-astronautes-dans-l-espace.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2471527/raw.webp?fit=smartCrop&width=720&height=300&hash=30a7811b058efaa9cb95cf09aff94d6c122cb318",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644686-l-heure-est-a-l-action-l-europe-se-prepare-officiellement-a-envoyer-elle-meme-ses-astronautes-dans-l-espace.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2440627/raw.webp?fit=smartCrop&width=720&height=300&hash=014990a35bb617d3031189f0e9b7fca0201f4e4a",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644686-l-heure-est-a-l-action-l-europe-se-prepare-officiellement-a-envoyer-elle-meme-ses-astronautes-dans-l-espace.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "a0968798aa",
+  "titre": "L'Assurance Maladie prépare une IA santé pour 2027",
+  "titreOriginal": "Face à ChatGPT, l'Assurance Maladie prépare pour 2027 une IA santé gratuite qui ne posera aucun diagnostic",
+  "chapo": "L'Assurance Maladie développe un assistant virtuel en santé gratuit, prévu pour 2027, afin de fournir des informations fiables et d'orienter les patients sans poser de diagnostic.",
+  "resume": "L'Assurance Maladie développe un assistant virtuel en santé prévu pour 2027. Cet outil vise à orienter les patients et à répondre aux questions de prévention tout en garantissant la souveraineté des données de santé.",
+  "corps": [
+   "L’Assurance Maladie développe un assistant virtuel en santé, dont le lancement est prévu pour le printemps 2027. Face aux dérives des intelligences artificielles généralistes qui manquent parfois de sources vérifiées, ce projet public souhaite offrir un accès encadré à l'information médicale. Dans un premier temps, le service sera accessible sans compte obligatoire pour répondre aux questions sur les démarches administratives, les remboursements et la prévention.\n\nAu cours de l'année 2027, une fonction d'aide à l'orientation viendra s'ajouter pour indiquer aux utilisateurs s'ils doivent consulter un pharmacien ou un médecin. L'outil s'appuiera sur les bases de données officielles de sante.fr et ameli.fr. Un second niveau, envisagé pour 2028, permettra d'exploiter les données personnelles des assurés connectés à Mon espace santé, sous réserve de leur accord explicite, pour expliquer des résultats d'analyses ou préparer une consultation. Le projet met l'accent sur la souveraineté numérique avec un hébergement des données en France et des traitements localisés en Europe."
+  ],
+  "lexique": [],
+  "videos": [
+   "DNi8p7cz_-Y"
+  ],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487517/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644689-face-a-chatgpt-l-assurance-maladie-prepare-pour-2027-une-ia-sante-gratuite-qui-ne-posera-aucun-diagnostic.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'assistant s'appuie sur les contenus officiels de sante.fr et d'ameli.fr pour répondre aux questions de prévention, orienter les assurés et, à terme, analyser les données personnelles issues de Mon espace santé après accord de l'utilisateur.",
+   "applications": "Orientation des patients vers les professionnels de santé adaptés, informations sur les remboursements et les démarches, explication de comptes rendus d'examens et rappels de prévention."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T08:25:49.112Z",
+  "dateOriginale": "2026-12-16T08:22:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644689-face-a-chatgpt-l-assurance-maladie-prepare-pour-2027-une-ia-sante-gratuite-qui-ne-posera-aucun-diagnostic.html",
+    "titre": "Face à ChatGPT, l'Assurance Maladie prépare pour 2027 une IA santé gratuite qui ne posera aucun diagnostic",
+    "date": "2026-12-16T08:22:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/53677f7c2487517/1600x900/smart/assurance-maladie.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644689-face-a-chatgpt-l-assurance-maladie-prepare-pour-2027-une-ia-sante-gratuite-qui-ne-posera-aucun-diagnostic.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/7936f37d2267729/1500x1000/smart/smartphone-sante.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644689-face-a-chatgpt-l-assurance-maladie-prepare-pour-2027-une-ia-sante-gratuite-qui-ne-posera-aucun-diagnostic.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2453608/raw.webp?fit=smartCrop&width=720&height=300&hash=4a8b37731eb330302a62eb5c858f887508f1a565",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644689-face-a-chatgpt-l-assurance-maladie-prepare-pour-2027-une-ia-sante-gratuite-qui-ne-posera-aucun-diagnostic.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487445/raw.webp?fit=smartCrop&width=720&height=300&hash=4f7a0a99d827fafc7dd7de8f0bbbf4bc4096f3d2",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644689-face-a-chatgpt-l-assurance-maladie-prepare-pour-2027-une-ia-sante-gratuite-qui-ne-posera-aucun-diagnostic.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487481/raw.webp?fit=smartCrop&width=720&height=300&hash=940d306e48ef232dcf243ae522fb2ce42965817d",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644689-face-a-chatgpt-l-assurance-maladie-prepare-pour-2027-une-ia-sante-gratuite-qui-ne-posera-aucun-diagnostic.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "94e70ce4c2",
   "titre": "Zoom veut s'imposer dans les communications d'entreprise en Europe",
   "titreOriginal": "Zoom veut accélérer en Europe au-delà de la visioconférence",
@@ -73418,287 +73801,5 @@
   ],
   "photosOK": 2,
   "lieuEssai": 1
- },
- {
-  "id": "6129c11779",
-  "titre": "Proton lance Lumo Code, l'agent de codage chiffré pour protéger vos données",
-  "titreOriginal": "Besoin d’une alternative à Claude Code et OpenAI Codex ? Voici Lumo Code, un agent de codage qui protège (vraiment) vos projets",
-  "chapo": "Face aux inquiétudes sur la confidentialité des données dans les outils d'IA de codage, le géant suisse de la sécurité Proton dévoile Lumo Code, un agent open source qui chiffre les requêtes localement.",
-  "resume": "Proton a annoncé le lancement de Lumo Code, un agent de programmation open source qui s'exécute sur des serveurs suisses et européens. L'outil chiffre les requêtes directement sur l'ordinateur du développeur pour garantir la confidentialité des projets.",
-  "corps": [
-   "Le jeudi 10 décembre, Proton a officialisé le lancement de Lumo Code et de l'API Lumo. Cet agent de codage open source est conçu pour travailler directement sur le projet du développeur, qu'il s'agisse d'analyser des failles, d'implémenter des fonctionnalités ou de lancer des tests. Contrairement à d'autres solutions, Lumo Code ne peut lire et modifier que les fichiers situés dans le dossier du projet depuis lequel il a été lancé, limitant ainsi les risques d'accès à des données sensibles hors périmètre.",
-   "L'argument principal de cette innovation est la protection des données. Les requêtes sont chiffrées directement sur l'ordinateur du développeur avant d'être envoyées aux serveurs d'inférence, qui sont situés en Suisse et dans l'Union européenne. Proton précise que ces requêtes ne sont jamais utilisées pour entraîner des modèles et que les serveurs ne conservent aucun journal. Bien que l'outil utilise par défaut le modèle Lumo 2.0 Max, il reste compatible avec les modèles d'Anthropic et d'OpenAI, ou avec des modèles locaux via Ollama et LM Studio, bien que le chiffrement spécifique à Proton ne s'applique qu'avec les modèles Lumo."
-  ],
-  "lexique": [
-   {
-    "terme": "Chiffrement local",
-    "definition": "Procédé de cryptage des données effectué directement sur l'appareil de l'utilisateur avant leur transmission, empêchant le fournisseur de service de lire le contenu en clair."
-   },
-   {
-    "terme": "Agent de codage",
-    "definition": "Logiciel d'intelligence artificielle capable d'interagir avec l'environnement de développement pour lire, écrire et exécuter du code de manière autonome ou semi-autonome."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.hCE6wvOeBTLia4FzNIVGGw&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/logiciel/besoin-d-une-alternative-%C3%A0-claude-code-et-openai-codex-voici-lumo-code-un-agent-de-codage-qui-prot%C3%A8ge-vraiment-vos-projets/ar-AA2jl8Qt",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Lumo Code est un agent open source qui analyse et modifie le code source dans le dossier du projet. Il chiffre les requêtes localement sur le poste du développeur avant de les transmettre à des serveurs d'inférence situés en Suisse et dans l'UE. L'outil peut fonctionner avec le modèle propriétaire Lumo 2.0 Max ou se connecter à d'autres modèles (Anthropic, OpenAI, locaux).",
-   "applications": "Développement logiciel, analyse de failles de sécurité, implémentation de fonctionnalités, automatisation de tests, intégration d'IA dans les applications via l'API Lumo."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-12T05:45:55.408Z",
-  "dateOriginale": "2026-12-11T10:08:43.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3361179_besoin-dune-alternative-a-claude-code-et-openai-codex-voici-lumo-code-un-agent-de-codage-qui-protege-vraiment-vos-projets",
-    "titre": "Besoin d’une alternative à Claude Code et OpenAI Codex ? Voici Lumo Code, un agent de codage qui protège (vraiment) vos projets",
-    "date": "2026-12-11T10:08:43.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "942883f753",
-  "titre": "BMW iX3 : la batterie Gen6 recharge à 415 kW en 20 minutes",
-  "titreOriginal": "Voiture électrique : BMW dévoile les secrets de sa batterie qui se recharge en 20 minutes",
-  "chapo": "Le constructeur allemand détaille l'architecture de sa sixième génération de batteries, qui combine cellules cylindriques et suppression des modules pour optimiser la densité énergétique.",
-  "resume": "BMW a dévoilé les spécités techniques de sa nouvelle gamme de batteries Gen6, intégrant des cellules cylindriques de 46 mm pour atteindre une densité de 765 Wh/l. Cette architecture permet au BMW iX3 de recharger 70 % de sa batterie en moins de 20 minutes à une puissance de 415 kW.",
-  "corps": [
-   "Pour sa nouvelle gamme Neue Klasse, BMW a opéré un changement majeur dans la conception de ses batteries en abandonnant les cellules prismatiques au profit de formats cylindriques. Ces cellules, d'un diamètre standard de 46 mm et déclinées en deux hauteurs (95 et 120 mm), bénéficient d'une chimie NMC (nickel-manganèse-cobalt) optimisée qui leur confère une densité énergétique volumique de 765 Wh/l. L'innovation structurelle repose sur la suppression des modules intermédiaires traditionnels : les cellules sont désormais intégrées directement au pack et maintenues par une mousse structurelle, ce qui libère de l'espace pour le stockage d'énergie.",
-   "Ces choix techniques se traduisent par des performances de recharge exceptionnelles. Sur le BMW iX3 50 xDrive, doté d'une batterie de 108,7 kWh, le constructeur a mesuré un pic de puissance de 415 kW, permettant de passer de 10 à 80 % de charge en 20 minutes et 30 secondes. Pour garantir la qualité de ces assemblages complexes, BMW utilise un scanner à rayons X baptisé Mega-CT, capable d'inspecter l'intérieur d'un pack complet sans démontage. La marque explore déjà les pistes des batteries solides et de la fabrication d'électrodes par voie sèche pour les générations futures."
-  ],
-  "lexique": [
-   {
-    "terme": "Densité énergétique volumique",
-    "definition": "Quantité d'énergie stockée par unité de volume (exprimée en Wh/l), un indicateur clé pour maximiser l'autonomie dans un espace limité."
-   },
-   {
-    "terme": "Cellules cylindriques 46 mm",
-    "definition": "Format standardisé de batterie (4680) offrant un meilleur compromis entre densité, coût de production et efficacité thermique par rapport aux formats prismatiques."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/12/1920_di26_000610769.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/batterie/356462-voiture-electrique-bmw-devoile-les-secrets-de-sa-batterie-qui-se-recharge-en-20-minutes/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'architecture Cell-to-Pack (CTP) supprime les sous-ensembles modulaires, fixant les cellules cylindriques directement dans le châssis de la batterie via une mousse structurelle. Cela augmente le volume utile dédié aux cellules et améliore la dissipation thermique, permettant de soutenir des courants de charge élevés sans dégradation rapide.",
-   "applications": "Véhicules électriques de la gamme Neue Klasse, notamment le SUV BMW iX3, visant à réduire les temps d'arrêt en recharge rapide sur les longs trajets."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-12T05:45:55.408Z",
-  "dateOriginale": "2026-12-11T08:40:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/batterie/356462-voiture-electrique-bmw-devoile-les-secrets-de-sa-batterie-qui-se-recharge-en-20-minutes/",
-    "titre": "Voiture électrique : BMW dévoile les secrets de sa batterie qui se recharge en 20 minutes",
-    "date": "2026-12-11T08:40:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F1920_di26_000610766.jpg&w=1300&h=867&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/batterie/356462-voiture-electrique-bmw-devoile-les-secrets-de-sa-batterie-qui-se-recharge-en-20-minutes/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F1920_di26_000610775.png&w=768&h=474&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/batterie/356462-voiture-electrique-bmw-devoile-les-secrets-de-sa-batterie-qui-se-recharge-en-20-minutes/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F1920_di26_000610771.jpg&w=768&h=512&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/batterie/356462-voiture-electrique-bmw-devoile-les-secrets-de-sa-batterie-qui-se-recharge-en-20-minutes/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "dd1e641321",
-  "titre": "Fitbit Air : Google améliore la précision et ajoute 12 sports à son bracelet",
-  "titreOriginal": "Fitbit Air : Google muscle le suivi sportif et la précision de son bracelet connecté",
-  "chapo": "Google déploie une mise à jour logicielle pour le Fitbit Air, son bracelet connecté sans écran, afin de fiabiliser les mesures sportives et élargir la liste des activités suivies.",
-  "resume": "La nouvelle version du logiciel du Fitbit Air optimise l'estimation des calories et la détection des pas. Elle intègre également le suivi de la fréquence cardiaque en natation et la prise en charge de 12 disciplines sportives supplémentaires.",
-  "corps": [
-   "Lancé en juin dernier, le Fitbit Air a séduit par son format minimaliste dépourvu d'écran, mais a fait l'objet de critiques concernant la précision de ses données. Pour répondre à ces attentes, Google a annoncé le déploiement d'une mise à jour majeure qui vise à perfectionner les algorithmes de suivi. Cette évolution logicielle améliore spécifiquement la fiabilité du comptage des pas et l'estimation des calories brûlées pendant les séances d'entraînement, rendant les analyses de santé plus fiables pour l'utilisateur.",
-   "Au-delà de la précision, cette mise à jour élargit considérablement les capacités sportives de l'appareil. Le bracelet prend désormais en charge le suivi de la fréquence cardiaque pendant la natation, une fonctionnalité technique complexe pour un appareil sans écran. De plus, douze nouveaux modes d'entraînement sont ajoutés, incluant le badminton, le basketball, le rugby, le padel et le football, parmi d'autres. Google précise que cette mise à jour sera déployée dans les prochaines semaines et recommande aux utilisateurs de vérifier que leur appareil est à jour pour bénéficier de ces améliorations."
-  ],
-  "lexique": [
-   {
-    "terme": "Algorithmes de suivi",
-    "definition": "Logiciels intégrés à l'appareil qui interprètent les données brutes des capteurs (accéléromètre, cardiofréquencemètre) pour estimer des métriques comme les calories ou les pas."
-   },
-   {
-    "terme": "Suivi sans écran",
-    "definition": "Format de montre ou bracelet connecté qui ne possède pas d'affichage, s'appuyant entièrement sur une application mobile pour visualiser les données, afin de réduire le poids et la taille."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "images/dd1e641321.jpg",
-   "credit": "Illustration générée par IA (FLUX)",
-   "ia": true
-  },
-  "details": {
-   "fonctionnement": "La mise à jour ajuste les algorithmes de traitement des données capteurs pour réduire les erreurs de mesure (pas, calories) et active de nouveaux profils d'activité pour reconnaître les mouvements spécifiques de 12 sports additionnels.",
-   "applications": "Suivi de l'activité physique quotidienne, analyse de la performance sportive sur divers terrains (natation, terrains de rugby, badminton, etc.) et monitoring de la santé via des données plus précises."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 47,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-12T05:45:55.408Z",
-  "dateOriginale": "2026-12-11T10:58:47.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/fitbit-air-google-bracelet-connecte-mise-a-jour-precision-nouveaux-sports.html",
-    "titre": "Fitbit Air : Google muscle le suivi sportif et la précision de son bracelet connecté",
-    "date": "2026-12-11T10:58:47.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "92c7a67984",
-  "titre": "Cybersécurité : la France finalise la transposition de NIS 2 et DORA",
-  "titreOriginal": "Cybersécurité : accord en CMP pour transposer NIS 2, DORA et REC",
-  "chapo": "L'accord trouvé le 10 décembre 2026 en commission mixte paritaire permet d'aligner la loi française sur les normes européennes de cybersécurité.",
-  "resume": "Députés et sénateurs ont validé un texte commun pour transposer les directives NIS 2, DORA et REC. La loi renforce les obligations des dirigeants et précise les sanctions, tout en supprimant des mesures jugées excessives par rapport aux exigences européennes.",
-  "corps": [
-   "Le 10 décembre 2026, une commission mixte paritaire (CMP) réunissant députés et sénateurs a trouvé un accord sur le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité. Ce texte est crucial car il transpose en droit français trois directives européennes majeures : NIS 2 (niveau commun de cybersécurité), DORA (résilience numérique du secteur financier) et REC (résilience des entités critiques). L'Assemblée nationale avait déjà adopté le texte en novembre 2026, mais des divergences avec le Sénat nécessitaient cette phase de conciliation.",
-   "La version finale intègre plusieurs apports du Sénat, notamment la formalisation des obligations des dirigeants en matière de cybersécurité. Elle détaille également les procédures de notification des incidents cyber importants à l'Agence nationale de la sécurité des systèmes d'information (ANSSI) et définit la liste des secteurs considérés comme hautement critiques ou critiques. Une commission des sanctions, composée de trois personnalités qualifiées désignées par le Premier ministre et les présidents des assemblées, sera mise en place pour sanctionner les manquements.",
-   "Cependant, la CMP a également supprimé certains amendements adoptés par l'Assemblée nationale. Selon le Sénat, ces dispositions allaient au-delà des exigences de la directive NIS 2, constituant une « surtransposition ». L'objectif affiché est de revenir à des obligations plus proportionnées pour les entreprises. Par ailleurs, l'article 16 bis, qui visait à interdire l'introduction volontaire de dispositifs affaiblissant le chiffrement des messageries en ligne, a été définitivement retiré du texte après un large débat.",
-   "Ce texte marque une étape décisive pour la souveraineté numérique française. En alignant strictement la réglementation nationale sur les normes européennes, la France vise à harmoniser la protection de ses infrastructures critiques et de son secteur financier. La clarification des responsabilités des dirigeants et des mécanismes de sanction devrait inciter les organisations à investir davantage dans la sécurité de leurs systèmes d'information.",
-   "La prochaine étape sera l'adoption définitive de la loi par les deux assemblées, processus facilité par l'accord de la CMP. Une fois promulguée, cette loi imposera de nouvelles contraintes opérationnelles aux entités essentielles et importantes, obligeant les entreprises françaises à durcir leurs défenses contre les cybermenaces dans un cadre légal désormais stabilisé et conforme aux standards de l'Union européenne."
-  ],
-  "lexique": [
-   {
-    "terme": "NIS 2",
-    "definition": "Directive européenne visant à établir un niveau élevé commun de cybersécurité dans l'Union européenne."
-   },
-   {
-    "terme": "DORA",
-    "definition": "Règlement européen sur la résilience opérationnelle numérique du secteur financier."
-   },
-   {
-    "terme": "CMP",
-    "definition": "Commission mixte paritaire, instance parlementaire composée de députés et de sénateurs pour trouver un accord sur un texte."
-   }
-  ],
-  "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "La loi transpose les directives européennes en fixant des obligations de sécurité pour les secteurs critiques. Elle crée une commission de sanctions et précise les interactions entre les entreprises et l'ANSSI en cas d'incident.",
-   "innovation": "Non précisé",
-   "applications": "Secteurs financiers, infrastructures critiques, administration publique et entreprises essentielles en France.",
-   "limites": "Suppression de l'interdiction des dispositifs affaiblissant le chiffrement (article 16 bis) et retrait d'amendements jugés trop stricts par rapport à NIS 2."
-  },
-  "format": "complet",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 67,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-12T05:45:55.408Z",
-  "dateOriginale": "2026-12-11T11:30:28.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/cybersecurite-1371/cybersecurite-accord-en-cmp-pour-transposer-nis-2-dora-et-231078",
-    "titre": "Cybersécurité : accord en CMP pour transposer NIS 2, DORA et REC",
-    "date": "2026-12-11T11:30:28.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "ChannelNews",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObmZzdFJkWS01NEc4OHdHaTJ6N3Rqc1JJMmV6dGxjYV9mSDhMeklaQ254UlB2SlFGZTNIanhfd0o3LV9CTUx1Nl9qdnZ1NE1WdERUd3FBTTdUNDNDNkJqd1R4cUhoT2EwZHFmdVlLRk9RdnJqYUlTVWxIRGV5OXE1YkktaDM4b0pQamEwc2VlVTRQNjRtaHJVd3NjbS1sbUJxN3JadTNqejlMSTRYTE14SXpZeWQtUlU?oc=5",
-    "titre": "NIS 2, REC et DORA : un accord de CMP ouvre la voie à la transposition des directives",
-    "date": "2026-12-11T13:17:55.000Z",
-    "langue": "fr",
-    "extrait": "NIS 2, REC et DORA : un accord de CMP ouvre la voie à la transposition des directives. NIS 2, REC et DORA : un accord de CMP ouvre la voie à la transposition des directives ChannelNews",
-    "verification": true
-   },
-   {
-    "nom": "Sénat",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQVmtsNWhvTkhjMFJPRjZsOFMxdWZ4RS1NaTBNQ0IwaXI3TUkyQmg2YWU0SG1NVFc4N3pOWHlua3U0Z2U1bk9RX0RFdFBwVXBGcWxMR1BjeVlfQ1NhOFZYbFJvSzF3eDhlNTNNdWxSUXJIbzlOci1DcDR0VFlPcXdKRUZfR1lTRW1pcmZHVDhYRjRJdVF2aU81MzBxcnlPVDhCNmdvai1LZEg5OVI0MlJJclhvbnhjQTR4OENGQTFoNl8?oc=5",
-    "titre": "Résilience et cybersécurité : un accord de CMP qui ouvre la voie à la transposition des directives REC, NIS 2 et DORA",
-    "date": "2026-12-10T16:35:52.000Z",
-    "langue": "fr",
-    "extrait": "Résilience et cybersécurité : un accord de CMP qui ouvre la voie à la transposition des directives REC, NIS 2 et DORA. Résilience et cybersécurité : un accord de CMP qui ouvre la voie à la transposition des directives REC, NIS 2 et DORA Sénat",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  }
  }
 ]
