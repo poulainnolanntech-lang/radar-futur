@@ -24056,5 +24056,272 @@
    "lat": 50.111,
    "lon": 8.682
   }
+ },
+ {
+  "id": "c100b3f001",
+  "titre": "Ikea Liljebagge : le thermostat connecté démonté pour révéler ses secrets",
+  "titreOriginal": "On a démonté le thermostat connecté Ikea Liljebagge… et les choses ont dérapé",
+  "chapo": "Après un test positif du thermostat à 20 euros, l'équipe de Next a tenté de le forcer en mode Zigbee. Sans succès, ils ont ouvert l'appareil pour analyser sa carte mère et ses composants.",
+  "resume": "Le thermostat connecté Ikea Liljebagge, récemment testé en France, résiste aux manipulations logicielles visant à le basculer en Zigbee. Les journalistes ont donc démonté l'appareil pour inspecter son hardware et tenter d'accéder aux bus de communication.",
+  "corps": [
+   "Le thermostat connecté Liljebagge d'Ikea, disponible en France pour 20 euros, a d'abord fait l'objet d'un test pratique concluant, saluant sa simplicité et son autonomie sans application. Cependant, une piste laissée dans les commentaires par un utilisateur a intrigué la rédaction : la possibilité de forcer le passage en protocole Zigbee via une séquence de boutons, une méthode déjà connue pour certaines ampoules et prises de la marque. Malgré des dizaines de tentatives de combinaisons de pressions (on/off, reset, +, -), le thermostat n'a pas réagi, suggérant l'absence d'une telle fonctionnalité logicielle.",
+   "Face à cet échec, l'équipe a décidé d'ouvrir l'appareil pour vérifier la présence d'une puce compatible Zigbee. Le démontage s'est révélé facile, sans nécessité de casser le plastique. Équipés d'un fer à souder et d'un microcontrôleur Raspberry Pi Pico 2, les journalistes ont connecté l'ordinateur au thermostat afin d'écouter les données circulant sur les bus internes. Cette investigation matérielle vise à comprendre les capacités réelles de communication de l'appareil au-delà de son interface utilisateur standard.",
+   "Contrairement aux ampoules ou prises qui peuvent parfois être reconfigurées, le thermostat semble verrouillé sur son protocole natif. L'analyse hardware permet de confirmer ou d'infirmer la présence de composants Zigbee inutilisés ou masqués. Ce type de reverse engineering est courant dans la communauté domotique pour étendre la compatibilité des appareils avec des écosystèmes comme Home Assistant, bien que les résultats dépendent entièrement de l'architecture matérielle choisie par le fabricant."
+  ],
+  "lexique": [
+   {
+    "terme": "Zigbee",
+    "definition": "Protocole de communication sans fil basse consommation, souvent utilisé dans la domotique pour connecter des objets intelligents."
+   },
+   {
+    "terme": "Raspberry Pi Pico 2",
+    "definition": "Microcontrôleur compact et abordable utilisé pour des projets d'électronique et de programmation embarquée."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-hardware.webp",
+   "credit": "Photo : Next",
+   "lien": "https://next.ink/273650/on-a-demonte-le-thermostat-connecte-ikea-liljebagge-et-les-choses-ont-derape/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'appareil utilise un protocole sans fil (probablement Thread ou Matter, non précisé dans le texte) et résiste aux manipulations logicielles de basculement vers Zigbee. L'analyse se fait par accès physique aux bus de communication via un microcontrôleur externe.",
+   "applications": "Domotique, intégration dans des systèmes de gestion de la maison comme Home Assistant, contrôle du chauffage."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T08:54:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/273650/on-a-demonte-le-thermostat-connecte-ikea-liljebagge-et-les-choses-ont-derape/",
+    "titre": "On a démonté le thermostat connecté Ikea Liljebagge… et les choses ont dérapé",
+    "date": "2026-12-11T08:54:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Delft, Pays-Bas",
+   "lat": 52.012,
+   "lon": 4.357
+  },
+  "themeOK": true
+ },
+ {
+  "id": "ea1972f572",
+  "titre": "La Caisse des Dépôts obtient le premier label d'Indice de Résilience Numérique (IRN)",
+  "titreOriginal": "Résilience numérique : premier label IRN pour la Caisse des Dépôts",
+  "chapo": "Premier label IRN décerné à la Caisse des Dépôts, un pas majeur pour la continuité des services numériques en France",
+  "resume": "Le 10 décembre 2026, la Caisse des Dépôts a reçu le premier label de l’Indice de résilience numérique (IRN) délivré par l’aDRI. Six fonctions critiques ont dépassé le seuil de 60/100, confirmant la robustesse de son infrastructure face aux perturbations. Ce référentiel, ouvert sous licence Creative Commons, s’apprête à être déployé à l’échelle européenne dès 2027.",
+  "corps": [
+   "La Caisse des Dépôts a annoncé, le 10 décembre 2026, l’obtention du premier label IRN (Indice de résilience numérique) attribué par l’association à but non lucratif Digital Resilience Initiative (aDRI). L’audit, réalisé par l’un des vingt cabinets agréés, a porté sur 200 actifs numériques et a évalué six fonctions critiques selon huit piliers (stratégique, économique et juridique, données et IA, opérationnel, chaîne d’approvisionnement, technologique, sécurité, environnemental). Chaque fonction a obtenu un score strictement supérieur à 60/100, le seuil fixé par l’aDRI, ce qui a permis la labellisation.",
+   "Ce label transforme l’IRN d’un simple autodiagnostic en un outil « opposable », selon Arno Pons, président de l’aDRI. Le référentiel, publié sous licence Creative Commons, permet à toute organisation de mesurer ses dépendances numériques, de prioriser les actions correctives et de se préparer aux ruptures potentielles – qu’il s’agisse de hausses tarifaires de licences, de cyber‑attaques ou de changements législatifs extraterritoriaux.",
+   "L’initiative IRN a été lancée le 26 janvier 2026 au ministère de l’Économie et des Finances, après plus d’un an de concertation avec des acteurs publics et privés (Cigref, CESIN, EDF, RTE, Docaposte, MAIF, La Poste, SNCF). Un premier hub territorial dédié aux PME et aux collectivités a été ouvert fin 2026, et le déploiement à l’échelle européenne est prévu pour 2027, offrant ainsi un cadre commun de résilience numérique aux organisations françaises et européennes.",
+   "Cette labellisation place la Caisse des Dépôts comme pionnière dans la gestion de la continuité numérique. Elle montre que les institutions publiques peuvent adopter des standards de résilience comparables à ceux du secteur privé, renforçant la confiance des usagers et des partenaires. Le modèle IRN pourrait devenir une référence pour d’autres acteurs français, notamment les banques, les opérateurs télécoms et les fournisseurs de services cloud, qui devront eux aussi cartographier leurs dépendances pour anticiper les chocs du marché."
+  ],
+  "lexique": [
+   {
+    "terme": "Indice de résilience numérique (IRN)",
+    "definition": "Méthodologie d’évaluation normalisée qui mesure la capacité d’une organisation à maintenir ses services numériques critiques en cas de perturbation."
+   },
+   {
+    "terme": "Pilier de résilience",
+    "definition": "Catégorie d’évaluation (ex. sécurité, chaîne d’approvisionnement, données et IA) utilisée dans le référentiel IRN pour analyser les risques et les dépendances."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.1tk8fKV6U7PuYqlWHRulWQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/r%C3%A9silience-num%C3%A9rique-la-caisse-des-d%C3%A9p%C3%B4ts-d%C3%A9croche-le-premier-label-irn/ar-AA2jl2Cd",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L’IRN repose sur un référentiel ouvert évaluant huit piliers de la résilience numérique. Chaque actif (serveur, service cloud, API, etc.) est audité selon ces critères, puis un score global (sur 100) est attribué à chaque fonction critique. Un score > 60/100 valide la fonction et permet d’obtenir le label. Le processus inclut la cartographie des dépendances, l’identification des points de rupture et la définition de plans d’atténuation.",
+   "innovation": "Le caractère novateur de l’IRN réside dans sa normalisation ouverte (licence Creative Commons) et son approche holistique qui intègre à la fois les aspects technologiques, économiques, juridiques et environnementaux. Il s’agit d’un premier cadre européen capable de rendre la résilience numérique mesurable et comparable entre organisations.",
+   "applications": "Le label IRN peut être utilisé par les institutions publiques, les banques, les opérateurs télécoms et les entreprises du secteur cloud pour :\n- Cartographier leurs dépendances technologiques ;\n- Prioriser les investissements en cybersécurité et en continuité d’activité ;\n- Répondre aux exigences réglementaires européennes en matière de résilience numérique ;\n- Communiquer de façon transparente avec leurs parties prenantes sur leur capacité à faire face aux perturbations.",
+   "limites": "Le référentiel reste dépendant de la qualité des audits réalisés par les cabinets agréés. De plus, le seuil de 60/100, bien que fixé par l’aDRI, peut être perçu comme arbitraire et nécessiter des ajustements selon les secteurs. Enfin, l’adoption à grande échelle en Europe dépendra de l’engagement des autorités nationales et de la disponibilité de ressources pour réaliser les audits."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automatisation",
+  "verifieWeb": false,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-11T11:49:07.099Z",
+  "dateOriginale": "2026-12-10T11:45:57.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cybersecurite-1371/resilience-numerique-premier-label-irn-pour-la-caisse-des-231027",
+    "titre": "Résilience numérique : premier label IRN pour la Caisse des Dépôts",
+    "date": "2026-12-10T11:45:57.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/zdnet-morning-11-12-2026-la-caisse-des-depots-inaugure-le-label-indice-de-resilience-numerique-agents-ia-et-telco-a-risque-openai-accelere-la-modelisation-moleculaire-509977.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "ZDNET Morning 11/12/2026 : La Caisse des Dépôts inaugure le label Indice de Résilience Numérique, Agents IA et telco à risque, OpenAI accélère la modélisation moléculaire,...",
+    "date": "2026-12-11T08:55:32.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  }
+ },
+ {
+  "id": "623969dbaf",
+  "titre": "Infrastructures cloud : le défi du scaling automatique pour les apps IA",
+  "titreOriginal": "Build AI apps that scale up fast and scale down smart",
+  "chapo": "Face à la croissance exponentielle des applications d'IA, les développeurs doivent maîtriser l'allocation des ressources GPU pour éviter les surcoûts et les pannes.",
+  "resume": "Le succès fulgurant des applications d'IA impose une gestion dynamique des infrastructures pour absorber les pics de trafic imprévisibles. Les architectures serverless et les services cloud modernes permettent d'automatiser le scaling pour optimiser les coûts et la performance.",
+  "corps": [
+   "La popularité soudaine des outils d'intelligence artificielle, comme l'explosion de ChatGPT en 2022 ou les téléchargements récents de Meta Muse, crée des charges de travail énormes et imprévisibles. Contrairement au trafic web classique, la demande en inférence IA consomme une capacité GPU massive et difficile à anticiper. Cette volatilité pose un dilemme économique majeur : surprovisionner les serveurs entraîne des coûts inutiles, tandis que le sous-dimensionnement provoque des lenteurs ou des pannes critiques au moment où l'application gagne en notoriété.",
+   "Pour répondre à ce défi, les équipes techniques se tournent vers des architectures serverless et des services cloud avancés, tels que ceux proposés par Microsoft Azure. Ces solutions permettent un scaling automatique, passant de zéro instance à plusieurs milliers selon la charge, que ce soit via des requêtes HTTP, des événements ou des appels d'outils d'agents. L'utilisation de conteneurs gérés et de bases de données distribuées à l'échelle mondiale permet de maintenir la performance sans nécessiter la gestion manuelle de clusters Kubernetes complexes, offrant ainsi une infrastructure élastique adaptée aux besoins spécifiques de l'IA.",
+   "La mise en place de ces systèmes repose sur une surveillance constante des indicateurs de charge, comme l'utilisation du CPU, le taux de requêtes et la profondeur des files d'attente. Ces données alimentent des règles de scaling et des prévisions de charge, permettant à l'infrastructure de s'adapter en temps réel. Bien que la construction d'une telle infrastructure en interne demande une expertise pointue, les services cloud actuels fournissent les fondations nécessaires, permettant aux entreprises de facturer uniquement les ressources réellement utilisées et de se concentrer sur le développement du produit lui-même."
+  ],
+  "lexique": [
+   {
+    "terme": "Serverless",
+    "definition": "Modèle d'infrastructure cloud où le fournisseur gère automatiquement l'allocation des serveurs, facturant uniquement le temps d'exécution réel du code, sans gestion manuelle des machines."
+   },
+   {
+    "terme": "Scaling automatique",
+    "definition": "Processus par lequel une infrastructure informatique augmente ou diminue automatiquement ses ressources (CPU, mémoire, GPU) en fonction de la charge de travail en temps réel."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "images/623969dbaf.jpg",
+   "credit": "Illustration générée par IA (FLUX)",
+   "ia": true
+  },
+  "details": {
+   "fonctionnement": "L'infrastructure utilise des architectures serverless et des conteneurs gérés qui s'adaptent dynamiquement à la charge. Le scaling est déclenché par des métriques telles que le trafic HTTP, les événements ou l'utilisation des GPU, permettant de passer de zéro instance à plusieurs milliers pour absorber les pics de demande, puis de réduire la capacité pour minimiser les coûts.",
+   "applications": "Applications d'intelligence artificielle à forte croissance, services d'inférence GPU, traitement de données par lots, et exécution d'agents autonomes nécessitant une latence faible et une disponibilité élevée."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-11T11:49:07.099Z",
+  "dateOriginale": "2026-12-10T19:06:05.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4258128/build-ai-apps-that-scale-up-fast-and-scale-down-smart.html",
+    "titre": "Build AI apps that scale up fast and scale down smart",
+    "date": "2026-12-10T19:06:05.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Seattle, États-Unis",
+   "lat": 47.606,
+   "lon": -122.332
+  }
+ },
+ {
+  "id": "3426a4c1a9",
+  "titre": "BYD teste en Norvège sa recharge ultrarapide de 1 500 kW",
+  "titreOriginal": "BYD commence en Norvège le déploiement européen de son réseau de recharge ultrarapide",
+  "chapo": "Le constructeur chinois lance son réseau FLASH Charging en Europe, avec une première station sur l'autoroute norvégienne E6.",
+  "resume": "BYD a signé un accord avec l'opérateur norvégien Kople pour déployer son réseau de recharge haute puissance. La première station, capable de délivrer jusqu'à 1 500 kW, ouvrira prochainement près d'Oslo.",
+  "corps": [
+   "BYD entame le déploiement européen de son réseau de recharge ultrarapide FLASH Charging en Norvège. Le premier site pilote est en cours d'installation sur l'aire d'Innlandsporten, le long de l'autoroute E6 près de Stange. Cette initiative s'appuie sur un partenariat signé début décembre 2026 avec l'opérateur local Kople, qui exploite déjà plus de 7 500 points de charge publics. La Norvège, où les ventes de véhicules électriques atteignent environ 98 % du marché neuf, constitue un terrain idéal pour tester cette infrastructure dans un écosystème déjà très électrifié.",
+   "Les bornes du réseau FLASH Charging promettent des performances inédites, avec une puissance pouvant atteindre 1 500 kW par connecteur, bien au-delà des standards actuels de 350 ou 400 kW. BYD annonce qu'il est possible de passer de 10 à 70 % de charge en cinq minutes, ou de 10 à 97 % en neuf minutes. Ces bornes sont compatibles avec le connecteur CCS2, standard en Europe, permettant ainsi à tous les véhicules électriques de s'y brancher. Toutefois, les temps de charge records ne seront accessibles qu'aux modèles capables d'absorber cette puissance élevée."
+  ],
+  "lexique": [
+   {
+    "terme": "CCS2",
+    "definition": "Connecteur de recharge rapide standardisé en Europe, combinant la prise AC et la prise DC haute puissance."
+   },
+   {
+    "terme": "FLASH Charging",
+    "definition": "Technologie propriétaire de BYD visant à recharger les batteries électriques à une puissance très élevée, proche des temps de remplissage d'essence."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.Am9gz7Hx-6pnAoYIC2lnMg&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Autoplus via MSN",
+   "lien": "https://www.msn.com/fr-xl/actualite/other/byd-commence-en-norv%C3%A8ge-le-d%C3%A9ploiement-europ%C3%A9en-de-son-r%C3%A9seau-de-recharge-ultrarapide/ar-AA2jgxNj",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les chargeurs délivrent une puissance maximale de 1 500 kW par connecteur via le standard CCS2, permettant une recharge extrêmement rapide de la batterie du véhicule.",
+   "applications": "Recharge rapide des véhicules électriques sur autoroute, réduisant les temps d'arrêt à quelques minutes pour un trajet long."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-11T11:49:07.099Z",
+  "dateOriginale": "2026-12-10T13:30:10.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/byd-recharge-ultrarapide-norvege-kople-1480676.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "BYD commence en Norvège le déploiement européen de son réseau de recharge ultrarapide",
+    "date": "2026-12-10T13:30:10.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Oslo, Norvège",
+   "lat": 59.914,
+   "lon": 10.752
+  }
  }
 ]
