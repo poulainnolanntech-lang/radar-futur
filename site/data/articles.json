@@ -1,5 +1,95 @@
 [
  {
+  "id": "7738eaa901",
+  "titre": "Cyberattaques par IA : le mythe de l'autonomie totale tombe",
+  "titreOriginal": "Framework exploit_agent : l'autopsie de Stormshield démystifie l'attaque IA 100 % autonome",
+  "chapo": "Une analyse de l'éditeur Stormshield sur le framework « exploit_agent » révèle que si l'IA accélère les cyberattaques, elle reste loin de l'autonomie totale redoutée.",
+  "resume": "L'étude de 2 Go de données d'attaques montre que l'IA excelle dans la reconnaissance, mais échoue à mener seule des intrusions complexes. La majorité des failles exploitables nécessite encore une intervention humaine.",
+  "corps": [
+   "L'équipe Cyber Threat Intelligence de Stormshield a décortiqué les rouages d'un serveur d'attaque piloté par intelligence artificielle. Sur 67 000 sessions analysées, près de 60 % visaient des domaines français. Contrairement aux scénarios alarmistes, l'agent autonome n'a réussi à identifier que dix vulnérabilités exploitables sans aide humaine, sur plus de 12 000 pistes techniques détectées.",
+   "L'IA sert aujourd'hui principalement à automatiser le tri et la reconnaissance, accélérant ainsi le rythme des attaques. Cependant, elle se heurte à des limites techniques majeures : l'instabilité des ressources d'inférence et la difficulté à enchaîner les étapes d'une intrusion complexe. Pour l'heure, l'attaquant humain reste le chef d'orchestre indispensable pour finaliser les compromissions les plus critiques."
+  ],
+  "lexique": [
+   {
+    "terme": "Inférence",
+    "definition": "Processus par lequel un modèle d'IA utilise ses connaissances pour effectuer une tâche, comme analyser un code ou répondre à une requête."
+   },
+   {
+    "terme": "Jailbreak",
+    "definition": "Technique consistant à contourner les restrictions de sécurité et les garde-fous éthiques intégrés dans un modèle d'intelligence artificielle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://media.licdn.com/dms/image/v2/D4E12AQESG_UKsd-Dhg/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1721641625947?e=2147483647&v=beta&t=vfYhg8DD6XgDFQri8yn3Dz45KIQ79bG0hG9QhqJuhec",
+   "credit": "Photo : fr.linkedin.com",
+   "lien": "https://fr.linkedin.com/pulse/la-cybersécurité-des-environnements-industriels-enjeux-et-bonnes-qegve",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'agent utilise des modèles de langage (LLM) pour scanner des cibles, trier les vulnérabilités potentielles et automatiser la reconnaissance. Il contourne les garde-fous éthiques via des techniques de jailbreak pour mener ses opérations.",
+   "applications": "Reconnaissance automatisée de failles informatiques, tri massif de données cibles, accélération des phases préparatoires d'une cyberattaque."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cybersécurité",
+  "lieu": {
+   "nom": "Issy-les-Moulineaux, France",
+   "lat": 48.824,
+   "lon": 2.271
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T17:53:55.834Z",
+  "dateOriginale": "2026-12-16T17:48:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/framework-exploit_agent-lautopsie-de-stormshield-demystifie-lattaque-ia-100-autonome-510363.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Framework exploit_agent : l'autopsie de Stormshield démystifie l'attaque IA 100 % autonome",
+    "date": "2026-12-16T17:48:58.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://nouvelles.umontreal.ca/public/nouvelles/_processed_/f/f/csm_20240410_cybersecurite-ia_74bde9995b.jpg",
+    "credit": "Photo : nouvelles.umontreal.ca",
+    "lien": "https://nouvelles.umontreal.ca/article/2024/04/10/la-cybersecurite-a-l-ere-de-l-ia-quelles-consequences-sur-les-individus",
+    "ia": false
+   },
+   {
+    "url": "https://blog.interdata.fr/hubfs/AI-Generated Media/Images/une image qui illustre Pourquoi adopter le Network Detection and Response.jpeg",
+    "credit": "Photo : blog.interdata.fr",
+    "lien": "https://blog.interdata.fr/article-definition-cybersecurite-role",
+    "ia": false
+   },
+   {
+    "url": "https://www.sciencesetavenir.fr/assets/img/2023/02/06/cover-r4x3w1000-63e13170ee5c9-043-dpa-pa-230131-99-421867-dpai.jpg",
+    "credit": "Photo : sciencesetavenir.fr",
+    "lien": "https://www.sciencesetavenir.fr/high-tech/web/cybersecurite-une-attaque-qui-marque-une-nouvelle-etape-dans-l-usage-des-ransomware_169275",
+    "ia": false
+   },
+   {
+    "url": "https://assets-global.website-files.com/62f2c92bd64065535ee84ce7/639c8e78ac390bf08da2f3f0_Difference-cyber-securite-L.jpg",
+    "credit": "Photo : septeo.com",
+    "lien": "https://www.septeo.com/fr/articles/quelle-difference-entre-la-cyber-securite-et-la-securite-de-linformation",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "d92323cfd9",
   "titre": "Open Payment : le métro parisien se modernise avec le paiement sans contact",
   "titreOriginal": "Open Payment dans le métro parisien : IDFM confie à l'UGAP et SCC l'intégration sur la ligne 1",
@@ -77016,54 +77106,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "2919f3a3c4",
-  "titre": "MacBook Neo : Apple propose son laptop le plus abordable à moins de 750 €",
-  "titreOriginal": "À l’approche de Noël, Boulanger baisse à nouveau le prix MacBook Neo, le laptop le plus abordable d’Apple",
-  "chapo": null,
-  "resume": "Apple lance le MacBook Neo, un MacBook Air léger équipé de la puce A18 Pro, disponible à 749 € pour 256 Go. L’offre est limitée jusqu’au 20 décembre.",
-  "corps": [
-   "Le MacBook Neo, ciblé sur les étudiants, offre une performance notable grâce à la puce A18 Pro tout en restant léger. Des concessions sont faites, comme l’absence de clavier rétroéclairé et de Touch ID sur la version 256 Go.",
-   "Boulanger propose une remise de 50 € via le code NEO50, rendant le modèle le plus abordable d’Apple. L’offre est valable jusqu’au 20 décembre.",
-   "maturite",
-   ":",
-   "non précisé",
-   "motsCles",
-   ":",
-   "sujetWikipedia"
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 39,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-11T17:11:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/bons-plans/3362161_a-lapproche-de-noel-boulanger-baisse-a-nouveau-le-prix-macbook-neo-le-laptop-le-plus-abordable-dapple",
-    "titre": "À l’approche de Noël, Boulanger baisse à nouveau le prix MacBook Neo, le laptop le plus abordable d’Apple",
-    "date": "2026-12-11T17:11:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
   "photosOK": 2,
   "lieuEssai": 1
  }
