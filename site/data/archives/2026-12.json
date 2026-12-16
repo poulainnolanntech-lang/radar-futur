@@ -25726,5 +25726,379 @@
   ],
   "photosOK": 2,
   "lieuEssai": 1
+ },
+ {
+  "id": "45d749745b",
+  "titre": "AirDrop sur Android : plus de 70 smartphones compatibles, dont Galaxy et Pixel",
+  "titreOriginal": "AirDrop avec Android : la liste complète des smartphones compatibles s’agrandit",
+  "chapo": "Google étend la compatibilité de son outil Quick Share avec le protocole AirDrop d'Apple à une liste massive d'appareils Android, facilitant le partage de fichiers entre les deux écosystèmes.",
+  "resume": "La liste des smartphones Android compatibles avec AirDrop dépasse désormais les 70 modèles, couvrant douze marques majeures comme Samsung, Sony et Xiaomi. Cette avancée technique repose sur l'adaptation du protocole propriétaire d'Apple par Google, sans modification de ce dernier.",
+  "corps": [
+   "En décembre 2025, Google a mis à jour sa page officielle pour confirmer que plus de 70 appareils Android sont désormais compatibles avec le partage de fichiers via AirDrop. Cette liste, qui a presque doublé depuis juin, inclut des modèles récents et haut de gamme tels que la gamme Pixel 11, les Galaxy S26, S25 et S24 de Samsung, les Oppo Find X10, les Vivo X500, les Xiaomi 18 Pro et le Sony Xperia 1 VIII. Notons que les tablettes Galaxy Tab S10 et S11 figurent également parmi les appareils éligibles, tandis que le milieu de gamme reste largement exclu, avec seulement quelques exceptions comme le Galaxy A56 ou le OnePlus 15.",
+   "Cette interopérabilité a été rendue possible par le travail de Google sur son outil Quick Share, qui s'adapte aux exigences de sécurité du protocole AWDL (Apple Wireless Direct Link) utilisé par Apple. Contrairement à ce que l'on pourrait penser, Apple n'a pas modifié son protocole ; c'est Google qui a développé les ajustements logiciels nécessaires pour que les smartphones Android puissent communiquer directement avec les iPhone et Mac. Pour les utilisateurs d'iPhone, aucune installation n'est requise, mais il est nécessaire de régler AirDrop sur « Tout le monde pendant 10 minutes » pour rendre l'appareil visible par les Android à proximité.",
+   "L'absence de critères matériels publics de la part de Google explique cette approche au compte-gouttes, où chaque modèle doit recevoir des ajustements spécifiques. Une hypothèse circule selon laquelle une date de sortie minimale (autour de fin 2023) pourrait être le critère de sélection, ce qui expliquerait l'exclusion de modèles comme le Galaxy S23 ou le Pixel 8. Cette fonctionnalité est particulièrement utile pour les foyers mixtes, permettant un transfert rapide de photos et de documents sans passer par des réseaux Wi-Fi ou des applications tierces."
+  ],
+  "lexique": [
+   {
+    "terme": "AWDL",
+    "definition": "Apple Wireless Direct Link, un protocole Wi-Fi propriétaire d'Apple permettant à deux appareils de communiquer directement entre eux sans passer par un point d'accès."
+   },
+   {
+    "terme": "Quick Share",
+    "definition": "L'outil de partage de fichiers sans fil natif d'Android, équivalent fonctionnel d'AirDrop, qui a été modifié pour être compatible avec le protocole d'Apple."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le protocole Quick Share d'Android s'adapte au protocole AWDL d'Apple pour permettre une connexion directe entre appareils sans passer par un routeur ou un réseau Wi-Fi, en respectant les normes de sécurité imposées par Apple.",
+   "applications": "Partage de photos, vidéos et documents entre smartphones et tablettes Android et iPhone/Mac, principalement dans un contexte personnel ou familial mixte."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-12T21:06:32.030Z",
+  "dateOriginale": "2026-12-10T15:28:20.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/airdrop-android-liste.html",
+    "titre": "AirDrop avec Android : la liste complète des smartphones compatibles s’agrandit",
+    "date": "2026-12-10T15:28:20.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/android/3363021_airdrop-sur-android-plus-de-70-smartphones-sont-desormais-compatibles-voici-la-liste-a-jour",
+    "titre": "AirDrop sur Android : plus de 70 smartphones sont désormais compatibles, voici la liste à jour",
+    "date": "2026-12-12T13:54:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "31d42931ef",
+  "titre": "Windows 11 : le bug Bluetooth qui coupe vos appels sans fil",
+  "titreOriginal": "Windows 11 : la dernière mise à jour casse la connectivité Bluetooth avec les périphériques audio",
+  "chapo": "La mise à jour de sécurité de décembre 2026 introduit un défaut majeur dans la connectivité audio, empêchant de passer ou recevoir des appels via des périphériques Bluetooth.",
+  "resume": "Microsoft confirme qu'une mise à jour récente de Windows 11 désactive la fonction mains libres Bluetooth, bloquant les appels sur des applications comme Mobile connecté. Un correctif est en cours de développement, mais aucune date précise n'a été annoncée.",
+  "corps": [
+   "La mise à jour de sécurité KB5135566, déployée en décembre 2026 sur Windows 11 (versions 24H2, 25H2 et 26H2), provoque une panne du profil mains libres Bluetooth (HFP). Bien que le jumelage entre le PC et le smartphone se fasse normalement, la transmission audio des appels est interrompue. Les utilisateurs rapportent l'absence des haut-parleurs et microphones Bluetooth dans les paramètres, rendant impossible l'utilisation d'applications tierces ou de l'outil natif pour les communications vocales.",
+   "Le problème impacte particulièrement l'application Mobile connecté (Phone Link), qui affiche un message d'erreur lors de la tentative d'appel, bien que la messagerie et les notifications continuent de fonctionner. Microsoft a classé ce bug comme confirmé et travaille sur un correctif qui sera intégré à une future mise à jour de Windows. Une mise à jour spécifique de l'application Mobile connecté est également prévue pour rétablir la fonctionnalité plus rapidement, tandis qu'une solution de contournement temporaire n'est disponible que pour les administrateurs informatiques.",
+   "Pour vérifier si votre système est affecté, il suffit de consulter l'historique des mises à jour dans les paramètres Windows. Si la version KB5135566 est présente et que vos appels échouent, il faudra patienter jusqu'au déploiement du patch. Ce type de régression illustre les défis de la maintenance logicielle sur une base d'installation massive, où la correction de failles de sécurité peut parfois introduire de nouveaux dysfonctionnements matériels."
+  ],
+  "lexique": [
+   {
+    "terme": "Profil HFP (Hands-Free Profile)",
+    "definition": "Standard Bluetooth permettant la communication vocale bidirectionnelle (micro et haut-parleur) entre un téléphone et un autre appareil, comme un PC ou une voiture."
+   },
+   {
+    "terme": "KB5135566",
+    "definition": "Identifiant unique de la mise à jour de sécurité mensuelle de Windows 11 déployée en décembre 2026, qui contient le bug en question."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2486626/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le bug affecte le profil HFP (Hands-Free Profile) du Bluetooth, responsable de la transmission bidirectionnelle de l'audio (voix) entre le PC et le périphérique. La mise à jour semble désactiver ou corrompre ce profil spécifique, tandis que les profils de streaming audio (A2DP) et de connexion de base restent fonctionnels.",
+   "applications": "Toutes les applications utilisant la connectivité mains libres Bluetooth sont concernées, notamment Microsoft Phone Link, les logiciels de visioconférence et les applications de téléphonie IP installées sur le PC."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-12T21:06:32.030Z",
+  "dateOriginale": "2026-12-11T14:30:52.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/windows-11-la-derniere-mise-a-jour-casse-la-connectivite-bluetooth-avec-les-peripheriques-audio.html",
+    "titre": "Windows 11 : la dernière mise à jour casse la connectivité Bluetooth avec les périphériques audio",
+    "date": "2026-12-11T14:30:52.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
+    "titre": "La dernière mise à jour de Windows 11 bloque les appels Bluetooth sur certains PC",
+    "date": "2026-12-11T16:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/5b2beb8d2486626/1600x900/smart/windows-bluetooth.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2462524/raw.webp?fit=smartCrop&width=720&height=300&hash=5144491eafb1520ac48f908a550edad6e8b532cd",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486371/raw.webp?fit=smartCrop&width=720&height=300&hash=8f0ed33d3bede3dd9324977da4be64a36faeb60e",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2434921/raw.webp?fit=smartCrop&width=720&height=300&hash=48ae863911ff9dc53e12c75b4722727c1cfab77b",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2291727/raw.webp?fit=smartCrop&width=720&height=300&hash=7d8130b52f594dbb89961f1a34f3748dfb65a13d",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2384296/raw.webp?fit=smartCrop&width=720&height=300&hash=cb641e98bf085b7c4b30d9cecadb5a13b59e7636",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "54037ead4a",
+  "titre": "L'IA resserre l'étau sur les circuits imprimés et menace la production mondiale",
+  "titreOriginal": "AI buildout exacerbates shortage of printed circuit boards",
+  "chapo": "La demande explosive de serveurs d'intelligence artificielle crée une pénurie critique de cartes mères complexes, paralysant les chaînes d'approvisionnement de l'électronique.",
+  "resume": "Les serveurs IA nécessitent des circuits imprimés beaucoup plus complexes que les ordinateurs classiques, ce qui sature les capacités de fabrication mondiales. Cette pénurie retarde désormais la production de composants essentiels pour l'automobile, la défense et l'industrie.",
+  "corps": [
+   "Selon un rapport de la Global Electronics Association, la production de cartes à circuits imprimés (PCB) ne suit plus la demande générée par l'infrastructure de l'IA. Là où un ordinateur portable standard utilise une carte d'environ 12 couches de pistes, les serveurs d'IA en requièrent entre 40 et 60, avec des tracés microscopiques qui rendent la fabrication extrêmement difficile. Cette complexité accrue, couplée à une demande de substrats environ dix fois supérieure à celle des puces grand public, a étiré les délais d'attente à près d'un an pour certains composants.",
+   "Les conséquences se font déjà sentir dans toute l'industrie. Les dirigeants de Nvidia, AMD, Intel et Broadcom ont confirmé lors de leurs appels résultats que les pénuries de substrats et de matériaux d'emballage avancé limitent leur capacité à produire des puces. En Amérique du Nord, les commandes de PCB ont bondi de 56,1 % sur les neuf premiers mois de 2026, tandis que les livraisons n'ont augmenté que de 13,3 %. Cette rupture d'approvisionnement menace désormais des secteurs éloignés de l'IA, comme l'automobile, la médecine et la défense, qui dépendent des mêmes chaînes de fabrication."
+  ],
+  "lexique": [
+   {
+    "terme": "Substrat",
+    "definition": "La plaque de base sur laquelle est montée une puce électronique ; elle transporte l'alimentation électrique et les données entre la puce et le reste du circuit."
+   },
+   {
+    "terme": "Laminat FR-4",
+    "definition": "Un matériau isolant standard largement utilisé dans la fabrication des cartes à circuits imprimés pour sa stabilité thermique et électrique."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les cartes à circuits imprimés avancées utilisent des laminats à faible perte et des substrats organiques complexes pour gérer les hautes vitesses de données et la puissance des serveurs IA. La production de ces couches microscopiques est un goulot d'étranglement majeur, car elle nécessite des équipements spécialisés et une main-d'œuvre qualifiée, souvent concentrés en Asie.",
+   "applications": "Cette pénurie impacte la fabrication de serveurs d'intelligence artificielle, de puces semi-conductrices, ainsi que des équipements automobiles, médicaux, industriels et de défense qui intègrent des cartes mères standard ou avancées."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-12T21:06:32.030Z",
+  "dateOriginale": "2026-12-11T17:05:07.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4259931/ai-buildout-exacerbates-shortage-of-printed-circuit-boards.html",
+    "titre": "AI buildout exacerbates shortage of printed circuit boards",
+    "date": "2026-12-11T17:05:07.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "9f35fc3b7b",
+  "titre": "Voyager 1 sauvée grâce à des archives informatiques de 1981",
+  "titreOriginal": "À 26 milliards de km, la Nasa sauve Voyager 1 en ressortant de vieilles archives de 1981",
+  "chapo": "Après trois semaines de silence, la sonde la plus éloignée de la Terre a repris ses transmissions. La solution a été trouvée en consultant des notes techniques rédigées il y a plus de 40 ans.",
+  "resume": "La Nasa a réussi à rétablir la communication avec Voyager 1 en corrigeant un paramètre de son ordinateur de bord. Cette intervention a permis de reprendre la télémétrie après une panne de 24 jours.",
+  "corps": [
+   "Le 8 décembre 2026, Voyager 1 a de nouveau envoyé ses données techniques vers la Terre, mettant fin à une interruption de 24 jours. Le problème provenait du FDS, l'ordinateur de bord chargé de formater les informations avant leur transmission. Une configuration erronée des « vecteurs d'état » bloquait le flux de données, même si le signal radio porteur continuait d'émettre. L'équipe d'ingénieurs a redémarré le système et corrigé ces paramètres pour rétablir le lien.",
+   "Pour trouver la solution, les techniciens ont consulté des archives de pannes passées, notamment celles de 1981 et 2023. Ce sont les notes de 1981 qui ont décrit exactement le même dysfonctionnement des vecteurs d'état. La cause racine de ce dérèglement reste inconnue, mais le diagnostic va être long : à 25,9 milliards de kilomètres de distance, chaque échange radio prend près de 48 heures (24 heures aller, 24 heures retour). La sonde restera en mode de sécurité sans données scientifiques jusqu'à confirmation de sa bonne santé."
+  ],
+  "lexique": [
+   {
+    "terme": "Télémétrie",
+    "definition": "Ensemble des données techniques envoyées par un engin spatial (température, tension, état des systèmes) pour surveiller sa santé en temps réel."
+   },
+   {
+    "terme": "Vecteurs d'état",
+    "definition": "Paramètres de configuration interne d'un système informatique ou électronique qui définissent son comportement et la manière dont il traite les données."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.2cOW9xr1MkfVFBjrdQgoMQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Numerama via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/%C3%A0-26-milliards-de-km-la-nasa-sauve-voyager-1-en-ressortant-de-vieilles-archives-de-1981/ar-AA2jndLO",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le FDS (Flight Data System) est un ordinateur de bord qui traite et met en forme les données scientifiques et techniques de la sonde avant de les moduler sur le signal radio porteur. Un mauvais réglage de ses paramètres internes (vecteurs d'état) peut empêcher l'encodage correct de l'information, rendant le signal illisible au sol.",
+   "applications": "Cette intervention illustre la maintenance à distance des engins spatiaux lointains. Elle souligne l'importance de la documentation technique historique pour la résolution de problèmes sur des systèmes vieillissants qui ne peuvent plus être réparés physiquement."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "spatial",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-12T21:06:32.030Z",
+  "dateOriginale": "2026-12-11T17:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/sciences/2399747-a-26-milliards-de-km-la-nasa-sauve-voyager-1-en-ressortant-de-vieilles-archives-de-1981.html",
+    "titre": "À 26 milliards de km, la Nasa sauve Voyager 1 en ressortant de vieilles archives de 1981",
+    "date": "2026-12-11T17:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "23c8677f0e",
+  "titre": "Fiat Topolino Dolcevita Corallo : le quadricycle électrique à toit ouvrant qui séduit les villes",
+  "titreOriginal": "Fiat ouvre les commandes de la Topolino Dolcevita Corallo à toit découvrable",
+  "chapo": "Fiat lance la version cabriolet de sa micro‑car électrique, la Topolino Dolcevita Corallo, avec un toit en toile rétractable et un prix de 10 490 € en France.",
+  "resume": "Le constructeur italien ouvre les commandes d’une Topolino Dolcevita Corallo à toit souple découvrable, un quadricycle électrique limité à 45 km/h. Ce modèle, déjà leader du segment L6e en Europe, se veut une alternative joyeuse et compacte pour la mobilité urbaine.",
+  "corps": [
+   "Le 10 décembre 2026, Fiat a officialisé l’arrivée d’une déclinaison cabriolet de sa Topolino Dolcevita Corallo. Le petit quadricycle électrique, déjà très présent dans les rues européennes, se voit doté d’un toit en toile qui se replie en quelques gestes, transformant la micro‑car en cabriolet urbain. La vitesse maximale reste d’environ 45 km/h, conforme à la catégorie des quadricycles légers L6e, ce qui garantit une circulation fluide en centre‑ville et le long des promenades côtières.",
+   "Dans le contexte de la micromobilité en forte expansion, la Topolino s’impose comme l’un des modèles les plus vendus : plus de 15 000 unités écoulées en 2026, soit +40 % par rapport à 2025, et une part de marché de 26,7 % en Italie sur la période janvier‑novembre. Le nouveau toit découvrable, proposé en teinte Orange Corallo, renforce l’attrait « dolce vita » du véhicule, combinant design italien et praticité urbaine.",
+   "Le prix annoncé pour la version à toit ouvrant est de 10 490 € en France, selon Le Nouvel Automobiliste. Aucun détail supplémentaire n’est fourni sur les délais de livraison ou la disponibilité par région, les clients étant invités à consulter le site officiel de Fiat ou leurs concessionnaires. Cette offre vient compléter une gamme déjà récompensée (Compasso d’Oro ADI 2026, TIME Best Inventions 2026, Microcar of the Year).",
+   "Cette version cabriolet vise à élargir le public de la micromobilité en proposant une expérience à ciel ouvert, rare dans le segment des quadricycles. Elle pourrait inspirer d’autres constructeurs à intégrer des solutions de toit rétractable sur des véhicules ultra‑compacts, renforçant ainsi l’attractivité des déplacements électriques en ville."
+  ],
+  "lexique": [
+   {
+    "terme": "Quadricycle L6e",
+    "definition": "Catégorie européenne de véhicules légers à deux ou trois roues, motorisés, dont la vitesse maximale ne dépasse pas 45 km/h et le poids à vide est limité à 350 kg."
+   },
+   {
+    "terme": "Micromobilité",
+    "definition": "Ensemble des solutions de transport individuel de courte distance, souvent électriques, incluant vélos, scooters, trottinettes et petits véhicules comme les quadricycles."
+   },
+   {
+    "terme": "Toit souple rétractable",
+    "definition": "Système de couverture en tissu ou toile, motorisé ou manuel, qui se replie dans le coffre ou le cadre du véhicule pour offrir une configuration cabriolet."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.KP7BqChJoGgwMNNcz5lLbw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Autoplus via MSN",
+   "lien": "https://www.msn.com/fr-xl/actualite/other/fiat-ouvre-les-commandes-de-la-topolino-dolcevita-corallo-%C3%A0-toit-d%C3%A9couvrable/ar-AA2jneTr",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le toit souple se déploie ou se replie grâce à un mécanisme motorisé à commande électrique, actionnable depuis le tableau de bord. Le système utilise des rails en aluminium et un tissu imperméable, garantissant une étanchéité suffisante tout en conservant le poids léger du véhicule.",
+   "innovation": "Intégration d’un toit ouvrant motorisé sur un quadricycle L6e, combinant légèreté, compacité et expérience cabriolet, une première dans le segment des micro‑cars électriques.",
+   "applications": "Déplacements urbains courts, tourisme côtier, services de livraison légers en centre‑ville, et usage privé pour les citadins recherchant une mobilité ludique et zéro émission.",
+   "limites": "Vitesse limitée à 45 km/h, autonomie restreinte typique des quadricycles (non précisé), et dépendance à un réseau de recharge adapté aux petites batteries. Le toit ouvrant ajoute un poids marginal qui peut légèrement réduire l’autonomie."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": true,
+  "score": 65,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-12T21:06:32.030Z",
+  "dateOriginale": "2026-12-11T20:00:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/fiat-topolino-dolcevita-corallo-toit-decouvrable-1480926.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Fiat ouvre les commandes de la Topolino Dolcevita Corallo à toit découvrable",
+    "date": "2026-12-11T20:00:55.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Le Nouvel Automobiliste",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSDBBUDBJa3dXcU5fakRjMXFGeVlWNHZPM01kOUdKVnlRQjdtWjJvMXJWYmc3T01FYlVpbnFEX2JVUE1rQTdQb0pQV2RkNzItOXJBUTJ3ampjSW4xWGJhUmxBQnRHN1UtdFBJcm80aHhmSE1WWTMyUUtHVlBYUkc0VnZXTW1GOFUwNUczZEhEalBOMmlRcTJEdTNrazJVTHB6QjVaUi1n?oc=5",
+    "titre": "Fiat Topolino : 10 490 € pour le toit découvrable Orange Corallo",
+    "date": "2026-12-11T14:18:39.000Z",
+    "langue": "fr",
+    "extrait": "Fiat Topolino : 10 490 € pour le toit découvrable Orange Corallo. Fiat Topolino : 10 490 € pour le toit découvrable Orange Corallo Le Nouvel Automobiliste",
+    "verification": true
+   },
+   {
+    "nom": "w3sh.com",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8xS0tFQjBaLUhJbnl0NjBiLWoyT0d5YTI1LXpVeHhRUzhnRXc0cnlILXRzY2NzeTJrYmYzZUlhSGRicW1CMzhoYVZsS2FWakFYbndtWTdUQ3RFTkZjdks5V0xBc1p1N1psQW4yS1UxRzMwUUU?oc=5",
+    "titre": "Fiat Topolino : le toit s’ouvre, et la France en redemande",
+    "date": "2026-12-11T09:37:13.000Z",
+    "langue": "fr",
+    "extrait": "Fiat Topolino : le toit s’ouvre, et la France en redemande. Fiat Topolino : le toit s’ouvre, et la France en redemande w3sh.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.g0MfziWE5btoE8X6NB95Ig&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : w3sh",
+    "lien": "https://w3sh.com/2026/12/fiat-topolino-corallo-toit-ouvrant-prix/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
  }
 ]

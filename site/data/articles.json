@@ -1,5 +1,437 @@
 [
  {
+  "id": "d0be5e30d4",
+  "titre": "L'ingénierie du harnais : la clé pour dompter les agents de code IA",
+  "titreOriginal": "What is a coding harness, exactly?",
+  "chapo": "Au-delà des modèles, c'est l'infrastructure logicielle qui entoure l'IA qui détermine sa productivité réelle.",
+  "resume": "Le concept de « coding harness » ou harnais de codage émerge comme une discipline essentielle pour structurer l'utilisation des agents IA. Il s'agit de l'ensemble des outils, règles et infrastructures qui permettent à un modèle de langage d'interagir avec le code et les systèmes externes. Cette approche transforme les modèles passifs en développeurs autonomes et productifs.",
+  "corps": [
+   "La communauté des développeurs fait face à un paradoxe : les modèles d'IA sont devenus extrêmement capables, mais ils restent des boîtes noires isolées. Sans mémoire, sans capacité d'interaction native avec les systèmes d'exploitation ou les bases de code, ils nécessitent une enveloppe technique pour devenir utiles. C'est ici qu'intervient le « harnais » (harness), terme popularisé par des experts comme Ryan Lopopolo d'OpenAI et Birgitta Böckeler de Thoughtworks.",
+   "Le harnais se définit par soustraction : c'est tout ce qui n'est pas le modèle lui-même. Il comprend l'application qui héberge l'agent (comme Claude Code ou Kepler), mais aussi les outils concrets que l'IA peut manipuler : interfaces en ligne de commande, serveurs MCP (Model Context Protocol), linters et systèmes de contrôle de version. Ces éléments fournissent à l'IA les « mains » nécessaires pour modifier un codebase réel, au lieu de simplement générer du texte.",
+   "On distingue deux niveaux dans cette architecture. Le « builder harness » est l'infrastructure fixe fournie par l'application, qui gère la mémoire, le contexte et la communication avec les outils. Le « user harness » est la couche personnalisée définie par le développeur : un ensemble de règles, de compétences et de directives (souvent stockées dans des fichiers de configuration) qui guide le comportement de l'agent pour chaque tâche. C'est l'équivalent d'un brief de prise de poste, mais qui se renouvelle à chaque interaction.",
+   "Cette distinction est cruciale pour les équipes qui cherchent à standardiser leur développement. En codifiant le harnais utilisateur, une organisation peut garantir que tous ses agents IA suivent les mêmes conventions de code et les mêmes processus de sécurité, créant ainsi une expérience cohérente. Le harnais devient ainsi le pont entre la puissance brute du modèle et la rigueur requise par l'ingénierie logicielle professionnelle.",
+   "Nous sommes dans les débuts de cette discipline, comparable aux premiers jours des frameworks JavaScript où chaque développeur créait sa propre bibliothèque. L'enjeu actuel est de trouver les meilleures pratiques pour « harnacher » ces agents. L'objectif n'est plus seulement de payer pour des tokens, mais de construire des environnements techniques qui permettent à ces développeurs virtuels de travailler de manière fiable, autonome et intégrée dans le flux de travail existant."
+  ],
+  "lexique": [
+   {
+    "terme": "Coding Harness",
+    "definition": "L'ensemble des composants logiciels (outils, règles, infrastructure) qui entourent un modèle d'IA pour lui permettre d'interagir avec son environnement et d'exécuter des tâches de développement."
+   },
+   {
+    "terme": "MCP (Model Context Protocol)",
+    "definition": "Un protocole standardisé qui permet aux modèles d'IA de communiquer avec des outils et des sources de données externes, facilitant l'intégration de l'IA dans les systèmes existants."
+   },
+   {
+    "terme": "Builder Harness",
+    "definition": "La structure technique fixe fournie par l'application hôte, responsable de la gestion du contexte, de la mémoire et de l'exécution des outils par le modèle."
+   },
+   {
+    "terme": "User Harness",
+    "definition": "La configuration personnalisée définie par le développeur, incluant les règles de conduite, les compétences spécifiques et les directives appliquées à chaque session de travail."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le harnais agit comme une couche d'intermédiation. Le builder harness fournit l'architecture technique (gestion du contexte, appel des API, exécution des commandes). Le user harness injecte les règles métier et les compétences spécifiques. Ensemble, ils permettent au modèle de lire le code, d'exécuter des tests et de modifier les fichiers via des outils externes comme les serveurs MCP.",
+   "innovation": "L'innovation réside dans la formalisation de l'infrastructure autour de l'IA. Ce n'est plus le modèle seul qui est le produit, mais le système complet (modèle + harnais) qui définit la capacité d'agentique. Cela permet de passer de la génération de texte à l'exécution de tâches logicielles complexes.",
+   "applications": "Développement logiciel automatisé, maintenance de codebases legacy, génération de tests unitaires, intégration continue, et automatisation des tâches de DevOps via des agents autonomes.",
+   "limites": "La complexité de configuration du harnais peut être élevée. La dépendance aux outils externes (MCP, CLI) introduit des points de défaillance potentiels. De plus, la qualité de l'agent dépend fortement de la précision des règles définies dans le user harness."
+  },
+  "format": "complet",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-16T09:03:23.419Z",
+  "dateOriginale": "2026-12-16T09:02:22.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4261260/what-is-a-coding-harness-exactly.html",
+    "titre": "What is a coding harness, exactly?",
+    "date": "2026-12-16T09:02:22.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "f9232d16ec",
+  "titre": "Faille iOS divulguée : un chercheur épingle Apple",
+  "titreOriginal": "Frustré, un chercheur publie les détails d’une faille iOS qu’Apple n’a pas corrigée",
+  "chapo": "Agacé par la lenteur d'Apple à corriger une vulnérabilité critique, un chercheur a publié en ligne les détails techniques d'une évasion de bac à sable affectant de nombreuses versions d'iOS.",
+  "resume": "Un chercheur en cybersécurité a rendu public le code d'une faille iOS permettant de contourner le cloisonnement des applications. Il critique ouvertement le manque de réactivité d'Apple suite à son signalement.",
+  "corps": [
+   "Un chercheur a publié sur GitHub les détails d'une faille de sécurité baptisée hotd0g, accompagnée d'un code de démonstration. Cette vulnérabilité, laissée sans correctif par Apple, touche les versions d'iOS comprises entre la 15 et la version candidate d'iOS 27.3. Concrètement, elle permet à une application standard de s'affranchir de son bac à sable pour lire et écrire des données appartenant à d'autres applications.",
+   "La chaîne d'exploitation combine deux défauts : une absence de vérification de permission dans le service XPC des Raccourcis et une traversée de répertoire dans PhotosFileProvider. Si l'attaque ne permet pas d'atteindre le Trousseau ou les données de santé, et nécessite qu'un programme malveillant soit déjà installé sur le terminal, elle expose néanmoins plusieurs dossiers à des accès non autorisés."
+  ],
+  "lexique": [
+   {
+    "terme": "Bac à sable",
+    "definition": "Mécanisme de sécurité informatique qui isole les applications les unes des autres pour restreindre leurs accès au système."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.mos.cms.futurecdn.net/9quEYag5LeYZCCWATHmCCd.jpg",
+   "credit": "Photo : tomsguide.com",
+   "lien": "https://www.tomsguide.com/phones/iphones/new-ios-18-2-features",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'exploitation enchaîne un défaut de contrôle de permission dans le service siriactionsd et une faille de traversée de répertoire dans PhotosFileProvider, permettant à une application de s'extraire de son cloisonnement initial.",
+   "applications": "Cette faille permet à une application malveillante déjà présente sur l'appareil d'accéder aux données d'autres applications."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "iOS",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.335,
+   "lon": -122.009
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T09:03:23.419Z",
+  "dateOriginale": "2026-12-16T09:00:33.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274201/frustre-un-chercheur-publie-les-details-dune-faille-ios-quapple-na-pas-corrigee/",
+    "titre": "Frustré, un chercheur publie les détails d’une faille iOS qu’Apple n’a pas corrigée",
+    "date": "2026-12-16T09:00:33.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://developer.apple.com/news/images/og/ios-17-og.jpg",
+    "credit": "Photo : storage.googleapis.com",
+    "lien": "https://storage.googleapis.com/dejsdxllxjubee/apple-ios-definition.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.apple.com/newsroom/images/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/article/Apple-WWDC24-iOS-18-Home-Screen-dark-effect-240610_inline.jpg.large_2x.jpg",
+    "credit": "Photo : apple.com",
+    "lien": "https://www.apple.com/th/newsroom/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.shopify.com/s/files/1/0694/0242/7619/files/ios-26-vs-ios-18-2.jpg?v=1758158791",
+    "credit": "Photo : esrtech.com",
+    "lien": "https://www.esrtech.com/fr-eu/blogs/tech-gadgets/ios-26-vs-ios-18-which-one-is-better",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/f9vjvSRZEnvv9rR3q9vCXg.jpg",
+    "credit": "Photo : techradar.com",
+    "lien": "https://www.techradar.com/phones/ios/ios-17-is-launching-today-here-are-the-7-features-im-most-looking-forward-to",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "d78b0d81c2",
+  "titre": "LG intègre une quatrième couleur à ses écrans RGB MiniLED",
+  "titreOriginal": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB",
+  "chapo": "LG dévoile un téléviseur LCD de 116 pouces doté d'un rétroéclairage à quatre couleurs, intégrant des diodes cyan pour enrichir la palette chromatique.",
+  "resume": "Le fabricant coréen LG a présenté un téléviseur de 116 pouces équipé d'un rétroéclairage RGB enrichi de diodes cyan. Cette technologie vise à améliorer la précision des nuances intermédiaires et la densité lumineuse de l'écran.",
+  "corps": [
+   "À l'approche du CES 2027, LG fait évoluer sa technologie d'affichage avec le modèle MRGB99, un téléviseur LCD de 116 pouces baptisé Quad Color Micro RGB AI. Contrairement aux systèmes traditionnels se contentant du rouge, du vert et du bleu, ce rétroéclairage intègre des diodes cyan pour affiner la restitution des couleurs entre le bleu et le vert.",
+   "Pour optimiser ce dispositif, le constructeur a réduit de 33 % la taille de ses diodes par rapport à l'année précédente et introduit un nouveau système de filtrage, le Quad Color Enhancer. L'appareil est également piloté par le processeur Alpha 11 AI Processor 27 et intègre une fréquence de 180 Hz destinée aux joueurs, bien qu'aucun tarif n'ait encore été communiqué."
+  ],
+  "lexique": [
+   {
+    "terme": "Rétroéclairage RGB MiniLED",
+    "definition": "Système d'éclairage par mini-diodes de couleurs primaires (rouge, vert, bleu) placé derrière une dalle LCD pour illuminer l'image."
+   },
+   {
+    "terme": "BT.2020",
+    "definition": "Norme internationale définissant un espace colorimétrique étendu pour la télévision ultra haute définition."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487538/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système utilise des diodes rouges, vertes, bleues et cyan pilotées individuellement pour le rétroéclairage d'une dalle LCD, associé à un filtrage colorimétrique spécifique afin de réduire les interférences entre les zones de l'image.",
+   "applications": "Affichage vidéo haute fidélité pour les téléviseurs grand public et usage vidéoludique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "LG Corp",
+  "lieu": {
+   "nom": "Séoul, Corée du Sud",
+   "lat": 37.566,
+   "lon": 126.978
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-16T09:03:23.419Z",
+  "dateOriginale": "2026-12-16T08:55:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "titre": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB",
+    "date": "2026-12-16T08:55:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZS1Eei12WEJKXzNsUkNRczlDLUtHY3JMa0Y0Z0tsUmpLcEtwTTVxeFZBek1TRzNvejJRaGdQOW80R05lZ3B4dlEzUS0zRGFOYnF3QnVlelRGQXQzMng5bkhZVFNIand3TG9VOVVWXzM2MGxTY2x4Sm1HWC0zVERsSkRhd3g5NjBnZ3Q3dnZpakdqaV9mVnZkTG8yQ1dyMWtzWWJMeVFGQ09VU2JMUlpodDVLYUhzTG9RQk9IeVUxcDdicUtVSmxhWXpXVQ?oc=5",
+    "titre": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB",
+    "date": "2026-12-16T08:55:00.000Z",
+    "langue": "fr",
+    "extrait": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB. Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Yeouido_Park_%28%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90%29_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg/1280px-Yeouido_Park_%28%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90%29_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Seoul Metropolitan Government — CC BY 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Yeouido_Park_(%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90)_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/87bd507c2487538/1600x900/smart/lg-mrgb99.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2479786/raw.webp?fit=smartCrop&width=720&height=300&hash=b7d44273cddfe2dd159830e68fc1794042c9edd6",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487004/raw.webp?fit=smartCrop&width=720&height=300&hash=ca417439d37b78b5247a1f051a4999ae945e6b27",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2481697/raw.webp?fit=smartCrop&width=720&height=300&hash=062b5a7e35104ab0b9ed915d03863256d3dec4f4",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "a60cea8422",
+  "titre": "Tesla obtient une dérogation européenne pour sa conduite autonome",
+  "titreOriginal": "Tesla seul autorisé à lâcher le volant hors autoroute en Europe : où en sont BMW, Mercedes et Ford ?",
+  "chapo": "Les États membres de l'Union européenne ont validé le déploiement du système de conduite automatisée de Tesla, lui accordant une avance notable sur ses concurrents.",
+  "resume": "Tesla a reçu une autorisation exceptionnelle de l'Union européenne pour commercialiser son système Tesla Assisted Driving. Contrairement à ses concurrents limités aux autoroutes, cette technologie permet une conduite automatisée en ville et sur route.",
+  "corps": [
+   "Une majorité qualifiée d'États membres a voté le 15 décembre pour étendre l'utilisation de Tesla Assisted Driving, anciennement connu sous le nom de FSD Supervised, à l'ensemble de l'Union européenne. Cette décision s'appuie sur une dérogation accordée via l'autorité néerlandaise, le RDW, qui permet à Tesla de commercialiser son logiciel en attendant qu'une nouvelle réglementation européenne ne s'applique à l'ensemble des constructeurs automobiles.",
+   "Alors que des marques comme BMW, Mercedes ou Ford proposent des systèmes de conduite mains libres strictement limités aux autoroutes ou à des portions de route pré-cartographiées, la technologie de Tesla gère également la circulation en milieu urbain, incluant les carrefours, les ronds-points et les feux tricolores. Seules les véhicules de la marque équipés du calculateur AI4 sont concernés par ce déploiement immédiat dès sa publication officielle."
+  ],
+  "lexique": [
+   {
+    "terme": "Tesla Assisted Driving",
+    "definition": "Nouveau nom du système de conduite entièrement autonome supervisé de Tesla, permettant des trajets automatisés en ville et sur route."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bevolt.com/media/2026/12/pv6jceddbtza2f2n.jpg",
+   "credit": "Photo : Automobile Propre",
+   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système Tesla Assisted Driving gère la conduite en ville, sur route et sur autoroute en analysant l'environnement pour franchir les carrefours, les ronds-points, les feux rouges et effectuer des changements de voie de manière autonome.",
+   "applications": "Conduite automatisée des véhicules particuliers sur tous types de réseaux routiers, urbains comme autoroutiers, sans nécessiter de cartographie haute définition préalable."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Tesla Full Self-Driving",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T09:03:23.419Z",
+  "dateOriginale": "2026-12-16T09:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
+    "titre": "Tesla seul autorisé à lâcher le volant hors autoroute en Europe : où en sont BMW, Mercedes et Ford ?",
+    "date": "2026-12-16T09:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fegdaufc5pjwfbwtj.jpg&w=1200&h=675&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F1920_p90623284_highres_automated-driving-wi.jpg&w=1548&h=1097&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fbevolt-infographie-rb-1.jpg&w=1200&h=675&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F1920-11.jpg&w=1548&h=1032&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F1920-12.jpg&w=1548&h=1032&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fbevolt-infographie-mb-1.jpg&w=1200&h=675&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "990236891f",
+  "titre": "Windows 11 dit adieu au BIOS hérité dès 2027",
+  "titreOriginal": "Windows 11 va définitivement tirer un trait sur le BIOS hérité",
+  "chapo": "Microsoft s'apprête à tourner définitivement la page du BIOS hérité pour renforcer la sécurité de son système d'exploitation.",
+  "resume": "Microsoft va supprimer les composants permettant à Windows 11 de démarrer en mode BIOS hérité à partir de janvier 2027. Cette décision vise à imposer l'utilisation exclusive de l'UEFI pour garantir de meilleurs niveaux de sécurité au démarrage.",
+  "corps": [
+   "Depuis le lancement de Windows 11 en octobre 2021, Microsoft exigeait déjà officiellement un firmware UEFI compatible avec le démarrage sécurisé, tout en conservant les composants nécessaires au mode BIOS hérité pour les machines contournant ces exigences. Un bulletin publié par l'entreprise annonce désormais la fin de cette compatibilité pour les futures versions de Windows 11 et de Windows Server.",
+   "À compter de janvier 2027, les ordinateurs et les machines virtuelles démarrant en mode BIOS hérité ne pourront plus installer ni mettre à niveau ces systèmes. Microsoft justifie ce choix par la nécessité de s'appuyer sur l'UEFI, indispensable pour faire fonctionner des protections modernes comme Secure Boot et Measured Boot."
+  ],
+  "lexique": [
+   {
+    "terme": "UEFI",
+    "definition": "Interface micrologicielle standard remplaçant le BIOS traditionnel pour le démarrage des ordinateurs."
+   },
+   {
+    "terme": "Secure Boot",
+    "definition": "Fonctionnalité de sécurité de l'UEFI qui empêche le chargement de logiciels non signés lors du démarrage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2452894/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644707-windows-11-va-definitivement-tirer-un-trait-sur-le-bios-herite.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'UEFI remplace l'ancien BIOS pour initialiser le matériel informatique avant le lancement du système d'exploitation, permettant d'activer des fonctions de sécurité avancées comme le démarrage sécurisé.",
+   "applications": "Sécurisation de la chaîne de démarrage des ordinateurs personnels et professionnels sous Windows."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "UEFI",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T09:03:23.419Z",
+  "dateOriginale": "2026-12-16T08:56:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644707-windows-11-va-definitivement-tirer-un-trait-sur-le-bios-herite.html",
+    "titre": "Windows 11 va définitivement tirer un trait sur le BIOS hérité",
+    "date": "2026-12-16T08:56:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/45f95bff2452894/2500x1407/smart/windows-11.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644707-windows-11-va-definitivement-tirer-un-trait-sur-le-bios-herite.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "834099097e",
   "titre": "Enquête OCDE : l'usage quotidien de l'IA au travail reste marginal",
   "titreOriginal": "L’IA au travail, plus on l’utilise, moins on s’en inquiète ?",
@@ -2058,25 +2490,24 @@
  },
  {
   "id": "5f694e615f",
-  "titre": "iOS 27.4 bêta : recherche visuelle dans Safari et nouvelles voix pour Siri",
+  "titre": "iOS 27.4 bêta : Safari intègre la recherche visuelle et l'IA",
   "titreOriginal": "iOS 27.4 débarque déjà en bêta : recherche visuelle dans Safari, voix Siri plus expressives et IA dans Apple Music",
-  "chapo": "Apple déploie la première bêta d'iOS 27.4 pour les développeurs, intégrant notamment la recherche visuelle dans Safari et des extensions pour Siri AI.",
-  "resume": "La première bêta d'iOS 27.4 introduit une icône d'appareil photo dans la barre d'adresse de Safari pour envoyer des images directement à Google. Siri AI s'enrichit de nouvelles voix expressives, bien que ces fonctions matérielles restent limitées aux modèles les plus puissants et inaccessibles pour l'instant dans l'Union européenne.",
+  "chapo": "Apple déploie la première bêta d'iOS 27.4 pour les développeurs, introduisant des nouveautés pour Safari, Siri AI et des fonctions conversationnelles.",
+  "resume": "La première bêta d'iOS 27.4 apporte une intégration native de la recherche visuelle dans la barre d'adresse de Safari, reliée à Google. Elle enrichit également les options vocales de Siri AI pour certains marchés anglophones et prépare l'arrivée de requêtes en langage naturel pour Apple Music et l'App Store. Ces fonctions restent toutefois soumises à de strictes conditions matérielles et ne sont pas encore disponibles dans l'Union européenne.",
   "corps": [
-   "Le calendrier d'Apple s'accélère avec la mise en ligne de la première bêta d'iOS 27.4 pour les développeurs, à peine vingt-quatre heures après le déploiement public d'iOS 27.3. Cette nouvelle mouture apporte des évolutions notables au sein du système d'exploitation mobile, en ciblant particulièrement le navigateur Safari et l'assistant vocal Siri AI.",
-   "La principale nouveauté de Safari réside dans l'intégration native d'une icône d'appareil photo et d'un bouton d'ajout directement dans la barre d'adresse. Cette fonction permet de joindre une image ou un fichier à une requête textuelle ou visuelle, les données étant transmises directement aux serveurs de Google pour alimenter le moteur de recherche.",
-   "Du côté de Siri AI, l'assistant gère désormais de nouvelles voix expressives en anglais australien, irlandais et sud-africain. Toutefois, ces améliorations vocales reposent sur le modèle d'intelligence artificielle local AFM Core Advanced, qui nécessite 12 Go de mémoire vive. Cette exigence technique réserve la nouveauté aux smartphones haut de gamme les plus récents de la marque.",
-   "Par ailleurs, des lignes de code suggèrent l'arrivée future de fonctions baptisées « Ask Music » et « Ask the App Store », conçues pour utiliser le langage naturel plutôt que de simples mots-clés. Ces évolutions préfigurent un assistant plus agentique, capable d'interagir directement avec les applications.",
-   "Malgré ces annonces, le bilan de cette bêta reste restreint pour les utilisateurs européens. Siri AI demeure bloqué au sein de l'Union européenne en raison des exigences réglementaires du DMA, et Apple n'a pas communiqué de calendrier précis pour son déploiement sur le territoire."
+   "Quelques jours après le déploiement d'iOS 27.3, Apple accélère son calendrier en proposant la première bêta d'iOS 27.4 aux développeurs. Cette nouvelle mouture intègre plusieurs évolutions notables au sein du système d'exploitation mobile, à commencer par le navigateur Safari. Une icône d'appareil photo et un bouton d'ajout de fichiers font leur apparition directe dans la barre d'adresse, permettant d'envoyer des images ou des documents à une requête Google.",
+   "Du côté de l'assistant intelligent, Siri AI s'enrichit de nouvelles voix expressives pour les accents anglophones australien, irlandais et sud-africain. Ces réglages s'appuient sur le modèle AFM Core Advanced, un moteur d'intelligence artificielle exécuté localement qui nécessite une configuration matérielle importante avec 12 Go de mémoire vive. Par conséquent, cette fonction est strictement réservée aux modèles récents de la gamme Pro et à l'iPhone Air, excluant les versions standard.",
+   "Parallèlement, l'analyse du code de cette bêta par des sites spécialisés révèle la préparation de fonctions baptisées « Ask Music » et « Ask the App Store ». Celles-ci visent à remplacer les mots-clés traditionnels par de véritables questions en langage naturel, qu'il s'agisse de composer des playlists sur mesure ou de comparer directement plusieurs applications sans ouvrir leurs fiches détaillées.",
+   "Pour les utilisateurs résidant dans l'Union européenne, ces annonces ont un impact limité. Siri AI demeure indisponible en Europe en raison des contraintes réglementaires du DMA, privant les utilisateurs français des nouveautés vocales. De même, Apple n'a pas encore précisé le calendrier de déploiement global ni la liste définitive des pays compatibles avec l'ensemble de ces outils de recherche avancée."
   ],
   "lexique": [
    {
-    "terme": "Recherche visuelle",
-    "definition": "Fonctionnalité permettant d'utiliser une image comme point de départ pour interroger un moteur de recherche."
+    "terme": "Bêta",
+    "definition": "Version d'un logiciel mise à disposition en phase de test avant sa sortie officielle pour le grand public."
    },
    {
-    "terme": "Modèle d'intelligence artificielle local",
-    "definition": "Système d'IA exécuté directement sur le processeur de l'appareil plutôt que sur des serveurs distants."
+    "terme": "Modèle local",
+    "definition": "Modèle d'intelligence artificielle exécuté directement sur les composants de l'appareil de l'utilisateur plutôt que sur des serveurs distants."
    }
   ],
   "videos": [],
@@ -2087,10 +2518,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "La recherche visuelle dans Safari permet d'associer une image ou un fichier à une requête dans la barre d'adresse. Pour Siri AI, les voix expressives s'appuient sur un traitement local nécessitant une importante capacité de mémoire vive.",
-   "innovation": "L'intégration native de la recherche visuelle au cœur de la barre d'adresse de Safari et l'évolution de Siri vers des capacités agentiques en langage naturel.",
-   "applications": "Recherche d'informations à partir d'une image directement dans le navigateur et interactions vocales enrichies avec l'assistant.",
-   "limites": "Les nouvelles fonctions vocales nécessitent un matériel récent disposant de 12 Go de mémoire vive et l'ensemble de Siri AI reste indisponible dans l'Union européenne."
+   "fonctionnement": "La recherche visuelle dans Safari permet de joindre une photo ou un fichier directement depuis la barre d'adresse pour l'envoyer au moteur de recherche de Google. Les fonctions conversationnelles utilisent le traitement du langage naturel pour interagir avec les applications.",
+   "innovation": "L'intégration native d'une recherche visuelle dans la barre d'adresse d'un navigateur mobile et l'automatisation de requêtes conversationnelles pour les services de musique et de téléchargement.",
+   "applications": "Rechercher des informations à partir d'une image, générer des listes de lecture musicales personnalisées ou comparer des applications mobiles par le biais de questions.",
+   "limites": "Nécessite des composants matériels puissants dotés de 12 Go de mémoire vive, et les fonctions d'intelligence artificielle avancées restent inaccessibles dans l'Union européenne."
   },
   "format": "complet",
   "sujetWikipedia": "iOS",
@@ -2103,15 +2534,15 @@
   "maturite": "experimentation",
   "redaction": "ia",
   "langueOrigine": "fr",
-  "rubrique": "electronique",
+  "rubrique": "informatique",
   "verifieWeb": true,
   "score": 63,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 3,
   "date": "2026-12-16T07:10:07.613Z",
   "dateOriginale": "2026-12-16T06:56:53.000Z",
-  "majLe": null,
+  "majLe": "2026-12-16T09:03:23.419Z",
   "sources": [
    {
     "nom": "Frandroid",
@@ -2128,9 +2559,16 @@
     "langue": "fr",
     "extrait": "iOS 27.4 bêta : les nouveautés de Safari et Siri sur iPhone. iOS 27.4 bêta : les nouveautés de Safari et Siri sur iPhone KarloBag.eu",
     "verification": true
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644680-dans-la-beta-1-d-ios-27-4-apple-fait-discuter-la-recherche-d-apple-music-et-de-l-app-store-calquee-sur-siri-ai.html",
+    "titre": "Dans la bêta 1 d'iOS 27.4, Apple fait discuter la recherche d'Apple Music et de l'App Store, calquée sur Siri AI",
+    "date": "2026-12-16T09:00:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2,
+  "sourcesRedigees": 3,
   "themeOK": true,
   "galerie": [
    {
@@ -3230,22 +3668,24 @@
  },
  {
   "id": "4d13ce3433",
-  "titre": "Cdiscount : des données clients captées en temps réel lors d'une cyberattaque",
+  "titre": "Cyberattaque chez Cdiscount : des mots de passe interceptés",
   "titreOriginal": "Des mots de passe saisis sur Cdiscount ont pu être captés lors d'une cyberattaque",
-  "chapo": "L'enseigne de commerce électronique a alerté ses utilisateurs : des informations personnelles et des mots de passe ont été interceptés par un tiers lors de leur saisie sur le site.",
-  "resume": "Cdiscount a subi une attaque de type « web skimming » permettant de voler les identifiants de certains clients. L'entreprise a réinitialisé les mots de passe concernés et a informé la CNIL.",
+  "chapo": "Une cyberattaque a visé le site de e-commerce Cdiscount, exposant les mots de passe et données personnelles de clients.",
+  "resume": "Cdiscount a prévenu certains de ses clients qu'une cyberattaque avait permis à un tiers de capter les informations saisies sur son site. Bien que le système d'information de l'entreprise n'ait pas subit d'intrusion directe, des mots de passe, noms, prénoms et adresses ont pu être récupérés. L'enseigne a immédiatement réinitialisé les accès concernés et prévenu la CNIL.",
   "corps": [
-   "Contrairement aux fuites de données classiques où une base de données est copiée, l'attaque subie par Cdiscount a consisté à capter les informations au moment même où les utilisateurs les renseignaient sur le site. Le nom, le prénom, la date de naissance, l'adresse postale ainsi que le couple e-mail et mot de passe ont pu être récupérés. L'entreprise précise toutefois que les données bancaires n'ont pas été touchées et qu'aucune intrusion n'a eu lieu dans son système d'information central.",
-   "L'hypothèse technique privilégiée est celle du web skimming, où un script malveillant est injecté sur la page pour copier les saisies de l'utilisateur. Cet incident pourrait être lié à une panne du site survenue le 30 novembre dernier, lors du Cyber Monday, bien qu'aucun lien formel n'ait été établi. Cdiscount recommande désormais aux clients de changer leurs mots de passe sur l'ensemble de leurs services en ligne pour éviter des attaques par scripts automatisés et d'activer la double authentification."
+   "Cdiscount a récemment adressé un e-mail à une partie de sa clientèle pour l'informer d'un incident de sécurité. Selon les services de cybersécurité de l'entreprise, un acte de malveillance externe a ciblé le site web, permettant à un tiers non identifié de intercepter des données au moment même où les utilisateurs les renseignaient.",
+   "L'entreprise bordelaise précise toutefois qu'il n'y a pas eu d'intrusion dans son système d'information central, écartant ainsi le scénario d'une copie directe depuis ses bases de données internes. Les éléments potentiellement compromis incluent les identifiants de connexion, c'est-à-dire l'adresse e-mail et le mot de passe, mais également l'état civil et les adresses postales. L'enseigne se veut rassurante en affirmant que les données bancaires n'ont pas été touchées.",
+   "Cet événement rappelle les risques liés aux techniques de type web skimming, où un script malveillant injecté sur une page web capture les saisies des internautes. Un tel incident s'était déjà profilé fin novembre lors du Cyber Monday, contraignant temporairement le site à fermer ses portes, même si aucun lien officiel n'a encore été établi entre les deux épisodes par l'entreprise.",
+   "Face à cette menace, Cdiscount indique avoir sécurisé sa plateforme et procédé à la réinitialisation automatique des mots de passe des comptes exposés. Les autorités compétentes, notamment la CNIL, vont être informées de l'incident. Les clients sont quant à eux invités à modifier leurs identifiants sur l'ensemble des services tiers où ils auraient pu utiliser la même combinaison."
   ],
   "lexique": [
    {
-    "terme": "Web skimming",
-    "definition": "Technique de cyberattaque consistant à voler des données saisies par un utilisateur sur une page web en temps réel via un script malveillant."
+    "terme": "Cyberattaque",
+    "definition": "Action malveillante menée dans le cyberespace contre des systèmes informatiques, des réseaux ou des sites web."
    },
    {
-    "terme": "Phishing",
-    "definition": "Technique d'hameçonnage visant à tromper une victime pour lui soutirer des informations confidentielles en se faisant passer pour un organisme de confiance."
+    "terme": "Hameçonnage",
+    "definition": "Technique de frauduleuse utilisée par des pirates pour se faire passer pour un tiers de confiance afin de récupérer des données personnelles."
    }
   ],
   "videos": [],
@@ -3256,18 +3696,20 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Le web skimming consiste à insérer un code malveillant (souvent via une faille XSS ou un composant tiers) sur un site web. Ce script agit comme un enregistreur : il intercepte les caractères tapés par l'utilisateur dans les formulaires avant qu'ils ne soient envoyés au serveur légitime, puis les transmet à un serveur contrôlé par le pirate.",
-   "applications": "Cette technique est principalement utilisée pour le vol d'identifiants de connexion et de données personnelles afin de mener des campagnes de phishing ou de s'introduire sur d'autres comptes utilisant le même mot de passe."
+   "fonctionnement": "Un tiers malveillant a pu intercepter les informations saisies par les internautes sur le site de Cdiscount, vraisemblablement via l'utilisation d'un script espion capturant les données au moment de la frappe.",
+   "innovation": "non précisé",
+   "applications": "Sécurisation des sites de e-commerce et protection des données personnelles des utilisateurs lors de la navigation.",
+   "limites": "Difficulté à déterminer précisément le mode opératoire exact et le nombre total de victimes de l'attaque."
   },
-  "format": "moyen",
+  "format": "complet",
   "sujetWikipedia": "Cdiscount",
   "lieu": {
    "nom": "Bordeaux, France",
    "lat": 44.838,
    "lon": -0.579
   },
-  "modeleIA": "gemma-4-31b-it",
-  "maturite": "non précisé",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
   "rubrique": "informatique",
@@ -3275,10 +3717,10 @@
   "score": 43,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 3,
   "date": "2026-12-16T06:05:12.928Z",
   "dateOriginale": "2026-12-16T06:00:00.000Z",
-  "majLe": "2026-12-16T07:10:07.613Z",
+  "majLe": "2026-12-16T09:03:23.419Z",
   "sources": [
    {
     "nom": "Clubic",
@@ -3293,9 +3735,16 @@
     "titre": "☕️ Des mots de passe saisis sur Cdiscount ont pu être captés par un tiers",
     "date": "2026-12-16T07:03:40.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/cyberattaque-chez-cdiscount-des-mots-de-passe-ont-ete-interceptes-par-des-pirates.html",
+    "titre": "Cyberattaque chez Cdiscount : des mots de passe ont été interceptés par des pirates",
+    "date": "2026-12-16T09:01:11.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2,
+  "sourcesRedigees": 3,
   "themeOK": true,
   "galerie": [
    {
@@ -73502,380 +73951,6 @@
     "url": "https://pic.clubic.com/v1/images/2308869/raw.webp?fit=smartCrop&width=720&height=300&hash=96938cf8d805506cd32bc432c845dfd84a606e7d",
     "credit": "Photo : Clubic",
     "lien": "https://www.clubic.com/actualite-644023-ia-pour-le-patron-d-anthropic-jensen-huang-et-mark-zuckerberg-ne-comprennent-pas-les-defis-poses-par-l-ia.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "45d749745b",
-  "titre": "AirDrop sur Android : plus de 70 smartphones compatibles, dont Galaxy et Pixel",
-  "titreOriginal": "AirDrop avec Android : la liste complète des smartphones compatibles s’agrandit",
-  "chapo": "Google étend la compatibilité de son outil Quick Share avec le protocole AirDrop d'Apple à une liste massive d'appareils Android, facilitant le partage de fichiers entre les deux écosystèmes.",
-  "resume": "La liste des smartphones Android compatibles avec AirDrop dépasse désormais les 70 modèles, couvrant douze marques majeures comme Samsung, Sony et Xiaomi. Cette avancée technique repose sur l'adaptation du protocole propriétaire d'Apple par Google, sans modification de ce dernier.",
-  "corps": [
-   "En décembre 2025, Google a mis à jour sa page officielle pour confirmer que plus de 70 appareils Android sont désormais compatibles avec le partage de fichiers via AirDrop. Cette liste, qui a presque doublé depuis juin, inclut des modèles récents et haut de gamme tels que la gamme Pixel 11, les Galaxy S26, S25 et S24 de Samsung, les Oppo Find X10, les Vivo X500, les Xiaomi 18 Pro et le Sony Xperia 1 VIII. Notons que les tablettes Galaxy Tab S10 et S11 figurent également parmi les appareils éligibles, tandis que le milieu de gamme reste largement exclu, avec seulement quelques exceptions comme le Galaxy A56 ou le OnePlus 15.",
-   "Cette interopérabilité a été rendue possible par le travail de Google sur son outil Quick Share, qui s'adapte aux exigences de sécurité du protocole AWDL (Apple Wireless Direct Link) utilisé par Apple. Contrairement à ce que l'on pourrait penser, Apple n'a pas modifié son protocole ; c'est Google qui a développé les ajustements logiciels nécessaires pour que les smartphones Android puissent communiquer directement avec les iPhone et Mac. Pour les utilisateurs d'iPhone, aucune installation n'est requise, mais il est nécessaire de régler AirDrop sur « Tout le monde pendant 10 minutes » pour rendre l'appareil visible par les Android à proximité.",
-   "L'absence de critères matériels publics de la part de Google explique cette approche au compte-gouttes, où chaque modèle doit recevoir des ajustements spécifiques. Une hypothèse circule selon laquelle une date de sortie minimale (autour de fin 2023) pourrait être le critère de sélection, ce qui expliquerait l'exclusion de modèles comme le Galaxy S23 ou le Pixel 8. Cette fonctionnalité est particulièrement utile pour les foyers mixtes, permettant un transfert rapide de photos et de documents sans passer par des réseaux Wi-Fi ou des applications tierces."
-  ],
-  "lexique": [
-   {
-    "terme": "AWDL",
-    "definition": "Apple Wireless Direct Link, un protocole Wi-Fi propriétaire d'Apple permettant à deux appareils de communiquer directement entre eux sans passer par un point d'accès."
-   },
-   {
-    "terme": "Quick Share",
-    "definition": "L'outil de partage de fichiers sans fil natif d'Android, équivalent fonctionnel d'AirDrop, qui a été modifié pour être compatible avec le protocole d'Apple."
-   }
-  ],
-  "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "Le protocole Quick Share d'Android s'adapte au protocole AWDL d'Apple pour permettre une connexion directe entre appareils sans passer par un routeur ou un réseau Wi-Fi, en respectant les normes de sécurité imposées par Apple.",
-   "applications": "Partage de photos, vidéos et documents entre smartphones et tablettes Android et iPhone/Mac, principalement dans un contexte personnel ou familial mixte."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-12T21:06:32.030Z",
-  "dateOriginale": "2026-12-10T15:28:20.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/airdrop-android-liste.html",
-    "titre": "AirDrop avec Android : la liste complète des smartphones compatibles s’agrandit",
-    "date": "2026-12-10T15:28:20.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/android/3363021_airdrop-sur-android-plus-de-70-smartphones-sont-desormais-compatibles-voici-la-liste-a-jour",
-    "titre": "AirDrop sur Android : plus de 70 smartphones sont désormais compatibles, voici la liste à jour",
-    "date": "2026-12-12T13:54:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "31d42931ef",
-  "titre": "Windows 11 : le bug Bluetooth qui coupe vos appels sans fil",
-  "titreOriginal": "Windows 11 : la dernière mise à jour casse la connectivité Bluetooth avec les périphériques audio",
-  "chapo": "La mise à jour de sécurité de décembre 2026 introduit un défaut majeur dans la connectivité audio, empêchant de passer ou recevoir des appels via des périphériques Bluetooth.",
-  "resume": "Microsoft confirme qu'une mise à jour récente de Windows 11 désactive la fonction mains libres Bluetooth, bloquant les appels sur des applications comme Mobile connecté. Un correctif est en cours de développement, mais aucune date précise n'a été annoncée.",
-  "corps": [
-   "La mise à jour de sécurité KB5135566, déployée en décembre 2026 sur Windows 11 (versions 24H2, 25H2 et 26H2), provoque une panne du profil mains libres Bluetooth (HFP). Bien que le jumelage entre le PC et le smartphone se fasse normalement, la transmission audio des appels est interrompue. Les utilisateurs rapportent l'absence des haut-parleurs et microphones Bluetooth dans les paramètres, rendant impossible l'utilisation d'applications tierces ou de l'outil natif pour les communications vocales.",
-   "Le problème impacte particulièrement l'application Mobile connecté (Phone Link), qui affiche un message d'erreur lors de la tentative d'appel, bien que la messagerie et les notifications continuent de fonctionner. Microsoft a classé ce bug comme confirmé et travaille sur un correctif qui sera intégré à une future mise à jour de Windows. Une mise à jour spécifique de l'application Mobile connecté est également prévue pour rétablir la fonctionnalité plus rapidement, tandis qu'une solution de contournement temporaire n'est disponible que pour les administrateurs informatiques.",
-   "Pour vérifier si votre système est affecté, il suffit de consulter l'historique des mises à jour dans les paramètres Windows. Si la version KB5135566 est présente et que vos appels échouent, il faudra patienter jusqu'au déploiement du patch. Ce type de régression illustre les défis de la maintenance logicielle sur une base d'installation massive, où la correction de failles de sécurité peut parfois introduire de nouveaux dysfonctionnements matériels."
-  ],
-  "lexique": [
-   {
-    "terme": "Profil HFP (Hands-Free Profile)",
-    "definition": "Standard Bluetooth permettant la communication vocale bidirectionnelle (micro et haut-parleur) entre un téléphone et un autre appareil, comme un PC ou une voiture."
-   },
-   {
-    "terme": "KB5135566",
-    "definition": "Identifiant unique de la mise à jour de sécurité mensuelle de Windows 11 déployée en décembre 2026, qui contient le bug en question."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486626/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le bug affecte le profil HFP (Hands-Free Profile) du Bluetooth, responsable de la transmission bidirectionnelle de l'audio (voix) entre le PC et le périphérique. La mise à jour semble désactiver ou corrompre ce profil spécifique, tandis que les profils de streaming audio (A2DP) et de connexion de base restent fonctionnels.",
-   "applications": "Toutes les applications utilisant la connectivité mains libres Bluetooth sont concernées, notamment Microsoft Phone Link, les logiciels de visioconférence et les applications de téléphonie IP installées sur le PC."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-12T21:06:32.030Z",
-  "dateOriginale": "2026-12-11T14:30:52.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/windows-11-la-derniere-mise-a-jour-casse-la-connectivite-bluetooth-avec-les-peripheriques-audio.html",
-    "titre": "Windows 11 : la dernière mise à jour casse la connectivité Bluetooth avec les périphériques audio",
-    "date": "2026-12-11T14:30:52.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
-    "titre": "La dernière mise à jour de Windows 11 bloque les appels Bluetooth sur certains PC",
-    "date": "2026-12-11T16:15:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/5b2beb8d2486626/1600x900/smart/windows-bluetooth.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2462524/raw.webp?fit=smartCrop&width=720&height=300&hash=5144491eafb1520ac48f908a550edad6e8b532cd",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2486371/raw.webp?fit=smartCrop&width=720&height=300&hash=8f0ed33d3bede3dd9324977da4be64a36faeb60e",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2434921/raw.webp?fit=smartCrop&width=720&height=300&hash=48ae863911ff9dc53e12c75b4722727c1cfab77b",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2291727/raw.webp?fit=smartCrop&width=720&height=300&hash=7d8130b52f594dbb89961f1a34f3748dfb65a13d",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2384296/raw.webp?fit=smartCrop&width=720&height=300&hash=cb641e98bf085b7c4b30d9cecadb5a13b59e7636",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644080-windows-11-kb5135566-bug-appels-bluetooth-mobile-connecte.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "54037ead4a",
-  "titre": "L'IA resserre l'étau sur les circuits imprimés et menace la production mondiale",
-  "titreOriginal": "AI buildout exacerbates shortage of printed circuit boards",
-  "chapo": "La demande explosive de serveurs d'intelligence artificielle crée une pénurie critique de cartes mères complexes, paralysant les chaînes d'approvisionnement de l'électronique.",
-  "resume": "Les serveurs IA nécessitent des circuits imprimés beaucoup plus complexes que les ordinateurs classiques, ce qui sature les capacités de fabrication mondiales. Cette pénurie retarde désormais la production de composants essentiels pour l'automobile, la défense et l'industrie.",
-  "corps": [
-   "Selon un rapport de la Global Electronics Association, la production de cartes à circuits imprimés (PCB) ne suit plus la demande générée par l'infrastructure de l'IA. Là où un ordinateur portable standard utilise une carte d'environ 12 couches de pistes, les serveurs d'IA en requièrent entre 40 et 60, avec des tracés microscopiques qui rendent la fabrication extrêmement difficile. Cette complexité accrue, couplée à une demande de substrats environ dix fois supérieure à celle des puces grand public, a étiré les délais d'attente à près d'un an pour certains composants.",
-   "Les conséquences se font déjà sentir dans toute l'industrie. Les dirigeants de Nvidia, AMD, Intel et Broadcom ont confirmé lors de leurs appels résultats que les pénuries de substrats et de matériaux d'emballage avancé limitent leur capacité à produire des puces. En Amérique du Nord, les commandes de PCB ont bondi de 56,1 % sur les neuf premiers mois de 2026, tandis que les livraisons n'ont augmenté que de 13,3 %. Cette rupture d'approvisionnement menace désormais des secteurs éloignés de l'IA, comme l'automobile, la médecine et la défense, qui dépendent des mêmes chaînes de fabrication."
-  ],
-  "lexique": [
-   {
-    "terme": "Substrat",
-    "definition": "La plaque de base sur laquelle est montée une puce électronique ; elle transporte l'alimentation électrique et les données entre la puce et le reste du circuit."
-   },
-   {
-    "terme": "Laminat FR-4",
-    "definition": "Un matériau isolant standard largement utilisé dans la fabrication des cartes à circuits imprimés pour sa stabilité thermique et électrique."
-   }
-  ],
-  "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "Les cartes à circuits imprimés avancées utilisent des laminats à faible perte et des substrats organiques complexes pour gérer les hautes vitesses de données et la puissance des serveurs IA. La production de ces couches microscopiques est un goulot d'étranglement majeur, car elle nécessite des équipements spécialisés et une main-d'œuvre qualifiée, souvent concentrés en Asie.",
-   "applications": "Cette pénurie impacte la fabrication de serveurs d'intelligence artificielle, de puces semi-conductrices, ainsi que des équipements automobiles, médicaux, industriels et de défense qui intègrent des cartes mères standard ou avancées."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-12T21:06:32.030Z",
-  "dateOriginale": "2026-12-11T17:05:07.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Network World",
-    "url": "https://www.networkworld.com/article/4259931/ai-buildout-exacerbates-shortage-of-printed-circuit-boards.html",
-    "titre": "AI buildout exacerbates shortage of printed circuit boards",
-    "date": "2026-12-11T17:05:07.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "9f35fc3b7b",
-  "titre": "Voyager 1 sauvée grâce à des archives informatiques de 1981",
-  "titreOriginal": "À 26 milliards de km, la Nasa sauve Voyager 1 en ressortant de vieilles archives de 1981",
-  "chapo": "Après trois semaines de silence, la sonde la plus éloignée de la Terre a repris ses transmissions. La solution a été trouvée en consultant des notes techniques rédigées il y a plus de 40 ans.",
-  "resume": "La Nasa a réussi à rétablir la communication avec Voyager 1 en corrigeant un paramètre de son ordinateur de bord. Cette intervention a permis de reprendre la télémétrie après une panne de 24 jours.",
-  "corps": [
-   "Le 8 décembre 2026, Voyager 1 a de nouveau envoyé ses données techniques vers la Terre, mettant fin à une interruption de 24 jours. Le problème provenait du FDS, l'ordinateur de bord chargé de formater les informations avant leur transmission. Une configuration erronée des « vecteurs d'état » bloquait le flux de données, même si le signal radio porteur continuait d'émettre. L'équipe d'ingénieurs a redémarré le système et corrigé ces paramètres pour rétablir le lien.",
-   "Pour trouver la solution, les techniciens ont consulté des archives de pannes passées, notamment celles de 1981 et 2023. Ce sont les notes de 1981 qui ont décrit exactement le même dysfonctionnement des vecteurs d'état. La cause racine de ce dérèglement reste inconnue, mais le diagnostic va être long : à 25,9 milliards de kilomètres de distance, chaque échange radio prend près de 48 heures (24 heures aller, 24 heures retour). La sonde restera en mode de sécurité sans données scientifiques jusqu'à confirmation de sa bonne santé."
-  ],
-  "lexique": [
-   {
-    "terme": "Télémétrie",
-    "definition": "Ensemble des données techniques envoyées par un engin spatial (température, tension, état des systèmes) pour surveiller sa santé en temps réel."
-   },
-   {
-    "terme": "Vecteurs d'état",
-    "definition": "Paramètres de configuration interne d'un système informatique ou électronique qui définissent son comportement et la manière dont il traite les données."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.2cOW9xr1MkfVFBjrdQgoMQ&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Numerama via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/%C3%A0-26-milliards-de-km-la-nasa-sauve-voyager-1-en-ressortant-de-vieilles-archives-de-1981/ar-AA2jndLO",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le FDS (Flight Data System) est un ordinateur de bord qui traite et met en forme les données scientifiques et techniques de la sonde avant de les moduler sur le signal radio porteur. Un mauvais réglage de ses paramètres internes (vecteurs d'état) peut empêcher l'encodage correct de l'information, rendant le signal illisible au sol.",
-   "applications": "Cette intervention illustre la maintenance à distance des engins spatiaux lointains. Elle souligne l'importance de la documentation technique historique pour la résolution de problèmes sur des systèmes vieillissants qui ne peuvent plus être réparés physiquement."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-12T21:06:32.030Z",
-  "dateOriginale": "2026-12-11T17:15:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/sciences/2399747-a-26-milliards-de-km-la-nasa-sauve-voyager-1-en-ressortant-de-vieilles-archives-de-1981.html",
-    "titre": "À 26 milliards de km, la Nasa sauve Voyager 1 en ressortant de vieilles archives de 1981",
-    "date": "2026-12-11T17:15:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "23c8677f0e",
-  "titre": "Fiat Topolino Dolcevita Corallo : le quadricycle électrique à toit ouvrant qui séduit les villes",
-  "titreOriginal": "Fiat ouvre les commandes de la Topolino Dolcevita Corallo à toit découvrable",
-  "chapo": "Fiat lance la version cabriolet de sa micro‑car électrique, la Topolino Dolcevita Corallo, avec un toit en toile rétractable et un prix de 10 490 € en France.",
-  "resume": "Le constructeur italien ouvre les commandes d’une Topolino Dolcevita Corallo à toit souple découvrable, un quadricycle électrique limité à 45 km/h. Ce modèle, déjà leader du segment L6e en Europe, se veut une alternative joyeuse et compacte pour la mobilité urbaine.",
-  "corps": [
-   "Le 10 décembre 2026, Fiat a officialisé l’arrivée d’une déclinaison cabriolet de sa Topolino Dolcevita Corallo. Le petit quadricycle électrique, déjà très présent dans les rues européennes, se voit doté d’un toit en toile qui se replie en quelques gestes, transformant la micro‑car en cabriolet urbain. La vitesse maximale reste d’environ 45 km/h, conforme à la catégorie des quadricycles légers L6e, ce qui garantit une circulation fluide en centre‑ville et le long des promenades côtières.",
-   "Dans le contexte de la micromobilité en forte expansion, la Topolino s’impose comme l’un des modèles les plus vendus : plus de 15 000 unités écoulées en 2026, soit +40 % par rapport à 2025, et une part de marché de 26,7 % en Italie sur la période janvier‑novembre. Le nouveau toit découvrable, proposé en teinte Orange Corallo, renforce l’attrait « dolce vita » du véhicule, combinant design italien et praticité urbaine.",
-   "Le prix annoncé pour la version à toit ouvrant est de 10 490 € en France, selon Le Nouvel Automobiliste. Aucun détail supplémentaire n’est fourni sur les délais de livraison ou la disponibilité par région, les clients étant invités à consulter le site officiel de Fiat ou leurs concessionnaires. Cette offre vient compléter une gamme déjà récompensée (Compasso d’Oro ADI 2026, TIME Best Inventions 2026, Microcar of the Year).",
-   "Cette version cabriolet vise à élargir le public de la micromobilité en proposant une expérience à ciel ouvert, rare dans le segment des quadricycles. Elle pourrait inspirer d’autres constructeurs à intégrer des solutions de toit rétractable sur des véhicules ultra‑compacts, renforçant ainsi l’attractivité des déplacements électriques en ville."
-  ],
-  "lexique": [
-   {
-    "terme": "Quadricycle L6e",
-    "definition": "Catégorie européenne de véhicules légers à deux ou trois roues, motorisés, dont la vitesse maximale ne dépasse pas 45 km/h et le poids à vide est limité à 350 kg."
-   },
-   {
-    "terme": "Micromobilité",
-    "definition": "Ensemble des solutions de transport individuel de courte distance, souvent électriques, incluant vélos, scooters, trottinettes et petits véhicules comme les quadricycles."
-   },
-   {
-    "terme": "Toit souple rétractable",
-    "definition": "Système de couverture en tissu ou toile, motorisé ou manuel, qui se replie dans le coffre ou le cadre du véhicule pour offrir une configuration cabriolet."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.KP7BqChJoGgwMNNcz5lLbw&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Autoplus via MSN",
-   "lien": "https://www.msn.com/fr-xl/actualite/other/fiat-ouvre-les-commandes-de-la-topolino-dolcevita-corallo-%C3%A0-toit-d%C3%A9couvrable/ar-AA2jneTr",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le toit souple se déploie ou se replie grâce à un mécanisme motorisé à commande électrique, actionnable depuis le tableau de bord. Le système utilise des rails en aluminium et un tissu imperméable, garantissant une étanchéité suffisante tout en conservant le poids léger du véhicule.",
-   "innovation": "Intégration d’un toit ouvrant motorisé sur un quadricycle L6e, combinant légèreté, compacité et expérience cabriolet, une première dans le segment des micro‑cars électriques.",
-   "applications": "Déplacements urbains courts, tourisme côtier, services de livraison légers en centre‑ville, et usage privé pour les citadins recherchant une mobilité ludique et zéro émission.",
-   "limites": "Vitesse limitée à 45 km/h, autonomie restreinte typique des quadricycles (non précisé), et dépendance à un réseau de recharge adapté aux petites batteries. Le toit ouvrant ajoute un poids marginal qui peut légèrement réduire l’autonomie."
-  },
-  "format": "complet",
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": true,
-  "score": 65,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-12T21:06:32.030Z",
-  "dateOriginale": "2026-12-11T20:00:55.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/fiat-topolino-dolcevita-corallo-toit-decouvrable-1480926.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Fiat ouvre les commandes de la Topolino Dolcevita Corallo à toit découvrable",
-    "date": "2026-12-11T20:00:55.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Le Nouvel Automobiliste",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSDBBUDBJa3dXcU5fakRjMXFGeVlWNHZPM01kOUdKVnlRQjdtWjJvMXJWYmc3T01FYlVpbnFEX2JVUE1rQTdQb0pQV2RkNzItOXJBUTJ3ampjSW4xWGJhUmxBQnRHN1UtdFBJcm80aHhmSE1WWTMyUUtHVlBYUkc0VnZXTW1GOFUwNUczZEhEalBOMmlRcTJEdTNrazJVTHB6QjVaUi1n?oc=5",
-    "titre": "Fiat Topolino : 10 490 € pour le toit découvrable Orange Corallo",
-    "date": "2026-12-11T14:18:39.000Z",
-    "langue": "fr",
-    "extrait": "Fiat Topolino : 10 490 € pour le toit découvrable Orange Corallo. Fiat Topolino : 10 490 € pour le toit découvrable Orange Corallo Le Nouvel Automobiliste",
-    "verification": true
-   },
-   {
-    "nom": "w3sh.com",
-    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8xS0tFQjBaLUhJbnl0NjBiLWoyT0d5YTI1LXpVeHhRUzhnRXc0cnlILXRzY2NzeTJrYmYzZUlhSGRicW1CMzhoYVZsS2FWakFYbndtWTdUQ3RFTkZjdks5V0xBc1p1N1psQW4yS1UxRzMwUUU?oc=5",
-    "titre": "Fiat Topolino : le toit s’ouvre, et la France en redemande",
-    "date": "2026-12-11T09:37:13.000Z",
-    "langue": "fr",
-    "extrait": "Fiat Topolino : le toit s’ouvre, et la France en redemande. Fiat Topolino : le toit s’ouvre, et la France en redemande w3sh.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.g0MfziWE5btoE8X6NB95Ig&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : w3sh",
-    "lien": "https://w3sh.com/2026/12/fiat-topolino-corallo-toit-ouvrant-prix/",
     "ia": false
    }
   ],
