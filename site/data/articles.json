@@ -1,5 +1,176 @@
 [
  {
+  "id": "1f485a2c39",
+  "titre": "L'IA de Google résout une énigme informatique vieille de 35 ans",
+  "titreOriginal": "Le problème des « dictionnaires déterministes » : l’IA de Google a aidé à résoudre une énigme informatique vieille de 35 ans",
+  "chapo": "Une preuve générée par Gemini 4 et vérifiée par Lean 4 démontre que le hasard est indispensable aux tables de hachage pour garantir des performances optimales face à un adversaire malveillant.",
+  "resume": "Deux chercheurs ont prouvé qu'aucune méthode déterministe ne peut garantir des recherches rapides en mémoire limitée. Cette découverte, assistée par l'IA, confirme la nécessité du hasard dans les fonctions de hachage.",
+  "corps": [
+   "Le 15 décembre, Google Research a annoncé la résolution d'un problème ouvert depuis 35 ans en informatique théorique. Les chercheurs Sorrachai Yingchareonthawornchai (EPFL) et Goran Zuzic (Google) ont démontré qu'il est impossible de concevoir une structure de données déterministe qui assure des temps de recherche et d'ajout constants (O(1)) avec une mémoire proportionnelle au nombre d'entrées, si un adversaire peut anticiper le système. En d'autres termes, sans élément aléatoire, un attaquant pourrait provoquer des collisions massives dans les tables de hachage, dégradant drastiquement les performances des bases de données et des systèmes d'indexation.",
+   "La particularité de cette étude réside dans la méthode utilisée : l'essentiel de la preuve formelle a été généré par le modèle d'IA Gemini 4 Neon. Cette démonstration a ensuite été rigoureusement vérifiée à l'aide de l'assistant de preuve Lean 4, garantissant sa validité mathématique. Bien que l'article ait été déposé sur arXiv le 9 décembre, il n'a pas encore fait l'objet d'une évaluation par les pairs, une étape cruciale avant sa publication officielle dans une revue scientifique. Cette avancée souligne le rôle croissant de l'IA dans la résolution de problèmes fondamentaux de l'informatique.",
+   "L'implication pratique est directe pour tous les systèmes qui gèrent de grandes quantités de données, des réseaux sociaux aux bases de données d'entreprise. Le hasard dans les fonctions de hachage n'est pas un simple choix de conception, mais une nécessité théorique pour préserver la robustesse des systèmes face aux attaques ciblées. Cette confirmation théorique renforce la confiance dans les architectures actuelles qui intègrent de l'aléatoire pour sécuriser et accélérer l'accès à l'information."
+  ],
+  "lexique": [
+   {
+    "terme": "Table de hachage",
+    "definition": "Structure de données permettant d'associer des clés à des valeurs pour un accès rapide, en utilisant une fonction mathématique pour déterminer l'emplacement de stockage."
+   },
+   {
+    "terme": "Fonction de hachage",
+    "definition": "Algorithme qui transforme une donnée d'entrée (comme un mot de passe ou un nom) en une valeur fixe, utilisée pour localiser l'information dans une table de hachage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.numerama.com/wp-content/themes/numerama-next/dist/images/premium/iPhone-16-pro-vDJtn9o4_vzSsPIGCFDc5.png",
+   "credit": "Photo : Numerama",
+   "lien": "https://www.numerama.com/tech/2402747-le-probleme-des-dictionnaires-deterministes-lia-de-google-a-aide-a-resoudre-une-enigme-informatique-vieille-de-35-ans.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La preuve utilise des arguments de complexité computationnelle pour montrer qu'un adversaire déterministe peut exploiter les faiblesses d'une table de hachage non aléatoire. L'IA Gemini 4 a généré les étapes de la démonstration, qui ont été validées par le vérificateur de preuves formelles Lean 4.",
+   "applications": "Optimisation et sécurisation des tables de hachage, bases de données, systèmes de gestion de contenu et algorithmes d'indexation en temps réel."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google Research",
+  "lieu": {
+   "nom": "Zurich, Suisse",
+   "lat": 47.377,
+   "lon": 8.542
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 52,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T11:47:09.789Z",
+  "dateOriginale": "2026-12-16T11:45:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2402747-le-probleme-des-dictionnaires-deterministes-lia-de-google-a-aide-a-resoudre-une-enigme-informatique-vieille-de-35-ans.html",
+    "titre": "Le problème des « dictionnaires déterministes » : l’IA de Google a aidé à résoudre une énigme informatique vieille de 35 ans",
+    "date": "2026-12-16T11:45:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.futura-sciences.com/sources/images/actu/google-definition.jpg",
+    "credit": "Photo : futura-sciences.com",
+    "lien": "https://www.futura-sciences.com/tech/definitions/google-google-3987/",
+    "ia": false
+   },
+   {
+    "url": "https://play-lh.googleusercontent.com/GCsSBgR93cedwf2weP7s6VPsBitwir9ioOO0DYjLydIjdCkfQEv0GQzK34ky96L6XMc",
+    "credit": "Photo : play.google.com",
+    "lien": "https://play.google.com/store/apps/details?id=com.google.android.apps.adm&hl=ln",
+    "ia": false
+   },
+   {
+    "url": "https://cdn8.futura-sciences.com/s640/images/Google-Copilot.jpg",
+    "credit": "Photo : futura-sciences.com",
+    "lien": "https://www.futura-sciences.com/tech/questions-reponses/internet-google-moteurs-ia-evolue-recherche-information-ligne-24788/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "1ae6f6b566",
+  "titre": "STMicroelectronics et AWS s'associent pour les lasers optiques",
+  "titreOriginal": "STMicroelectronics renforce ses liens avec AWS autour des composants optiques pour l'IA",
+  "chapo": "STMicroelectronics et Amazon Web Services unissent leurs forces pour produire à grande échelle des composants laser destinés aux datacenters.",
+  "resume": "STMicroelectronics a conclu un nouvel accord avec AWS pour développer et fabriquer des lasers à onde continue en phosphure d'indium. Cet engagement industriel, soutenu par des investissements en France, vise à répondre aux besoins croissants des infrastructures d'intelligence artificielle.",
+  "corps": [
+   "Le fabricant de semi-conducteurs STMicroelectronics a annoncé un nouvel engagement commercial avec AWS portant sur la production à grande échelle de lasers pour les connexions optiques en datacenter. Cette collaboration s'appuie notamment sur l'acquisition de technologies auprès de la société française Almae Technologies pour maîtriser la fabrication de lasers à base de phosphure d'indium, un matériau clé pour la transmission de données par voie optique.",
+   "Pour soutenir cette production, STMicroelectronics va investir plus de 250 millions de dollars dans son site de Tours, en Indre-et-Loire, avec l'ambition de fabriquer des centaines de millions de composants dans les prochaines années. Cet accord consolide les liens entre les deux entreprises, Amazon disposant par ailleurs d'une option pour renforcer sa participation au capital du groupe franco-italien."
+  ],
+  "lexique": [
+   {
+    "terme": "Phosphure d'indium",
+    "definition": "Un matériau semi-conducteur utilisé pour fabriquer des composants optoélectroniques, notamment des lasers émettant de la lumière pour les télécommunications par fibre optique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/STM_ba237f25b9.avif",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/stmicroelectronics-renforce-ses-liens-avec-aws-autour-des-composants-optiques-pour-l-ia",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les lasers à onde continue en phosphure d'indium permettent de transmettre des données par voie optique entre les processeurs et les équipements réseau des datacenters, offrant des débits élevés avec une consommation d'énergie maîtrisée.",
+   "applications": "Amélioration des connexions haut débit et de la transmission de données au sein des infrastructures cloud et des datacenters dédiés à l'intelligence artificielle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "STMicroelectronics",
+  "lieu": {
+   "nom": "Tours, France",
+   "lat": 47.394,
+   "lon": 0.685
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T11:47:09.789Z",
+  "dateOriginale": "2026-12-16T11:40:59.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/stmicroelectronics-renforce-ses-liens-avec-aws-autour-des-composants-optiques-pour-l-ia",
+    "titre": "STMicroelectronics renforce ses liens avec AWS autour des composants optiques pour l'IA",
+    "date": "2026-12-16T11:40:59.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.boursorama.com/bundles/boursoramaui/images/news/trading-news-6.jpg",
+    "credit": "Photo : Boursorama",
+    "lien": "https://www.boursorama.com/bourse/actualites/stmicroelectronics-renforce-sa-collaboration-avec-aws-dans-les-interconnexions-optiques-800cb6799bb30dd7cd7f991ea9e108dc",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/STMicroelectronics-building.JPG/1280px-STMicroelectronics-building.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Alexey M. — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:STMicroelectronics-building.JPG",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/oracle_resultats_t2_2027_infrastructures_ia_capex_jpg_bf50c52aa9.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/stmicroelectronics-renforce-ses-liens-avec-aws-autour-des-composants-optiques-pour-l-ia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/stmicroelectronics_almae_st_lumiere_photonique_salle_blanche_bc0b022ba0.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/stmicroelectronics-renforce-ses-liens-avec-aws-autour-des-composants-optiques-pour-l-ia",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "31327255d8",
   "titre": "Cybersécurité : 95 % des entreprises utilisent l'IA, mais 90 % restent vulnérables",
   "titreOriginal": "95 % des entreprises utilisent l'IA, mais seules 10 % disposent des mesures de sécurité nécessaires pour en garantir la sécurité",
@@ -27354,29 +27525,25 @@
  },
  {
   "id": "b9eb9198d5",
-  "titre": "Google lance un nouvel agent Gemini capable d'appeler des commerces et de passer commande",
+  "titre": "Gemini Agent : le nouvel assistant autonome de Google peut téléphoner à votre place",
   "titreOriginal": "Google’s new Gemini agent takes on Muse and Instinct",
-  "chapo": "Intégré dans un onglet dédié, le nouvel agent IA de Google veut simplifier l'automatisation des tâches quotidiennes en s'appuyant sur l'écosystème de la firme.",
-  "resume": "Google déploie un nouvel agent IA au sein de l'écosystème Gemini, capable d'enchaîner des actions complexes à partir d'un fil de discussion unique. Cet outil s'interface avec les applications de Google, effectue des achats en ligne et peut même passer des appels téléphoniques à des commerces à la place de l'utilisateur. Le service débute son lancement dans quatre pays avant une extension globale l'an prochain.",
+  "chapo": "Google dévoile Gemini Agent, un assistant capable d'enchaîner des tâches complexes et de passer des appels vocaux de manière autonome.",
+  "resume": "Google lance Gemini Agent, une interface unifiée capable de gérer des tâches complexes entre ses différentes applications comme Gmail, Calendar et Drive. Doté de capacités d'action autonome, cet assistant peut notamment contacter des commerces par téléphone pour vérifier des stocks ou prendre des rendez-vous. Le service démarre son déploiement dans plusieurs pays anglophones et en Corée du Sud avant une extension internationale.",
   "corps": [
-   "Google enrichit la famille Gemini avec un nouvel agent autonome conçu pour rivaliser avec des assistants comme Muse, Instinct ou Dot. Accessible depuis un onglet « Agent » dédié, cet outil propose un fil de discussion unique capable de conserver et de transmettre le contexte des messages précédents. Il offre ainsi un espace centralisé pour traiter des requêtes complexes sans avoir à multiplier les fenêtres d'échange.",
-   "La force de cet agent repose sur son interconnexion avec les services de la firme, notamment Gmail, Google Agenda, Google Drive, Docs et Sheets. À partir d'une seule instruction, l'IA peut orchestrer plusieurs démarches en parallèle, faire des recherches sur le Web ou analyser des documents. Aux États-Unis, un connecteur dédié à Google Messages sur Android lui permet également d'analyser des SMS, de résumer des fils de discussion et d'aider à rédiger des réponses.",
-   "L'une des fonctions marquantes de cet assistant s'appuie sur de nouveaux modèles vocaux : l'agent peut téléphoner directement à des entreprises au nom de l'utilisateur. Il est capable de vérifier la disponibilité d'un article en magasin, de demander des tarifs ou de réserver un rendez-vous, puis d'en fournir un compte-rendu synthétique. Pour le commerce en ligne, l'outil s'appuie sur le protocole Universal Commerce Protocol (UCP) pour surveiller des produits et valider des commandes.",
-   "En parallèle, Google fait évoluer sa fonctionnalité de conversation en temps réel Gemini Live dans plus de 70 langues sur iOS et Android. Les utilisateurs peuvent désormais partager un flux vidéo direct avec l'IA pour obtenir des informations sur ce qui est filmé ou composer une liste de courses. L'agent est également mesure de poursuivre l'exécution de ses tâches en arrière-plan lorsque le smartphone est verrouillé et d'envoyer des notifications sur l'avancement de son travail.",
-   "Le déploiement de ce nouvel agent commence aux États-Unis, au Canada, en Australie et en Corée du Sud sur Android, iOS, le Web, macOS et Windows, avec une ouverture à d'autres pays prévue l'année prochaine. Cette nouveauté vient s'ajouter à une gamme d'agents déjà vaste chez Google (incluant les versions d'entreprise ou les récents avatars Minis), dessinant un écosystème très complet mais parfois complexe à appréhender."
+   "Google accélère dans la course aux assistants autonomes avec le lancement de Gemini Agent. Ce nouvel outil rassemble les interactions dans un fil de discussion unique capable de conserver l'historique et le contexte des échanges passés. Accessible depuis un onglet dédié, le système vient directement concurrencer des solutions d'agents comme Muse ou Instinct en misant sur une intégration poussée à l'écosystème numérique des utilisateurs.",
+   "Grâce à des connexions directes avec Gmail, Google Agenda, Drive, Docs et Sheets, l'agent peut automatiser une chaîne d'actions à partir d'une consigne vocale ou textuelle. Il est capable d'analyser des courriels, de surveiller des articles en ligne et d'exécuter des achats via le protocole Universal Commerce Protocol (UCP). Sur Android aux États-Unis, un connecteur pour Google Messages lui permet également de lire des SMS pour en extraire des données clés et préparer des réponses.",
+   "L'une des fonctions les plus marquantes repose sur ses capacités vocales avancées : Gemini Agent peut téléphoner lui-même à des entreprises locales. L'intelligence artificielle se charge d'appeler un magasin pour vérifier la disponibilité d'un produit en rayon, se renseigner sur les tarifs d'un service ou réserver un créneau, avant de transmettre un compte-rendu textuel à l'utilisateur. Le traitement peut se poursuivre en tâche de fond même lorsque l'écran du smartphone est verrouillé.",
+   "Parallèlement, la fonction conversationnelle en temps réel Gemini Live s'étend à plus de 70 langues sur Android et iOS. Elle gagne l'analyse de flux vidéo en direct, permettant par exemple de pointer sa caméra pour identifier des objets, composer une liste de courses ou actualiser l'inventaire d'un magasin. Ce déploiement intervient toutefois au milieu d'une offre Google parfois confuse, où se croisent déjà les avatars Minis et les automatisations Tasks.",
+   "Pour le moment, Gemini Agent est déployé aux États-Unis, au Canada, en Australie et en Corée du Sud sur le Web, Android, iOS, Windows et macOS. L'ouverture à d'autres zones géographiques, dont l'Europe, est programmée pour l'année prochaine, laissant le temps d'observer comment les utilisateurs et les commerçants accueilleront ces appels passés par des machines."
   ],
   "lexique": [
    {
     "terme": "Agent IA",
-    "definition": "Programme informatique capable de percevoir son environnement, de prendre des décisions et d'exécuter des séquences de tâches de manière autonome pour remplir un objectif."
+    "definition": "Programme d'intelligence artificielle conçu non seulement pour répondre à des questions, mais aussi pour planifier et exécuter des actions concrètes de manière autonome sur d'autres logiciels ou services."
    },
    {
     "terme": "Universal Commerce Protocol (UCP)",
-    "definition": "Protocole de communication standardisé permettant à des agents virtuels d'effectuer des recherches de produits et de réaliser des transactions commerciales de façon automatisée."
-   },
-   {
-    "terme": "Gemini Live",
-    "definition": "Fonctionnalité d'interaction vocale et visuelle en temps réel développée par Google pour échanger de manière fluide avec son modèle d'intelligence artificielle."
+    "definition": "Protocole technique standardisé permettant à des logiciels ou agents d'interagir directement avec des plateformes de vente en ligne pour commander des produits."
    }
   ],
   "videos": [
@@ -27389,10 +27556,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "L'agent s'appuie sur un fil de discussion unique qui conserve l'historique contextuel et se connecte aux API des applications Google (Gmail, Drive, Agenda). Il exploite de nouveaux modèles vocaux pour passer des appels téléphoniques automatisés et le protocole UCP pour interagir avec les plateformes de commerce électronique, le tout pouvant s'exécuter en arrière-plan.",
-   "innovation": "Centralisation de tâches multi-applications au sein d'une interface unique, capacité à téléphoner de manière autonome à des commerces réels et traitement de flux vidéo en direct dans Gemini Live.",
-   "applications": "Recherche et commande de produits en ligne, prise de rendez-vous téléphonique automatique, vérification de stocks en magasin, résumé de SMS et analyse d'objets en direct via la caméra du smartphone.",
-   "limites": "Disponibilité initiale restreinte à quatre pays et risque de confusion pour les utilisateurs face à la multiplication des agents IA au sein du catalogue de Google."
+   "fonctionnement": "L'agent s'appuie sur les modèles de langage et de voix de Google, couplés à des passerelles d'accès (API) vers la suite bureautique Google Workspace, Google Messages et le protocole Universal Commerce Protocol. Il traite les requêtes en continu, synthétise le contexte multi-applications et peut exécuter des appels téléphoniques automatisés en synthétisant la voix et en analysant les réponses des interlocuteurs.",
+   "innovation": "La capacité d'un grand modèle à passer des appels téléphoniques réels pour accomplir des démarches concrètes (stocks, réservations), tout en poursuivant ses calculs et actions même lorsque le smartphone de l'utilisateur est verrouillé.",
+   "applications": "Automatisation de la gestion d'agenda et de courriels, réservations de services par téléphone, veille de prix, achats en ligne et inventaire en direct par caméra.",
+   "limites": "Disponibilité géographique restreinte au lancement, confusion possible entre les multiples offres d'agents de Google, et acceptabilité incertaine des appels vocaux automatisés par les commerçants."
   },
   "format": "complet",
   "sujetWikipedia": "Gemini (modèle de langage)",
@@ -27401,7 +27568,7 @@
    "lat": 37.386,
    "lon": -122.084
   },
-  "modeleIA": "gemini-3.6-flash",
+  "modeleIA": "gemini-3.8-flash",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "en",
@@ -27410,10 +27577,10 @@
   "score": 76,
   "niveau": "exceptionnel",
   "meconnue": false,
-  "nbSources": 7,
+  "nbSources": 8,
   "date": "2026-12-14T17:03:48.531Z",
   "dateOriginale": "2026-12-14T17:00:00.000Z",
-  "majLe": "2026-12-15T10:55:22.222Z",
+  "majLe": "2026-12-16T11:47:09.789Z",
   "sources": [
    {
     "nom": "TechCrunch - AI",
@@ -27469,9 +27636,16 @@
     "titre": "Gemini Agent : après Dots, Meta Muse et Claude Duet, Google lance son agent personnel gratuit",
     "date": "2026-12-15T10:38:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/la-reponse-de-google-a-meta-muse-et-openai-dots-est-arrivee-et-elle-est-gratuite-mais-pas-chez-nous-510303.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "La réponse de Google à Meta Muse et OpenAI Dots est arrivée, et elle est gratuite (mais pas chez nous)",
+    "date": "2026-12-16T11:41:30.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 7,
+  "sourcesRedigees": 8,
   "themeOK": true,
   "galerie": [
    {
@@ -74255,171 +74429,6 @@
    "nom": "Beijing, Chine",
    "lat": 39.904,
    "lon": 116.407
-  }
- },
- {
-  "id": "dd4508b1bf",
-  "titre": "Boîtiers blancs R‑PASS et bleus ECPL : la nouvelle technologie de contrôle de l'écotaxe poids lourds en Grand…",
-  "titreOriginal": "Après les boîtiers bleus dans l'Est, de nouveaux boîtiers blancs font leur apparition sur nos autoroutes",
-  "chapo": "Des boîtiers installés le long des autoroutes d'Alsace et du Grand Est, de couleur blanche ou bleue, ne sont pas des radars de vitesse mais des capteurs dédiés à la collecte de l'écotaxe poids lourds, qui entrera en vigueur en 2027.",
-  "resume": "Les boîtiers R‑PASS (blancs) et ECPL (bleus) sont des dispositifs de mesure et de vérification de la redevance poids lourds sur les routes du Grand Est. Leur mise en service est prévue pour le 1er janvier 2027 en Alsace et le 2 avril 2027 dans le reste de la région.",
-  "corps": [
-   "Ces nouvelles installations, visibles le long de l’A35, de l’A36 et de plusieurs autoroutes du Grand Est, sont des boîtiers de type R‑PASS (blancs) ou ECPL (bleus). Contrairement aux radars classiques, ils ne mesurent pas la vitesse ; ils identifient les véhicules de plus de 3,5 t et vérifient que la redevance écologique poids lourds a été réglée. Le système s’appuie sur des capteurs embarqués capables de lire les données d’identification du véhicule (plaque d’immatriculation, catégorie de poids, classe environnementale) et de calculer le tarif kilométrique, estimé à environ 0,15 €/km, modulé selon le tonnage et la motorisation.",
-   "Le déploiement s’étend sur 220 km d’autoroutes en Alsace (R‑PASS) et 525 km dans le reste du Grand Est (ECPL), couvrant des axes majeurs comme l’A35, l’A36, l’A31 ou la RN4. La collecte s’effectuera automatiquement, sans intervention du conducteur, et les données seront transmises aux autorités fiscales régionales. Cette technologie vise à simplifier le paiement de l’écotaxe, à améliorer la traçabilité des trajets lourds et à encourager le renouvellement de flottes vers des véhicules moins polluants."
-  ],
-  "lexique": [
-   {
-    "terme": "Ecotaxe poids lourds",
-    "definition": "Taxe kilométrique appliquée aux véhicules de transport de marchandises de plus de 3,5 t, calculée en fonction du poids, du kilométrage parcouru et de la classe environnementale du véhicule."
-   },
-   {
-    "terme": "R‑PASS",
-    "definition": "Système de boîtiers blancs déployés en Alsace pour la collecte de l’écotaxe poids lourds, identique aux boîtiers ECPL mais différencié par la couleur."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.LddhIl02rm8y5Z8BJinSOA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Autoplus via MSN",
-   "lien": "https://www.msn.com/fr-xl/actualite/other/apr%C3%A8s-les-bo%C3%AEtiers-bleus-dans-l-est-de-nouveaux-bo%C3%AEtiers-blancs-font-leur-apparition-sur-nos-autoroutes/ar-AA2joD50",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les boîtiers utilisent des capteurs de lecture de plaque d’immatriculation et des systèmes de classification du poids du véhicule pour identifier chaque passage. Les informations sont envoyées en temps réel à un serveur central qui calcule le montant dû selon le kilomètre parcouru, le tonnage et la classe environnementale, puis génère la facturation automatisée.",
-   "applications": "Contrôle automatisé de la redevance poids lourds sur les réseaux autoroutiers, amélioration du suivi environnemental du transport routier, incitation à l’utilisation de véhicules plus propres grâce à une tarification différenciée."
-  },
-  "format": "moyen",
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 42,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:15:04.042Z",
-  "dateOriginale": "2026-12-12T08:00:58.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/apres-les-boitiers-bleus-dans-lest-de-nouveaux-boitiers-blancs-font-leur-apparition-sur-nos-autoroutes-1480647.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Après les boîtiers bleus dans l'Est, de nouveaux boîtiers blancs font leur apparition sur nos autoroutes",
-    "date": "2026-12-12T08:00:58.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Strasbourg, France",
-   "lat": 48.573,
-   "lon": 7.752
-  }
- },
- {
-  "id": "a19971d704",
-  "titre": "PlayStation Portal 128 Go : un stockage mystérieux pour le streaming",
-  "titreOriginal": "Le nouveau PS Portal embarque 128 Go de stockage... mais personne ne sait vraiment à quoi ils vont servir",
-  "chapo": "Sony a ajouté 128 Go de mémoire interne à son PlayStation Portal, mais l’usage de cet espace reste flou. Le dispositif, dédié au Remote Play et au cloud gaming, ne devient pas une console autonome.",
-  "resume": "Le nouveau PlayStation Portal intègre 128 Go de stockage interne, une première pour ce lecteur à distance. Sony n’a pas encore précisé l’utilité de cette capacité, qui ne permet pas d’installer de jeux locaux.",
-  "corps": [
-   "Le PlayStation Portal, lancé en 2023 comme accessoire de streaming pour la PS5, vient d’être mis à jour avec 128 Go de mémoire interne, selon le magazine japonais Famitsu. Cette capacité, inhabituelle pour un appareil qui ne fait que diffuser des jeux via Remote Play ou le cloud PlayStation Plus Premium, soulève de nombreuses interrogations. Sony précise que ces gigaoctets ne serviront pas à installer des titres directement sur le dispositif, excluant ainsi une transformation en console portable autonome. La puce Snapdragon 662 qui équipe le Portal n’est pas conçue pour faire tourner localement les jeux les plus exigeants, même si certains évoquent la possibilité de jeux rétro (PS1, PS2, PSP).",
-   "La mise à jour logicielle 8.0.0 du Portal, récemment déployée, améliore le menu rapide et ouvre le cloud gaming aux comptes enfants disposant d’un abonnement Premium, favorisant le jeu simultané en famille. Sony évoque toutefois de « futures fonctionnalités » qui pourraient exploiter le nouveau stockage, sans en dévoiler les détails. Le modèle Midnight Black, doté de cette capacité, reste limité au Japon et à la Corée du Sud, aucune annonce de sortie en Europe pour le moment."
-  ],
-  "lexique": [
-   {
-    "terme": "Remote Play",
-    "definition": "Fonction qui permet de diffuser les jeux d’une console PlayStation sur un appareil distant via le réseau."
-   },
-   {
-    "terme": "Cloud gaming",
-    "definition": "Service qui exécute les jeux sur des serveurs distants et transmet le flux vidéo à l’appareil de l’utilisateur."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2166901/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-643729-le-nouveau-ps-portal-embarque-128-go-de-stockage-mais-personne-ne-sait-vraiment-a-quoi-ils-vont-servir.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le Portal se connecte à une PS5 via Remote Play ou au cloud gaming de Sony. Le stockage interne de 128 Go n’est pas utilisé pour installer des jeux, mais pourrait servir à stocker des données temporaires, des mises à jour ou des futures fonctions logicielles.",
-   "applications": "Streaming de jeux depuis la PS5, accès au cloud gaming PlayStation Plus Premium, éventuelles futures fonctions locales (ex. sauvegardes, contenus additionnels)."
-  },
-  "format": "moyen",
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 42,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:15:04.042Z",
-  "dateOriginale": "2026-12-12T08:29:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-643729-le-nouveau-ps-portal-embarque-128-go-de-stockage-mais-personne-ne-sait-vraiment-a-quoi-ils-vont-servir.html",
-    "titre": "Le nouveau PS Portal embarque 128 Go de stockage... mais personne ne sait vraiment à quoi ils vont servir",
-    "date": "2026-12-12T08:29:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.qgBZmcZbBEooaB1vTtF3gg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Clubic via MSN",
-    "lien": "https://www.msn.com/fr-fr/gaming/g%C3%A9n%C3%A9ral/le-nouveau-ps-portal-embarque-128-go-de-stockage-mais-personne-ne-sait-vraiment-%C3%A0-quoi-ils-vont-servir/ar-AA2jobaU",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/19e9dc482166901/1355x1128/smart/test-playstation-portal.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643729-le-nouveau-ps-portal-embarque-128-go-de-stockage-mais-personne-ne-sait-vraiment-a-quoi-ils-vont-servir.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2482720/raw?fit=smartCrop&width=440&height=520&hash=9528271bf18f33ee705397c56985aebaa22c3ec9",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643729-le-nouveau-ps-portal-embarque-128-go-de-stockage-mais-personne-ne-sait-vraiment-a-quoi-ils-vont-servir.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2484493/raw.webp?fit=smartCrop&width=720&height=300&hash=f28e01b34bde94d21eee5c5d17c245bc0e1875f9",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643729-le-nouveau-ps-portal-embarque-128-go-de-stockage-mais-personne-ne-sait-vraiment-a-quoi-ils-vont-servir.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2467735/raw.webp?fit=smartCrop&width=720&height=300&hash=ceb5854955897c98c45b6d9df9c81b6bd5f602d8",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643729-le-nouveau-ps-portal-embarque-128-go-de-stockage-mais-personne-ne-sait-vraiment-a-quoi-ils-vont-servir.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2263964/raw.webp?fit=smartCrop&width=720&height=300&hash=b8367ace5fccc3e15d67af0f91ad220c72721423",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643729-le-nouveau-ps-portal-embarque-128-go-de-stockage-mais-personne-ne-sait-vraiment-a-quoi-ils-vont-servir.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Tokyo, Japon",
-   "lat": 35.676,
-   "lon": 139.65
   }
  }
 ]
