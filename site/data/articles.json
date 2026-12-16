@@ -1,5 +1,595 @@
 [
  {
+  "id": "305bb901a0",
+  "titre": "Windows 11 : Microsoft modernise son outil « Exécuter »",
+  "titreOriginal": "Windows 11 : comment débloquer la nouvelle boîte de dialogue Exécuter ?",
+  "chapo": "Héritée de Windows 95, la célèbre boîte de dialogue « Exécuter » de Windows 11 subit une refonte visuelle et technique pour s'aligner sur les standards actuels de l'interface Fluent Design.",
+  "resume": "Microsoft déploie une version modernisée de sa boîte de dialogue Exécuter sur Windows 11, offrant un design harmonisé et des performances de lancement optimisées. Cette mise à jour, incluse dans le dernier Patch Tuesday, marque l'abandon du bouton « Parcourir » au profit d'une interface épurée.",
+  "corps": [
+   "La nouvelle interface de la boîte de dialogue « Exécuter » de Windows 11 abandonne son esthétique vieillissante pour adopter les codes du Fluent Design. Outre des bords arrondis et une adaptation automatique aux modes clair et sombre de l'OS, Microsoft a optimisé son temps de chargement, passant de 103 ms à 94 ms en moyenne. Le champ de saisie a été élargi pour améliorer la lisibilité des commandes.",
+   "Cette évolution s'accompagne d'une simplification fonctionnelle : le bouton « Parcourir », jugé obsolète par l'éditeur, a été supprimé. L'outil intègre désormais un accès facilité au répertoire personnel via la commande « ~\\ » et conserve la navigation dans l'historique via les flèches du clavier. Cette fonctionnalité est accessible suite à l'installation de la mise à jour KB5135566, bien que son activation reste optionnelle pour le moment."
+  ],
+  "lexique": [
+   {
+    "terme": "Fluent Design",
+    "definition": "Langage de conception visuelle développé par Microsoft pour ses interfaces logicielles, caractérisé par l'utilisation de la transparence, du flou, de la lumière et de mouvements fluides."
+   },
+   {
+    "terme": "Patch Tuesday",
+    "definition": "Terme désignant le deuxième mardi de chaque mois, date à laquelle Microsoft publie traditionnellement ses mises à jour de sécurité et correctifs pour ses systèmes d'exploitation."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://fallback2.jam-software.com/sites/default/files/2021-10/Blog-Content-Image_Win-11-Desktop_2021-10-19_EN.png",
+   "credit": "Photo : fallback2.jam-software.com",
+   "lien": "https://fallback2.jam-software.com/blog/windows-11-new-features.shtml",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La boîte de dialogue, accessible via le raccourci clavier Win + R, permet d'exécuter des commandes système ou de lancer des applications directement via leur chemin d'accès. La version modernisée utilise les bibliothèques d'interface Fluent Design de Windows 11 pour s'adapter au thème du système.",
+   "applications": "Utilisation avancée du système d'exploitation, lancement rapide de programmes, accès direct aux répertoires système et exécution de scripts ou de commandes système."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 11",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 56,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Tom's Guide FR",
+    "url": "https://www.tomsguide.fr/windows-11-comment-debloquer-la-nouvelle-boite-de-dialogue-executer/",
+    "titre": "Windows 11 : comment débloquer la nouvelle boîte de dialogue Exécuter ?",
+    "date": "2026-12-16T15:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://assets.entrepreneur.com/content/3x2/2000/1707428083-ENT-MicrosoftWindows11Pro.jpeg",
+    "credit": "Photo : utpaqp.edu.pe",
+    "lien": "https://utpaqp.edu.pe/post/windows-11-operating-system-kufuzi/windows-11-operating-system",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/jPc5AgCewMJvE4HRWoGXpU-1920-80.png",
+    "credit": "Photo : techradar.com",
+    "lien": "https://www.techradar.com/news/windows-11-dont-worry-power-users-theres-something-here-for-you-too",
+    "ia": false
+   },
+   {
+    "url": "https://www.kapilarya.com/assets/W11-24H2-scaled.jpg",
+    "credit": "Photo : digital.hammer-seiten.de",
+    "lien": "https://digital.hammer-seiten.de/windows-11-home-to-windows-11-enterprise/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "da773b66e8",
+  "titre": "Une faille critique vieille de 24 ans corrigée dans Oracle Database",
+  "titreOriginal": "Oracle corrige une faille critique vieille de 24 ans dans Oracle Database",
+  "chapo": "Une vulnérabilité majeure, baptisée Oracle24Shell, a été découverte au sein du composant XML d'Oracle Database. Présente depuis deux décennies, elle permettait une prise de contrôle à distance sans authentification.",
+  "resume": "Oracle a déployé un correctif pour une faille de sécurité critique présente dans ses bases de données depuis 2002. Cette vulnérabilité, détectée grâce à l'IA, permettait l'exécution de commandes à distance sans identifiants.",
+  "corps": [
+   "La vulnérabilité, référencée CVE-2026-127507 et surnommée Oracle24Shell, vient d'être colmatée lors de la mise à jour de sécurité de décembre 2026. Identifiée par des chercheurs utilisant des outils d'analyse assistés par intelligence artificielle, cette faille résidait dans le composant Oracle XML Database (XDB). Elle permettait à un attaquant d'exécuter des commandes système avec les privilèges du compte oracle sans avoir besoin de s'authentifier au préalable.",
+   "Le problème provenait d'une erreur de calcul mémoire lors du traitement des en-têtes HTTP, une faille qui a traversé les versions du logiciel depuis 2002. Bien qu'aucune exploitation malveillante n'ait été signalée à ce jour, la publication d'une démonstration technique pousse les administrateurs à appliquer les correctifs d'urgence. Les versions 19.33 et 23.26.4 d'Oracle Database intègrent désormais le patch nécessaire pour sécuriser les infrastructures."
+  ],
+  "lexique": [
+   {
+    "terme": "CVE",
+    "definition": "Identifiant unique attribué à une faille de sécurité informatique pour faciliter son suivi et sa gestion par les experts."
+   },
+   {
+    "terme": "RCE",
+    "definition": "Type de vulnérabilité permettant à un attaquant d'exécuter du code malveillant sur une machine distante sans autorisation."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/oracle24shell_faille_critique_oracle_database_jpg_588b696127.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite une erreur de calcul dans la gestion de la mémoire lors du traitement des en-têtes HTTP par le composant XDB, permettant une écriture hors zone mémoire autorisée et l'exécution de code arbitraire.",
+   "applications": "Sécurisation des bases de données d'entreprise contre les intrusions à distance."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Oracle Database",
+  "lieu": {
+   "nom": "Austin, États-Unis",
+   "lat": 30.39,
+   "lon": -97.74
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:18:47.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "titre": "Oracle corrige une faille critique vieille de 24 ans dans Oracle Database",
+    "date": "2026-12-16T15:18:47.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/afnic_etude_reussir_avec_le_web_2026_tpe_pme_fr_fond_bleu_jpg_52f51dcb78.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Sans_titre_27_novembre_2026_a_11_23_19_84d3b0be0b.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/quantum_act_commission_europeenne_strasbourg_f5e2f6405e.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/ilovepdf_53bade8ed7.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "37f2d6fb36",
+  "titre": "Meta déploie Muse : un agent IA pour automatiser vos tâches sur Windows",
+  "titreOriginal": "Meta déploie son agent IA Muse sur Windows pour prendre en charge les tâches du quotidien",
+  "chapo": "Meta étend son écosystème d'intelligence artificielle avec le lancement de Muse, un assistant capable d'automatiser des actions quotidiennes directement sur Windows.",
+  "resume": "Disponible sur le Microsoft Store, cet agent IA permet de déléguer des tâches répétitives comme la prise de rendez-vous ou le remplissage de formulaires. L'application nécessite Windows 10 ou une version ultérieure pour fonctionner.",
+  "corps": [
+   "Meta poursuit l'intégration de ses outils d'intelligence artificielle en lançant Muse sur le système d'exploitation de Microsoft. Après des déploiements sur mobile (iOS, Android), macOS et le Web, l'entreprise rend son agent accessible aux utilisateurs de PC. L'application est téléchargeable gratuitement via le Microsoft Store.",
+   "L'objectif principal de Muse est de simplifier le quotidien en prenant en charge des actions concrètes. L'agent est conçu pour automatiser des tâches laborieuses, telles que la planification de rendez-vous ou le remplissage de formulaires en ligne. Cette approche s'inscrit dans la tendance actuelle des agents IA autonomes, capables d'interagir avec les interfaces logicielles pour le compte de l'utilisateur.",
+   "Sur le plan technique, l'application est compatible avec les architectures x64 et ARM64. Bien que les modèles d'IA soient généralement gourmands en calcul, Muse déporte une part significative de ses opérations dans le cloud, ce qui limite la charge locale sur le processeur. L'installation nécessite toutefois un compte Meta actif et une configuration minimale sous Windows 10 (version 19041.0 ou supérieure).",
+   "L'utilisation d'un tel outil demande une vigilance particulière concernant la confidentialité. Comme Muse peut accéder aux fichiers et aux données de l'utilisateur pour accomplir ses missions, il est essentiel de paramétrer précisément les autorisations accordées à l'application. Le contrôle reste entre les mains de l'utilisateur, qui doit valider les accès avant de déléguer des actions sensibles."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Programme capable d'exécuter des tâches de manière autonome en interagissant avec des logiciels ou des services pour atteindre un objectif précis."
+   },
+   {
+    "terme": "Cloud",
+    "definition": "Infrastructure de serveurs distants permettant d'exécuter des calculs complexes sans solliciter la puissance de la machine locale."
+   },
+   {
+    "terme": "Architecture ARM64",
+    "definition": "Type d'architecture de processeur optimisée pour l'efficacité énergétique, de plus en plus utilisée dans les ordinateurs portables modernes."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-iaetalgorithmes.webp",
+   "credit": "Photo : Next",
+   "lien": "https://next.ink/272591/meta-lance-son-agent-ia-muse-en-europe/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'agent Muse s'installe comme une application classique sur Windows et se connecte à un compte Meta. Il utilise le cloud pour traiter les requêtes et peut interagir avec des formulaires ou des outils de planification selon les autorisations accordées par l'utilisateur.",
+   "innovation": "L'automatisation directe de tâches administratives et de saisie de données sur un environnement de bureau Windows par un agent IA intégré.",
+   "applications": "Prise de rendez-vous automatique, remplissage de formulaires en ligne, gestion de tâches répétitives sur ordinateur.",
+   "limites": "Nécessite des autorisations d'accès aux fichiers et données personnelles, dépendance à une connexion internet pour le traitement cloud, vigilance requise sur la gestion des accès."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Meta AI",
+  "lieu": {
+   "nom": "Menlo Park, États-Unis",
+   "lat": 37.485,
+   "lon": -122.148
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 65,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:19:27.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Siècle Digital",
+    "url": "https://siecledigital.fr/2026/12/16/meta-deploie-son-agent-ia-muse-sur-windows-pour-prendre-en-charge-les-taches-du-quotidien/",
+    "titre": "Meta déploie son agent IA Muse sur Windows pour prendre en charge les tâches du quotidien",
+    "date": "2026-12-16T15:19:27.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTlIwcHRwenFfWFBVbEJkc0xyOVRSek04Y0l5eTVrd1pFeC13SmhXWUE3ZHh6NTZyS3ZSYjNoYXBkY2lpODlMeHBjUTBlQ3BCenF1Z3JERk40RHFnalVYX2JpZ0lJcTgwd2xGY0pnR214M21nX3BXNjU3dXQzTEk2ejFXVWZlWmF6QXIyVGpVVGJzLUk5dVZTQU9BNWtrNUZobEdKbTByN3lFcExYX0VOSzNQc3UxUENOWm1kbFFn?oc=5",
+    "titre": "Meta Muse sur Windows : fonctions et disponibilité",
+    "date": "2026-12-15T21:23:24.000Z",
+    "langue": "fr",
+    "extrait": "Meta Muse sur Windows : fonctions et disponibilité. Meta Muse sur Windows : fonctions et disponibilité KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "cbd5cc1582",
+  "titre": "Souveraineté SASE : la localisation des données ne suffit plus",
+  "titreOriginal": "Joe Tomasello, Netskope : Localiser ses données, critère insuffisant pour garantir la souveraineté SASE",
+  "chapo": "Pour garantir une réelle souveraineté numérique, les entreprises doivent auditer l'ensemble de leur architecture SASE et dépasser le simple argument marketing de l'hébergement local.",
+  "resume": "La simple présence d'un centre de données local ne suffit pas à garantir la souveraineté d'une architecture SASE. Selon les experts, il faut également analyser le transport, le traitement des données et la gestion des métadonnées pour éviter toute fuite hors des frontières.",
+  "corps": [
+   "La question de la souveraineté numérique s'impose avec force en France, où une majorité d'utilisateurs et d'entreprises réclament des solutions renforcées en matière de cybersécurité et de cloud. Pourtant, dans le domaine des architectures SASE (Secure Access Service Edge), qui combinent réseau et sécurité, un piège commercial persiste : se contenter de vérifier l'emplacement physique des serveurs d'hébergement.",
+   "Selon Joe Tomasello, expert chez Netskope, cette garantie géographique est largement insuffisante. Une véritable souveraineté repose sur quatre piliers indissociables. Outre le lieu de stockage, le transport du trafic doit s'effectuer exclusivement via des opérateurs locaux sans transit international non maîtrisé. De plus, les opérations d'inspection et d'analyse de la sécurité doivent être réalisées sur le territoire concerné.",
+   "Le dernier point de vigilance concerne la gouvernance des métadonnées. Souvent, les fournisseurs, portés par une architecture technique complexe séparant les plans de données et de gestion, exportent ces données administratives vers des plateformes internationales partagées. Les entreprises perdent alors le contrôle de ces informations pourtant hautement sensibles.",
+   "Enfin, la grille d'évaluation s'élargit aux dimensions opérationnelles et technologiques. Le contrôle des accès par les équipes du prestataire et la maîtrise des clés de chiffrement ou du déploiement sur site constituent des critères déterminants. Chaque manquement expose l'entreprise à des risques réglementaires qu'il convient d'anticiper rigoureusement."
+  ],
+  "lexique": [
+   {
+    "terme": "SASE",
+    "definition": "Secure Access Service Edge, une architecture réseau qui combine des fonctions de sécurité et de réseau étendu (WAN) livrées sous forme de service cloud."
+   },
+   {
+    "terme": "Métadonnées",
+    "definition": "Données qui décrivent ou fournissent des informations sur d'autres données générées lors des opérations de transport et de traitement."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.t5i5cAcFjxacO0Htts1rAA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet",
+   "lien": "https://www.zdnet.fr/tribune/joe-tomasello-netskope-localiser-ses-donnees-critere-insuffisant-pour-garantir-la-souverainete-sase-509448.htm",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Une architecture SASE intègre des fonctions de réseau et de sécurité cloud à travers plusieurs couches, notamment les plans de données pour le trafic en temps réel et les plans de gestion pour l'administration.",
+   "innovation": "L'approche globale de la souveraineté SASE qui intègre le transport, le traitement, les métadonnées et le contrôle des clés de chiffrement, au-delà du simple stockage local.",
+   "applications": "Sécurisation des réseaux d'entreprise et protection des données sensibles pour les organisations soumises à des réglementations strictes en matière de souveraineté.",
+   "limites": "La complexité technique des architectures multi-couches des fournisseurs rend difficile un contrôle total et transparent de l'ensemble des flux et métadonnées."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Secure Access Service Edge",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:29:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/tribune/joe-tomasello-netskope-localiser-ses-donnees-critere-insuffisant-pour-garantir-la-souverainete-sase-509448.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Joe Tomasello, Netskope : Localiser ses données, critère insuffisant pour garantir la souveraineté SASE",
+    "date": "2026-12-16T15:29:28.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNTVVTUS1sUUZ1aVRIclU0QjBKWHA1Wlo2Uk54dmkwRXVZRi04NDRFYVhXR0hhdGJ2QjJSbHRheFB3a0pUOXZQaVJXY2VMWmkycWsyR2kxbGM1NDdQWDB5Ri0yaGxJRjgybkFNV3VBM2tEc3BrS1oxMUw1YUJJV0ljWUREcm9HOGM0blFlQmNXTnV5VGxhMjV0VGw2TWdHb1Fuem5HZ2xzdkZ5N3BscU1SSlZycy0yVm9BbzVsbWtrRmF2amJVM1NaUkZ5blJwazlPU3lXdGV3?oc=5",
+    "titre": "Joe Tomasello, Netskope : Localiser ses données, critère insuffisant pour garantir la souveraineté SASE",
+    "date": "2026-12-16T15:29:28.000Z",
+    "langue": "fr",
+    "extrait": "Joe Tomasello, Netskope : Localiser ses données, critère insuffisant pour garantir la souveraineté SASE. Joe Tomasello, Netskope : Localiser ses données, critère insuffisant pour garantir la souveraineté SASE ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "1dab374c82",
+  "titre": "VPN et IPv6 : le risque méconnu de fuite de données",
+  "titreOriginal": "VPN et IPv6 : votre adresse reste-t-elle vraiment masquée ?",
+  "chapo": "L'adoption croissante de l'IPv6 par les opérateurs internet expose les utilisateurs de VPN à des fuites d'identité numérique si le logiciel n'est pas correctement configuré.",
+  "resume": "De nombreux services VPN ne gèrent pas nativement le protocole IPv6, créant des failles où le trafic contourne le tunnel sécurisé. Cette vulnérabilité permet aux sites visités de révéler votre adresse IP réelle et de corréler vos sessions de navigation.",
+  "corps": [
+   "Avec l'épuisement des adresses IPv4, les fournisseurs d'accès déploient massivement l'IPv6. Contrairement à l'IPv4, qui passe souvent par un système de traduction d'adresses (NAT), l'IPv6 attribue à chaque appareil une adresse publique directement routable. Le problème survient lorsqu'un client VPN se contente de sécuriser le trafic IPv4 : le système d'exploitation, privilégiant naturellement l'IPv6, peut alors acheminer certaines requêtes en clair, hors du tunnel chiffré. Cette fuite expose directement l'adresse attribuée par votre opérateur, rendant le masquage inefficace.",
+   "Les solutions varient selon les éditeurs : certains VPN bloquent strictement tout trafic IPv6, d'autres tentent de le transporter via un tunnel natif ou conseillent une désactivation manuelle sur l'appareil. Une étude récente souligne l'ampleur du phénomène, révélant que selon le service utilisé, une part significative des utilisateurs de VPN « IPv4 seul » expose involontairement son adresse IPv6 native. Cette faille permet non seulement d'identifier l'abonné via son préfixe réseau, mais peut également entraîner des fuites DNS si les requêtes sont traitées par les serveurs de l'opérateur."
+  ],
+  "lexique": [
+   {
+    "terme": "IPv6",
+    "definition": "Protocole réseau de nouvelle génération succédant à l'IPv4, offrant un espace d'adressage quasi illimité pour connecter les appareils à internet."
+   },
+   {
+    "terme": "Tunnel VPN",
+    "definition": "Connexion chiffrée établie entre l'appareil de l'utilisateur et un serveur distant, encapsulant le trafic pour le rendre illisible par des tiers."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/article/26/269342/0d4317a3-vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee.png",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/vpn/vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee-a269342.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le protocole IPv6 permet aux appareils de communiquer directement sur internet. Si le client VPN ne redirige pas ce trafic spécifique dans son tunnel sécurisé, les navigateurs et applications utilisent la connexion directe de l'opérateur, contournant ainsi la protection du VPN.",
+   "applications": "Sécurisation des communications réseau, anonymisation des sessions de navigation et protection de la vie privée contre le traçage par adresse IP."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Réseau privé virtuel",
+  "lieu": {
+   "nom": "Californie, États-Unis",
+   "lat": 36.778,
+   "lon": -119.418
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/vpn/vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee-a269342.html",
+    "titre": "VPN et IPv6 : votre adresse reste-t-elle vraiment masquée ?",
+    "date": "2026-12-16T15:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/article/26/269342/885d9d7e-vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/vpn/vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee-a269342.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/article/26/269342/fcf92e1e-vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/vpn/vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee-a269342.html",
+    "ia": false
+   },
+   {
+    "url": "https://master-vpn.fr/img/schemas-explicatif-vpn.png",
+    "credit": "Photo : master-vpn.fr",
+    "lien": "https://master-vpn.fr/definition-vpn",
+    "ia": false
+   },
+   {
+    "url": "https://www.ionos.fr/digitalguide/fileadmin/DigitalGuide/Screenshots/internet-vpn.png",
+    "credit": "Photo : ionos.fr",
+    "lien": "https://www.ionos.fr/digitalguide/serveur/know-how/les-types-de-reseaux-informatiques-a-connaitre/",
+    "ia": false
+   },
+   {
+    "url": "https://img.freepik.com/vecteurs-premium/systeme-technologie-vpn-navigateur-reseau-prive-virtuel-debloquer-site-web-connexion-reseau-securisee-protection-vie-privee_199064-1149.jpg?w=1060",
+    "credit": "Photo : fr.freepik.com",
+    "lien": "https://fr.freepik.com/vecteurs-premium/systeme-technologie-vpn-navigateur-reseau-prive-virtuel-debloquer-site-web-connexion-reseau-securisee-protection-vie-privee_31279825.htm",
+    "ia": false
+   },
+   {
+    "url": "https://image.freepik.com/vecteurs-libre/vpn-reseau-prive-virtuel-connexion-vpn-securisee-cybersecurite-confidentialite_127544-146.jpg",
+    "credit": "Photo : fr.freepik.com",
+    "lien": "https://fr.freepik.com/vecteurs-premium/vpn-reseau-prive-virtuel-connexion-vpn-securisee-cybersecurite-confidentialite_5663939.htm",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "bc91041a02",
+  "titre": "Strava intègre l'IA Gemini pour analyser les performances sportives",
+  "titreOriginal": "Votre carte Strava peut devenir une œuvre d’art, ce cycliste l’a prouvé avec un Père Noël géant",
+  "chapo": "L'application de suivi d'activité Strava franchit une nouvelle étape en intégrant l'intelligence artificielle Gemini pour offrir une analyse approfondie des données d'entraînement de ses utilisateurs.",
+  "resume": "Strava a récemment déployé une intégration avec l'IA Gemini pour analyser les sorties sportives. Cette fonctionnalité permet aux utilisateurs de mieux comprendre leurs performances à partir des données GPS et biométriques collectées.",
+  "corps": [
+   "L'intégration de l'intelligence artificielle générative, via le modèle Gemini, marque une évolution significative pour Strava. Cette technologie permet désormais de traiter et d'interpréter les volumes importants de données générés par les capteurs des montres connectées et des smartphones lors des activités physiques. Au-delà du simple tracé GPS, l'IA aide à contextualiser les efforts, en identifiant des tendances ou des anomalies dans les performances sportives des utilisateurs.",
+   "Cette avancée technologique s'inscrit dans une tendance plus large où les plateformes de fitness exploitent le traitement de données pour offrir des conseils personnalisés. En croisant les informations de fréquence cardiaque, de dénivelé et de vitesse, Gemini peut fournir des résumés détaillés ou des analyses de progression, transformant les données brutes en informations exploitables pour les athlètes amateurs comme confirmés."
+  ],
+  "lexique": [
+   {
+    "terme": "Intelligence artificielle générative",
+    "definition": "Type d'intelligence artificielle capable de créer du contenu (texte, code, images) à partir de données existantes, ici utilisée pour analyser et synthétiser des données sportives."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.mos.cms.futurecdn.net/2fFc7otsXidhTqkrWZm82Z.jpg",
+   "credit": "Photo : tomsguide.com",
+   "lien": "https://www.tomsguide.com/wellness/fitness/strava-and-runna-launch-joint-subscription-heres-what-you-need-to-know",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'intégration utilise les API de Google Gemini pour analyser les données d'activité (GPS, temps, biométrie) enregistrées sur la plateforme Strava, permettant ainsi de générer des résumés textuels et des analyses de performance automatisées.",
+   "applications": "Analyse automatisée des entraînements, interprétation des données de santé, suivi de progression sportive personnalisé."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Strava",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:28:06.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/votre-carte-strava-peut-devenir-une-oeuvre-dart-ce-cycliste-la-prouve-avec-un-pere-noel-geant.html",
+    "titre": "Votre carte Strava peut devenir une œuvre d’art, ce cycliste l’a prouvé avec un Père Noël géant",
+    "date": "2026-12-16T15:28:06.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://s1.elespanol.com/2024/05/16/elandroidelibre/855675254_242346493_1706x960.jpg",
+    "credit": "Photo : elespanol.com",
+    "lien": "https://www.elespanol.com/elandroidelibre/noticias-y-novedades/20240516/strava-mejor-nunca-app-hacer-deporte-acelera-ritmo-nuevas-funciones-modo-oscuro/855664869_0.html",
+    "ia": false
+   },
+   {
+    "url": "https://d3nn82uaxijpm6.cloudfront.net/assets/website/mobile/img-mobile-phones-58745fa9bd930b07f7a53d21d8a245915c6a851aab426b17833ea19d5041bb86.jpg",
+    "credit": "Photo : strava.com",
+    "lien": "https://www.strava.com/mobile?hl=fr-FR",
+    "ia": false
+   },
+   {
+    "url": "https://hips.hearstapps.com/hmg-prod/images/strava-desktop-login-1545164458.jpg?crop=0.764xw:0.905xh;0.0780xw",
+    "credit": "Photo : runnersworld.com",
+    "lien": "https://www.runnersworld.com/beginner/g25619156/what-is-strava/",
+    "ia": false
+   },
+   {
+    "url": "https://lh3.googleusercontent.com/PrmdaXyF9ya2dnJ324UgVizqU-73MI718o5FxtF2O8xDNuLWehNAQkpkj5UkVvFiDBw=h900",
+    "credit": "Photo : play.google.com",
+    "lien": "https://play.google.com/store/apps/details?id=com.strava&hl=en_GB",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "ce2b10303e",
+  "titre": "OpenAI plaide pour une agence fédérale de contrôle des IA",
+  "titreOriginal": "OpenAI veut que Washington puisse suspendre le développement des modèles d’IA jugés trop dangereux",
+  "chapo": "Face aux risques potentiels des modèles les plus avancés, OpenAI suggère la création d'une autorité de régulation dédiée pour encadrer leur développement.",
+  "resume": "Les dirigeants d'OpenAI proposent la mise en place d'une agence gouvernementale pour superviser la sécurité des intelligences artificielles. L'objectif est d'éviter que les capacités des systèmes ne deviennent incontrôlables ou dangereuses pour l'humanité.",
+  "corps": [
+   "La montée en puissance des modèles d'intelligence artificielle soulève des inquiétudes croissantes quant à leur autonomie et leur sécurité. Sam Altman et Greg Brockman, figures de proue d'OpenAI, estiment que le cadre actuel est insuffisant. Ils préconisent la création d'une agence fédérale américaine capable de surveiller les avancées technologiques les plus critiques, afin de garantir que les garde-fous nécessaires soient toujours en place face à des systèmes de plus en plus complexes.",
+   "Cette proposition vise notamment à prévenir les risques liés à l'exploitation de failles informatiques par des IA autonomes ou à des dérives incontrôlées. Au-delà de la simple régulation, cette structure aurait pour mission de vérifier la sécurité des infrastructures de calcul et des modèles avant leur déploiement à grande échelle, assurant ainsi une maîtrise humaine sur des technologies dont la puissance de calcul ne cesse de croître."
+  ],
+  "lexique": [
+   {
+    "terme": "Modèle d'IA",
+    "definition": "Algorithme complexe entraîné sur de vastes ensembles de données pour effectuer des tâches spécifiques, comme la génération de texte ou l'analyse de données."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.reuters.com/resizer/v2/GPCGCUPEXBKD5INQ5JSLNITYDE.jpg?auth=1a18d7eb3f3aa0f22b2a7e816feba1ae7cd8343714f91fbb515d92d3e1607bb1&width=3309&quality=80",
+   "credit": "Photo : ulb.pushjournal.org",
+   "lien": "https://ulb.pushjournal.org/openai-ノイス-openai-文字起こし-音声-anime-ai-remaster-比較映像/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'agence fédérale agirait comme un organe de contrôle et de certification, capable d'auditer les modèles d'IA puissants et de suspendre leur développement ou leur déploiement si les protocoles de sécurité ne sont pas respectés.",
+   "applications": "Sécurisation des modèles d'IA générative, prévention des cyberattaques automatisées, encadrement éthique du développement technologique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:16:41.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Siècle Digital",
+    "url": "https://siecledigital.fr/2026/12/16/openai-veut-que-washington-puisse-suspendre-le-developpement-des-modeles-dia-juges-trop-dangereux/",
+    "titre": "OpenAI veut que Washington puisse suspendre le développement des modèles d’IA jugés trop dangereux",
+    "date": "2026-12-16T15:16:41.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cloudfront-us-east-2.images.arcpublishing.com/reuters/Q2V6GTQXBVNPVHWAYZV4OJBQB4.jpg",
+    "credit": "Photo : reuters.com",
+    "lien": "https://www.reuters.com/technology/artificial-intelligence/openai-working-new-reasoning-technology-under-code-name-strawberry-2024-07-12/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "0071950910",
   "titre": "Hyundai Nexo : 1 468 km d'autonomie à l'hydrogène, un record mondial",
   "titreOriginal": "1 468 km avec un seul plein : la voiture à hydrogène de Hyundai relance le match face à l’électrique",
@@ -111,7 +701,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://www.picclickimg.com/PqAAAOSw8uNmSZ6N/Communication-en-champ-proche-développements-récents-et.webp",
+   "credit": "Photo : picclick.fr",
+   "lien": "https://picclick.fr/Communication-en-champ-proche-développements-récents-et-395149761608.html",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "La technologie NFC repose sur l'induction électromagnétique. Lorsqu'un appareil émetteur (le smartphone) s'approche d'un récepteur (terminal de paiement, borne), un champ magnétique est créé, permettant le transfert de données sécurisées par radiofréquence à courte portée.",
    "applications": "Paiement sans contact, validation de titres de transport, appairage rapide d'appareils Bluetooth, lecture de tags NFC (domotique, informations), accès sécurisés."
@@ -142,12 +737,38 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1,
+  "photosOK": 2,
   "lieu": {
    "nom": "Mountain View, États-Unis",
    "lat": 37.386,
    "lon": -122.084
-  }
+  },
+  "galerie": [
+   {
+    "url": "https://img.freepik.com/vecteurs-libre/paiements-mobiles-communication-champ-proche-transaction-paypass-nfc-illustration-vectorielle_1284-46918.jpg?1&w=996&t=st=1694303834~exp=1694304434~hmac=edcbb82d3cadefc0101a24069d71b6568c7abf495bfb6e63bbaa3d3d2402ed63",
+    "credit": "Photo : fr.freepik.com",
+    "lien": "https://fr.freepik.com/vecteurs-libre/paiements-mobiles-communication-champ-proche-transaction-paypass-nfc-illustration-vectorielle_11059192.htm",
+    "ia": false
+   },
+   {
+    "url": "https://image.coolblue.be/624x351/content/d48268d1059ab7dee589f2ed13090d19",
+    "credit": "Photo : coolblue.be",
+    "lien": "https://www.coolblue.be/fr/conseils/nfc-camera.html",
+    "ia": false
+   },
+   {
+    "url": "https://igm.univ-mlv.fr/~dr/XPOSE2013/CEM/img/evol_onde_electromag.png",
+    "credit": "Photo : igm.univ-mlv.fr",
+    "lien": "https://igm.univ-mlv.fr/~dr/XPOSE2013/CEM/rappels.html",
+    "ia": false
+   },
+   {
+    "url": "https://img.freepik.com/photos-gratuite/jeunes-adolescentes-enregistrant-bobines-elles-memes-exterieur-pour-medias-sociaux_23-2149749845.jpg",
+    "credit": "Photo : fr.freepik.com",
+    "lien": "https://fr.freepik.com/photos-vecteurs-libre/communication-en-champ-proche",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "848a18d76e",
@@ -252,7 +873,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.ciUj3O0AohzkSt4JaA2cCQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet",
+   "lien": "https://www.zdnet.fr/actualites/62-des-responsables-ia-hesitent-a-communiquer-leurs-chiffres-de-roi-aux-investisseurs-et-ce-nest-pas-etonnant-510322.htm",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Les entreprises déploient des agents IA pour automatiser des flux de travail, mais peinent à mettre en place des outils d'observabilité capables de tracer en temps réel les décisions, les accès aux données et les actions effectuées par ces systèmes.",
    "innovation": "Le rapport met en lumière le besoin critique d'outils de gouvernance et d'audit pour les systèmes d'IA autonomes, permettant de passer d'une simple exécution à une gestion contrôlée et mesurable.",
@@ -299,7 +925,8 @@
   ],
   "sourcesRedigees": 2,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": []
  },
  {
   "id": "a8e95b343d",
@@ -324,7 +951,12 @@
   "videos": [
    "xNFknWxAkSc"
   ],
-  "image": null,
+  "image": {
+   "url": "https://www.mobolist.net/storage/devices/4216/huawei-watch-gt-7-pro_2.png",
+   "credit": "Photo : mobolist.net",
+   "lien": "https://www.mobolist.net/fr/compare/huawei-watch-gt-7-pro-vs-xiaomi-watch-s5-41mm",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "La montre utilise un processeur propriétaire pour gérer son interface et ses capteurs de santé. Elle communique avec le smartphone via Bluetooth et s'appuie sur une antenne GPS double fréquence pour la géolocalisation. L'écran Amoled ajuste sa luminosité via un capteur dédié et propose un mode always-on géré automatiquement selon les phases de sommeil.",
    "applications": "Suivi d'activités sportives (cardio, géolocalisation), notifications, appels téléphoniques via Bluetooth, paiement sans contact, suivi du sommeil."
@@ -368,8 +1000,28 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1,
-  "videoFr": true
+  "photosOK": 2,
+  "videoFr": true,
+  "galerie": [
+   {
+    "url": "https://www.mobolist.net/storage/devices/4216/huawei-watch-gt-7-pro_1.png",
+    "credit": "Photo : mobolist.net",
+    "lien": "https://www.mobolist.net/fr/compare/huawei-watch-gt-7-pro-vs-xiaomi-watch-s5-41mm",
+    "ia": false
+   },
+   {
+    "url": "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/wearables/watch-gt7/images/cycling/huawei-watch-gt-7-cycling-data-overview.jpg",
+    "credit": "Photo : techpalace.ma",
+    "lien": "https://techpalace.ma/product/huawei-watch-gt-7-46mm/",
+    "ia": false
+   },
+   {
+    "url": "https://watchfittool.com/watches/huawei/huawei-watch-gt-7-pro/opengraph-image?53526baa87fc86d7",
+    "credit": "Photo : watchfittool.com",
+    "lien": "https://watchfittool.com/watches/huawei/huawei-watch-gt-7-pro",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "4e5ed2c68d",
@@ -565,30 +1217,24 @@
  },
  {
   "id": "f10057e76e",
-  "titre": "GPT-6.3 Astra devine les codes iPhone en observant le pouce",
+  "titre": "Quand une IA devine le code de votre iPhone en observant votre pouce",
   "titreOriginal": "Cacher l'écran de votre iPhone suffit-il encore ? GPT-6.3 Astra a deviné des codes juste en observant le pouce",
-  "chapo": "Le dernier modèle d'OpenAI parvient à reconstituer des codes de déverrouillage à partir de simples vidéos de la main, sans voir l'écran.",
-  "resume": "Une démonstration révèle que GPT-6.3 Astra, capable de traiter la vidéo et le son, a retrouvé le bon code d'iPhone dans 4 cas sur 5 en analysant les mouvements du pouce. Cette prouesse technique soulève des questions de cybersécurité, bien que l'expérience repose sur un échantillon très limité et non indépendant.",
+  "chapo": "Une démonstration montre qu'un modèle d'intelligence artificielle peut retrouver le code de déverrouillage d'un smartphone rien qu'en analysant les mouvements de la main.",
+  "resume": "Le modèle multimodal GPT-6.3 d'OpenAI est parvenu à deviner des codes secrets d'iPhone à partir de simples vidéos filmant le dos de l'appareil et le pouce de l'utilisateur. L'intelligence artificielle s'appuie sur la course du doigt, l'inclinaison du boîtier et les mouvements de la tranche pour faire ses propositions. Bien que la démonstration repose sur un échantillon très restreint, elle met en lumière de nouveaux risques liés à l'analyse vidéo par les intelligences artificielles.",
   "corps": [
-   "Une start-up a soumis à GPT-6.3 Astra, le dernier modèle d'OpenAI, des vidéos de saisie de code sur iPhone avec l'écran masqué. L'intelligence artificielle a réussi à retrouver le bon code dans quatre cas sur cinq, en limitant ses propositions à dix essais maximum. La démonstration, publiée le 16 décembre, montre que le modèle peut déduire la séquence numérique en observant uniquement le dos de l'appareil et les mouvements de la main.",
-   "Le protocole expérimental consistait en cinq courtes séquences filmées par la webcam d'un MacBook, où l'on ne voyait que le pouce et l'inclinaison du boîtier. Pour chaque vidéo, le modèle proposait ses dix codes les plus probables. Le bon code est apparu au premier, troisième, quatrième et huitième essai respectivement, la cinquième vidéo restant un échec. À titre de comparaison, au hasard, dix propositions n'auraient qu'environ une chance sur mille de tomber juste.",
-   "Cette aisance s'explique par l'architecture de GPT-6.3 Astra, lancé le 11 décembre dans ChatGPT. C'est le premier modèle phare d'OpenAI à comprendre directement le son et la vidéo. OpenAI classe d'ailleurs ce modèle au niveau « critique » de son barème de risques en cybersécurité, une évaluation qui souligne la puissance de son analyse multimodale, même si elle ne porte pas spécifiquement sur ce type d'exercice de déverrouillage.",
-   "Des modèles concurrents ont été testés dans le même cadre : Gemini 4 Neon de Google n'a trouvé qu'un code sur cinq, tandis que Claude Opus 5.5 d'Anthropic a refusé de participer à l'exercice. La nouveauté réside ici dans le fait qu'un modèle généraliste suffit désormais à réaliser cette tâche, ce qui abaisse nettement le niveau de compétence technique requis par rapport aux recherches antérieures qui utilisaient des algorithmes spécifiques dédiés à l'analyse gestuelle.",
-   "Il reste toutefois prudent de relativiser ces résultats. L'expérience ne repose que sur cinq vidéos tournées par l'équipe testatrice avec ses propres codes, sans confirmation indépendante. Ces quatre réussites ne valent donc pas un taux de succès de 80 % dans la vie quotidienne. De plus, un code deviné ne sert à rien sans l'appareil physique, le vrai risque résidant dans un vol combiné à une surveillance vidéo préalable.",
-   "Pour les utilisateurs, la recommandation est de privilégier Face ID ou l'empreinte digitale en public, car il n'y a alors aucun mouvement de saisie à filmer. Il est également conseillé d'utiliser un code alphanumérique plus long et d'activer la protection en cas de vol sur iPhone, qui bloque l'accès aux mots de passe enregistrés si l'appareil est loin de ses lieux habituels et que la biométrie n'est pas reconnue."
+   "Dans les transports en commun ou dans un café, masquer l'écran de son smartphone en composant son code secret est un réflexe courant. Pourtant, une expérimentation récente publiée sur la plateforme X montre qu'une intelligence artificielle pourrait se passer de la vue directe de l'écran. Des vidéos de saisie de codes à quatre chiffres sur iPhone, capturées par la webcam d'un ordinateur portable alors que l'écran était totalement masqué, ont été soumises au modèle GPT-6.3 Astra d'OpenAI.",
+   "Pour chaque séquence, l'intelligence artificielle devait formuler ses dix hypothèses les plus probables. Le protocole, relayé par Cybersecurity News, consistait à analyser finement la trajectoire du pouce, l'inclinaison du boîtier ainsi que les mouvements de la tranche du téléphone. Sur cinq essais menés dans le cadre de ce test, le modèle a identifié le bon code à quatre reprises, souvent dès les premiers essais, tandis que d'autres modèles concurrents ont échoué ou refusé l'exercice.",
+   "Cette capacité découle de la conception multimodale de GPT-6.3 Astra, lancé en décembre par OpenAI, qui intègre nativement la compréhension de l'audio et de la vidéo. L'entreprise classe d'ailleurs ce type de modèle au niveau critique de son échelle de risques en cybersécurité. Néanmoins, les experts appellent à nuancer la portée de cette démonstration : l'expérience ne repose que sur un nombre très limité de vidéos réalisées en interne, sans validation scientifique indépendante à grande échelle.",
+   "Sur le plan pratique, découvrir un code ne permet pas d'accéder aux données à distance sans posséder physiquement le terminal. Le véritable danger réside dans le vol combiné de l'appareil et de sa captation vidéo. Pour contrer ce type de menace potentielle, les spécialistes recommandent d'utiliser en priorité la reconnaissance biométrique comme Face ID ou Touch ID, d'opter pour un code alphanumérique plus long, ou encore d'activer les protections spécifiques contre le vol disponibles sur les smartphones."
   ],
   "lexique": [
    {
-    "terme": "Multimodal",
-    "definition": "Capacité d'une IA à traiter et à combiner différents types de données (texte, image, son, vidéo) simultanément pour produire une réponse cohérente."
+    "terme": "Modèle multimodal",
+    "definition": "Une intelligence artificielle capable de traiter et de comprendre simultanément plusieurs types de données, comme le texte, l'audio, les images et la vidéo."
    },
    {
-    "terme": "GPT-6.3 Astra",
-    "definition": "Le dernier modèle d'intelligence artificielle d'OpenAI, caractérisé par sa capacité native à comprendre le son et la vidéo en temps réel."
-   },
-   {
-    "terme": "Biométrie comportementale",
-    "definition": "Méthode d'authentification basée sur la manière dont une personne agit (mouvements, rythme de frappe, posture) plutôt que sur ses traits physiques uniques (empreinte, visage)."
+    "terme": "Face ID",
+    "definition": "Système de reconnaissance faciale développé par Apple pour le déverrouillage sécurisé et l'authentification sur ses appareils."
    }
   ],
   "videos": [],
@@ -599,10 +1245,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Le modèle analyse les métadonnées visuelles des mouvements du pouce, l'inclinaison du boîtier et les vibrations de la tranche pour inférer la position des doigts sur le pavé numérique, sans avoir besoin de voir les chiffres affichés.",
-   "innovation": "L'utilisation d'un grand modèle de langage multimodal généraliste (capable de traiter vidéo et son) pour une tâche de reconnaissance gestuelle fine, plutôt que d'un algorithme spécialisé dédié à la biométrie comportementale.",
-   "applications": "Cybersécurité (test d'intrusion), développement de nouvelles méthodes de déverrouillage biométriques basées sur le geste, et amélioration des systèmes de détection de fraude par analyse comportementale.",
-   "limites": "L'expérience est basée sur un échantillon très faible (5 vidéos) non indépendant. Le modèle a échoué sur un cas sur cinq. La précision dépend fortement de la qualité de la vidéo et de l'angle de vue. Un code deviné est inutile sans le vol physique de l'appareil."
+   "fonctionnement": "L'intelligence artificielle analyse des séquences vidéo pour observer les micro-mouvements de la main, la course du pouce sur le châssis, l'inclinaison du boîtier et les vibrations induites par la frappe afin d'en déduire les chiffres saisis.",
+   "innovation": "La capacité d'un modèle d'intelligence artificielle généraliste et multimodal à déduire des informations de sécurité complexes à partir de simples indices physiques et comportementaux captés en vidéo.",
+   "applications": "Analyse comportementale, recherche en cybersécurité et évaluation des risques liés aux caméras et aux modèles multimodaux.",
+   "limites": "L'expérimentation repose sur un échantillon très restreint de vidéos réalisées en conditions contrôlées, sans validation indépendante à grande échelle."
   },
   "format": "complet",
   "sujetWikipedia": "OpenAI",
@@ -611,8 +1257,8 @@
    "lat": 37.775,
    "lon": -122.419
   },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "prototype",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
   "redaction": "ia",
   "langueOrigine": "fr",
   "rubrique": "ia",
@@ -620,10 +1266,10 @@
   "score": 66,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 3,
+  "nbSources": 4,
   "date": "2026-12-16T14:59:26.047Z",
   "dateOriginale": "2026-12-16T14:58:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-16T15:32:00.827Z",
   "sources": [
    {
     "nom": "Clubic",
@@ -649,9 +1295,16 @@
     "langue": "fr",
     "extrait": "iPhone : une IA devine le code sans voir l’écran. iPhone : une IA devine le code sans voir l’écran AppSystem",
     "verification": true
+   },
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274261/gpt-6-3-astra-devine-les-codes-des-iphone-et-reconstitue-les-documents-dechiquetes/",
+    "titre": "GPT-6.3 Astra devine les codes des iPhone et reconstitue les documents déchiquetés",
+    "date": "2026-12-16T15:23:27.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 3,
+  "sourcesRedigees": 4,
   "themeOK": true,
   "galerie": [
    {
@@ -75482,355 +76135,6 @@
   "lieuEssai": 1,
   "galerie": [],
   "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "394cd86301",
-  "titre": "Renault Douai : l’usine tourne à plein régime grâce aux véhicules électriques",
-  "titreOriginal": "L'usine Renault de Douai tourne à fond, et c'est grâce à ce modèle en particulier",
-  "chapo": null,
-  "resume": "L’usine Renault de Douai maintient une production élevée, principalement grâce à ses modèles électriques, soulignant la résilience de la marque face à la concurrence chinoise.",
-  "corps": [
-   "Renault a réussi à maintenir son usine de Douai à plein régime, tirant profit de la demande croissante pour ses véhicules électriques. Cette performance soutient la stratégie de l’entreprise vers une mobilité plus durable.",
-   "Le succès de l’usine illustre l’importance des véhicules électriques dans la compétitivité des constructeurs français sur le marché européen."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://live.staticflickr.com/8685/16912465616_49b1893282_b.jpg",
-   "lien": "https://www.flickr.com/photos/38891071@N00/16912465616",
-   "ia": false,
-   "credit": "FaceMePLS — CC BY 2.0, via flickr"
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-11T09:00:14.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/lusine-renault-de-douai-tourne-a-fond-et-cest-grace-a-ce-modele-en-particulier-1480864.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "L'usine Renault de Douai tourne à fond, et c'est grâce à ce modèle en particulier",
-    "date": "2026-12-11T09:00:14.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "lieuEssai": 1,
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "a179bfaf61",
-  "titre": "Mercedes Classe C électrique : batterie de 65 kWh réduit le prix",
-  "titreOriginal": "Mercedes Classe C électrique : une petite batterie pour faire (nettement) baisser le prix",
-  "chapo": null,
-  "resume": "Mercedes lance la C 200 électrique avec une batterie de 65 kWh, offrant 532 km d’autonomie et un coût plus abordable. La variante AMG reste disponible avec une batterie de 85 kWh.",
-  "corps": [
-   "Mercedes a introduit la variante C 200 électrique, qui se distingue par une batterie plus petite de 65 kWh, ce qui permet de réduire le prix de vente tout en conservant une autonomie de 532 km. La gamme AMG, quant à elle, conserve une batterie de 85 kWh pour la C 300, offrant des performances plus élevées.",
-   "La décision de Mercedes de proposer une batterie plus compacte vise à rendre la Classe C électrique plus accessible, tout en maintenant des performances solides grâce à un moteur de 230 kW et un couple de 505 Nm."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/05/mercedes-classe-c-electrique-1.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/356528-mercedes-classe-c-electrique-une-petite-batterie-pour-faire-nettement-baisser-le-prix/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-11T09:25:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/356528-mercedes-classe-c-electrique-une-petite-batterie-pour-faire-nettement-baisser-le-prix/",
-    "titre": "Mercedes Classe C électrique : une petite batterie pour faire (nettement) baisser le prix",
-    "date": "2026-12-11T09:25:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://s.yimg.com/lo/mysterio/api/a0308de31e87005a3cd7bcde762b9ce58104e36643123c9c83cfa4365c407c11/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Ffr%2F20minutes.fr%2Fe546d84d77869a54e4e8d0fa83e4149a.jpg_up.jpg",
-    "credit": "Photo : Yahoo Actualités",
-    "lien": "https://fr.news.yahoo.com/sport/mercedes-classe-c-%C3%A9lectrique-devient-100238707.html",
-    "ia": false
-   },
-   {
-    "url": "https://s.yimg.com/lo/mysterio/api/2ff57615ed63982d7cd6f4aa5d5d32ea3563c59e2d05ab23f7d7c2b50a41defa/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Ffr%2F20minutes.fr%2Fc0671703ceac90c83f502b48fac11454.jpg",
-    "credit": "Photo : Yahoo Actualités",
-    "lien": "https://fr.news.yahoo.com/sport/mercedes-classe-c-amg-apr%C3%A8s-120236424.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "5a2a38ff35",
-  "titre": "BMW iX3 gagne 300 km après 10 min de charge grâce à une nouvelle batterie",
-  "titreOriginal": "La BMW iX3 repart pour plus de 300 km après dix minutes branchée grâce à ces cellules d’un nouveau genre",
-  "chapo": null,
-  "resume": "BMW a dévoilé une batterie de sixième génération pour l’iX3, permettant de parcourir plus de 300 km après seulement 10 minutes de charge rapide. La technologie vise à réduire les coûts de production et à améliorer l’autonomie.",
-  "corps": [
-   "BMW a présenté la batterie repensée de son SUV iX3, qui permet de parcourir plus de 300 km après seulement 10 minutes de charge sur une borne rapide. Cette batterie de sixième génération, plus dense en énergie, est conçue pour être moins coûteuse à produire tout en offrant une meilleure performance.",
-   "La nouvelle chimie des cellules et les tests de résistance confirment la capacité de la batterie à répondre aux exigences de l’autonomie moderne, tout en réduisant le temps de recharge critique pour les conducteurs."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-11T11:20:24.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/la-bmw-ix3-repart-pour-plus-de-300-km-apres-dix-minutes-branchee-grace-a-ces-cellules-dun-nouveau-genre.html",
-    "titre": "La BMW iX3 repart pour plus de 300 km après dix minutes branchée grâce à ces cellules d’un nouveau genre",
-    "date": "2026-12-11T11:20:24.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "edc4f43dde",
-  "titre": "Projet de loi Résilience validé par la commission mixte paritaire",
-  "titreOriginal": "☕️ Cybersécurité : le projet de loi Résilience passe l’étape de la commission mixte paritaire",
-  "chapo": null,
-  "resume": "Le projet de loi Résilience, transposant les directives NIS2, DORA et REC, a été approuvé par la commission mixte paritaire après une lecture accélérée. La loi vise à renforcer la cybersécurité en France.",
-  "corps": [
-   "Le projet de loi Résilience, qui intègre les exigences européennes en matière de cybersécurité, a franchi l’étape de la commission mixte paritaire (CMP). La procédure accélérée a permis de valider le texte après une seule lecture dans chaque chambre.",
-   "Cette législation vise à instaurer un cadre juridique solide pour la protection des infrastructures critiques, en alignant la France sur les normes européennes NIS2, DORA et REC."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.ThAt_apZC78L5nFfSg7pRA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Solutions Numériques",
-   "lien": "https://www.solutions-numeriques.com/projet-de-loi-resilience-feu-vert-de-la-commission-mixte-paritaire/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-11T11:21:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/cybersecurite-le-projet-de-loi-resilience-passe-letape-de-la-commission-mixte-paritaire/",
-    "titre": "☕️ Cybersécurité : le projet de loi Résilience passe l’étape de la commission mixte paritaire",
-    "date": "2026-12-11T11:21:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "8ac7b6db9b",
-  "titre": "BYD dépasse Tesla en Europe grâce aux hybrides rechargeables",
-  "titreOriginal": "Tesla battu par BYD dans quatre grands pays européens : l’arme du géant chinois qui fausse le duel",
-  "chapo": null,
-  "resume": "En novembre 2026, BYD a enregistré plus de 24 751 immatriculations en Europe, surpassant Tesla sur quatre marchés majeurs. La stratégie repose sur la vente d’hybrides rechargeables via AliExpress.",
-  "corps": [
-   "BYD a franchi la barre des 24 751 immatriculations en Europe, surpassant Tesla sur l’Allemagne, le Royaume‑Uni, l’Italie et l’Espagne. Le succès de BYD est attribué à ses hybrides rechargeables, vendus en ligne sur AliExpress avec des bons d’achat.",
-   "Cette approche numérique permet à BYD de contourner les canaux traditionnels et d’accroître rapidement ses ventes, même si ses modèles 100 % électriques restent moins répandus que ceux de Tesla."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/news/26/269525/8c6f2ff7-tesla-battu-par-byd-dans-4-grands-pays-europeens-l-arme-du-geant-chinois-qui-fausse-le-duel__1200_678__372-252-3444-1864.webp",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/voiture-electrique/tesla-battu-par-byd-dans-quatre-grands-pays-europeens-l-arme-du-geant-chinois-qui-fausse-le-duel-n269525.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-11T12:58:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/voiture-electrique/tesla-battu-par-byd-dans-quatre-grands-pays-europeens-l-arme-du-geant-chinois-qui-fausse-le-duel-n269525.html",
-    "titre": "Tesla battu par BYD dans quatre grands pays européens : l’arme du géant chinois qui fausse le duel",
-    "date": "2026-12-11T12:58:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "lieuEssai": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269525/8c6f2ff7-tesla-battu-par-byd-dans-4-grands-pays-europeens-l-arme-du-geant-chinois-qui-fausse-le-duel__1200_678__351-197-3415-1925.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/voiture-electrique/tesla-battu-par-byd-dans-quatre-grands-pays-europeens-l-arme-du-geant-chinois-qui-fausse-le-duel-n269525.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269525/8c6f2ff7-tesla-battu-par-byd-dans-4-grands-pays-europeens-l-arme-du-geant-chinois-qui-fausse-le-duel__1200_1200__791-0-2951-2160.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/voiture-electrique/tesla-battu-par-byd-dans-quatre-grands-pays-europeens-l-arme-du-geant-chinois-qui-fausse-le-duel-n269525.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269525/8c6f2ff7-tesla-battu-par-byd-dans-4-grands-pays-europeens-l-arme-du-geant-chinois-qui-fausse-le-duel__1200_900__351-197-3415-1925.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/voiture-electrique/tesla-battu-par-byd-dans-quatre-grands-pays-europeens-l-arme-du-geant-chinois-qui-fausse-le-duel-n269525.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "c1d9bcc7f2",
-  "titre": "Intelligence artificielle au cœur de la FIV : promesses et risques",
-  "titreOriginal": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
-  "chapo": null,
-  "resume": "L’IA est de plus en plus utilisée dans la fécondation in vitro (FIV), avec des entreprises cherchant à automatiser le processus. Les bénéfices potentiels sont contrebalancés par des risques tels que le biocreep.",
-  "corps": [
-   "Des chercheurs et des entreprises explorent l’utilisation de l’intelligence artificielle pour améliorer la FIV, allant du tri des spermatozoïdes à l’assistance à la fécondation. Des bébés « conçus par robot » ont déjà vu le jour, et une société tente d’automatiser l’ensemble du processus.",
-   "Cependant, l’efficacité réelle de l’IA reste incertaine, et des problèmes comme le biocreep – l’érosion progressive de la qualité génétique – soulèvent des inquiétudes quant à la sécurité et à l’éthique de ces technologies."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "emergentes",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-11T13:10:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "MIT Technology Review",
-    "url": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/",
-    "titre": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
-    "date": "2026-12-11T13:10:00.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "c0cc967659",
-  "titre": "SpaceX teste un nouveau Starship sans Falcon 9, vers KSC",
-  "titreOriginal": "Rocket Report: Starlink no longer relies on Falcon 9; Super Heavy heads to KSC",
-  "chapo": null,
-  "resume": "SpaceX prévoit un vol de test du Starship, la prochaine génération de fusée, sans utiliser le Falcon 9, avec un lancement potentiel à la base de KSC. Le programme vise à augmenter la cadence de lancement.",
-  "corps": [
-   "SpaceX envisage de lancer un vol de test du Starship, la fusée de prochaine génération, sans recourir au Falcon 9. Le lancement pourrait se produire à la base de la Kennedy Space Center (KSC) en décembre, portant les satellites Starlink V3.",
-   "Cette évolution s’inscrit dans la stratégie de SpaceX visant à accroître la fréquence des lancements du Starship, en vue de plusieurs vols par semaine d’ici 2027."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-11T13:34:23.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Ars Technica - Space",
-    "url": "https://arstechnica.com/space/2026/12/rocket-report-super-heavy-on-the-way-to-florida-lockheed-to-test-kill-vehicle/",
-    "titre": "Rocket Report: Starlink no longer relies on Falcon 9; Super Heavy heads to KSC",
-    "date": "2026-12-11T13:34:23.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "lieuEssai": 1,
   "themeOK": true
  }
 ]
