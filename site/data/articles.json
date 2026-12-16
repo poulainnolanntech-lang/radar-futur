@@ -3376,18 +3376,22 @@
  },
  {
   "id": "f9232d16ec",
-  "titre": "Faille iOS divulguée : un chercheur épingle Apple",
+  "titre": "iOS : une faille critique publiée après l'inaction d'Apple",
   "titreOriginal": "Frustré, un chercheur publie les détails d’une faille iOS qu’Apple n’a pas corrigée",
-  "chapo": "Agacé par la lenteur d'Apple à corriger une vulnérabilité critique, un chercheur a publié en ligne les détails techniques d'une évasion de bac à sable affectant de nombreuses versions d'iOS.",
-  "resume": "Un chercheur en cybersécurité a rendu public le code d'une faille iOS permettant de contourner le cloisonnement des applications. Il critique ouvertement le manque de réactivité d'Apple suite à son signalement.",
+  "chapo": "Un chercheur a rendu publique une faille d'isolation applicative affectant iOS depuis 2021, après avoir été ignoré par le programme de récompenses d'Apple.",
+  "resume": "La faille Hotd0g permet à une application malveillante de lire et modifier les données des autres apps sur les versions d'iOS 15 à 27.3. Le chercheur Simon Münch a publié le code d'exploitation sur GitHub, frustré par le manque de réponse d'Apple à son signalement de juillet 2026.",
   "corps": [
-   "Un chercheur a publié sur GitHub les détails d'une faille de sécurité baptisée hotd0g, accompagnée d'un code de démonstration. Cette vulnérabilité, laissée sans correctif par Apple, touche les versions d'iOS comprises entre la 15 et la version candidate d'iOS 27.3. Concrètement, elle permet à une application standard de s'affranchir de son bac à sable pour lire et écrire des données appartenant à d'autres applications.",
-   "La chaîne d'exploitation combine deux défauts : une absence de vérification de permission dans le service XPC des Raccourcis et une traversée de répertoire dans PhotosFileProvider. Si l'attaque ne permet pas d'atteindre le Trousseau ou les données de santé, et nécessite qu'un programme malveillant soit déjà installé sur le terminal, elle expose néanmoins plusieurs dossiers à des accès non autorisés."
+   "Le 11 décembre 2026, le chercheur Simon Münch (pseudonyme lostfnm) a publié sur GitHub les détails techniques et le code d'exploitation d'une faille nommée Hotd0g. Cette vulnérabilité, qualifiée d'évasion de bac à sable (sandbox escape), affecte toutes les versions d'iOS entre la 15 et la candidate 27.3, soit environ cinq ans de mises à jour. La faille repose sur deux défauts : une vérification de permission manquante dans le service XPC « siriactionsd » (lié aux Raccourcis) et une traversée de répertoire dans « PhotosFileProvider ». En combinant ces deux erreurs, une application ordinaire peut contourner son cloisonnement pour accéder aux fichiers d'autres applications.",
+   "L'impact est significatif mais limité : l'attaquant peut lire et écrire dans les conteneurs d'autres apps, les photos et vidéos, ainsi qu'une partie du dossier Library. En revanche, le Trousseau (Keychain), la gestion des autorisations (TCC) et les données de santé restent inaccessibles. L'attaque nécessite l'installation et le lancement d'une application piégée, excluant ainsi les exploits à distance ou « zéro-clic ». Simon Münch justifie sa divulgation par la lenteur du processus de correction d'Apple, à qui il avait signalé le bug le 24 juillet 2026. Il affirme que son rapport est resté sans suite et que l'échéance de correction initialement prévue pour l'automne a disparu, le poussant à renoncer à la prime et à publier l'exploit pour préserver la paternité de sa découverte."
   ],
   "lexique": [
    {
-    "terme": "Bac à sable",
-    "definition": "Mécanisme de sécurité informatique qui isole les applications les unes des autres pour restreindre leurs accès au système."
+    "terme": "Évasion de bac à sable (Sandbox Escape)",
+    "definition": "Technique permettant à un logiciel de sortir de l'environnement isolé (bac à sable) qui le confine, afin d'accéder à des ressources système ou à d'autres applications."
+   },
+   {
+    "terme": "Traversée de répertoire",
+    "definition": "Faille de sécurité exploitant une mauvaise validation des chemins d'accès pour atteindre des fichiers situés hors de l'emplacement autorisé, souvent via des séquences comme « ../ »."
    }
   ],
   "videos": [],
@@ -3398,8 +3402,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "L'exploitation enchaîne un défaut de contrôle de permission dans le service siriactionsd et une faille de traversée de répertoire dans PhotosFileProvider, permettant à une application de s'extraire de son cloisonnement initial.",
-   "applications": "Cette faille permet à une application malveillante déjà présente sur l'appareil d'accéder aux données d'autres applications."
+   "fonctionnement": "L'exploitation abuse du service siriactionsd qui résout des signets de fichiers sans vérifier l'autorisation « allowFileBookmarksAccess ». En substituant le fournisseur et l'élément visés tout en conservant une empreinte HMAC légitime, l'attaquant contourne les contrôles. La traversée de répertoire dans PhotosFileProvider permet ensuite d'étendre l'accès aux dossiers des autres applications via des chemins relatifs.",
+   "applications": "Cette faille met en lumière les limites de l'isolation applicative sur iOS et soulève des questions sur l'efficacité des programmes de récompenses pour la cybersécurité. Elle rappelle l'importance des audits indépendants et du dialogue entre chercheurs et éditeurs pour corriger rapidement les vulnérabilités critiques."
   },
   "format": "moyen",
   "sujetWikipedia": "iOS",
@@ -3408,8 +3412,8 @@
    "lat": 37.335,
    "lon": -122.009
   },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
   "rubrique": "informatique",
@@ -3417,10 +3421,10 @@
   "score": 49,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-16T09:03:23.419Z",
   "dateOriginale": "2026-12-16T09:00:33.000Z",
-  "majLe": null,
+  "majLe": "2026-12-16T11:41:58.504Z",
   "sources": [
    {
     "nom": "Next",
@@ -3428,9 +3432,16 @@
     "titre": "Frustré, un chercheur publie les détails d’une faille iOS qu’Apple n’a pas corrigée",
     "date": "2026-12-16T09:00:33.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644725-lasse-d-attendre-apple-un-chercheur-publie-une-faille-qui-laisse-une-app-iphone-fouiller-dans-les-autres.html",
+    "titre": "Lassé d’attendre Apple, un chercheur publie une faille iOS qui permet à une app de lire les données des autres",
+    "date": "2026-12-16T11:41:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
@@ -7150,28 +7161,24 @@
  },
  {
   "id": "e6d45a9272",
-  "titre": "BYD Dolphin 2027 : une recharge ultra-rapide en 5 minutes",
+  "titre": "BYD prépare une nouvelle Dolphin avec 500 km d'autonomie",
   "titreOriginal": "Recharge en 5 minutes et 500 km d’autonomie : la future BYD Dolphin frappera fort pour conquérir l’Europe",
-  "chapo": "La prochaine génération de la compacte électrique de BYD promet de redéfinir les standards de recharge grâce à sa nouvelle batterie Blade 2.0.",
-  "resume": "BYD prépare une refonte majeure de sa compacte Dolphin pour 2027. Équipée de la batterie Blade 2.0, elle vise une autonomie de 500 km et une recharge ultra-rapide permettant de passer de 10 à 70 % en seulement cinq minutes.",
+  "chapo": "La future génération de la citadine électrique chinoise promet une recharge éclair en seulement cinq minutes.",
+  "resume": "Le constructeur automobile BYD développe une nouvelle version de sa compacte électrique Dolphin, attendue pour 2027. Elle intègrera la technologie de batterie Blade 2.0 pour offrir une autonomie de 500 kilomètres et des puissances de charge inédites.",
   "corps": [
-   "La firme chinoise BYD s'apprête à renouveler son modèle Dolphin, une compacte électrique qui, malgré son succès commercial, doit désormais évoluer pour rester compétitive face à une concurrence technologique accrue. Des prototypes camouflés, observés en Chine, confirment une refonte esthétique avec des lignes simplifiées et une silhouette optimisée pour l'habitabilité, tout en conservant un gabarit proche des 4,28 mètres actuels.",
-   "L'innovation majeure réside dans l'intégration de la batterie Blade 2.0, couplée à la technologie « Flash Charging ». Cette architecture permettrait une puissance de recharge en pic atteignant 1 500 kW. Concrètement, le véhicule pourrait passer de 10 à 70 % de charge en 5 minutes, et atteindre 97 % en 9 minutes, une performance spectaculaire comparée aux standards actuels de la gamme.",
-   "Au-delà de la recharge, l'autonomie devrait également progresser pour atteindre les 500 km. La nouvelle plateforme technique intégrerait des avancées notables, telles qu'une suspension arrière indépendante multibras, un système de stabilité renforcé en cas d'éclatement de pneu jusqu'à 140 km/h, et l'ajout possible d'un capteur LiDAR pour améliorer les aides à la conduite.",
-   "L'intérieur du véhicule subira une cure de modernisation avec une planche de bord épurée, un écran tactile central plus vaste et un combiné d'instrumentation repensé. Le lancement est attendu en Chine pour le deuxième trimestre 2027, avant une commercialisation en Europe potentiellement prévue pour la fin de la même année ou début 2028, avec un positionnement tarifaire agressif maintenu autour de 35 000 €."
+   "La marque chinoise BYD prépare activement le renouvellement de sa compacte électrique Dolphin. Actuellement considérée comme l'un des modèles phares du constructeur, la citadine va bénéficier d'une refonte complète pour corriger ses faiblesses face à une concurrence de plus en plus agressive en Europe et en Asie.",
+   "Au cœur de cette évolution technologique se trouve l'intégration de la batterie Blade 2.0, associée au système de recharge rapide Flash Charging. Grâce à une puissance de pic pouvant atteindre 1 500 kW, les prototypes affichent des performances remarquables, avec une promesse de recharge de 10 à 70 % en tout juste cinq minutes.",
+   "Côté endurance, l'autonomie maximale de la compacte devrait grimper pour atteindre les 500 kilomètres avec une seule charge. L'habitacle profitera également d'une mise à niveau importante, incluant une planche de bord redessinée, un espace intérieur optimisé grâce à des dimensions légèrement revues à la hausse et l'intégration potentielle d'un capteur LiDAR.",
+   "Prévue pour être commercialisée en Chine dans le courant de l'année 2027, cette nouvelle génération devrait ensuite traverser les frontières pour viser le marché européen. Le constructeur ambitionne de maintenir un tarif agressif, tournant autour des 34 990 euros, afin de s'imposer durablement face aux rivaux du secteur."
   ],
   "lexique": [
    {
     "terme": "Batterie Blade",
-    "definition": "Technologie de batterie lithium-fer-phosphate (LFP) développée par BYD, caractérisée par une structure en forme de lame qui optimise la densité énergétique et la sécurité thermique."
+    "definition": "Un type de batterie lithium-fer-phosphate (LFP) développée par BYD, caractérisée par sa forme allongée optimisant l'espace et la sécurité."
    },
    {
     "terme": "LiDAR",
-    "definition": "Technologie de télédétection par laser permettant de cartographier l'environnement en 3D, essentielle pour les systèmes de conduite autonome et les aides à la sécurité active."
-   },
-   {
-    "terme": "Suspension multibras",
-    "definition": "Système de suspension arrière composé de plusieurs bras articulés, offrant un meilleur compromis entre confort de conduite et tenue de route par rapport aux essieux rigides classiques."
+    "definition": "Système de télédétection par laser permettant de cartographier l'environnement en 3D pour les aides à la conduite."
    }
   ],
   "videos": [
@@ -7184,10 +7191,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "La batterie Blade 2.0 utilise la technologie Flash Charging permettant d'encaisser une puissance de charge ultra-élevée (1 500 kW en pic) pour réduire drastiquement le temps de connexion aux bornes haute puissance.",
-   "innovation": "L'intégration d'une architecture batterie capable de supporter une recharge de 10 à 70 % en 5 minutes sur un véhicule grand public.",
-   "applications": "Véhicule électrique compact destiné au marché de masse, facilitant les longs trajets grâce à une réduction importante des temps d'arrêt aux bornes de recharge.",
-   "limites": "La technologie nécessite des infrastructures de recharge ultra-rapides compatibles avec ces puissances de 1 500 kW, encore rares sur le réseau actuel."
+   "fonctionnement": "La technologie Flash Charging permet d'encaisser des puissances de charge colossales en pic pour recharger la batterie Blade 2.0 en quelques minutes seulement.",
+   "innovation": "L'association d'une batterie de nouvelle génération et d'un système de recharge ultra-rapide capable d'atteindre 1 500 kW de puissance.",
+   "applications": "Faciliter les déplacements quotidiens et les longs trajets en réduisant drastiquement les temps d'attente aux bornes de recharge pour les voitures électriques.",
+   "limites": "Le modèle est encore au stade de prototypes camouflés en cours de développement, avec une sortie espérée d'ici 2027."
   },
   "format": "complet",
   "sujetWikipedia": "BYD",
@@ -7196,7 +7203,7 @@
    "lat": 22.543,
    "lon": 114.058
   },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "modeleIA": "gemini-3.5-flash-lite",
   "maturite": "prototype",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -7205,10 +7212,10 @@
   "score": 59,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 3,
+  "nbSources": 4,
   "date": "2026-12-16T05:23:19.025Z",
   "dateOriginale": "2026-12-16T05:21:26.000Z",
-  "majLe": "2026-12-16T11:11:05.812Z",
+  "majLe": "2026-12-16T11:41:58.504Z",
   "sources": [
    {
     "nom": "01net",
@@ -7232,9 +7239,16 @@
     "titre": "BYD Dolphin : une future génération avec recharge ultra-rapide et 500 km d’autonomie en 2027",
     "date": "2026-12-16T11:08:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/environnement/le-service-de-recharge-en-5-minutes-de-byd-setend-en-europe-1481624.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Le service de recharge en 5 minutes de BYD s'étend en Europe",
+    "date": "2026-12-16T11:40:54.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 3,
+  "sourcesRedigees": 4,
   "themeOK": true,
   "galerie": [
    {
