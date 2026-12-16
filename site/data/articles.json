@@ -1,5 +1,503 @@
 [
  {
+  "id": "ad3a04f96b",
+  "titre": "L'IA au service de la preuve mathématique : vers un code informatique infaillible ?",
+  "titreOriginal": "The Solution to AI Slop Code May Be Formal Verification",
+  "chapo": "Pour sécuriser les logiciels générés par IA, les chercheurs intègrent désormais la vérification formelle automatisée, une méthode mathématique rigoureuse.",
+  "resume": "L'essor du code généré par IA pose des défis de sécurité majeurs. Des équipes comme Google DeepMind et la startup &Truth utilisent l'IA pour automatiser la preuve mathématique de la fiabilité des programmes, transformant la vérification formelle en un processus enfin accessible.",
+  "corps": [
+   "La prolifération des outils d'IA générative permet aux développeurs d'écrire du code plus rapidement, mais cette accélération s'accompagne d'une dette technique et de vulnérabilités accrues. Ce phénomène, parfois qualifié de « vibe coding », laisse les équipes de développement dépassées face à la nécessité de vérifier la sécurité de programmes générés automatiquement, souvent opaques et potentiellement faillibles.",
+   "Pour contrer ce risque, l'industrie se tourne vers la vérification formelle. Cette technique, qui consiste à établir une preuve mathématique de la correction et de la sécurité d'un code, était jusqu'ici réservée à des domaines critiques comme le matériel informatique, en raison de son coût humain et temporel prohibitif. L'IA change radicalement la donne en automatisant la génération de ces preuves complexes.",
+   "Google DeepMind a récemment dévoilé AlphaProof Code, un cadre de travail agentique dédié à cette tâche. Le système fonctionne en plusieurs étapes : une IA rédige les spécifications mathématiques de ce que le code doit accomplir, un humain valide ces définitions, puis des agents de preuve utilisent l'assistant Lean pour démontrer que le code respecte strictement ces règles. Cette méthode a déjà été appliquée avec succès pour vérifier le protocole de messagerie Signal.",
+   "Parallèlement, la startup &Truth développe une « machine de vérification universelle ». L'objectif est de créer un moteur capable de lire n'importe quel langage de programmation pour en prouver mathématiquement la sécurité. En s'appuyant sur Lean comme vérificateur de base, l'entreprise ambitionne de transformer la vérification formelle en un standard industriel, capable d'analyser des projets open-source comme des logiciels d'entreprise.",
+   "Si ces avancées marquent un tournant, des défis subsistent, notamment la précision des spécifications initiales et la capacité à passer à l'échelle sur des systèmes massifs. Néanmoins, l'intégration de ces outils promet de remplacer la confiance empirique, souvent basée sur des tests aléatoires, par des garanties mathématiques solides, redéfinissant ainsi les standards de cybersécurité logicielle."
+  ],
+  "lexique": [
+   {
+    "terme": "Vérification formelle",
+    "definition": "Méthode utilisant des preuves mathématiques pour garantir qu'un programme informatique se comporte exactement comme prévu et est exempt d'erreurs logiques."
+   },
+   {
+    "terme": "Lean",
+    "definition": "Langage de programmation et assistant de preuve interactif utilisé pour vérifier la validité logique des démonstrations mathématiques."
+   },
+   {
+    "terme": "Cadre agentique (Agentic framework)",
+    "definition": "Système d'IA composé d'agents autonomes capables de planifier, d'exécuter des tâches et de collaborer pour atteindre un objectif complexe sans intervention humaine constante."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://spectrum.ieee.org/media-library/a-map-of-countless-plotted-and-connected-points-resembling-a-sky-of-stars.jpg?id=68941510&width=1200&height=600&coordinates=0%2C240%2C0%2C240",
+   "credit": "Photo : IEEE Spectrum (AI)",
+   "lien": "https://spectrum.ieee.org/formal-verification-code",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'IA génère des spécifications mathématiques du code, puis des agents autonomes utilisent des assistants de preuve (comme Lean) pour démontrer mathématiquement que le code source est conforme à ces spécifications et exempt de failles logiques.",
+   "innovation": "L'automatisation de la vérification formelle par l'IA, rendant cette méthode mathématique complexe accessible pour sécuriser des logiciels à grande échelle.",
+   "applications": "Cybersécurité, protocoles de messagerie, logiciels critiques, vérification de bibliothèques open-source, développement logiciel sécurisé.",
+   "limites": "Difficulté à définir précisément les exigences fonctionnelles, complexité de la sémantique logicielle, besoin de puissance de calcul pour la mise à l'échelle."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Vérification formelle",
+  "lieu": {
+   "nom": "Mountain View, Californie, États-Unis",
+   "lat": 37.422,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 66,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-16T16:13:43.403Z",
+  "dateOriginale": "2026-12-16T16:00:02.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "IEEE Spectrum (AI)",
+    "url": "https://spectrum.ieee.org/formal-verification-code",
+    "titre": "The Solution to AI Slop Code May Be Formal Verification",
+    "date": "2026-12-16T16:00:02.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://spectrum.ieee.org/media-library/a-map-of-countless-plotted-and-connected-points-resembling-a-sky-of-stars.jpg?id=68941510&width=1200&height=1200&coordinates=720%2C0%2C720%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/formal-verification-code",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/a-map-of-countless-plotted-and-connected-points-resembling-a-sky-of-stars.jpg?id=68941510&width=2000&height=1500&coordinates=320%2C0%2C320%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/formal-verification-code",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/a-map-of-countless-plotted-and-connected-points-resembling-a-sky-of-stars.jpg?id=68941510&width=1245&height=700&coordinates=0%2C120%2C0%2C120",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/formal-verification-code",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Nadim_Kobeissi%2C_RightsCon_Rio_2012.jpg/1280px-Nadim_Kobeissi%2C_RightsCon_Rio_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Jim Killock — CC BY-SA 2.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Nadim_Kobeissi,_RightsCon_Rio_2012.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/a-map-of-countless-plotted-and-connected-points-resembling-a-sky-of-stars.jpg?id=68941510&width=1200&height=750",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/formal-verification-code",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "f528e64e36",
+  "titre": "Adobe Commerce Business Agent : l'IA pour fluidifier les achats automatisés",
+  "titreOriginal": "Adobe lance un agent IA pour adapter le commerce en ligne aux assistants d'achat",
+  "chapo": "Adobe lance un nouvel outil pour permettre aux sites marchands de communiquer avec les assistants d'achat basés sur l'intelligence artificielle, transformant ainsi l'expérience du e-commerce.",
+  "resume": "Adobe introduit une solution logicielle pour faciliter l'interaction entre les sites de vente en ligne et les agents IA des consommateurs. Ce dispositif permet aux marques de mieux gérer ces flux automatisés tout en conservant le contrôle sur leurs transactions.",
+  "corps": [
+   "Avec la montée en puissance des assistants personnels capables de comparer les prix et de passer commande, les sites marchands font face à un défi technique : leurs systèmes de sécurité bloquent souvent ces agents automatisés, les confondant avec des robots malveillants. Adobe répond à cette problématique avec l'Adobe Commerce Business Agent. Ce nouvel outil permet aux entreprises d'identifier les agents IA légitimes et de leur transmettre des données commerciales structurées, comme des catalogues de produits ou des tarifs spécifiques.",
+   "Au-delà de la simple identification, Adobe intègre des outils d'optimisation baptisés Personal Agent Optimization. Ces fonctionnalités permettent aux marques d'analyser le trafic généré par ces assistants, d'observer leurs interactions avec le site et d'identifier les points de blocage qui empêchent la finalisation d'une transaction. Les entreprises gardent ainsi la main sur leur stratégie commerciale, pouvant choisir de limiter l'interaction à la simple consultation de catalogue ou d'autoriser l'assistant à conclure l'achat directement."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Programme informatique capable d'effectuer des tâches autonomes, comme rechercher des produits ou comparer des prix, pour le compte d'un utilisateur."
+   },
+   {
+    "terme": "Personal Agent Protocol",
+    "definition": "Standard technique permettant aux sites web d'identifier et de communiquer de manière sécurisée avec les assistants personnels automatisés."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/adobe_131fd6a740.webp",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'outil agit comme une passerelle entre les systèmes de vente des commerçants et les agents IA des utilisateurs. Il utilise notamment le Personal Agent Protocol pour faciliter l'identification des assistants et permet aux marques de configurer les accès, les données transmises et les permissions de transaction.",
+   "applications": "Gestion des interactions entre sites e-commerce et assistants IA, optimisation de l'expérience d'achat automatisée, analyse du trafic généré par les modèles de langage sur les plateformes de vente."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Adobe",
+  "lieu": {
+   "nom": "San Jose, États-Unis",
+   "lat": 37.338,
+   "lon": -121.886
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-16T16:13:43.403Z",
+  "dateOriginale": "2026-12-16T15:51:49.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
+    "titre": "Adobe lance un agent IA pour adapter le commerce en ligne aux assistants d'achat",
+    "date": "2026-12-16T15:51:49.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Adobe_wall_%28detail%29_1.jpg/1280px-Adobe_wall_%28detail%29_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Climent Sostres — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Adobe_wall_(detail)_1.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/salesforce_nouveau_marketing_cloud_jpg_adc37cab21.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_16_a_13_50_40_5865293a70.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/gemini_7cf21e7d74.jpeg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/000000092695_3b7462c3dd.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "8399e8cca3",
+  "titre": "Voitures électriques : comment le froid impacte réellement l'autonomie",
+  "titreOriginal": "Renault 5, Tesla Model Y, Dacia Spring...: quelle autonomie reste-t-il aux voitures électriques lorsqu'il fait -7 °C ?",
+  "chapo": "Une étude de Green NCAP révèle l'impact significatif des températures hivernales sur les batteries et souligne l'importance du préconditionnement thermique pour limiter les pertes.",
+  "resume": "L'organisme Green NCAP a testé 21 véhicules électriques à -7 °C pour mesurer la baisse d'autonomie liée au froid. Le préchauffage de l'habitacle pendant la charge permet de récupérer une partie significative de l'autonomie perdue.",
+  "corps": [
+   "Le froid intense affecte directement l'efficacité des véhicules électriques. En simulant des trajets quotidiens à -7 °C, l'organisme Green NCAP a observé une chute moyenne de 43,8 % de l'autonomie sur 21 modèles testés. Ce phénomène s'explique par la sollicitation accrue de la batterie pour maintenir sa température de fonctionnement optimale et chauffer l'habitacle, deux postes de consommation énergivore.",
+   "L'étude met en lumière l'efficacité du préconditionnement thermique. En préchauffant l'habitacle alors que le véhicule est branché sur une borne, les ingénieurs ont constaté que la perte d'autonomie se réduit à 28,8 %. Cette pratique permet de solliciter l'énergie du réseau électrique plutôt que celle de la batterie, préservant ainsi plusieurs dizaines de kilomètres d'autonomie réelle pour le trajet."
+  ],
+  "lexique": [
+   {
+    "terme": "Préconditionnement thermique",
+    "definition": "Fonctionnalité permettant de chauffer ou refroidir l'habitacle et la batterie d'un véhicule électrique avant le départ, en utilisant l'énergie d'une borne de recharge."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le préconditionnement thermique consiste à chauffer l'habitacle et la batterie via l'énergie du réseau électrique pendant que la voiture est branchée, évitant ainsi de puiser dans la réserve de la batterie au démarrage.",
+   "applications": "Gestion de l'énergie, optimisation de l'autonomie des véhicules électriques en hiver."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Véhicule électrique",
+  "lieu": {
+   "nom": "Louvain, Belgique",
+   "lat": 50.88,
+   "lon": 4.7
+  },
+  "produitsCites": [
+   {
+    "nom": "Renault 5 E-Tech"
+   },
+   {
+    "nom": "Tesla Model Y"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T16:13:43.403Z",
+  "dateOriginale": "2026-12-16T16:00:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/environnement/voiture-electrique/renault-5-tesla-model-y-dacia-spring-quelle-autonomie-reste-t-il-aux-voitures-electriques-lorsquil-fait-7-c-1481717.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Renault 5, Tesla Model Y, Dacia Spring...: quelle autonomie reste-t-il aux voitures électriques lorsqu'il fait -7 °C ?",
+    "date": "2026-12-16T16:00:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "a20235b984",
+  "titre": "Le Pass Navigo se généralise sur smartphones Android et iPhone",
+  "titreOriginal": "Navigo sur smartphone : titres compatibles, abonnement, disponibilité… tout ce qu’il faut savoir",
+  "chapo": "La dématérialisation des titres de transport en Île-de-France franchit une étape majeure : le Pass Navigo est désormais intégré aux portefeuilles numériques des smartphones, marquant la fin progressive du ticket cartonné.",
+  "resume": "Les usagers peuvent désormais stocker leurs abonnements Navigo directement sur Android et iPhone grâce à la technologie NFC. Ce déploiement s'accompagne d'une intégration dans Google Wallet et Apple Wallet, bien que certaines limitations matérielles subsistent.",
+  "corps": [
+   "La modernisation du réseau de transport francilien permet désormais de transférer les abonnements Navigo, y compris les versions Annuelles et Senior, directement sur smartphone. Sur iPhone, le service requiert au minimum un modèle XS ou SE (2e génération) et une Apple Watch Series 6 ou ultérieure. Côté Android, la compatibilité s'étend aux appareils équipés de la puce NFC sous Android 8.0 ou plus, à l'exception notable des premiers modèles Google Pixel, ainsi que des appareils Huawei et Honor.",
+   "L'intégration technique diffère selon l'écosystème : les titres Android sont désormais centralisés dans Google Wallet, permettant de stocker jusqu'à 20 passes sur un même terminal. Une vigilance est toutefois requise pour les utilisateurs de smartphones Samsung : la migration vers Google Wallet entraîne la perte de la fonctionnalité de validation « téléphone éteint », propre à Samsung Wallet. Île-de-France Mobilités prévoit d'étendre cette dématérialisation au forfait imagine R d'ici la rentrée 2027."
+  ],
+  "lexique": [
+   {
+    "terme": "NFC (Near Field Communication)",
+    "definition": "Technologie de communication sans fil à courte portée permettant l'échange de données entre un lecteur et un appareil mobile, utilisée ici pour la validation des titres de transport."
+   },
+   {
+    "terme": "Dématérialisation",
+    "definition": "Processus consistant à remplacer un support physique (ticket carton ou carte plastique) par une version numérique stockée dans la mémoire d'un appareil électronique."
+   }
+  ],
+  "videos": [
+   "wI7YVZ6BjbU"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système utilise la technologie NFC (Near Field Communication) intégrée aux smartphones pour communiquer avec les bornes de validation. Les titres de transport sont numérisés et stockés de manière sécurisée dans les portefeuilles numériques (Google Wallet ou Apple Wallet), remplaçant physiquement la carte à puce traditionnelle.",
+   "applications": "Validation des titres de transport dans les métros, bus, tramways et trains de la région Île-de-France via une simple approche du smartphone ou de la montre connectée sur les bornes de lecture."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Île-de-France Mobilités",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T16:13:43.403Z",
+  "dateOriginale": "2026-12-16T15:05:49.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/produits-android/3166115_navigo-sur-smartphone-titres-compatibles-abonnement-disponibilite-tout-ce-quil-faut-savoir",
+    "titre": "Navigo sur smartphone : titres compatibles, abonnement, disponibilité… tout ce qu’il faut savoir",
+    "date": "2026-12-16T15:05:49.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "videoFr": true
+ },
+ {
+  "id": "4af149dd7a",
+  "titre": "Razer Reclusa X Mini 65% : un clavier mécanique compact",
+  "titreOriginal": "Test Razer Reclusa X Mini 65% : le petit clavier mécanique gamer est aussi à tout petit prix",
+  "chapo": "Razer lance le Reclusa X Mini 65%, un clavier mécanique compact visant l'entrée de gamme avec une connectivité filaire USB-C.",
+  "resume": "Ce nouveau périphérique adopte un format réduit sans pavé numérique, privilégiant l'encombrement minimal sur le bureau. Il se destine aux utilisateurs recherchant une solution mécanique simple et abordable sous Windows ou Linux.",
+  "corps": [
+   "Le Razer Reclusa X Mini 65% se distingue par son châssis compact de 31,1 cm de longueur, supprimant le pavé numérique et les touches de fonction dédiées pour gagner de l'espace. Le clavier repose sur une connexion filaire via un port USB-C, sans option sans-fil, ce qui le positionne sur un segment d'entrée de gamme.",
+   "L'appareil intègre un éclairage RGB personnalisable touche par touche, caractéristique de la marque. Conçu pour une utilisation fixe, il ne dispose ni de pieds ajustables pour modifier l'inclinaison, ni de repose-poignets, imposant une ergonomie rigide qui nécessite une période d'adaptation pour les utilisateurs habitués aux claviers complets."
+  ],
+  "lexique": [
+   {
+    "terme": "Format 65%",
+    "definition": "Configuration de clavier compacte conservant les touches fléchées et quelques touches de navigation, mais supprimant le pavé numérique et la rangée de touches de fonction dédiée."
+   },
+   {
+    "terme": "RGB",
+    "definition": "Système d'éclairage par LED (Rouge, Vert, Bleu) permettant de personnaliser la couleur de chaque touche individuellement."
+   }
+  ],
+  "videos": [
+   "2EdDhj_m53A"
+  ],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/test/26/269625/528af0ba-razer-reclusa-x-mini-65-un-petit-clavier-mecanique-a-tout-petit-prix__1200_678__5-237-3071-1846.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/clavier/razer-reclusa-x-mini-65-p79077/test.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le clavier utilise des commutateurs mécaniques pour enregistrer les frappes, connectés par un câble USB-C à un ordinateur sous Windows ou Linux. Le format 65% nécessite l'utilisation d'une touche de fonction (Fn) pour accéder aux commandes secondaires et aux touches de fonction (F1-F12).",
+   "applications": "Utilisation bureautique ou gaming nécessitant un gain d'espace sur le bureau."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Razer",
+  "lieu": {
+   "nom": "Irvine, États-Unis",
+   "lat": 33.685,
+   "lon": -117.826
+  },
+  "produitsCites": [
+   {
+    "nom": "Reclusa X Mini 65%"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T16:13:43.403Z",
+  "dateOriginale": "2026-12-16T16:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/clavier/razer-reclusa-x-mini-65-p79077/test.html",
+    "titre": "Test Razer Reclusa X Mini 65% : le petit clavier mécanique gamer est aussi à tout petit prix",
+    "date": "2026-12-16T16:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/test/26/269625/528af0ba-razer-reclusa-x-mini-65-un-petit-clavier-mecanique-a-tout-petit-prix__1200_678__62-141-3018-1807.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/clavier/razer-reclusa-x-mini-65-p79077/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/test/26/269625/528af0ba-razer-reclusa-x-mini-65-un-petit-clavier-mecanique-a-tout-petit-prix__1200_1200__431-0-2429-1998.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/clavier/razer-reclusa-x-mini-65-p79077/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/test/26/269625/528af0ba-razer-reclusa-x-mini-65-un-petit-clavier-mecanique-a-tout-petit-prix__1200_900__62-141-3018-1807.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/clavier/razer-reclusa-x-mini-65-p79077/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/product/79/79077/6749d7ea-reclusa-x-mini-65__1200_630__overflow.webp",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/clavier/razer-reclusa-x-mini-65-p79077.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.etgMhwnV7BTRIWsQhrs2WA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : sitegeek",
+    "lien": "https://www.sitegeek.fr/article-technologie/hardware-gaming/razer-reclusa-x-mini-65-test/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/assets/2026/12/16/1797413097892/newebfrontstyleguide/build/img/png/rating_ed_v2@x1.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/clavier/razer-reclusa-x-mini-65-p79077/test.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "3f9eb1a0af",
+  "titre": "Beatbot Sora 30 : un robot de piscine autonome dopé à l'IA",
+  "titreOriginal": "#FrandroidOffreMoi un robot piscine intelligent Beatbot Sora 30",
+  "chapo": "Le fabricant Beatbot lance le Sora 30, un robot nettoyeur sans fil qui utilise l'intelligence artificielle et les ultrasons pour cartographier et nettoyer les piscines.",
+  "resume": "Ce robot de piscine sans fil intègre une technologie de détection par ultrasons et une IA pour optimiser ses trajets de nettoyage. Il est capable de traiter le fond, les parois et la ligne d'eau de manière autonome.",
+  "corps": [
+   "Le Beatbot Sora 30 se distingue par sa technologie baptisée SonicSense AI. Ce système combine des capteurs à ultrasons fonctionnant en temps réel avec des algorithmes d'intelligence artificielle. Cette configuration permet au robot de détecter les obstacles avec précision, d'ajuster ses trajectoires de nettoyage pour une meilleure efficacité et de minimiser les collisions avec les parois ou les équipements du bassin.",
+   "Conçu pour fonctionner sans fil, l'appareil est adapté aux piscines hors sol comme aux modèles enterrés. Il assure un cycle de nettoyage complet incluant le fond, les parois et la ligne d'eau. Une fois sa mission terminée, la fonction Surface Smart Return permet au robot de remonter automatiquement à la surface pour faciliter sa récupération par l'utilisateur."
+  ],
+  "lexique": [
+   {
+    "terme": "SonicSense AI",
+    "definition": "Technologie propriétaire de Beatbot combinant détection par ultrasons et intelligence artificielle pour la navigation autonome."
+   }
+  ],
+  "videos": [
+   "0xlCBCIEg8w"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le robot utilise des capteurs à ultrasons pour cartographier l'environnement et une IA pour planifier ses déplacements. Il nettoie les surfaces immergées et remonte automatiquement en surface en fin de cycle.",
+   "applications": "Entretien automatisé et autonome de piscines privées (enterrées ou hors sol)."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "produitsCites": [
+   {
+    "nom": "Beatbot Sora 30"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "robotique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T16:13:43.403Z",
+  "dateOriginale": "2026-12-16T16:08:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/humanoid/3367673_frandroidoffremoi-un-robot-piscine-intelligent-beatbot-sora-30",
+    "titre": "#FrandroidOffreMoi un robot piscine intelligent Beatbot Sora 30",
+    "date": "2026-12-16T16:08:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "videoFr": true
+ },
+ {
   "id": "b271116e34",
   "titre": "L'Assurance Maladie prépare un chatbot IA de santé pour 2027",
   "titreOriginal": "L’Assurance Maladie promet un vrai chatbot IA spécialisé en santé pour le printemps 2027",
@@ -76062,329 +76560,6 @@
     "url": "https://pic.clubic.com/59b42ac02486656/1600x900/smart/volkswagen.jpg",
     "credit": "Photo : Clubic",
     "lien": "https://www.clubic.com/actualite-644086-volkswagen-puces-sur-mesure-lambda-51-dresde.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "f380a557f7",
-  "titre": "Voyager 1 retrouve la communication après un redémarrage",
-  "titreOriginal": "Voyager 1 stopped communicating, so NASA tried turning it off and on again",
-  "chapo": null,
-  "resume": "Le vaisseau Voyager 1 a cessé d’envoyer des données scientifiques, mais NASA a rétabli la transmission en redémarrant le système FDS.",
-  "corps": [
-   "Le 14 novembre, Voyager 1 a arrêté d’envoyer des données scientifiques, bien qu’il continuait d’émettre un signal porteur. NASA a réactivé le système FDS, un ordinateur embarqué, pour restaurer la communication.",
-   "Cette opération a permis de récupérer les télémétries et d’évaluer la santé du vaisseau, lancé en 1977."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT._UXkyLTd5yABt419hkDYAA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Gizmodo",
-   "lien": "https://gizmodo.com/voyager-1-has-finally-started-communicating-with-nasa-again-2000851746",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 38,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-11T20:07:30.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Ars Technica - Space",
-    "url": "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/",
-    "titre": "Voyager 1 stopped communicating, so NASA tried turning it off and on again",
-    "date": "2026-12-11T20:07:30.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "f94172acd1",
-  "titre": "Hyprlabs lance Roobot, robot de livraison à forme changeante",
-  "titreOriginal": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
-  "chapo": null,
-  "resume": "Le startup Hyprlabs présente Roobot, un robot de livraison capable de changer de forme pour transporter des repas. Il se distingue par ses pneus surdimensionnés et ses couleurs vives.",
-  "corps": [
-   "Hyprlabs, fondée par l’ancien co‑fondateur de Zoox, a dévoilé Roobot, un robot de livraison conçu pour transporter des repas. Le robot possède des pneus surdimensionnés et peut changer de forme pour s’adapter à son environnement.",
-   "Roobot se positionne face à des concurrents comme Serve Robotics, Starship et DoorDash, en offrant des caractéristiques uniques pour la livraison de nourriture."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://ai4chat-files.s3.amazonaws.com/images/image_1797056133706.jpg",
-   "credit": "Photo : AndroGuider",
-   "lien": "https://www.androguider.com/2026/12/zoox-co-founder-tim-kentley-klay.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "robotique",
-  "verifieWeb": false,
-  "score": 38,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-12T00:11:21.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "TechCrunch - AI",
-    "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
-    "titre": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
-    "date": "2026-12-12T00:11:21.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "8f3db16bd9",
-  "titre": "ChatGPT Dot teste la prise d’appels téléphoniques",
-  "titreOriginal": "Fini les appels pénibles : ChatGPT pourrait bientôt téléphoner à votre place",
-  "chapo": null,
-  "resume": "OpenAI expérimente une fonction permettant à ChatGPT Dot de passer des appels à la place de l’utilisateur, notamment pour prendre des rendez‑vous ou vérifier la disponibilité de produits. Cette capacité s’inscrit dans la stratégie d’assistants IA agentiques capables d’exécuter des actions sur un appareil.",
-  "corps": [
-   "OpenAI a récemment déployé ses ChatGPT Dots en Europe. Ces assistants IA agentiques peuvent déjà envoyer des mails, réserver un séjour ou remplir des formulaires. Selon un employé de l’entreprise, la société teste désormais la possibilité de passer des appels téléphoniques à la place de l’utilisateur, ce qui pourrait faciliter la prise de rendez‑vous ou la vérification de la disponibilité d’un produit en magasin."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.b1soiiQvGOn16HdwuwcFdw&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : PhonAndroid",
-   "lien": "https://www.phonandroid.com/chatgpt-agents-ia-dots-passer-appels-a-votre-place.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 38,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-12T06:11:54.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/fini-les-appels-penibles-chatgpt-pourrait-bientot-telephoner-a-votre-place.html",
-    "titre": "Fini les appels pénibles : ChatGPT pourrait bientôt téléphoner à votre place",
-    "date": "2026-12-12T06:11:54.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.lsAsmk3OrcDg4lF-Fs4rSg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Presse-citron",
-    "lien": "https://www.presse-citron.net/les-musiques-dattente-cest-fini-chatgpt-pourrait-bientot-appeler-a-votre-place/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "36a682376e",
-  "titre": "iMinEns : hub deeptech créé par l’ENS-PSL et Mines Paris-PSL",
-  "titreOriginal": "Deeptech : l’ENS-PSL et Mines Paris-PSL créent le hub iMinEns",
-  "chapo": null,
-  "resume": "Le nouvel hub iMinEns, situé à Paris, vise à soutenir des projets de recherche et d’entrepreneuriat deeptech dans sept domaines, dont l’IA et le quantique. Il sera ouvert en 2027 sur un espace de 500 m².",
-  "corps": [
-   "L’ENS-PSL et Mines Paris-PSL créent iMinEns, un hub commun d’innovation et d’entrepreneuriat deeptech installé à Paris. Le hub accueillera 500 m² en 2027, avec un premier espace rue Saint‑Jacques. Il proposera un accompagnement d’une quinzaine de projets par an, couvrant sept domaines, de l’IA au quantique, afin de contribuer à la souveraineté scientifique et industrielle française et européenne."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.riskassur-hebdo.com/doc/iminens.jpg",
-   "credit": "Photo : RiskAssur-hebdo",
-   "lien": "https://www.riskassur-hebdo.com/actu01/actu_auto.php?adr=1012261555",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "emergentes",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-10T14:24:54.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/emploi-formation-1373/deeptech-l-ens-psl-et-mines-paris-psl-creent-le-hub-iminens-231059",
-    "titre": "Deeptech : l’ENS-PSL et Mines Paris-PSL créent le hub iMinEns",
-    "date": "2026-12-10T14:24:54.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.aXooRGWJKHaaUGHY0KnPvw&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : refrance",
-    "lien": "https://refrance.fr/ens-psl-et-mines-paris-lancent-iminens-hub-deeptech-au-coeur-de-paris/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.CzRPdaKbjIbFEZ5evVTPiA&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Stéphane Larue",
-    "lien": "https://stephanelarue.com/iminens-ens-mines-paris-incubateur-deeptech/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "3edfed448e",
-  "titre": "SUV chinois Omoda 7 et Jaecoo 5 obtiennent 5 étoiles Euro NCAP 2026",
-  "titreOriginal": "Omoda 7 et Jaecoo 5 : les SUV chinois raflent 5 étoiles au nouveau protocole Euro NCAP",
-  "chapo": null,
-  "resume": "Les deux modèles chinois ont décroché la note maximale de cinq étoiles au nouveau protocole Euro NCAP 2026, démontrant une performance de sécurité élevée. Parmi les 12 modèles évalués, 11 ont obtenu cinq étoiles, dont six marques chinoises.",
-  "corps": [
-   "Le protocole Euro NCAP 2026 a été introduit le 10 décembre 2026. L’Omoda 7 SHS‑P et le Jaecoo 5 électrique ont obtenu la note maximale de cinq étoiles. Au total, 12 modèles ont été évalués, 11 ayant reçu cinq étoiles, dont six marques chinoises. Le Dacia Striker a obtenu trois étoiles, montrant la diversité des résultats."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.os3UNFbx7KUChsYTsB2-Hg&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Autoplus via MSN",
-   "lien": "https://www.msn.com/fr-xl/actualite/other/omoda-7-et-jaecoo-5-les-suv-chinois-raflent-5-%C3%A9toiles-au-nouveau-protocole-euro-ncap/ar-AA2jhafy",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-10T14:30:51.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/omoda-7-et-jaecoo-5-les-suv-chinois-raflent-5-etoiles-au-nouveau-protocole-euro-ncap-2026-1480696.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Omoda 7 et Jaecoo 5 : les SUV chinois raflent 5 étoiles au nouveau protocole Euro NCAP",
-    "date": "2026-12-10T14:30:51.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "lieuEssai": 1,
-  "themeOK": true
- },
- {
-  "id": "d488484bec",
-  "titre": "MIT révèle une pollution 19× supérieure aux attentes pour le datacenter IA de SpaceXAI",
-  "titreOriginal": "Datacenters IA : le MIT mesure une pollution 19 fois supérieure aux niveaux attendus",
-  "chapo": null,
-  "resume": "Les satellites montrent que le datacenter Colossus 2 de SpaceXAI émet 870 kg d’oxydes d’azote par heure, soit 19 fois plus que prévu.",
-  "corps": [
-   "Les chercheurs du MIT et de Carbon Mapper ont mesuré les émissions d’oxydes d’azote de la centrale à gaz alimentant le datacenter IA Colossus 2. Le rejet moyen atteint 870 kg par heure, bien au-delà des niveaux attendus pour des turbines équipées de dispositifs antipollution."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/mit_colossus_2_concentrations_no2_tempo_horizontal_ab7f43607f.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/datacenters-ia-le-mit-mesure-une-pollution-19-fois-superieure-aux-niveaux-attendus",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:53:57.077Z",
-  "dateOriginale": "2026-12-10T14:41:46.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/datacenters-ia-le-mit-mesure-une-pollution-19-fois-superieure-aux-niveaux-attendus",
-    "titre": "Datacenters IA : le MIT mesure une pollution 19 fois supérieure aux niveaux attendus",
-    "date": "2026-12-10T14:41:46.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/dario_amodei_anthropic_techcrunch_disrupt_2023_e3d74b9164.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/datacenters-ia-le-mit-mesure-une-pollution-19-fois-superieure-aux-niveaux-attendus",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/000000095733_b9c22a8b78.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/datacenters-ia-le-mit-mesure-une-pollution-19-fois-superieure-aux-niveaux-attendus",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/ia_medicale_cerveau_maillage_3d_google_deepmind_0710e48c4b.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/datacenters-ia-le-mit-mesure-une-pollution-19-fois-superieure-aux-niveaux-attendus",
     "ia": false
    }
   ],
