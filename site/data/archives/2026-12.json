@@ -24467,5 +24467,250 @@
    "lon": -122.031
   },
   "themeOK": true
+ },
+ {
+  "id": "98a1530776",
+  "titre": "IBM mise 10 milliards sur le quantique et vise 30 milliards de revenus",
+  "titreOriginal": "350 clients, 97 % de disponibilité : IBM dévoile l'ampleur de son activité quantique",
+  "chapo": "Le géant américain dévoile une feuille de route ambitieuse : 350 clients actifs, une fonderie dédiée et un objectif de tolérance aux pannes d'ici 2027 pour transformer l'informatique quantique en marché massif.",
+  "resume": "IBM investit plus de 10 milliards de dollars sur cinq ans pour consolider son leadership dans l'informatique quantique, avec un objectif de revenus annuels de 5 milliards d'ici 2030. Le groupe compte déjà 350 organisations clientes et développe sa propre fonderie de puces quantiques, Anderon, tout en visant un système de plus de 1 000 qubits tolérant aux erreurs.",
+  "corps": [
+   "IBM a présenté à ses investisseurs une vision claire de la monétisation de l'informatique quantique, estimant le potentiel de revenus à 30 milliards de dollars par an dans dix ans. Pour y parvenir, le groupe investit plus de 10 milliards de dollars sur cinq ans, couvrant la R&D, la production et les acquisitions, comme celle de HRL Laboratories pour intégrer les qubits à spin de silicium. Aujourd'hui, environ 350 organisations utilisent déjà ses machines via le cloud, qui assurent 97 % de disponibilité et exécutent 1,5 milliard de circuits quantiques quotidiens.",
+   "Sur le plan technologique, IBM avance sur deux fronts : l'augmentation de la puissance et la fiabilité. Le processeur Nighthawk r2, doté de 120 qubits, exécute jusqu'à 100 000 circuits par seconde. L'objectif pour 2027 est de réaliser 10 000 opérations sur le futur Nighthawk r3 (520 qubits) avant de relier deux processeurs pour dépasser la barre des 1 000 qubits. Par ailleurs, la fonderie Anderon, soutenue par un accord d'un milliard de dollars avec le département américain du Commerce, commence à fabriquer des processeurs pour des tiers, comme Rigetti Computing, tout en préparant un ordinateur quantique tolérant aux pannes validé par la DARPA."
+  ],
+  "lexique": [
+   {
+    "terme": "Qubit",
+    "definition": "Unité de base de l'information quantique, capable d'être dans plusieurs états simultanément (superposition), contrairement au bit classique qui n'est que 0 ou 1."
+   },
+   {
+    "terme": "Tolérance aux pannes",
+    "definition": "Capacité d'un système quantique à détecter et corriger les erreurs de calcul en temps réel sans interrompre l'opération, indispensable pour des calculs longs et fiables."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.wxtSCIOlHBxadZ25YJhFsA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet",
+   "lien": "https://www.zdnet.fr/actualites/350-clients-97-de-disponibilite-ibm-devoile-lampleur-de-son-activite-quantique-509960.htm",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les ordinateurs quantiques d'IBM utilisent des qubits supraconducteurs (et bientôt à spin de silicium) pour effectuer des calculs. La prochaine étape technologique consiste à corriger les erreurs en temps réel (tolérance aux pannes) et à augmenter le nombre de qubits physiques pour atteindre un système logique stable de plus de 1 000 qubits.",
+   "applications": "Calculs complexes, optimisation industrielle, simulation de matériaux et de molécules, cybersécurité et découverte de médicaments."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "emergentes",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T06:01:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/350-clients-97-de-disponibilite-ibm-devoile-lampleur-de-son-activite-quantique-509960.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "350 clients, 97 % de disponibilité : IBM dévoile l'ampleur de son activité quantique",
+    "date": "2026-12-11T06:01:26.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "lieu": {
+   "nom": "Armonk, États-Unis",
+   "lat": 41.114,
+   "lon": -73.717
+  },
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "581d305f8b",
+  "titre": "L'IA fait exploser le volume de code et fragilise l'infrastructure CI/CD",
+  "titreOriginal": "Keeping CI/CD infrastructure reliable as code volume grows",
+  "chapo": "Le nombre de commits mensuels sur GitHub a doublé en quatre mois grâce à l'IA, saturant les infrastructures de tests et de déploiement.",
+  "resume": "L'adoption massive de l'IA générative a fait passer les commits mensuels sur GitHub de 1,4 à 2,9 milliards entre avril et août 2026. Cette explosion du volume de code met sous tension les systèmes d'intégration continue, nécessitant une optimisation rigoureuse des ressources de calcul.",
+  "corps": [
+   "Le développement assisté par intelligence artificielle a provoqué une croissance sans précédent du volume de code. Selon les données citées par InfoWorld, GitHub a enregistré un doublement de ses commits mensuels, passant de 1,4 milliard en avril à 2,9 milliards en août 2026. Cette augmentation rapide a mis en évidence la fragilité des infrastructures existantes, comme le rappelle la panne mondiale de la plateforme en août 2026, qui a bloqué de nombreux développeurs au moment où des incidents de production étaient imminents.",
+   "La simple augmentation du code ne suffit pas à expliquer la pression sur les systèmes ; c'est l'ensemble du processus d'intégration continue et de livraison continue (CI/CD) qui est impacté. Chaque modification déclenche une cascade de tâches : validation, tests, construction d'images et déploiement. Pour les grandes équipes, cela représente des milliers de pipelines simultanés. Les ingénieurs plateforme constatent que des ajustements mineurs, comme l'augmentation de la mémoire allouée aux exécuteurs (runners), peuvent paradoxalement saturer les nœuds de calcul et bloquer les pipelines, illustrant la complexité de l'automatisation à grande échelle."
+  ],
+  "lexique": [
+   {
+    "terme": "CI/CD",
+    "definition": "Intégration Continue / Livraison Continue : pratique de développement qui automatise les tests et le déploiement du code pour assurer une livraison rapide et fiable."
+   },
+   {
+    "terme": "Runner",
+    "definition": "Environnement d'exécution (souvent un conteneur ou une machine virtuelle) qui exécute les tâches automatisées d'un pipeline CI/CD."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les pipelines CI/CD automatisent le test et le déploiement du code. L'augmentation du volume de code généré par l'IA multiplie le nombre de tâches à exécuter, exigeant une gestion fine des ressources (CPU, mémoire) des serveurs d'exécution pour éviter les goulots d'étranglement.",
+   "applications": "Optimisation des infrastructures de développement logiciel, gestion des ressources cloud pour les entreprises tech, amélioration de la fiabilité des déploiements automatiques."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T09:01:12.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4259161/keeping-ci-cd-infrastructure-reliable-as-code-volume-grows.html",
+    "titre": "Keeping CI/CD infrastructure reliable as code volume grows",
+    "date": "2026-12-11T09:01:12.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  }
+ },
+ {
+  "id": "38c9a9045b",
+  "titre": "Honda réinvente sa stratégie automobile avec un nouveau système hybride",
+  "titreOriginal": "Les futures Honda seront-elles plus accessibles et moins électriques ?",
+  "chapo": "Sous la houlette de son nouveau patron, Mahito Shikama, Honda abandonne sa course au 100 % électrique au profit d'une hybridation plus abordable et d'un développement accéléré.",
+  "resume": "Honda dévoile une nouvelle feuille de route axée sur l'hybride classique, avec un objectif de réduction des coûts de production de 30 %. Cette stratégie vise à rendre les futurs modèles plus accessibles tout en accélérant les délais de développement.",
+  "corps": [
+   "Après une perte historique de 414 milliards de yens, Honda opère un virage stratégique majeur. Le nouveau directeur général, Mahito Shikama, ancien responsable des logiciels et de la conduite autonome, met en sourdine l'objectif de 40 % de véhicules électriques d'ici 2030. Face à la baisse des ventes en Chine et la préférence pour l'hybride aux États-Unis, la marque retourne à ses fondamentaux en annonçant le lancement de 15 modèles hybrides classiques d'ici trois ans, sans développement de nouveaux PHEV ou REEV pour le moment.",
+   "L'enjeu principal est la réduction des coûts et l'accélération du cycle de développement. Shikama a annoncé que le nouveau système hybride coûtera 30 % moins cher à produire que l'ancien. Cette approche vise à rendre les Honda plus abordables et à sortir de la division premium, en s'appuyant sur l'expertise logicielle de la marque pour optimiser les performances et l'efficacité énergétique des futurs véhicules.",
+   "Le constructeur japonais mise désormais sur une agilité accrue pour répondre aux attentes du marché. En réduisant les temps de développement et les coûts de production, Honda cherche à reconquérir sa part de marché mondiale avec des technologies éprouvées et optimisées, plutôt que par une électrification totale jugée prématurée ou trop coûteuse pour le moment."
+  ],
+  "lexique": [
+   {
+    "terme": "REEV",
+    "definition": "Range-Extended Electric Vehicle, un véhicule électrique dont l'autonomie est prolongée par un moteur thermique servant uniquement de générateur d'électricité."
+   },
+   {
+    "terme": "PHEV",
+    "definition": "Plug-in Hybrid Electric Vehicle, un véhicule hybride rechargeable capable de rouler en mode 100 % électrique sur de courtes distances."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://images.caradisiac.com/images/5/5/2/7/225527/S1-les-futures-honda-seront-elles-plus-accessibles-et-moins-electriques-900918.jpg",
+   "credit": "Photo : Caradisiac",
+   "lien": "https://www.caradisiac.com/les-futures-honda-seront-elles-plus-accessibles-et-moins-electriques-225527.htm#xtor=RSS-40",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le nouveau système hybride repose sur une optimisation des composants et des processus de développement pour réduire les coûts de production de 30 % par rapport à la génération précédente, tout en intégrant des avancées logicielles pour améliorer l'efficacité.",
+   "applications": "Cette technologie sera intégrée dans les 15 nouveaux modèles hybrides classiques que Honda prévoit de lancer dans les trois prochaines années, visant un positionnement plus accessible sur les marchés mondiaux."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T11:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Caradisiac",
+    "url": "https://www.caradisiac.com/les-futures-honda-seront-elles-plus-accessibles-et-moins-electriques-225527.htm#xtor=RSS-40",
+    "titre": "Les futures Honda seront-elles plus accessibles et moins électriques ?",
+    "date": "2026-12-11T11:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Tokyo, Japon",
+   "lat": 35.676,
+   "lon": 139.65
+  }
+ },
+ {
+  "id": "58ee4df5da",
+  "titre": "Vivalto Santé obtient l'autorisation CNIL pour son entrepôt de données de santé",
+  "titreOriginal": "Données de santé : la CNIL autorise l’entrepôt de Vivalto Santé",
+  "chapo": "Le groupe de cliniques privées Vivalto Santé a reçu le feu vert de la CNIL pour exploiter un entrepôt de données de santé en France. Cette infrastructure vise à accélérer la recherche clinique et l'analyse des parcours de soins, notamment en cancérologie.",
+  "resume": "La CNIL a autorisé le 29 octobre 2026 la mise en œuvre d'un entrepôt de données de santé par Vivalto Santé pour une durée de dix ans. Cet outil permettra d'analyser les données de plus de 2 millions de patients annuels pour améliorer les soins et faciliter le recrutement pour la recherche, sous le contrôle d'un comité éthique.",
+  "corps": [
+   "La Commission nationale de l’informatique et des libertés (CNIL) a donné son accord le 29 octobre 2026 à Vivalto Santé, groupe présent dans sept pays, pour exploiter un entrepôt de données de santé (EDS) en France. Cette autorisation, valable dix ans, concerne les 52 établissements du groupe en France qui accueillent plus de 2 millions de patients par an. L'objectif est de créer une infrastructure sécurisée permettant de mobiliser les données pour la recherche, la constitution de cohortes et l'analyse en vie réelle, un domaine où 596 études cliniques sont déjà en cours.",
+   "Les premiers travaux se concentreront sur trois priorités : l'analyse des parcours de soins (notamment les réhospitalisations en cancérologie), l'évaluation des prises en charge (comme l'apport de la télésurveillance) et le recrutement de patients pour la recherche. Bien que des outils d'intelligence artificielle puissent aider au diagnostic, Vivalto Santé exclut toute décision médicale automatisée, gardant le contrôle final entre les mains des professionnels de santé. Chaque projet devra passer devant un comité éthique et scientifique interne pour vérifier sa pertinence et sa conformité avant l'accès aux données, qui seront pseudonymisées ou anonymisées."
+  ],
+  "lexique": [
+   {
+    "terme": "Entrepôt de données de santé (EDS)",
+    "definition": "Infrastructure informatique sécurisée destinée à collecter, stocker et analyser les données de santé à des fins de recherche ou d'évaluation des soins, en respectant strictement la confidentialité."
+   },
+   {
+    "terme": "Pseudonymisation",
+    "definition": "Procédé de protection des données consistant à remplacer les identifiants directs (nom, prénom) par des codes ou pseudonymes, permettant l'analyse statistique sans révéler l'identité du patient."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'entrepôt centralise les données de santé de manière sécurisée. L'accès est réservé aux personnes habilitées dans des environnements protégés. Les données sont traitées par pseudonymisation ou anonymisation. Un comité éthique et scientifique valide chaque projet de recherche avant l'exploitation des données.",
+   "applications": "Analyse des parcours de soins en cancérologie, évaluation de l'efficacité des traitements et de la télésurveillance, et facilitation du recrutement de patients pour les études cliniques multicentriques."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T11:33:02.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cloud-1370/donnees-de-sante-la-cnil-autorise-l-entrepot-de-vivalto-231080",
+    "titre": "Données de santé : la CNIL autorise l’entrepôt de Vivalto Santé",
+    "date": "2026-12-11T11:33:02.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  }
  }
 ]
