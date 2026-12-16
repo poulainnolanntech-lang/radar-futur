@@ -25221,5 +25221,296 @@
    "lat": 48.857,
    "lon": 2.352
   }
+ },
+ {
+  "id": "3288d984ac",
+  "titre": "Cybersécurité : Microsoft corrige en urgence une faille critique dans IIS",
+  "titreOriginal": "Bis repetita : Microsoft corrige en urgence une nouvelle faille de son serveur web IIS, déjà exploitée par des hackers",
+  "chapo": "Une nouvelle vulnérabilité affectant le serveur web IIS de Microsoft fait l'objet d'exploitations actives, obligeant l'éditeur à déployer un correctif hors calendrier.",
+  "resume": "Référencée CVE-2026-105519, cette faille permet à des attaquants distants de contourner des restrictions d'accès sur les serveurs IIS. Microsoft recommande une installation immédiate du correctif, distinct de celui déployé quelques jours plus tôt pour la vulnérabilité NemesIIS.",
+  "corps": [
+   "Le 10 décembre 2026, Microsoft a publié une mise à jour de sécurité d'urgence pour son serveur web Internet Information Services (IIS). Cette intervention rapide fait suite à la découverte de la faille CVE-2026-105519, une vulnérabilité critique affichant un score de sévérité de 8,1 sur 10. Contrairement aux cycles de mises à jour habituels, cette correction a été diffusée hors du calendrier classique des « Patch Tuesday » en raison de son exploitation active par des attaquants.",
+   "Le problème technique réside dans une mauvaise gestion de l'équivalence des chemins d'accès au sein du serveur. Concrètement, le système peut échouer à reconnaître que deux adresses différentes mènent à la même ressource, permettant à un utilisateur non authentifié de contourner les restrictions d'accès. Selon la configuration du serveur, cela peut entraîner une fuite de données sensibles, un déni de service ou, dans les cas les plus graves, l'exécution de code à distance.",
+   "Cette faille ne concerne que les applications utilisant l'authentification par formulaire ASP.NET avec des règles d'accès spécifiques. Bien que l'ampleur exacte des serveurs vulnérables soit difficile à quantifier, des analyses estiment à environ 72 000 le nombre de serveurs IIS exposés sur Internet présentant une configuration potentiellement compatible avec cette vulnérabilité, sur un parc total de près de 2 millions d'hôtes.",
+   "Il est crucial de noter que ce correctif est indépendant de celui déployé le 8 décembre pour la vulnérabilité NemesIIS. Les administrateurs système doivent donc appliquer les deux mises à jour et procéder au redémarrage des serveurs pour assurer une protection complète. L'agence américaine CISA a d'ores et déjà intégré cette faille à son catalogue des vulnérabilités exploitées, imposant une correction rapide pour les infrastructures critiques."
+  ],
+  "lexique": [
+   {
+    "terme": "IIS (Internet Information Services)",
+    "definition": "Serveur web développé par Microsoft, intégré à Windows, permettant d'héberger des sites et des applications web."
+   },
+   {
+    "terme": "CVE (Common Vulnerabilities and Exposures)",
+    "definition": "Système de référence public qui répertorie les vulnérabilités de sécurité informatique connues."
+   },
+   {
+    "terme": "CVSS (Common Vulnerability Scoring System)",
+    "definition": "Standard industriel permettant d'évaluer la gravité d'une vulnérabilité informatique sur une échelle de 0 à 10."
+   },
+   {
+    "terme": "ASP.NET",
+    "definition": "Cadre de développement web (framework) créé par Microsoft pour construire des applications web dynamiques."
+   }
+  ],
+  "videos": [
+   "_Z3LQrBt_yM"
+  ],
+  "image": {
+   "url": "https://img.generation-nt.com/illustration-alerte-securite_04B002A301735321.webp",
+   "credit": "Photo : Génération NT",
+   "lien": "https://www.generation-nt.com/actualites/microsoft-iis-zero-day-correctif-securite-2085933",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite une mauvaise résolution de l'équivalence des chemins (path equivalence) dans IIS, permettant à une requête réseau malveillante de contourner les contrôles d'accès des applications utilisant l'authentification Forms d'ASP.NET.",
+   "innovation": "Non applicable (il s'agit d'une correction de vulnérabilité logicielle).",
+   "applications": "Serveurs web sous Windows utilisant IIS et l'authentification par formulaire ASP.NET.",
+   "limites": "L'exploitation nécessite une configuration spécifique des règles d'accès et de l'authentification sur le serveur cible."
+  },
+  "format": "complet",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T09:02:50.000Z",
+  "majLe": "2026-12-13T18:55:23.117Z",
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2398915-bis-repetita-microsoft-corrige-en-urgence-une-nouvelle-faille-de-son-serveur-web-iis-deja-exploitee-par-des-hackers.html",
+    "titre": "Bis repetita : Microsoft corrige en urgence une nouvelle faille de son serveur web IIS, déjà exploitée par des hackers",
+    "date": "2026-12-11T09:02:50.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Next",
+    "url": "https://next.ink/273741/microsoft-corrige-en-urgence-une-nouvelle-faille-critique-dans-iis-deja-exploitee/",
+    "titre": "Microsoft corrige en urgence une nouvelle faille critique dans IIS déjà exploitée",
+    "date": "2026-12-11T09:52:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-publie-un-correctif-d-urgence-pour-une-faille-exploitee-dans-iis",
+    "titre": "Microsoft publie un correctif d'urgence pour une faille exploitée dans IIS",
+    "date": "2026-12-11T13:52:02.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-643963-windows-deux-jours-apres-le-patch-tuesday-microsoft-corrige-en-urgence-une-faille-deja-exploitee.html",
+    "titre": "Windows : deux jours après le Patch Tuesday, Microsoft corrige en urgence une faille déjà exploitée",
+    "date": "2026-12-11T09:24:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 4,
+  "videoFr": true,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.9MqoppnKdbZzNaTAb663XA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Linformatique.org",
+    "lien": "https://www.linformatique.org/microsoft-iis-faille-critique-cve-correctif-urgence/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "48ac844b5e",
+  "titre": "Anthropic déploie Claude Duet, l’assistant IA pro, dans plus de 150 pays – l’Europe en attente",
+  "titreOriginal": "Anthropic lance Claude Duet, son agent IA, dans 150 pays… sauf en Europe",
+  "chapo": "Anthropic ouvre son agent IA Claude Duet aux abonnés Pro, Max, Ultra et Team, mais exclut l’Europe pour l’instant.",
+  "resume": "Après une phase de test réservée à cinq pays, Claude Duet est disponible dans plus de 150 pays sur iOS, Android, Mac et le web. L’assistant pro surveille e‑mails, agenda et messageries pour anticiper les tâches, mais les utilisateurs européens restent bloqués, l’accès dépendant du pays de facturation.",
+  "corps": [
+   "Anthropic a annoncé le 10 décembre 2026 la fin de la phase de test de Claude Duet, son nouvel agent IA destiné aux professionnels. Après une période d’accès limité aux États‑Unis, Inde, Brésil, Indonésie et Japon, le service s’ouvre désormais aux abonnés Pro, Max, Ultra et Team dans plus de 150 pays, via les applications iOS, Android, Mac et le web.",
+   "Le fonctionnement de Claude Duet repose sur l’intégration directe aux outils de productivité : il analyse les e‑mails, l’agenda et les messageries, repère les urgences, génère des résumés matinaux et prépare des brouillons à valider. Le modèle utilise Claude Opus 5.5 et dispose d’un « ordinateur » cloud dédié, capable de lancer des tâches complémentaires comme Claude Code.",
+   "Cette mise à disposition massive place Anthropic en concurrence directe avec les agents IA d’OpenAI (dot) et de Meta (Muse), déjà actifs en Europe. Les premiers retours américains soulignent la pertinence de l’assistant pro, mais l’exclusion de l’Espace économique européen (EEE) suscite frustration et interrogations sur les contraintes réglementaires et de facturation qui retardent le lancement local.",
+   "Anthropic indique que l’accès en Europe dépendra du pays de facturation de l’abonnement, non de la localisation du dispositif, et promet un déploiement « ensuite » sans préciser de date. Les utilisateurs français facturés en France ne peuvent donc pas activer Claude Duet, même via VPN, et un changement de facturation ne semble pas résoudre immédiatement le blocage.",
+   "Le futur de Claude Duet en Europe dépendra de l’adaptation aux exigences de la législation européenne sur la protection des données et de la mise en place d’une facturation compatible. Si ces obstacles sont levés, l’assistant pourrait devenir un outil clé pour la productivité des entreprises françaises, en offrant une automatisation proactive des tâches quotidiennes."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA pro",
+    "definition": "Assistant virtuel basé sur l'intelligence artificielle, conçu pour anticiper et exécuter des tâches professionnelles sans demande explicite de l'utilisateur."
+   },
+   {
+    "terme": "Claude Opus 5.5",
+    "definition": "Modèle de langage développé par Anthropic, utilisé comme moteur de compréhension et de génération de texte pour Claude Duet."
+   },
+   {
+    "terme": "Facturation par pays",
+    "definition": "Mécanisme selon lequel l'accès à un service en ligne dépend du pays associé au mode de paiement de l'abonnement, et non à la localisation géographique de l'utilisateur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.generation-nt.com/claude-duet_04B002A301731980.webp",
+   "credit": "Photo : Génération NT",
+   "lien": "https://www.generation-nt.com/actualites/claude-duet-agent-ia-anthropic-150-pays-2085966",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Claude Duet se connecte aux comptes de messagerie, agenda et messageries de l’utilisateur, analyse le contenu en temps réel grâce à Claude Opus 5.5, identifie les actions prioritaires, génère des résumés et des brouillons, puis les propose pour validation. Il possède un environnement cloud dédié qui peut exécuter des scripts complémentaires, comme Claude Code, pour automatiser des processus spécifiques.",
+   "innovation": "Intégration proactive d’un assistant IA capable d’agir sans requête explicite, combinant analyse contextuelle des communications professionnelles et exécution de tâches automatisées via un cloud dédié.",
+   "applications": "Gestion automatisée des e‑mails, planification de réunions, rédaction de réponses et de documents, suivi de projets, génération de code ou de scripts internes, assistance à la prise de décision pour les équipes de travail.",
+   "limites": "Exclusion actuelle de l’Europe due aux contraintes de facturation et de conformité réglementaire, dépendance à une connexion internet stable, risque de sur‑automatisation et de perte de contrôle humain sur les réponses générées."
+  },
+  "format": "complet",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 72,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-11T08:44:21.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2398949-anthropic-lance-claude-duet-son-agent-ia-dans-150-pays-sauf-en-europe.html",
+    "titre": "Anthropic lance Claude Duet, son agent IA, dans 150 pays… sauf en Europe",
+    "date": "2026-12-11T08:44:21.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Brief IA",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSV9DSUl3RjZCRDM5U09EaHplRUh1MjhFSWlKMGtUQm5uNHFucy15bS1RaXlwS0xBN3BuSWhMSnFhYklVbER4UDNhVjFqbTFpdWpLbTFVZVdaZ3lCUUItUkRVNGdPc0s0RXU5YUhIUXlTYjJqb0NVR2hiT1NBbWdaR0NEcEZvY3R5UkE?oc=5",
+    "titre": "Anthropic ouvre Claude Duet dans plus de 150 pays",
+    "date": "2026-12-11T18:18:58.000Z",
+    "langue": "fr",
+    "extrait": "Anthropic ouvre Claude Duet dans plus de 150 pays. Anthropic ouvre Claude Duet dans plus de 150 pays Brief IA",
+    "verification": true
+   },
+   {
+    "nom": "Génération NT",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOY2luNDNhM2JZTEtaeHNQS0FuOUV2WDFBOG1rTFNsSlVFMTRRVzFVbGtjTk9nSkdaTm9ENnBIVWZ2TWJYVFZQZjJLaXVhQkF5LWdTYTlMODUzd1dTc3piVUdqS2g3Q3hjSU9HRlFCaHhCRGx0NFI3M1B2Uk9FRk9telNFamZHdzVTYUg4NFlOdkszZ9IBlwFBVV95cUxNQ2Y2OGJHc2ZWTzEwclE4V0k1MHhwS3JieTlGOHVSSXlhU2xSelc1dkNQeUdWcHVROUFzMm9Ta0U4UzFFbkltMWRoYzhvd1I0N0ltM1Zxa0tUOGJCTTB3bnVKTUp1UnNwTjY3NFA1WlptOFZRbHZhN2pic2FpWDNsZjlhdkk5S1ZXRlFaeDB5Unljdl9wbEZB?oc=5",
+    "titre": "Anthropic lance son agent Claude Duet dans 150 pays",
+    "date": "2026-12-11T18:50:01.000Z",
+    "langue": "fr",
+    "extrait": "Anthropic lance son agent Claude Duet dans 150 pays. Anthropic lance son agent Claude Duet dans 150 pays Génération NT",
+    "verification": true
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTBkWGdYdzU4MEpWWkZ4QkdRMU1BdnBLVXA0Vmw2dDZqS21xNHpuWkx0NGNWczdlN0MydTkwdGJxV1RDQzRBM2ZiLW1uQ2RRTHptSGt5bV9vbDlCZmFLMHZGRDdxdnU3bmR2cjdJa1hXWFlZd3I5bkFIYzJzdF9vRFZBRXEzTFlYZlJjN2ZtMFZMd2RMam0xZGxSTzhCekQ1bFlUVjVvM1RRYVBuWVN3X2VVeXhCQlI3ZGVGRjB2NA?oc=5",
+    "titre": "Claude Duet : l'agent IA d'Anthropic arrive dans 150 pays",
+    "date": "2026-12-11T00:29:54.000Z",
+    "langue": "fr",
+    "extrait": "Claude Duet : l'agent IA d'Anthropic arrive dans 150 pays. Claude Duet : l'agent IA d'Anthropic arrive dans 150 pays KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "4472404481",
+  "titre": "IA et piratage : 730 000 cartes bancaires volées pour 3 dollars par cible",
+  "titreOriginal": "Des agents IA ont piraté plus de 730 000 cartes bancaires, dont beaucoup en France",
+  "chapo": "Des pirates ont exploité des agents d'intelligence artificielle open source pour compromettre des systèmes de paiement mondiaux, avec un coût marginal dérisoire.",
+  "resume": "SOCRadar a révélé qu'une opération menée fin novembre a permis de voler 737 793 cartes bancaires uniques via des agents IA. La France est touchée avec près de 15 000 cartes actives et leurs codes CVV exposés.",
+  "corps": [
+   "La société de cybersécurité SOCRadar a découvert un serveur pirate exposé publiquement, contenant les traces d'une attaque massive réalisée entre le 17 et le 25 novembre 2026. Les assaillants ont utilisé Strix, un agent de test d'intrusion open source, pour identifier des vulnérabilités chez 26 prestataires de paiement, au coût estimé de 3 dollars par cible. Ces failles ont ensuite été exploitées par Cairn, un outil agentique offensif, pour extraire des données sensibles de bases de données compromises.",
+   "L'ampleur du préjudice est significative : sur les 737 793 cartes uniques volées, environ 400 000 étaient encore valides et près de 185 000 étaient accompagnées de leur code CVV, indispensable pour les transactions en ligne. En France, 14 947 cartes bancaires actives et leurs codes de sécurité ont été piratés. Bien que la base de données ne soit pas encore mise en vente, cette affaire illustre la capacité croissante des cybercriminels à mener des attaques complexes avec des outils gratuits et une main-d'œuvre artificielle, réduisant drastiquement le coût d'entrée pour ce type de délit."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Un logiciel capable d'exécuter des tâches autonomes, comme tester la sécurité d'un système, en utilisant des modèles d'intelligence artificielle."
+   },
+   {
+    "terme": "CVV",
+    "definition": "Code de vérification de la carte, trois chiffres situés au dos de la carte bancaire, requis pour autoriser un paiement en ligne."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269526/ffb797ae-des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france__1200_678__666-760-5999-3560.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/societe-numerique/des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france-n269526.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les agents IA analysent automatiquement les cibles pour détecter des failles (comme des injections SQL ou des clés de chiffrement faibles) et exécutent les exploits sans intervention humaine majeure.",
+   "applications": "Cybersécurité, protection des données bancaires, développement d'outils de défense automatisés."
+  },
+  "format": "moyen",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-12T05:45:55.408Z",
+  "dateOriginale": "2026-12-10T16:01:39.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/societe-numerique/des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france-n269526.html",
+    "titre": "Des agents IA ont piraté plus de 730 000 cartes bancaires, dont beaucoup en France",
+    "date": "2026-12-11T13:46:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/730-000-cartes-bancaires-ont-ete-piratees-par-deux-ia.html",
+    "titre": "730 000 cartes bancaires ont été piratées par deux IA",
+    "date": "2026-12-10T16:01:39.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269526/ffb797ae-des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france__1200_678__666-657-5999-3664.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/societe-numerique/des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france-n269526.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269526/ffb797ae-des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france__1200_1200__2221-557-5678-4014.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/societe-numerique/des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france-n269526.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269526/ffb797ae-des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france__1200_900__666-657-5999-3664.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/societe-numerique/des-agents-ia-ont-pirate-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france-n269526.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.0bFvZIN-iDJAAFL2PSywgg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Les Numériques via MSN",
+    "lien": "https://www.msn.com/fr-be/actualite/other/des-agents-ia-ont-pirat%C3%A9-plus-de-730-000-cartes-bancaires-dont-beaucoup-en-france/ar-AA2jlTPh",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
  }
 ]
