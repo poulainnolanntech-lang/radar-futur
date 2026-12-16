@@ -1,104 +1,208 @@
 [
  {
-  "id": "ec09cfd06a",
-  "titre": "Thales déploie sa plateforme de cloud souverain S3NS en Allemagne",
-  "titreOriginal": "Thales lance S3NS en Allemagne",
-  "chapo": "Le groupe français d'électronique et de défense exporte son modèle de cloud protégé outre-Rhin en s'appuyant sur l'infrastructure de Google Cloud.",
-  "resume": "Thales a annoncé le lancement à Berlin d'une offre de cloud souverain opérée par sa filiale S3NS en Allemagne. Conçue sur les technologies de Google Cloud, la plateforme promet de couper tout accès aux données au géant américain dès le début de l'année 2027. L'objectif est d'offrir aux entreprises et institutions allemandes des services cloud performants conformes aux exigences strictes de sécurité européennes.",
+  "id": "9c6fc1342b",
+  "titre": "Sécurité des données : le défi de l'IA et du chiffrement",
+  "titreOriginal": "Making data security an advantage in the AI era",
+  "chapo": "Alors que l'intelligence artificielle nécessite des volumes massifs de données, les entreprises cherchent à concilier exploitation et sécurité.",
+  "resume": "Les entreprises peinent à exploiter l'ensemble de leurs données en raison des risques liés à la sécurité et aux exigences réglementaires. Des solutions comme la tokenisation permettent de sécuriser les informations tout en les rendant accessibles pour entraîner des modèles d'intelligence artificielle.",
   "corps": [
-   "Le marché de l'informatique en nuage en Europe franchit une nouvelle étape avec l'expansion de Thales hors de France. Le spécialiste français de la cybersécurité et de la défense a officialisé le lancement à Berlin d'une infrastructure cloud à haut niveau de sécurité dédiée au marché allemand. Cette plateforme est gérée par S3NS en Allemagne, une filiale créée durant l'été 2026 et dirigée par Marcus Mühling.",
-   "L'infrastructure repose sur trois centres de données isolés situés dans la région berlinoise. Sur le plan technique, elle s'appuie directement sur les briques logicielles de Google Cloud, permettant aux utilisateurs d'accéder à des outils populaires comme l'orchestrateur de conteneurs Google Kubernetes Engine (GKE) ou la solution d'analyse de données BigQuery. Les capacités de traitement intègrent également du matériel orienté intelligence artificielle, compatible avec des modèles comme Mistral ou Gemma.",
-   "L'élément central de cette initiative réside dans la séparation étanche entre le fournisseur technologique et l'exploitant des données. Si Google Cloud continue de développer et de fournir les technologies sous-jacentes, Thales assure la gestion opérationnelle exclusive. À l'issue d'une phase de transition prévue pour le premier trimestre 2027, la firme américaine ne disposera plus d'aucun accès physique, technique ou administratif aux serveurs et aux informations des clients.",
-   "Pour garantir cette étanchéité numérique, chaque mise à jour logicielle proposée par Google doit être préalablement auditée et approuvée par Thales avant son intégration. La gouvernance globale du système est entièrement localisée sur le territoire allemand. La redondance géographique de l'infrastructure est assurée en liaison avec les installations de S3NS en France.",
-   "Cette initiative s'inscrit dans une démarche de conformité réglementaire poussée. La plateforme vise les certifications C5 et C3A de l'Office fédéral allemand de la sécurité des technologies de l'information (BSI), ainsi que les normes ISO/CEI 27001. Elle prépare également sa qualification SecNumCloud auprès de l'ANSSI en France pour l'hébergement des données particulièrement critiques."
+   "Selon une étude de Seagate Technology, près de 70 % des données d'entreprise restent inexploitées, principalement à cause des craintes en matière de sécurité. Pour surmonter cet obstacle sans freiner l'innovation, les organisations doivent repenser leur infrastructure en intégrant la protection directement au cœur des systèmes, plutôt que de la voir comme une simple contrainte de conformité.",
+   "Parmi les approches privilégiées, la tokenisation des données se distingue du masquage traditionnel en conservant les propriétés essentielles des informations pour les applications d'analyse et d'intelligence artificielle. Des acteurs du secteur développent ainsi des solutions internes pour automatiser la gouvernance et sécuriser les données tout au long de leur cycle de vie."
   ],
   "lexique": [
    {
-    "terme": "Cloud souverain",
-    "definition": "Modèle d'hébergement informatique garantissant que les données hébergées sont soumises exclusivement aux lois et au contrôle du pays d'accueil, à l'abri des législations extraterritoriales."
+    "terme": "Tokenisation",
+    "definition": "Procédé qui consiste à substituer des données sensibles par des identifiants non sensibles appelés jetons, tout en conservant les caractéristiques utiles pour le traitement informatique."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La tokenisation remplace les données sensibles par des jetons tout en préservant leurs propriétés structurelles pour permettre leur traitement par des logiciels d'analyse et des modèles d'intelligence artificielle.",
+   "applications": "Sécurisation des données d'entreprise, entraînement de modèles d'intelligence artificielle et mise en conformité avec les réglementations sur la vie privée."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Tokenisation (données)",
+  "lieu": {
+   "nom": "McLean, États-Unis",
+   "lat": 38.934,
+   "lon": -77.177
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T13:20:26.410Z",
+  "dateOriginale": "2026-12-16T13:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
+    "titre": "Making data security an advantage in the AI era",
+    "date": "2026-12-16T13:00:00.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "d25943a877",
+  "titre": "PS5 Pro : l'IA au service de l'upscaling graphique",
+  "titreOriginal": "Retour en stock de la PS5 Pro à la Fnac, alors que les revendeurs en réclament le double",
+  "chapo": "La console de Sony mise sur une puissance de calcul accrue et une technologie d'upscaling par intelligence artificielle pour améliorer le rendu visuel des jeux.",
+  "resume": "La PS5 Pro intègre un processeur graphique optimisé et le système PSSR, une technologie d'IA dédiée à la reconstruction d'image en temps réel. Cette architecture permet d'allier fluidité et finesse visuelle sur les téléviseurs compatibles.",
+  "corps": [
+   "La PlayStation 5 Pro se distingue de la version standard par une refonte de son architecture graphique. Au cœur de cette évolution, le PSSR (PlayStation Spectral Super Resolution) utilise l'intelligence artificielle pour effectuer un upscaling dynamique. Cette technologie permet de reconstruire l'image avec une précision accrue, offrant des arrière-plans plus nets, un meilleur rendu du ray tracing et des effets de lumière plus réalistes, sans sacrifier la fluidité de l'affichage.",
+   "Sur le plan matériel, la console embarque un SSD de 2 To, doublant la capacité de stockage du modèle classique. Conçue pour exploiter les capacités des écrans modernes, elle nécessite une connectivité HDMI 2.1 pour tirer pleinement parti de ses performances en 4K et de ses taux de rafraîchissement élevés. Il est à noter que la machine est dépourvue de lecteur de disque physique intégré, celui-ci étant proposé en option sous forme de module externe amovible."
+  ],
+  "lexique": [
+   {
+    "terme": "Upscaling",
+    "definition": "Procédé informatique consistant à augmenter la résolution d'une image ou d'une vidéo pour l'adapter à un écran de définition supérieure, souvent assisté par IA pour limiter la perte de qualité."
    },
    {
-    "terme": "SecNumCloud",
-    "definition": "Référentiel de qualification créé par l'ANSSI en France certifiant un niveau maximal de sécurité informatique et de protection juridique pour les services cloud."
-   },
-   {
-    "terme": "BSI",
-    "definition": "Bundesamt für Sicherheit in der Informationstechnik, l'agence fédérale allemande responsable de la sécurité des systèmes d'information."
+    "terme": "Ray tracing",
+    "definition": "Technique de rendu 3D qui simule le comportement physique de la lumière pour créer des reflets, des ombres et des illuminations ultra-réalistes."
    }
   ],
   "videos": [],
   "image": {
-   "url": "https://www.bing.com/th?id=ONUT.XwgGyNW7M_F1JU1qigqOBg&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : L'Usine Digitale",
-   "lien": "https://www.usine-digitale.fr/informatique/cloud/faconner-un-hyperscaler-europeen-souverain-sous-la-marque-s3ns-avec-google-cloud-thales-ouvre-un-second-front-en-allemagne-face-a-aws.3YJZYZDLVVBLNDOYBTZ3VZNBJM.html",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/PlayStation_5_and_DualSense_with_transparent_background.png/1280px-PlayStation_5_and_DualSense_with_transparent_background.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Soberian (this retouched file) Osh33m (original photograph) — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense_with_transparent_background.png",
    "ia": false
   },
   "details": {
-   "fonctionnement": "La plateforme héberge les technologies d'API et de services de Google Cloud au sein de centres de données physiques totalement isolés. Thales gère l'infrastructure et contrôle tous les accès d'administration, agissant comme un filtre étanche qui empêche le fournisseur américain d'accéder aux données ou aux opérations.",
-   "innovation": "L'innovation repose sur le modèle d'exploitation hybride : alliance des performances logicielles et de l'écosystème d'outils d'un géant américain de la tech avec le contrôle opérationnel strict et souverain d'un acteur européen de la défense.",
-   "applications": "Le service s'adresse aux entreprises privées, aux administrations publiques et aux organismes d'importance vitale souhaitant moderniser leurs applications ou utiliser des outils d'IA sans risquer la fuite de leurs données confidentielles hors d'Europe.",
-   "limites": "La plateforme dépend de la maintenance logicielle continue de Google Cloud et nécessite la validation systématique de chaque mise à jour par les équipes de Thales, ce qui peut créer un léger décalage dans le déploiement des fonctionnalités."
+   "fonctionnement": "Le PSSR (PlayStation Spectral Super Resolution) est un algorithme d'apprentissage automatique qui analyse et reconstruit des images à basse résolution pour les afficher en haute définition, permettant ainsi d'obtenir une image plus détaillée tout en maintenant un taux d'images par seconde élevé.",
+   "applications": "Optimisation du rendu graphique des jeux vidéo, amélioration de la gestion de la lumière (ray tracing) et maintien de la fluidité visuelle sur écrans 4K."
   },
-  "format": "complet",
-  "sujetWikipedia": "Thales",
+  "format": "moyen",
+  "sujetWikipedia": "PlayStation 5",
   "lieu": {
-   "nom": "Berlin, Allemagne",
-   "lat": 52.52,
-   "lon": 13.405
+   "nom": "Tokyo, Japon",
+   "lat": 35.676,
+   "lon": 139.65
   },
-  "modeleIA": "gemini-3.6-flash",
-  "maturite": "experimentation",
+  "produitsCites": [
+   {
+    "nom": "PlayStation 5 Pro"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 81,
-  "niveau": "exceptionnel",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
   "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-16T13:03:52.046Z",
-  "dateOriginale": "2026-12-16T12:55:51.000Z",
+  "nbSources": 1,
+  "date": "2026-12-16T13:20:26.410Z",
+  "dateOriginale": "2026-12-16T13:11:21.000Z",
   "majLe": null,
   "sources": [
    {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/cloud-1370/thales-lance-s3ns-en-allemagne-sur-la-technologie-google-231192",
-    "titre": "Thales lance S3NS en Allemagne",
-    "date": "2026-12-16T12:55:51.000Z",
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2288349-retour-en-stock-de-la-ps5-pro-a-la-fnac-alors-que-les-revendeurs-en-reclament-le-double.html",
+    "titre": "Retour en stock de la PS5 Pro à la Fnac, alors que les revendeurs en réclament le double",
+    "date": "2026-12-16T13:11:21.000Z",
     "langue": "fr"
-   },
-   {
-    "nom": "Zonebourse Suisse",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQaUZiZUNxT2ZDaWVRUm5vbVBqVkRqWGFLTDAxUTFhcVZWQmMwS25GbFNEemRrY2pDUTJsZ2RXMzQ5c2xVbHVsMlRIQVI1UXlWYUduZl9hTEo4ckZ0aFFFeDNSSllsd0lsNmgxWUhiT0dVNnFFbXFoemZqNVVoYnFTZ2F3NFFwVGlXRW5kVkZYZE1qR0VJNlZycWVxWVdKZnJYY0Zia0FELThiSWR2LVJ6cUQyRmFJVjNsZ2FVeXlJME5MNHNwc0p1b2ZlRDlxQWhPUUFnamxEcEQ?oc=5",
-    "titre": "L’entreprise française de défense Thales lance une plateforme cloud en Allemagne",
-    "date": "2026-12-16T11:03:26.000Z",
-    "langue": "fr",
-    "extrait": "L’entreprise française de défense Thales lance une plateforme cloud en Allemagne. L’entreprise française de défense Thales lance une plateforme cloud en Allemagne Zonebourse Suisse",
-    "verification": true
-   },
-   {
-    "nom": "Boursorama",
-    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQSTE2SUVXQVFvM1ByazFqU3Q4TWtGYXBvQnRTRjd6bEw1SUZ3MnRwYlVjemZVVUY0cDVsVUMzcXlFVTVOakNxMFdPQjlkenZXWG0wWE96QjRNU1h4clE4cmJ0dUI2eFRicTNtVmJFUnJfd3VoSUlqRnpxeE1lSGtJZG1CWERTQmJ0V195cWlDNWYwMEw2eEMtUWpleDNfWlh1QUJWRTdYcVFpV3IwY0hxeDYwMkMwWXdfU3ZuNlNidmNvSkM3WFFPMnlWTUhqWFZkVnNmcEtZZ3ZlXzM2UjdHbURBRk1HRVdyQXdSYXpud9IB9AFBVV95cUxQdjB4U2l5eHNxckFyUElaR2ZzOUU0MTZoSW5uV0RBLXQtN0hOOVhsaVZTX3Y0R0xaaGNqVGJDcFF1WUNWQmxJNlBiaFg2cWNWaExOOWdZUWVtWmtSRndfOUdscTJxcU16TWppcHBzaDEzSjFTSzlMM1ZUQlBYMko4X1lrSHExX3VqT0JLMl9Va3NFSVV5QXZJU3RNUFpVa0NIeXRwSUxsS1lpZ1Rubkh1RVgxWWsxUnhoQnBhOGxWY2F3Sl8wWmFVRlNTUEtKMU13dEctdDlTLW9RS182SVkyS0VLS3dIRnpydkxMNXZPajFZUGxB?oc=5",
-    "titre": "L'entreprise française de défense Thales lance une plateforme cloud en Allemagne",
-    "date": "2026-12-16T11:00:12.000Z",
-    "langue": "fr",
-    "extrait": "L'entreprise française de défense Thales lance une plateforme cloud en Allemagne. L'entreprise française de défense Thales lance une plateforme cloud en Allemagne Boursorama",
-    "verification": true
    }
   ],
-  "sourcesRedigees": 3,
+  "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [
    {
-    "url": "https://www.bing.com/th?id=ONUT.RUlnLxWT6nXl_AuHnM1lCQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Zonebourse",
-    "lien": "https://www.zonebourse.com/actualite-bourse/la-entreprise-francaise-de-defense-thales-lance-une-plateforme-cloud-en-allemagne-ce7850dfd18ffe24",
+    "url": "https://www.numerama.com/wp-content/themes/numerama-next/dist/images/premium/iPhone-16-pro-vDJtn9o4_vzSsPIGCFDc5.png",
+    "credit": "Photo : Numerama",
+    "lien": "https://www.numerama.com/tech/2288349-retour-en-stock-de-la-ps5-pro-a-la-fnac-alors-que-les-revendeurs-en-reclament-le-double.html",
     "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "11febc24b2",
+  "titre": "Google dote Gemini pour Mac de nouvelles fonctions d'agent IA",
+  "titreOriginal": "Google réplique à ChatGPT : Gemini peut désormais contrôler votre Mac gratuitement",
+  "chapo": "L'application Gemini pour Mac évolue et gagne la capacité de interagir avec les applications d'Apple ainsi que de piloter des logiciels en arrière-plan.",
+  "resume": "Google met à jour son application Gemini sur Mac pour lui permettre de se connecter aux outils natifs d'Apple comme Mail, Notes ou Messages. Par ailleurs, la fonction de pilotage d'applications se demokratise dans plusieurs pays, bien que ces nouveautés ne soient pas encore disponibles en France.",
+  "corps": [
+   "L'application Gemini pour Mac franchit un nouveau cap en se transformant en agent intelligent capable de se synchroniser avec les principales applications d'Apple aux États-Unis. Elle peut ainsi extraire des données de vos fils de discussion, préparer des brouillons de messages ou structurer des notes sous forme de projets, tout en demandant une validation avant toute action définitive. De plus, les utilisateurs peuvent transformer des documents, notes ou fichiers CSV en présentations, feuilles de calcul ou applications web interactives.",
+   "La fonction « Computer use », qui permet à l'intelligence artificielle de piloter des applications dans une fenêtre en arrière-plan, est désormais proposée gratuitement dans certains pays comme les États-Unis, l'Inde, le Japon et la Corée du Sud pour les comptes personnels. Du côté de la concurrence, OpenAI développe des solutions similaires avec son application ChatGPT sur Mac. Pour l'instant, ces nouveautés ne concernent pas les utilisateurs français, Google n'ayant communiqué aucun calendrier pour l'Hexagone."
+  ],
+  "lexique": [
+   {
+    "terme": "Computer use",
+    "definition": "Fonctionnalité permettant à une intelligence artificielle de contrôler directement une interface informatique et des applications à la place de l'utilisateur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img-api.mac4ever.com/1200/0/2441b8bacf_gemin-pour-mac.webp",
+   "credit": "Photo : Mac4Ever",
+   "lien": "https://www.mac4ever.com/ia/199703-google-replique-a-chatgpt-gemini-peut-desormais-controler-gratuitement-votre-mac",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'agent Gemini se connecte aux applications du système macOS (Calendrier, Mail, Messages, Notes, Rappels) pour analyser des informations, générer du contenu ou piloter des logiciels à distance selon les requêtes de l'utilisateur.",
+   "applications": "Automatisation de tâches bureautiques, gestion de projets à partir de notes, rédaction de courriels et manipulation de fichiers de données."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google Gemini",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-16T13:20:26.410Z",
+  "dateOriginale": "2026-12-16T13:11:29.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/apple/3367051_google-replique-a-chatgpt-gemini-peut-desormais-controler-votre-mac-gratuitement",
+    "titre": "Google réplique à ChatGPT : Gemini peut désormais contrôler votre Mac gratuitement",
+    "date": "2026-12-16T13:11:29.000Z",
+    "langue": "fr"
    },
    {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Thales_Paris-Saclay.JPG/1280px-Thales_Paris-Saclay.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Cinerama14 — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Thales_Paris-Saclay.JPG",
+    "nom": "Mac4Ever",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPekY2dmd4bE9paHFkdk16UTRiVXJ6dWxETmtsaXBrci1IQjZLTG5sT25sVWZyRjNZMXozSlZTZ0RmeFhoR1ZkeHppem5HUk5sVUZnZ0ZqTHd0LVRLdTQwOHMxdGhTVTZHV1MzSlRFNWVGN3Q5QnJpd2Rmc3Z6dU1CNUVxUnRUY3NTZS1kNnpvRzNBQlg3MHFTMzM3aGRlSmJxdS0xYjdsWlJyZHAwN2hMa3RRMTV0Zw?oc=5",
+    "titre": "Google réplique à ChatGPT : Gemini peut désormais contrôler gratuitement votre Mac !",
+    "date": "2026-12-16T06:21:00.000Z",
+    "langue": "fr",
+    "extrait": "Google réplique à ChatGPT : Gemini peut désormais contrôler gratuitement votre Mac !. Google réplique à ChatGPT : Gemini peut désormais contrôler gratuitement votre Mac ! Mac4Ever",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/gemini-mac_04B002A301723317.webp",
+    "credit": "Photo : GNT",
+    "lien": "https://www.generation-nt.com/actualites/gemini-macos-mac-utliser-ordinateur-computer-use-2084873",
     "ia": false
    }
   ],
@@ -8399,24 +8503,28 @@
  },
  {
   "id": "4d13ce3433",
-  "titre": "Cyberattaque chez Cdiscount : des mots de passe interceptés",
+  "titre": "Cdiscount : des données clients interceptées par une cyberattaque",
   "titreOriginal": "Des mots de passe saisis sur Cdiscount ont pu être captés lors d'une cyberattaque",
-  "chapo": "Une cyberattaque a visé le site de e-commerce Cdiscount, exposant les mots de passe et données personnelles de clients.",
-  "resume": "Cdiscount a prévenu certains de ses clients qu'une cyberattaque avait permis à un tiers de capter les informations saisies sur son site. Bien que le système d'information de l'entreprise n'ait pas subit d'intrusion directe, des mots de passe, noms, prénoms et adresses ont pu être récupérés. L'enseigne a immédiatement réinitialisé les accès concernés et prévenu la CNIL.",
+  "chapo": "Le site de e-commerce Cdiscount a été victime d'une attaque informatique ayant permis à des tiers de capturer les identifiants et données personnelles saisis par ses utilisateurs.",
+  "resume": "L'enseigne a confirmé qu'un script malveillant a pu intercepter les données saisies par les clients lors de leur navigation. Bien que les serveurs internes n'aient pas été infiltrés, les mots de passe et informations personnelles ont été exposés, forçant l'entreprise à réinitialiser les accès.",
   "corps": [
-   "Cdiscount a récemment adressé un e-mail à une partie de sa clientèle pour l'informer d'un incident de sécurité. Selon les services de cybersécurité de l'entreprise, un acte de malveillance externe a ciblé le site web, permettant à un tiers non identifié de intercepter des données au moment même où les utilisateurs les renseignaient.",
-   "L'entreprise bordelaise précise toutefois qu'il n'y a pas eu d'intrusion dans son système d'information central, écartant ainsi le scénario d'une copie directe depuis ses bases de données internes. Les éléments potentiellement compromis incluent les identifiants de connexion, c'est-à-dire l'adresse e-mail et le mot de passe, mais également l'état civil et les adresses postales. L'enseigne se veut rassurante en affirmant que les données bancaires n'ont pas été touchées.",
-   "Cet événement rappelle les risques liés aux techniques de type web skimming, où un script malveillant injecté sur une page web capture les saisies des internautes. Un tel incident s'était déjà profilé fin novembre lors du Cyber Monday, contraignant temporairement le site à fermer ses portes, même si aucun lien officiel n'a encore été établi entre les deux épisodes par l'entreprise.",
-   "Face à cette menace, Cdiscount indique avoir sécurisé sa plateforme et procédé à la réinitialisation automatique des mots de passe des comptes exposés. Les autorités compétentes, notamment la CNIL, vont être informées de l'incident. Les clients sont quant à eux invités à modifier leurs identifiants sur l'ensemble des services tiers où ils auraient pu utiliser la même combinaison."
+   "Cdiscount a récemment alerté une partie de sa clientèle concernant un acte de malveillance externe ayant visé son site web. Contrairement à une intrusion classique dans une base de données, l'incident semble relever d'une technique de « web skimming ». Dans ce scénario, un script malveillant injecté sur les pages du site capture en temps réel les informations saisies par les utilisateurs dans les formulaires, avant de les transmettre vers un serveur contrôlé par les attaquants.",
+   "Les données potentiellement compromises incluent les noms, prénoms, dates de naissance, adresses postales, adresses e-mail et mots de passe. L'enseigne a toutefois précisé que les données bancaires ne sont pas concernées par cette fuite. Par mesure de précaution, Cdiscount a procédé à la réinitialisation automatique des mots de passe des comptes affectés, obligeant les utilisateurs à en définir de nouveaux.",
+   "Cet événement survient dans un contexte de vigilance accrue, le site ayant déjà subi une interruption de service le 30 novembre dernier, en plein Cyber Monday, pour contrer une autre cyberattaque. Bien qu'aucun lien officiel ne soit établi entre les deux incidents, la répétition des alertes souligne la vulnérabilité des plateformes de e-commerce face aux attaques ciblant le parcours client.",
+   "L'utilisation de ces données volées expose les clients à des risques accrus de phishing (hameçonnage) et de fraude, les attaquants pouvant exploiter les informations personnelles pour rendre leurs messages frauduleux plus crédibles. Il est vivement recommandé aux utilisateurs de changer leur mot de passe sur tous les autres services en ligne s'ils utilisaient le même identifiant, et d'activer la double authentification partout où elle est disponible."
   ],
   "lexique": [
    {
-    "terme": "Cyberattaque",
-    "definition": "Action malveillante menée dans le cyberespace contre des systèmes informatiques, des réseaux ou des sites web."
+    "terme": "Web skimming",
+    "definition": "Technique de cyberattaque consistant à injecter un script malveillant sur une page web pour voler les données saisies par les utilisateurs, comme des identifiants ou des coordonnées bancaires."
    },
    {
-    "terme": "Hameçonnage",
-    "definition": "Technique de frauduleuse utilisée par des pirates pour se faire passer pour un tiers de confiance afin de récupérer des données personnelles."
+    "terme": "Phishing (Hameçonnage)",
+    "definition": "Technique frauduleuse utilisée par des pirates pour tromper les internautes en se faisant passer pour une entité de confiance afin de récupérer des informations sensibles."
+   },
+   {
+    "terme": "Double authentification",
+    "definition": "Méthode de sécurité nécessitant deux preuves distinctes pour accéder à un compte (généralement un mot de passe et un code temporaire envoyé sur un autre appareil)."
    }
   ],
   "videos": [],
@@ -8427,10 +8535,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Un tiers malveillant a pu intercepter les informations saisies par les internautes sur le site de Cdiscount, vraisemblablement via l'utilisation d'un script espion capturant les données au moment de la frappe.",
-   "innovation": "non précisé",
-   "applications": "Sécurisation des sites de e-commerce et protection des données personnelles des utilisateurs lors de la navigation.",
-   "limites": "Difficulté à déterminer précisément le mode opératoire exact et le nombre total de victimes de l'attaque."
+   "fonctionnement": "Le web skimming consiste à injecter un script malveillant dans le code d'un site web (souvent via une faille XSS ou un composant tiers compromis) pour intercepter les saisies clavier des utilisateurs en temps réel.",
+   "innovation": "Aucune, il s'agit d'une technique d'attaque cybercriminelle connue.",
+   "applications": "Vol de données personnelles et d'identifiants de connexion à grande échelle sur des sites e-commerce.",
+   "limites": "Cette attaque contourne la sécurité des bases de données en captant l'information à la source, au moment où l'utilisateur la saisit dans son navigateur."
   },
   "format": "complet",
   "sujetWikipedia": "Cdiscount",
@@ -8439,7 +8547,7 @@
    "lat": 44.838,
    "lon": -0.579
   },
-  "modeleIA": "gemini-3.5-flash-lite",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -8448,10 +8556,10 @@
   "score": 43,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 3,
+  "nbSources": 4,
   "date": "2026-12-16T06:05:12.928Z",
   "dateOriginale": "2026-12-16T06:00:00.000Z",
-  "majLe": "2026-12-16T09:03:23.419Z",
+  "majLe": "2026-12-16T13:20:26.410Z",
   "sources": [
    {
     "nom": "Clubic",
@@ -8473,9 +8581,16 @@
     "titre": "Cyberattaque chez Cdiscount : des mots de passe ont été interceptés par des pirates",
     "date": "2026-12-16T09:01:11.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/16/cyberattaque-chez-cdiscount-des-mots-de-passe-de-clients-ont-pu-etre-voles/",
+    "titre": "Cyberattaque chez Cdiscount : des mots de passe de clients ont pu être volés",
+    "date": "2026-12-16T13:02:02.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 3,
+  "sourcesRedigees": 4,
   "themeOK": true,
   "galerie": [
    {
@@ -74611,101 +74726,6 @@
    "nom": "San Francisco, États-Unis",
    "lat": 37.775,
    "lon": -122.419
-  },
-  "themeOK": true
- },
- {
-  "id": "73abac2d0d",
-  "titre": "L’IA menace les cryptos post-quantiques",
-  "titreOriginal": "L’IA pourrait-elle venir à bout des protections cryptographiques les plus avancées ?",
-  "chapo": null,
-  "resume": "Les avancées de l’IA en mathématiques pourraient compromettre les mécanismes cryptographiques les plus robustes, selon un avis de l’ANSSI.",
-  "corps": [
-   "Les modèles d’IA capables de résoudre des problèmes mathématiques complexes posent un risque pour la sécurité des communications numériques, même pour les systèmes post-quantiques. L’ANSSI souligne l’urgence d’une transition vers des solutions résilientes face à ces menaces."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://live.staticflickr.com/65535/53601712081_7cc364f101_b.jpg",
-   "lien": "https://www.flickr.com/photos/14829735@N00/53601712081",
-   "ia": false,
-   "credit": "dullhunk — CC BY 2.0, via flickr"
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 40,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:34:23.630Z",
-  "dateOriginale": "2026-12-12T14:02:33.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/12/lia-pourrait-elle-venir-a-bout-des-protections-cryptographiques-les-plus-avancees/",
-    "titre": "L’IA pourrait-elle venir à bout des protections cryptographiques les plus avancées ?",
-    "date": "2026-12-12T14:02:33.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "c49b0a3946",
-  "titre": "LG lance barre de son compacte H5 et caisson W5",
-  "titreOriginal": "LG a une bonne nouvelle pour les amateurs de cinéma qui manquent de place",
-  "chapo": null,
-  "resume": "LG étend sa gamme Sound Suite avec une barre de son H5 et un caisson W5, plus petits que les modèles actuels, pour une installation plus flexible.",
-  "corps": [
-   "Ces appareils utilisent la technologie Dolby Atmos FlexConnect, permettant une configuration sans contraintes d’emplacement. La version 2027 du CES verra la présentation officielle des deux nouveaux produits."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 40,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-12T23:34:23.630Z",
-  "dateOriginale": "2026-12-12T17:00:33.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/12/lg-a-une-bonne-nouvelle-pour-les-amateurs-de-cinema-qui-manquent-de-place/",
-    "titre": "LG a une bonne nouvelle pour les amateurs de cinéma qui manquent de place",
-    "date": "2026-12-12T17:00:33.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Séoul, Corée du Sud",
-   "lat": 37.566,
-   "lon": 126.978
   },
   "themeOK": true
  }
