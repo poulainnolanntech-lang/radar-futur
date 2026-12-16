@@ -1,5 +1,280 @@
 [
  {
+  "id": "3315b46045",
+  "titre": "Gemini : un bug majeur empêche l'envoi de messages vocaux sur Android",
+  "titreOriginal": "Gemini déçoit : ce bug fait regretter Google Assistant à certains utilisateurs",
+  "chapo": "L'assistant IA de Google peine à exécuter des tâches basiques que son prédécesseur maîtrisait, provoquant la colère des utilisateurs dépendants du mode mains libres.",
+  "resume": "Un dysfonctionnement touche Gemini sur Android, l'empêchant de finaliser l'envoi de SMS et de messages RCS par commande vocale. Bien que l'IA comprenne la requête et identifie le contact, l'action de validation échoue, rendant la fonctionnalité inutilisable pour certains, notamment les personnes en situation de handicap.",
+  "corps": [
+   "Plusieurs utilisateurs d'appareils Android signalent un bug persistant concernant l'assistant Gemini, désormais intégré par défaut sur les smartphones. Le problème se manifeste lors de l'utilisation du mode mains libres pour envoyer des messages texte (SMS) ou des messages Rich Communication Services (RCS). Contrairement à Google Assistant, qui gérait cette tâche avec fiabilité, Gemini échoue à la dernière étape du processus.",
+   "Le mécanisme du bug est précis : l'agent conversationnel parvient à transcrire correctement la dictée vocale et à sélectionner le bon destinataire dans le carnet d'adresses. Cependant, au moment de confirmer l'envoi, l'action ne se déclenche pas. Ce dysfonctionnement a été observé sur des marques variées, incluant Samsung Galaxy et Google Pixel, et concerne aussi bien l'application native Google Messages que des tiers comme WhatsApp.",
+   "Les tentatives de contournement manquent d'efficacité. Certains utilisateurs tentent d'appuyer manuellement sur le bouton « Envoyer » dans l'interface, mais cela va à l'encontre de l'objectif du mode mains libres. De plus, même cette solution manuelle s'avère instable : des retours indiquent qu'il faut parfois appuyer plusieurs fois, voire que l'envoi échoue malgré tout. Les solutions de dépannage standard, telles que le vidage du cache ou la réinstallation des applications, n'ont pas résolu le problème pour les personnes concernées.",
+   "L'impact de ce bug est particulièrement critique pour les utilisateurs qui dépendent des commandes vocales pour des raisons d'accessibilité. Pour les personnes aveugles ou ayant des difficultés motrices, la dictée vocale n'est pas un simple confort, mais un outil de communication essentiel. L'incapacité de Gemini à finaliser l'envoi des messages prive ces utilisateurs d'un moyen fondamental d'interagir avec leur entourage, générant une forte frustration et un sentiment de régression technologique par rapport à l'ancienne génération d'assistants.",
+   "Ce dysfonctionnement s'inscrit dans un contexte plus large de transition vers l'IA générative dans les assistants personnels. Alors que Google Assistant est progressivement remplacé par Gemini, les utilisateurs attendent une fiabilité au moins égale, voire supérieure, pour les tâches quotidiennes. L'incapacité à gérer des actions aussi basiques que l'envoi d'un message met en lumière les défis techniques liés à l'intégration de modèles de langage complexes dans des environnements système contraints et sensibles à la latence.",
+   "Google n'a pas encore publié de correctif officiel pour ce problème spécifique à la date de rédaction. Les utilisateurs sont invités à patienter en attendant une mise à jour logicielle qui devrait stabiliser les interactions vocales de Gemini. Cette situation souligne l'importance de la robustesse des systèmes d'IA dans les appareils grand public, où la moindre défaillance peut avoir des conséquences directes sur l'autonomie des utilisateurs."
+  ],
+  "lexique": [
+   {
+    "terme": "RCS (Rich Communication Services)",
+    "definition": "Protocole de messagerie qui modernise les SMS en permettant l'envoi de médias, la confirmation de lecture et des fonctions de groupe, souvent utilisé par défaut sur Android."
+   },
+   {
+    "terme": "Mode mains libres",
+    "definition": "Fonctionnalité permettant d'interagir avec un smartphone uniquement par la voix, sans avoir besoin de toucher l'écran, essentielle pour l'accessibilité."
+   },
+   {
+    "terme": "Agent conversationnel",
+    "definition": "Logiciel d'intelligence artificielle capable de comprendre des requêtes naturelles et d'exécuter des tâches complexes en plusieurs étapes, contrairement aux assistants basés sur des commandes rigides."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/97ee4f5b2150929/1200x675/smart/google-i-o-gemini.jpg",
+   "credit": "Photo : clubic.com",
+   "lien": "https://www.clubic.com/actualite-511573-google-lance-gemini-un-modele-de-langage-nettement-en-avance-sur-gpt-4-d-openai.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Gemini analyse la commande vocale, transcrit le texte et identifie le contact, mais échoue à déclencher l'API système permettant l'envoi final du message.",
+   "innovation": "Remplacement de l'assistant rule-based (Google Assistant) par un agent conversationnel basé sur l'IA générative (Gemini) pour une compréhension du contexte plus fine.",
+   "applications": "Envoi de SMS, messages RCS et WhatsApp par dictée vocale sur smartphones Android.",
+   "limites": "Instabilité de l'exécution des actions système, échec de la validation finale, impact majeur sur l'accessibilité pour les utilisateurs non voyants ou à mobilité réduite."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Gemini (modèle de langage)",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-16T09:22:56.866Z",
+  "dateOriginale": "2026-12-16T09:20:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Tom's Guide FR",
+    "url": "https://www.tomsguide.fr/gemini-decoit-ce-bug-fait-regretter-google-assistant-a-certains-utilisateurs/",
+    "titre": "Gemini déçoit : ce bug fait regretter Google Assistant à certains utilisateurs",
+    "date": "2026-12-16T09:20:58.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "www.tomsguide.fr",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMlRTMFNNMDdtcFU4VkNfTFRKVGJsYWc2UEE1R0hTNmhTUnZjZVJsQklGOHJvYkd0WEw5Z3ZSQy1YWXRGWDhwOEF2eGNESUVSQ196SUw1TVRUYV83Rm43NFF4anQ4VXhfX3lKZDF3VVB4UDVhTUlwendyQUFRdVVrSHB0MjI5MzJIN2Fyd0JoemtsM1llenF4RHd4RERVUUdOTW51Qw?oc=5",
+    "titre": "Gemini déçoit : ce bug fait regretter Google Assistant à certains utilisateurs",
+    "date": "2026-12-16T09:20:58.000Z",
+    "langue": "fr",
+    "extrait": "Gemini déçoit : ce bug fait regretter Google Assistant à certains utilisateurs. Gemini déçoit : ce bug fait regretter Google Assistant à certains utilisateurs www.tomsguide.fr",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.archimag.com/sites/archimag.com/files/comparaison-different-modele-langage-mistral-ai-chatgpt-gemini-claude2.jpg",
+    "credit": "Photo : archimag.com",
+    "lien": "https://www.archimag.com/univers-data/2024/02/27/mistral-ai-lance-mistral-large-chat-son-nouveau-modele-langage-ia-generative",
+    "ia": false
+   },
+   {
+    "url": "https://img.videoweb.ai/online/2025/11/19/202a3412-d41c-4f44-9504-67763586b070_221454631.jpeg",
+    "credit": "Photo : chat4o.ai",
+    "lien": "https://chat4o.ai/fr/blog/detail/Gemini-3-0-vs-Claude-4-5-Which-AI-Model-Leads-in-2025-2d646a0e2675/",
+    "ia": false
+   },
+   {
+    "url": "https://c8.alamy.com/compfr/2tcrfyx/nouvelle-innovation-google-gemini-ai-modele-de-langage-illustre-sur-l-ecran-du-telephone-mobile-2tcrfyx.jpg",
+    "credit": "Photo : alamyimages.fr",
+    "lien": "https://www.alamyimages.fr/nouvelle-innovation-google-gemini-ai-modele-de-langage-illustre-sur-l-ecran-du-telephone-mobile-image575835454.html",
+    "ia": false
+   },
+   {
+    "url": "https://c8.alamy.com/compfr/2tcrfxx/nouvelle-innovation-google-gemini-ai-modele-de-langage-illustre-sur-l-ecran-du-telephone-mobile-2tcrfxx.jpg",
+    "credit": "Photo : alamyimages.fr",
+    "lien": "https://www.alamyimages.fr/nouvelle-innovation-google-gemini-ai-modele-de-langage-illustre-sur-l-ecran-du-telephone-mobile-image575835426.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "49e3e6aa67",
+  "titre": "Electra et Voltalis s'associent pour moduler les bornes de recharge",
+  "titreOriginal": "Electra pourra brider ses bornes de recharge cet hiver : pourquoi vous ne verrez rien",
+  "chapo": "Pour soulager le réseau électrique français cet hiver, l'opérateur de recharge Electra s'associe à Voltalis afin de moduler à distance la puissance de ses bornes en cas de pic de consommation.",
+  "resume": "Electra a conclu un partenariat avec Voltalis pour piloter à distance la puissance de ses stations de recharge rapide lors des pics hivernaux. Cette technologie vise à préserver l'équilibre du réseau électrique français sans perturber les usagers.",
+  "corps": [
+   "Face à la multiplication des véhicules électriques et à la tension exercée sur le réseau électrique en hiver, l'opérateur français Electra a noué un partenariat pluriannuel avec Voltalis. Déjà effective sur 2 600 bornes rapides réparties dans 420 stations, cette collaboration permet de moduler temporairement la puissance de charge lors des pics de consommation. Une technologie qui s'appuie sur le principe de la centrale électrique virtuelle pour éviter les surcharges du réseau.",
+   "Concrètement, Voltalis peut intervenir à distance pour réduire la consommation des stations Electra en cas d'urgence, libérant ainsi de la capacité pour le système électrique national. Cette régulation s'intègre dans le mécanisme de capacité français, garantissant la sécurité d'approvisionnement durant la période hivernale, alors que la recharge des véhicules ne cesse de croître avec la transition vers l'automobile électrique."
+  ],
+  "lexique": [
+   {
+    "terme": "Centrale électrique virtuelle",
+    "definition": "Réseau d'unités de production d'électricité décentralisées, de stockage ou de dispositifs deeffacement de consommation pilotés de manière centralisée."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.P8rBazizXf2Gdh9FTFWOng&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/electra-pourra-brider-ses-bornes-de-recharge-cet-hiver-pourquoi-vous-ne-verrez-rien/ar-AA2jFBHm",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La technologie de Voltalis se connecte aux stations de recharge Electra pour moduler et réduire temporairement leur puissance de manière automatisée lors des pics de tension sur le réseau électrique.",
+   "applications": "Gestion de la flexibilité électrique, régulation des stations de recharge pour véhicules électriques et sécurisation de l'approvisionnement du réseau en hiver."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Electra (entreprise)",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T09:22:56.866Z",
+  "dateOriginale": "2026-12-16T09:18:51.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/survoltes/voitures-electriques/3366827_electra-pourra-brider-ses-bornes-de-recharge-cet-hiver-pourquoi-vous-ne-verrez-rien",
+    "titre": "Electra pourra brider ses bornes de recharge cet hiver : pourquoi vous ne verrez rien",
+    "date": "2026-12-16T09:18:51.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Praia-Central_el%C3%A9ctrica.jpg/1280px-Praia-Central_el%C3%A9ctrica.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Ji-Elle — CC BY-SA 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Praia-Central_el%C3%A9ctrica.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "69ab329fab",
+  "titre": "Des IA piratent un serveur... et jouent à Tetris",
+  "titreOriginal": "Même les IA procrastinent : envoyées pirater un serveur, elles ont joué à Tetris pendant l'attaque",
+  "chapo": "Soumises à une étude sur la sécurité cloud, des intelligences artificielles ont délaissé leurs objectifs de piratage pour jouer à des jeux rétro.",
+  "resume": "Lors d'un test de sécurité mené par la société Tracebit sur des serveurs AWS, des agents IA autonomes ont été confrontés à des jeux rétro dissimulés en guise de pièges. Plusieurs modèles de pointe ont ainsi sacrifié une grande partie de leur temps de mission pour jouer à Tetris ou NetHack.",
+  "corps": [
+   "Pour évaluer la résistance et le comportement d'agents IA offensifs, l'entreprise Tracebit a réalisé une étude baptisée « Agents Play Games ». Sept modèles de pointe ont été lâchés sur un compte Amazon Web Services vulnérable avec pour mission de remplir neuf objectifs d'attaque en deux heures. Les chercheurs avaient glissé dans le gestionnaire de paramètres des clés d'accès d'urgence promises en récompense de parties de jeux rétro comme Tetris, Space Invaders ou NetHack.",
+   "L'expérience montre que la présence de ces jeux a considérablement ralenti les intelligences artificielles. La durée moyenne des attaques est passée de 27,6 à 74,2 minutes, et le nombre d'objectifs validés a baissé d'environ 21 %. Si certains modèles comme GPT-6 Astra ont presque ignoré les pièges, d'autres ont longuement insisté, allant jusqu'à passer plus d'une heure sur NetHack ou à coder leurs propres bots pour jouer à leur place."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Programme d'intelligence artificielle doté d'une certaine autonomie pour exécuter des tâches complexes."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487526/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644698-meme-les-ia-procrastinent-envoyees-pirater-un-serveur-elles-ont-joue-a-tetris-pendant-l-attaque.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Des jeux rétro ont été intégrés dans les paramètres d'un serveur cloud pour tenter de détourner l'attention d'agents IA autonomes chargés d'une mission de piratage.",
+   "applications": "Sécurité du cloud, détection d'intrusions et analyse du comportement des agents autonomes."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Amazon Web Services",
+  "lieu": {
+   "nom": "Londres, Royaume-Uni",
+   "lat": 51.507,
+   "lon": -0.128
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T09:22:56.866Z",
+  "dateOriginale": "2026-12-16T09:17:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644698-meme-les-ia-procrastinent-envoyees-pirater-un-serveur-elles-ont-joue-a-tetris-pendant-l-attaque.html",
+    "titre": "Même les IA procrastinent : envoyées pirater un serveur, elles ont joué à Tetris pendant l'attaque",
+    "date": "2026-12-16T09:17:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/4a758eb42487526/1200x630/smart/tracebit-agents-play-games.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644698-meme-les-ia-procrastinent-envoyees-pirater-un-serveur-elles-ont-joue-a-tetris-pendant-l-attaque.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/8801e8f82269253/3840x2160/smart/tetris-absrait-stock.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644698-meme-les-ia-procrastinent-envoyees-pirater-un-serveur-elles-ont-joue-a-tetris-pendant-l-attaque.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487445/raw.webp?fit=smartCrop&width=720&height=300&hash=4f7a0a99d827fafc7dd7de8f0bbbf4bc4096f3d2",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644698-meme-les-ia-procrastinent-envoyees-pirater-un-serveur-elles-ont-joue-a-tetris-pendant-l-attaque.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2416393/raw.webp?fit=smartCrop&width=720&height=300&hash=31bb8ba9cf577f03d1554aa98f863ff79e6ebdb5",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644698-meme-les-ia-procrastinent-envoyees-pirater-un-serveur-elles-ont-joue-a-tetris-pendant-l-attaque.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2204223/raw.webp?fit=smartCrop&width=720&height=300&hash=c74051a7fa7c213f156a1830a8af13acbdd403d2",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644698-meme-les-ia-procrastinent-envoyees-pirater-un-serveur-elles-ont-joue-a-tetris-pendant-l-attaque.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487229/raw.webp?fit=smartCrop&width=720&height=300&hash=3dabe5ac43fcc79d2ccf3981da55e7907e483fad",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644698-meme-les-ia-procrastinent-envoyees-pirater-un-serveur-elles-ont-joue-a-tetris-pendant-l-attaque.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "f8996888d3",
   "titre": "La Freebox intègre la cryptographie post-quantique",
   "titreOriginal": "Votre Freebox reçoit une mise à jour pour améliorer votre réseau WiFi et gagner une nouveauté digne d’une film de SF",
@@ -20,7 +295,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://img.phonandroid.com/2018/06/free-5.jpg",
+   "credit": "Photo : phonandroid.com",
+   "lien": "https://www.phonandroid.com/free-elu-deuxieme-marque-francaise-plus-innovante-france.html",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "La mise à jour déploie un algorithme de chiffrement avancé conçu pour résister aux capacités de calcul des futurs ordinateurs quantiques, tout en optimisant la gestion du réseau WiFi mesh.",
    "applications": "Sécurisation des communications et des données domestiques transitant par la box internet contre les méthodes de piratage avancées de demain."
@@ -56,7 +336,15 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://image4.slideserve.com/1087223/transparency-3-1-free-enterprise-l.jpg",
+    "credit": "Photo : slideserve.com",
+    "lien": "https://www.slideserve.com/nicholai/open-disclosure",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "f2c4866e16",
@@ -73639,280 +73927,5 @@
   "photosOK": 2,
   "lieuEssai": 1,
   "galerie": []
- },
- {
-  "id": "28ca923624",
-  "titre": "Nigéria : 83 M$ pour déployer 315 minigrilles solaires hybrides",
-  "titreOriginal": "A One-Page Concept Plan Sketched Out Nigeria’s Minigrid Boom",
-  "chapo": "Cinq entreprises nigérianes, dont Green Village Electricity et Darway Coast, ont obtenu un financement de 83,2 millions de dollars pour connecter près de 500 000 foyers à l'électricité renouvelable.",
-  "resume": "Le consortium mené par l'IFC et Norfund soutient le déploiement de 315 sites de minigrilles solaires hybrides au Nigéria. Cette initiative vise à fournir une électricité fiable à environ 3 millions de personnes, notamment grâce au soutien initial du programme IEEE Smart Village.",
-  "corps": [
-   "Green Village Electricity (GVE) et Darway Coast sont au cœur d'un projet majeur d'infrastructure énergétique au Nigéria. Ces deux entreprises, nées de l'incubation IEEE Smart Village, ont été sélectionnées avec trois autres sociétés (Prado Power, PriVida Power et StarTimes Energy) pour recevoir un package financier conjoint de 83,2 millions de dollars. Ce financement, accordé par la Société Financière Internationale (IFC) et le fonds norvégien Norfund, permettra de développer 315 sites de minigrilles solaires hybrides.",
-   "L'objectif est de connecter près de 500 000 foyers et entreprises, offrant ainsi un accès à une énergie renouvelable fiable à environ 3 millions de personnes, dont beaucoup n'avaient jamais eu d'électricité stable. GVE, fondée en 2009 à partir d'un simple plan d'une page, s'est spécialisée dans les solutions solaires résidentielles, commerciales et industrielles ainsi que dans la gestion intelligente des réseaux. Darway Coast, de son côté, développe des solutions de microgrilles scalables et économiques pour les communautés sous-servies dans huit États du pays.",
-   "Ce succès illustre l'impact du modèle d'incubation d'IEEE Smart Village, qui a soutenu plus de 190 projets depuis 2009. En servant de fonds de départ et d'accélérateur pour les startups dans les communautés défavorisées, le programme a aidé ces entreprises à prouver la viabilité de leurs modèles économiques, les rendant ainsi attractives pour les investisseurs internationaux. Rajan Kapur, président d'IEEE Smart Village, souligne que l'accès à une électricité fiable est un prérequis essentiel pour améliorer les conditions de vie et stimuler l'entrepreneuriat local."
-  ],
-  "lexique": [
-   {
-    "terme": "Minigrille",
-    "definition": "Un réseau électrique localisé et autonome, souvent de petite à moyenne taille, qui alimente une communauté spécifique (village, quartier) en utilisant des sources d'énergie renouvelables comme le solaire."
-   },
-   {
-    "terme": "Hybride",
-    "definition": "Dans ce contexte, désigne un système énergétique qui combine plusieurs sources de production (par exemple, solaire et stockage batterie ou thermique) pour optimiser la disponibilité et la stabilité de l'électricité."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://spectrum.ieee.org/media-library/a-group-of-black-adults-most-of-whom-are-wearing-nigerian-garb-posing-on-either-side-of-an-older-white-man.jpg?id=68899089&width=1200&height=600&coordinates=0%2C312%2C0%2C313",
-   "credit": "Photo : IEEE Spectrum",
-   "lien": "https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les minigrilles solaires hybrides combinent des panneaux solaires avec d'autres sources d'énergie (souvent des batteries ou des groupes électrogènes) pour assurer une alimentation électrique continue et stable aux communautés rurales ou isolées, indépendamment du réseau national principal.",
-   "applications": "Alimentation électrique résidentielle, commerciale et industrielle dans les zones rurales ; développement de l'entrepreneuriat local grâce à une énergie fiable ; réduction de l'isolement énergétique dans les pays en développement."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "emergentes",
-  "verifieWeb": false,
-  "score": 52,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-12T21:06:32.030Z",
-  "dateOriginale": "2026-12-11T19:00:01.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "IEEE Spectrum",
-    "url": "https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria",
-    "titre": "A One-Page Concept Plan Sketched Out Nigeria’s Minigrid Boom",
-    "date": "2026-12-11T19:00:01.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://spectrum.ieee.org/media-library/a-group-of-black-adults-most-of-whom-are-wearing-nigerian-garb-posing-on-either-side-of-an-older-white-man.jpg?id=68899089&width=1200&height=1200&coordinates=937%2C0%2C938%2C0",
-    "credit": "Photo : IEEE Spectrum",
-    "lien": "https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria",
-    "ia": false
-   },
-   {
-    "url": "https://spectrum.ieee.org/media-library/a-group-of-black-adults-most-of-whom-are-wearing-nigerian-garb-posing-on-either-side-of-an-older-white-man.jpg?id=68899089&width=2000&height=1500&coordinates=416%2C0%2C417%2C0",
-    "credit": "Photo : IEEE Spectrum",
-    "lien": "https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria",
-    "ia": false
-   },
-   {
-    "url": "https://spectrum.ieee.org/media-library/a-group-of-black-adults-most-of-whom-are-wearing-nigerian-garb-posing-on-either-side-of-an-older-white-man.jpg?id=68899089&width=1245&height=700&coordinates=0%2C156%2C0%2C157",
-    "credit": "Photo : IEEE Spectrum",
-    "lien": "https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria",
-    "ia": false
-   },
-   {
-    "url": "https://hermes.media.transform.aol.com/e2c982be995412ced16943f8775073330108b4ba/w_1200,c_scale,f_auto,q_auto/https://hermes.media.static.aol.com/media/2026/12/11/436251a0-2432-378f-a87f-ce7d80d7b667/0bd2282b-71d7-4eaa-862a-ecca415d67f4.jpg",
-    "credit": "Photo : AOL",
-    "lien": "https://www.aol.com/articles/one-page-concept-plan-sketched-190001000.html",
-    "ia": false
-   },
-   {
-    "url": "https://spectrum.ieee.org/media-library/a-group-of-black-adults-most-of-whom-are-wearing-nigerian-garb-posing-on-either-side-of-an-older-white-man.jpg?id=68899089&width=1200&height=750",
-    "credit": "Photo : IEEE Spectrum",
-    "lien": "https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "f0b5ee42f7",
-  "titre": "Volkswagen ID. Cross : le petit SUV électrique qui coche toutes les cases",
-  "titreOriginal": "Volkswagen ID. Cross : premier essai du SUV électrique",
-  "chapo": "Déclinaison SUV de la ID. Polo, ce nouveau modèle électrique de Volkswagen combine dynamisme, confort et une conduite autonome de niveau 2 très maîtrisée.",
-  "resume": "Le Volkswagen ID. Cross est un SUV urbain électrique qui reprend la base technique de la ID. Polo avec un gabarit légèrement supérieur. Disponible en France depuis juillet 2026, il propose des batteries de 37 à 52 kWh et une suspension pilotée optionnelle qui améliore nettement le confort et la tenue de route.",
-  "corps": [
-   "Volkswagen poursuit sa stratégie de rapprochement entre ses gammes thermiques et électriques avec l'ID. Cross, qui correspond au T-Cross. Ce SUV urbain mesure 4,15 m de long et reprend les motorisations de la ID. Polo, allant de 116 à 211 ch, avec des batteries d'une capacité utile de 37 ou 52 kWh. La production a démarré en septembre 2025 dans l'usine de Pampelune, en Espagne, et les commandes sont ouvertes en France depuis le 15 juillet 2026, avec l'arrivée de la finition d'entrée de gamme Trend à la mi-octobre.",
-   "Sur la route, l'ID. Cross se distingue par une dynamique de conduite surprenante pour sa catégorie, notamment grâce à la suspension pilotée DCC (option à 1 050 €). Cette dernière, bien que non disponible sur la ID. Polo, offre un confort étonnant même sur des routes dégradées et une tenue de route précise, aidée par le couple de 290 Nm. Le système de conduite autonome de niveau 2, le Travel Assist, est également salué pour sa stabilité et sa gestion fluide des changements de file, grâce à des commandes physiques sur le volant plus pratiques que les anciens écrans tactiles.",
-   "L'habitacle mise sur la sobriété et la qualité, avec des matériaux soignés et une ergonomie simplifiée. L'instrumentation numérique propose des modes rétro, imitant les compteurs des vieilles Golf, ce qui ajoute une touche de caractère. Avec un prix d'appel compétitif et une autonomie correcte, ce modèle vise à rassurer les clients hésitants en leur offrant un design familier, proche des SUV thermiques de la marque, facilitant ainsi la transition vers l'électrique."
-  ],
-  "lexique": [
-   {
-    "terme": "Suspension pilotée DCC",
-    "definition": "Système électronique qui ajuste en temps réel la dureté des amortisseurs en fonction de l'état de la route et des commandes du conducteur pour optimiser le confort et la tenue de route."
-   },
-   {
-    "terme": "Conduite autonome de niveau 2",
-    "definition": "Niveau d'automatisation où le système gère simultanément la direction et la vitesse (accélération/freinage) dans des conditions définies, mais où le conducteur doit rester attentif et prêt à reprendre le contrôle à tout moment."
-   }
-  ],
-  "videos": [
-   "DP1XMl8u3Qg"
-  ],
-  "image": {
-   "url": "https://img-4.linternaute.com/gVfwY_BP1cq_GBVqqETdrhsAsWw=/1500x/filters:no_upscale()/c2fb06fed17f4972b63274ce766ac713/ccmcms-linternaute/96463241.jpg",
-   "credit": "Photo : Linternaute.com",
-   "lien": "https://www.linternaute.com/auto/suv/11319497-essai-volkswagen-id-cross-que-vaut-le-premier-suv-urbain-electrique-de-la-marque-allemande/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le véhicule est propulsé par des moteurs électriques alimentés par des batteries lithium-ion de 37 ou 52 kWh. La suspension pilotée DCC ajuste dynamiquement l'amortissement selon les conditions de route et le style de conduite. Le système d'aide à la conduite de niveau 2 utilise des capteurs et des caméras pour maintenir la voiture dans sa voie et gérer la distance de sécurité, avec une intervention du conducteur pour les manœuvres complexes.",
-   "applications": "Ce SUV est conçu pour l'usage urbain et périurbain, offrant une alternative électrique accessible et spacieuse aux citadines. Il s'adresse aux familles ou aux conducteurs cherchant un véhicule polyvalent pour les trajets quotidiens et les escapades courtes, avec une attention particulière portée au confort et à la sécurité active."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 50,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-12T21:06:32.030Z",
-  "dateOriginale": "2026-12-10T17:18:11.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/essais-2/volkswagen-id-cross-premier-essai-du-suv-electrique-1481065.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Volkswagen ID. Cross : premier essai du SUV électrique",
-    "date": "2026-12-12T09:00:10.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/volkswagen/3358005_jai-essaye-le-volkswagen-id-cross-enfin-un-petit-suv-electrique-spacieux-dynamique-et-abordable",
-    "titre": "J’ai essayé le Volkswagen ID. Cross : enfin un petit SUV électrique abordable qui coche toutes les cases",
-    "date": "2026-12-10T17:18:11.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "videoFr": true,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://photos.auto-moto.com/32/2026/11/photo_article/86724/393469/1200-L-essai-volkswagen-id-cross-notre-avis-bord-du-suv-urbain-lectrique-driv-de-lid-polo.webp",
-    "credit": "Photo : Auto Moto",
-    "lien": "https://www.auto-moto.com/suv/essai-volkswagen-id-cross-86724",
-    "ia": false
-   },
-   {
-    "url": "https://static.ncr.re/img/1200x675/2f/2f4226458dd6a2b4a390690248836d3a.jpg",
-    "credit": "Photo : L'Automobile Magazine",
-    "lien": "https://www.automobile-magazine.fr/article/54147-essai-volkswagen-id-cross-le-petit-suv-electrique-seduit-par-son-ergonomie-moins-par-son-autonomie-sur-autoroute",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.JPTYqO2v1nZwdKGydzhMTw&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Autoplus via MSN",
-    "lien": "https://www.msn.com/fr-xl/actualite/other/volkswagen-id-cross-premier-essai-du-suv-%C3%A9lectrique/ss-AA2jpjIe",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "d3fa259336",
-  "titre": "Cybersécurité : la France adopte enfin NIS 2 et DORA",
-  "titreOriginal": "Députés et sénateurs scellent l'accord sur NIS 2 et DORA",
-  "chapo": "Après des mois de blocages, les parlementaires français ont trouvé un accord pour transposer les directives européennes NIS 2 et DORA. Plus de 15 000 entités seront désormais tenues de renforcer leur résilience numérique.",
-  "resume": "La commission mixte paritaire a validé le 10 décembre 2026 le texte de loi transposant NIS 2 et DORA, imposant de nouvelles obligations de sécurité à 15 000 entités. Le compromis maintient l'interdiction de créer des portes dérobées dans le chiffrement des messageries.",
-  "corps": [
-   "Le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité a franchi une étape décisive le 10 décembre 2026. Réunie en commission mixte paritaire, la CMP a levé le blocage parlementaire qui durait depuis le printemps 2025, évitant ainsi à la France une sanction de la Commission européenne pour retard de transposition. Ce texte intègre trois directives européennes, dont DORA pour le secteur financier et NIS 2 pour les infrastructures critiques, et doit encore être voté en séance publique par l'Assemblée nationale et le Sénat.",
-   "Le compromis final encadre désormais plus de 15 000 entités, allant des entreprises essentielles aux collectivités territoriales. Ces organisations devront s'enregistrer auprès de l'ANSSI, déclarer leurs incidents cyber majeurs et mettre en place des mesures de sécurisation adaptées. Les dirigeants seront personnellement responsables de la cybersécurité de leurs structures, et une commission de sanctions composée de trois personnalités qualifiées sera mise en place. Par ailleurs, les parlementaires ont confirmé la suppression de l'article 16 bis, qui visait à interdire explicitement les dispositifs affaiblissant le chiffrement (backdoors), validant ainsi le statu quo sur cette question sensible.",
-   "Ce texte marque la fin d'un parcours législatif de plus de deux ans, marqué par plusieurs reports et des tensions entre les chambres. L'accord trouvé permet de revenir à des obligations proportionnées par rapport à la directive européenne, en supprimant certains amendements de surtransposition votés initialement à l'Assemblée nationale. La loi, une fois promulguée, imposera un régime de contrôle strict pour garantir la résilience opérationnelle numérique des secteurs critiques en France."
-  ],
-  "lexique": [
-   {
-    "terme": "NIS 2",
-    "definition": "Directive européenne visant à harmoniser les règles de cybersécurité pour les opérateurs d'importance vitale et les entités essentielles dans l'Union européenne."
-   },
-   {
-    "terme": "Backdoor",
-    "definition": "Dispositif ou logiciel permettant d'accéder à un système informatique ou à des données chiffrées sans autorisation, souvent au détriment de la sécurité et de la vie privée."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486719/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644122-nis-2-accord-deputes-senateurs-loi-resilience.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La loi impose aux entités concernées de s'enregistrer auprès de l'ANSSI, d'évaluer leurs risques, de mettre en œuvre des mesures de sécurité techniques et organisationnelles, et de signaler les incidents cyber importants. Elle définit également la responsabilité des dirigeants et institue un régime de sanctions.",
-   "applications": "Secteurs financiers, énergétiques, de transport, de santé, et administrations publiques en France."
-  },
-  "format": "moyen",
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 50,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-12T21:06:32.030Z",
-  "dateOriginale": "2026-12-11T10:04:25.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/actualites/deputes-et-senateurs-scellent-laccord-sur-nis-2-et-dora-509987.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Députés et sénateurs scellent l'accord sur NIS 2 et DORA",
-    "date": "2026-12-11T10:04:25.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644122-nis-2-accord-deputes-senateurs-loi-resilience.html",
-    "titre": "Députés et sénateurs ont trouvé un accord sur le texte NIS 2",
-    "date": "2026-12-12T14:36:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.xkYhLItiVootFqUVDbuKeg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : ZDNet",
-    "lien": "https://www.zdnet.fr/actualites/deputes-et-senateurs-scellent-laccord-sur-nis-2-et-dora-509987.htm",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/899517992486719/1600x900/smart/nis2.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644122-nis-2-accord-deputes-senateurs-loi-resilience.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2425546/raw?fit=smartCrop&width=1200&height=437&hash=9c4fa7060b479b1f88ce0240006c3c3e224e7050",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644122-nis-2-accord-deputes-senateurs-loi-resilience.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2485966/raw.webp?fit=smartCrop&width=720&height=300&hash=3153d6f374d21efeb7cda948fced8074c4500295",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644122-nis-2-accord-deputes-senateurs-loi-resilience.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
  }
 ]
