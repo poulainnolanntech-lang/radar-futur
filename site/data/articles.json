@@ -1,5 +1,244 @@
 [
  {
+  "id": "33504e38f4",
+  "titre": "Govee : une faille de sécurité majeure exposait 37 millions d'objets connectés",
+  "titreOriginal": "Govee : une faille de sécurité exposait 37 millions d’objets connectés et votre adresse, mais tout ne sera pas réglé avant 2027",
+  "chapo": "La marque d'objets connectés Govee a été victime d'une vulnérabilité critique permettant de prendre le contrôle d'équipements à distance et d'accéder aux données de localisation des utilisateurs.",
+  "resume": "Un chercheur en sécurité a démontré qu'il était possible de pirater des millions d'appareils Govee grâce à une clé de chiffrement trop simple. La marque a déployé des correctifs, mais la résolution complète des failles est prévue pour 2027.",
+  "corps": [
+   "L'affaire, révélée par le chercheur Sammy Azdoufal, met en lumière une faille de sécurité critique au sein de l'écosystème Govee. En utilisant une clé secrète extrêmement prévisible — le nom même de l'application 'GoveeHome' —, le chercheur a pu s'introduire dans le réseau à distance. Cette vulnérabilité permettait de prendre le contrôle de millions d'objets connectés, tels que des systèmes d'éclairage LED, des bouilloires ou des minuteurs, sans que les propriétaires ne soient alertés. Plus grave encore, l'accès aux données de géolocalisation, utilisées par l'application pour automatiser les actions selon le cycle solaire, permettait de localiser précisément les utilisateurs.",
+   "L'impact potentiel était massif, avec environ 37 millions d'appareils concernés et plus de 14 millions d'adresses e-mail exposées. Des équipements situés dans des zones sensibles, incluant des sites gouvernementaux américains et des installations de SpaceX, étaient également vulnérables. Suite à ces révélations, Govee a réagi en publiant des bulletins de sécurité (CVE-2026-127225 et CVE-2026-127226) et a corrigé les failles les plus critiques en quelques jours. Le fabricant a toutefois précisé que le déploiement complet des correctifs pour l'ensemble des problèmes identifiés ne serait finalisé que d'ici la fin du premier trimestre 2027."
+  ],
+  "lexique": [
+   {
+    "terme": "CVE (Common Vulnerabilities and Exposures)",
+    "definition": "Une liste publique de vulnérabilités de sécurité informatique identifiées, permettant de standardiser le suivi et la correction des failles logicielles."
+   },
+   {
+    "terme": "Clé de chiffrement",
+    "definition": "Donnée numérique utilisée par un algorithme pour transformer des informations lisibles en un code indéchiffrable, garantissant la confidentialité des échanges."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269770/06449f9a-govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027__1200_678__461-0-2779-1217.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/objet-connecte/govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027-n269770.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploitait une clé de chiffrement statique et trop simple, permettant à un tiers d'ajouter ses propres comptes aux appareils des victimes sans autorisation, donnant ainsi un accès administrateur aux fonctions de contrôle et aux données personnelles.",
+   "applications": "Domotique, éclairage intelligent, gestion d'appareils électroménagers connectés."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Internet des objets",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T17:40:17.376Z",
+  "dateOriginale": "2026-12-17T17:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/objet-connecte/govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027-n269770.html",
+    "titre": "Govee : une faille de sécurité exposait 37 millions d’objets connectés et votre adresse, mais tout ne sera pas réglé avant 2027",
+    "date": "2026-12-17T17:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269770/06449f9a-govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027__1200_678__553-0-2712-1217.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/objet-connecte/govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027-n269770.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269770/06449f9a-govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027__1200_1200__1384-0-2601-1217.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/objet-connecte/govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027-n269770.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269770/06449f9a-govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027__1200_900__553-0-2712-1217.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/objet-connecte/govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027-n269770.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "389501e2d7",
+  "titre": "L'IA locale s'installe à la maison : voici les boîtiers dédiés",
+  "titreOriginal": "Après la box internet, voici la « box IA » : ces mini boîtiers veulent remplacer ChatGPT à la maison, sans abonnement ni cloud",
+  "chapo": "Oubliez le cloud : une nouvelle génération de boîtiers compacts permet désormais de faire tourner des intelligences artificielles puissantes directement chez soi, pour plus de confidentialité.",
+  "resume": "Des constructeurs comme Lenovo et des projets comme Tiiny lancent des boîtiers dédiés à l'IA locale. Ces appareils permettent de faire tourner des agents autonomes sans dépendre des serveurs distants.",
+  "corps": [
+   "Le marché des mini-PC dédiés à l'intelligence artificielle commence à émerger. Ces boîtiers, à l'image du Lenovo AI Host P7 ou du Tiiny AI Pocket Lab, sont conçus pour héberger des modèles de langage complexes sans nécessiter de connexion internet. L'objectif est clair : offrir une alternative aux chatbots classiques en proposant des 'agents persistants'. Contrairement aux outils actuels qui oublient vos échanges, ces systèmes tournent en continu, mémorisent vos interactions et peuvent automatiser des tâches complexes, comme le tri d'e-mails ou la rédaction de code, pendant la nuit.",
+   "Techniquement, ces machines misent sur une architecture spécialisée. Le Lenovo P7, par exemple, combine un processeur ARM à 12 cœurs avec une puce NPU dédiée, capable d'atteindre 160 TOPS (Tera Operations Per Second). Cette puissance permet de traiter les requêtes en local, garantissant ainsi que vos données personnelles, agendas et correspondances restent stockés physiquement chez vous. Pour faciliter l'adoption, ces boîtiers utilisent souvent des API compatibles avec celles d'OpenAI, permettant aux applications existantes de basculer facilement sur ces infrastructures privées."
+  ],
+  "lexique": [
+   {
+    "terme": "NPU",
+    "definition": "Neural Processing Unit, une puce spécialisée dans l'accélération des calculs liés à l'intelligence artificielle."
+   },
+   {
+    "terme": "TOPS",
+    "definition": "Tera Operations Per Second, une unité de mesure de la puissance de calcul d'un processeur pour l'IA, correspondant à mille milliards d'opérations par seconde."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.notebookcheck.pl/fileadmin/Notebooks/News/_nc5/lenovo_ai_p7_mini_pc_launch.jpg",
+   "credit": "Photo : notebookcheck.pl",
+   "lien": "https://www.notebookcheck.pl/Ultrakompaktowy-minikomputer-Lenovo-debiutuje-z-80-GB-pamieci-RAM-i-wydajnym-ukladem-dNPU.1481419.0.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Utilisation de processeurs ARM couplés à des NPU (Neural Processing Units) pour effectuer des calculs IA en local. Les appareils utilisent des API compatibles avec les standards du marché pour remplacer les services cloud par une exécution sur le réseau local.",
+   "applications": "Automatisation de tâches répétitives (tri d'e-mails, génération de code), gestion d'agents IA persistants, traitement de données sensibles en local pour garantir la confidentialité."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Pékin, Chine",
+   "lat": 39.904,
+   "lon": 116.407
+  },
+  "produitsCites": [
+   {
+    "nom": "Lenovo AI Host P7"
+   },
+   {
+    "nom": "Lenovo AI Host mini"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T17:40:17.376Z",
+  "dateOriginale": "2026-12-17T17:35:10.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3369861_apres-la-box-internet-voici-la-box-ia-ces-mini-boitiers-veulent-remplacer-chatgpt-a-la-maison-sans-abonnement-ni-cloud",
+    "titre": "Après la box internet, voici la « box IA » : ces mini boîtiers veulent remplacer ChatGPT à la maison, sans abonnement ni cloud",
+    "date": "2026-12-17T17:35:10.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://image.yesky.com/uploadImages/2026/140/49/GC899OC8651D.jpg",
+    "credit": "Photo : notebook.yesky.com",
+    "lien": "https://notebook.yesky.com/178/352678.shtml",
+    "ia": false
+   },
+   {
+    "url": "https://www.notebookcheck.biz/fileadmin/_processed_/4/9/csm_ThinkStation_P7_03_7_376a666f30.jpg",
+    "credit": "Photo : notebookcheck.biz",
+    "lien": "https://www.notebookcheck.biz/Les-Lenovo-ThinkStation-P5-P7-et-P7-a-double-socket-ont-l-apparence-d-Aston-Martin-des-CPU-Intel-Sapphire-Rapids-Xeon-Scalable-jusqu-a-120-coeurs-et-des-GPU-Nvidia-RTX-6000-Ada.700066.0.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.notebookcheck.biz/fileadmin/_processed_/6/c/csm_ThinkStation_P7_07_1b061cd2e5.jpg",
+    "credit": "Photo : notebookcheck.biz",
+    "lien": "https://www.notebookcheck.biz/Les-Lenovo-ThinkStation-P5-P7-et-P7-a-double-socket-ont-l-apparence-d-Aston-Martin-des-CPU-Intel-Sapphire-Rapids-Xeon-Scalable-jusqu-a-120-coeurs-et-des-GPU-Nvidia-RTX-6000-Ada.700066.0.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "ccac74b4be",
+  "titre": "Peugeot E-T16 : vers une production en série pour la citadine électrique ?",
+  "titreOriginal": "On a vu la Peugeot E-T16 électrique de 816 ch et parlé à ses créateurs : surprise, Stellantis envisage de la vendre !",
+  "chapo": "Dévoilée au Mondial de l'Auto, la Peugeot E-T16, concept-car électrique rendant hommage à la mythique 205 T16, pourrait finalement intégrer le catalogue du constructeur.",
+  "resume": "Stellantis étudie la possibilité de produire en petite série la Peugeot E-T16, un concept-car électrique puissant de 816 chevaux. Ce véhicule sert également de laboratoire technologique pour préfigurer le design et l'aérodynamisme de la future Peugeot E-208 attendue en 2027.",
+  "corps": [
+   "Présentée lors du Mondial de l'Auto 2026, la Peugeot E-T16 ne se contente pas d'être un exercice de style nostalgique. Développée avec le concours de Stellantis Motorsport, cette citadine électrique affiche des caractéristiques impressionnantes, avec une puissance annoncée de 816 chevaux. Au-delà de ses lignes agressives, le véhicule intègre des solutions aérodynamiques fonctionnelles, comme des prises d'air calibrées pour le refroidissement de la motorisation et un aileron arrière scindé en deux parties, conçu pour optimiser l'appui au sol.",
+   "Le projet dépasse le cadre du simple prototype d'exposition. Les équipes de design et d'ingénierie ont travaillé pour rendre l'objet crédible, utilisant cette plateforme pour tester des éléments qui seront repris sur la future Peugeot E-208, prévue pour mi-2027. Si la production en petite série est actuellement à l'étude, ce modèle incarne la volonté de Stellantis de marier l'héritage sportif de la marque, notamment les succès de la 205 T16 en rallye, avec les contraintes et les performances de l'électrification moderne."
+  ],
+  "lexique": [
+   {
+    "terme": "Aérodynamisme",
+    "definition": "Étude des forces exercées par l'air sur un véhicule en mouvement. En automobile, il vise à réduire la traînée pour améliorer l'autonomie et augmenter l'appui pour la stabilité."
+   }
+  ],
+  "videos": [
+   "w5wZNmGB_5Y"
+  ],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.Qs8zPat1QyvTE-HldjOkKA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/auto/voitures-%C3%A9lectriques/on-a-vu-la-peugeot-e-t16-%C3%A9lectrique-de-816-ch-et-parl%C3%A9-%C3%A0-ses-cr%C3%A9ateurs-surprise-stellantis-envisage-de-la-vendre/ar-AA2jNsKU",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La Peugeot E-T16 est un véhicule électrique haute performance. Elle utilise une architecture aérodynamique travaillée par Stellantis Motorsport, incluant des prises d'air fonctionnelles pour le refroidissement des composants électriques et des éléments de carrosserie (aileron, diffuseurs) optimisant la gestion des flux d'air.",
+   "applications": "Véhicule électrique haute performance, vitrine technologique pour le design et l'aérodynamisme des futurs modèles de série de la marque."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Peugeot",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T17:40:17.376Z",
+  "dateOriginale": "2026-12-17T17:33:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/peugeot/3369145_on-a-vu-la-peugeot-e-t16-electrique-de-816-ch-et-parle-a-ses-createurs-surprise-stellantis-envisage-de-la-vendre",
+    "titre": "On a vu la Peugeot E-T16 électrique de 816 ch et parlé à ses créateurs : surprise, Stellantis envisage de la vendre !",
+    "date": "2026-12-17T17:33:26.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "a0cb66f00a",
   "titre": "Les Superchargers Tesla s'ouvrent aux véhicules électriques Hyundai",
   "titreOriginal": "Superchargers Tesla : les Hyundai électriques peuvent désormais s’y recharger",
@@ -235,7 +474,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "e14d1059ea",
@@ -1678,39 +1917,44 @@
  },
  {
   "id": "19986b355d",
-  "titre": "TikTok sanctionné : l'UE impose la refonte technique de son interface addictive",
+  "titre": "Amende record de 1,91 milliard d'euros pour TikTok dans l'UE",
   "titreOriginal": "Pourquoi TikTok devra modifier votre fil vidéo après son amende de 1,91 milliard",
-  "chapo": "Pour 1,91 milliard d'euros, Bruxelles oblige TikTok à modifier son code et ses algorithmes pour casser les mécanismes de captation de l'attention.",
-  "resume": "La Commission européenne a infligé une amende record à TikTok pour violation du Digital Services Act, ciblant spécifiquement l'ingénierie de l'interface utilisateur. L'entreprise doit désormais intégrer des garde-fous techniques obligatoires, comme des pauses de temps d'écran, sous peine d'astreintes financières.",
+  "chapo": "La Commission européenne sanctionne lourdement le réseau social pour sa conception addictive et exige une refonte de son interface.",
+  "resume": "La Commission européenne a infligé une amende de 1,91 milliard d'euros à TikTok pour non-respect du Digital Services Act. L'exécutif européen pointe du doigt l'architecture logicielle de l'application, en particulier le défilement infini et la lecture automatique, jugés nocifs pour le bien-être des utilisateurs. TikTok a jusqu'à la fin du mois de mai 2027 pour présenter un plan d'action correctif.",
   "corps": [
-   "Le 17 décembre, la Commission européenne a prononcé une amende de 1,91 milliard d'euros à l'encontre de TikTok, filiale du groupe chinois ByteDance. Cette sanction historique ne vise pas la modération des contenus, mais l'architecture logicielle de l'application. Bruxelles estime que la conception de l'interface, qualifiée de « machine à sous », génère des risques systémiques pour le bien-être des 189 millions d'utilisateurs européens, en particulier des mineurs.",
-   "L'enquête, ouverte en février 2024, a mis en lumière des mécanismes techniques précis : le défilement infini (infinite scroll), le lancement automatique (autoplay) et les flux hyper-personnalisés. Ces fonctionnalités réduisent la friction cognitive nécessaire pour quitter l'application, permettant à certains utilisateurs de visionner plus de 500 vidéos par jour. Les données retenues indiquent que 15 % des mineurs passent plus de quatre heures par jour sur la plateforme, souvent la nuit.",
-   "Pour lever l'infraction, la Commission exige des modifications techniques concrètes d'ici la fin mai 2027. TikTok doit implémenter de véritables pauses de temps d'écran et des garde-fous efficaces. Cette décision s'appuie sur les articles 34 et 35 du Digital Services Act (DSA), qui imposent aux très grandes plateformes d'évaluer et d'atténuer les risques liés à leurs services. L'infraction a été considérée comme ayant duré au moins jusqu'en août 2026.",
-   "Cette amende marque un tournant réglementaire vers le futur Digital Fairness Act (DFA), annoncé pour la fin de l'année. Ce texte cherchera à tracer une frontière juridique entre une interface loyale et une interface manipulatoire. Les leviers techniques imposés à TikTok serviront de socle pour cette nouvelle législation, obligeant les directions marketing et produit à repenser leurs stratégies d'engagement numérique.",
-   "ByteDance conteste fermement la décision, la jugeant fondée sur des motifs politiques plutôt que sur des preuves objectives, et annonce saisir les juridictions de l'Union européenne. Cette affaire s'inscrit dans une offensive plus large de Bruxelles contre l'économie de l'attention, après des sanctions précédentes comme celle de l'autorité britannique (ICO) en 2023 pour des manquements liés à la protection des mineurs.",
-   "La portée de cette décision dépasse le cas TikTok : elle établit un précédent où l'ingénierie de l'expérience utilisateur (UX) devient un enjeu de conformité légale. Les entreprises technologiques devront désormais intégrer des contraintes éthiques directement dans leur code source, transformant la protection des utilisateurs en une exigence technique obligatoire plutôt qu'en une simple option de configuration."
+   "La Commission européenne a frappé un grand coup en infligeant ce jeudi une amende de 1,91 milliard d'euros à TikTok, filiale du groupe chinois ByteDance. Cette sanction historique fait suite à une procédure ouverte en février 2024. Bruxelles reproche au réseau social d'avoir violé les articles 34 et 35 du Digital Services Act (DSA), qui obligent les très grandes plateformes à atténuer les risques systémiques liés à leurs services.",
+   "L'enquête de l'exécutif européen met en cause l'ingénierie de l'interface utilisateur de l'application. Des fonctionnalités comme le défilement infini, le lancement automatique des vidéos et les flux hyper-personnalisés sont comparés à une machine à sous. Selon les données de la Commission, ces mécanismes maintiennent les utilisateurs dans un usage compulsif, conduisant certains mineurs à passer plus de quatre heures par jour sur la plateforme et à visionner plus de 500 vidéos quotidiennement.",
+   "Pour Bruxelles, cette conception addictive nuit gravement au bien-être physique et mental des 189 millions d'utilisateurs européens, en particulier des mineurs et des adultes vulnérables, entraînant des troubles du sommeil et une baisse de l'estime de soi. La vice-présidente de la Commission européenne, Henna Virkkunen, a rappelé que les plateformes ne pouvaient faire passer leurs profits avant la santé des utilisateurs.",
+   "Face à cette décision, ByteDance rejette fermement les accusations et annonce son intention de saisir les juridictions de l'Union européenne, dénonçant une décision motivée politiquement. TikTok dispose désormais d'un délai fixé jusqu'à la fin mai 2027 pour soumettre un plan d'action correctif et modifier son interface afin d'instaurer des pauses et des protections efficaces, sous peine de nouvelles astreintes financières."
   ],
   "lexique": [
    {
-    "terme": "Infinite scroll",
-    "definition": "Mécanisme d'interface qui charge automatiquement de nouveaux contenus au fur et à mesure que l'utilisateur fait défiler l'écran, supprimant toute indication de fin de liste."
-   },
-   {
     "terme": "Digital Services Act (DSA)",
-    "definition": "Règlement européen qui impose aux grandes plateformes numériques des obligations de transparence, de modération et d'évaluation des risques systémiques."
+    "definition": "Régulation européenne qui impose aux grandes plateformes numériques de lutter contre les contenus illégaux et les risques systémiques liés à leurs services."
    },
    {
-    "terme": "Friction cognitive",
-    "definition": "Effort mental nécessaire pour effectuer une action. Les interfaces addictives visent à réduire cette friction pour faciliter la continuation de l'usage."
+    "terme": "Défilement infini (infinite scroll)",
+    "definition": "Fonctionnalité d'interface qui recharge continuellement du contenu au fur et à mesure que l'utilisateur fait descendre la page, supprimant les pauses naturelles."
+   },
+   {
+    "terme": "Ingénierie UX",
+    "definition": "Conception de l'expérience utilisateur visant à façonner l'interaction entre l'homme et la machine, parfois optimisée pour maximiser l'engagement."
    }
   ],
-  "videos": [],
-  "image": null,
+  "videos": [
+   "g7u9TIvCH5o"
+  ],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.jhiK-cU9e_jTG3fYhII7nw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/pourquoi-tiktok-devra-modifier-votre-fil-vid%C3%A9o-apr%C3%A8s-son-amende-de-191-milliard/ar-AA2jNa7x",
+   "ia": false
+  },
   "details": {
-   "fonctionnement": "L'application utilise un défilement infini et un autoplay pour supprimer les points d'arrêt naturels. Les algorithmes de recommandation créent des flux hyper-personnalisés qui minimisent l'effort cognitif pour continuer à regarder, tandis que des notifications push répétées maintiennent l'utilisateur connecté, y compris la nuit.",
-   "innovation": "L'innovation ici est réglementaire et technique : l'imposition de « garde-fous » logiciels obligatoires, comme des pauses de temps d'écran intégrées au code, pour contrer l'addiction comportementale générée par l'interface.",
-   "applications": "Cette logique s'appliquera à toutes les très grandes plateformes numériques opérant dans l'UE. Elle forcera les développeurs à concevoir des interfaces qui respectent des limites d'engagement, impactant les réseaux sociaux, les applications de streaming et les jeux en ligne.",
-   "limites": "L'efficacité réelle des mesures reste à prouver, les statistiques montrant que seuls 1,1 % à 2 % des adolescents activent manuellement les limites de temps d'écran existantes. De plus, la procédure judiciaire engagée par ByteDance pourrait retarder ou annuler l'application de ces contraintes techniques."
+   "fonctionnement": "L'application repose sur une architecture logicielle combinant défilement infini, lecture automatique et flux hyper-personnalisés pour maintenir l'attention des utilisateurs de manière continue.",
+   "innovation": "Il ne s'agit pas d'une innovation technique mais d'une décision réglementaire majeure imposant une refonte de l'ingénierie UX pour lutter contre l'addiction numérique.",
+   "applications": "Modification obligatoire de l'interface de TikTok dans l'Union européenne, avec la mise en place de pauses de temps d'écran et de limites d'utilisation.",
+   "limites": "Les outils d'auto-régulation précédents se sont révélés inefficaces, et la mise en conformité technique dépendra des exigences strictes de la Commission européenne."
   },
   "format": "complet",
   "sujetWikipedia": "TikTok",
@@ -1719,19 +1963,19 @@
    "lat": 50.85,
    "lon": 4.352
   },
-  "modeleIA": "qwen/qwen3.8-27b",
+  "modeleIA": "gemini-3.5-flash-lite",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
-  "rubrique": "informatique",
+  "rubrique": "telecom",
   "verifieWeb": true,
   "score": 65,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 3,
   "date": "2026-12-17T15:56:59.956Z",
   "dateOriginale": "2026-12-17T15:47:40.000Z",
-  "majLe": null,
+  "majLe": "2026-12-17T17:40:17.376Z",
   "sources": [
    {
     "nom": "ZDNet France",
@@ -1748,11 +1992,20 @@
     "langue": "fr",
     "extrait": "Amende TikTok : l'UE sanctionne de 1,91 milliard d'euros. Amende TikTok : l'UE sanctionne de 1,91 milliard d'euros Around Prague",
     "verification": true
+   },
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/lue-inflige-une-amende-de-2-milliards-deuros-a-tiktok-a-cause-de-son-scroll-infini.html",
+    "titre": "L’UE inflige une amende de 2 milliards d’euros à TikTok à cause de son scroll infini",
+    "date": "2026-12-17T17:23:03.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2,
+  "sourcesRedigees": 3,
   "themeOK": true,
-  "photosOK": 2
+  "photosOK": 2,
+  "galerie": [],
+  "videoFr": true
  },
  {
   "id": "091c2d3e5e",
@@ -81984,213 +82237,6 @@
     "url": "https://ds.static.rtbf.be/article/image/1920x1080/4/1/1/e57c6b956a6521b28495f2886ca0977a-1718981683.png",
     "credit": "Photo : rtbf.be",
     "lien": "https://www.rtbf.be/article/intelligence-artificielle-dans-les-redactions-comment-l-utilisons-nous-quelles-regles-pour-les-medias-d-information-11368742",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "fbe6c9d5c6",
-  "titre": "Volvo XC90 : mise à jour technique pour l'hybride rechargeable",
-  "titreOriginal": "Volvo XC90 hybride : le prix d’une Twingo en guise de malus au poids",
-  "chapo": null,
-  "resume": "Volvo modernise son SUV XC90 en intégrant une nouvelle chaîne de traction hybride rechargeable associée à une batterie de plus grande capacité. Ce modèle devient la seule motorisation proposée par la marque sur le marché français.",
-  "corps": [
-   "Face au ralentissement du marché des véhicules électriques, le constructeur suédois a choisi de prolonger la carrière de son SUV sept places par une évolution technique. Cette mise à jour se concentre sur l'optimisation de l'autonomie électrique et de la puissance, avec une motorisation hybride rechargeable développée en interne."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://images.caradisiac.com/images/5/3/3/9/225339/S1-volvo-xc90-900197.jpg",
-   "credit": "Photo : Caradisiac",
-   "lien": "https://www.caradisiac.com/volvo-xc90-hybride-le-prix-d-une-twingo-en-guise-de-malus-au-poids-225339.htm#xtor=RSS-40",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Volvo XC90",
-  "lieu": {
-   "nom": "Göteborg, Suède",
-   "lat": 57.709,
-   "lon": 11.975
-  },
-  "produitsCites": [
-   {
-    "nom": "XC90"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 30,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-10T16:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Caradisiac",
-    "url": "https://www.caradisiac.com/volvo-xc90-hybride-le-prix-d-une-twingo-en-guise-de-malus-au-poids-225339.htm#xtor=RSS-40",
-    "titre": "Volvo XC90 hybride : le prix d’une Twingo en guise de malus au poids",
-    "date": "2026-12-10T16:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://images.caradisiac.com/images/5/3/3/9/225339/S1-volvo-xc90-900217.jpg",
-    "credit": "Photo : Caradisiac",
-    "lien": "https://www.caradisiac.com/volvo-xc90-hybride-le-prix-d-une-twingo-en-guise-de-malus-au-poids-225339.htm#xtor=RSS-40",
-    "ia": false
-   },
-   {
-    "url": "https://images.caradisiac.com/images/5/3/3/9/225339/S4-volvo-xc90-900177.jpg",
-    "credit": "Photo : Caradisiac",
-    "lien": "https://www.caradisiac.com/volvo-xc90-hybride-le-prix-d-une-twingo-en-guise-de-malus-au-poids-225339.htm#xtor=RSS-40",
-    "ia": false
-   },
-   {
-    "url": "https://images.caradisiac.com/images/5/3/3/9/225339/S4-volvo-xc90-900178.jpg",
-    "credit": "Photo : Caradisiac",
-    "lien": "https://www.caradisiac.com/volvo-xc90-hybride-le-prix-d-une-twingo-en-guise-de-malus-au-poids-225339.htm#xtor=RSS-40",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "f286f488a9",
-  "titre": "Stellantis rachète la division suspensions de Marelli",
-  "titreOriginal": "Stellantis veut racheter des morceaux de Marelli, l'équipementier que Fiat avait vendu 6,2 milliards",
-  "chapo": null,
-  "resume": "Stellantis intègre la division suspensions de l'équipementier Marelli pour sécuriser sa chaîne d'approvisionnement. Cette opération industrielle concerne plusieurs sites de production en Italie.",
-  "corps": [
-   "Suite aux difficultés financières de Marelli, Stellantis a officialisé le rachat de son pôle suspensions, un élément clé de sa production automobile. Cet accord industriel, confirmé à Rome, permet au constructeur de reprendre le contrôle direct sur des composants essentiels fabriqués notamment dans l'usine de Melfi."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://wansquare.com/ajaxed/apis/photolex.php?src=bibli/7ef7eb474566432ee6949fc5e01e62c9.png&w=552&h=320",
-   "credit": "Photo : lalettredelexpansion",
-   "lien": "https://lalettredelexpansion.com/article/72575/stellantis-veut-racheter-un-bout-de-magneti-marelli-que-fiat-avait-vendu",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Stellantis",
-  "lieu": {
-   "nom": "Rome, Italie",
-   "lat": 41.903,
-   "lon": 12.496
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 30,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-10T17:00:42.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/stellantis-veut-racheter-des-morceaux-de-marelli-lequipementier-que-fiat-avait-vendu-62-milliards-1480762.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Stellantis veut racheter des morceaux de Marelli, l'équipementier que Fiat avait vendu 6,2 milliards",
-    "date": "2026-12-10T17:00:42.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.PCVuiPXOKGxcd2v9rArTTg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Autoplus",
-    "lien": "https://www.autoplus.fr/actualite/stellantis-veut-racheter-des-morceaux-de-marelli-lequipementier-que-fiat-avait-vendu-62-milliards-1480762.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "d8c60d4055",
-  "titre": "Musculation connectée : les montres intègrent de nouveaux outils de suivi",
-  "titreOriginal": "La musculation occupe désormais la troisième place parmi les sports les plus pratiqués sur Strava, comment Apple, Google et Garmin s'adaptent",
-  "chapo": null,
-  "resume": "La pratique de la musculation explose et devient une priorité pour les fabricants de montres connectées. Apple, Google et Whoop intègrent désormais des fonctionnalités dédiées pour suivre ces entraînements sans application tierce.",
-  "corps": [
-   "Le suivi sportif sur les appareils portables évolue pour répondre à la popularité croissante de la musculation, désormais troisième sport le plus pratiqué sur la plateforme Strava. Face à cet engouement, les géants de la tech adaptent leurs systèmes d'exploitation et leurs capteurs pour mieux analyser les mouvements de levée de poids et les séries.",
-   "Apple, Google et Whoop ont ainsi intégré des programmes de musculation natifs dans leurs écosystèmes. Cette évolution technologique permet aux utilisateurs de bénéficier d'un suivi précis de leurs performances physiques directement depuis leur poignet, sans dépendre de logiciels externes."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://contents.mediadecathlon.com/p2522056/k$185ff56e2099453a11753ed9ef556270/picture.jpg",
-   "credit": "Photo : decathlon.fr",
-   "lien": "https://www.decathlon.fr/p/montre-connectee-multisport-cardio-cw500-m-noire/_/R-p-346655?mc=8801200",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Montre connectée",
-  "lieu": {
-   "nom": "Californie, États-Unis",
-   "lat": 36.778,
-   "lon": -119.418
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 30,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-10T17:45:45.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/actualites/la-musculation-occupe-desormais-la-troisieme-place-parmi-les-sports-les-plus-pratiques-sur-strava-comment-apple-google-et-garmin-sadaptent-509941.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "La musculation occupe désormais la troisième place parmi les sports les plus pratiqués sur Strava, comment Apple, Google et Garmin s'adaptent",
-    "date": "2026-12-10T17:45:45.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://contents.mediadecathlon.com/p2518177/k$02348b94fe6952847ba2e272dcd1b4d0/sq/Montre+connect+e+multisport+cardio+CW500+M+Bleue.jpg",
-    "credit": "Photo : decathlon.be",
-    "lien": "https://www.decathlon.be/fr/vc/montre-connectee-sport",
-    "ia": false
-   },
-   {
-    "url": "https://media.ldlc.com/r1600/ld/products/00/05/97/77/LD0005977799.jpg",
-    "credit": "Photo : ldlc.com",
-    "lien": "https://www.ldlc.com/fiche/PB00516222.html",
-    "ia": false
-   },
-   {
-    "url": "https://media.ldlc.com/r1600/ld/products/00/06/15/17/LD0006151742.jpg",
-    "credit": "Photo : ldlc.com",
-    "lien": "https://www.ldlc.com/fiche/PB00624879.html",
     "ia": false
    }
   ],
