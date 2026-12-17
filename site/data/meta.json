@@ -1,18 +1,24 @@
 {
- "derniereMiseAJour": "2026-12-17T14:21:05.953Z",
+ "derniereMiseAJour": "2026-12-17T14:44:37.091Z",
  "articles": 1000,
  "enAttente": 114,
- "sourcesLues": 23,
- "sourcesEnErreur": [],
+ "sourcesLues": 22,
+ "sourcesEnErreur": [
+  {
+   "source": "Le Monde Informatique",
+   "erreur": "HTTP 500"
+  }
+ ],
  "iaUtilisee": true,
  "modelesIA": [
-  "gemini-3.1-flash-lite-preview",
+  "qwen/qwen3.8-27b",
   "gemini-3.5-flash-lite",
-  "gemma-4-26b-a4b-it",
+  "gemini-3.6-flash",
+  "gemini-3.1-flash-lite-preview",
   "gemma-4-31b-it"
  ],
  "imagesAjoutees": 5,
  "imagesGenerees": 0,
- "photos": 21,
- "articlesRattrapes": 0
+ "photos": 19,
+ "articlesRattrapes": 3
 }
