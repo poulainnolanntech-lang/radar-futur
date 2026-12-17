@@ -1,5 +1,532 @@
 [
  {
+  "id": "8081a01a5e",
+  "titre": "macOS 27.3 : l'IA d'Apple gonfle la mise à jour à 20 Go",
+  "titreOriginal": "macOS 27.3 nécessite 20 Go d'espace de stockage, voici pourquoi (et comment libérer de l'espace)",
+  "chapo": "La dernière version du système d'exploitation d'Apple impose une contrainte de stockage inédite, principalement due à l'intégration de modèles d'intelligence artificielle locaux.",
+  "resume": "macOS 27.3, surnommé Golden Gate, requiert environ 20 Go d'espace libre pour son installation. Cette taille importante s'explique par l'ajout de composants d'Apple Intelligence et de ressources système. Une grande partie de cet espace est temporaire et sera libérée après l'installation.",
+  "corps": [
+   "Les utilisateurs de Mac ont constaté que la mise à jour vers macOS 27.3 nécessite un espace de stockage considérable, estimé à environ 20 Go. Cette exigence dépasse les standards habituels des mises à jour mineures et peut poser problème pour les ordinateurs disposant de peu d'espace libre sur leur disque dur ou SSD.",
+   "La principale cause de ce surcroît de poids réside dans l'intégration d'Apple Intelligence. Les modèles d'IA fonctionnant localement sur l'appareil, ainsi que les ressources associées téléchargées, occupent une place de plus en plus prépondérante dans l'architecture du système. Ces composants sont nécessaires pour faire fonctionner les nouvelles fonctionnalités d'assistance par intelligence artificielle directement sur la machine, sans dépendre entièrement du cloud.",
+   "Au-delà de l'IA, macOS 27.3 introduit des applications système, des frameworks et des composants de sécurité mis à jour qui rendent cette version plus volumineuse que la précédente, macOS Tahoe. Le processus d'installation implique également la décompression de fichiers temporaires et la création de sauvegardes de données système, ce qui augmente temporairement la consommation d'espace disque.",
+   "Il est important de noter que les 20 Go requis ne correspondent pas à la taille finale occupée par le système après l'installation. Une fois le processus terminé, les fichiers temporaires et les caches d'installation sont automatiquement supprimés par le système. L'utilisateur ne perdra donc pas 20 Go d'espace de stockage de manière permanente, mais devra simplement disposer de cette marge de manœuvre pendant l'opération.",
+   "Pour préparer la mise à jour, Apple recommande d'utiliser les outils intégrés de gestion du stockage pour identifier les fichiers volumineux ou les sauvegardes inutiles. Il est conseillé de laisser l'ordinateur fonctionner quelques jours après l'installation pour permettre la finalisation de l'indexation et le nettoyage des résidus, afin de récupérer un maximum d'espace disque.",
+   "Cette évolution souligne l'impact croissant de l'intelligence artificielle sur les exigences matérielles des systèmes d'exploitation. Bien que la taille des mises à jour augmente, elle traduit l'intégration de capacités computationnelles locales qui visent à améliorer la réactivité et la confidentialité des services d'IA proposés par Apple."
+  ],
+  "lexique": [
+   {
+    "terme": "Apple Intelligence",
+    "definition": "La suite de fonctionnalités d'intelligence artificielle d'Apple, incluant des modèles fonctionnant localement sur l'appareil et des services cloud."
+   },
+   {
+    "terme": "Golden Gate",
+    "definition": "Le nom de code interne de la version 27 de macOS."
+   },
+   {
+    "terme": "Fichiers temporaires",
+    "definition": "Fichiers créés pendant l'installation ou l'exécution d'un logiciel pour le traitement des données, généralement supprimés une fois l'opération terminée."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/2010-01-21_MacBook_Pro_Mac_OS_X_Snow_Leopard_with_Earth_background.jpg/1280px-2010-01-21_MacBook_Pro_Mac_OS_X_Snow_Leopard_with_Earth_background.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Ildar Sagdejev ( Specious ) — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:2010-01-21_MacBook_Pro_Mac_OS_X_Snow_Leopard_with_Earth_background.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système d'exploitation intègre des modèles d'IA locaux qui nécessitent du stockage pour leurs poids et leurs ressources. L'installation utilise un espace temporaire pour décompresser ces fichiers et les composants système avant de nettoyer les résidus.",
+   "innovation": "L'intégration massive de modèles d'Apple Intelligence directement dans le système d'exploitation, ce qui modifie les contraintes de stockage des mises à jour futures.",
+   "applications": "Utilisation des fonctionnalités d'Apple Intelligence sur Mac, gestion optimisée du stockage local pour les modèles d'IA.",
+   "limites": "Nécessité d'un espace disque important (20 Go) pour l'installation, potentiellement problématique pour les anciens Mac avec de petits SSD."
+  },
+  "format": "complet",
+  "sujetWikipedia": "macOS",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.335,
+   "lon": -122.009
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 67,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T13:23:33.750Z",
+  "dateOriginale": "2026-12-17T13:17:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/macos-27-3-necessite-20-go-despace-de-stockage-voici-pourquoi-et-comment-liberer-de-lespace-510423.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "macOS 27.3 nécessite 20 Go d'espace de stockage, voici pourquoi (et comment libérer de l'espace)",
+    "date": "2026-12-17T13:17:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOVWRobjdFal96NW9HYXJDRWlwTmhqMDBXOVhPaE5GTkw2VUtvOHVNWmF4SVVBdXlUYm5Eb2ZUZjNVT1VNWnM4dFFxSEhxV3hneUJMNEdwcUZqR0llaDc1S2g0MXoyMl9sR3pqV3ZNVnBYTVBCNS16U1hvMlRFcllYRTBuOWR0R3pDdmxEazNHMXlVMkZSc0Y4R3B4MDhpNDNtS3d0MUpDWUsya0ZaSmJjUDd0M2xyN19NbTdHTnRZZFpCZF9GWGk3dDFrSGFMaG8?oc=5",
+    "titre": "macOS 27.3 nécessite 20 Go d'espace de stockage, voici pourquoi (et comment libérer de l'espace)",
+    "date": "2026-12-17T13:17:00.000Z",
+    "langue": "fr",
+    "extrait": "macOS 27.3 nécessite 20 Go d'espace de stockage, voici pourquoi (et comment libérer de l'espace). macOS 27.3 nécessite 20 Go d'espace de stockage, voici pourquoi (et comment libérer de l'espace) ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.apple.com/newsroom/images/product/availability/Apple-macOS-Ventura-Weather_big.jpg.large_2x.jpg",
+    "credit": "Photo : apple.com",
+    "lien": "https://www.apple.com/fr/newsroom/2022/10/macos-ventura-is-now-available/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.macstories.net/cleanshot-2023-07-10-at-05-27-14-2x-1688981509864.png",
+    "credit": "Photo : macstories.net",
+    "lien": "https://www.macstories.net/stories/macos-sonoma-the-macstories-preview/",
+    "ia": false
+   },
+   {
+    "url": "https://iboysoft.com/images/en-wiki/macos-14/summary-macos-14.jpg",
+    "credit": "Photo : iboysoft.com",
+    "lien": "https://iboysoft.com/wiki/macos-14.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/ZNHuLMDKY7Fm9CsqHswQ4Y-1200-80.png",
+    "credit": "Photo : techradar.com",
+    "lien": "https://www.techradar.com/features/macos-ventura-hands-on-a-small-but-important-step-in-an-apple-silicon-world",
+    "ia": false
+   },
+   {
+    "url": "https://www.slashgear.com/img/gallery/apple-macos-sonoma-first-look-5-features-worth-installing-the-public-beta-for/l-intro-1689101034.jpg",
+    "credit": "Photo : slashgear.com",
+    "lien": "https://www.slashgear.com/1336634/apple-macos-sonoma-first-look-5-features-worth-installing-public-beta/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "7634310055",
+  "titre": "I-Tracing dévoile Agentic VOC pour accélérer les failles",
+  "titreOriginal": "I-Tracing mise sur l'IA agentique pour accélérer la qualification des vulnérabilités critiques",
+  "chapo": "Le prestataire en cybersécurité I-Tracing lance Agentic VOC, un service s'appuyant sur des agents d'intelligence artificielle pour qualifier rapidement les vulnérabilités critiques dans les entreprises.",
+  "resume": "I-Tracing développe Agentic VOC, une solution d'intelligence artificielle agentique pour réduire le délai d'identification des vulnérabilités critiques. Le service croise les alertes de sécurité avec les inventaires informatiques pour hiérarchiser les risques avant toute intervention humaine.",
+  "corps": [
+   "Entre la découverte d'une faille critique et son repérage dans les infrastructures, plusieurs heures ou jours peuvent s'écouler, laissant un répit aux cybercriminels. Pour contrer ce délai, le prestataire français I-Tracing a annoncé le 16 décembre le développement d'Agentic VOC. Ce service utilise l'orchestration d'agents d'intelligence artificielle pour analyser les alertes de sécurité et croiser ces données avec les outils de gestion et les inventaires internes des entreprises, y compris des fichiers Excel.",
+   "Le dispositif évalue le risque en tenant compte de la gravité de la vulnérabilité et du contexte métier pour établir un score et hiérarchiser les interventions. Toutefois, les agents ne patchent pas directement les systèmes : ils préparent les demandes de remédiation et laissent aux analystes humains la validation finale. L'outil assure également une traçabilité complète de chaque analyse, bien qu'aucun chiffre précis sur les gains de temps ne soit communiqué à ce stade."
+  ],
+  "lexique": [
+   {
+    "terme": "Vulnérabilité critique",
+    "definition": "Une faille de sécurité informatique majeure dans un système ou un logiciel, pouvant être exploitée par des attaquants pour compromettre l'infrastructure."
+   },
+   {
+    "terme": "CMDB",
+    "definition": "Base de données de gestion des configurations, qui recense l'ensemble des composants matériels et logiciels d'un système d'information."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/i_tracing_agentic_voc_ia_agentique_vulnerabilites_31aa10ae0c.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/i-tracing-mise-sur-l-ia-agentique-pour-accelerer-la-qualification-des-vulnerabilites-critiques",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Des agents autonomes analysent les bulletins de sécurité (CERT-FR, CVE) et les croisent avec la CMDB, les scanners de vulnérabilités et des fichiers d'inventaire pour identifier les actifs exposés et calculer un score de risque.",
+   "applications": "Qualification et hiérarchisation des vulnérabilités informatiques pour aider les équipes de sécurité des entreprises à cibler leurs interventions."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "I-Tracing",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T13:23:33.750Z",
+  "dateOriginale": "2026-12-17T13:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/i-tracing-mise-sur-l-ia-agentique-pour-accelerer-la-qualification-des-vulnerabilites-critiques",
+    "titre": "I-Tracing mise sur l'IA agentique pour accélérer la qualification des vulnérabilités critiques",
+    "date": "2026-12-17T13:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/1280px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Qutorial — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Path_tracing_001.png",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/cisco_faille_critique_pare_feux_asa_ftd_jpg_7ddad863ad.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/i-tracing-mise-sur-l-ia-agentique-pour-accelerer-la-qualification-des-vulnerabilites-critiques",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/sergeitokmakov_gavel_7233485_1920_fb61647c6f.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/i-tracing-mise-sur-l-ia-agentique-pour-accelerer-la-qualification-des-vulnerabilites-critiques",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/php_correctifs_failles_critiques_securite_dda51d4a1d.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/i-tracing-mise-sur-l-ia-agentique-pour-accelerer-la-qualification-des-vulnerabilites-critiques",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "cb72e7fb85",
+  "titre": "Faille critique dans l'application Govee Home",
+  "titreOriginal": "Bouilloire, ampoule ou mur lumineux : une seule clé ouvrait 37 millions d’objets Govee",
+  "chapo": "Une importante vulnérabilité de sécurité a exposé des millions d'appareils connectés de la marque Govee.",
+  "resume": "Une faille de sécurité majeure dans l'application Govee Home a permis à un chercheur de compromettre potentiellement des millions d'appareils connectés. La marque a rapidement déployé des correctifs sur son infrastructure après avoir été alertée.",
+  "corps": [
+   "Le chercheur indépendant en cybersécurité Sammy Azdoufal a mis en évidence des failles critiques au sein de l'application Govee Home, utilisée pour piloter à distance les équipements connectés de la marque Govee. L'application utilisait une clé de sécurité unique et prévisible, correspondant au nom même de l'application, pour signer les jetons de connexion des utilisateurs.",
+   "Cette faiblesse permettait de générer des jetons à la volée et d'usurper n'importe quel compte client. Le chercheur a également relevé que la fonction de réinitialisation de mot de passe ne limitait pas les tentatives infructueuses, facilitant ainsi les attaques par force brute. Govee a depuis corrigé les principales vulnérabilités signalées sur ses serveurs."
+  ],
+  "lexique": [
+   {
+    "terme": "Force brute",
+    "definition": "Méthode d'attaque informatique consistant à tester toutes les combinaisons possibles d'un mot de passe ou d'un code jusqu'à trouver la bonne."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Michael_Gove_Official_Cabinet_Portrait%2C_October_2022_%28cropped%29.jpg/1280px-Michael_Gove_Official_Cabinet_Portrait%2C_October_2022_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "UK Government — CC BY 2.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Michael_Gove_Official_Cabinet_Portrait,_October_2022_(cropped).jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'exploitation reposait sur l'utilisation d'une clé de signature de jeton unique et publique, combinée à une numérotation séquentielle des identifiants utilisateurs et à l'absence de limitation des tentatives de réinitialisation de mot de passe.",
+   "applications": "Contrôle à distance d'appareils domestiques connectés tels que des éclairages, des bouilloires et des purificateurs d'air."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Govee",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T13:23:33.750Z",
+  "dateOriginale": "2026-12-17T13:20:40.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274287/bouilloire-ampoule-ou-mur-lumineux-une-seule-cle-ouvrait-37-millions-dobjets-govee/",
+    "titre": "Bouilloire, ampoule ou mur lumineux : une seule clé ouvrait 37 millions d’objets Govee",
+    "date": "2026-12-17T13:20:40.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-securite.webp",
+    "credit": "Photo : Next",
+    "lien": "https://next.ink/274287/bouilloire-ampoule-ou-mur-lumineux-une-seule-cle-ouvrait-37-millions-dobjets-govee/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/H607C_ce44ad14-3476-494f-a18c-5ae4ab78fe49.png?v=1743667338&width=1000&height=1000&crop=center",
+    "credit": "Photo : us.govee.com",
+    "lien": "https://us.govee.com/products/govee-ai-sync-box-kit-2",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/KrH3jpvM3AmSJ9Maqa65di.jpg",
+    "credit": "Photo : windowscentral.com",
+    "lien": "https://www.windowscentral.com/gaming/govee-unveils-tv-backlight-t2-with-dual-camera-more-light-beads-per-meter-and-better-color-accuracy",
+    "ia": false
+   },
+   {
+    "url": "https://m.media-amazon.com/images/I/714t2YAm0XL._AC_.jpg",
+    "credit": "Photo : amazon.com",
+    "lien": "https://www.amazon.com/Govee-Dimmable-Backyard-Waterproof-Assistant/dp/B0CT4ZR4Y9",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/11749.png?v=1714305660&width=2400&crop=center",
+    "credit": "Photo : us.govee.com",
+    "lien": "https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "b7859ee342",
+  "titre": "Volkswagen veut intégrer une architecture chinoise en Europe",
+  "titreOriginal": "Volkswagen veut utiliser une technologie chinoise dans ses voitures commercialisées en Europe, son adoption à grande échelle pourrait lui faire économiser jusqu'à 5 milliards d'euros",
+  "chapo": "Le constructeur allemand envisage d'adapter l'architecture électronique CEA, développée en Chine avec Xpeng, pour ses futurs véhicules vendus en Europe afin de réduire ses coûts.",
+  "resume": "Volkswagen prévoit d'adopter l'architecture électronique CEA sur le marché européen pour simplifier la conception informatique de ses véhicules. Cette technologie, conçue en collaboration avec Xpeng, permettrait au groupe allemand de réaliser d'importantes économies.",
+  "corps": [
+   "Pour faire face à ses difficultés financières et rivaliser sur le marché des véhicules électriques, Volkswagen mise sur une simplification majeure de l'électronique embarquée. Développée à l'origine en Chine avec le partenaire Xpeng et les filiales du groupe, l'architecture CEA regroupe les opérations informatiques dans des ordinateurs centraux reliés par des contrôleurs zonaux. Cette organisation réduit nettement le nombre de calculateurs et la quantité de câbles nécessaires dans l'habitacle.",
+   "En étendant cette base informatique commune à plusieurs plateformes et gammes, le constructeur espère économiser entre 4 et 5 milliards d'euros. Les coûts de développement logiciel sont en effet nettement inférieurs en Chine par rapport aux États-Unis ou à l'Europe, ce qui permet à l'entreprise d'accélérer la conception de ses nouveaux modèles tout en facilitant les mises à jour à distance."
+  ],
+  "lexique": [
+   {
+    "terme": "Calculateur",
+    "definition": "Boîtier électronique embarqué qui gère une fonction spécifique dans un véhicule."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269754/ddda691c-volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros__1200_678__850-1311-6894-4484.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/voiture/volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros-n269754.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Regroupement des opérations informatiques dans des ordinateurs centraux reliés à des contrôleurs de zone, réduisant le nombre de calculateurs et de câbles tout en facilitant les mises à jour à distance.",
+   "applications": "Intégration dans les véhicules électriques, thermiques et hybrides rechargeables du groupe Volkswagen pour gérer l'électronique, les systèmes multimédias et la conduite assistée."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Volkswagen",
+  "lieu": {
+   "nom": "Wolfsburg, Allemagne",
+   "lat": 52.423,
+   "lon": 10.787
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T13:23:33.750Z",
+  "dateOriginale": "2026-12-17T13:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/voiture/volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros-n269754.html",
+    "titre": "Volkswagen veut utiliser une technologie chinoise dans ses voitures commercialisées en Europe, son adoption à grande échelle pourrait lui faire économiser jusqu'à 5 milliards d'euros",
+    "date": "2026-12-17T13:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269754/ddda691c-volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros__1200_678__660-1004-6704-4412.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture/volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros-n269754.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269754/ddda691c-volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros__1200_1200__1762-728-5792-4758.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture/volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros-n269754.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269754/ddda691c-volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros__1200_900__660-1004-6704-4412.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture/volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros-n269754.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "bb0e488f20",
+  "titre": "Steam adopte à son tour le chiffrement post-quantique",
+  "titreOriginal": "Steam se met à son tour à la protection post-quantique, mais ce n’est que le début",
+  "chapo": "La dernière mise à jour du client Steam intègre le protocole ML-KEM pour sécuriser les connexions persistantes face aux futurs ordinateurs quantiques.",
+  "resume": "Le client Steam prend désormais en charge l'échange de clés ML-KEM pour ses connexions avec les serveurs de Valve. Cette mise à jour apporte également des améliorations pour le mode hors-ligne et la gestion des manettes.",
+  "corps": [
+   "Valve a déployé une mise à jour de son client Steam qui intègre le chiffrement post-quantique, rejoignant ainsi d'autres services comme Proton Mail et NordVPN. Le logiciel utilise désormais l'algorithme ML-KEM, validé par le NIST, pour sécuriser ses « connexions persistantes » avec les serveurs. Cette protection vise à contrer de futures menaces portées par les ordinateurs quantiques, et la mise à jour s'effectue automatiquement pour tous les utilisateurs sans intervention requise.",
+   "Au-delà de cette brique de cybersécurité, la mise à jour améliore l'expérience hors-ligne, très utile sur Steam Deck, en enregistrant localement les avatars et les icônes de succès. Le client optimise également la fonction Remote Play avec un encodage matériel H.264 et HEVC sur les cartes graphiques Intel, élargit la compatibilité des manettes via Steam Input, et prend en charge l'audio spatial pour l'enregistrement de parties sous Windows."
+  ],
+  "lexique": [
+   {
+    "terme": "ML-KEM",
+    "definition": "Algorithme cryptographique d'établissement de clés conçu pour résister aux attaques des futurs ordinateurs quantiques."
+   },
+   {
+    "terme": "Connexions persistantes",
+    "definition": "Liaison réseau maintenue active de manière continue entre un logiciel client et un serveur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.nationhive.com/sites/www.nationhive.com/files/styles/article_list/public/2021-07/comment-se-faire-rembourser-un-jeu-steam.jpg?itok=ESLki9uv",
+   "credit": "Photo : nationhive.com",
+   "lien": "https://www.nationhive.com/fr/categories/steam",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le logiciel client et les serveurs de Valve utilisent l'algorithme d'échange de clés ML-KEM pour négocier un secret partagé chiffré, garantissant la confidentialité des échanges persistants.",
+   "applications": "Sécurisation des communications en ligne des joueurs contre le futur déchiffrement par des ordinateurs quantiques."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Steam (logiciel)",
+  "lieu": {
+   "nom": "Bellevue, États-Unis",
+   "lat": 47.61,
+   "lon": -122.2
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T13:23:33.750Z",
+  "dateOriginale": "2026-12-17T13:09:17.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/valve/3369115_steam-se-met-a-son-tour-a-la-protection-post-quantique-mais-ce-nest-que-le-debut",
+    "titre": "Steam se met à son tour à la protection post-quantique, mais ce n’est que le début",
+    "date": "2026-12-17T13:09:17.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/v1/images/1722709/raw",
+    "credit": "Photo : clubic.com",
+    "lien": "https://www.clubic.com/jeu-video/steam-machine/actualite-860221-valve-leve-voile-interface-steam.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.cloudflare.steamstatic.com/steamdeck/images/ver2/software_library_french.jpg",
+    "credit": "Photo : steamdeck.com",
+    "lien": "https://www.steamdeck.com/fr/software",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.shopify.com/s/files/1/0090/2125/9831/files/Install_Steam-3.png?v=1706082963",
+    "credit": "Photo : softwarekeep.com",
+    "lien": "https://softwarekeep.com/blogs/how-to/download-and-instal-steam",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/eRscWPzeoKxdF7BjtBWcQh.jpg",
+    "credit": "Photo : techradar.com",
+    "lien": "https://www.techradar.com/how-to/opt-into-the-steam-client-beta",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "632098b701",
+  "titre": "Fin de la 2G en France : des milliers d'ascenseurs en panne",
+  "titreOriginal": "Votre ascenseur est en panne ? C’est normal (et c’est la faute de la 2G)",
+  "chapo": "La coupure définitive des réseaux 2G en France métropolitaine par les opérateurs entraîne des difficultés pour les téléalarmes d'ascenseurs.",
+  "resume": "Les réseaux 2G ont été totalement coupés en France métropolitaine par les opérateurs télécoms pour libérer des fréquences et économiser de l'énergie. Cette extinction laisse des centaines de milliers d'ascenseurs équipés de boîtiers de téléalarme obsolètes sans connexion.",
+  "corps": [
+   "Orange, Free Mobile, SFR et Bouygues Telecom ont achevé la fermeture de leurs réseaux 2G en France métropolitaine, une technologie ouverte en 1992. Les opérateurs justifient cette décision par la nécessité de réallouer ces fréquences à la 4G et à la 5G, ainsi que par le coût énergétique élevé du maintien de ces anciennes infrastructures, qui peut augmenter d'environ 40 % la consommation d'un site.",
+   "Cependant, cette transition pose un problème pour les équipements connectés encore dépendants de cette norme. Selon l'Arcep, environ 620 000 équipements industriels ou connectés, incluant des alarmes, des interphones et des ascenseurs, utilisaient encore la 2G. La Fédération des ascenseurs estime ainsi qu'environ 230 000 appareils sur un parc total de 650 000 reposaient sur cette technologie pour leur bouton d'urgence.",
+   "Une téléalarme devenue muette ne respecte plus la réglementation en vigueur, ce qui peut pousser l'ascensoriste à immobiliser l'appareil par mesure de sécurité. La mise en conformité incombe aux propriétaires et syndicats de copropriétaires, prévenus par lettre recommandée de l'obsolescence de leur système d'alerte."
+  ],
+  "lexique": [
+   {
+    "terme": "2G",
+    "definition": "Deuxième génération de téléphonie mobile, technologie de réseau cellulaire numérique."
+   },
+   {
+    "terme": "Arcep",
+    "definition": "Autorité de régulation des communications électroniques, des postes et de la distribution de la presse."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les téléalarmes d'ascenseurs utilisent une carte SIM intégrée pour relier la cabine à un centre d'assistance en cas de panne, en passant généralement par les réseaux mobiles.",
+   "applications": "Sécurité des transports verticaux et des bâtiments, téléassistance et systèmes d'alarme connectés."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "2G",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T13:23:33.750Z",
+  "dateOriginale": "2026-12-17T13:00:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/17/votre-ascenseur-est-en-panne-depuis-hier-cest-normal-et-cest-la-faute-de-la-2g/",
+    "titre": "Votre ascenseur est en panne ? C’est normal (et c’est la faute de la 2G)",
+    "date": "2026-12-17T13:00:28.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "afb22dde14",
   "titre": "Smartphones : 50 millions de puces recyclées attendues en 2027",
   "titreOriginal": "Pénurie de mémoire : 50 millions de smartphones pourraient intégrer des puces recyclées en 2027",
@@ -80426,424 +80953,6 @@
     "ia": false
    }
   ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "221c0f1c7a",
-  "titre": "Stellantis collabore avec des partenaires chinois pour Maserati",
-  "titreOriginal": "Stellantis se tourne vers Huawei et les constructeurs chinois pour réduire de moitié ses investissements chez son proche allié européen",
-  "chapo": null,
-  "resume": "Le groupe automobile Stellantis s'associe à plusieurs entreprises chinoises, dont Huawei, pour concevoir les futurs véhicules de la marque Maserati. Ce partenariat technologique vise à accélérer le développement des systèmes embarqués et des motorisations électriques.",
-  "corps": [
-   "Pour moderniser sa gamme de luxe, Maserati s'appuiera sur l'expertise de JAC pour la conception de véhicules électriques, tandis que Yinwang fournira des solutions pour les systèmes d'aide à la conduite et les habitacles connectés. L'alliance HIMA, portée par Huawei, interviendra sur les logiciels et la distribution.",
-   "Cette stratégie permet à Stellantis de réduire ses investissements directs en intégrant des technologies déjà éprouvées par ses partenaires. Le groupe cherche ainsi à optimiser ses coûts de R&D tout en bénéficiant de l'écosystème technologique chinois pour ses modèles haut de gamme."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/news/26/269502/69576e67-stellantis-se-tourne-vers-huawei-et-les-constructeurs-chinois-pour-reduire-de-moitie-ses-investissements-chez-son-proche-allie-europeen__1200_678__0-650-6835-4238.webp",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/voiture/stellantis-se-tourne-vers-huawei-et-les-constructeurs-chinois-pour-reduire-de-moitie-ses-investissements-chez-son-proche-allie-europeen-n269502.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Stellantis",
-  "lieu": {
-   "nom": "Amsterdam, Pays-Bas",
-   "lat": 52.368,
-   "lon": 4.904
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "en développement",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-10T19:45:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/voiture/stellantis-se-tourne-vers-huawei-et-les-constructeurs-chinois-pour-reduire-de-moitie-ses-investissements-chez-son-proche-allie-europeen-n269502.html",
-    "titre": "Stellantis se tourne vers Huawei et les constructeurs chinois pour réduire de moitié ses investissements chez son proche allié européen",
-    "date": "2026-12-10T19:45:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269502/69576e67-stellantis-se-tourne-vers-huawei-et-les-constructeurs-chinois-pour-reduire-de-moitie-ses-investissements-chez-son-proche-allie-europeen__1200_678__0-458-6835-4312.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/voiture/stellantis-se-tourne-vers-huawei-et-les-constructeurs-chinois-pour-reduire-de-moitie-ses-investissements-chez-son-proche-allie-europeen-n269502.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269502/69576e67-stellantis-se-tourne-vers-huawei-et-les-constructeurs-chinois-pour-reduire-de-moitie-ses-investissements-chez-son-proche-allie-europeen__1200_1200__726-0-5289-4563.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/voiture/stellantis-se-tourne-vers-huawei-et-les-constructeurs-chinois-pour-reduire-de-moitie-ses-investissements-chez-son-proche-allie-europeen-n269502.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269502/69576e67-stellantis-se-tourne-vers-huawei-et-les-constructeurs-chinois-pour-reduire-de-moitie-ses-investissements-chez-son-proche-allie-europeen__1200_900__0-458-6835-4312.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/voiture/stellantis-se-tourne-vers-huawei-et-les-constructeurs-chinois-pour-reduire-de-moitie-ses-investissements-chez-son-proche-allie-europeen-n269502.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "7bb69d0c47",
-  "titre": "La DGA teste un drone militaire alimenté par une pile thermique",
-  "titreOriginal": "L'armée française fait voler un drone sans batterie lithium, grâce à une pile thermique venue des missiles",
-  "chapo": null,
-  "resume": "La Direction générale de l'armement a fait voler un drone démonstrateur équipé d'une pile thermique plutôt que d'une batterie lithium-ion. Cette technologie, issue du secteur des missiles, offre une alternative robuste pour les drones de combat en conditions extrêmes.",
-  "corps": [
-   "Baptisé POWER, cet engin a été conçu en trois mois par les équipes de la DGA à Bourges, en collaboration avec le fabricant ASB Aerospatiale Batteries. L'utilisation d'une pile thermique permet d'assurer le fonctionnement de l'appareil par grand froid, là où les batteries classiques perdent en efficacité.",
-   "Cette innovation est particulièrement destinée aux drones intercepteurs, nécessitant une grande réactivité et une fiabilité accrue dans des environnements exigeants."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486470/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-643921-l-armee-francaise-fait-voler-un-drone-sans-batterie-lithium-grace-a-une-pile-thermique-venue-des-missiles.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Direction générale de l'armement",
-  "lieu": {
-   "nom": "Bourges, France",
-   "lat": 47.081,
-   "lon": 2.399
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "Prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T07:02:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-643921-l-armee-francaise-fait-voler-un-drone-sans-batterie-lithium-grace-a-une-pile-thermique-venue-des-missiles.html",
-    "titre": "L'armée française fait voler un drone sans batterie lithium, grâce à une pile thermique venue des missiles",
-    "date": "2026-12-11T07:02:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.7O1UOC13dijuJmK3m6NvKg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Clubic via MSN",
-    "lien": "https://www.msn.com/fr-fr/actualite/other/larm%C3%A9e-fran%C3%A7aise-fait-voler-un-drone-sans-batterie-lithium-gr%C3%A2ce-%C3%A0-une-pile-thermique-venue-des-missiles/ar-AA2jksxf",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/641c8b482486470/1920x1080/smart/un-drone-alimente-par-une-pile-thermique.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643921-l-armee-francaise-fait-voler-un-drone-sans-batterie-lithium-grace-a-une-pile-thermique-venue-des-missiles.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2485954/raw.webp?fit=smartCrop&width=720&height=300&hash=c5147fc0832ebcc099d4119f0c7e2f3175a6a286",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643921-l-armee-francaise-fait-voler-un-drone-sans-batterie-lithium-grace-a-une-pile-thermique-venue-des-missiles.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "fd60f2e2e0",
-  "titre": "L'Italie développera un module d'habitation pour la base lunaire de la NASA",
-  "titreOriginal": "L’Italie va loger les astronautes de la NASA sur la Lune",
-  "chapo": null,
-  "resume": "La NASA a sélectionné l'Agence spatiale italienne pour concevoir le « Multi-Purpose Habitation », un module destiné à loger les astronautes sur la Lune. Ce futur habitat permettra aux équipages de séjourner jusqu'à un mois près du pôle Sud lunaire.",
-  "corps": [
-   "Ce partenariat stratégique marque une étape clé dans le projet de base lunaire de l'agence américaine. Le module italien sera intégré aux autres infrastructures de la mission avant d'être acheminé sur la surface lunaire par la NASA.",
-   "L'habitat est conçu pour offrir les fonctions essentielles de vie, notamment le couchage, l'hygiène et la préparation des repas, dans un environnement spatial complexe."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.lexpress.fr/resizer/v2/Q5CLGVI3X5D2LN66WRJGCLP4BI.JPG?auth=f030616f4434c97ee175a5ab685ca4da728cb116a84023e8ac5a62ec23cf419f&width=1200&height=630&quality=85&smart=true",
-   "credit": "Photo : L'Express",
-   "lien": "https://www.lexpress.fr/monde/installer-des-humains-sur-la-lune-litalie-au-coeur-du-projet-titanesque-de-la-nasa-BA5CHX7FSFAWRLPR3DKGNGEGGU/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Programme Artemis",
-  "lieu": {
-   "nom": "Washington, États-Unis",
-   "lat": 38.883,
-   "lon": -77.016
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "En développement",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T07:32:58.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/11/litalie-va-loger-les-astronautes-de-la-nasa-sur-la-lune/",
-    "titre": "L’Italie va loger les astronautes de la NASA sur la Lune",
-    "date": "2026-12-11T07:32:58.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://io-fsly-bfmtv.cdn.nextradiotv.com/E_TAcuZQ3w2NwaWVOMs6KrH5BaU=/7x72:2039x1215/2032x0/images/Espace-Lune-2283081.jpg",
-    "credit": "Photo : BFMTV",
-    "lien": "https://www.bfmtv.com/tech/innovation/l-italie-va-construire-la-premiere-maison-sur-la-lune-un-projet-pour-la-nasa-a-plusieurs-milliards-de-dollars-pour-installer-durablement-des-astronautes-sur-notre-satellite-naturel_AV-202612120103.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.LN8cGVsAlwXulApODeGF3g&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Univers Simu",
-    "lien": "https://www.univers-simu.com/geekzone/nasa-italie-base-lunaire-module-mph-236032/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.Ihrj9ynUftV7cvHdy3i1vQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Yahoo Actualités",
-    "lien": "https://fr.news.yahoo.com/l-italie-conclut-accord-nasa-120000901.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "51db57a2e0",
-  "titre": "General Motors explore la récupération de chaleur des freins pour les VE",
-  "titreOriginal": "Respirer la chaleur des freins pour gagner en autonomie : l’idée folle de General Motors",
-  "chapo": null,
-  "resume": "Pour optimiser l'autonomie des voitures électriques en hiver, General Motors étudie une solution visant à récupérer la chaleur générée par le freinage pour chauffer l'habitacle. Cette approche permettrait de réduire la sollicitation des batteries par les systèmes de chauffage énergivores.",
-  "corps": [
-   "Le chauffage de l'habitacle est l'un des principaux facteurs de baisse d'autonomie des véhicules électriques par temps froid. En exploitant l'énergie thermique dissipée par les freins, le constructeur cherche à améliorer l'efficacité énergétique globale du véhicule.",
-   "Cette technologie, encore au stade de concept, doit toutefois répondre à des contraintes techniques et sanitaires strictes pour assurer la sécurité et la qualité de l'air à bord."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.motor1.com/images/mgl/0e7xOj/s1/general-motors-ultium-based-bevs.jpg",
-   "credit": "Photo : vibe.vancouverstorytelling.org",
-   "lien": "https://vibe.vancouverstorytelling.org/where-is-gm-based-where-is-gm-located/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "General Motors",
-  "lieu": {
-   "nom": "Détroit, États-Unis",
-   "lat": 42.331,
-   "lon": -83.046
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "Recherche",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T08:00:32.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/respirer-chaleur-freins-gagner-autonomie-idee-folle-general-motors.html",
-    "titre": "Respirer la chaleur des freins pour gagner en autonomie : l’idée folle de General Motors",
-    "date": "2026-12-11T08:00:32.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://image.cnbcfm.com/api/v1/image/105118094-GettyImages-926034838.jpg?v=1532563659",
-    "credit": "Photo : cnbc.com",
-    "lien": "https://www.cnbc.com/2019/01/23/pickups-ready-to-plug-in.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.motor1.com/images/mgl/lE6OrN/s1/general-motors-ev-lineup.jpg",
-    "credit": "Photo : insideevs.com",
-    "lien": "https://insideevs.com/news/693021/gm-ev-sales-potential-30000-q4/",
-    "ia": false
-   },
-   {
-    "url": "https://www.h2-view.com/wp-content/files/General-Motors.jpg",
-    "credit": "Photo : exoozwigq.blob.core.windows.net",
-    "lien": "https://exoozwigq.blob.core.windows.net/general-motors-cost-structure.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "1800f8d810",
-  "titre": "Huawei dissimule son routeur Wi-Fi dans un faux livre",
-  "titreOriginal": "Ce livre Huawei n’a ni pages ni histoire, il pourrait pourtant devenir l’objet le plus utile de votre salon",
-  "chapo": null,
-  "resume": "Huawei innove en intégrant son routeur Wi-Fi Mesh X2 Pro dans un boîtier aux allures de livre relié. Ce design discret permet de mieux intégrer les équipements réseau dans la décoration intérieure.",
-  "corps": [
-   "Pour résoudre le problème des routeurs Wi-Fi souvent encombrants et inesthétiques, Huawei propose une solution de design originale : un boîtier en forme de livre. L'appareil, qui se fond parmi les ouvrages d'une bibliothèque, permet de dissimuler la technologie tout en conservant une couverture aimantée pour l'accès.",
-   "Cette initiative s'inscrit dans une tendance du constructeur à soigner l'aspect visuel de ses produits électroniques, après le lancement récent de ses écouteurs FreeClip 2. Le dispositif vise à améliorer la portée du signal domestique sans sacrifier l'esthétique du salon."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pics.computerbase.de/1/2/6/4/2/6-03bd4d4434e37b2f/15-1080.80a7855d.jpg",
-   "credit": "Photo : computerbase.de",
-   "lien": "https://www.computerbase.de/news/internet/huawei-wifi-mesh-x2-pro-neuer-wi-fi-7-router-tarnt-sich-als-buch-im-regal.100652/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Huawei",
-  "lieu": {
-   "nom": "Shenzhen, Chine",
-   "lat": 22.543,
-   "lon": 114.058
-  },
-  "produitsCites": [
-   {
-    "nom": "WiFi Mesh X2 Pro"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T09:04:13.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/ce-livre-huawei-na-ni-pages-ni-histoire-il-pourrait-pourtant-devenir-lobjet-le-plus-utile-de-votre-salon.html",
-    "titre": "Ce livre Huawei n’a ni pages ni histoire, il pourrait pourtant devenir l’objet le plus utile de votre salon",
-    "date": "2026-12-11T09:04:13.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://img.netzwelt.de/dw1018_dh573_sw1920_sh1080_sx0_sy0_sr16x9_nu0/picture/original/2026/12/huawei-wifi-mesh-x2-pro-router-steckplaetze-481340.png",
-    "credit": "Photo : netzwelt.de",
-    "lien": "https://www.netzwelt.de/news/262000-angriff-fritzbox-router-wi-fi-7-3570-mbits-sieht-buch.html",
-    "ia": false
-   },
-   {
-    "url": "https://storage.yandexcloud.net/mobiltelefon/december26/10/anons_huawei_wi_fi_mesh_x2_pro__stilnyj_router_s_ii_v_oblike_knigi_picture5_1_resize.jpg",
-    "credit": "Photo : mt.today",
-    "lien": "https://mt.today/anons_huawei_wi_fi_mesh_x2_pro__stilnyj_router_s_ii_v_oblike_knigi!vb0upt",
-    "ia": false
-   },
-   {
-    "url": "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/routers/x2-pro/images/display/huawei-router-x2-pro-2-packs.jpg",
-    "credit": "Photo : consumer.huawei.com",
-    "lien": "https://consumer.huawei.com/en/routers/x2-pro/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "4b9b765fc7",
-  "titre": "Amazon prépare de nouveaux appareils dopés à l'IA avec Alexa",
-  "titreOriginal": "Lunettes, enceintes, pendentif… Amazon veut mettre Alexa dans tous les recoins de votre vie",
-  "chapo": null,
-  "resume": "Amazon prévoit de lancer une nouvelle gamme de gadgets électroniques intégrant les capacités de raisonnement d'Alexa. L'objectif est de concurrencer les assistants IA portables et les futurs appareils connectés du marché.",
-  "corps": [
-   "Panos Panay, responsable de l'électronique grand public chez Amazon, a confirmé le développement de plusieurs nouveaux produits embarquant l'assistant Alexa. Ces futurs appareils visent à intégrer des capacités d'agent intelligent directement dans la poche des utilisateurs.",
-   "Cette stratégie répond à la concurrence croissante d'OpenAI et de Meta dans le domaine de l'IA embarquée. Bien que la forme précise de ces gadgets reste à définir, Amazon cherche à renforcer la présence de son assistant vocal au-delà des enceintes connectées traditionnelles."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.Tt8hAmJ_O6gWBzxsE3qxvA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/lunettes-enceintes-pendentif-amazon-veut-mettre-alexa-dans-tous-les-recoins-de-votre-vie/ar-AA2jlnm0",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Amazon Alexa",
-  "lieu": {
-   "nom": "Seattle, États-Unis",
-   "lat": 47.606,
-   "lon": -122.332
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T09:47:30.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/amazon/3361123_lunettes-enceintes-pendentif-amazon-veut-mettre-alexa-dans-tous-les-recoins-de-votre-vie",
-    "titre": "Lunettes, enceintes, pendentif… Amazon veut mettre Alexa dans tous les recoins de votre vie",
-    "date": "2026-12-11T09:47:30.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
   "photosOK": 2,
   "themeOK": true
  }
