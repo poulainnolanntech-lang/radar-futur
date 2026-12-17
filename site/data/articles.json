@@ -1,5 +1,148 @@
 [
  {
+  "id": "bff3a22813",
+  "titre": "Hackintosh : macOS 27 tourne désormais sur des PC équipés de puces Snapdragon",
+  "titreOriginal": "Hackintosh, la résurrection : comment macOS 27 a fini par faire son retour sur des PC",
+  "chapo": "Grâce à l'architecture Arm commune aux puces Apple Silicon et aux processeurs Qualcomm, des développeurs ont réussi à faire fonctionner macOS 27 sur des PC portables Windows.",
+  "resume": "Le projet Snapdragon-Hackintosh permet d'installer macOS 27 nativement sur des PC équipés de puces Snapdragon X Elite. Cette prouesse technique tire parti de la compatibilité d'architecture entre les processeurs Qualcomm et les puces Apple Silicon.",
+  "corps": [
+   "La fin de l'ère des Hackintosh Intel, actée par le passage exclusif de macOS 27 aux puces Apple Silicon, n'aura été que de courte durée. Depuis décembre 2026, des développeurs indépendants ont réussi à porter le système d'exploitation d'Apple sur des ordinateurs portables équipés de processeurs Qualcomm Snapdragon X Elite, comme le Lenovo Yoga Slim 7x. Contrairement aux méthodes précédentes utilisant des machines virtuelles, macOS démarre ici nativement depuis le SSD interne, exploitant directement les 12 cœurs de la puce.",
+   "Les résultats sont surprenants : le Wi-Fi, le Bluetooth, l'audio et même le décodage matériel vidéo (H.264, HEVC, AV1) sont opérationnels. Des tests de performance sous Geekbench 7 indiquent des scores légèrement supérieurs sous macOS par rapport à Windows 11 sur la même machine, avec un gain de 7 % en multicœur. Si l'affichage externe reste un chantier en cours, cette avancée démontre la porosité croissante entre les écosystèmes matériels grâce à l'architecture Arm."
+  ],
+  "lexique": [
+   {
+    "terme": "Hackintosh",
+    "definition": "Ordinateur non fabriqué par Apple sur lequel est installé le système d'exploitation macOS."
+   },
+   {
+    "terme": "Architecture Arm",
+    "definition": "Type d'architecture de processeur privilégiant l'efficacité énergétique, utilisée aussi bien dans les smartphones que dans les ordinateurs modernes comme les Mac Apple Silicon ou les PC Snapdragon."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Hackintosh-780x495.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Hasanhuseyinalbayrak — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Hackintosh-780x495.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le projet exploite la similitude d'architecture entre les puces Apple Silicon (conception maison d'Apple) et les processeurs Qualcomm Snapdragon X (architecture Arm). En adaptant le noyau et les pilotes de macOS 27 pour qu'ils reconnaissent le matériel Qualcomm, les développeurs permettent au système de démarrer nativement sur le PC sans couche d'émulation logicielle.",
+   "applications": "Permettre l'utilisation de macOS sur du matériel non-Apple (PC portables sous Windows), offrant une alternative aux utilisateurs souhaitant accéder à l'environnement logiciel d'Apple sur des machines à l'architecture différente."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Hackintosh",
+  "lieu": {
+   "nom": "Lenovo, Hong Kong",
+   "lat": 22.285,
+   "lon": 114.158
+  },
+  "produitsCites": [
+   {
+    "nom": "Lenovo Yoga Slim 7x"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T19:34:44.284Z",
+  "dateOriginale": "2026-12-17T19:26:47.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/os/macos/3369955_hackintosh-la-resurrection-comment-macos-27-a-fini-par-faire-son-retour-sur-des-pc",
+    "titre": "Hackintosh, la résurrection : comment macOS 27 a fini par faire son retour sur des PC",
+    "date": "2026-12-17T19:26:47.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "fd8226a9b0",
+  "titre": "Samsung : un bug de mise à jour bloque l'installation d'applications",
+  "titreOriginal": "Des smartphones Samsung redémarrent quand on tente d’installer une application du Play Store",
+  "chapo": "Une récente mise à jour de sécurité déployée par Samsung provoque des redémarrages intempestifs sur certains smartphones lors de l'installation d'applications via le Google Play Store.",
+  "resume": "Des utilisateurs de smartphones Samsung rencontrent des plantages système lors de l'installation d'applications depuis le Play Store après la mise à jour de novembre. Ce dysfonctionnement logiciel semble épargner les modèles récents mais affecte plusieurs appareils de milieu de gamme.",
+  "corps": [
+   "Le déploiement de la mise à jour de sécurité de novembre par Samsung a engendré un bug logiciel inattendu sur plusieurs modèles de la marque. Selon de nombreux témoignages d'utilisateurs, le processus d'installation d'applications via le Google Play Store provoque un plantage immédiat du système, suivi d'un redémarrage automatique du smartphone. Le problème survient aussi bien lors de l'installation de nouveaux logiciels que lors de la mise à jour d'applications déjà présentes sur l'appareil.",
+   "L'analyse du phénomène révèle que le bug est spécifique au magasin d'applications de Google. Les installations effectuées via le Galaxy Store de Samsung ou par le chargement direct de fichiers APK restent fonctionnelles. Si les modèles les plus récents et haut de gamme semblent pour l'instant épargnés, des appareils comme le Galaxy A73 5G ou le Galaxy S21 FE sont directement impactés. Samsung n'a pas encore communiqué sur la date de déploiement d'un correctif logiciel."
+  ],
+  "lexique": [
+   {
+    "terme": "APK (Android Package Kit)",
+    "definition": "Format de fichier utilisé par le système d'exploitation Android pour distribuer et installer des applications mobiles."
+   },
+   {
+    "terme": "Mise à jour de sécurité",
+    "definition": "Correctif logiciel publié régulièrement par les constructeurs pour combler des vulnérabilités identifiées dans le système d'exploitation."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Samsung_Galaxy_A73_5G_%2809-11-2022%29.jpg/1280px-Samsung_Galaxy_A73_5G_%2809-11-2022%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "PaulGorduiz106 — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A73_5G_(09-11-2022).jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le bug semble être lié à une incompatibilité logicielle entre la mise à jour de sécurité de novembre et le processus d'installation du Google Play Store, entraînant une erreur critique au moment de l'écriture des données d'application sur la partition système.",
+   "applications": "Non précisé"
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Samsung Galaxy",
+  "lieu": {
+   "nom": "Suwon, Corée du Sud",
+   "lat": 37.264,
+   "lon": 127.029
+  },
+  "produitsCites": [
+   {
+    "nom": "Galaxy A73 5G"
+   },
+   {
+    "nom": "Galaxy S21 FE"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T19:34:44.284Z",
+  "dateOriginale": "2026-12-17T19:26:39.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/des-smartphones-samsung-redemarrent-quand-on-tente-dinstaller-une-application-du-play-store.html",
+    "titre": "Des smartphones Samsung redémarrent quand on tente d’installer une application du Play Store",
+    "date": "2026-12-17T19:26:39.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "02679d981b",
   "titre": "Châteauroux déploie des minibus autonomes en trafic urbain réel",
   "titreOriginal": "Châteauroux : Ces minibus autonomes transportent des passagers sans chauffeur sur les routes de la ville",
@@ -1577,7 +1720,7 @@
   "nbSources": 1,
   "date": "2026-12-17T17:15:53.040Z",
   "dateOriginale": "2026-12-17T17:00:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-17T19:34:44.284Z",
   "sources": [
    {
     "nom": "TechCrunch - AI",
@@ -82338,144 +82481,6 @@
     "url": "https://www.bing.com/th?id=ONUT.ierFLzfRMQdYA1LqM9WB3g&w=1200&h=675&c=7&rs=1&pid=News",
     "credit": "Photo : Crypto Briefing",
     "lien": "https://cryptobriefing.com/new-york-times-sues-spacex-grok-ai/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "30c4b15251",
-  "titre": "Alatyr teste son robot assembleur BYLD pour data centers orbitaux",
-  "titreOriginal": "Data centers orbitaux : Alatyr teste son robot assembleur BYLD",
-  "chapo": null,
-  "resume": "L'entreprise française Alatyr a franchi une étape clé dans le développement de ses data centers spatiaux en testant avec succès son robot autonome BYLD. Ce système est conçu pour assembler des infrastructures informatiques directement en orbite afin de contourner les contraintes de volume des lanceurs.",
-  "corps": [
-   "Les essais, menés dans le laboratoire de l'entreprise à Saint-Germain-en-Laye, ont permis de valider la capacité du robot à se déplacer sur une structure et à manipuler des modules de serveurs. Cette technologie modulaire permet d'envoyer des composants compacts dans l'espace, qui sont ensuite assemblés par le robot une fois en orbite.",
-   "Cette approche innovante vise à optimiser le transport spatial en réduisant le besoin d'envoyer des structures déjà entièrement construites. Alatyr ambitionne ainsi de déployer des capacités de calcul déportées, une solution technologique pour répondre aux besoins croissants en traitement de données en orbite."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/alatyr_equipe_maquette_tuile_solaire_data_center_orbital_315f450139.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/data-centers-orbitaux-alatyr-teste-son-robot-assembleur-byld",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Data center",
-  "lieu": {
-   "nom": "Saint-Germain-en-Laye, France",
-   "lat": 48.896,
-   "lon": 2.094
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "robotique",
-  "verifieWeb": false,
-  "score": 30,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-08T15:02:28.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/data-centers-orbitaux-alatyr-teste-son-robot-assembleur-byld",
-    "titre": "Data centers orbitaux : Alatyr teste son robot assembleur BYLD",
-    "date": "2026-12-08T15:02:28.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/dns_1111_belgique_cloudflare_3a92408e28.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/data-centers-orbitaux-alatyr-teste-son-robot-assembleur-byld",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/pexels_uday_veeru_2148554804_38691715_bd2f1570ff.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/data-centers-orbitaux-alatyr-teste-son-robot-assembleur-byld",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "2acd599a67",
-  "titre": "HashiCorp victime d'une intrusion sur ses processus de déploiement",
-  "titreOriginal": "Hashicorp atteint en plein CI/CD : gare aux releases vérolées",
-  "chapo": null,
-  "resume": "L'éditeur HashiCorp a subi une intrusion dans ses environnements d'intégration continue (CI/CD), compromettant potentiellement ses processus de signature et de distribution. L'entreprise recommande aux utilisateurs de verrouiller leurs dépendances pour éviter l'installation de versions altérées.",
-  "corps": [
-   "L'attaque, survenue le 5 décembre, a permis aux assaillants d'accéder à des identifiants sensibles utilisés pour la compilation et la signature des logiciels. Les dépôts de Vault, Packer, ainsi que plusieurs fournisseurs Terraform (AWS, Google, Azure) ont été ciblés, exposant des jetons d'authentification et des clés de publication.",
-   "Des experts en cybersécurité alertent sur le risque d'injection de code malveillant dans les mises à jour logicielles. HashiCorp conseille vivement de figer les versions des dépendances utilisées dans les pipelines CI/CD et de désactiver les mises à jour automatiques par mesure de précaution."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.nitroindex.com/opengraph/www.neoteo.com/og.png?url=https:%2F%2Fwww.neoteo.com%2Ffr%2Fattaque-ci-de-hashicorp-ce-que-montre-le-controle-des-depots-publics-du-8-decembre",
-   "credit": "Photo : neoteo.com",
-   "lien": "https://www.neoteo.com/fr/attaque-ci-de-hashicorp-ce-que-montre-le-controle-des-depots-publics-du-8-decembre",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "HashiCorp",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 30,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-08T17:21:08.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/cybersecurite-1371/hashicorp-compromission-230968",
-    "titre": "Hashicorp atteint en plein CI/CD : gare aux releases vérolées",
-    "date": "2026-12-08T17:21:08.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://media.licdn.com/dms/image/v2/D4D12AQE_4KLmA8l-yw/article-cover_image-shrink_720_1280/B4DaJAkAPJHcAQ-/0/1796379518254?e=2147483647&v=beta&t=m_bfzAq8HoNtYKZYLXD-cT_nvRutuew5rX3p4SCXlic",
-    "credit": "Photo : fr.linkedin.com",
-    "lien": "https://fr.linkedin.com/pulse/how-hashicorp-consul-builds-itself-autonomous-coding-agents-sharma-3e1lf?tl=fr",
-    "ia": false
-   },
-   {
-    "url": "https://news.lavx.hu/_next/image?url=https:%2F%2Fnews.lavx.hu%2Fapi%2Fmedia%2Ffile%2Fhashicorp-confirms-hcp-terraform-breach-hit-customers-service-still-offline_gen_1797093654963-1200x630.jpg&w=3840&q=75",
-    "credit": "Photo : news.lavx.hu",
-    "lien": "https://news.lavx.hu/fr/article/hashicorp-confirme-que-la-faille-de-securite-d-hcp-terraform-a-touche-des-clients-le-service-est-toujours-hors-ligne",
-    "ia": false
-   },
-   {
-    "url": "https://ares.shiftdelete.net/static/img/content/26-12/08/hashicorp-developer-laptop-kapak-en-0812.jpg",
-    "credit": "Photo : shiftdelete.net",
-    "lien": "https://shiftdelete.net/en/hashicorp-ci-breach-release-signing-keys-terraform-vault",
     "ia": false
    }
   ],
