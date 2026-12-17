@@ -1,5 +1,530 @@
 [
  {
+  "id": "51b27a7ee8",
+  "titre": "Vos pneus pourraient trahir vos déplacements sans GPS",
+  "titreOriginal": "Sans GPS ni caméra, il serait possible de suivre vos déplacements grâce aux capteurs de pression de vos pneus",
+  "chapo": "Des chercheurs ont découvert que les capteurs de pression des pneus, présents dans la majorité des voitures modernes, peuvent être détournés pour surveiller les trajets des automobilistes.",
+  "resume": "L'étude montre que les signaux radio des systèmes TPMS contiennent un identifiant unique non chiffré. Un réseau de récepteurs peu coûteux permettrait ainsi de tracer les habitudes de conduite à l'insu des propriétaires.",
+  "corps": [
+   "Le système de surveillance de la pression des pneus (TPMS), obligatoire dans de nombreux pays depuis la fin des années 2000, a pour mission d'améliorer la sécurité en alertant le conducteur en cas de sous-gonflage. Cependant, l'IMDEA Networks Institute a révélé une faille de sécurité majeure : les versions dites « directes » (dTPMS) envoient des données de pression et de température accompagnées d'un identifiant unique. Ce code, transmis sans aucun chiffrement, agit comme une signature numérique fixe pour chaque véhicule sur de longues périodes.",
+   "Pour prouver cette vulnérabilité, les chercheurs ont déployé cinq stations de capture simples, composées d'un Raspberry Pi et d'un dongle radio RTL-SDR, pour un coût d'environ 100 euros l'unité. En dix semaines, ils ont intercepté plus de six millions de messages provenant de plus de 20 000 voitures. Ce dispositif permet de reconstituer les routines quotidiennes d'un conducteur, comme ses horaires d'arrivée au travail, sans avoir recours à un GPS ou à des caméras."
+  ],
+  "lexique": [
+   {
+    "terme": "TPMS",
+    "definition": "Tire Pressure Monitoring System, système électronique surveillant la pression des pneumatiques."
+   },
+   {
+    "terme": "Chiffrement",
+    "definition": "Procédé de cryptage des données pour les rendre illisibles pour quiconque ne possède pas la clé de déchiffrement."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Chevy_Cruze_TPMS_display.jpg/1280px-Chevy_Cruze_TPMS_display.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "WillisMoon — CC BY 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Chevy_Cruze_TPMS_display.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les capteurs dTPMS installés dans les roues émettent régulièrement des messages radio vers l'ordinateur de bord. Comme l'identifiant du capteur est unique et transmis en clair, un récepteur radio externe peut capter ce signal et identifier le passage d'un véhicule spécifique.",
+   "applications": "Surveillance discrète des déplacements, traçage des habitudes de conduite et identification de véhicules à distance."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Tire Pressure Monitoring System",
+  "lieu": {
+   "nom": "Madrid, Espagne",
+   "lat": 40.417,
+   "lon": -3.704
+  },
+  "modeleIA": "gemma-4-31b-it",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-17T07:57:00.134Z",
+  "dateOriginale": "2026-12-17T07:45:10.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/sans-gps-ni-camera-il-serait-possible-de-suivre-vos-deplacements-grace-aux-capteurs-pressions-de-pneus-1431171.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Sans GPS ni caméra, il serait possible de suivre vos déplacements grâce aux capteurs de pression de vos pneus",
+    "date": "2026-12-17T07:45:10.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.360iresearch.com/library/intelligence/bluetooth-tire-pressure-monitoring-system/cover.png",
+    "credit": "Photo : 360iresearch.com",
+    "lien": "https://www.360iresearch.com/library/intelligence/bluetooth-tire-pressure-monitoring-system",
+    "ia": false
+   },
+   {
+    "url": "https://i5.walmartimages.com/seo/Monitoring-Tire-Pressure-Monitoring-System-Wireless-Solar-Tire-Pressure-Monitor-System-LCD-Display-6-Alarm-Modes-4-Internal-Sensors-Real-time-Display_bf2dbe43-a390-402b-806e-f5c428dd2f89.6558849653af3c8c8948b98df84fc889.jpeg",
+    "credit": "Photo : walmart.com",
+    "lien": "https://www.walmart.com/ip/Monitoring-Tire-Pressure-Monitoring-System-Wireless-Solar-Tire-Pressure-Monitor-System-LCD-Display-6-Alarm-Modes-4-Internal-Sensors-Real-time-Display/15848265346",
+    "ia": false
+   },
+   {
+    "url": "https://m.media-amazon.com/images/I/61ssJK+H5EL._AC_.jpg",
+    "credit": "Photo : amazon.com.au",
+    "lien": "https://www.amazon.com.au/Pressure-Monitoring-External-sensors-Real-time/dp/B0DXV5V13T",
+    "ia": false
+   },
+   {
+    "url": "https://images-na.ssl-images-amazon.com/images/I/61rhZvpMlSL._SL1280_.jpg",
+    "credit": "Photo : thedrive.com",
+    "lien": "https://www.thedrive.com/reviews/29553/best-tire-pressure-monitoring-systems",
+    "ia": false
+   },
+   {
+    "url": "https://m.media-amazon.com/images/I/71iCJ+AJvbL._AC_SL1500_.jpg",
+    "credit": "Photo : amazon.ca",
+    "lien": "https://www.amazon.ca/Masoll-Pressure-Monitoring-Wireless-Monitor/dp/B0CRB4TGX5",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "456a3ae987",
+  "titre": "L'IA générative s'impose massivement dans le quotidien des Français",
+  "titreOriginal": "La France a basculé dans l'IA à une vitesse folle : près d'un Français sur deux utilise désormais l'intelligence artificielle",
+  "chapo": "Près de la moitié de la population française a désormais recours aux outils d'intelligence artificielle générative, marquant une accélération fulgurante de l'adoption technologique en un an.",
+  "resume": "L'utilisation de l'IA en France est passée de 34 % début 2025 à 49 % début 2026. Cette adoption est portée principalement par les jeunes et les diplômés du supérieur.",
+  "corps": [
+   "L'adoption des outils d'IA générative, tels que ChatGPT, Gemini, Claude ou DeepSeek, progresse rapidement en France. Selon l'Insee, 49 % des personnes de 15 ans et plus ont utilisé ces technologies au cours des trois derniers mois début 2026, contre 34 % un an plus tôt. Ce phénomène est très marqué chez les 15-29 ans, où plus de 80 % des utilisateurs ont adopté l'outil, tandis que les plus de 75 ans restent marginaux avec seulement 7,1 % d'usage.",
+   "Les motivations d'utilisation sont variées : les besoins personnels dominent (40,3 %), suivis du cadre professionnel (25,6 %) et des études (12 %). Un décalage notable apparaît toutefois entre les salariés et leurs employeurs. Alors que l'usage individuel est massif, seules 18 % des entreprises de 10 salariés ou plus déclaraient utiliser officiellement l'IA en 2025, suggérant que de nombreux employés intègrent ces outils à leur travail à leur propre initiative.",
+   "Le niveau d'études apparaît comme un facteur déterminant, presque autant que l'âge. Les diplômés du supérieur sont nettement plus nombreux à utiliser l'IA (67,6 %) que les personnes sans diplôme (16,4 %). L'accessibilité s'améliore également grâce à l'intégration de ces services dans des applications grand public, comme celle de l'opérateur Orange."
+  ],
+  "lexique": [
+   {
+    "terme": "IA générative",
+    "definition": "Type d'intelligence artificielle capable de créer du contenu nouveau (texte, image, audio) à partir de données d'apprentissage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269741/0661b202-la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle__1200_678__0-53-2576-1405.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "Aide aux études, productivité professionnelle et usages personnels divers."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Intelligence artificielle générative",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemma-4-31b-it",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T07:57:00.134Z",
+  "dateOriginale": "2026-12-17T07:40:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html",
+    "titre": "La France a basculé dans l'IA à une vitesse folle : près d'un Français sur deux utilise désormais l'intelligence artificielle",
+    "date": "2026-12-17T07:40:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269741/0661b202-la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle__1200_678__0-0-2576-1452.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269741/0661b202-la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle__1200_1200__518-0-1989-1471.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269741/0661b202-la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle__1200_900__0-0-2576-1452.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269741/c833e01a-la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269741/3a72cb22-la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "57d9cbc6a1",
+  "titre": "Microsoft Copilot s'ouvre aux modèles Mistral Large 4 et Grok",
+  "titreOriginal": "Microsoft Copilot s'ouvre à Mistral Large 4 et étend l'accès à Grok",
+  "chapo": "Microsoft diversifie son écosystème d'intelligence artificielle en intégrant des modèles tiers, dont le français Mistral Large 4, pour offrir plus de flexibilité aux entreprises.",
+  "resume": "Microsoft intègre Mistral Large 4 dans son espace agentique Copilot Cowork et élargit l'accès aux modèles Grok. Cette stratégie permet aux organisations de choisir le moteur d'IA le plus adapté à leurs besoins spécifiques.",
+  "corps": [
+   "Microsoft évolue vers une approche multi-modèles pour son assistant Copilot. Auparavant très dépendant d'OpenAI, le groupe intègre désormais Mistral Large 4, un modèle multimodal massif comptant environ 1 000 milliards de paramètres. Ce modèle, particulièrement performant en programmation, finance et cybersécurité, est déployé via le programme Frontier pour automatiser des processus complexes comme le traitement de factures ou la clôture trimestrielle.",
+   "En parallèle, les modèles Grok sont désormais accessibles dans les outils classiques de la suite Office, tels que Word, Excel et PowerPoint. Pour les entreprises européennes, l'intégration de Mistral AI représente un atout majeur : le fournisseur français garantit que le traitement des données s'effectue au sein de l'Union européenne et de l'AELE, tout en s'engageant à ne pas conserver les informations traitées."
+  ],
+  "lexique": [
+   {
+    "terme": "Modèle multimodal",
+    "definition": "Système d'intelligence artificielle capable de traiter et de comprendre différents types de données, comme du texte, des images ou du code."
+   },
+   {
+    "terme": "Environnement agentique",
+    "definition": "Interface où l'IA ne se contente pas de répondre, mais agit comme un agent capable d'exécuter une suite d'actions pour accomplir un objectif."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/copilot_cowork_selecteur_modeles_mistral_large_4_jpg_30a3890cd6.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les utilisateurs peuvent soit sélectionner manuellement le modèle d'IA qu'ils souhaitent utiliser, soit laisser l'environnement Copilot Cowork choisir automatiquement le modèle le plus pertinent en fonction de la demande.",
+   "applications": "Rédaction de documents, automatisation de tâches comptables, programmation informatique, analyse financière et renforcement de la cybersécurité."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft Copilot",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemma-4-31b-it",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T07:57:00.134Z",
+  "dateOriginale": "2026-12-17T07:45:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
+    "titre": "Microsoft Copilot s'ouvre à Mistral Large 4 et étend l'accès à Grok",
+    "date": "2026-12-17T07:45:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/gemini_7cf21e7d74.jpeg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/gemini_titanium_google_cyberdefense_jpg_b28dea2f0a.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/adobe_131fd6a740.webp",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "5db3d68210",
+  "titre": "Quatre États américains attaquent les géants de l'IA en justice",
+  "titreOriginal": "Quatre États US veulent faire suspendre le développement des IA les plus dangereuses",
+  "chapo": "Une coalition de procureurs généraux demande la suspension judiciaire du développement des modèles d'intelligence artificielle jugés à haut risque.",
+  "resume": "Quatre États américains, menés par le Nouveau-Mexique, ont déposé une plainte conjointe contre plusieurs géants de la technologie américains et chinois. Ils reprochent à ces entreprises de négliger la sécurité publique et de refuser toute autorégulation sérieuse, tout en violant les lois sur la protection des données des mineurs. Les plaignants réclament une injonction pour geler le développement des IA les plus dangereuses le temps de fixer des règles strictes.",
+  "corps": [
+   "Face aux risques liés à l'intelligence artificielle, quatre États américains – le Nouveau-Mexique, le Rhode Island, le Kentucky et le New Hampshire – ont décidé de passer par la voie judiciaire. Cette coalition bipartisane regroupe des procureurs démocrates et républicains qui estiment que les dirigeants de la tech ne peuvent plus s'autoréguler. Ils ont ainsi porté plainte contre des entreprises majeures comme OpenAI, Meta, Anthropic, Google, SpaceX, ainsi que contre les groupes chinois DeepSeek, Alibaba, Moonshot AI et Z.ai.",
+   "Dans leur document, les plaignants comparent le développement de ces technologies à de la « roulette russe » jouée avec la vie des citoyens. Selon eux, les risques de dommages catastrophiques l'emportent largement sur les bénéfices potentiels pour la collectivité. La plainte souligne également des manquements concernant la confidentialité et la sécurité des données des utilisateurs de moins de 13 ans, ce qui constitue une infraction à la loi fédérale américaine sur la protection de la vie privée des enfants.",
+   "L'objectif de cette action en justice est d'obtenir une injonction préliminaire à l'échelle nationale pour suspendre le développement et le déploiement des modèles d'IA à haut risque. Les procureurs souhaitent que la justice impose un rythme de développement encadré par des normes de sécurité strictes, contrôlées par des organismes indépendants, pour faire primer la santé et la sécurité publiques sur les intérêts financiers des entreprises.",
+   "Cette offensive judiciaire intervient dans un contexte politique particulier aux États-Unis, où l'administration de Donald Trump privilégie l'autorégulation de l'industrie technologique. À l'inverse, ces États demandent aux tribunaux d'intervenir pour combler le vide juridique. Le Nouveau-Mexique s'appuie d'ailleurs sur un récent succès judiciaire après avoir obtenu la condamnation de Meta à une amende historique en octobre dernier pour des manquements liés à la confidentialité des données.",
+   "Si cette demande de suspension aboutissait, elle pourrait marquer un tournant dans la régulation mondiale de l'intelligence artificielle en forçant les développeurs à ralentir la course aux performances. Reste à savoir si la justice fédérale s'estimera compétente pour imposer un tel coup d'arrêt à une industrie en pleine expansion, dont les dirigeants alertent eux-mêmes régulièrement sur les dangers existentiels de leurs propres créations sans pour autant freiner leurs recherches."
+  ],
+  "lexique": [
+   {
+    "terme": "Injonction préliminaire",
+    "definition": "Décision de justice d'urgence qui ordonne à une partie de faire ou de cesser de faire une action en attendant le jugement définitif."
+   },
+   {
+    "terme": "Modèle à haut risque",
+    "definition": "Système d'intelligence artificielle présentant des dangers potentiels importants pour la sécurité, les droits fondamentaux ou la sûreté publique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-iaetalgorithmes.webp",
+   "credit": "Photo : Next",
+   "lien": "https://next.ink/274307/quatre-etats-us-veulent-faire-suspendre-le-developpement-des-ia-les-plus-dangereuses/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La plainte vise à utiliser le système judiciaire américain pour contraindre les entreprises à suspendre le développement de leurs modèles d'IA avancés par le biais d'injonctions et à imposer des contrôles de sécurité indépendants.",
+   "innovation": "Il s'agit d'une démarche juridique inédite et coordonnée à l'échelle de plusieurs États pour attaquer directement les fondements du développement des intelligences artificielles génératives et des grands modèles de langage.",
+   "applications": "Encadrement légal du développement des intelligences artificielles, protection des données des mineurs et mise en place de normes de sécurité contraignantes pour l'industrie technologique.",
+   "limites": "L'initiative dépend entièrement des décisions de la justice américaine et se heurte à la volonté politique fédérale favorable à l'autorégulation, sans compter l'implication d'entreprises basées hors des États-Unis."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "Santa Fe, Nouveau-Mexique, États-Unis",
+   "lat": 35.687,
+   "lon": -105.938
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T07:57:00.134Z",
+  "dateOriginale": "2026-12-17T07:57:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274307/quatre-etats-us-veulent-faire-suspendre-le-developpement-des-ia-les-plus-dangereuses/",
+    "titre": "Quatre États US veulent faire suspendre le développement des IA les plus dangereuses",
+    "date": "2026-12-17T07:57:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Cafétech",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOay1sdFIteEVJNzJ4NmhkUVJTSjdWalVJZDlNM3RUUzA2RjdhT0hHVkhaMVpSLXExbFdwQ0dzMk9oX21tLWdBbjhBQWxUeS03eDRRU0pSQXNWV3RlRWJ4RlpsbURxTnVkM1lIaTFudlQwV1BjVDBZMU9wMEtobGpJSm1LRS1VeVdWanoxQjRNQXNNVkllSG9WZ2dsWVNOZktQaUJERlNZdFlPcl9zRndaZDZnNnhqUTFKQWdGMy1YWQ?oc=5",
+    "titre": "“Roulette russe”: quatre États américains veulent suspendre le développement de nouveaux modèles d’IA",
+    "date": "2026-12-17T03:12:51.000Z",
+    "langue": "fr",
+    "extrait": "“Roulette russe”: quatre États américains veulent suspendre le développement de nouveaux modèles d’IA. “Roulette russe”: quatre États américains veulent suspendre le développement de nouveaux modèles d’IA Cafétech",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.reuters.com/resizer/v2/GPCGCUPEXBKD5INQ5JSLNITYDE.jpg?auth=1a18d7eb3f3aa0f22b2a7e816feba1ae7cd8343714f91fbb515d92d3e1607bb1&width=960&quality=80",
+    "credit": "Photo : reuters.com",
+    "lien": "https://www.reuters.com/technology/artificial-intelligence/openai-plans-release-open-weight-language-model-coming-months-2025-03-31/",
+    "ia": false
+   },
+   {
+    "url": "https://www.negocios.com/asset/thumbnail,1280,720,center,center/media/negocios/images/2026/07/08/2026070810335987115.jpg",
+    "credit": "Photo : negocios.com",
+    "lien": "https://www.negocios.com/mercados/openai-apunta-bolsa-2027-12-billones-juego/20261216182229500003.html",
+    "ia": false
+   },
+   {
+    "url": "https://s.laoyaoba.com/jwImg/26341035336.226585.jpg?insert-from=gallery",
+    "credit": "Photo : laoyaoba.com",
+    "lien": "https://laoyaoba.com/html/share/news?source=pc&news_id=926588",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "5af97347c6",
+  "titre": "ChatGPT au tribunal : les risques de confidentialité des données",
+  "titreOriginal": "Son avocat est ChatGPT : quand peut-il lui présenter des preuves confidentielles ?",
+  "chapo": "Un entrepreneur américain a été sanctionné pour avoir utilisé l'IA d'OpenAI sur des documents confidentiels, illustrant les défis de sécurité liés aux outils génératifs.",
+  "resume": "L'usage d'outils d'IA pour traiter des données sensibles pose des problèmes de confidentialité, même lorsque les fichiers semblent rester localement sur un ordinateur. Une juge a interdit à un plaignant l'usage de ces technologies sur des pièces confidentielles après un défaut de sécurisation.",
+  "corps": [
+   "L'affaire concerne Alan Tillman, un entrepreneur américain opposé à Airbnb, qui a utilisé ChatGPT et Codex pour rédiger ses arguments juridiques. Bien qu'il affirme avoir traité les documents confidentiels uniquement sur son ordinateur, la justice a estimé que cette pratique présentait un risque majeur de fuite de données. En effet, faire fonctionner une IA générative implique souvent l'envoi d'informations vers des serveurs distants pour analyse, rendant la confidentialité difficile à garantir sans protocoles stricts.",
+   "La juge Jennifer B. Wieland a tranché : l'entrepreneur a l'interdiction d'utiliser l'IA sur les documents confidentiels de l'affaire. Cette décision souligne une problématique technologique croissante : l'utilisation d'outils d'IA grand public ou professionnels dans des environnements sensibles. Même avec des abonnements comme ChatGPT Business, qui limitent l'entraînement des modèles sur les données utilisateurs, la gestion des preuves juridiques exige des certifications de sécurité que l'utilisateur n'avait pas fournies."
+  ],
+  "lexique": [
+   {
+    "terme": "IA générative",
+    "definition": "Type d'intelligence artificielle capable de créer du contenu (texte, code, image) à partir de données d'entraînement."
+   },
+   {
+    "terme": "Codex",
+    "definition": "Modèle d'OpenAI spécialisé dans la génération et la compréhension de code informatique, souvent intégré dans des outils d'assistance."
+   }
+  ],
+  "videos": [
+   "jmo9N2IYMcQ"
+  ],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2287896/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644746-son-avocat-est-chatgpt-quand-peut-il-lui-presenter-des-preuves-confidentielles.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les modèles de langage comme ChatGPT ou Codex nécessitent l'envoi de données vers des serveurs distants pour traiter et analyser le contenu, ce qui peut compromettre la confidentialité des fichiers locaux si les protocoles de sécurité ne sont pas respectés.",
+   "applications": "Analyse de documents juridiques, aide à la rédaction, traitement de données sensibles par IA."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "ChatGPT",
+  "lieu": {
+   "nom": "Overland Park, États-Unis",
+   "lat": 38.982,
+   "lon": -94.671
+  },
+  "modeleIA": "gemini-3.1-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T07:57:00.134Z",
+  "dateOriginale": "2026-12-17T07:43:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644746-son-avocat-est-chatgpt-quand-peut-il-lui-presenter-des-preuves-confidentielles.html",
+    "titre": "Son avocat est ChatGPT : quand peut-il lui présenter des preuves confidentielles ?",
+    "date": "2026-12-17T07:43:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaWNFRGZnOWF0NWVkZjk4ZGRtNjhObFdlQTNyUVF2NkJjczVfUVk2R0RHeDBJZTF5Qno4RW0tTm1IZHMwSEIyOXljUWNDNDZlRTBMYTB3WV9HMWlZNGhvMDNmZU1tX25NRjRWRFZqdG1IRE9Makc0akdUYTU2UXItdkd1Y0R5VXlpZldEbFl2NXhPaXFQdU9rRUk1YXEwVHBBSC02a0R6d3lMdFkybTY2ZmI4dnZyZV92bm5kMlllRlU?oc=5",
+    "titre": "Son avocat est ChatGPT : quand peut-il lui présenter des preuves confidentielles ?",
+    "date": "2026-12-17T07:43:00.000Z",
+    "langue": "fr",
+    "extrait": "Son avocat est ChatGPT : quand peut-il lui présenter des preuves confidentielles ?. Son avocat est ChatGPT : quand peut-il lui présenter des preuves confidentielles ? Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.S36EgrArdH_5a5FnkNbw5Q&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/son-avocat-est-chatgpt-quand-peut-il-lui-pr%C3%A9senter-des-preuves-confidentielles/ar-AA2jK2oK",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/2a11284e2287896/2655x1728/smart/chatgpt-justice.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644746-son-avocat-est-chatgpt-quand-peut-il-lui-presenter-des-preuves-confidentielles.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2427160/raw.webp?fit=smartCrop&width=720&height=300&hash=b89521a951715554fba741f9cf18b0f5c3515bd0",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644746-son-avocat-est-chatgpt-quand-peut-il-lui-presenter-des-preuves-confidentielles.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2456518/raw.webp?fit=smartCrop&width=720&height=300&hash=64d7dd71f4b014ac4f0ba7c4c50707d46fd38b00",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644746-son-avocat-est-chatgpt-quand-peut-il-lui-presenter-des-preuves-confidentielles.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "4ae696a55e",
+  "titre": "Google restreint l’accès IA à Gmail et Drive dès 2027 : le nouveau Workspace AI Tools Addendum",
+  "titreOriginal": "Gmail et Drive : Google impose des limites à ses concurrents, juste quand Claude arrive sur son terrain",
+  "chapo": "Google impose dès le 1er février 2027 que toute IA accédant à Gmail ou Drive passe obligatoirement par ses serveurs MCP ou son CLI, limitant la mémoire et l’usage des données. Une mesure qui vise à contrôler les données des entreprises face à l’arrivée d’agents comme Claude d’Anthropic.",
+  "resume": "Google publie le Workspace AI Tools Addendum, qui contraint les IA à utiliser ses serveurs MCP et à effacer les données après 30 jours. La mesure s’applique dès février 2027 et introduit un plafond gratuit de 5 000 requêtes par jour.",
+  "corps": [
+   "Le 24 novembre, Google a publié le Workspace AI Tools Addendum, repéré le 16 décembre par Android Authority. Ce texte impose, à compter du 1er février 2027, que tout outil d’intelligence artificielle interagissant avec Gmail ou Google Drive doive passer par les serveurs « Model Context Protocol » (MCP) ou par le Workspace CLI, excluant tout appel direct aux API classiques. En pratique, les agents IA ne pourront plus accéder librement aux API de messagerie et de stockage, et devront respecter des limites strictes de mémoire : les embeddings vectoriels, les index de mémoire et les profils utilisateurs seront conservés au maximum 30 jours et ne pourront pas être réutilisés pour entraîner d’autres modèles.",
+   "Cette restriction s’accompagne d’un plafond gratuit de 5 000 requêtes par jour, par projet et par produit, à compter du 1er avril 2027 (offre « Standard Tier »). Au‑delà, le modèle payant « Scaled Tier » facture chaque requête sur Gmail, Calendar et Drive. Google précise que plus de 99 % des développeurs restent dans la limite gratuite. L’objectif affiché est de garantir aux organisations le contrôle de leurs données, alors que Google prépare l’intégration de son agent Gemini dans Workspace, tandis qu’Anthropic lance Claude pour concurrencer le géant du cloud.",
+   "fonctionnement",
+   ":",
+   "Le protocole MCP agit comme une passerelle sécurisée : l",
+   "IA envoie ses requêtes à un serveur Google qui les relaie aux services Gmail ou Drive",
+   "puis efface les données temporaires après 30 jours",
+   "empêchant toute réutilisation pour l"
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": null,
+  "details": null,
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T07:57:00.134Z",
+  "dateOriginale": "2026-12-17T07:52:30.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/3368313_gmail-et-drive-google-impose-des-limites-a-ses-concurrents-juste-quand-claude-arrive-sur-son-terrain",
+    "titre": "Gmail et Drive : Google impose des limites à ses concurrents, juste quand Claude arrive sur son terrain",
+    "date": "2026-12-17T07:52:30.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  }
+ },
+ {
   "id": "bc1847205b",
   "titre": "Gemini Titanium : Google lance une IA spécialisée dans la cyberdéfense",
   "titreOriginal": "Avec Gemini Titanium, Google muscle son arsenal de cyberdéfense",
@@ -7177,27 +7702,35 @@
  },
  {
   "id": "f10057e76e",
-  "titre": "Quand une IA devine le code de votre iPhone en observant votre pouce",
+  "titre": "GPT-6.3 Astra devine les codes iPhone en observant le pouce",
   "titreOriginal": "Cacher l'écran de votre iPhone suffit-il encore ? GPT-6.3 Astra a deviné des codes juste en observant le pouce",
-  "chapo": "Une démonstration montre qu'un modèle d'intelligence artificielle peut retrouver le code de déverrouillage d'un smartphone rien qu'en analysant les mouvements de la main.",
-  "resume": "Le modèle multimodal GPT-6.3 d'OpenAI est parvenu à deviner des codes secrets d'iPhone à partir de simples vidéos filmant le dos de l'appareil et le pouce de l'utilisateur. L'intelligence artificielle s'appuie sur la course du doigt, l'inclinaison du boîtier et les mouvements de la tranche pour faire ses propositions. Bien que la démonstration repose sur un échantillon très restreint, elle met en lumière de nouveaux risques liés à l'analyse vidéo par les intelligences artificielles.",
+  "chapo": "Un modèle d'IA d'OpenAI parvient à reconstituer des codes de déverrouillage en analysant uniquement les mouvements de la main, sans voir l'écran.",
+  "resume": "Une démonstration publiée fin décembre montre que GPT-6.3 Astra identifie des codes à quatre chiffres sur iPhone avec un taux de réussite de 80 % sur un échantillon restreint. L'IA exploite les micro-mouvements du pouce et l'inclinaison du téléphone pour déduire la saisie, posant de nouvelles questions sur la sécurité des appareils mobiles.",
   "corps": [
-   "Dans les transports en commun ou dans un café, masquer l'écran de son smartphone en composant son code secret est un réflexe courant. Pourtant, une expérimentation récente publiée sur la plateforme X montre qu'une intelligence artificielle pourrait se passer de la vue directe de l'écran. Des vidéos de saisie de codes à quatre chiffres sur iPhone, capturées par la webcam d'un ordinateur portable alors que l'écran était totalement masqué, ont été soumises au modèle GPT-6.3 Astra d'OpenAI.",
-   "Pour chaque séquence, l'intelligence artificielle devait formuler ses dix hypothèses les plus probables. Le protocole, relayé par Cybersecurity News, consistait à analyser finement la trajectoire du pouce, l'inclinaison du boîtier ainsi que les mouvements de la tranche du téléphone. Sur cinq essais menés dans le cadre de ce test, le modèle a identifié le bon code à quatre reprises, souvent dès les premiers essais, tandis que d'autres modèles concurrents ont échoué ou refusé l'exercice.",
-   "Cette capacité découle de la conception multimodale de GPT-6.3 Astra, lancé en décembre par OpenAI, qui intègre nativement la compréhension de l'audio et de la vidéo. L'entreprise classe d'ailleurs ce type de modèle au niveau critique de son échelle de risques en cybersécurité. Néanmoins, les experts appellent à nuancer la portée de cette démonstration : l'expérience ne repose que sur un nombre très limité de vidéos réalisées en interne, sans validation scientifique indépendante à grande échelle.",
-   "Sur le plan pratique, découvrir un code ne permet pas d'accéder aux données à distance sans posséder physiquement le terminal. Le véritable danger réside dans le vol combiné de l'appareil et de sa captation vidéo. Pour contrer ce type de menace potentielle, les spécialistes recommandent d'utiliser en priorité la reconnaissance biométrique comme Face ID ou Touch ID, d'opter pour un code alphanumérique plus long, ou encore d'activer les protections spécifiques contre le vol disponibles sur les smartphones."
+   "Une start-up a soumis à GPT-6.3 Astra, le dernier modèle d'OpenAI, des vidéos filmées par la webcam d'un MacBook. Dans ces séquences, l'écran de l'iPhone est masqué et seul le dos de l'appareil ainsi que la main de l'utilisateur sont visibles. L'objectif était de déterminer si l'intelligence artificielle pouvait deviner le code de déverrouillage à partir de ces indices physiques uniquement.",
+   "Sur cinq vidéos testées, le modèle a réussi à identifier le bon code dans quatre cas, en le rangeant parmi ses dix propositions les plus probables. Le bon code est apparu au premier, au troisième, au quatrième et au huitième rang des suggestions. Pour comparaison, une devinette purement aléatoire n'aurait qu'une chance sur mille de réussir avec dix tentatives. D'autres modèles comme Gemini 4 Neon ou Claude Opus 5.5 ont obtenu des résultats inférieurs ou ont refusé de participer à l'exercice.",
+   "Cette capacité repose sur l'architecture multimodale de GPT-6.3 Astra, lancé le 11 décembre, qui est le premier modèle phare d'OpenAI capable de traiter nativement le son et la vidéo. L'IA analyse la trajectoire du pouce, l'inclinaison du boîtier et les mouvements des tranches pour reconstituer la séquence de frappes. OpenAI classe ce modèle au niveau « critique » de son barème de risques en cybersécurité, bien que cette évaluation ne cible pas spécifiquement ce type d'attaque.",
+   "Il convient toutefois de nuancer ces résultats. L'expérience repose sur un échantillon très faible de cinq vidéos tournées par l'équipe testatrice, sans validation indépendante. Ces quatre réussites ne garantissent donc pas un taux de succès de 80 % dans des conditions réelles variées. De plus, le principe de déduire un code des mouvements de la main n'est pas nouveau, des chercheurs l'ayant déjà démontré par le passé. La nouveauté ici est l'accessibilité de la méthode via un modèle généraliste.",
+   "Le risque principal reste lié au vol de l'appareil. Un code deviné est inutile sans le téléphone physique, mais si l'appareil est volé après avoir été filmé, la protection par code devient vulnérable. Bien que l'iPhone impose des délais d'attente après plusieurs erreurs, les codes devinés dans le test sont tombés avant l'activation de ces verrous. Les experts recommandent d'utiliser Face ID ou l'empreinte digitale en public, car ces méthodes biométriques ne génèrent aucun mouvement de saisie filmable.",
+   "Pour renforcer la sécurité, il est conseillé d'opter pour un code alphanumérique plus long et d'activer la protection en cas de vol. Cette fonctionnalité bloque l'accès aux mots de passe enregistrés si l'appareil est utilisé loin de ses lieux habituels sans authentification biométrique. Cette démonstration souligne l'importance de repenser les habitudes de sécurité face à des IA capables d'analyser des données visuelles complexes."
   ],
   "lexique": [
    {
-    "terme": "Modèle multimodal",
-    "definition": "Une intelligence artificielle capable de traiter et de comprendre simultanément plusieurs types de données, comme le texte, l'audio, les images et la vidéo."
+    "terme": "Shoulder surfing",
+    "definition": "Technique d'espionnage consistant à observer discrètement la saisie d'un code ou d'un mot de passe par un utilisateur, généralement en regardant par-dessus son épaule."
    },
    {
-    "terme": "Face ID",
-    "definition": "Système de reconnaissance faciale développé par Apple pour le déverrouillage sécurisé et l'authentification sur ses appareils."
+    "terme": "Multimodal",
+    "definition": "Capacité d'un modèle d'intelligence artificielle à traiter et à combiner différents types de données, telles que le texte, l'image, le son et la vidéo, simultanément."
+   },
+   {
+    "terme": "Code alphanumérique",
+    "definition": "Séquence de déverrouillage composée de lettres et de chiffres, offrant un espace de combinaisons beaucoup plus vaste et donc plus difficile à deviner qu'un simple code à quatre chiffres."
    }
   ],
-  "videos": [],
+  "videos": [
+   "q7EdsiaMOxo"
+  ],
   "image": {
    "url": "https://pic.clubic.com/v1/images/2176393/raw",
    "credit": "Photo : Clubic",
@@ -7205,10 +7738,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "L'intelligence artificielle analyse des séquences vidéo pour observer les micro-mouvements de la main, la course du pouce sur le châssis, l'inclinaison du boîtier et les vibrations induites par la frappe afin d'en déduire les chiffres saisis.",
-   "innovation": "La capacité d'un modèle d'intelligence artificielle généraliste et multimodal à déduire des informations de sécurité complexes à partir de simples indices physiques et comportementaux captés en vidéo.",
-   "applications": "Analyse comportementale, recherche en cybersécurité et évaluation des risques liés aux caméras et aux modèles multimodaux.",
-   "limites": "L'expérimentation repose sur un échantillon très restreint de vidéos réalisées en conditions contrôlées, sans validation indépendante à grande échelle."
+   "fonctionnement": "Le modèle analyse les vidéos en détectant la course du pouce, l'inclinaison du boîtier et les mouvements des tranches de l'iPhone. Il croise ces données kinésithiques pour générer une liste de dix codes les plus probables.",
+   "innovation": "L'utilisation d'un modèle d'IA généraliste multimodal (son et vidéo) pour réaliser une attaque par observation de la saisie (shoulder surfing numérique), réduisant le besoin d'outils spécialisés ou de compétences techniques élevées.",
+   "applications": "Cybersécurité, développement de contre-mesures anti-espionnage, amélioration des protocoles de verrouillage des appareils mobiles, recherche en biométrie comportementale.",
+   "limites": "Échantillon de test très restreint (5 vidéos), absence de validation indépendante, dépendance à la qualité de la vidéo et à l'angle de prise de vue, inefficacité contre les verrouillages biométriques (Face ID/Touch ID)."
   },
   "format": "complet",
   "sujetWikipedia": "OpenAI",
@@ -7217,8 +7750,8 @@
    "lat": 37.775,
    "lon": -122.419
   },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
   "redaction": "ia",
   "langueOrigine": "fr",
   "rubrique": "ia",
@@ -7226,10 +7759,10 @@
   "score": 66,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 4,
+  "nbSources": 5,
   "date": "2026-12-16T14:59:26.047Z",
   "dateOriginale": "2026-12-16T14:58:00.000Z",
-  "majLe": "2026-12-16T15:32:00.827Z",
+  "majLe": "2026-12-17T07:57:00.134Z",
   "sources": [
    {
     "nom": "Clubic",
@@ -7262,9 +7795,16 @@
     "titre": "GPT-6.3 Astra devine les codes des iPhone et reconstitue les documents déchiquetés",
     "date": "2026-12-16T15:23:27.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/3368297_gpt-6-3-astra-est-capable-de-deviner-le-code-secret-votre-iphone-sans-meme-regarder-votre-ecran",
+    "titre": "GPT-6.3 Astra est capable de deviner le code secret votre iPhone sans même regarder votre écran",
+    "date": "2026-12-17T07:45:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 4,
+  "sourcesRedigees": 5,
   "themeOK": true,
   "galerie": [
    {
@@ -7286,7 +7826,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "videoFr": true
  },
  {
   "id": "86059e8e67",
@@ -78103,343 +78644,6 @@
     "ia": false
    }
   ],
-  "photosOK": 2
- },
- {
-  "id": "25cac7393e",
-  "titre": "GLF OS lance sa version Rising, mise à jour majeure",
-  "titreOriginal": "☕️ La distribution Linux spécialisée dans les jeux vidéo, GLF OS, déploie sa version Rising",
-  "chapo": null,
-  "resume": "La distribution Linux spécialisée dans les jeux vidéo, GLF OS, publie sa mise à jour Rising, intégrant NixOS 26.11 et le noyau Linux 7.3.",
-  "corps": [
-   "GLF OS, basé sur NixOS, simplifie l’installation de jeux en incluant le pilote NVIDIA et divers outils. La version Rising apporte des évolutions majeures du système et des applications, visant à améliorer l’expérience de jeu sur Linux."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "images/25cac7393e.jpg",
-   "credit": "Illustration générée par IA (Pollinations, FLUX)",
-   "ia": true
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 38,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-11T08:02:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/la-distribution-linux-specialisee-dans-les-jeux-video-glf-os-deploie-sa-version-rising/",
-    "titre": "☕️ La distribution Linux spécialisée dans les jeux vidéo, GLF OS, déploie sa version Rising",
-    "date": "2026-12-11T08:02:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "lieuEssai": 1,
-  "photosOK": 2
- },
- {
-  "id": "c52081932f",
-  "titre": "Peau artificielle pour robots humanoïdes",
-  "titreOriginal": "Des chercheurs viennent de créer une peau artificielle qui permet aux robots de ressentir le monde presque comme les humains",
-  "chapo": null,
-  "resume": "Des chercheurs ont développé un revêtement électronique souple inspiré de la peau humaine, permettant aux robots de ressentir le contact de façon plus proche de l’humain.",
-  "corps": [
-   "Une équipe de chercheurs a créé un revêtement électronique souple, inspiré des terminaisons nerveuses de la peau humaine, qui permet aux robots humanoïdes de percevoir le contact de manière plus naturelle. Ce revêtement pourrait améliorer la manipulation d’objets et la sécurité des interactions entre robots et humains."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "images/c52081932f.jpg",
-   "credit": "Illustration générée par IA (Pollinations, FLUX)",
-   "ia": true
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "robotique",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-11T18:02:27.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/11/chercheurs-viennent-peau-artificielle-robots-ressentir-monde-comme-humains/",
-    "titre": "Des chercheurs viennent de créer une peau artificielle qui permet aux robots de ressentir le monde presque comme les humains",
-    "date": "2026-12-11T18:02:27.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "lieuEssai": 1,
-  "photosOK": 2
- },
- {
-  "id": "3e6302f57c",
-  "titre": "SpaceX construit un mur de 64 pieds autour de son centre de données",
-  "titreOriginal": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
-  "chapo": null,
-  "resume": "SpaceX prévoit de construire un mur à six étages de 64 pieds de haut autour de son centre de données Colossus à Southaven, Mississippi, pour réduire le bruit et répondre aux plaintes des riverains.",
-  "corps": [
-   "Le mur, prévu pour être opérationnel d’ici fin janvier, vise à atténuer le bruit généré par les opérations du centre de données. La construction fait partie des mesures prises par SpaceX pour répondre aux préoccupations locales concernant le bruit et l’impact environnemental."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://s.yimg.com/lo/mysterio/api/3a9614a36f7375b2bb991cdfc67a1dfbfb3b45815ca8e00c07f71acb1499f2d7/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Ftechcrunch_finance_785%2F2d381477de863fc0c819ec4b0f67a9a0_up.jpg",
-   "credit": "Photo : Yahoo",
-   "lien": "https://www.yahoo.com/news/us/articles/spacex-building-64-foot-wall-205705374.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 37,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-11T20:57:05.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "TechCrunch - AI",
-    "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
-    "titre": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
-    "date": "2026-12-11T20:57:05.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "lieuEssai": 1,
-  "galerie": [
-   {
-    "url": "https://ai4chat-files.s3.amazonaws.com/images/image_1797034532074.jpg",
-    "credit": "Photo : AndroGuider",
-    "lien": "https://www.androguider.com/2026/12/spacexs-64-foot-wall-around-colossus.html",
-    "ia": false
-   },
-   {
-    "url": "https://s.yimg.com/lo/mysterio/api/6a20ff98c2e519e56f6c407b8d3cc974e32b02e4c31d7092baf151689b507e33/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fglobe_458%2Faa450327ee303f959c717e14fd47e5a2.jpg",
-    "credit": "Photo : Yahoo",
-    "lien": "https://www.yahoo.com/news/us/articles/elon-musk-building-six-story-214952385.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.qaDO__ksLW576uR_Ds1ecw&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : The Wall Street Journal on MSN",
-    "lien": "https://www.msn.com/en-us/technology/tech-companies/elon-musk-is-building-a-64-foot-wall-around-his-data-center-to-stop-the-noise/ar-AA2jkRoX",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "81027cda55",
-  "titre": "OpenAI réduit de 27 % la consommation électrique de ChatGPT",
-  "titreOriginal": "ChatGPT et Codex : OpenAI annonce une baisse de 27 % de la consommation électrique par requête",
-  "chapo": null,
-  "resume": "OpenAI a annoncé une baisse de 27 % de la consommation électrique moyenne par requête de ChatGPT et Codex, grâce à des optimisations d’inférence.",
-  "corps": [
-   "Dans un rapport de 18 pages, OpenAI indique que la consommation électrique médiane d’une requête ChatGPT ou Codex est passée à 0,33 Wh, une diminution de 27 % par rapport aux chiffres précédents. Les optimisations portent sur l’efficacité des modèles et l’utilisation des infrastructures cloud partenaires."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/openai_chatgpt_consommation_eau_electricite_rapport_bebc2a0014.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/chatgpt-et-codex-openai-annonce-une-baisse-de-27-de-la-consommation-electrique-par-requete",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 36,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-10T09:19:37.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/chatgpt-et-codex-openai-annonce-une-baisse-de-27-de-la-consommation-electrique-par-requete",
-    "titre": "ChatGPT et Codex : OpenAI annonce une baisse de 27 % de la consommation électrique par requête",
-    "date": "2026-12-10T09:19:37.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "lieuEssai": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/openai_chatgpt_consommation_electrique_mediane_requete_2980cbb854.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/chatgpt-et-codex-openai-annonce-une-baisse-de-27-de-la-consommation-electrique-par-requete",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/openai_consommation_electrique_moyenne_requete_mars_juillet_2026_5adab5f0db.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/chatgpt-et-codex-openai-annonce-une-baisse-de-27-de-la-consommation-electrique-par-requete",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/openai_chatgpt_consommation_eau_mediane_requete_66bf446242.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/chatgpt-et-codex-openai-annonce-une-baisse-de-27-de-la-consommation-electrique-par-requete",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "bb96da2571",
-  "titre": "Hai Robotics double ses contrats de robots HaiClimber en trois mois",
-  "titreOriginal": "How Hai Robotics doubled its contracted robots in three months",
-  "chapo": null,
-  "resume": "Hai Robotics a annoncé plus de 20 000 robots HaiClimber contractés à la fin novembre 2026, doublant la cible de 10 000 atteinte en août 2026. Le système ASRS, lancé il y a deux ans, gagne en confiance comme composante d’une stratégie d’automatisation à long terme.",
-  "corps": [
-   "HaiPick Climb est un système de stockage et de récupération automatisé (ASRS) qui utilise des robots mobiles pour naviguer dans de grands entrepôts. La croissance rapide des contrats indique que les entreprises intègrent ces robots dans leurs opérations quotidiennes, passant d’une phase d’évaluation à une adoption à long terme."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "images/bb96da2571.jpg",
-   "credit": "Illustration générée par IA (Pollinations, FLUX)",
-   "ia": true
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "robotique",
-  "verifieWeb": false,
-  "score": 36,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-10T23:49:12.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "The Robot Report",
-    "url": "https://www.therobotreport.com/how-hai-robotics-doubled-its-contracted-robots-in-three-months/",
-    "titre": "How Hai Robotics doubled its contracted robots in three months",
-    "date": "2026-12-10T23:49:12.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "lieuEssai": 1,
-  "photosOK": 2
- },
- {
-  "id": "7d53710d3c",
-  "titre": "Leapmotor B10 : le SUV électrique chinois « Made in Europe »",
-  "titreOriginal": "Leapmotor : comment la marque chinoise de Stellantis entend devancer la Chine sur le marché des flottes",
-  "chapo": "En assemblant son nouveau SUV électrique B10 en Espagne, Leapmotor devient le premier constructeur chinois à bénéficier de l'écoscore en France, bousculant le marché des flottes d'entreprise.",
-  "resume": "Leapmotor lance son SUV électrique B10, assemblé dans l'usine Stellantis de Saragosse, lui permettant d'obtenir l'écoscore et de réduire ses coûts de détention. Cette stratégie industrielle vise à concurrencer les modèles chinois importés sur le marché B2B européen grâce à une logistique optimisée et des avantages fiscaux.",
-  "corps": [
-   "La Leapmotor B10 marque un tournant stratégique pour le partenariat entre le constructeur chinois et le groupe Stellantis. En délocalisant l'assemblage de ce SUV électrique dans l'usine de Saragosse, en Espagne, la marque contourne les barrières douanières liées aux importations directes de Chine. Cette manœuvre permet au véhicule d'être éligible à l'écoscore français, offrant aux entreprises un abattement fiscal significatif de 70 % sur les avantages en nature, rendant le modèle particulièrement compétitif face à des concurrents comme le BYD Atto 3.",
-   "Au-delà de l'avantage fiscal, cette production européenne raccourcit drastiquement les délais de livraison, passant de plusieurs mois pour un véhicule importé à environ un mois et demi pour la B10. Cette montée en puissance industrielle s'inscrit dans une dynamique plus large de Stellantis, qui multiplie les collaborations technologiques avec des acteurs chinois comme JAC et Huawei pour accélérer le développement de ses futures plateformes logicielles et électriques pour ses autres marques."
-  ],
-  "lexique": [
-   {
-    "terme": "Écoscore",
-    "definition": "Indicateur environnemental français utilisé pour déterminer l'éligibilité des véhicules électriques aux aides et avantages fiscaux, basé notamment sur l'empreinte carbone liée à la production et au transport."
-   },
-   {
-    "terme": "TCO (Total Cost of Ownership)",
-    "definition": "Coût total de détention d'un véhicule, incluant non seulement le prix d'achat ou le loyer, mais aussi les frais d'entretien, l'assurance, la consommation d'énergie et les avantages fiscaux."
-   }
-  ],
-  "videos": [
-   "uCu18o0oZeE"
-  ],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.GV5soZexlkyDe5-ES0NFww&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Caradisiac",
-   "lien": "https://www.caradisiac.com/leapmotor-comment-la-marque-chinoise-de-stellantis-entend-devancer-la-chine-sur-le-marche-des-flottes-225522.htm",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La Leapmotor B10 est un SUV électrique dont l'assemblage final est réalisé dans l'usine Stellantis de Saragosse (Espagne), ce qui lui permet de répondre aux critères de l'écoscore français. Ce score environnemental, basé sur le cycle de vie du véhicule et son lieu de production, ouvre droit à des avantages fiscaux pour les entreprises (abattement sur les avantages en nature).",
-   "applications": "Le véhicule est principalement destiné au marché des flottes d'entreprise (B2B), incluant les PME, les associations et les loueurs courte durée, cherchant à optimiser le coût total de possession (TCO) de leur parc automobile."
-  },
-  "format": "moyen",
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 36,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-11T06:30:00.000Z",
-  "majLe": "2026-12-14T10:08:27.113Z",
-  "sources": [
-   {
-    "nom": "Caradisiac",
-    "url": "https://www.caradisiac.com/leapmotor-comment-la-marque-chinoise-de-stellantis-entend-devancer-la-chine-sur-le-marche-des-flottes-225522.htm#xtor=RSS-40",
-    "titre": "Leapmotor : comment la marque chinoise de Stellantis entend devancer la Chine sur le marché des flottes",
-    "date": "2026-12-11T06:30:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/apres-leapmotor-maserati-stellantis-sen-remet-de-plus-en-plus-a-la-chine-1481210.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Après Leapmotor, Maserati : Stellantis s'en remet de plus en plus à la Chine",
-    "date": "2026-12-14T10:04:20.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "videoFr": true,
-  "themeOK": true,
-  "lieuEssai": 1,
-  "galerie": [],
   "photosOK": 2
  }
 ]
