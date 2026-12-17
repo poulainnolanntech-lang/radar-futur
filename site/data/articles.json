@@ -1,5 +1,464 @@
 [
  {
+  "id": "d72e4536b7",
+  "titre": "Dirty Wrap : une faille critique dans Linux permet de devenir root en 200 lignes",
+  "titreOriginal": "Passer root en un clin d’œil : encore une « sale » faille dans le noyau Linux",
+  "chapo": "Une nouvelle vulnérabilité, Dirty Wrap, exploite un bug du module TLS pour accorder des droits administrateur à n'importe quel utilisateur local depuis 2018.",
+  "resume": "Des chercheurs ont dévoilé Dirty Wrap (CVE-2026-145930), une faille critique dans le noyau Linux permettant l'élévation de privilèges. Découverte grâce à un audit par IA générative, elle affecte les versions du noyau depuis 4.20. Des correctifs sont disponibles pour les branches stables supportées.",
+  "corps": [
+   "Le noyau Linux fait face à une nouvelle menace majeure baptisée « Dirty Wrap », référencée sous l'identifiant CVE-2026-145930. Cette vulnérabilité réside dans le module TLS (Transport Layer Security) du noyau et permet à un utilisateur local de modifier le contenu en cache de fichiers dont il ne dispose que des droits de lecture. En réécrivant la commande « su » en mémoire, l'attaquant peut obtenir les droits root, c'est-à-dire le contrôle total de la machine.",
+   "La faille est présente depuis la version 4.20 du noyau, publiée en 2018, ce qui signifie que des millions de systèmes sont potentiellement exposés. Bien que le score CVSS 3.1 soit de 7,8 (sur 10), le risque est élevé pour les serveurs partagés ou les environnements multi-utilisateurs, car il suffit d'un compte utilisateur valide et d'une connexion active pour exploiter la brèche. Un prototype d'exploitation en Python, comptant moins de 200 lignes, a été mis en ligne sur GitHub et testé avec succès par la rédaction de Next.",
+   "Un élément notable de cette découverte est le rôle de l'intelligence artificielle générative. Selon The Hacker News, la faille a été identifiée lors d'un audit automatisé réalisé à l'aide d'un grand modèle de langage (LLM). Cela s'inscrit dans une tendance récente où les capacités cyber des IA s'améliorent, permettant de détecter des bugs subtils dans des bases de code massives comme celle de Linux, qui comptent des millions de lignes de code.",
+   "Dirty Wrap s'ajoute à une série de vulnérabilités d'élévation de privilèges récentes, incluant Dirty Frag, Copy Fail, Dirty Pipe et Dirty COW. Cette récurrence soulève des questions sur la robustesse de certains composants du noyau et la nécessité d'audits plus fréquents. La découverte par IA pourrait accélérer la détection de ces failles, mais aussi potentiellement leur exploitation par des acteurs malveillants disposant des mêmes outils.",
+   "Les correctifs sont déjà disponibles pour toutes les branches stables encore supportées, notamment les versions 6.1.195, 6.6.165, 6.12.122, 6.18.68 et 7.3.9. Les administrateurs systèmes et les développeurs doivent appliquer ces mises à jour en urgence pour sécuriser leurs infrastructures. Les détails techniques des commits correctifs sont disponibles sur le Linux Kernel Archive.",
+   "L'émergence de failles découvertes par IA marque un tournant en cybersécurité. Si cela renforce la capacité de défense, cela déplace aussi la course aux armements vers la qualité des audits automatisés. Les entreprises doivent intégrer ces nouveaux vecteurs de découverte dans leurs stratégies de sécurité et surveiller de près les mises à jour du noyau Linux."
+  ],
+  "lexique": [
+   {
+    "terme": "Root",
+    "definition": "Compte administrateur principal d'un système Unix/Linux disposant de tous les droits sur la machine."
+   },
+   {
+    "terme": "kTLS",
+    "definition": "Kernel TLS, un module du noyau Linux permettant d'accélérer le chiffrement TLS en déléguant le travail au noyau plutôt qu'à l'espace utilisateur."
+   },
+   {
+    "terme": "CVSS",
+    "definition": "Common Vulnerability Scoring System, une norme internationale pour évaluer la gravité des vulnérabilités de sécurité."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-securite.webp",
+   "credit": "Photo : Next",
+   "lien": "https://next.ink/274561/passer-root-en-un-clin-doeil-encore-une-sale-faille-dans-le-noyau-linux/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite un bug dans l'interface sk_msg du module kTLS. Elle permet à un processus utilisateur de modifier les données en cache (page cache) de fichiers en lecture seule, en réécrivant la commande 'su' pour forcer l'élévation des privilèges.",
+   "innovation": "L'utilisation d'un grand modèle de langage (IA générative) pour l'audit de code et la découverte de vulnérabilités critiques dans le noyau Linux.",
+   "applications": "Sécurité des serveurs Linux, administration système, cybersécurité des infrastructures critiques.",
+   "limites": "Nécessite un compte utilisateur local existant et une session active. Ne fonctionne pas à distance sans authentification préalable."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Linux kernel",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T16:20:19.181Z",
+  "dateOriginale": "2026-12-17T16:13:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274561/passer-root-en-un-clin-doeil-encore-une-sale-faille-dans-le-noyau-linux/",
+    "titre": "Passer root en un clin d’œil : encore une « sale » faille dans le noyau Linux",
+    "date": "2026-12-17T16:13:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Next.ink",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNYVVQTkRXM3ZVTTY3cExNZldoMEgxNGViaE1WSmFjSXUyUFRrWmJGSDE2TWlkMkZPMkd0eXY5RUVPOWlxTzBQdlF2TVhfRER3MGg1emlhcTl1SmF5YXJHcG5mclF5U3NvRkJFSWx0WVBnVkItMDZkeHMyUEExXzlnVWdwcElDYWgySDZlQ0pzYlpVeUg3Vy1lTGlVUjk?oc=5",
+    "titre": "Passer root en un clin d’œil : encore une « sale » faille dans le noyau Linux",
+    "date": "2026-12-17T16:13:00.000Z",
+    "langue": "fr",
+    "extrait": "Passer root en un clin d’œil : encore une « sale » faille dans le noyau Linux. Passer root en un clin d’œil : encore une « sale » faille dans le noyau Linux Next.ink",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "3c267f9f8f",
+  "titre": "Microsoft prolonge le support d'Outlook classique jusqu'en 2035",
+  "titreOriginal": "Microsoft cède : l’ancienne version d’Outlook va survivre, on ne sera pas obligé de passer à la nouvelle interface",
+  "chapo": "Face aux réticences des utilisateurs, Microsoft fait marche arrière : la version classique du logiciel de messagerie Outlook ne sera pas abandonnée de sitôt.",
+  "resume": "Microsoft a officiellement repoussé la fin du support de l'ancienne version d'Outlook pour Windows à 2035 au minimum. Cette décision annule le basculement obligatoire vers la nouvelle interface qui était initialement prévu pour 2029.",
+  "corps": [
+   "Initialement programmée pour disparaître, la version classique d'Outlook bénéficie d'un sursis majeur. Microsoft a annoncé que le support technique et les mises à jour de sécurité seront maintenus jusqu'en 2035, au moins. L'éditeur renonce ainsi à imposer une transition forcée vers la nouvelle mouture de son logiciel, une stratégie qui avait suscité de nombreuses critiques parmi les utilisateurs professionnels et particuliers attachés à leurs habitudes de travail.",
+   "Pour faciliter la transition sans brusquer les habitudes, Microsoft introduira dès janvier 2027 une fonctionnalité permettant d'exécuter la nouvelle version d'Outlook en parallèle de l'ancienne. L'objectif est de permettre une adoption progressive des nouvelles fonctionnalités, notamment l'intégration de l'intelligence artificielle Copilot, tout en conservant la stabilité de l'interface classique. Le basculement automatique, qui devait intervenir en mars 2027, est quant à lui purement et simplement annulé."
+  ],
+  "lexique": [
+   {
+    "terme": "Support logiciel",
+    "definition": "Période durant laquelle l'éditeur d'un programme informatique fournit des mises à jour de sécurité, des correctifs de bugs et une assistance technique."
+   },
+   {
+    "terme": "Copilot",
+    "definition": "Assistant basé sur l'intelligence artificielle générative développé par Microsoft pour automatiser des tâches dans ses applications bureautiques."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://files.tradersunion.com/images/analytics-news/microsoft/small/microsoft_11_768.jpg",
+   "credit": "Photo : tradersunion.com",
+   "lien": "https://tradersunion.com/fr/news/stocks/show/4696052-microsoft-slips-0-15percent-to-usd438-84/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le logiciel Outlook classique continuera de recevoir des mises à jour de sécurité et de maintenance. À partir de 2027, une option permettra de tester la nouvelle interface tout en conservant l'ancienne instance active, offrant une cohabitation logicielle.",
+   "applications": "Gestion de courriers électroniques, calendriers et contacts pour les environnements professionnels et personnels sous Windows."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft Outlook",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.122
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T16:20:19.181Z",
+  "dateOriginale": "2026-12-17T16:18:37.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/microsoft-cede-lancienne-version-doutlook-va-survivre-on-ne-sera-pas-oblige-de-passer-a-la-nouvelle-interface.html",
+    "titre": "Microsoft cède : l’ancienne version d’Outlook va survivre, on ne sera pas obligé de passer à la nouvelle interface",
+    "date": "2026-12-17T16:18:37.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/microsoft_04b002a301732179.jpg",
+    "credit": "Photo : generation-nt.com",
+    "lien": "https://www.generation-nt.com/actualites/microsoft-alerte-ia-communiquent-sans-mots-loi-2085859",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/dc3344e02485633/1600x900/smart/microsoft.jpg",
+    "credit": "Photo : clubic.com",
+    "lien": "https://www.clubic.com/actualite-643480-pannes-de-2026-microsoft-ecrase-le-classement-downdetector.html",
+    "ia": false
+   },
+   {
+    "url": "https://invezz-wp-media.lon1.digitaloceanspaces.com/2026/12/HXX59YfbYAAksWD.jpg",
+    "credit": "Photo : invezz.com",
+    "lien": "https://invezz.com/fr/actualites/2026/12/11/microsoft-en-baisse-en-preouverture-apres-la-divulgation-dune-deuxieme-faille-cette-semaine/",
+    "ia": false
+   },
+   {
+    "url": "https://bluewin-prod-sc-images.imgix.net/2026/12/14/e00ec1bd-dbec-4719-a244-e33212e83f08.jpg?w=1440&auto=format&s=be1a005704b143d6ceeda826c7b6488e",
+    "credit": "Photo : bluewin.ch",
+    "lien": "https://www.bluewin.ch/fr/infos/monde/recours-contre-un-centre-de-donn-es-de-microsoft-pr-s-de-mulhouse-li.3711377",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "63e0c78601",
+  "titre": "Fermeture d'Anna’s Archive : les serveurs coupés",
+  "titreOriginal": "« Probable que ce soit la fin » : le site pirate Anna’s Archive annonce sa fermeture",
+  "chapo": "Le site d'agrégation de données Anna’s Archive a cessé ses activités suite à une perte d'accès à ses serveurs, marquant potentiellement la fin de cette vaste bibliothèque numérique.",
+  "resume": "Le site Anna's Archive, qui centralisait des millions de documents, a été rendu inaccessible après une intervention sur ses infrastructures. Malgré cette fermeture, la décentralisation des données via des sites miroirs assure la persistance de l'information.",
+  "corps": [
+   "Le 16 décembre, le moteur de recherche Anna’s Archive a disparu de ses adresses web, laissant place à un message d'erreur indiquant une perte totale d'accès aux serveurs. Les administrateurs, qui évoquent une « mesure coercitive » sans en préciser l'origine, estiment que cette interruption marque probablement la fin définitive du projet. Le site, lancé en 2022, fonctionnait comme un agrégateur massif de bases de données, hébergeant des dizaines de millions de livres et d'articles scientifiques.",
+   "Bien que l'infrastructure centrale soit hors service, la nature même du projet limite l'impact de cette coupure. Le fonctionnement d'Anna’s Archive reposait sur une architecture distribuée, avec de nombreux sites « miroirs » ayant copié l'intégralité de la base de données au fil du temps. Cette structure décentralisée permet aux données de rester accessibles malgré la disparition du portail principal, illustrant la résilience des systèmes d'archivage numérique face aux tentatives de blocage centralisé."
+  ],
+  "lexique": [
+   {
+    "terme": "Site miroir",
+    "definition": "Un site web qui reproduit à l'identique le contenu d'un autre site, souvent pour assurer la disponibilité des données en cas de panne ou de censure du site original."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.generation-nt.com/bibliotheque_04B002A301735792.webp",
+   "credit": "Photo : Génération NT",
+   "lien": "https://www.generation-nt.com/actualites/annas-archive-fermeture-bibliotheque-pirate-2086334",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Anna's Archive fonctionnait comme un moteur de recherche et un agrégateur centralisant des bases de données provenant d'autres bibliothèques numériques, permettant l'accès à des millions de fichiers indexés.",
+   "applications": "Archivage numérique, accès à la documentation scientifique et littéraire, agrégation de bases de données."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T16:20:19.181Z",
+  "dateOriginale": "2026-12-17T16:07:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/probable-que-ce-soit-la-fin-le-site-pirate-annas-archive-annonce-sa-fermeture.html",
+    "titre": "« Probable que ce soit la fin » : le site pirate Anna’s Archive annonce sa fermeture",
+    "date": "2026-12-17T16:07:55.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPR3VIaEQ0OGV5bnI3ZHlzbVNMRkxaRFBjYmFwaGFCU2RrVzNyZVZmZE1raHByeWUtTEJPd3lSdkt1ZmJrSnpZVTlQanZtdUlsbnd2NWRobmFIb01jU3U0WHF1T0otUnYzN1FLRnJidkQzWElBOVFRdC1QbTg5OVBSWXdManJXYU55VE1kOU1XdXQtMmI0ODJQNlM2UjNCZXllRjVnVUFRNW9kX0NLelRYSkFfdlBMUQ?oc=5",
+    "titre": "« Probable que ce soit la fin » : le site pirate Anna’s Archive annonce sa fermeture",
+    "date": "2026-12-17T16:07:55.000Z",
+    "langue": "fr",
+    "extrait": "« Probable que ce soit la fin » : le site pirate Anna’s Archive annonce sa fermeture. « Probable que ce soit la fin » : le site pirate Anna’s Archive annonce sa fermeture 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.CRIvussXWrjQ9whcSGPFJw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Next",
+    "lien": "https://next.ink/brief-article/annas-archive-annonce-sa-fermeture/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "d49f3a8925",
+  "titre": "Butler Music : créez votre propre plateforme de streaming audio",
+  "titreOriginal": "Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous",
+  "chapo": "Pour s'affranchir des abonnements des géants du streaming, le projet open source Butler Music permet de déployer son propre serveur audio personnel, accessible sur tous ses appareils.",
+  "resume": "Butler Music est une solution logicielle open source permettant d'héberger sa propre bibliothèque musicale et de la diffuser comme un service de streaming classique. Ce système offre une alternative aux plateformes commerciales en redonnant le contrôle total de l'hébergement et des données à l'utilisateur.",
+  "corps": [
+   "Butler Music se présente comme une alternative aux plateformes comme Spotify ou Deezer, en proposant une infrastructure que l'utilisateur installe et administre lui-même. Le logiciel indexe les fichiers audio locaux (MP3, FLAC, WAV, etc.) et les rend accessibles via une interface web ou des applications dédiées. Il intègre des fonctionnalités classiques de streaming, telles que la gestion des playlists, la file d'attente, les paroles synchronisées et même le fondu enchaîné entre les titres.",
+   "L'architecture repose sur un serveur personnel, idéalement déployé via Docker ou sous Linux, garantissant une indépendance totale vis-à-vis des services tiers. Le système supporte la synchronisation entre plusieurs appareils, inclut une application Android compatible avec Android Auto, et permet l'importation de playlists depuis Spotify via OAuth. Bien que puissant, Butler Music s'adresse à un public averti, capable de gérer l'administration système et le stockage de ses propres données."
+  ],
+  "lexique": [
+   {
+    "terme": "Auto-hébergement",
+    "definition": "Pratique consistant à faire fonctionner ses propres services informatiques sur son propre matériel plutôt que de passer par des prestataires externes."
+   },
+   {
+    "terme": "OAuth",
+    "definition": "Protocole standard permettant à un utilisateur d'autoriser une application tierce à accéder à des ressources sécurisées sur un autre service sans partager ses identifiants."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487844/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le logiciel s'installe sur un serveur personnel (via Docker ou Linux) pour indexer des fichiers audio locaux. Il diffuse ensuite ce contenu via une interface web ou des applications clientes, en utilisant l'API Subsonic pour assurer la compatibilité avec des lecteurs tiers.",
+   "applications": "Création d'un service de streaming musical privé et familial, gestion de bibliothèques audio personnelles volumineuses, alternative souveraine aux plateformes commerciales."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T16:20:19.181Z",
+  "dateOriginale": "2026-12-17T16:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
+    "titre": "Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous",
+    "date": "2026-12-17T16:15:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNDRGZkdpRjNnRTN6V3ZGWXd2R243cUFkdDQ3OXhKZ1pVUkdDdWw0alZKX19nZzdIRzJPSGh6VW05UlFORGhURkFsNmRfZXhfak5VZXF6UnRCY1dSRHRrQ3AzRXZjUW1MVDlxRk1jbkRtb3pFQU1laE81QzB6a3hZWDdtU2pLNHRERWZTZlJRNlh1NDlZX1c2UnBiRmR3a2g1djdIVWpCWXJIZXJkWTJKcE42VjJpUWlBLW1DWGtMQURhblB2cWs0?oc=5",
+    "titre": "Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous",
+    "date": "2026-12-17T16:15:00.000Z",
+    "langue": "fr",
+    "extrait": "Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous. Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/24a528a72487844/1600x900/smart/et-si-votre-service-de-streaming-musical-e-tait-he-berge-chez-vous.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487760/raw.webp?fit=smartCrop&width=720&height=300&hash=95e96ada8b96455bb5d7dea42d4b1a53926dead6",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2484844/raw.webp?fit=smartCrop&width=720&height=300&hash=dd4399e10daa5cf90752f42c5b04786bfb3abfb0",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2262707/raw.webp?fit=smartCrop&width=720&height=300&hash=2f918e49409fc93689b4ddbb3eb2b50719a8adad",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2448232/raw.webp?fit=smartCrop&width=720&height=300&hash=272bc60f6ae6d5228984bfe6f330753f199ef62b",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487796/raw.webp?fit=smartCrop&width=720&height=300&hash=5299cb4ae9cdd138e15905e83b4070664af16ca0",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "539d611415",
+  "titre": "Trafic de puces IA : 1,2 milliard de dollars de matériel détourné vers la Chine",
+  "titreOriginal": "Feuilleton NVIDIA : des enquêteurs américains à bout face à 1,2 milliard de dollars de puces IA envolées via Taïwan",
+  "chapo": "Un rapport diplomatique révèle l'ampleur d'un réseau de contrebande de semi-conducteurs avancés, contournant les restrictions américaines à l'exportation.",
+  "resume": "Des enquêteurs américains alertent sur un détournement massif de processeurs graphiques haute performance via Taïwan. Ces composants essentiels pour l'IA auraient illégalement rejoint la Chine en grande quantité.",
+  "corps": [
+   "Le département d'État américain a mis en lumière un réseau industriel de détournement de semi-conducteurs. Selon un câble diplomatique, au moins 1,2 milliard de dollars de puces électroniques auraient été acheminés illégalement vers la Chine au cours des dix-huit derniers mois. Ce trafic, qui impliquerait des dizaines d'entreprises, exploite des failles dans les contrôles à l'exportation, permettant à des technologies sensibles d'échapper aux restrictions imposées par Washington.",
+   "Parmi les composants identifiés figurent des GPU Blackwell Ultra, des accélérateurs de calcul conçus pour les centres de données d'intelligence artificielle. Malgré les alertes répétées des agents de terrain, les mesures de sanction contre les sociétés impliquées semblent avoir été largement ignorées par les autorités compétentes, facilitant la poursuite de ces activités de contrebande à grande échelle."
+  ],
+  "lexique": [
+   {
+    "terme": "GPU",
+    "definition": "Processeur graphique, initialement conçu pour l'affichage, devenu le moteur principal des calculs nécessaires à l'intelligence artificielle."
+   },
+   {
+    "terme": "Semi-conducteur",
+    "definition": "Matériau, comme le silicium, utilisé pour fabriquer des composants électroniques (puces) essentiels au fonctionnement de tout appareil informatique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2484127/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644983-feuilleton-nvidia-des-enqueteurs-americains-a-bout-face-a-1-2-milliard-de-dollars-de-puces-ia-envolees-via-taiwan.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les processeurs graphiques (GPU) sont des circuits intégrés spécialisés dans le calcul parallèle intensif, indispensables à l'entraînement et à l'exécution des modèles d'intelligence artificielle générative.",
+   "applications": "Centres de données, calcul haute performance (HPC), entraînement de modèles d'intelligence artificielle, recherche scientifique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Nvidia",
+  "lieu": {
+   "nom": "Taïwan",
+   "lat": 23.698,
+   "lon": 120.96
+  },
+  "produitsCites": [
+   {
+    "nom": "Blackwell Ultra"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T16:20:19.181Z",
+  "dateOriginale": "2026-12-17T16:17:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644983-feuilleton-nvidia-des-enqueteurs-americains-a-bout-face-a-1-2-milliard-de-dollars-de-puces-ia-envolees-via-taiwan.html",
+    "titre": "Feuilleton NVIDIA : des enquêteurs américains à bout face à 1,2 milliard de dollars de puces IA envolées via Taïwan",
+    "date": "2026-12-17T16:17:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/644ca8d62484127/1600x900/smart/jensen-huang-nvida.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644983-feuilleton-nvidia-des-enqueteurs-americains-a-bout-face-a-1-2-milliard-de-dollars-de-puces-ia-envolees-via-taiwan.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/5df9a5cf2123888/2544x1548/smart/ssd-contrebande-chine.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644983-feuilleton-nvidia-des-enqueteurs-americains-a-bout-face-a-1-2-milliard-de-dollars-de-puces-ia-envolees-via-taiwan.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/3b34059b2326587/960x533/smart/interview-howard-lutnick.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644983-feuilleton-nvidia-des-enqueteurs-americains-a-bout-face-a-1-2-milliard-de-dollars-de-puces-ia-envolees-via-taiwan.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/a56251ad1770662/1600x900/smart/congre-s-ame-ricain-washington-jpg.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644983-feuilleton-nvidia-des-enqueteurs-americains-a-bout-face-a-1-2-milliard-de-dollars-de-puces-ia-envolees-via-taiwan.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2283033/raw.webp?fit=smartCrop&width=720&height=300&hash=485a188892dae866f8879d7adbb271251b1d0089",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644983-feuilleton-nvidia-des-enqueteurs-americains-a-bout-face-a-1-2-milliard-de-dollars-de-puces-ia-envolees-via-taiwan.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2413774/raw.webp?fit=smartCrop&width=720&height=300&hash=99938abe7bb4f9e697a84d7163f2a40ffe2d6536",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644983-feuilleton-nvidia-des-enqueteurs-americains-a-bout-face-a-1-2-milliard-de-dollars-de-puces-ia-envolees-via-taiwan.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "d7141781d3",
   "titre": "C12 défend ses qubits carbone après son éjection du programme Proqcima",
   "titreOriginal": "Écarté de Proqcima, C12 riposte avec trois avancées sur les nanotubes de carbone",
@@ -320,7 +779,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1,
+  "photosOK": 2,
   "lieuEssai": 1
  },
  {
@@ -385,7 +844,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "19986b355d",
@@ -81523,341 +81982,6 @@
     "url": "https://images.cgames.de/images/gamestar/4/one-ui-6-teaser_6247392.jpg",
     "credit": "Photo : gamestar.de",
     "lien": "https://www.gamestar.de/artikel/one-ui-6-neuerungen,3399100.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "200ff3d03c",
-  "titre": "WhatsApp développe un outil IA pour optimiser le stockage",
-  "titreOriginal": "Comment WhatsApp va nous aider à économiser de l’espace de stockage",
-  "chapo": null,
-  "resume": "WhatsApp travaille sur une nouvelle fonctionnalité basée sur l'intelligence artificielle pour aider les utilisateurs à libérer de l'espace de stockage. L'outil permettra d'identifier et de supprimer facilement les captures d'écran inutiles.",
-  "corps": [
-   "Face à la saturation croissante de la mémoire interne des smartphones, WhatsApp intègre une option en développement nommée « Vérifier les captures d'écran ». Cette fonctionnalité, repérée dans le code de l'application, utilise l'IA pour trier et proposer la suppression des images encombrantes.",
-   "L'outil sera accessible via les paramètres de stockage de l'application, offrant ainsi une solution automatisée pour gérer l'espace de stockage sans supprimer manuellement chaque fichier."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.ipadizate.com/2023/05/nueva-interfaz-whatsapp.jpg",
-   "credit": "Photo : elnacional.cat",
-   "lien": "https://www.elnacional.cat/es/tecnologia/whatsapp-va-a-cambiar-su-interfaz-en-android-para-parecerse-al-iphone_1573877_102.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "WhatsApp",
-  "lieu": {
-   "nom": "Menlo Park, États-Unis",
-   "lat": 37.484,
-   "lon": -122.148
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-08T17:39:28.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/comment-whatsapp-va-nous-aider-a-economiser-de-lespace-de-stockage.html",
-    "titre": "Comment WhatsApp va nous aider à économiser de l’espace de stockage",
-    "date": "2026-12-08T17:39:28.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://s3-figma-hubfile-images-production.figma.com/hub/file/carousel/img/89e6b26e35f70344f1b5c80fe894a28ba590bd6d",
-    "credit": "Photo : figma.com",
-    "lien": "https://www.figma.com/community/file/1330950114849676455/whatsapp-ui",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/jjdAAUU2q6m8g6wz4HW6UX-1920-80.jpg",
-    "credit": "Photo : techradar.com",
-    "lien": "https://www.techradar.com/computing/software/how-to-use-whatsapp-on-desktop",
-    "ia": false
-   },
-   {
-    "url": "https://i.pcmag.com/imagery/articles/04Jmknn1fhgZ88CTCbjJrLE-2.fit_lim.v1681246824.png",
-    "credit": "Photo : pcmag.com",
-    "lien": "https://www.pcmag.com/news/sync-your-whatsapp-chat-history-across-devices-with-companion-mode",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "0c24311d58",
-  "titre": "Refroidissement actif : ESR lance un chargeur sans fil ventilé",
-  "titreOriginal": "Test ESR 25W Cyclone charging pad : ce chargeur sans fil préserve la batterie de votre smartphone",
-  "chapo": null,
-  "resume": "L'accessoiriste ESR propose un chargeur sans fil de 25 W intégrant un système de refroidissement actif pour limiter la chauffe. Cette technologie vise à préserver la durée de vie des batteries de smartphones en évitant les montées en température excessives durant la charge.",
-  "corps": [
-   "La chaleur est l'un des principaux facteurs d'usure prématurée des batteries lithium-ion. Pour contrer ce phénomène, ESR a intégré un ventilateur et des composants de refroidissement thermoélectriques dans son nouveau socle de charge, le Cyclone charging pad. Ce dispositif permet de maintenir une température optimale pour le mobile pendant le transfert d'énergie, une approche qui se généralise face aux besoins de charge rapide."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.GWXdyMZ_zkvZ7Qo3mJShJw&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : ZDNet via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/test-esr-25w-cyclone-charging-pad-ce-chargeur-sans-fil-pr%C3%A9serve-la-batterie-de-votre-smartphone/ar-AA2j8D1z",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "lieu": {
-   "nom": "Hong Kong, Chine",
-   "lat": 22.319,
-   "lon": 114.169
-  },
-  "produitsCites": [
-   {
-    "nom": "ESR 25W Cyclone charging pad"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-08T21:00:50.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/guide-achat/test-esr-25w-cyclone-charging-pad-ce-chargeur-sans-fil-preserve-la-batterie-de-votre-smartphone-509457.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Test ESR 25W Cyclone charging pad : ce chargeur sans fil préserve la batterie de votre smartphone",
-    "date": "2026-12-08T21:00:50.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "7bc43dc6d5",
-  "titre": "Mercedes-AMG Classe C : une version électrique de 680 ch",
-  "titreOriginal": "Mercedes Classe C électrique : une première version AMG qui ose les faux passages de rapports pour ne pas regretter le thermique",
-  "chapo": null,
-  "resume": "Mercedes-AMG dévoile la variante 53 de sa nouvelle Classe C, un modèle 100 % électrique doté de deux moteurs. Cette sportive développe jusqu'à 680 ch et intègre une simulation de passages de rapports pour conserver les sensations de conduite thermique.",
-  "corps": [
-   "Ce nouveau modèle familial affiche des performances de haut vol avec un couple de 1080 Nm et un 0 à 100 km/h abattu en 3,2 secondes. Au-delà de la puissance brute, Mercedes-AMG a travaillé sur l'expérience de conduite en simulant des passages de vitesses, une fonctionnalité logicielle destinée à offrir un ressenti proche des motorisations traditionnelles de la marque tout en exploitant la réactivité de l'électrique."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/12/pre-media-26c0366-002.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/355981-mercedes-classe-c-electrique-une-premiere-version-amg-qui-ose-les-faux-passages-de-rapports-pour-ne-pas-regretter-le-thermique/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Mercedes-Benz Classe C",
-  "lieu": {
-   "nom": "Stuttgart, Allemagne",
-   "lat": 48.776,
-   "lon": 9.183
-  },
-  "produitsCites": [
-   {
-    "nom": "Mercedes-AMG Classe C 53"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "annoncé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-09T09:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/355981-mercedes-classe-c-electrique-une-premiere-version-amg-qui-ose-les-faux-passages-de-rapports-pour-ne-pas-regretter-le-thermique/",
-    "titre": "Mercedes Classe C électrique : une première version AMG qui ose les faux passages de rapports pour ne pas regretter le thermique",
-    "date": "2026-12-09T09:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://images.ctfassets.net/uaddx06iwzdz/68x0pmbcd87SupgTjjKdae/ed62088f04beb194ad2611eab62aa6e6/AS24_MercedesC53_01.jpg",
-    "credit": "Photo : AutoScout24",
-    "lien": "https://www.autoscout24.fr/informer/actualite/la-mercedes-classe-c-electrique-s-offre-une-version-amg-avec-680-ch-2026/",
-    "ia": false
-   },
-   {
-    "url": "https://s.yimg.com/lo/mysterio/api/2ff57615ed63982d7cd6f4aa5d5d32ea3563c59e2d05ab23f7d7c2b50a41defa/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Ffr%2F20minutes.fr%2Fc0671703ceac90c83f502b48fac11454.jpg",
-    "credit": "Photo : Yahoo Actualités",
-    "lien": "https://fr.news.yahoo.com/sport/mercedes-classe-c-amg-apr%C3%A8s-120236424.html",
-    "ia": false
-   },
-   {
-    "url": "https://s.yimg.com/lo/mysterio/api/a0308de31e87005a3cd7bcde762b9ce58104e36643123c9c83cfa4365c407c11/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Ffr%2F20minutes.fr%2Fe546d84d77869a54e4e8d0fa83e4149a.jpg_up.jpg",
-    "credit": "Photo : Yahoo Actualités",
-    "lien": "https://fr.news.yahoo.com/sport/mercedes-classe-c-%C3%A9lectrique-devient-100238707.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "af77499a20",
-  "titre": "Un faisceau laser pour mesurer la précision du temps entre Meudon et Paris",
-  "titreOriginal": "C’est quoi ce laser vert tiré entre Meudon et Paris qui va illuminer le ciel ce dimanche ?",
-  "chapo": null,
-  "resume": "Un tir laser sera effectué entre l'Observatoire de Meudon et celui de Paris pour mesurer avec précision le temps de trajet de la lumière. Cette expérience technologique permet de tester des systèmes de synchronisation et de mesure ultra-précise sur une distance de 8,5 kilomètres.",
-  "corps": [
-   "L'opération, prévue le 13 décembre 2026, consiste à envoyer un faisceau laser entre deux coupoles distantes de plusieurs kilomètres. En mesurant le temps de l'aller-retour du signal lumineux, les chercheurs valident des protocoles de métrologie optique. Ce type de mesure est essentiel pour le développement de réseaux de communication quantique et la synchronisation des horloges atomiques à haute précision."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT._XIo5RYmT0cSsSZphXMq6g&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Numerama via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/c-est-quoi-ce-laser-vert-tir%C3%A9-entre-meudon-et-paris-qui-va-traverser-le-ciel-ce-dimanche/ar-AA2jlZ1Z",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Observatoire de Paris",
-  "lieu": {
-   "nom": "Meudon, France",
-   "lat": 48.812,
-   "lon": 2.228
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "expérimental",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "emergentes",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-09T10:52:48.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/sciences/2396295-cest-quoi-ce-laser-vert-tire-entre-meudon-et-paris-qui-va-illuminer-le-ciel-ce-dimanche.html",
-    "titre": "C’est quoi ce laser vert tiré entre Meudon et Paris qui va illuminer le ciel ce dimanche ?",
-    "date": "2026-12-09T10:52:48.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/sciences/2396295-cest-quoi-ce-laser-vert-tire-entre-meudon-et-paris-qui-va-traverser-le-ciel-ce-dimanche.html",
-    "titre": "C’est quoi ce laser vert tiré entre Meudon et Paris qui va traverser le ciel ce dimanche ?",
-    "date": "2026-12-11T14:00:53.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "4d56c156c9",
-  "titre": "Mercedes-AMG C53 : la nouvelle sportive électrique en approche",
-  "titreOriginal": "Les performances de la nouvelle Mercedes-AMG C53 électrique sont déjà hallucinantes",
-  "chapo": null,
-  "resume": "Mercedes-AMG prépare l'arrivée de la C53, une berline sportive 100 % électrique qui promet des performances supérieures aux anciens modèles thermiques de la gamme. Ce nouveau véhicule s'inscrit dans la stratégie d'électrification du constructeur allemand pour ses modèles hautes performances.",
-  "corps": [
-   "Mercedes-AMG muscle son jeu avec l'annonce de la C53, une berline qui marque une étape importante dans la transition vers le tout électrique pour le département sportif de la marque. Bien qu'elle ne soit pas positionnée comme le remplaçant direct de la C63, ce modèle intermédiaire affiche des ambitions de puissance élevées, dépassant les capacités des versions thermiques et hybrides précédentes.",
-   "Cette nouvelle architecture électrique permet à Mercedes-AMG de repenser les standards de performance de ses berlines sportives. La C53 illustre la volonté du constructeur de conserver l'ADN dynamique de ses véhicules tout en adoptant des motorisations zéro émission, une transformation technologique majeure pour la gamme AMG."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://images.caradisiac.com/images/5/4/8/4/225484/S1-les-performances-de-la-nouvelle-mercedes-amg-c53-electrique-sont-deja-hallucinantes-900767.jpg",
-   "credit": "Photo : Caradisiac",
-   "lien": "https://www.caradisiac.com/les-performances-de-la-nouvelle-mercedes-amg-c53-electrique-sont-deja-hallucinantes-225484.htm#xtor=RSS-40",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Mercedes-AMG",
-  "lieu": {
-   "nom": "Stuttgart, Allemagne",
-   "lat": 48.776,
-   "lon": 9.183
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-09T11:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Caradisiac",
-    "url": "https://www.caradisiac.com/les-performances-de-la-nouvelle-mercedes-amg-c53-electrique-sont-deja-hallucinantes-225484.htm#xtor=RSS-40",
-    "titre": "Les performances de la nouvelle Mercedes-AMG C53 électrique sont déjà hallucinantes",
-    "date": "2026-12-09T11:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://images.caradisiac.com/images/5/4/8/4/225484/S1-les-performances-de-la-nouvelle-mercedes-amg-c53-electrique-sont-deja-hallucinantes-900771.jpg",
-    "credit": "Photo : Caradisiac",
-    "lien": "https://www.caradisiac.com/les-performances-de-la-nouvelle-mercedes-amg-c53-electrique-sont-deja-hallucinantes-225484.htm#xtor=RSS-40",
-    "ia": false
-   },
-   {
-    "url": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/i7QAhDgPSfak/v1/-1x-1.jpg",
-    "credit": "Photo : bloomberg.com",
-    "lien": "https://www.bloomberg.com/news/articles/2023-08-19/2024-mercedes-benz-amg-gt-photos-a-next-generation-sports-car?sref=VupOAcBv",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.motor1.com/images/mgl/jl9Gmo/s1/mercedes-amg-gt-coupe-2023.jpg",
-    "credit": "Photo : motor1.uol.com.br",
-    "lien": "https://motor1.uol.com.br/news/682489/mercedes-amggt-nova-geracao-2024/",
     "ia": false
    }
   ],
