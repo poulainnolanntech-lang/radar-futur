@@ -1,5 +1,237 @@
 [
  {
+  "id": "b1b604396b",
+  "titre": "NemesIIS : le ver qui automatise les attaques contre les serveurs IIS de Microsoft",
+  "titreOriginal": "NemesIIS : un ver automatise les attaques contre les serveurs Microsoft IIS",
+  "chapo": "Un nouveau ver, NemesIIS Autohunt, exploite la faille CVE‑2026‑142748 pour infecter automatiquement les serveurs IIS exposés, ciblant notamment la France et d’autres grands pays.",
+  "resume": "Le ver NemesIIS Autohunt, découvert par ESET, se propage sans intervention humaine en exploitant une vulnérabilité critique d’IIS. Il transforme chaque serveur compromis en relais pour infecter d’autres systèmes et télécharger des charges malveillantes supplémentaires.",
+  "corps": [
+   "Après la publication des correctifs de Microsoft, la vulnérabilité CVE‑2026‑142748 a rapidement été mise à profit par un ver baptisé NemesIIS Autohunt. Identifié par les chercheurs d’ESET, ce logiciel malveillant cible les serveurs IIS exécutant ASP.NET sur le .NET Framework, avec un score CVSS de 9,8, permettant l’exécution de code à distance sans authentification. Une fois installé, le ver se propage automatiquement, chaque serveur infecté servant de point de départ pour attaquer d’autres cibles vulnérables, et peut télécharger d’autres programmes malveillants.",
+   "Les investigations montrent que le ver privilégie une liste de 34 pays, dont la France, les États-Unis, l’Allemagne, le Royaume‑Uni et la Chine, dans environ 70 % des cas. Des campagnes parallèles ont déjà conduit à des déploiements de rançongiciels quelques heures après l’exploitation initiale. Bien que Microsoft et ESET n’aient pas communiqué le nombre exact d’infections, les équipes de Sophos ont détecté plus de 1 600 serveurs IIS compromis chez plus de 1 200 clients dans le monde entre le 8 et le 13 décembre."
+  ],
+  "lexique": [
+   {
+    "terme": "ver informatique",
+    "definition": "Programme malveillant autonome qui se réplique en infectant d’autres systèmes sans intervention humaine."
+   },
+   {
+    "terme": "CVE",
+    "definition": "Common Vulnerabilities and Exposures, un identifiant public attribué à une faille de sécurité."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/Sans_titre_24_novembre_2026_a_22_48_07_40e0add1c1.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nemesiis-un-ver-automatise-les-attaques-contre-les-serveurs-microsoft-iis",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le ver scanne Internet à la recherche de serveurs IIS exposés et vulnérables, exploite la faille CVE‑2026‑142748 pour exécuter du code à distance, puis installe un module de persistance et se réplique en utilisant le serveur compromis comme relais pour infecter d’autres cibles.",
+   "applications": "Principalement utilisé à des fins de cybercriminalité : vol de données, déploiement de ransomwares et création de botnets pour des attaques massives."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft Internet Information Services",
+  "lieu": {
+   "nom": "Redmond, États‑Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T07:28:05.156Z",
+  "dateOriginale": "2026-12-17T07:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nemesiis-un-ver-automatise-les-attaques-contre-les-serveurs-microsoft-iis",
+    "titre": "NemesIIS : un ver automatise les attaques contre les serveurs Microsoft IIS",
+    "date": "2026-12-17T07:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/quantum_act_commission_europeenne_strasbourg_f5e2f6405e.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nemesiis-un-ver-automatise-les-attaques-contre-les-serveurs-microsoft-iis",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/pexels_ann_hannes_45017_38486967_6455d177d5.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nemesiis-un-ver-automatise-les-attaques-contre-les-serveurs-microsoft-iis",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/oracle24shell_faille_critique_oracle_database_jpg_588b696127.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nemesiis-un-ver-automatise-les-attaques-contre-les-serveurs-microsoft-iis",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Sans_titre_27_novembre_2026_a_11_23_19_84d3b0be0b.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nemesiis-un-ver-automatise-les-attaques-contre-les-serveurs-microsoft-iis",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "d408aa9605",
+  "titre": "Waymo : les robotaxis plus sûrs que les conducteurs humains",
+  "titreOriginal": "Les robotaxis de Waymo conduisent toujours mieux que les humains",
+  "chapo": "Les données récentes de Waymo confirment une tendance forte : ses véhicules autonomes réduisent drastiquement les risques d'accidents graves par rapport aux conducteurs humains.",
+  "resume": "Waymo a publié des statistiques comparatives montrant une baisse significative des accidents corporels et graves pour ses robotaxis. L'entreprise souligne une sécurité accrue, notamment pour les usagers vulnérables comme les piétons et cyclistes.",
+  "corps": [
+   "La filiale d'Alphabet a mis à jour ses données de sécurité en intégrant onze agglomérations américaines, totalisant près de 546 millions de kilomètres parcourus sans conducteur. Les chiffres sont sans appel : à distance équivalente, les robotaxis Waymo sont impliqués dans 84 % d'accidents corporels en moins que les automobilistes humains. Plus impressionnant encore, le taux d'accidents ayant entraîné des blessures graves ou des décès chute de 95 %.",
+   "Ces performances s'étendent à la protection des usagers vulnérables, avec une réduction de 93 % des accidents impliquant des piétons et des motards, ainsi que 89 % pour les cyclistes. Bien que Waymo admette que les comparaisons comportent des limites — notamment parce que les humains ne déclarent pas tous les petits accrochages que les capteurs des robotaxis enregistrent systématiquement — l'écart de sécurité reste statistiquement très marqué dans les zones urbaines analysées."
+  ],
+  "lexique": [
+   {
+    "terme": "Lidar",
+    "definition": "Technologie de télédétection par laser qui permet de créer une carte 3D précise de l'environnement immédiat du véhicule."
+   },
+   {
+    "terme": "Robotaxi",
+    "definition": "Véhicule autonome utilisé pour le transport de passagers, fonctionnant sans chauffeur humain à bord."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/2018_Jaguar_I-Pace_EV400_AWD_Front.jpg/1280px-2018_Jaguar_I-Pace_EV400_AWD_Front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Vauxford — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:2018_Jaguar_I-Pace_EV400_AWD_Front.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système de conduite autonome de Waymo s'appuie sur une fusion de capteurs (lidar, caméras, radars) et des algorithmes d'intelligence artificielle pour analyser l'environnement en temps réel, anticiper les trajectoires des autres usagers et prendre des décisions de conduite sans intervention humaine.",
+   "applications": "Déploiement de services de transport de personnes (robotaxis) en milieu urbain dense."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Waymo",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "produitsCites": [
+   {
+    "nom": "Jaguar I-PACE (Waymo Driver)"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T07:28:05.156Z",
+  "dateOriginale": "2026-12-17T07:02:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/17/les-robotaxis-de-waymo-conduisent-toujours-mieux-que-les-humains/",
+    "titre": "Les robotaxis de Waymo conduisent toujours mieux que les humains",
+    "date": "2026-12-17T07:02:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "50ac7e3562",
+  "titre": "Windows 11 : la barre de recherche devient un centre d'actions rapide",
+  "titreOriginal": "Windows 11 : Microsoft va transformer la barre de recherche en barre à tout faire",
+  "chapo": "Microsoft teste une évolution majeure de la barre de recherche de Windows 11, visant à transformer cet outil en un véritable tableau de bord pour exécuter des commandes système complexes sans quitter le bureau.",
+  "resume": "La firme de Redmond intègre de nouvelles capacités à la barre de recherche de Windows 11, permettant désormais des calculs, des conversions et l'accès direct aux paramètres système. Cette mise à jour vise à fluidifier l'usage quotidien en centralisant des actions techniques au sein d'une interface unique.",
+  "corps": [
+   "Dans la dernière build Insider (26340.10280), Microsoft expérimente une refonte fonctionnelle de la barre de recherche de Windows 11. L'objectif est de dépasser la simple recherche de fichiers ou de résultats web pour permettre l'exécution directe de tâches système. Les utilisateurs pourront bientôt effectuer des calculs, des conversions d'unités, ouvrir le Terminal ou l'Invite de commande en mode administrateur, et même activer un VPN directement depuis cette interface.",
+   "Parallèlement à ces ajouts, Microsoft travaille sur une optimisation de l'Explorateur de fichiers, notamment sur la fonction de glisser-déposer. L'éditeur promet une meilleure cohérence visuelle, incluant des aperçus d'icônes plus fiables et une meilleure intégration du mode sombre pour les info-bulles. Aucune date de déploiement officiel n'a été communiquée pour ces fonctionnalités, actuellement réservées au canal expérimental."
+  ],
+  "lexique": [
+   {
+    "terme": "Build Insider",
+    "definition": "Version de développement d'un logiciel distribuée à une communauté de testeurs avant sa publication officielle pour corriger les bugs et valider les nouvelles fonctionnalités."
+   },
+   {
+    "terme": "Terminal",
+    "definition": "Interface en ligne de commande permettant d'interagir directement avec le système d'exploitation via des instructions textuelles."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2460445/raw",
+   "credit": "Photo : Télécharger",
+   "lien": "https://www.clubic.com/actualite-633169-windows-11-va-vous-permettre-de-piloter-votre-pc-en-langage-naturel-depuis-sa-barre-de-recherche.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La barre de recherche interroge désormais les API système et les services locaux pour exécuter des commandes (VPN, Terminal, calculs) sans nécessiter l'ouverture manuelle des menus de configuration.",
+   "applications": "Gain de productivité pour les utilisateurs avancés et les administrateurs système en réduisant le nombre de clics nécessaires pour accéder aux outils de gestion du PC."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 11",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T07:28:05.156Z",
+  "dateOriginale": "2026-12-17T07:08:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/windows-11-microsoft-va-transformer-la-barre-de-recherche-en-barre-a-tout-faire.html",
+    "titre": "Windows 11 : Microsoft va transformer la barre de recherche en barre à tout faire",
+    "date": "2026-12-17T07:08:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.cNuwO8qJ1fcFRAr7z0ECAw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : 01net",
+    "lien": "https://www.01net.com/astuces/windows-11-comment-activer-la-nouvelle-barre-de-recherche.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "a88225467d",
   "titre": "Boston Dynamics : le robot Atlas s'intègre dans la logistique",
   "titreOriginal": "Un robot humanoïde qui se corrige : Boston Dynamics dévoile Atlas à l'œuvre dans la logistique automobile",
@@ -78078,160 +78310,6 @@
     "url": "https://cdn.lesnumeriques.com/optim/news/26/269521/f9851192-compte-chatgpt-suspendu-24-heures-pourquoi-openai-durcit-ses-regles-contre-la-violence__1200_900__0-269-5472-3354.jpg",
     "credit": "Photo : Les Numériques",
     "lien": "https://www.lesnumeriques.com/intelligence-artificielle/compte-chatgpt-suspendu-24-heures-pourquoi-openai-durcit-ses-regles-contre-la-violence-n269521.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "d1b73deeb5",
-  "titre": "L’Allemagne ouvre la voie aux véhicules autonomes, mais l’Europe reste un frein",
-  "titreOriginal": "L’Allemagne réforme sa loi sur la conduite autonome, mais l’Europe reste le vrai obstacle",
-  "chapo": null,
-  "resume": "Berlin propose de centraliser les autorisations pour les services de véhicules autonomes, mais la limite européenne de 1 500 véhicules par type et par an empêche une diffusion rapide. La réforme vise à accélérer les tests vers un service commercial.",
-  "corps": [
-   "Le ministère fédéral des Transports allemand prévoit de simplifier la procédure d’autorisation en la concentrant au KBA, afin de permettre aux entreprises de lancer des services de mobilité sans chauffeur. Malgré cette initiative, la réglementation européenne impose un plafond de 1 500 véhicules autonomes de niveau 4 par type et par an, ce qui constitue un obstacle majeur à l’expansion.",
-   "Cette restriction européenne empêche la mise en service de flotte plus importante, même si l’Allemagne a déjà autorisé des essais sur route ouverte pour des véhicules de niveau 4."
-  ],
-  "lexique": null,
-  "videos": [
-   "tZitYg_TJEs"
-  ],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.rG9O1eFjg9aqsRQPweDCIg&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Numerama via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/l-allemagne-r%C3%A9forme-sa-loi-sur-la-conduite-autonome-mais-l-europe-reste-le-vrai-obstacle/ar-AA2jllar",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automatisation",
-  "verifieWeb": false,
-  "score": 36,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-11T10:08:11.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/vroom/2398979-lallemagne-reforme-sa-loi-sur-la-conduite-autonome-mais-leurope-reste-le-vrai-obstacle.html",
-    "titre": "L’Allemagne réforme sa loi sur la conduite autonome, mais l’Europe reste le vrai obstacle",
-    "date": "2026-12-11T10:08:11.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "videoFr": true,
-  "lieuEssai": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "95b2569913",
-  "titre": "Flare révèle que des milliers d’équipements de télémétrie sont exposés sur Internet",
-  "titreOriginal": "Télémétrie industrielle : Flare révèle des milliers d'équipements exposés sur Internet",
-  "chapo": null,
-  "resume": "Une étude de Flare a identifié plus de 5 000 équipements de télémétrie exposés sans authentification, révélant des informations sensibles sur les stations et leurs données. Les chercheurs n’ont pas testé l’exécution de commandes, mais la vulnérabilité est grave.",
-  "corps": [
-   "Les systèmes de surveillance de niveaux d’eau, de collecte de données environnementales et de guidage d’engins agricoles peuvent divulguer des informations opérationnelles via des interfaces accessibles sans authentification. Flare a analysé les données de reconnaissance passive recueillies les 5 et 6 septembre 2026.",
-   "Les résultats montrent que ces équipements exposent l’identité des stations, la structure des données collectées et les caractéristiques techniques, ce qui constitue un risque important pour la cybersécurité industrielle."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/tesla_tableau_de_bord_conduite_assistee_europe_975f311cc5.jpg",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/telemetrie-industrielle-flare-revele-des-milliers-d-equipements-exposes-sur-internet",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 36,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-11T10:14:15.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/telemetrie-industrielle-flare-revele-des-milliers-d-equipements-exposes-sur-internet",
-    "titre": "Télémétrie industrielle : Flare révèle des milliers d'équipements exposés sur Internet",
-    "date": "2026-12-11T10:14:15.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "lieuEssai": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "c2803ef330",
-  "titre": "Cloudflare suspend son DNS 1.1.1.1 en Belgique suite à une ordonnance judiciaire",
-  "titreOriginal": "Cloudflare suspend son DNS 1.1.1.1 en Belgique sur fond de blocage judiciaire",
-  "chapo": null,
-  "resume": "Cloudflare a retiré son résolveur DNS public 1.1.1.1 du marché belge pour éviter de devoir appliquer un blocage de sites jugés illégaux. L’entreprise conteste la décision et menace de sanctions financières.",
-  "corps": [
-   "Suite à une ordonnance du tribunal de Bruxelles, Cloudflare a suspendu son service DNS 1.1.1.1 en Belgique à partir du 2 janvier 2027. L’ordonnance exigeait le blocage d’accès à des sites de diffusion illégale de contenus sportifs.",
-   "Cloudflare a choisi de retirer le service plutôt que de mettre en place les filtres imposés, estimant que la décision était prise sans possibilité de présenter ses arguments. L’entreprise menace de sanctions pouvant atteindre 100 000 € par jour en cas de non‑respect."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://img.generation-nt.com/cloudflare-dns-public-belgique_04B002A301735305.webp",
-   "credit": "Photo : Génération NT",
-   "lien": "https://www.generation-nt.com/actualites/cloudflare-retrait-dns-publie-belgique-piratage-dazn-2085915",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "modeleIA": "openai/gpt-oss-20b",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 36,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T00:24:50.761Z",
-  "dateOriginale": "2026-12-11T10:48:57.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/cloudflare-suspend-son-dns-1-1-1-1-en-belgique-sur-fond-de-blocage-judiciaire",
-    "titre": "Cloudflare suspend son DNS 1.1.1.1 en Belgique sur fond de blocage judiciaire",
-    "date": "2026-12-11T10:48:57.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "lieuEssai": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/planet_volumes_7d_Rmp_T3vx_V8_unsplash_80d98b0a9d.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/cloudflare-suspend-son-dns-1-1-1-1-en-belgique-sur-fond-de-blocage-judiciaire",
     "ia": false
    }
   ],
