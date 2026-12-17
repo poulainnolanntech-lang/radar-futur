@@ -6565,5 +6565,183 @@
    "Doute signalé par l'IA : La source affirme que plus de 600 Cybercabs sans volant circulent déjà en service commercial à Austin et mentionne une date incohérente de mi-décembre 2026, ce qui semble exagéré ou en avance sur le calendrier industriel réel."
   ],
   "recuLe": "2026-12-17T10:57:21.093Z"
+ },
+ {
+  "id": "47a82ff52a",
+  "titre": "SpaceX et Broadcom préparent une puce IA sur mesure pour 2028",
+  "titreOriginal": "SpaceX préparerait sa propre puce IA avec Broadcom",
+  "chapo": "Lancé par Elon Musk, le projet vise à réduire la dépendance aux GPU de Nvidia en développant un processeur spécialisé, fabriqué par TSMC.",
+  "resume": "SpaceX collabore avec Broadcom pour concevoir une puce dédiée à l'intelligence artificielle, avec une production envisagée à partir de mi-2028. La fabrication sera assurée par TSMC, tandis que SpaceX maintient ses partenariats avec Nvidia.",
+  "corps": [
+   "Selon des informations révélées par Reuters, SpaceX travaille actuellement sur le développement d'un processeur spécialisé pour les traitements d'intelligence artificielle. Ce projet, mené en partenariat avec Broadcom, a pour objectif principal de limiter la dépendance de l'entreprise aux cartes graphiques de Nvidia, devenues essentielles pour l'entraînement des grands modèles. Broadcom apporte son expertise dans la conception de circuits intégrés personnalisés, une compétence qu'il met déjà au service de Google pour ses TPU (Tensor Processing Units).",
+   "Le calendrier du projet reste encore incertain : une production est envisagée à partir de la mi-2028, mais la conception pourrait ne pas être finalisée avant 2029. La fabrication des puces sera confiée à TSMC, le fondeur taïwanais, et non à Terafab, l'usine de semi-conducteurs que Tesla et SpaceX préparent au Texas. Cette distinction souligne que même les géants de la tech restent dépendants de fondeurs spécialisés pour la production physique de leurs architectures, même s'ils maîtrisent la conception. Par ailleurs, ce nouveau développement ne remet pas en cause les accords existants de SpaceX avec Nvidia, qui a récemment finalisé un contrat de location de puces Vera Rubin via une entité d'Apollo Global Management."
+  ],
+  "lexique": [
+   {
+    "terme": "TPU",
+    "definition": "Tensor Processing Unit, un processeur spécialisé conçu par Google pour accélérer les calculs d'intelligence artificielle, en alternative aux GPU généralistes."
+   },
+   {
+    "terme": "Fondeur",
+    "definition": "Entreprise spécialisée dans la fabrication physique des circuits intégrés à partir de plans fournis par des concepteurs, comme TSMC."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La puce est un processeur spécialisé conçu pour optimiser les performances, la consommation énergétique et les coûts d'exploitation pour les charges de travail IA, en s'appuyant sur l'expertise de Broadcom dans les ASIC et la fabrication de TSMC.",
+   "applications": "Infrastructures de calcul cloud, entraînement et inférence de grands modèles d'intelligence artificielle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "SpaceX",
+  "lieu": {
+   "nom": "Hawthorne, États-Unis",
+   "lat": 34.14,
+   "lon": -118.44
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 52,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T11:21:08.447Z",
+  "dateOriginale": "2026-12-17T10:08:02.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/spacex-preparerait-sa-propre-puce-ia-avec-broadcom",
+    "titre": "SpaceX préparerait sa propre puce IA avec Broadcom",
+    "date": "2026-12-17T10:08:02.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : Le projet est encore à un stade préliminaire et le calendrier est incertain (production mi-2028 vs conception 2029), basé sur des sources non officielles citées par Reuters."
+  ],
+  "recuLe": "2026-12-17T11:21:08.447Z"
+ },
+ {
+  "id": "326196e912",
+  "titre": "Cyberattaque : fuite de données présumée chez Jacquie et Michel",
+  "titreOriginal": "Jacquie et Michel : les données de près de 67 000 membres potentiellement dans la nature",
+  "chapo": "Une base de données contenant les informations de près de 67 000 utilisateurs du site Jacquie et Michel aurait été compromise, exposant des numéros de téléphone et des adresses e-mail.",
+  "resume": "Un pirate informatique revendique l'exfiltration d'une base de données appartenant au site Jacquie et Michel. Bien que non confirmée, cette intrusion soulève des inquiétudes quant à la sécurité des données personnelles des membres.",
+  "corps": [
+   "L'alerte a été donnée par un pirate se faisant appeler « normitek58 » sur un forum spécialisé, affirmant détenir une base de données issue du site Jacquie et Michel. Selon les analyses effectuées par le collectif FrenchBreaches, le fichier contiendrait 66 743 identifiants uniques, plus de 62 000 numéros de téléphone, ainsi que des adresses e-mail et des données de localisation. Aucune information bancaire ou document d'identité officiel ne semble figurer dans cet échantillon.",
+   "À ce stade, l'entreprise n'a ni confirmé ni infirmé l'incident, et l'origine exacte de ces données reste à déterminer : il pourrait s'agir d'une intrusion récente ou de la remise en circulation d'une base de données plus ancienne. Cette fuite expose potentiellement les utilisateurs à des campagnes de hameçonnage (phishing) ou à des tentatives de chantage, compte tenu de la nature sensible du service concerné."
+  ],
+  "lexique": [
+   {
+    "terme": "Hameçonnage (Phishing)",
+    "definition": "Technique frauduleuse utilisée par des pirates pour inciter les utilisateurs à divulguer des informations confidentielles en se faisant passer pour une entité de confiance."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le pirate aurait extrait une base de données SQL ou un fichier équivalent contenant les informations personnelles des utilisateurs stockées sur les serveurs du site.",
+   "applications": "Non applicable."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "France",
+   "lat": 46.228,
+   "lon": 2.214
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T11:21:08.447Z",
+  "dateOriginale": "2026-12-17T11:16:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/societe-numerique/jacquie-et-michel-les-donnees-de-pres-de-67-000-membres-potentiellement-dans-la-nature-n269748.html",
+    "titre": "Jacquie et Michel : les données de près de 67 000 membres potentiellement dans la nature",
+    "date": "2026-12-17T11:16:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : L'incident n'a pas été confirmé par l'entreprise concernée et il pourrait s'agir d'une ancienne base de données."
+  ],
+  "recuLe": "2026-12-17T11:21:08.447Z"
+ },
+ {
+  "id": "41b4d6c5ee",
+  "titre": "Cyberattaque chez Linxo : 400 000 comptes exposés",
+  "titreOriginal": "Les IBAN de 400 000 Français piratés : une app du Crédit Agricole a été compromise",
+  "chapo": "L'agrégateur de comptes Linxo, filiale du Crédit Agricole, a subi une intrusion informatique majeure. Si les accès bancaires restent sécurisés, les données personnelles de milliers d'utilisateurs ont été dérobées.",
+  "resume": "Une cyberattaque a permis à des pirates d'accéder aux données personnelles et financières de 400 000 utilisateurs de l'application Linxo. L'entreprise assure que les identifiants de connexion bancaire n'ont pas été compromis.",
+  "corps": [
+   "Le 14 décembre 2026, l'application Linxo a été la cible d'une intrusion malveillante. Cette faille de sécurité a permis à des tiers d'accéder à une base de données contenant les informations personnelles de 400 000 utilisateurs. Parmi les éléments compromis figurent les noms, prénoms, adresses e-mail, IBAN, ainsi que les soldes et l'historique des transactions bancaires.",
+   "Bien que l'incident soit désormais circonscrit, il souligne les risques inhérents aux agrégateurs de comptes. Linxo précise toutefois que les identifiants et mots de passe permettant d'accéder aux comptes bancaires n'ont pas été dérobés, rendant impossible toute opération frauduleuse directe sur les comptes. Cette fuite expose néanmoins les victimes à un risque accru de tentatives de phishing, les données volées pouvant être utilisées pour crédibiliser des fraudes au faux conseiller bancaire."
+  ],
+  "lexique": [
+   {
+    "terme": "Agrégateur de comptes",
+    "definition": "Service numérique qui centralise les informations de plusieurs comptes bancaires au sein d'une interface unique."
+   },
+   {
+    "terme": "IBAN",
+    "definition": "International Bank Account Number, code normalisé permettant d'identifier un compte bancaire de manière unique à l'échelle internationale."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Linxo fonctionne comme un agrégateur de comptes bancaires, utilisant des API sécurisées pour se connecter aux interfaces des différentes banques partenaires et centraliser les données financières dans une application unique.",
+   "applications": "Gestion et centralisation de finances personnelles, suivi des dépenses et analyse budgétaire."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Linxo",
+  "lieu": {
+   "nom": "Boulogne-Billancourt, France",
+   "lat": 48.836,
+   "lon": 2.241
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T11:21:08.447Z",
+  "dateOriginale": "2026-12-17T11:00:17.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/iban-400-000-francais-pirates-app-credit-agricole-a-ete-compromise.html",
+    "titre": "Les IBAN de 400 000 Français piratés : une app du Crédit Agricole a été compromise",
+    "date": "2026-12-17T11:00:17.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (historique) avec une seule source"
+  ],
+  "recuLe": "2026-12-17T11:21:08.447Z"
  }
 ]
