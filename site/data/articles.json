@@ -886,28 +886,29 @@
  },
  {
   "id": "fc1f62d1ad",
-  "titre": "Gemini Titanium : l'IA de Google DeepMind traque les failles de sécurité",
+  "titre": "Gemini Titanium : le modèle de Google DeepMind traque les failles de sécurité",
   "titreOriginal": "Gemini Titanium : le nouveau modèle IA de Google DeepMind qui découvre 5 fois plus de failles",
-  "chapo": "Google DeepMind dévoile Gemini Titanium, un modèle d'intelligence artificielle spécialisé capable d'identifier et de corriger automatiquement les vulnérabilités logicielles.",
-  "resume": "Face à la sophistication croissante des cyberattaques dopées à l'intelligence artificielle, Google DeepMind présente Gemini Titanium. Ce nouveau modèle a démontré sa capacité à débusquer cinq fois plus de failles informatiques que ses rivaux tout en générant des correctifs fiables.",
+  "chapo": "Google DeepMind dévoile Gemini Titanium, une intelligence artificielle spécialisée dans la traque et la correction des failles informatiques.",
+  "resume": "Face à la montée des cyberattaques dopées à l'IA, Google DeepMind introduit Gemini Titanium, un modèle dédié à la cybersécurité. Capable de détecter, tester et corriger des vulnérabilités logicielles, il a permis de révéler plus d'une centaine de failles zero-day en un temps record.",
   "corps": [
-   "La prolifération des cyberattaques automatisées et assistées par des modèles d'intelligence artificielle fragilise grandement les infrastructures numériques mondiales. Pour contrer cette menace grandissante, Google DeepMind a développé Gemini Titanium, un système d'IA conçu spécifiquement pour la défense et la recherche avancée en cybersécurité.",
-   "Ce modèle est capable d'analyser le code source pour y détecter des vulnérabilités, de vérifier si elles sont réellement exploitables, de proposer des correctifs et même d'effectuer la rétro-ingénierie de programmes malveillants. Lors d'une phase de test menée auprès de cinq groupes de chercheurs, l'outil a permis d'isoler plus d'une centaine de vulnérabilités inédites en seulement 48 heures.",
-   "Associé à CodeMender, la plateforme interne de Google dédiée à la correction logicielle automatisée, Gemini Titanium s'est illustré sur le code en C++ du projet Chromium. Le modèle y a découvert 140 failles dites « zero-day », repérant cinq fois plus d'anomalies vérifiées que les modèles concurrents. D'après Google, plus de 97 % des correctifs produits par l'outil affichent une qualité supérieure à ceux des autres IA testées.",
-   "En raison des risques liés au détournement d'une telle technologie à des fins offensives, Google opte pour une diffusion très encadrée. Gemini Titanium sera mis à disposition de manière progressive et réservé aux organisations agréées au sein de Fairwind Beacon, le palier d'accès le plus strict de son programme pour la cybersécurité."
+   "Le secteur de la cybersécurité fait face à une complexité croissante des attaques informatiques, amplifiée par l'usage des modèles d'intelligence artificielle. Pour tenter d'endiguer ce phénomène, Google DeepMind a présenté Gemini Titanium, un nouveau modèle d'IA spécifiquement conçu pour renforcer la défense des systèmes numériques.",
+   "Ce système ne se limite pas à un rôle passif d'analyse. Gemini Titanium est capable de détecter des vulnérabilités, de vérifier si elles sont réellement exploitables, de proposer des correctifs et de procéder à la rétro-ingénierie de logiciels malveillants. Mis à la disposition de cinq chercheurs et équipes de recherche, le modèle a permis de débusquer plus de 100 failles zero-day en l'espace de 48 heures seulement.",
+   "Pour évaluer son efficacité concrète, l'outil a été connecté à CodeMender, la solution interne de Google pour la détection et la correction automatisée des failles. Déployé sur le code source en C++ du projet Chromium, Gemini Titanium a repéré cinq fois plus de failles vérifiées que les modèles concurrents comparables, mettant en évidence un total de 140 vulnérabilités zero-day.",
+   "Au-delà de la découverte des brèches, l'IA se distingue par la pertinence des réparations proposées. Selon Google, plus de 97 % des correctifs générés par Titanium ont été jugés de meilleure qualité que ceux conçus par des modèles rivaux.",
+   "En raison de sa puissance et des risques d'utilisation détournée, Google encadre étroitement la diffusion de sa technologie. Gemini Titanium fera l'objet d'un déploiement progressif et limité, réservé aux organisations sélectionnées dans le cadre de Fairwind Beacon, le palier d'accès le plus exigeant de son programme de recherche en cybersécurité Fairwind."
   ],
   "lexique": [
    {
     "terme": "Faille zero-day",
-    "definition": "Vulnérabilité informatique inconnue des concepteurs du logiciel ou pour laquelle aucun correctif officiel n'existe encore."
+    "definition": "Vulnérabilité informatique inconnue des concepteurs du logiciel ou n'ayant pas encore reçu de correctif officiel, particulièrement dangereuse car exploitable immédiatement."
    },
    {
     "terme": "Rétro-ingénierie",
-    "definition": "Méthode consistant à désassembler un logiciel ou un code malveillant pour comprendre son fonctionnement interne sans avoir son code source d'origine."
+    "definition": "Méthode consistant à analyser le fonctionnement interne d'un programme informatique ou d'un malware pour comprendre son comportement sans avoir accès à son code source d'origine."
    },
    {
     "terme": "Patch",
-    "definition": "Morceau de code conçu pour mettre à jour un logiciel afin de corriger un dysfonctionnement ou combler une faille de sécurité."
+    "definition": "Morceau de code conçu pour mettre à jour un logiciel existant afin de corriger des bogues ou de combler des brèches de sécurité."
    }
   ],
   "videos": [
@@ -920,10 +921,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Gemini Titanium inspecte les lignes de code informatique afin de repérer les erreurs d'architecture ou de programmation. Il teste l'exploitabilité de ces anomalies pour écarter les faux positifs, procède à l'analyse de malwares et rédige directement le code correctif pour combler les failles.",
-   "innovation": "Le modèle multiplie par cinq la détection de vulnérabilités logicielles vérifiées par rapport aux technologies existantes et génère des patchs de sécurité jugés supérieurs à ceux des IA concurrentes dans 97 % des cas.",
-   "applications": "Audit automatisé de bases de code volumineuses, sécurisation préventive de logiciels majeurs, analyse approfondie de codes malveillants et assistance aux équipes de cybersécurité.",
-   "limites": "La puissance de l'outil présente des risques de double usage en cas de mauvaise utilisation, ce qui contraint l'éditeur à restreindre très fortement son accès."
+   "fonctionnement": "Le modèle analyse le code source (comme celui de Chromium en C++) via l'outil CodeMender. Il identifie les failles potentielles, vérifie si elles peuvent être exploitées par des pirates, procède à l'analyse inverse de malwares et génère automatiquement des correctifs de code.",
+   "innovation": "Gemini Titanium est capable de déceler cinq fois plus de failles logicielles vérifiées que les modèles d'IA concurrents et produit des patchs de sécurité jugés supérieurs à ceux des outils existants dans plus de 97 % des cas.",
+   "applications": "Détection automatisée de vulnérabilités logicielles, génération de correctifs de sécurité, analyse de malwares et audit de sécurité pour les grandes bases de code.",
+   "limites": "L'accès à l'outil est très restreint et strictement réservé aux organisations agréées dans le cadre du programme Fairwind Beacon pour éviter les détournements malveillants."
   },
   "format": "complet",
   "sujetWikipedia": "Google DeepMind",
@@ -932,7 +933,7 @@
    "lat": 51.507,
    "lon": -0.128
   },
-  "modeleIA": "gemini-3.8-flash",
+  "modeleIA": "gemini-3.7-flash",
   "maturite": "experimentation",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -941,10 +942,10 @@
   "score": 74,
   "niveau": "exceptionnel",
   "meconnue": false,
-  "nbSources": 4,
+  "nbSources": 5,
   "date": "2026-12-17T12:09:26.474Z",
   "dateOriginale": "2026-12-17T12:06:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-17T12:55:29.073Z",
   "sources": [
    {
     "nom": "Clubic",
@@ -979,9 +980,16 @@
     "langue": "fr",
     "extrait": "Google Gemini Titanium : modèle IA de cybersécurité. Google Gemini Titanium : modèle IA de cybersécurité KarloBag.eu",
     "verification": true
+   },
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274414/batterie-de-nouveaux-llm-chez-google-dont-gemini-titanium-pour-la-cybersecurite/",
+    "titre": "Batterie de nouveaux LLM chez Google, dont Gemini Titanium pour la cybersécurité",
+    "date": "2026-12-17T12:47:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 4,
+  "sourcesRedigees": 5,
   "themeOK": true,
   "galerie": [
    {
