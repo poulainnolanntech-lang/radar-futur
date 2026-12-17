@@ -1,5 +1,201 @@
 [
  {
+  "id": "acb59bc6af",
+  "titre": "Une faille critique dans le noyau Linux découverte",
+  "titreOriginal": "Devenir « root en moins d’une seconde » : un chercheur déniche Dirty Wrap, une faille tapie dans Linux depuis 2018",
+  "chapo": "Baptisée Dirty Wrap, une vulnérabilité présente dans le noyau Linux depuis 2018 permet à un utilisateur standard d'obtenir les privilèges administrateur en un instant.",
+  "resume": "Une faille de sécurité majeure nommée Dirty Wrap a été découverte dans le noyau Linux, permettant d'élever ses privilèges en moins d'une seconde. Le problème, lié au composant kTLS, a d'ores et déjà été corrigé par les développeurs.",
+  "corps": [
+   "Révélée en décembre 2026 par le chercheur Juan Agustin Niccolini, la faille référencée CVE-2026-145930 touche le noyau Linux. Elle permet à un simple utilisateur d'acquérir les pleins pouvoirs sur une machine avec une grande fiabilité, affectant plusieurs distributions majeures comme Ubuntu, Debian, Red Hat et Fedora.",
+   "La vulnérabilité exploite un défaut dans kTLS, le composant en charge du chiffrement des échanges réseau. En contournant les restrictions de modification des fichiers protégés en mémoire vive, un acteur malveillant peut altérer des programmes systèmes sensibles et potentiellement s'échapper de conteneurs Docker.",
+   "Bien que cette attaque nécessite de pouvoir déjà exécuter du code sur la machine visée et ne permette pas un piratage direct à distance, elle représente un risque sérieux pour les serveurs partagés et le cloud. Une correction a été apportée au code, mais le déploiement des mises à jour sur l'ensemble des distributions reste en cours."
+  ],
+  "lexique": [
+   {
+    "terme": "Noyau Linux",
+    "definition": "Le composant central du système d'exploitation Linux qui fait l'intermédiaire entre le matériel et les logiciels."
+   },
+   {
+    "terme": "kTLS",
+    "definition": "Un sous-système du noyau Linux permettant de gérer le chiffrement des connexions réseau directement au niveau du noyau pour améliorer les performances."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image1.slideserve.com/1945049/noyau-linux-l.jpg",
+   "credit": "Photo : slideserve.com",
+   "lien": "https://www.slideserve.com/faunia/pr-histoire-et-histoire-de-linux",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite une mauvaise gestion de l'espace circulaire par kTLS lors du chiffrement des échanges réseau, permettant de corrompre des fichiers protégés conservés en mémoire vive pour obtenir les droits administrateur.",
+   "applications": "Sécurisation des serveurs informatiques, des environnements cloud et des conteneurs virtuels."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Noyau Linux",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T12:44:07.677Z",
+  "dateOriginale": "2026-12-17T12:40:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2403423-devenir-root-en-moins-dune-seconde-un-chercheur-deniche-dirty-wrap-une-faille-tapie-dans-linux-depuis-2018.html",
+    "titre": "Devenir « root en moins d’une seconde » : un chercheur déniche Dirty Wrap, une faille tapie dans Linux depuis 2018",
+    "date": "2026-12-17T12:40:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://tuto.joliciel.org/assets/images/kernel_shell-ef8af2d83e24ee37c25ae02a4c942f1e.png",
+    "credit": "Photo : tuto.joliciel.org",
+    "lien": "https://tuto.joliciel.org/docs/OPS/Linux/Decouvrir_Linux/",
+    "ia": false
+   },
+   {
+    "url": "https://www.inetdoc.net/guides/linux.networking/images/noyau.png",
+    "credit": "Photo : inetdoc.net",
+    "lien": "https://www.inetdoc.net/guides/linux.networking/linux.networking.presentation.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.hostragons.com/images/blog/fr/personnalisation-du-noyau-compilation-du-noyau-linux.jpg",
+    "credit": "Photo : hostragons.com",
+    "lien": "https://www.hostragons.com/fr/blog/personnalisation-du-noyau-compilation-du-noyau-linux/",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/617130695/original/fd31dd4c62/1?v=1",
+    "credit": "Photo : fr.scribd.com",
+    "lien": "https://fr.scribd.com/document/617130695/Noyau-linux",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "465731061f",
+  "titre": "Nürburgring : la Denza Z de BYD pulvérise le record des électriques",
+  "titreOriginal": "Nürburgring : en 6 min 50 s, la furieuse Denza Z de BYD et ses 1 604 chevaux volent la couronne des électriques à Porsche dans son propre jardin",
+  "chapo": "La supercar chinoise de 1 604 chevaux s'empare du record de la Nordschleife pour les véhicules électriques, devançant Porsche de près de cinq secondes.",
+  "resume": "La Denza Z Racing de BYD a bouclé un tour du circuit du Nürburgring en 6 min 50 s, établissant un nouveau record pour les voitures électriques. Piloté par Frank Stippler, le bolide a atteint une vitesse de pointe de 336 km/h.",
+  "corps": [
+   "Le constructeur chinois BYD frappe un grand coup sur le circuit allemand de la Nordschleife en signant un temps record de 6 minutes, 50 secondes et 964 millièmes avec sa Denza Z Racing. Confiée au pilote chevronné Frank Stippler, cette supercar électrique de 1 604 chevaux a retranché plus de quatre secondes à la précédente marque de référence détenue par Porsche.\n\nCe modèle radical, qui reprend la motorisation à trois moteurs du Coupé et abat le 0 à 100 km/h en 1,96 seconde, s'est distingué par sa pointe de vitesse de 336 km/h dans la ligne droite. Équipée de pneus homologués pour la route et d'un arceau de sécurité, la version Racing devance ainsi la concurrence dans cette compétition acharnée qui oppose les constructeurs mondiaux de véhicules électriques."
+  ],
+  "lexique": [
+   {
+    "terme": "Amortissement magnétorhéologique",
+    "definition": "Système de suspension dont la dureté s'ajuste en temps réel grâce à un fluide dont la viscosité varie sous l'effet d'un champ magnétique."
+   }
+  ],
+  "videos": [
+   "b6i9cG0Unvk"
+  ],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487805/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644890-nurburgring-en-6-min-50-s-la-furieuse-denza-z-de-byd-et-ses-1-604-chevaux-volent-la-couronne-a-porsche-dans-son-propre-jardin.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La voiture repose sur une chaîne de traction à trois moteurs électriques totalisant 1 604 chevaux, associée à un amortissement magnétorhéologique et à des ressorts hélicoïdaux.",
+   "applications": "Voiture sportive électrique de série haut de performances pour usage sur circuit et route."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "BYD Auto",
+  "lieu": {
+   "nom": "Nürburg, Allemagne",
+   "lat": 50.336,
+   "lon": 6.947
+  },
+  "produitsCites": [
+   {
+    "nom": "Denza Z Racing"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T12:44:07.677Z",
+  "dateOriginale": "2026-12-17T12:39:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644890-nurburgring-en-6-min-50-s-la-furieuse-denza-z-de-byd-et-ses-1-604-chevaux-volent-la-couronne-a-porsche-dans-son-propre-jardin.html",
+    "titre": "Nürburgring : en 6 min 50 s, la furieuse Denza Z de BYD et ses 1 604 chevaux volent la couronne des électriques à Porsche dans son propre jardin",
+    "date": "2026-12-17T12:39:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Denza_Z_Auto_Zuerich_2026_IMG_8686.jpg/1280px-Denza_Z_Auto_Zuerich_2026_IMG_8686.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Alexander Migl — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Denza_Z_Auto_Zuerich_2026_IMG_8686.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/168589bd2487805/1600x900/smart/denza-z.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644890-nurburgring-en-6-min-50-s-la-furieuse-denza-z-de-byd-et-ses-1-604-chevaux-volent-la-couronne-a-porsche-dans-son-propre-jardin.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/d426c2e22425432/1600x900/smart/xiaomi-yu7-gt-record-nurburgring.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644890-nurburgring-en-6-min-50-s-la-furieuse-denza-z-de-byd-et-ses-1-604-chevaux-volent-la-couronne-a-porsche-dans-son-propre-jardin.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/273417c51744301/1600x900/smart/nurburgring.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644890-nurburgring-en-6-min-50-s-la-furieuse-denza-z-de-byd-et-ses-1-604-chevaux-volent-la-couronne-a-porsche-dans-son-propre-jardin.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486536/raw.webp?fit=smartCrop&width=720&height=300&hash=1fe528aa1dab9b5a47c0790141620a1d2c24eee4",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644890-nurburgring-en-6-min-50-s-la-furieuse-denza-z-de-byd-et-ses-1-604-chevaux-volent-la-couronne-a-porsche-dans-son-propre-jardin.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2413822/raw.webp?fit=smartCrop&width=720&height=300&hash=3d6d99aef11ace104529ea4da4707d3023e2e46c",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644890-nurburgring-en-6-min-50-s-la-furieuse-denza-z-de-byd-et-ses-1-604-chevaux-volent-la-couronne-a-porsche-dans-son-propre-jardin.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "b8149b9e11",
   "titre": "Voitures de société : le Parlement européen adoucit les règles pour les flottes",
   "titreOriginal": "Le Parlement européen écarte les objectifs nationaux contraignants pour les voitures de société propres",
@@ -5964,32 +6160,29 @@
  },
  {
   "id": "a189f0642a",
-  "titre": "France : l'interdiction des réseaux sociaux aux moins de 15 ans visée pour avril 2027",
+  "titre": "Réseaux sociaux : la France vise une interdiction pour les moins de 15 ans",
   "titreOriginal": "La France pourrait interdire les réseaux sociaux aux moins de 15 début 2027",
-  "chapo": "Après un blocage constitutionnel, Paris relance la loi interdisant les plateformes à dark patterns aux mineurs, avec une entrée en vigueur anticipée.",
-  "resume": "La France prépare une nouvelle version de la loi interdisant les réseaux sociaux aux moins de 15 ans, visant une application dès le 1er avril 2027. Le texte définit les plateformes concernées par leurs fonctionnalités addictives plutôt que par leur nom, dans l'attente du règlement européen Kids Act.",
+  "chapo": "Malgré les précédents blocages, le gouvernement français relance son projet d'interdiction des réseaux sociaux pour les mineurs de moins de 15 ans dès le début de l'année 2027.",
+  "resume": "La France revoit sa copie pour interdire l'accès aux réseaux sociaux aux moins de 15 ans, avec une application espérée début 2027. Les plateformes visées ne seront pas listées par leur nom mais définies par des fonctionnalités addictives, comme le défilement infini ou les notifications non sollicitées. L'Union européenne a donné son feu vert en attendant l'arrivée future du « Kids Act ».",
   "corps": [
-   "Le gouvernement français entend faire entrer en vigueur l'interdiction des réseaux sociaux pour les moins de 15 ans dès le 1er avril 2027. Cette initiative fait suite à l'adoption d'une première proposition de loi en juillet 2026, qui avait été censurée par le Conseil constitutionnel un mois plus tard. Face à cette censure, l'Élysée a revu le texte pour le rendre conforme, précisant notamment la manière dont les plateformes seraient identifiées.",
-   "Plutôt que de lister des noms d'applications spécifiques, la nouvelle loi cible les plateformes selon une liste de fonctionnalités qualifiées de « dark patterns ». Sont visés les mécanismes conçus pour maximiser le temps de connexion, tels que le déclenchement automatique de vidéos, le défilement infini, les notifications non sollicitées ou les recommandations de comptes non suivis. La présence d'une seule de ces caractéristiques suffit à soumettre la plateforme à l'interdiction pour les mineurs.",
-   "Cette démarche s'inscrit dans un contexte européen plus large. L'Union européenne a autorisé la France à légiférer de manière autonome en attendant l'adoption du « Kids Act ». Ce règlement européen, qui prévoit une interdiction similaire à l'échelle des États membres, prendra le relais de la loi française dès son entrée en vigueur. Une clause de sauvegarde a été intégrée au texte national pour éviter tout chevauchement juridique.",
-   "L'objectif affiché est de protéger les jeunes utilisateurs des mécanismes addictifs des algorithmes de recommandation. En ciblant les fonctionnalités plutôt que les marques, le législateur français cherche à anticiper l'émergence de nouvelles plateformes qui pourraient contourner une interdiction nominative. Cette approche technologique et fonctionnelle marque un tournant dans la régulation des services numériques en France.",
-   "La mesure suscite néanmoins des réactions mitigées, avec l'opposition de 130 associations européennes. Pour le gouvernement, il s'agit d'une priorité de santé publique numérique. L'application effective de la loi dépendra désormais de la capacité des plateformes à modifier leur interface et leurs algorithmes pour se conformer aux nouvelles exigences légales avant la date butoir de 2027."
+   "Après un premier revers constitutionnel en 2026, l'interdiction des réseaux sociaux pour les moins de 15 ans en France revient au premier plan. Le président de la République et le gouvernement persistent dans cette voie, en dépit de l'opposition de nombreuses associations européennes. L'objectif affiché est désormais d'une entrée en vigueur dès le 1er avril 2027.",
+   "Pour contourner la difficulté de nommer individuellement chaque plateforme, l'exécutif a choisi de définir les services concernés à travers leurs fonctionnalités. Les critères retenus ciblent des mécanismes proches des « dark patterns », conçus pour capter et retenir l'attention des utilisateurs. Sont ainsi visés le défilement infini, le lancement automatique de vidéos, les interactions avec des profils non acceptés au préalable ou encore l'envoi de notifications répétées pour regagner l'attention.",
+   "Pour être englobé par cette interdiction, un réseau social n'a pas besoin de cocher l'intégralité de ces critères ; la présence d'une seule de ces fonctionnalités suffit. Cette approche technique et comportementale doit permettre d'englober les applications les plus addictives sans avoir à modifier la loi à chaque apparition d'un nouveau service.",
+   "Ce projet français a reçu l'autorisation de l'Union européenne, après l'ajout d'une clause spécifique. Le dispositif national s'éteindra automatiquement dès que le règlement européen « Kids Act », qui prévoit des mesures similaires à l'échelle des pays membres, prendra le relais."
   ],
   "lexique": [
    {
     "terme": "Dark patterns",
-    "definition": "Techniques de conception d'interfaces utilisateur qui manipulent ou trompent les utilisateurs pour les amener à effectuer des actions qu'ils n'avaient pas l'intention de faire, souvent pour maximiser le temps d'engagement."
+    "definition": "Interfaces ou fonctionnalités logicielles conçues pour manipuler les utilisateurs et les inciter à accomplir des actions qu'ils n'auraient pas faites spontanément, comme rester plus longtemps sur une application."
    },
    {
     "terme": "Kids Act",
-    "definition": "Projet de règlement européen visant à protéger les droits des enfants en ligne, incluant des restrictions d'accès aux réseaux sociaux pour les mineurs."
-   },
-   {
-    "terme": "Conseil constitutionnel",
-    "definition": "Organe français chargé de vérifier la conformité des lois à la Constitution avant leur promulgation."
+    "definition": "Projet de règlement de l'Union européenne visant à encadrer ou interdire l'accès des mineurs aux réseaux sociaux au niveau des pays membres."
    }
   ],
-  "videos": [],
+  "videos": [
+   "hM4AqRrFAss"
+  ],
   "image": {
    "url": "https://www.bing.com/th?id=ONUT.XfZ0R9qkp0iPwKinwC7Z9Q&w=1200&h=675&c=7&rs=1&pid=News",
    "credit": "Photo : Stratégies",
@@ -5997,10 +6190,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "La loi identifie les plateformes non par leur nom, mais par la présence de fonctionnalités spécifiques (défilement infini, notifications push, recommandations algorithmiques) qui entrent dans la définition des dark patterns. Si une plateforme présente au moins l'une de ces caractéristiques, elle est interdite aux utilisateurs de moins de 15 ans.",
-   "innovation": "L'innovation réside dans la méthode de régulation : le ciblage fonctionnel des interfaces utilisateurs plutôt que le ciblage nominatif des entreprises, permettant une application dynamique de la loi face à l'évolution des plateformes.",
-   "applications": "Cette réglementation impactera directement les applications de réseaux sociaux, de streaming vidéo et de messagerie instantanée disponibles en France, qui devront adapter leurs interfaces pour les utilisateurs mineurs ou bloquer l'accès.",
-   "limites": "La définition des « dark patterns » peut être sujette à interprétation technique. De plus, l'efficacité de la mesure dépendra de la capacité des plateformes à vérifier l'âge des utilisateurs et à modifier leurs algorithmes, ce qui peut être complexe techniquement."
+   "fonctionnement": "La loi définit les plateformes interdites aux moins de 15 ans non par leur nom, mais par la présence de fonctionnalités addictives comme le défilement infini, les vidéos en lecture automatique ou les notifications de relance.",
+   "innovation": "Une approche juridique novatrice basée sur l'interdiction de fonctionnalités techniques précises (« dark patterns ») plutôt que sur la désignation nominative des applications.",
+   "applications": "Régulation de l'accès aux plateformes numériques pour les mineurs en France et protection contre l'addiction aux écrans.",
+   "limites": "L'efficacité de la mesure dépendra des technologies de vérification d'âge mises en place par les plateformes et de la complexité potentielle de leur contournement."
   },
   "format": "complet",
   "sujetWikipedia": "Loi française sur l'interdiction des réseaux sociaux aux moins de 15 ans",
@@ -6009,8 +6202,8 @@
    "lat": 48.857,
    "lon": 2.352
   },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "non précisé",
   "redaction": "ia",
   "langueOrigine": "fr",
   "rubrique": "telecom",
@@ -6018,10 +6211,10 @@
   "score": 69,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 3,
+  "nbSources": 4,
   "date": "2026-12-17T08:43:18.284Z",
   "dateOriginale": "2026-12-17T08:32:57.000Z",
-  "majLe": null,
+  "majLe": "2026-12-17T12:44:07.677Z",
   "sources": [
    {
     "nom": "Phonandroid",
@@ -6047,9 +6240,16 @@
     "langue": "fr",
     "extrait": "La France peut interdire les réseaux sociaux aux moins de 15 ans. La France peut interdire les réseaux sociaux aux moins de 15 ans 20 Minutes",
     "verification": true
+   },
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/reseaux-sociaux-interdits-aux-moins-de-15-ans-lelysee-vise-le-1er-avril-pour-faire-passer-le-texte-avant-lelection-presidentielle.html",
+    "titre": "Réseaux sociaux interdits aux moins de 15 ans : l’Élysée vise le 1er avril pour faire passer le texte avant l’élection présidentielle",
+    "date": "2026-12-17T12:35:18.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 3,
+  "sourcesRedigees": 4,
   "themeOK": true,
   "galerie": [
    {
@@ -6059,7 +6259,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "videoFr": true
  },
  {
   "id": "d5512f25d6",
@@ -80577,125 +80778,6 @@
     "url": "https://img.pccomponentes.com/articles/1077/10777887/158-apple-iphone-15-pro-max-256gb-titanio-azul-libre.jpg",
     "credit": "Photo : pccomponentes.fr",
     "lien": "https://www.pccomponentes.fr/avis/apple-iphone-15-pro-max-17-cm-67-double-sim-ios-17-5g-usb-type-c-256-go-titane-bleu",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "050f3740d1",
-  "titre": "Fin de la 2G en France : les réseaux SFR et Bouygues s'éteignent",
-  "titreOriginal": "1 million de téléphones et 620 000 objets connectés : la 2G s’éteint mardi en France",
-  "chapo": null,
-  "resume": "Les opérateurs SFR et Bouygues Telecom finalisent ce mardi 15 décembre l'extinction définitive de leurs réseaux 2G en France. Cette coupure impacte plus d'un million d'appareils encore en circulation, incluant d'anciens téléphones et divers objets connectés.",
-  "corps": [
-   "Après Orange en octobre dernier, c'est au tour des deux autres grands opérateurs français de fermer leurs infrastructures 2G. Cette technologie, devenue obsolète, laisse place à des réseaux plus récents et efficaces (4G, 5G).",
-   "La fin de ce service entraîne l'arrêt immédiat de fonctionnement pour les équipements qui en dépendent encore, tels que les vieux téléphones mobiles, certains systèmes d'alarme ou des boîtiers de téléassistance. Les utilisateurs concernés doivent impérativement migrer vers des appareils compatibles avec les réseaux actuels."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "2G",
-  "lieu": {
-   "nom": "France",
-   "lat": 46.228,
-   "lon": 2.214
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T14:03:28.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/fin-2g-15-decembre-2026-telephones-alarmes-verifier.html",
-    "titre": "1 million de téléphones et 620 000 objets connectés : la 2G s’éteint mardi en France",
-    "date": "2026-12-11T14:03:28.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "d57ec6470d",
-  "titre": "SpaceX ambitionne une puissance de calcul colossale pour l'IA",
-  "titreOriginal": "SpaceX veut construire en 18 mois autant de centres de données que Google en 27 ans",
-  "chapo": null,
-  "resume": "SpaceX prévoit de déployer 13 gigawatts de capacité de centres de données d'ici fin 2027 pour soutenir ses activités liées à l'intelligence artificielle. Cette accélération industrielle sans précédent vise à égaler en 18 mois l'infrastructure accumulée par Google en près de trois décennies.",
-  "corps": [
-   "Pour alimenter ses modèles d'IA, SpaceX, qui a intégré xAI, investit massivement dans ses propres infrastructures de calcul. Elon Musk a précisé que les défis majeurs ne résident pas dans l'acquisition des processeurs graphiques, mais dans la gestion de l'énergie et du refroidissement nécessaires à ces centres de données.",
-   "L'entreprise a sécurisé 40 milliards de dollars pour financer l'achat de composants haute performance, marquant une volonté de devenir un acteur majeur du calcul intensif mondial."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.rts.ch/2018/10/05/21/54/9897070.image",
-   "credit": "Photo : s3.amazonaws.com",
-   "lien": "https://s3.amazonaws.com/awselhusbkzx/lancement-spacex-aujourd-hui.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "SpaceX",
-  "lieu": {
-   "nom": "Hawthorne, États-Unis",
-   "lat": 33.921,
-   "lon": -118.352
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T14:33:24.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/11/spacex-veut-construire-en-18-mois-autant-de-centres-de-donnees-que-google-en-27-ans/",
-    "titre": "SpaceX veut construire en 18 mois autant de centres de données que Google en 27 ans",
-    "date": "2026-12-11T14:33:24.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://images.jkn.co.kr/data/images/full/103/03/1030388.jpg?width=1200",
-    "credit": "Photo : news.jkn.co.kr",
-    "lien": "https://news.jkn.co.kr/editions/english/post/1139274",
-    "ia": false
-   },
-   {
-    "url": "https://media.vietnamplus.vn/images/wU9keeg-MVtM86KQbMalHvfOBP8_AMImVa91KAarK1P44FgcEihjaWUBSSFK0aD0p09rG_5wsyA3cseXkCDO-g/spacex-7759.png.webp",
-    "credit": "Photo : vietnamplus.vn",
-    "lien": "https://www.vietnamplus.vn/the-new-york-times-kien-spacex-su-dung-trai-phep-noi-dung-bao-chi-post1153543.vnp",
-    "ia": false
-   },
-   {
-    "url": "https://qz.com/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/https://assets.qz.com/media/SpaceX-1200x630.jpg",
-    "credit": "Photo : fr.qz.com",
-    "lien": "https://fr.qz.com/spacex-lockup-expiry-explained-what-happens-million-shares-can-be-sold",
     "ia": false
    }
   ],
