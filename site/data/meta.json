@@ -1,18 +1,23 @@
 {
- "derniereMiseAJour": "2026-12-17T09:19:25.792Z",
+ "derniereMiseAJour": "2026-12-17T09:33:12.966Z",
  "articles": 1000,
  "enAttente": 105,
- "sourcesLues": 23,
- "sourcesEnErreur": [],
+ "sourcesLues": 22,
+ "sourcesEnErreur": [
+  {
+   "source": "Auto Plus",
+   "erreur": "HTTP 401"
+  }
+ ],
  "iaUtilisee": true,
  "modelesIA": [
-  "qwen/qwen3.8-27b",
   "gemini-3.5-flash-lite",
-  "gemma-4-31b-it",
-  "gemma-4-26b-a4b-it"
+  "qwen/qwen3.8-27b",
+  "gemma-4-26b-a4b-it",
+  "gemma-4-31b-it"
  ],
  "imagesAjoutees": 3,
  "imagesGenerees": 0,
- "photos": 13,
- "articlesRattrapes": 2
+ "photos": 8,
+ "articlesRattrapes": 1
 }
