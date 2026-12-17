@@ -1,5 +1,181 @@
 [
  {
+  "id": "812e67921c",
+  "titre": "Herizon Linux : une distribution avec IA locale sans GPU",
+  "titreOriginal": "Vous souhaitez utiliser une IA locale légère ? Cette distribution Linux ne nécessite pas de carte graphique",
+  "chapo": "Basée sur Debian et l'environnement Xfce, cette nouvelle distribution intègre un chatbot hors ligne capable de fonctionner sur de modestes configurations.",
+  "resume": "Herizon Linux est une distribution atypique qui embarque un assistant conversationnel local fonctionnant sans carte graphique dédiée. Utilisant seulement deux cœurs de processeur, l'outil s'adresse directement aux débutants pour les guider dans la découverte du système.",
+  "corps": [
+   "Herizon Linux se positionne comme une solution innovante pour les utilisateurs souhaitant découvrir le système d'exploitation libre sans nécessiter de matériel informatique puissant. Basée sur Debian 13 et dotée de l'environnement de bureau Xfce, cette distribution intègre par défaut un chatbot conçu pour répondre aux interrogations des nouveaux venus, qu'il s'agisse de manipuler des fichiers ou de configurer des dossiers.",
+   "La particularité de cet assistant réside dans son architecture entièrement locale et hors ligne. Contrairement aux solutions actuelles qui reposent sur le cloud et des serveurs distants, l'intelligence artificielle d'Herizon exploite le modèle Qwen3-0.6B au format quantifié Q8_0. Elle se contente ainsi de deux cœurs de processeur pour tourner de manière fluide, sans exiger la présence d'une carte graphique dédiée (GPU).",
+   "Sur le plan technique, la distribution pèse un peu plus de 7 Go au format ISO et requiert un minimum de 4 Go de mémoire vive pour fonctionner en live USB ou en machine virtuelle, bien que 8 Go soient recommandés. Elle est livrée avec un ensemble d'applications bureautiques et multimédias courantes telles que LibreOffice, Firefox ou VLC, permettant une utilisation immédiate dès l'installation.",
+   "L'accent a également été mis sur la confidentialité et l'ergonomie. L'éditeur garantit qu'aucune donnée personnelle ou liée au système n'est collectée. Côté interface, Xfce bénéficie de quelques personnalisations pratiques, comme le repli des fenêtres pour faciliter le multitâche, le tout servi par un assistant discret niché dans le coin de l'écran."
+  ],
+  "lexique": [
+   {
+    "terme": "Distribution Linux",
+    "definition": "Système d'exploitation complet assemblé à partir du noyau Linux et d'un ensemble de logiciels et d'utilitaires."
+   },
+   {
+    "terme": "Quantification",
+    "definition": "Technique d'optimisation qui réduit la précision des poids d'un modèle d'intelligence artificielle pour diminuer sa taille et ses besoins en ressources de calcul."
+   },
+   {
+    "terme": "Xfce",
+    "definition": "Environnement de bureau léger pour les systèmes Unix et Linux, privilégiant la rapidité et la faible consommation de ressources."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Ubuntu_22.04_LTS_Jammy_Jellyfish.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Canonical Ltd — GPL, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Ubuntu_22.04_LTS_Jammy_Jellyfish.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le chatbot s'exécute entièrement en local sur le processeur de la machine grâce à un modèle d'intelligence artificielle léger et quantifié, sans connexion à Internet ni recours à un processeur graphique.",
+   "innovation": "L'intégration native d'un assistant conversationnel d'assistance système fonctionnant hors ligne et sans GPU sur une distribution Linux grand public.",
+   "applications": "Apprentissage de Linux pour les débutants, assistance technique instantanée sans connexion réseau, utilisation sur des ordinateurs anciens ou peu puissants.",
+   "limites": "Le système nécessite encore des ajustements, notamment au niveau de la cohérence des thèmes graphiques lors de leur modification, et requiert un processeur capable de supporter le modèle embarqué."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Linux",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 67,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T21:05:26.632Z",
+  "dateOriginale": "2026-12-17T21:00:20.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/pratique/vous-souhaitez-utiliser-une-ia-locale-legere-cette-distribution-linux-ne-necessite-pas-de-carte-graphique-510463.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Vous souhaitez utiliser une IA locale légère ? Cette distribution Linux ne nécessite pas de carte graphique",
+    "date": "2026-12-17T21:00:20.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOdWJnVDJiX1FRREJMYjJ2Y3V6cTB6a2ozcFZMRHhPWEFhZlBIbWNZVDVqWVdLaWdVVFJ0Z0toYlBVbkVUWFFuRmszTE1yM3hWZTJfY1NfYUd4Z1FiTXVYaldJSzBYSkpESUp0WnpoeWgwTmdQUkFEbG5GWUx1VDVXbFA2ZnVoaWZURlZSOEx3Nmo1VVNORWcyeDZ1Yk5XM2dDWWNhVnlGVVBiZmZCMXB1dHdNc0RBc3M3TmVzX2tScTk3S2h3dmNvQzlOMVktcEtMdDRzMEJwdHJyeEVKbFpN?oc=5",
+    "titre": "Vous souhaitez utiliser une IA locale légère ? Cette distribution Linux ne nécessite pas de carte graphique",
+    "date": "2026-12-17T21:00:20.000Z",
+    "langue": "fr",
+    "extrait": "Vous souhaitez utiliser une IA locale légère ? Cette distribution Linux ne nécessite pas de carte graphique. Vous souhaitez utiliser une IA locale légère ? Cette distribution Linux ne nécessite pas de carte graphique ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://somoslibres.org/images/2025/10/Distribuciones_Linux.jpg",
+    "credit": "Photo : somoslibres.org",
+    "lien": "https://somoslibres.org/81-distribuciones-linux/14038-las-mejores-distribuciones-gnu-linux-que-se-estan-consolidando-para-el-2025",
+    "ia": false
+   },
+   {
+    "url": "https://codefacture.com/what-is-linux-41241.jpg",
+    "credit": "Photo : codefacture.com",
+    "lien": "https://codefacture.com/blog/what-is-linux/",
+    "ia": false
+   },
+   {
+    "url": "https://somoslibres.org/images/2025/03/07/aprendalinux.webp",
+    "credit": "Photo : somoslibres.org",
+    "lien": "https://somoslibres.org/index.php/bienvenido/12-nieuws/debian/13677-ubuntu-vs-debian-10-diferencias-clave",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/1818431/raw-accept?hash=e32aec8cfbe03aad6e4633b650594372177924f1",
+    "credit": "Photo : clubic.com",
+    "lien": "https://www.clubic.com/linux-os/actualite-11424-gnu-linux-10-distributions-incontournables-pour-bien-debuter.html",
+    "ia": false
+   },
+   {
+    "url": "https://i.pinimg.com/originals/77/78/26/777826ecda630a45e655c4cc0c9e9fbd.jpg",
+    "credit": "Photo : storage.googleapis.com",
+    "lien": "https://storage.googleapis.com/dvvqjxbmficmse/top-10-desktop-linux-distributions.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "309c84e12d",
+  "titre": "Incident de sécurité chez Mercor : des géants de l'IA suspendent leurs projets",
+  "titreOriginal": "Mercor acknowledges customers paused projects after security incident",
+  "chapo": "La startup spécialisée dans l'étiquetage de données pour l'IA, Mercor, a confirmé avoir subi un incident de sécurité, entraînant une pause temporaire des projets de plusieurs clients majeurs.",
+  "resume": "Mercor a reconnu une faille de sécurité ayant affecté son infrastructure, poussant des entreprises comme Google, OpenAI et Anthropic à suspendre temporairement leur collaboration. Le PDG assure que l'incident a été contenu rapidement et que les activités reprennent.",
+  "corps": [
+   "L'incident, survenu fin novembre, a mis en lumière les risques liés à la chaîne d'approvisionnement des données pour l'intelligence artificielle. Mercor, qui fournit des services d'étiquetage de données, a vu plusieurs de ses clients prestigieux — dont Google, OpenAI et Anthropic — mettre en pause leurs projets par mesure de précaution. Brendan Foody, PDG de Mercor, a précisé sur le réseau social X que l'intrusion a été contenue en moins de 24 heures et que des revues de sécurité sont en cours.",
+   "Malgré la gravité apparente de la situation, la direction de la startup affirme que l'impact sur ses infrastructures a été limité. Parallèlement, l'entreprise a dû faire face à des accusations infondées concernant ses liens avec des laboratoires chinois, qu'elle a formellement démenties. Mercor a néanmoins annoncé l'arrêt de ses ventes en Chine, une décision stratégique alors que ses activités deviennent, selon son dirigeant, de plus en plus cruciales pour la sécurité nationale."
+  ],
+  "lexique": [
+   {
+    "terme": "Étiquetage de données",
+    "definition": "Processus consistant à annoter des données brutes (images, textes, sons) pour permettre à un algorithme d'apprentissage automatique de les identifier et de les comprendre."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Mercor propose des services d'étiquetage de données (data labeling) pour entraîner et affiner des modèles d'intelligence artificielle, agissant comme un prestataire technique pour les grandes entreprises du secteur.",
+   "applications": "Préparation et annotation de jeux de données pour l'apprentissage automatique et le développement de modèles d'IA générative."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T21:05:26.632Z",
+  "dateOriginale": "2026-12-17T20:58:38.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+    "titre": "Mercor acknowledges customers paused projects after security incident",
+    "date": "2026-12-17T20:58:38.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "TechCrunch",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQWxCRy1ZOU4xejFUdUt4WTFzeE1zMERNUURic2QyUHVnSjM1QXFyUGhkZUlNb1l2YWdoX21vYk5qdy1LTzZULTQ0TXVFTDk4TEtxNlFOVlRJeEg1ME94c0x4eWdUUVFKTG1WVmJ1ZXNyQ1VQZFZ4X1JYY3BQUXl6ZkpwdUNwTkRrZGR6a2I3OWk5S0c1NHNIVjFKSlNyLUc1QnI4Z19EYw?oc=5",
+    "titre": "Mercor acknowledges customers paused projects after security incident",
+    "date": "2026-12-17T20:58:38.000Z",
+    "langue": "en",
+    "extrait": "Mercor acknowledges customers paused projects after security incident. Mercor acknowledges customers paused projects after security incident TechCrunch",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "f5bb7c120a",
   "titre": "Nvidia dans la tourmente : audition tendue au Sénat américain",
   "titreOriginal": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
@@ -82431,135 +82607,6 @@
     "url": "https://cdn.overlord.media/cryptographie_post_quantique_nsa_migration_rsa_bf316585c5.png",
     "credit": "Photo : lemondeinformatique.fr",
     "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-la-nsa-presse-les-organisations-d-accelerer-leur-migration",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "30bc14cac7",
-  "titre": "Automobile : Ford produira des SUV électriques Geely en Espagne",
-  "titreOriginal": "L'usine espagnole de Ford s'apprête à construire deux SUV électriques chinois",
-  "chapo": null,
-  "resume": "Le constructeur Ford et le groupe chinois Geely ont officialisé une coentreprise pour produire deux modèles de SUV électriques dans l'usine Ford de Valence. Cette production européenne devrait débuter en 2028.",
-  "corps": [
-   "Dans le cadre d'un accord stratégique visant à optimiser ses capacités de production en Europe, Ford s'associe au géant chinois Geely. Cette coentreprise, détenue majoritairement par Ford, prévoit l'assemblage de deux SUV électriques au sein de l'usine espagnole de Valence, dont le modèle EX5.",
-   "Pour Geely, cet accord marque une étape importante en permettant une production locale sur le sol européen, réduisant ainsi sa dépendance aux importations depuis la Chine. Le site de Valence, qui souffrait d'une sous-utilisation de ses capacités industrielles, bénéficiera de cette nouvelle activité pour assurer sa pérennité à l'horizon 2028."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.NtQxcI_GNtT3CzUjg2VqjQ&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Autoplus via MSN",
-   "lien": "https://www.msn.com/fr-xl/actualite/other/lusine-espagnole-de-ford-sappr%C3%AAte-%C3%A0-construire-deux-suv-%C3%A9lectriques-chinois/ss-AA2j6p2n",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Ford",
-  "lieu": {
-   "nom": "Valence, Espagne",
-   "lat": 39.46,
-   "lon": -0.37
-  },
-  "produitsCites": [
-   {
-    "nom": "EX5"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 30,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-08T09:59:15.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/lusine-espagnole-de-ford-sapprete-a-construire-deux-suv-electriques-chinois-1480276.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "L'usine espagnole de Ford s'apprête à construire deux SUV électriques chinois",
-    "date": "2026-12-08T09:59:15.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "b6a2b18f48",
-  "titre": "HashiCorp : une faille de sécurité critique expose ses outils",
-  "titreOriginal": "Why the HashiCorp breach is more dangerous than a source-code compromise",
-  "chapo": null,
-  "resume": "Des attaquants ont compromis des comptes automatisés de HashiCorp pour injecter du code malveillant dans plusieurs dépôts de logiciels. Cette intrusion menace l'intégrité des outils de déploiement et de gestion d'infrastructure de l'entreprise.",
-  "corps": [
-   "L'attaque a permis aux pirates d'insérer des flux de travail GitHub Actions et des tests Go capables de dérober des identifiants au sein de 12 dépôts, incluant des solutions majeures comme HashiCorp Vault, Packer et Terraform. Selon les chercheurs d'Aikido Security, ces identifiants compromis pourraient permettre aux attaquants de construire et de signer des versions logicielles frauduleuses, rendant la chaîne de publication vulnérable jusqu'à la rotation complète des accès."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.nitroindex.com/opengraph/www.neoteo.com/og.png?url=https:%2F%2Fwww.neoteo.com%2Ffr%2Fattaque-ci-de-hashicorp-ce-que-montre-le-controle-des-depots-publics-du-8-decembre",
-   "credit": "Photo : neoteo.com",
-   "lien": "https://www.neoteo.com/fr/attaque-ci-de-hashicorp-ce-que-montre-le-controle-des-depots-publics-du-8-decembre",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "HashiCorp",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 30,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-08T11:24:54.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "InfoWorld",
-    "url": "https://www.infoworld.com/article/4257896/why-the-hashicorp-breach-is-more-dangerous-than-a-source-code-compromise-2.html",
-    "titre": "Why the HashiCorp breach is more dangerous than a source-code compromise",
-    "date": "2026-12-08T11:24:54.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://media.licdn.com/dms/image/v2/D4D12AQE_4KLmA8l-yw/article-cover_image-shrink_720_1280/B4DaJAkAPJHcAQ-/0/1796379518254?e=2147483647&v=beta&t=m_bfzAq8HoNtYKZYLXD-cT_nvRutuew5rX3p4SCXlic",
-    "credit": "Photo : fr.linkedin.com",
-    "lien": "https://fr.linkedin.com/pulse/how-hashicorp-consul-builds-itself-autonomous-coding-agents-sharma-3e1lf?tl=fr",
-    "ia": false
-   },
-   {
-    "url": "https://news.lavx.hu/_next/image?url=https:%2F%2Fnews.lavx.hu%2Fapi%2Fmedia%2Ffile%2Fhashicorp-confirms-hcp-terraform-breach-hit-customers-service-still-offline_gen_1797093654963-1200x630.jpg&w=3840&q=75",
-    "credit": "Photo : news.lavx.hu",
-    "lien": "https://news.lavx.hu/fr/article/hashicorp-confirme-que-la-faille-de-securite-d-hcp-terraform-a-touche-des-clients-le-service-est-toujours-hors-ligne",
-    "ia": false
-   },
-   {
-    "url": "https://ares.shiftdelete.net/static/img/content/26-12/08/hashicorp-developer-laptop-kapak-en-0812.jpg",
-    "credit": "Photo : shiftdelete.net",
-    "lien": "https://shiftdelete.net/en/hashicorp-ci-breach-release-signing-keys-terraform-vault",
     "ia": false
    }
   ],
