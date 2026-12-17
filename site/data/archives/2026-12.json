@@ -43703,5 +43703,502 @@
   ],
   "photosOK": 2,
   "themeOK": true
+ },
+ {
+  "id": "fb6e5fd5e3",
+  "titre": "Faille NemesIIS : plus de 2 000 serveurs Microsoft vulnérables",
+  "titreOriginal": "L’hémorragie continue : la faille NemesIIS de Microsoft a déjà touché plus de 2 000 serveurs, et l’ombre des agents IA plane",
+  "chapo": null,
+  "resume": "Une faille critique, identifiée sous le nom de NemesIIS, affecte les serveurs web IIS et ASP.NET de Microsoft. Malgré un correctif publié le 8 décembre 2026, une large part des infrastructures ciblées reste exposée, facilitant l'exécution de code à distance.",
+  "corps": [
+   "La vulnérabilité, notée 9,8 sur 10 en termes de criticité, permet à des attaquants de prendre le contrôle de serveurs sans authentification préalable. Des tentatives de déploiement de rançongiciels ont déjà été observées par des firmes spécialisées en cybersécurité, soulignant la rapidité avec laquelle les attaquants exploitent ces failles.",
+   "La persistance de cette vulnérabilité sur une majorité de serveurs non mis à jour met en lumière les difficultés de maintenance des infrastructures web d'entreprise. Les experts alertent sur le risque accru lié à l'automatisation des attaques via des agents IA, capables de scanner et d'exploiter ces failles à grande échelle."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://clickaplicaciones.com/images/iis.webp",
+   "credit": "Photo : clickaplicaciones.com",
+   "lien": "https://clickaplicaciones.com/iis/",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "sujetWikipedia": "Internet Information Services",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "disponible",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 29,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-13T18:29:47.730Z",
+  "dateOriginale": "2026-12-10T15:05:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2397819-lhemorragie-continue-la-faille-nemesiis-de-microsoft-a-deja-touche-plus-de-2-000-serveurs-et-lombre-des-agents-ia-plane.html",
+    "titre": "L’hémorragie continue : la faille NemesIIS de Microsoft a déjà touché plus de 2 000 serveurs, et l’ombre des agents IA plane",
+    "date": "2026-12-10T15:05:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "galerie": [
+   {
+    "url": "https://is3.cloudhost.id/idcloudhost-web/2025/05/Mengenal_Internet_Information_Services_IIS_Web_Server_dari_Microsoft.jpg",
+    "credit": "Photo : idcloudhost.com",
+    "lien": "https://idcloudhost.com/blog/mengenal-internet-information-services/",
+    "ia": false
+   },
+   {
+    "url": "https://image1.slideserve.com/3194644/internet-information-services-iis-l.jpg",
+    "credit": "Photo : slideserve.com",
+    "lien": "https://www.slideserve.com/khoi/remote-server-administration-internet-information-services",
+    "ia": false
+   },
+   {
+    "url": "https://docs.oracle.com/cd/E29542_01/doc.1111/e29751/img/iis8_001.png",
+    "credit": "Photo : docs.oracle.com",
+    "lien": "https://docs.oracle.com/cd/E29542_01/doc.1111/e29751/ws_iis_8.htm",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "themeOK": true
+ },
+ {
+  "id": "f37545dfff",
+  "titre": "Apache corrige une vulnérabilité critique dans son module HTTP/2",
+  "titreOriginal": "Apache corrige une nouvelle faille critique dans son module HTTP/2",
+  "chapo": null,
+  "resume": "La fondation Apache a publié une mise à jour corrective pour son serveur HTTP, résolvant une faille critique permettant l'exécution de code à distance. Cette vulnérabilité affecte le module mod_http2 sous certaines conditions de configuration DNS.",
+  "corps": [
+   "La version 2.4.72 du serveur HTTP Apache, déployée le 9 décembre 2026, colmate quatorze failles de sécurité. La plus sévère d'entre elles, située dans le module mod_http2, expose les serveurs à une exécution de code à distance sans authentification préalable.",
+   "Le risque survient spécifiquement lorsque la résolution DNS inverse est activée. Un attaquant peut exploiter un défaut de synchronisation dans le traitement des requêtes HTTP/2 simultanées pour compromettre le système. Il est fortement recommandé aux administrateurs de mettre à jour leurs serveurs sans délai."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-securite.webp",
+   "credit": "Photo : Next",
+   "lien": "https://next.ink/273523/apache-corrige-une-nouvelle-faille-critique-dans-son-module-http-2/",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "sujetWikipedia": "Apache HTTP Server",
+  "lieu": {
+   "nom": "Forest Hill, États-Unis",
+   "lat": 39.467,
+   "lon": -76.385
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 29,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-13T18:29:47.730Z",
+  "dateOriginale": "2026-12-10T15:13:29.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/273523/apache-corrige-une-nouvelle-faille-critique-dans-son-module-http-2/",
+    "titre": "Apache corrige une nouvelle faille critique dans son module HTTP/2",
+    "date": "2026-12-10T15:13:29.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "galerie": [
+   {
+    "url": "https://miro.medium.com/max/4096/1*6rDcIgFJQldloIERiUSmzw.png",
+    "credit": "Photo : medium.com",
+    "lien": "https://medium.com/@jovanshernandez/introduction-to-apache-web-server-2138af643039",
+    "ia": false
+   },
+   {
+    "url": "https://img.trusthostreview.com/sources/articles/image-blog-ol-apache-http-server-overview.jpg",
+    "credit": "Photo : trusthostreview.com",
+    "lien": "https://trusthostreview.com/blogs/apache-the-backbone-of-the-web-140",
+    "ia": false
+   },
+   {
+    "url": "https://user-images.githubusercontent.com/30996989/136698515-b59abfc3-dfe4-4a80-8386-9cab42410732.png",
+    "credit": "Photo : docsopensource.github.io",
+    "lien": "https://docsopensource.github.io/docs/Popular_Projects/6.24_Apache",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "themeOK": true
+ },
+ {
+  "id": "159c5ab24e",
+  "titre": "La CNIL pointe les failles de sécurité du fisc français",
+  "titreOriginal": "Cyberattaques contre le fisc : la CNIL dénonce les faiblesses de Bercy",
+  "chapo": null,
+  "resume": "La CNIL a mis en demeure le ministère de l'Action et des Comptes publics suite à deux violations de données majeures survenues en 2026. Plus d'un million de dossiers de contribuables ont été compromis au sein de l'administration fiscale.",
+  "corps": [
+   "La Commission nationale de l'informatique et des libertés (CNIL) a rendu publique, le 3 décembre 2026, une mise en demeure visant la Direction générale des finances publiques (DGFiP). L'autorité dénonce des manquements graves dans la protection des données personnelles suite à des intrusions informatiques estivales.",
+   "Les incidents ont touché l'application e-contacts et le serveur professionnel des données cadastrales (SPDC). Ces failles ont permis l'accès non autorisé aux informations de 600 000 particuliers et professionnels lors de la première intrusion, suivies de 430 000 autres dossiers lors de la seconde, soulignant une vulnérabilité critique des systèmes de l'administration."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/000000062833_debe5bf3d7.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-le-fisc-la-cnil-denonce-les-faiblesses-de-bercy",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "sujetWikipedia": "Commission nationale de l'informatique et des libertés",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 29,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-13T18:29:47.730Z",
+  "dateOriginale": "2026-12-10T15:18:32.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-le-fisc-la-cnil-denonce-les-faiblesses-de-bercy",
+    "titre": "Cyberattaques contre le fisc : la CNIL dénonce les faiblesses de Bercy",
+    "date": "2026-12-10T15:18:32.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/000000095904_2fcaba0f58.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-le-fisc-la-cnil-denonce-les-faiblesses-de-bercy",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Building92microsoft_c86aa05f8c.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-le-fisc-la-cnil-denonce-les-faiblesses-de-bercy",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/telemetrie_industrielle_equipement_ot_colonne_lumineuse_735e61b449.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-le-fisc-la-cnil-denonce-les-faiblesses-de-bercy",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "themeOK": true
+ },
+ {
+  "id": "8474899cf0",
+  "titre": "Sunflower : une application de messagerie dopée à l'IA",
+  "titreOriginal": "Sunflower’s AI email app is designed to make your inbox a calmer place",
+  "chapo": null,
+  "resume": "La startup Sunflower lance une application de messagerie électronique intégrant l'intelligence artificielle pour simplifier la gestion des boîtes de réception. L'outil se concentre sur l'organisation intelligente des courriels pour réduire la charge mentale des utilisateurs.",
+  "corps": [
+   "Après deux ans de développement, Sunflower propose une approche différente de la gestion des e-mails. L'application utilise des algorithmes d'intelligence artificielle pour transformer la boîte de réception en un espace plus calme et moins stressant, en filtrant et en hiérarchisant les messages de manière personnalisée.",
+   "Le PDG Bobby Goodlatte, ancien designer chez Facebook, souhaite ainsi proposer une alternative aux clients mail traditionnels souvent jugés anxiogènes. L'application est désormais disponible publiquement pour les utilisateurs cherchant à optimiser leur productivité numérique."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.qFtqL2ofA7gSc1S53aDzxA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : TechCrunch on MSN",
+   "lien": "https://www.msn.com/en-us/technology/software/sunflower-s-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/ar-AA2jhTGg",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 29,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-13T18:29:47.730Z",
+  "dateOriginale": "2026-12-10T15:20:13.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/",
+    "titre": "Sunflower’s AI email app is designed to make your inbox a calmer place",
+    "date": "2026-12-10T15:20:13.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "galerie": [],
+  "photosOK": 2,
+  "themeOK": true
+ },
+ {
+  "id": "0209739075",
+  "titre": "Cupra : la production de la Raval freinée par les batteries",
+  "titreOriginal": "Privé de batteries, Cupra peine à produire en masse sa Raval",
+  "chapo": null,
+  "resume": "La production de la citadine électrique Cupra Raval est perturbée par des difficultés d'approvisionnement en batteries. Malgré l'inauguration d'une usine dédiée à Martorell, Seat reste dépendant de fournisseurs externes.",
+  "corps": [
+   "Le groupe Volkswagen fait face à des obstacles logistiques majeurs dans son usine de Martorell, en Catalogne. La production de la Cupra Raval, modèle électrique stratégique, a dû être ralentie, incluant l'annulation de postes de nuit sur la ligne d'assemblage.",
+   "Bien que l'usine ait été équipée pour produire ses propres cellules, elle dépend encore largement de sources extérieures pour alimenter ses lignes. Ces tensions d'approvisionnement illustrent les défis persistants de la montée en cadence de la production automobile électrique en Europe."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://img.20mn.fr/5eajYHxuR5GV6xJOwy_0jSk/648x0",
+   "credit": "Photo : 20minutes.fr",
+   "lien": "https://www.20minutes.fr/auto/4036711-20230512-cupra-raval-future-ibiza-electrique",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "sujetWikipedia": "Cupra Raval",
+  "lieu": {
+   "nom": "Martorell, Espagne",
+   "lat": 41.478,
+   "lon": 1.932
+  },
+  "produitsCites": [
+   {
+    "nom": "Cupra Raval"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 29,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-13T18:29:47.730Z",
+  "dateOriginale": "2026-12-10T15:30:37.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/environnement/voiture-electrique/prive-de-batteries-cupra-peine-a-produire-en-masse-sa-raval-1480760.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Privé de batteries, Cupra peine à produire en masse sa Raval",
+    "date": "2026-12-10T15:30:37.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "galerie": [
+   {
+    "url": "https://ev-database.org/img/auto/Cupra_Raval_2026/Cupra_Raval_2026-01@2x.jpg",
+    "credit": "Photo : ev-database.org",
+    "lien": "https://ev-database.org/car/3510/CUPRA-Raval-VZ",
+    "ia": false
+   },
+   {
+    "url": "https://www.cupraofficial.com/content/dam/public/cupra-website/cars/car-range/new-cupra-tavascan-vz-blue-electric-car1.png",
+    "credit": "Photo : cupraofficial.com",
+    "lien": "https://www.cupraofficial.com/brand/news/cars/cupra-raval",
+    "ia": false
+   },
+   {
+    "url": "https://www.automobile.at/_next/image?url=https:%2F%2Fs3.eu-central-1.amazonaws.com%2Fautomobile-at-public-prod%2Fmagazine%2FInsideEVs_images%2F1-ZnzyxZ-cupra-raval-2026-mit-autor-stefan-leichsenring.jpg&w=2048&q=75",
+    "credit": "Photo : automobile.at",
+    "lien": "https://www.automobile.at/magazin/786628",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "themeOK": true
+ },
+ {
+  "id": "c513e77af6",
+  "titre": "Huawei Watch Air : une montre connectée ultra-fine pour 2027",
+  "titreOriginal": "De la finesse dans ce monde de brutes : Huawei lancera la Watch Air dès janvier 2027",
+  "chapo": null,
+  "resume": "Huawei s'apprête à commercialiser en Europe, dès janvier 2027, la Watch Air, une montre connectée misant sur une finesse et une légèreté records. Ce modèle, déjà disponible en Chine, affiche une épaisseur de 6,9 mm pour un poids de 27 grammes.",
+  "corps": [
+   "La Huawei Watch Air se distingue par son design minimaliste, conçu pour réduire l'encombrement au poignet. Avec un boîtier de seulement 6,9 mm d'épaisseur et un poids plume de 27 grammes, elle se positionne comme une alternative légère aux montres connectées classiques du marché, qui pèsent généralement autour de 40 grammes. Cette annonce, faite lors d'un événement à Istanbul, confirme l'arrivée prochaine de ce modèle sur le marché européen pour début 2027."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269496/0535a04a-de-la-finesse-dans-ce-monde-de-brutes-huawei-lancera-la-watch-air-des-janvier-2027__1200_678__125-114-1824-1006.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/montre-connectee/de-la-finesse-dans-ce-monde-de-brutes-huawei-lancera-la-watch-air-des-janvier-2027-n269496.html",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "sujetWikipedia": "Huawei",
+  "lieu": {
+   "nom": "Istanbul, Turquie",
+   "lat": 41.008,
+   "lon": 28.978
+  },
+  "produitsCites": [
+   {
+    "nom": "Watch Air"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "annoncé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 29,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-13T18:29:47.730Z",
+  "dateOriginale": "2026-12-10T17:46:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/montre-connectee/de-la-finesse-dans-ce-monde-de-brutes-huawei-lancera-la-watch-air-des-janvier-2027-n269496.html",
+    "titre": "De la finesse dans ce monde de brutes : Huawei lancera la Watch Air dès janvier 2027",
+    "date": "2026-12-10T17:46:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269496/0535a04a-de-la-finesse-dans-ce-monde-de-brutes-huawei-lancera-la-watch-air-des-janvier-2027__1200_678__199-75-1860-1011.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/montre-connectee/de-la-finesse-dans-ce-monde-de-brutes-huawei-lancera-la-watch-air-des-janvier-2027-n269496.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269496/0535a04a-de-la-finesse-dans-ce-monde-de-brutes-huawei-lancera-la-watch-air-des-janvier-2027__1200_1200__559-56-1599-1096.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/montre-connectee/de-la-finesse-dans-ce-monde-de-brutes-huawei-lancera-la-watch-air-des-janvier-2027-n269496.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269496/0535a04a-de-la-finesse-dans-ce-monde-de-brutes-huawei-lancera-la-watch-air-des-janvier-2027__1200_900__199-75-1860-1011.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/montre-connectee/de-la-finesse-dans-ce-monde-de-brutes-huawei-lancera-la-watch-air-des-janvier-2027-n269496.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "themeOK": true
+ },
+ {
+  "id": "81f357613a",
+  "titre": "Nokia 300 Charge : le retour du téléphone minimaliste endurant",
+  "titreOriginal": "Le Nokia 1100 est de retour : à quoi ressemble la nouvelle version sans apps, avec une batterie de 40 jours et capable de recharger d'autres appareils",
+  "chapo": null,
+  "resume": "Le Nokia 300 Charge, un téléphone mobile basique, mise sur une autonomie exceptionnelle de 40 jours en veille. Conçu pour la simplicité, il intègre une batterie de 3700 mAh capable de recharger d'autres appareils électroniques.",
+  "corps": [
+   "Dans un marché saturé de smartphones complexes, le Nokia 300 Charge revient aux fondamentaux de la téléphonie mobile. Ce modèle, qui n'est pas un remake officiel du Nokia 1100 mais en partage l'esprit robuste et simple, se concentre sur l'essentiel : la communication et l'autonomie. Son atout majeur réside dans sa batterie amovible de 3700 mAh, une capacité importante pour ce type d'appareil, lui permettant de servir de batterie externe pour dépanner d'autres équipements."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/261650/a75b0287-le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-applications-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils__1200_678__0-40-2133-1159.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/mobilite-c17/le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-apps-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils-404-n261650.html",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "sujetWikipedia": "HMD Global",
+  "lieu": {
+   "nom": "Espoo, Finlande",
+   "lat": 60.205,
+   "lon": 24.656
+  },
+  "produitsCites": [
+   {
+    "nom": "300 Charge"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "disponible",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 29,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-13T18:29:47.730Z",
+  "dateOriginale": "2026-12-10T20:03:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/mobilite-c17/le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-apps-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils-404-n261650.html",
+    "titre": "Le Nokia 1100 est de retour : à quoi ressemble la nouvelle version sans apps, avec une batterie de 40 jours et capable de recharger d'autres appareils",
+    "date": "2026-12-10T20:03:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/261650/a75b0287-le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-applications-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils__1200_678__0-0-2128-1200.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/mobilite-c17/le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-apps-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils-404-n261650.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/261650/a75b0287-le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-applications-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils__1200_1200__466-0-1666-1200.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/mobilite-c17/le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-apps-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils-404-n261650.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/261650/a75b0287-le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-applications-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils__1200_900__0-0-2128-1200.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/mobilite-c17/le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-apps-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils-404-n261650.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "themeOK": true
  }
 ]
