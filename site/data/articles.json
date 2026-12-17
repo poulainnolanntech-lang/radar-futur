@@ -1,5 +1,638 @@
 [
  {
+  "id": "37ec48a546",
+  "titre": "Kubernetes 1.38 : optimisation des ressources et flexibilité accrue",
+  "titreOriginal": "Kubernetes 1.38 advances resource optimization and cluster networking",
+  "chapo": "La nouvelle version de la plateforme d'orchestration Kubernetes met l'accent sur la gestion dynamique des ressources et l'optimisation des charges de travail, notamment pour l'IA.",
+  "resume": "Kubernetes 1.38 introduit des fonctionnalités majeures pour ajuster les ressources sans redémarrage et améliorer l'allocation dynamique des composants matériels. Cette mise à jour simplifie la gestion des infrastructures cloud pour les entreprises.",
+  "corps": [
+   "Kubernetes 1.38 marque une étape importante en stabilisant la gestion des ressources au niveau des \"pods\". Désormais, les opérateurs peuvent ajuster la CPU et la mémoire sans avoir à redémarrer les conteneurs, une avancée cruciale pour la continuité de service. Une nouvelle fonctionnalité en phase alpha, les \"conteneurs dynamiques\", permet également d'ajouter ou de supprimer des conteneurs au sein d'un pod en cours d'exécution, facilitant ainsi les tâches ponctuelles, comme celles liées aux charges de travail en intelligence artificielle.",
+   "L'allocation dynamique des ressources (DRA) franchit également un cap majeur avec sa stabilisation. Cette évolution permet une meilleure gestion des périphériques matériels, comme les GPU avec la technologie Nvidia MIG, en autorisant le partitionnement à la demande et une consommation plus granulaire des capacités. Ces changements offrent aux équipes techniques un contrôle plus fin sur l'infrastructure, tout en simplifiant le déploiement d'applications complexes dans des environnements cloud."
+  ],
+  "lexique": [
+   {
+    "terme": "Pod",
+    "definition": "L'unité de base dans Kubernetes, regroupant un ou plusieurs conteneurs partageant le même stockage et réseau."
+   },
+   {
+    "terme": "Orchestration",
+    "definition": "Automatisation de la gestion, du déploiement et de la mise à l'échelle d'applications conteneurisées."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Kubernetes.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Khtan66 — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Kubernetes.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Kubernetes orchestre des conteneurs logiciels. La version 1.38 permet de modifier les ressources allouées (CPU/RAM) à chaud et d'ajouter des composants dynamiquement, tout en optimisant l'accès au matériel (GPU) via une allocation plus intelligente.",
+   "applications": "Gestion d'infrastructures cloud, déploiement de modèles d'intelligence artificielle, optimisation des centres de données."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Kubernetes",
+  "lieu": {
+   "nom": "New York, États-Unis",
+   "lat": 40.713,
+   "lon": -74.006
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:44:09.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4262598/kubernetes-1-38-advances-resource-optimization-and-cluster-networking.html",
+    "titre": "Kubernetes 1.38 advances resource optimization and cluster networking",
+    "date": "2026-12-17T14:44:09.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.pixabay.com/photo/2024/10/16/16/14/cat-9125207_1280.jpg",
+    "credit": "Photo : pixabay.com",
+    "lien": "https://pixabay.com/images/search/cats%20and%20kittens/",
+    "ia": false
+   },
+   {
+    "url": "https://www.thesprucepets.com/thmb/0vKXtwRwIQxOAxQ0I27Fr6f72Pk=/2121x0/filters:no_upscale():strip_icc()/GingerTabbyShorthair-e3b45511a76a4b25a6fb421e60f04025.jpg",
+    "credit": "Photo : thesprucepets.com",
+    "lien": "https://www.thesprucepets.com/top-ways-to-train-your-cat-5525834",
+    "ia": false
+   },
+   {
+    "url": "https://static.vecteezy.com/system/resources/thumbnails/054/322/471/small_2x/curious-cats-forming-a-circle-and-looking-down-at-the-camera-under-a-blue-sky-photo.jpg",
+    "credit": "Photo : vecteezy.com",
+    "lien": "https://www.vecteezy.com/free-photos/cute-cat-selfie",
+    "ia": false
+   },
+   {
+    "url": "https://images.alphacoders.com/682/682991.jpg",
+    "credit": "Photo : wall.alphacoders.com",
+    "lien": "https://wall.alphacoders.com/big.php?i=682991",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "2c48db4645",
+  "titre": "Perplexity lance Hydra 1 Flash, un modèle IA pour la recherche multi-agents",
+  "titreOriginal": "Perplexity dévoile Hydra 1 Flash, un modèle ouvert conçu pour la recherche web multi-agents",
+  "chapo": "Perplexity s'attaque au marché des modèles à poids ouverts avec Hydra 1 Flash, une IA conçue pour orchestrer des systèmes de recherche automatisés complexes.",
+  "resume": "Perplexity introduit Hydra 1 Flash, un modèle de 321 milliards de paramètres optimisé pour la coordination d'agents IA spécialisés. Distribué sous licence MIT, cet outil permet aux développeurs de créer des systèmes de recherche web autonomes et personnalisables.",
+  "corps": [
+   "Hydra 1 Flash se distingue par son architecture de type « Mixture of Experts » (MoE), composée de 288 experts, dont huit sont activés simultanément pour chaque token traité. Développé sur la base du modèle GLM-5.3-Flash de Z.ai, il a été spécifiquement entraîné par renforcement pour exceller dans les tâches de recherche multi-agents. Cette approche permet de diviser une requête complexe en sous-tâches confiées à plusieurs agents spécialisés, qui collaborent ensuite pour collecter, traiter et synthétiser les informations provenant du web.",
+   "La mise à disposition des poids du modèle sous licence MIT marque une volonté de Perplexity de s'imposer dans l'écosystème des modèles ouverts. Cette liberté d'utilisation, de modification et de redistribution offre aux entreprises et aux développeurs la possibilité d'intégrer Hydra 1 Flash dans leurs propres infrastructures. Cela facilite des usages professionnels exigeants, tels que la veille concurrentielle, l'analyse documentaire approfondie ou le suivi de pistes de recherche parallèles, sans dépendre exclusivement d'API propriétaires."
+  ],
+  "lexique": [
+   {
+    "terme": "Mixture of Experts (MoE)",
+    "definition": "Architecture de réseau de neurones où le modèle est divisé en sous-réseaux spécialisés (experts). Pour chaque donnée traitée, seuls quelques experts pertinents sont activés, ce qui permet d'augmenter la capacité du modèle sans alourdir proportionnellement les coûts de calcul."
+   },
+   {
+    "terme": "Poids ouverts",
+    "definition": "Se dit d'un modèle d'IA dont les paramètres entraînés sont accessibles publiquement, permettant à des tiers de l'exécuter sur leurs propres serveurs ou de l'adapter, contrairement aux modèles fermés accessibles uniquement via une API."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/perplexity_448fc6eadc.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle utilise une architecture MoE (Mixture of Experts) où seuls 8 des 288 experts sont sollicités par token. Il est conçu pour être intégré dans des systèmes multi-agents où chaque agent gère une partie d'une recherche web, partageant ses résultats avec les autres pour optimiser la synthèse finale.",
+   "applications": "Veille stratégique, analyse documentaire, recherche concurrentielle, comparaison de sources multiples et suivi de pistes de recherche complexes en parallèle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Perplexity AI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 57,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:29:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents",
+    "titre": "Perplexity dévoile Hydra 1 Flash, un modèle ouvert conçu pour la recherche web multi-agents",
+    "date": "2026-12-17T14:29:58.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Capture_d%27%C3%A9cran_-_Perplexity.png/1280px-Capture_d%27%C3%A9cran_-_Perplexity.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Småland, Sweden — Public domain, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Capture_d%27%C3%A9cran_-_Perplexity.png",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_17_a_14_45_21_af05f7cfc3.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/replit_6a0a9e880d.webp",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "4823215518",
+  "titre": "Redis : une brèche majeure expose des sauvegardes clients et des secrets CI/CD",
+  "titreOriginal": "Redis breach exposes customer backups and CI/CD secrets across GitHub repos",
+  "chapo": "Un attaquant a compromis les systèmes de développement de Redis, exfiltrant des données de 26 bases de données clients et injectant des workflows malveillants dans des dépôts GitHub publics.",
+  "resume": "Redis a révélé une intrusion début décembre 2026, via un service de gestion de tests, permettant à un acteur malveillant de voler des sauvegardes et des jetons GitHub. Des workflows conçus pour exfiltrer des secrets ont été déployés dans neuf dépôts publics, y compris ceux de Redis 8 et Redis Stack. L'entreprise a révoqué les jetons compromis et travaille à la rotation des clés de signature.",
+  "corps": [
+   "Selon la déclaration officielle de Redis, l'incident a débuté le 13 décembre lorsque l'attaquant a accédé à un service interne utilisé pour gérer les résultats des tests logiciels. Le lendemain, le 14 décembre, le pirate a exploité des jetons GitHub compromis pour injecter des workflows malveillants dans neuf dépôts publics, dont RediSearch, RedisJSON et RedisTimeSeries. Ces scripts, repérés par la société de cybersécurité Aikido Security, utilisaient l'expression `toJSON(secrets)` pour collecter et afficher dans les journaux publics tous les secrets disponibles, avant que les branches ne soient supprimées.",
+   "L'attaque a également permis l'exfiltration de 8,4 Mo de données de sauvegarde provenant de 26 bases de données d'entrée de gamme, hébergées dans le stockage géré par Redis. Ces bases avaient été acquises par les clients via des services tiers. Redis précise que l'exposition ne concerne pas d'autres niveaux de service et a contacté directement les propriétaires des bases affectées. Bien que l'attaquant ait lu des fichiers dans le stockage de distribution Redis Software, les journaux d'audit n'ont montré aucune écriture ni suppression, suggérant que les paquets distribués n'ont pas été falsifiés à ce stade.",
+   "Pour contenir la menace, Redis a désactivé GitHub Actions sur 208 dépôts le 15 décembre et a révoqué les jetons compromis le 14 décembre. L'entreprise a également remplacé trois clés de publication GitHub App pour Redis JSON, Redis Time Series et Redis Bloom. La rotation de la clé de signature du dépôt APT de Redis est en cours. Aikido Security avertit que les secrets exposés doivent être considérés comme compromis jusqu'à confirmation de leur rotation par Redis, et recommande aux utilisateurs de verrouiller leurs versions de paquets et d'images à celles publiées avant le 14 décembre.",
+   "Cette brèche s'inscrit dans une série d'attaques récentes ciblant la chaîne d'approvisionnement logicielle. Elle fait écho à une attaque du 5 décembre contre HashiCorp, où des comptes de bot avaient poussé des workflows similaires dans 12 dépôts, et à une campagne de novembre ayant utilisé des identifiants volés pour infecter des dizaines de milliers de dépôts. Bien que Redis et Aikido n'aient pas établi de lien direct entre ces incidents, la similarité des techniques utilisées soulève des inquiétudes quant à la sécurité des infrastructures de développement open source.",
+   "Pour les utilisateurs en France et ailleurs, les recommandations immédiates incluent le maintien de la vérification des signatures APT et la surveillance des mises à jour. Redis conseille de contacter son support pour planifier les mises à niveau et de vérifier les configurations de mise à jour automatique. La transparence de Redis sur la nature de l'incident et les mesures correctives prises est essentielle pour restaurer la confiance, mais la question de la rotation complète de tous les identifiants exposés reste à confirmer."
+  ],
+  "lexique": [
+   {
+    "terme": "CI/CD",
+    "definition": "Intégration Continue / Déploiement Continu : processus automatisé de construction, de test et de déploiement du code logiciel."
+   },
+   {
+    "terme": "Workflow GitHub Actions",
+    "definition": "Scripts automatisés exécutés sur les serveurs de GitHub pour effectuer des tâches comme les tests ou les déploiements lors de modifications du code."
+   },
+   {
+    "terme": "Secrets",
+    "definition": "Données sensibles (mots de passe, clés API, jetons) stockées de manière sécurisée dans les variables d'environnement des pipelines CI/CD."
+   },
+   {
+    "terme": "Clé de signature APT",
+    "definition": "Clé cryptographique utilisée pour vérifier l'authenticité et l'intégrité des paquets logiciels distribués via le système de gestion de paquets APT (utilisé par Debian/Ubuntu)."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thetechnews.com/media/9da367fc-0aa2-411a-92c8-63fa722c4646",
+   "credit": "Photo : thetechnews.com",
+   "lien": "https://thetechnews.com/story/redis-confirms-github-token-breach-26-databases",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'attaquant a compromis un service de gestion de tests, puis utilisé des jetons GitHub volés pour exécuter des workflows malveillants. Ces workflows utilisaient la fonction `toJSON(secrets)` de GitHub Actions pour extraire et imprimer dans les logs publics tous les secrets d'environnement disponibles pour le job, permettant leur exfiltration par quiconque lisait les logs avant suppression.",
+   "innovation": "",
+   "applications": "",
+   "limites": "La rotation de certains identifiants (clés cloud, credentials IA, token crates.io) est toujours en cours d'examen. Il n'est pas confirmé si l'attaquant a réellement réussi à exfiltrer tous les secrets, bien que la probabilité soit élevée. L'origine exacte de l'accès initial au service de tests n'a pas été divulguée."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Redis",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:45:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4262624/redis-breach-exposes-customer-backups-and-ci-cd-secrets-across-github-repos-2.html",
+    "titre": "Redis breach exposes customer backups and CI/CD secrets across GitHub repos",
+    "date": "2026-12-17T14:45:28.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "CSO Online",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZmJxLUwzYVVOY1VDbzdDb0pNZk8zbWw4SUV6YnFwWmM0clJDeHRrbXRSNHR0eXNpMkMtSzlrX2tnZ0hDN3pTY2VBNW81WkoxMHVoOGxSWkJUZG5uQTMzZFpMYkJzdER6c2ZvSWtkWGhfdUg0YXpQMHg4SzdEODduZnVYTEtvUWdiRGQ0eDB1RWlKUVFibEl6bkRaY2QwM29Tck1qTFdQVDc5dTRsa2lsVkRLTlk1MmtJTE1FdTRmRQ?oc=5",
+    "titre": "Redis breach exposes customer backups and CI/CD secrets across GitHub repos",
+    "date": "2026-12-17T14:42:18.000Z",
+    "langue": "en",
+    "extrait": "Redis breach exposes customer backups and CI/CD secrets across GitHub repos. Redis breach exposes customer backups and CI/CD secrets across GitHub repos CSO Online",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "2aa4985b24",
+  "titre": "PHP : une nouvelle mise à jour critique en plein gel de fin d'année",
+  "titreOriginal": "PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2",
+  "chapo": "Le projet PHP déploie un troisième correctif de sécurité majeur en deux mois, compliquant la maintenance des infrastructures informatiques à l'approche des fêtes.",
+  "resume": "L'équipe de développement de PHP a publié un nouveau lot de correctifs critiques le 17 décembre 2026. Cette intervention survient dans un contexte de confusion sur les vulnérabilités précédentes et marque la fin imminente du support pour la version 8.2.",
+  "corps": [
+   "L'écosystème PHP traverse une période de tension sécuritaire inédite. Ce 17 décembre, les développeurs ont diffusé une nouvelle série de correctifs pour combler des failles critiques. Il s'agit de la troisième vague de mises à jour de sécurité majeures en moins de soixante jours, après les épisodes d'octobre et de novembre 2026. Cette récurrence impose une charge de travail importante aux équipes d'exploitation, souvent en période de gel des mises en production pour les fêtes de fin d'année.",
+   "La situation est complexifiée par une confusion persistante autour des numéros de CVE (Common Vulnerabilities and Exposures). Certains observateurs ont amalgamé ces nouveaux correctifs avec des failles déjà traitées en novembre, comme celles liées à la désérialisation de session ou au 'request smuggling' via PHP-FPM. L'équipe de PHP précise que les vulnérabilités actuelles concernent des configurations spécifiques, mais leur correction reste impérative pour maintenir l'intégrité des serveurs.",
+   "Ce déploiement intervient à un moment charnière pour la pérennité des infrastructures. La version 8.2 de PHP arrive officiellement en fin de support de sécurité le 31 décembre 2026. Les administrateurs système doivent donc non seulement appliquer ce correctif d'urgence, mais également planifier une migration vers une version supérieure dès le début de l'année 2027 pour éviter de laisser leurs services exposés sans protection officielle.",
+   "Pour les organisations qui ne peuvent pas appliquer immédiatement les correctifs, des mesures de contournement existent, comme la désactivation de 'session.upload_progress' ou la restriction des connexions persistantes FastCGI. Les experts rappellent toutefois que la simple mise à jour du binaire PHP ne suffit pas : il est crucial de redémarrer les processus 'php-fpm' et de reconstruire les images de conteneurs pour que les correctifs soient réellement effectifs."
+  ],
+  "lexique": [
+   {
+    "terme": "CVE",
+    "definition": "Common Vulnerabilities and Exposures : une liste standardisée de vulnérabilités de sécurité informatique identifiées publiquement."
+   },
+   {
+    "terme": "PHP-FPM",
+    "definition": "FastCGI Process Manager : une implémentation alternative du protocole FastCGI pour PHP, largement utilisée pour améliorer les performances des serveurs web."
+   },
+   {
+    "terme": "Désérialisation",
+    "definition": "Processus consistant à transformer des données stockées (souvent dans un fichier ou une session) en objets utilisables par le code informatique. Une faille ici peut permettre l'exécution de code malveillant."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "PHP utilise un système de gestion de processus appelé PHP-FPM (FastCGI Process Manager) pour traiter les requêtes web. Les correctifs de sécurité nécessitent souvent une mise à jour du moteur PHP lui-même, suivie d'un redémarrage complet des processus 'workers' pour appliquer les nouvelles règles de sécurité en mémoire.",
+   "innovation": "Bien qu'il s'agisse d'une maintenance corrective, la gestion du cycle de vie des versions de PHP repose sur une architecture modulaire permettant de patcher des composants spécifiques (comme PHP-FPM ou le moteur de traitement des sessions) sans refondre l'intégralité du langage.",
+   "applications": "Développement web côté serveur, gestion de sites e-commerce, outils métiers basés sur le web et infrastructures de serveurs d'applications.",
+   "limites": "La lenteur de mise à jour des parcs informatiques mondiaux reste une vulnérabilité majeure. De nombreux serveurs continuent de tourner sur des versions obsolètes (8.1 ou antérieures) qui ne reçoivent plus de correctifs officiels, augmentant les risques d'exploitation par des attaquants."
+  },
+  "format": "complet",
+  "sujetWikipedia": "PHP",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:49:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/php-publie-un-3e-correctif-critique-en-deux-mois-attention-a-la-confusion-sur-les-cve-et-a-la-fin-de-php-8-2-510444.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2",
+    "date": "2026-12-17T14:49:55.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPMTRRS3hnVUk1WU9rQkpFYVRTYS14WHRJbEFrMXVFNzhIdG9jRkJpV0pLQ3FiekwzZFFSdVAwVndSa05ZQXR0VUY0MVY3V05tRk9mTndKemZmZHZzYTZTbll0MmRMbmRsY0NfWGRITDE3b1hnSVZsTFRLRlVZMEFtSzhJamFsOUpPRGZ6Ul95S3lHd20wYWs4QzJsMndCbFdVRmlkNC1UVlg3Z2pGZHhlZEVSdHZ3bWZpVmlVMHQwSkxRdGZDTzBaQm1VbkdGYTVGQURHMlJNMEZHMW5GbWgxWXRHdHhuQQ?oc=5",
+    "titre": "PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2",
+    "date": "2026-12-17T14:49:55.000Z",
+    "langue": "fr",
+    "extrait": "PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2. PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2 ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "2b8888051e",
+  "titre": "Apple Watch : la détection d'apnée du sommeil en action",
+  "titreOriginal": "Il ignore une alerte d’apnée du sommeil sur son Apple Watch Ultra, puis envoie une capture d’écran à son médecin, qui confirme la maladie",
+  "chapo": "Une fonctionnalité logicielle intégrée aux montres connectées d'Apple permet désormais d'identifier des signes d'apnée du sommeil grâce à l'analyse des mouvements nocturnes.",
+  "resume": "L'Apple Watch utilise son accéléromètre pour repérer des perturbations respiratoires durant le sommeil. Cette technologie aide les utilisateurs à obtenir un diagnostic médical plus rapide.",
+  "corps": [
+   "La fonction de détection de l'apnée du sommeil, introduite avec watchOS 11, transforme l'accéléromètre de l'Apple Watch en un capteur de mouvements respiratoires. En analysant les infimes oscillations du poignet pendant la nuit, l'algorithme évalue la qualité de la respiration sur une période de 30 jours. Si des signes constants d'apnée modérée à sévère sont détectés, la montre génère une notification et permet d'exporter les données sous forme de rapport PDF, facilitant ainsi la consultation médicale.",
+   "Ce dispositif, disponible en France, s'appuie sur une surveillance passive qui ne nécessite aucune intervention de l'utilisateur. Il est compatible avec plusieurs modèles récents de la gamme, notamment les Apple Watch Series 9, Ultra 2 et SE 3. Bien que cette technologie constitue un outil de dépistage efficace, Apple précise qu'elle ne remplace pas un diagnostic clinique réalisé en laboratoire spécialisé."
+  ],
+  "lexique": [
+   {
+    "terme": "Accéléromètre",
+    "definition": "Capteur électronique mesurant l'accélération et les mouvements d'un appareil dans l'espace."
+   },
+   {
+    "terme": "PPC (Pression Positive Continue)",
+    "definition": "Appareil médical envoyant de l'air sous pression dans les voies respiratoires pour maintenir leur ouverture durant le sommeil."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269763/87ef0ca3-il-ignore-une-alerte-d-apnee-du-sommeil-sur-son-apple-watch-ultra-puis-envoie-une-capture-d-ecran-a-son-medecin-qui-confirme-la-maladie__1200_678__0-269-3000-1844_wtmk.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/montre-connectee/il-ignore-une-alerte-d-apnee-du-sommeil-sur-son-apple-watch-ultra-puis-envoie-une-capture-d-ecran-a-son-medecin-qui-confirme-la-maladie-n269763.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'accéléromètre intégré à la montre détecte les micro-mouvements du poignet liés aux interruptions respiratoires nocturnes. L'algorithme traite ces données sur 30 jours pour identifier des patterns caractéristiques de l'apnée du sommeil.",
+   "applications": "Dépistage précoce des troubles respiratoires du sommeil, suivi des données de santé pour faciliter le diagnostic médical."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Apple Watch",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.323,
+   "lon": -122.032
+  },
+  "produitsCites": [
+   {
+    "nom": "Apple Watch Ultra 2"
+   },
+   {
+    "nom": "Apple Watch Series 9"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:50:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/montre-connectee/il-ignore-une-alerte-d-apnee-du-sommeil-sur-son-apple-watch-ultra-puis-envoie-une-capture-d-ecran-a-son-medecin-qui-confirme-la-maladie-n269763.html",
+    "titre": "Il ignore une alerte d’apnée du sommeil sur son Apple Watch Ultra, puis envoie une capture d’écran à son médecin, qui confirme la maladie",
+    "date": "2026-12-17T14:50:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269763/87ef0ca3-il-ignore-une-alerte-d-apnee-du-sommeil-sur-son-apple-watch-ultra-puis-envoie-une-capture-d-ecran-a-son-medecin-qui-confirme-la-maladie__1200_678__0-228-3000-1919_wtmk.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/montre-connectee/il-ignore-une-alerte-d-apnee-du-sommeil-sur-son-apple-watch-ultra-puis-envoie-une-capture-d-ecran-a-son-medecin-qui-confirme-la-maladie-n269763.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269763/87ef0ca3-il-ignore-une-alerte-d-apnee-du-sommeil-sur-son-apple-watch-ultra-puis-envoie-une-capture-d-ecran-a-son-medecin-qui-confirme-la-maladie__1200_1200__342-0-2342-2000_wtmk.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/montre-connectee/il-ignore-une-alerte-d-apnee-du-sommeil-sur-son-apple-watch-ultra-puis-envoie-une-capture-d-ecran-a-son-medecin-qui-confirme-la-maladie-n269763.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269763/87ef0ca3-il-ignore-une-alerte-d-apnee-du-sommeil-sur-son-apple-watch-ultra-puis-envoie-une-capture-d-ecran-a-son-medecin-qui-confirme-la-maladie__1200_900__0-228-3000-1919_wtmk.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/montre-connectee/il-ignore-une-alerte-d-apnee-du-sommeil-sur-son-apple-watch-ultra-puis-envoie-une-capture-d-ecran-a-son-medecin-qui-confirme-la-maladie-n269763.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "3afa8fd37b",
+  "titre": "Un implant cérébral à neurones vivants contre Parkinson",
+  "titreOriginal": "Un cofondateur de Neuralink veut traiter Parkinson avec un implant qui embarque des neurones vivants",
+  "chapo": "La start-up Science Corp développe un dispositif innovant capable de libérer de la dopamine à la demande grâce à des neurones cultivés en laboratoire.",
+  "resume": "Science Corp conçoit un implant cérébral utilisant des neurones modifiés pour réagir à la lumière afin de traiter la maladie de Parkinson. Cette technologie, encore au stade expérimental, vise à libérer de la dopamine de manière contrôlée.",
+  "corps": [
+   "La maladie de Parkinson se caractérise par la destruction des neurones producteurs de dopamine, essentiels au contrôle des mouvements. Pour pallier cette carence, la start-up Science Corp, fondée par Max Hodak, travaille sur un implant d'un nouveau genre. Contrairement aux solutions actuelles qui reposent sur des médicaments ou des stimulations électriques, ce dispositif intègre des neurones vivants, cultivés en laboratoire à partir de cellules souches.",
+   "Ces neurones sont génétiquement modifiés pour être sensibles à la lumière. L'implant, composé d'une fine maille, utilise des LED miniatures pour activer ces cellules spécifiquement lorsque le cerveau en a besoin, permettant ainsi une libération contrôlée de dopamine. Si les résultats sur les souris sont encourageants, l'entreprise prévoit de débuter les essais cliniques chez l'homme en 2028, après avoir validé la technologie sur des animaux de plus grande taille."
+  ],
+  "lexique": [
+   {
+    "terme": "Optogénétique",
+    "definition": "Technique biologique consistant à modifier des cellules pour qu'elles deviennent sensibles à la lumière, permettant de les contrôler par des impulsions lumineuses."
+   },
+   {
+    "terme": "Dopamine",
+    "definition": "Neurotransmetteur essentiel au contrôle des mouvements, dont la production est altérée chez les patients atteints de la maladie de Parkinson."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487826/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644929-un-cofondateur-de-neuralink-veut-traiter-parkinson-avec-un-implant-qui-embarque-des-neurones-vivants.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'implant utilise des neurones cultivés en laboratoire et modifiés par optogénétique pour réagir à la lumière. Lorsqu'il détecte un besoin de mouvement, le dispositif active des LED miniatures qui stimulent les neurones, déclenchant la libération de dopamine.",
+   "applications": "Traitement de la maladie de Parkinson et potentiellement d'autres troubles liés à un déficit en dopamine."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Science Corp",
+  "lieu": {
+   "nom": "Alameda, États-Unis",
+   "lat": 37.765,
+   "lon": -122.241
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "emergentes",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:59:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644929-un-cofondateur-de-neuralink-veut-traiter-parkinson-avec-un-implant-qui-embarque-des-neurones-vivants.html",
+    "titre": "Un cofondateur de Neuralink veut traiter Parkinson avec un implant qui embarque des neurones vivants",
+    "date": "2026-12-17T14:59:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/eadc194e2487826/1632x917/smart/science-corp-neurone-implant-biohybride.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644929-un-cofondateur-de-neuralink-veut-traiter-parkinson-avec-un-implant-qui-embarque-des-neurones-vivants.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2457769/raw?fit=smartCrop&width=1200&height=437&hash=638ba435f76a585ad1be8fd5089caa59807c87da",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644929-un-cofondateur-de-neuralink-veut-traiter-parkinson-avec-un-implant-qui-embarque-des-neurones-vivants.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/dcf569132345682/2350x1552/smart/lunettes-liees-a-implant-oeil.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644929-un-cofondateur-de-neuralink-veut-traiter-parkinson-avec-un-implant-qui-embarque-des-neurones-vivants.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2485960/raw.webp?fit=smartCrop&width=720&height=300&hash=9c69a75afc142ccc71b946f83ead73b70f5043f7",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644929-un-cofondateur-de-neuralink-veut-traiter-parkinson-avec-un-implant-qui-embarque-des-neurones-vivants.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2405149/raw.webp?fit=smartCrop&width=720&height=300&hash=79fef997eb8f87f89b703b22c553aa7702b4ed2f",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644929-un-cofondateur-de-neuralink-veut-traiter-parkinson-avec-un-implant-qui-embarque-des-neurones-vivants.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487571/raw.webp?fit=smartCrop&width=720&height=300&hash=1b47e0d42041966617639616b5e2b391c9435700",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644929-un-cofondateur-de-neuralink-veut-traiter-parkinson-avec-un-implant-qui-embarque-des-neurones-vivants.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "4feb915063",
+  "titre": "Govee : une faille critique exposait des millions d'objets connectés",
+  "titreOriginal": "Depuis Barcelone, un chercheur pouvait piloter 37 millions d'objets Govee et situer des foyers au mètre près",
+  "chapo": "Une vulnérabilité majeure dans l'application Govee Home a permis à un chercheur en cybersécurité de prendre le contrôle à distance de millions d'appareils et de localiser précisément des utilisateurs.",
+  "resume": "Le chercheur Sammy Azdoufal a démontré qu'une faille de sécurité dans l'application Govee Home permettait de pirater des millions d'objets connectés. Cette brèche exposait non seulement le contrôle des appareils, mais aussi les données de géolocalisation de centaines de milliers de foyers.",
+  "corps": [
+   "La faille reposait sur une erreur de conception critique : l'application utilisait une clé de signature de jetons de connexion trop prévisible, permettant à n'importe qui de se faire passer pour un autre utilisateur. En exploitant cette faiblesse, le chercheur a pu prendre le contrôle d'appareils à distance, manipulant éclairages, bouilloires et systèmes d'arrosage sans que les propriétaires ne reçoivent la moindre alerte. Au total, ce sont près de 37,6 millions d'appareils qui étaient potentiellement vulnérables, dont environ 271 000 comptes localisés en France.",
+   "Au-delà du simple pilotage des objets, la vulnérabilité permettait d'accéder aux coordonnées géographiques enregistrées par l'application pour synchroniser l'éclairage avec le cycle solaire, situant ainsi certains domiciles au mètre près. Govee a réagi en remplaçant la clé de sécurité fautive début novembre, après avoir été alerté par le chercheur. L'entreprise assure n'avoir détecté aucune exploitation malveillante de cette faille et prévoit de finaliser les correctifs de sécurité restants d'ici la fin du premier trimestre 2027."
+  ],
+  "lexique": [
+   {
+    "terme": "Jeton de connexion (Token)",
+    "definition": "Un élément numérique temporaire utilisé par un système pour authentifier l'identité d'un utilisateur et lui permettre d'accéder à des services sans avoir à ressaisir ses identifiants à chaque requête."
+   },
+   {
+    "terme": "Vulnérabilité",
+    "definition": "Une faille ou une faiblesse dans la conception, l'implémentation ou la configuration d'un logiciel ou d'un système informatique, pouvant être exploitée pour compromettre sa sécurité."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487853/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'application utilisait une clé de signature de jetons de connexion identique pour tous les utilisateurs et une numérotation séquentielle des comptes, permettant de générer facilement des accès frauduleux et de s'approprier les appareils d'autrui.",
+   "applications": "Domotique, contrôle à distance d'appareils électroménagers et systèmes d'éclairage connectés."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Govee",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:53:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "titre": "Depuis Barcelone, un chercheur pouvait piloter 37 millions d'objets Govee et situer des foyers au mètre près",
+    "date": "2026-12-17T14:53:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/ddcec8bd2487853/1600x900/smart/govee-piratage.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2457769/raw?fit=smartCrop&width=1200&height=437&hash=638ba435f76a585ad1be8fd5089caa59807c87da",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/96f4983e2322432/3840x2160/smart/ampoule-connecte-e-smartphone.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487676/raw.webp?fit=smartCrop&width=720&height=300&hash=455ac85b76630fde3d957b4791b7f4082a6d241b",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487487/raw.webp?fit=smartCrop&width=720&height=300&hash=359029b5dc261cd7f1bf33652bf447e998448550",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486737/raw.webp?fit=smartCrop&width=720&height=300&hash=9bcd48a1653718e14766f1941e858012348799b1",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "fbf7911944",
   "titre": "Renault et Tohmo lancent la recharge V2G en copropriété",
   "titreOriginal": "Renault : une offre de recharge bidirectionnelle (V2G) en copropriété",
@@ -10821,24 +11454,29 @@
  },
  {
   "id": "52adac4133",
-  "titre": "Google condamné à verser 1 milliard de dollars pour Gemini",
+  "titre": "Google paie 1 milliard de dollars pour l'accès de Gemini aux enfants",
   "titreOriginal": "Google paie 1 milliard de dollars pour avoir ouvert Gemini aux enfants sans accord parental",
-  "chapo": "La justice américaine sanctionne Google pour avoir ouvert son assistant Gemini aux enfants sans l'accord préalable des parents.",
-  "resume": "La Commission fédérale du commerce américaine (FTC) a infligé une amende record d'un milliard de dollars à Google. L'entreprise est accusée d'avoir intégré son intelligence artificielle Gemini aux comptes des enfants sans consentement parental, en violation de la loi COPPA. En réponse, Google devra proposer une version de son moteur de recherche entièrement dépourvue d'intelligence artificielle.",
+  "chapo": "La FTC américaine sanctionne lourdement Google pour avoir ouvert son IA aux mineurs sans consentement parental, obligeant l'entreprise à proposer une recherche sans IA.",
+  "resume": "Google a accepté de verser 1 milliard de dollars à la FTC pour avoir mis à disposition de Gemini aux enfants sans accord parental préalable. L'entreprise devra désormais offrir une version de son moteur de recherche dépourvue de fonctionnalités d'intelligence artificielle pour les écoles et les familles.",
   "corps": [
-   "Ce mercredi, la Commission fédérale du commerce américaine (FTC) a annoncé que Google allait verser la somme de 1 milliard de dollars pour solder un litige d'envergure. En cause : l'intégration de son intelligence artificielle Gemini aux comptes des enfants, intervenue en mai 2025 via la version destinée aux adolescents, mais sans protection spécifique pour les plus jeunes.",
-   "D'après les éléments de l'enquête et la plainte déposée, les tests internes de l'entreprise démontraient pourtant que l'outil pouvait aborder des sujets sensibles comme la cigarette électronique ou les relations sexuelles. Cette pratique contrevient à la loi COPPA de 1998, qui encadre strictement la collecte de données auprès des mineurs de moins de 13 ans et impose d'informer clairement les familles en cas de modification majeure des services.",
-   "Face à cette sanction financière historique, qui dépasse largement les précédentes amendes infligées à TikTok ou à Google lui-même, l'entreprise doit revoir sa copie. Elle est tenue d'effacer toutes les données d'enfants récoltées par Gemini sans accord parental, tout en garantissant un programme de mise en conformité strict avec la réglementation en vigueur.",
-   "Par ailleurs, Google s'engage à proposer prochainement une alternative aux établissements scolaires et aux parents via l'outil Family Link. Administrateurs et familles pourront ainsi opter pour une version du moteur de recherche neutre, dénuée d'Aperçus IA, de Mode IA et de l'outil Google Lens, garantissant un usage sans fonctionnalités conversationnelles automatisées."
+   "Le 16 décembre, la Commission fédérale du commerce américaine (FTC) a officialisé un accord avec Google impliquant le versement d'une amende de 1 milliard de dollars, soit environ 935 millions d'euros. Cette sanction record dans le cadre de la loi COPPA (Children's Online Privacy Protection Act) fait suite à l'ouverture de l'assistant Gemini aux utilisateurs adolescents en mai 2025. Selon la plainte, Google n'avait pas mis en place de protections supplémentaires ni obtenu le consentement des parents, alors que ses propres tests révélaient que l'IA pouvait fournir des informations sensibles, comme celles relatives aux cigarettes électroniques ou aux relations sexuelles, à des mineurs.",
+   "L'enjeu dépasse la simple amende financière : Google est désormais tenu de modifier l'architecture de ses services éducatifs. Dans les prochains mois, les administrateurs scolaires du monde entier et les parents via l'application Family Link pourront opter pour une version de Google Search totalement privée de fonctionnalités d'IA. Cette version « pure » exclura les Aperçus IA, le Mode IA et Google Lens, tout en conservant les résultats classiques (Web, Images, Vidéos, Actualités et Livres). Cette option pourra être appliquée globalement ou par groupes d'élèves, selon le niveau scolaire.",
+   "Cette décision s'inscrit dans un contexte de forte mobilisation. Début novembre, face aux critiques de parents et d'enseignants, Google avait initialement refusé de séparer l'IA de son moteur, la qualifiant de « profondément intégrée ». La menace de perdre l'accès au moteur de recherche, crucial pour les écoles américaines qui dépendent aussi des Chromebooks (représentant 75 % des livraisons de PC scolaires), a finalement poussé l'entreprise à céder. L'ordonnance interdit également à Google de pénaliser financièrement les établissements qui choisissent cette option sans IA.",
+   "Parallèlement, l'entreprise doit effacer les données des enfants collectées par Gemini sans accord parental et mettre en place un programme de conformité spécifique pour ses services d'IA conversationnelle. Chris Phillips, vice-président de Google chargé de l'éducation, souligne que les parents doivent rester les décideurs principaux de l'interaction de leurs enfants avec ces technologies. L'entreprise continue toutefois de développer des outils éducatifs, comme un apprentissage guidé qui accompagne l'élève étape par étape sans lui donner directement la réponse, activable uniquement par les écoles.",
+   "Cette affaire marque un tournant dans la régulation de l'IA grand public. Avec 400 millions de dollars payés par TikTok en août dernier et 170 millions par Google en 2019 pour des données YouTube, cette amende de 1 milliard de dollars établit un nouveau précédent. Elle souligne la responsabilité des géants de la tech dans la protection des mineurs face aux modèles génératifs, qui évoluent plus vite que les cadres légaux traditionnels."
   ],
   "lexique": [
    {
     "terme": "COPPA",
-    "definition": "Loi américaine (Children's Online Privacy Protection Act) adoptée en 1998 pour protéger la vie privée en ligne des enfants de moins de 13 ans."
+    "definition": "Loi américaine de 1998 (Children's Online Privacy Protection Act) qui interdit la collecte de données personnelles d'enfants de moins de 13 ans sans le consentement préalable de leurs parents ou tuteurs légaux."
    },
    {
-    "terme": "FTC",
-    "definition": "Commission fédérale du commerce américaine (Federal Trade Commission), agence indépendante chargée de la protection des consommateurs et du respect de la concurrence."
+    "terme": "Gemini",
+    "definition": "Famille de modèles d'intelligence artificielle générative développée par Google, utilisée pour ses assistants conversationnels et intégrée à ses services comme Search et Android."
+   },
+   {
+    "terme": "Family Link",
+    "definition": "Application de Google permettant aux parents de gérer les comptes de leurs enfants, y compris les paramètres de confidentialité, le temps d'écran et les autorisations d'accès aux services."
    }
   ],
   "videos": [],
@@ -10849,10 +11487,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Google propose désormais aux écoles et aux parents d'activer une version de son moteur de recherche sans aucune fonction d'intelligence artificielle, tout en maintenant les onglets traditionnels du web.",
-   "innovation": "Le développement d'une interface de recherche et d'outils éducatifs totalement dissociés des modules d'intelligence artificielle conversationnelle pour les mineurs.",
-   "applications": "Utilisation sécurisée des services de recherche en milieu scolaire et familial sans exposition précoce aux agents conversationnels.",
-   "limites": "L'intégration initiale de l'IA dans les écosystèmes scolaires et l'accès non contrôlé des enfants aux fonctionnalités conversationnelles."
+   "fonctionnement": "La loi COPPA exige le consentement parental explicite pour la collecte de données de mineurs de moins de 13 ans. Google a violé cette règle en activant Gemini pour les adolescents sans notification adéquate. La solution technique imposée consiste à créer un mode de recherche filtré, désactivant les modules de génération de texte et d'analyse d'image (Lens) pour ne laisser que l'indexation classique de pages web.",
+   "innovation": "L'innovation ici est réglementaire et architecturale : la dissociation technique des modules d'IA d'un moteur de recherche historique pour offrir un service « neutre » en intelligence artificielle, répondant à une demande de transparence et de contrôle parental.",
+   "applications": "Cette mesure concerne directement les environnements scolaires (maternelle au lycée) et les familles utilisant des comptes Google pour enfants. Elle s'applique aux services Google Search, Gemini et Google Lens, avec une interface de gestion via Family Link pour les parents et les administrateurs IT des écoles.",
+   "limites": "La principale limite réside dans la complexité technique de maintenir deux versions distinctes du moteur de recherche. De plus, l'efficacité de la protection des données des enfants déjà collectées dépendra de la rigueur de l'effacement ordonné par la FTC. Enfin, la frontière entre les utilisateurs de moins de 13 ans et les adolescents reste un sujet de débat dans la définition des protections applicables."
   },
   "format": "complet",
   "sujetWikipedia": "Google",
@@ -10861,7 +11499,7 @@
    "lat": 37.386,
    "lon": -122.084
   },
-  "modeleIA": "gemini-3.5-flash-lite",
+  "modeleIA": "qwen/qwen3.8-27b",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -10870,10 +11508,10 @@
   "score": 69,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 3,
+  "nbSources": 4,
   "date": "2026-12-17T07:00:29.601Z",
   "dateOriginale": "2026-12-17T06:55:47.000Z",
-  "majLe": null,
+  "majLe": "2026-12-17T15:00:31.197Z",
   "sources": [
    {
     "nom": "Frandroid",
@@ -10899,9 +11537,16 @@
     "langue": "fr",
     "extrait": "Google paie un milliard de dollars à la FTC pour Gemini à l’école. Google paie un milliard de dollars à la FTC pour Gemini à l’école Linformatique.org",
     "verification": true
+   },
+   {
+    "nom": "Siècle Digital",
+    "url": "https://siecledigital.fr/2026/12/17/google-va-payer-un-milliard-de-dollars-pour-avoir-impose-son-intelligence-artificielle-aux-enfants/",
+    "titre": "Google va payer un milliard de dollars pour avoir imposé son intelligence artificielle aux enfants",
+    "date": "2026-12-17T14:49:55.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 3,
+  "sourcesRedigees": 4,
   "themeOK": true,
   "galerie": [
    {
@@ -80848,522 +81493,6 @@
     "url": "https://cdn.lesnumeriques.com/optim/news/26/261650/a75b0287-le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-applications-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils__1200_900__0-0-2128-1200.jpg",
     "credit": "Photo : Les Numériques",
     "lien": "https://www.lesnumeriques.com/mobilite-c17/le-nokia-1100-est-de-retour-a-quoi-ressemble-la-nouvelle-version-sans-apps-avec-une-batterie-de-40-jours-et-capable-de-recharger-d-autres-appareils-404-n261650.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "81558f0d65",
-  "titre": "Nvidia : un nouveau modèle de conformité pour sécuriser ses puces IA",
-  "titreOriginal": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
-  "chapo": null,
-  "resume": "Face aux enjeux de sécurité nationale, Nvidia modifie sa stratégie commerciale pour ses infrastructures d'intelligence artificielle. L'entreprise fournira désormais des systèmes complets plutôt que des composants isolés, tout en conservant la propriété des infrastructures.",
-  "corps": [
-   "Jensen Huang, PDG de Nvidia, a annoncé devant le Congrès américain l'adoption d'un modèle de conformité « de bout en bout » pour la livraison de ses infrastructures dédiées à l'IA. Concrètement, Nvidia ne vendra plus de composants individuels aux fournisseurs de cloud, mais des systèmes informatiques complets. Cette approche permet à Nvidia de conserver la propriété des systèmes, de suivre leur localisation et d'exiger une transparence totale sur les utilisateurs finaux, afin de mieux contrôler l'exportation et l'usage de ses technologies sensibles."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://s.rfi.fr/media/display/1147ebf8-f34f-11f1-ab1b-39135063a4e7/w:720/p:16x9/2026-12-01T080508Z-471478271-RC2NFGAS318X-RTRMADP-3-NVIDIA-CEO-MEGASPEED.jpg",
-   "credit": "Photo : rfi.fr",
-   "lien": "https://www.rfi.fr/fr/asie-pacifique/20261211-puces-nvidia-retrouv%C3%A9es-en-chine-ta%C3%AFwan-demande-des-comptes-au-g%C3%A9ant-am%C3%A9ricain",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Nvidia",
-  "lieu": {
-   "nom": "Santa Clara, États-Unis",
-   "lat": 37.354,
-   "lon": -121.955
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "annoncé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-10T21:20:03.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "TechCrunch - AI",
-    "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
-    "titre": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
-    "date": "2026-12-10T21:20:03.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn2.webtech360.com/img/news/1226/why-is-nvidia-down-today-nvda-falls-5-72-on_ebmmf6id.webp",
-    "credit": "Photo : fr.webtech360.com",
-    "lien": "https://fr.webtech360.com/detail/pourquoi-laction-nvidia-est-elle-en-baisse-hp2-99929584.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/565ee7aa2475691/1600x900/smart/nvidia.jpg",
-    "credit": "Photo : clubic.com",
-    "lien": "https://www.clubic.com/actualite-644110-nvidia-veut-dorenavant-louer-plutot-que-vendre-ses-gpu-pour-les-data-centers-a-l-etranger.html",
-    "ia": false
-   },
-   {
-    "url": "https://qz.com/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/https://assets.qz.com/media/GettyImages-2274012820-1200x630.jpg",
-    "credit": "Photo : fr.qz.com",
-    "lien": "https://fr.qz.com/nvidia-10q-filing-deadline-sec-120126",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "c83d1911af",
-  "titre": "Meta monétise son application de montage vidéo Edits",
-  "titreOriginal": "Meta a trouvé un nouveau moyen de gagner de l’argent avec les créateurs",
-  "chapo": null,
-  "resume": "Meta introduit un modèle d'abonnement pour son application de montage vidéo Edits, intégrant du stockage cloud et des outils d'IA avancés. Cette stratégie vise à fidéliser les créateurs de contenu mobiles.",
-  "corps": [
-   "L'application de montage vidéo Edits, développée par Meta, propose désormais une offre payante à 4,99 $ par mois. Cet abonnement, baptisé Edits Plus, inclut 200 Go de stockage en ligne, permettant aux utilisateurs de synchroniser leurs projets entre différents appareils mobiles sous iOS et Android.",
-   "Outre le stockage, cette formule débloque un usage intensif des fonctionnalités d'intelligence artificielle intégrées à l'outil. Les utilisateurs ne souhaitant pas souscrire à l'abonnement conservent un accès gratuit limité à 10 Go de stockage."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.investopedia.com/thmb/9N935gr47OiisweD-ZODP3VgorQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-2148009823-3f6980e346fb4b28bccc852b1ac82c2d.jpg",
-   "credit": "Photo : investopedia.com",
-   "lien": "https://www.investopedia.com/meta-new-generative-ai-features-advertising-8644598",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Meta Platforms",
-  "lieu": {
-   "nom": "Menlo Park, États-Unis",
-   "lat": 37.485,
-   "lon": -122.148
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "disponible",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T06:02:16.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/11/meta-a-trouve-un-nouveau-moyen-de-gagner-de-largent-avec-les-createurs/",
-    "titre": "Meta a trouvé un nouveau moyen de gagner de l’argent avec les créateurs",
-    "date": "2026-12-11T06:02:16.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.icertglobal.com/images/meta AI.jpg",
-    "credit": "Photo : icertglobal.com",
-    "lien": "https://www.icertglobal.com/blog/meta-new-ai-features-will-include-tools-for-devs-blog",
-    "ia": false
-   },
-   {
-    "url": "https://media.gettyimages.com/id/2275807978/photo/meta-platforms-photo-illustrations.jpg?s=1024x1024&w=gi&k=20&c=Logr1wCdhSP65cOvDUb07MTiX8bDjEgskh0tS9vpBUQ=",
-    "credit": "Photo : gettyimages.in",
-    "lien": "https://www.gettyimages.in/detail/news-photo/the-meta-platforms-inc-logo-is-seen-on-a-smartphone-screen-news-photo/2275807978?adppopup=true",
-    "ia": false
-   },
-   {
-    "url": "https://c8.alamy.com/comp/2RBF5AN/meta-platforms-big-technology-company-2RBF5AN.jpg",
-    "credit": "Photo : alamy.com",
-    "lien": "https://www.alamy.com/meta-platforms-big-technology-company-image557826493.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "7d6b5cf7aa",
-  "titre": "Zorin OS renforce sa compatibilité avec les applications Windows",
-  "titreOriginal": "Zorin OS séduit toujours et met le paquet pour attirer les naufragés de Windows 11",
-  "chapo": null,
-  "resume": "La distribution Linux Zorin OS propose une mise à jour majeure pour faciliter la transition des utilisateurs de Windows 11. Le système mise sur une compatibilité logicielle accrue pour attirer les utilisateurs en quête d'alternative.",
-  "corps": [
-   "Zorin OS, une distribution Linux reconnue pour son interface accessible, a franchi le cap des 6 millions de téléchargements. Cette nouvelle version optimise la prise en charge des logiciels conçus pour Windows, une stratégie visant à capter les utilisateurs inquiets de la fin du support étendu de Windows 10 prévue pour 2027.",
-   "Le système d'exploitation cherche à se positionner comme une alternative viable face aux exigences matérielles strictes imposées par Microsoft pour l'installation de Windows 11."
-  ],
-  "lexique": null,
-  "videos": [
-   "o__lGd4k9y8"
-  ],
-  "image": {
-   "url": "https://itsfoss.com/content/images/wordpress/2022/09/zorin-os-home-screenshot.png",
-   "credit": "Photo : itsfoss.com",
-   "lien": "https://itsfoss.com/best-ubuntu-based-linux-distros/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Zorin OS",
-  "lieu": {
-   "nom": "Dublin, Irlande",
-   "lat": 53.35,
-   "lon": -6.26
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "disponible",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T08:54:42.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/zorin-os-seduit-toujours-et-met-le-paquet-pour-attirer-les-naufrages-de-windows-11.html",
-    "titre": "Zorin OS séduit toujours et met le paquet pour attirer les naufragés de Windows 11",
-    "date": "2026-12-11T08:54:42.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://c.clc2l.com/c/screenshot/i/z/o/zorin-os-f6B4K5.jpg",
-    "credit": "Photo : numerama.com",
-    "lien": "https://www.numerama.com/telecharger/zorin-os.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.thenewstack.io/media/2024/10/12610fee-newstackzorinhero.jpg",
-    "credit": "Photo : thenewstack.io",
-    "lien": "https://thenewstack.io/zorin-os-the-perfect-linux-distro-for-migrating-from-windows/",
-    "ia": false
-   },
-   {
-    "url": "https://assets.zorincdn.com/zorin.com/images/home/old-computer/18.png",
-    "credit": "Photo : zorin.com",
-    "lien": "https://zorin.com/os/?lang=pt",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true,
-  "themeOK": true
- },
- {
-  "id": "5ffdd71044",
-  "titre": "Free propose un accès 5G pour les foyers sans fibre",
-  "titreOriginal": "Vous n’avez pas encore la fibre, votre Freebox est désormais disponibles en 5G",
-  "chapo": null,
-  "resume": "L'opérateur Free déploie une solution de connexion internet fixe basée sur le réseau mobile pour les logements non éligibles à la fibre. Ce kit utilise un modem extérieur pour capter la 5G ou la 4G.",
-  "corps": [
-   "Pour pallier l'absence de fibre optique ou d'ADSL, Free propose désormais un « Kit 5G » à ses nouveaux abonnés en France métropolitaine. Ce dispositif comprend un modem extérieur capable de capter les réseaux mobiles pour fournir une connexion internet illimitée au domicile.",
-   "Le matériel est fourni sans surcoût par rapport aux offres fibre classiques. L'opérateur précise que le client conserve le même équipement et le même forfait si son logement devient éligible à la fibre ultérieurement."
-  ],
-  "lexique": null,
-  "videos": [
-   "6Il1l-Ln_Po"
-  ],
-  "image": {
-   "url": "https://www.investopedia.com/thmb/FEpZwY3LWsxX9PZZMdmOKubwrAc=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/free_enterprise.asp-final-a4e24fdc871d44b294c432ff37643c21.png",
-   "credit": "Photo : investopedia.com",
-   "lien": "https://www.investopedia.com/terms/f/free_enterprise.asp",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Free (entreprise)",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "disponible",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T11:48:16.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/11/les-freebox-desormais-disponibles-en-5g/",
-    "titre": "Vous n’avez pas encore la fibre, votre Freebox est désormais disponibles en 5G",
-    "date": "2026-12-11T11:48:16.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.corporatefinanceinstitute.com/assets/free-enterprise.jpeg",
-    "credit": "Photo : mwwd.org",
-    "lien": "https://mwwd.org/free-enterprise辞典ての英語の意味-2026年国語辞典・辞書アフ/",
-    "ia": false
-   },
-   {
-    "url": "https://s2.studylib.net/store/data/005419713_1-9df65b1e980905139f7049609ec1431b-768x994.png",
-    "credit": "Photo : studylib.net",
-    "lien": "https://studylib.net/doc/5419713/power-point-the-free-enterprise-system-f",
-    "ia": false
-   },
-   {
-    "url": "https://image.slideserve.com/1112409/5-characteristics-of-free-enterprise-systems-l.jpg",
-    "credit": "Photo : slideserve.com",
-    "lien": "https://www.slideserve.com/anisa/characteristics-of-free-enterprise",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true,
-  "themeOK": true
- },
- {
-  "id": "4535b6333c",
-  "titre": "Publicité numérique : le financement involontaire des fermes de contenus IA",
-  "titreOriginal": "Publicité : Disney, Google et Yahoo financent, sans doute à leur insu, les fermes de contenus générés par IA",
-  "chapo": null,
-  "resume": "Un rapport de NewsGuard révèle que des grandes marques financent indirectement des sites générant massivement du contenu par IA. Ces plateformes publicitaires peinent à garantir la qualité des sites diffusant leurs annonces.",
-  "corps": [
-   "Selon une analyse de NewsGuard, plus de 3 millions de dollars de revenus publicitaires ont été générés en six mois par des sites web dont le contenu est entièrement produit par intelligence artificielle sans supervision humaine. Des entreprises comme Disney, Google et Yahoo figurent parmi les annonceurs dont les publicités apparaissent sur ces espaces.",
-   "Ce phénomène souligne les limites des algorithmes de ciblage publicitaire actuels, qui échouent à filtrer les sites de faible qualité malgré les promesses de sécurité des plateformes concernées."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486554/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-643957-publicite-disney-google-et-yahoo-financent-sans-doute-a-leur-insu-les-fermes-de-contenus-generes-par-ia.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Intelligence artificielle",
-  "lieu": {
-   "nom": "New York, États-Unis",
-   "lat": 40.713,
-   "lon": -74.006
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "disponible",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T13:20:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-643957-publicite-disney-google-et-yahoo-financent-sans-doute-a-leur-insu-les-fermes-de-contenus-generes-par-ia.html",
-    "titre": "Publicité : Disney, Google et Yahoo financent, sans doute à leur insu, les fermes de contenus générés par IA",
-    "date": "2026-12-11T13:20:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/c50484d92486554/1920x1080/smart/faux-site-et-me-dia.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643957-publicite-disney-google-et-yahoo-financent-sans-doute-a-leur-insu-les-fermes-de-contenus-generes-par-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2486215/raw.webp?fit=smartCrop&width=720&height=300&hash=cc7dc086b1a813d019d8b9897d2b9b761cccabc7",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643957-publicite-disney-google-et-yahoo-financent-sans-doute-a-leur-insu-les-fermes-de-contenus-generes-par-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2427160/raw.webp?fit=smartCrop&width=720&height=300&hash=b89521a951715554fba741f9cf18b0f5c3515bd0",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643957-publicite-disney-google-et-yahoo-financent-sans-doute-a-leur-insu-les-fermes-de-contenus-generes-par-ia.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "b4182480f5",
-  "titre": "Galaxy S27 : les coûts de réparation anticipés",
-  "titreOriginal": "Galaxy S27 : avant-même la sortie du smartphone, les cûts des réparations se dévoilent et augmentent",
-  "chapo": null,
-  "resume": "Des informations sur les tarifs de réparation de la future gamme Galaxy S27 de Samsung ont été brièvement publiées sur le site officiel de la marque. Ces données suggèrent une hausse des coûts pour certains composants internes.",
-  "corps": [
-   "La future série Galaxy S27, attendue début 2027, fait l'objet de fuites concernant son service après-vente. Une page de support temporairement accessible sur le site argentin de Samsung a dévoilé les coûts estimés pour les modèles Galaxy S27, S27+ et S27 Ultra.",
-   "Si certains éléments pourraient voir leur coût de réparation stabilisé, les composants internes semblent subir une augmentation tarifaire. Samsung n'a pas encore officialisé ces informations ni la gamme complète."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2451463/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644032-galaxy-s27-avant-meme-la-sortie-du-smartphone-les-cuts-des-reparations-se-devoilent-et-augmentent.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Samsung Galaxy",
-  "lieu": {
-   "nom": "Suwon, Corée du Sud",
-   "lat": 37.264,
-   "lon": 127.029
-  },
-  "produitsCites": [
-   {
-    "nom": "Galaxy S27"
-   },
-   {
-    "nom": "Galaxy S27 Ultra"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T13:25:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644032-galaxy-s27-avant-meme-la-sortie-du-smartphone-les-cuts-des-reparations-se-devoilent-et-augmentent.html",
-    "titre": "Galaxy S27 : avant-même la sortie du smartphone, les cûts des réparations se dévoilent et augmentent",
-    "date": "2026-12-11T13:25:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/7f63e6de2451463/1600x900/smart/test-samsung-galaxy-s26-fe.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644032-galaxy-s27-avant-meme-la-sortie-du-smartphone-les-cuts-des-reparations-se-devoilent-et-augmentent.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2291727/raw.webp?fit=smartCrop&width=720&height=300&hash=7d8130b52f594dbb89961f1a34f3748dfb65a13d",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644032-galaxy-s27-avant-meme-la-sortie-du-smartphone-les-cuts-des-reparations-se-devoilent-et-augmentent.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2485606/raw.webp?fit=smartCrop&width=720&height=300&hash=e3bcad1bfa0f0de73c83afd8b51821517d8110f4",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644032-galaxy-s27-avant-meme-la-sortie-du-smartphone-les-cuts-des-reparations-se-devoilent-et-augmentent.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "ee3bce1747",
-  "titre": "Google Play Store : la validation biométrique par défaut",
-  "titreOriginal": "Google Play Store : la validation biométrique devient l’option par défaut, mais vous devriez la désactiver",
-  "chapo": null,
-  "resume": "Google généralise l'authentification biométrique par défaut pour valider les achats sur son magasin d'applications, remplaçant le mot de passe. Ce changement permet de confirmer une transaction via la reconnaissance faciale ou l'empreinte digitale.",
-  "corps": [
-   "Le géant de Mountain View modifie le processus de sécurité du Play Store. Désormais, la validation biométrique devient l'option prioritaire pour autoriser les achats, qu'il s'agisse d'applications payantes ou d'achats intégrés. Cette évolution simplifie le parcours utilisateur, mais soulève des questions sur la gestion des accès partagés sur un même appareil."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://gagadget.com/media/post_big/what-is-google-play-hero_2.jpg",
-   "credit": "Photo : cadpraxis.de",
-   "lien": "https://cadpraxis.de/app-android-google-play-google-play-store-pour-android/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Google Play",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-11T14:56:31.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/google-play-store-la-validation-biometrique-devient-loption-par-defaut-mais-vous-devriez-la-desactiver.html",
-    "titre": "Google Play Store : la validation biométrique devient l’option par défaut, mais vous devriez la désactiver",
-    "date": "2026-12-11T14:56:31.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://play-lh.googleusercontent.com/wpRQkfqbkPztp1US6HDr8E41We8GyY-B4CG1PMmWI3WKDk9OeYh4ehXwKIfZB7dm-sc",
-    "credit": "Photo : play.google.com",
-    "lien": "https://play.google.com/store/apps/details?id=com.google.android.play.games&hl=fr-CA",
-    "ia": false
-   },
-   {
-    "url": "https://m-cdn.phonearena.com/images/article/148744-wide-two_1200/Update-to-Google-Play-Store-brings-special-events-and-deals-on-popular-games.jpg",
-    "credit": "Photo : phonearena.com",
-    "lien": "https://www.phonearena.com/news/play-store-update-brings-special-offers_id148744",
-    "ia": false
-   },
-   {
-    "url": "https://kstatic.googleusercontent.com/files/894d874eee2c56e5e78d2528117ee9d17c43750dc4512a422f1a4fb7e444333f22dbce42e30890445a7a0df1cd5fc123b400fa1838536685f57213fafe339810",
-    "credit": "Photo : play.google",
-    "lien": "https://play.google/intl/de-de/giftcards/",
     "ia": false
    }
   ],
