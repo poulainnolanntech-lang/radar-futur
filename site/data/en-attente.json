@@ -6235,5 +6235,67 @@
    "Formulation forte à vérifier (change tout) avec une seule source"
   ],
   "recuLe": "2026-12-16T19:07:31.419Z"
+ },
+ {
+  "id": "4a97b80882",
+  "titre": "Android se prépare à l'ère quantique pour sécuriser vos applications",
+  "titreOriginal": "Android va aussi recevoir une grande mise à jour en matière de chiffrement",
+  "chapo": "Google travaille sur l'intégration du chiffrement post-quantique dans Android afin de protéger les communications des applications contre les futures menaces informatiques.",
+  "resume": "Android devrait adopter un nouveau système de chiffrement hybride pour sécuriser les connexions internet des applications. Cette évolution vise à contrer les faiblesses mathématiques des méthodes actuelles face aux futurs ordinateurs quantiques.",
+  "corps": [
+   "Google accélère sa transition vers la sécurité post-quantique. Après Google Chrome, c'est au tour d'Android d'intégrer des mesures protectrices. Cette décision fait suite à des alertes de la NSA et à la découverte de vulnérabilités mathématiques dans les systèmes de chiffrement actuels, signalées notamment par OpenAI et Anthropic.",
+   "L'analyse du code de la version bêta d'Android 18 révèle l'apparition d'une option nommée X25519MLKEM768. Ce procédé hybride combine une méthode classique avec le standard ML-KEM, conçu pour résister à la puissance de calcul des ordinateurs quantiques. Si le serveur distant ne supporte pas cette norme, le système basculera sur des protocoles plus anciens comme le P-256 ou le P-384.",
+   "L'un des avantages majeurs de cette mise à jour est qu'elle pourrait s'appliquer automatiquement aux applications installées, sans nécessiter d'intervention ou de mise à jour de la part des développeurs. Bien que Google n'ait pas encore communiqué de calendrier officiel, cette mutation est jugée essentielle pour garantir la confidentialité des échanges à long terme."
+  ],
+  "lexique": [
+   {
+    "terme": "Chiffrement post-quantique",
+    "definition": "Algorithmes de cryptographie conçus pour être sécurisés même face à la puissance de calcul d'un futur ordinateur quantique."
+   },
+   {
+    "terme": "ML-KEM",
+    "definition": "Un mécanisme d'encapsulation de clé résistant aux attaques quantiques."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système utilise un chiffrement hybride qui fusionne une méthode de chiffrement traditionnelle avec le protocole ML-KEM, spécifiquement conçu pour être inviolable par un ordinateur quantique.",
+   "applications": "Sécurisation des connexions HTTPS entre les applications Android et les serveurs internet."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Android (système d'exploitation)",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.422,
+   "lon": -122.084
+  },
+  "modeleIA": "gemma-4-31b-it",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T07:39:17.385Z",
+  "dateOriginale": "2026-12-17T07:30:45.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/17/android-va-aussi-recevoir-une-grande-mise-a-jour-en-matiere-de-chiffrement/",
+    "titre": "Android va aussi recevoir une grande mise à jour en matière de chiffrement",
+    "date": "2026-12-17T07:30:45.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : L'information provient d'une analyse de code bêta par un média tiers et n'a pas été officiellement confirmée par Google."
+  ],
+  "recuLe": "2026-12-17T07:39:17.385Z"
  }
 ]
