@@ -1,5 +1,198 @@
 [
  {
+  "id": "bf9c80cb95",
+  "titre": "Des puces bridées au niveau matériel pour ralentir la course aux IA géantes",
+  "titreOriginal": "Could Hardwired Hardware Pause Frontier AI Development?",
+  "chapo": "Des chercheurs proposent de freiner les modèles d'intelligence artificielle les plus puissants en bloquant directement la fabrication des processeurs capables de les entraîner.",
+  "resume": "Face aux risques posés par l'accélération incontrôlée de l'intelligence artificielle, des universitaires de Berkeley suggèrent une méthode inédite : contrôler et brider le matériel informatique. L'objectif est d'arrêter la production des processeurs d'entraînement ultra-puissants pour les remplacer par des puces exclusivement dédiées à l'exécution de modèles déjà existants.",
+  "corps": [
+   "En 2023, une lettre ouverte réclamant une pause de six mois dans l'entraînement des modèles d'intelligence artificielle les plus avancés avait fait grand bruit sans produire d'effet concret. Face à l'échec des appels au volontariat, une vingtaine de chercheurs, sous la direction de Will Fithian et Wesley Holliday de l'Université de Californie à Berkeley, proposent une approche matérielle pour imposer une réelle régulation.",
+   "Leur stratégie repose sur un constat physique : la création de modèles d'IA dits « frontière » nécessite de faire tourner des centaines de milliers, voire des millions de processeurs spécialisés pendant des mois. La proposition vise à interrompre la fabrication de ces puces d'entraînement de pointe, à recenser les millions de composants déjà en circulation dans le monde, puis à basculer progressivement vers des puces matérielles uniquement conçues pour faire fonctionner les IA, et non pour en concevoir de nouvelles.",
+   "Cette distinction repose sur la séparation entre l'entraînement d'un modèle et son exécution, appelée inférence. Certains acteurs du secteur ont déjà démontré qu'il est possible de graver l'architecture et les paramètres d'une IA directement dans le silicium, comme la startup Taalas avec le modèle Llama 3.1 8B de Meta. Ce type de composant permet de bénéficier d'outils performants au quotidien sans offrir la capacité de calcul brut indispensable pour créer une IA encore plus puissante.",
+   "Toutefois, la faisabilité d'un tel plan se heurte à d'importants obstacles géopolitiques et techniques. Un tel moratoire nécessiterait un accord international inédit, notamment entre les États-Unis et la Chine. De plus, des experts en sécurité matérielle comme Simha Sethumadhavan, de l'Université de Columbia, rappellent que la frontière technique entre une puce d'inférence très rapide et une puce d'entraînement reste difficile à tracer de manière étanche."
+  ],
+  "lexique": [
+   {
+    "terme": "Modèle frontière",
+    "definition": "Modèle d'intelligence artificielle de dernière génération possédant des capacités de calcul et une puissance exceptionnelles, à la limite de la technologie actuelle."
+   },
+   {
+    "terme": "Inférence",
+    "definition": "Étape durant laquelle un modèle d'intelligence artificielle déjà entraîné utilise ses connaissances pour répondre à des requêtes ou exécuter des tâches."
+   },
+   {
+    "terme": "Puce d'entraînement",
+    "definition": "Processeur haute performance optimisé pour traiter d'immenses volumes de données et ajuster les milliards de paramètres d'un modèle d'IA lors de sa création."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://spectrum.ieee.org/media-library/could-hardware-hardwire-a-pause-on-frontier-ai.jpg?id=68770359&width=1200&height=600&coordinates=0%2C302%2C0%2C531",
+   "credit": "Photo : IEEE Spectrum (AI)",
+   "lien": "https://spectrum.ieee.org/hardwired-pause-ai-frontier-models",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La proposition s'appuie sur le gel de la production de puces capables d'effectuer l'apprentissage de modèles géants et sur un recensement strict des stocks actuels, estimés à environ 41 millions d'unités. Le marché serait ensuite approvisionné en puces spécifiquement conçues pour l'inférence, capables d'exécuter des modèles mais démunies de l'architecture nécessaire pour en entraîner de nouveaux.",
+   "innovation": "L'innovation réside dans le déplacement de la gouvernance de l'IA depuis le logiciel et la réglementation administrative vers des contraintes d'ingénierie matérielle physiques et non modifiables directement intégrées dans le silicium.",
+   "applications": "Cette approche s'appliquerait à la régulation internationale des infrastructures de calcul de pointe, au contrôle de la prolifération de modèles d'IA potentiellement dangereux et à la gestion des supercalculateurs dans les centres de données.",
+   "limites": "Le projet nécessite une coopération internationale complexe entre grandes puissances, fait face au risque de dissimulation de stocks de puces et se heurte à la difficulté technique de séparer nettement les architectures d'inférence et d'entraînement."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Intelligence artificielle",
+  "lieu": {
+   "nom": "Berkeley, États-Unis",
+   "lat": 37.871,
+   "lon": -122.273
+  },
+  "modeleIA": "gemini-3.6-flash",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 82,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T14:04:24.490Z",
+  "dateOriginale": "2026-12-17T14:00:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "IEEE Spectrum (AI)",
+    "url": "https://spectrum.ieee.org/hardwired-pause-ai-frontier-models",
+    "titre": "Could Hardwired Hardware Pause Frontier AI Development?",
+    "date": "2026-12-17T14:00:01.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "IEEE Spectrum",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5mcHNYdHZ5ZXRBdC11el9TcGlJb0luRlpjdXZOUWE5aDMyMHFoOHdtR2dGWE93Y05qaFlnR3BOWE5rOVI2WkRNcm05VzcyeUNDQWFmUGk0dGp6Z3lRZW5jWWhUR2J5WWJ4dFAySA?oc=5",
+    "titre": "Could Hardwired Hardware Pause Frontier AI Development?",
+    "date": "2026-12-17T14:03:58.000Z",
+    "langue": "en",
+    "extrait": "Could Hardwired Hardware Pause Frontier AI Development?. Could Hardwired Hardware Pause Frontier AI Development? IEEE Spectrum",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://spectrum.ieee.org/media-library/conceptual-illustration-of-a-computer-chip-glitching-against-a-dark-background-of-digital-static.jpg?id=68770359&width=1200&height=1200&coordinates=833%2C0%2C834%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/hardwired-pause-ai-frontier-models",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/conceptual-illustration-of-a-computer-chip-glitching-against-a-dark-background-of-digital-static.jpg?id=68770359&width=2000&height=1500&coordinates=278%2C0%2C278%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/hardwired-pause-ai-frontier-models",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/conceptual-illustration-of-a-computer-chip-glitching-against-a-dark-background-of-digital-static.jpg?id=68770359&width=1245&height=700&coordinates=0%2C260%2C0%2C261",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/hardwired-pause-ai-frontier-models",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/conceptual-illustration-of-a-computer-chip-glitching-against-a-dark-background-of-digital-static.jpg?id=68770359&width=1200&height=799",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/hardwired-pause-ai-frontier-models",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "ca3634e11d",
+  "titre": "Tesla tourne la page des Model S et Model X",
+  "titreOriginal": "Tesla réalise désormais 98 % de ses livraisons avec seulement deux modèles : que prépare Elon Musk pour la suite ?",
+  "chapo": "Le constructeur américain mise désormais presque exclusivement sur les Model 3 et Model Y, tout en réorientant ses usines vers la robotique.",
+  "resume": "Tesla réalise 98 % de ses livraisons avec ses deux modèles phares, les Model 3 et Model Y, après avoir arrêté la production des Model S et Model X. L'usine de Fremont est ainsi transformée pour accueillir la fabrication du robot humanoïde Optimus.",
+  "corps": [
+   "Face à une concurrence internationale de plus en plus agressive, notamment venue de Chine avec des marques comme BYD ou Leapmotor, Tesla recentre ses activités. Le constructeur a mis un terme à la production de ses véhicules historiques, les Model S et Model X, qui n'ont pour l'instant pas de successeurs directs annoncés.",
+   "Cette décision entraîne des changements industriels majeurs au sein de la marque. Dans l'usine de Fremont, située en Californie, les lignes d'assemblage de ces anciens véhicules haut de gamme ont été démontrées pour laisser place à la production du robot humanoïde Optimus, illustrant le virage pris par l'entreprise vers la robotique et l'automatisation."
+  ],
+  "lexique": [
+   {
+    "terme": "Robot humanoïde",
+    "definition": "Un robot conçu pour avoir une forme générale similaire à celle d'un être humain, lui permettant d'évoluer dans des environnements conçus pour l'homme."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://i.gaw.to/content/photos/42/85/428523-la-reine-des-voitures-electriques.jpg",
+   "credit": "Photo : guideautoweb.com",
+   "lien": "https://www.guideautoweb.com/articles/55695/tesla-model-s-la-reine-des-voitures-electriques/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les chaînes d'assemblage industrielles sont réaménagées pour fabriquer de nouveaux types de produits technologiques, passant de la fabrication automobile de luxe à la production de robots humanoïdes.",
+   "applications": "Renouvellement de l'outil industriel pour la fabrication de robots et concentration sur les gammes de véhicules électriques les plus vendues."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Tesla",
+  "lieu": {
+   "nom": "Fremont, États-Unis",
+   "lat": 37.548,
+   "lon": -121.989
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T14:04:24.490Z",
+  "dateOriginale": "2026-12-17T14:00:54.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/tesla-realise-desormais-98-pourcent-de-ses-livraisons-avec-seulement-deux-modeles-que-prepare-elon-musk-pour-la-suite-1445674.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Tesla réalise désormais 98 % de ses livraisons avec seulement deux modèles : que prépare Elon Musk pour la suite ?",
+    "date": "2026-12-17T14:00:54.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.phonandroid.com/2020/08/tesla-leader-mondial.jpg",
+    "credit": "Photo : phonandroid.com",
+    "lien": "https://www.phonandroid.com/tesla-reste-encore-et-toujours-le-numero-1-des-ventes-de-voitures-electriques.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.motor1.com/images/mgl/rK4wRO/s3/2024-tesla-model-3-highland.jpg",
+    "credit": "Photo : fr.motor1.com",
+    "lien": "https://fr.motor1.com/news/748606/model-3-meilleure-ve-edmunds/",
+    "ia": false
+   },
+   {
+    "url": "https://img.phonandroid.com/2020/08/tesla-model-s.jpg",
+    "credit": "Photo : phonandroid.com",
+    "lien": "https://www.phonandroid.com/tesla-voitures-electriques-elon-musk-tout-savoir-sur-entreprise-revolutionner-monde.html",
+    "ia": false
+   },
+   {
+    "url": "https://img.phonandroid.com/2020/06/tesla-duree-vie-batterie-kilometrage.jpg",
+    "credit": "Photo : phonandroid.com",
+    "lien": "https://www.phonandroid.com/tesla-assure-que-les-batteries-de-ses-voitures-electriques-ont-une-duree-de-vie-impressionnante.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "9c81886b55",
   "titre": "GPT-6.3 Astra : les capacités d'analyse vidéo inquiètent",
   "titreOriginal": "Les fonctions les plus flippantes de GPT-6.3 Astra, le nouveau modèle d’OpenAI",
@@ -7576,24 +7769,29 @@
  },
  {
   "id": "a189f0642a",
-  "titre": "Réseaux sociaux : la France vise une interdiction pour les moins de 15 ans",
+  "titre": "France : l'interdiction des réseaux sociaux aux moins de 15 ans visée pour avril 2027",
   "titreOriginal": "La France pourrait interdire les réseaux sociaux aux moins de 15 début 2027",
-  "chapo": "Malgré les précédents blocages, le gouvernement français relance son projet d'interdiction des réseaux sociaux pour les mineurs de moins de 15 ans dès le début de l'année 2027.",
-  "resume": "La France revoit sa copie pour interdire l'accès aux réseaux sociaux aux moins de 15 ans, avec une application espérée début 2027. Les plateformes visées ne seront pas listées par leur nom mais définies par des fonctionnalités addictives, comme le défilement infini ou les notifications non sollicitées. L'Union européenne a donné son feu vert en attendant l'arrivée future du « Kids Act ».",
+  "chapo": "Après un blocage constitutionnel, Paris relance la législation avec des critères techniques précis, validée par l'Union européenne.",
+  "resume": "La France prépare une nouvelle loi visant à interdire l'accès aux réseaux sociaux aux mineurs de moins de 15 ans, potentiellement dès le 1er avril 2027. Le texte définit les plateformes concernées par des fonctionnalités spécifiques comme les notifications non sollicitées ou le défilement infini. Cette initiative s'inscrit dans le cadre du futur règlement européen « Kids Act ».",
   "corps": [
-   "Après un premier revers constitutionnel en 2026, l'interdiction des réseaux sociaux pour les moins de 15 ans en France revient au premier plan. Le président de la République et le gouvernement persistent dans cette voie, en dépit de l'opposition de nombreuses associations européennes. L'objectif affiché est désormais d'une entrée en vigueur dès le 1er avril 2027.",
-   "Pour contourner la difficulté de nommer individuellement chaque plateforme, l'exécutif a choisi de définir les services concernés à travers leurs fonctionnalités. Les critères retenus ciblent des mécanismes proches des « dark patterns », conçus pour capter et retenir l'attention des utilisateurs. Sont ainsi visés le défilement infini, le lancement automatique de vidéos, les interactions avec des profils non acceptés au préalable ou encore l'envoi de notifications répétées pour regagner l'attention.",
-   "Pour être englobé par cette interdiction, un réseau social n'a pas besoin de cocher l'intégralité de ces critères ; la présence d'une seule de ces fonctionnalités suffit. Cette approche technique et comportementale doit permettre d'englober les applications les plus addictives sans avoir à modifier la loi à chaque apparition d'un nouveau service.",
-   "Ce projet français a reçu l'autorisation de l'Union européenne, après l'ajout d'une clause spécifique. Le dispositif national s'éteindra automatiquement dès que le règlement européen « Kids Act », qui prévoit des mesures similaires à l'échelle des pays membres, prendra le relais."
+   "Le gouvernement français relance son projet d'interdiction des réseaux sociaux aux moins de 15 ans, une mesure qui pourrait entrer en vigueur au plus tôt le 1er avril 2027. Cette nouvelle tentative fait suite à l'adoption d'une proposition de loi en juillet 2026, qui avait été censurée par le Conseil constitutionnel un mois plus tard. Malgré l'opposition de 130 associations européennes, l'exécutif maintient sa position et a revu le texte pour le rendre conforme au droit.",
+   "La principale innovation de ce nouveau projet réside dans la définition des plateformes concernées. Plutôt que de nommer des applications spécifiques, la loi cible les fonctionnalités techniques considérées comme des « dark patterns ». Sont notamment visés le déclenchement automatique de vidéos, la possibilité de faire défiler l'écran indéfiniment, les interactions avec des comptes non acceptés et les recommandations algorithmiques de comptes non suivis.",
+   "Un autre critère décisif est l'envoi de notifications non sollicitées destinées à regagner l'attention des utilisateurs. La présence d'une seule de ces fonctionnalités suffit à soumettre la plateforme à l'interdiction pour les moins de 15 ans. Cette approche technique permet d'adapter la loi à l'évolution des services numériques sans avoir à modifier le texte à chaque lancement d'une nouvelle application.",
+   "L'Union européenne a autorisé la France à poursuivre cette législation nationale. Un mécanisme de coordination a été mis en place : la loi française cessera de s'appliquer dès lors que le règlement européen « Kids Act » entrera en vigueur, afin d'éviter une double régulation. Cette clause de sauvegarde permet à la France d'agir immédiatement tout en préparant la transition vers une norme continentale.",
+   "Cette initiative soulève des questions sur la faisabilité technique du contrôle de l'âge et de la nature des fonctionnalités offertes par les plateformes. Elle marque une volonté politique forte de réguler l'impact des algorithmes et des interfaces de conception sur les jeunes utilisateurs, en attendant l'harmonisation européenne."
   ],
   "lexique": [
    {
     "terme": "Dark patterns",
-    "definition": "Interfaces ou fonctionnalités logicielles conçues pour manipuler les utilisateurs et les inciter à accomplir des actions qu'ils n'auraient pas faites spontanément, comme rester plus longtemps sur une application."
+    "definition": "Techniques de conception d'interfaces utilisateur visant à manipuler l'utilisateur pour qu'il agisse contre son intérêt ou qu'il passe plus de temps sur la plateforme."
    },
    {
     "terme": "Kids Act",
-    "definition": "Projet de règlement de l'Union européenne visant à encadrer ou interdire l'accès des mineurs aux réseaux sociaux au niveau des pays membres."
+    "definition": "Proposition de règlement européen visant à renforcer la protection des mineurs en ligne, qui devrait remplacer ou compléter les lois nationales."
+   },
+   {
+    "terme": "Notifications non sollicitées",
+    "definition": "Alertes push envoyées par une application sans action préalable de l'utilisateur, souvent utilisées pour réactiver l'attention."
    }
   ],
   "videos": [
@@ -7606,10 +7804,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "La loi définit les plateformes interdites aux moins de 15 ans non par leur nom, mais par la présence de fonctionnalités addictives comme le défilement infini, les vidéos en lecture automatique ou les notifications de relance.",
-   "innovation": "Une approche juridique novatrice basée sur l'interdiction de fonctionnalités techniques précises (« dark patterns ») plutôt que sur la désignation nominative des applications.",
-   "applications": "Régulation de l'accès aux plateformes numériques pour les mineurs en France et protection contre l'addiction aux écrans.",
-   "limites": "L'efficacité de la mesure dépendra des technologies de vérification d'âge mises en place par les plateformes et de la complexité potentielle de leur contournement."
+   "fonctionnement": "La loi identifie les plateformes par leurs fonctionnalités techniques (notifications, défilement infini, recommandations) plutôt que par leur nom commercial, ce qui permet une application dynamique aux nouveaux services.",
+   "innovation": "L'approche par les « dark patterns » techniques pour définir le périmètre légal d'interdiction, évitant une liste nominative obsolète.",
+   "applications": "Régulation de l'accès des mineurs aux services numériques en France et anticipation du cadre européen.",
+   "limites": "Dépendance à la mise en œuvre technique du contrôle d'âge et risque de contournement par les plateformes."
   },
   "format": "complet",
   "sujetWikipedia": "Loi française sur l'interdiction des réseaux sociaux aux moins de 15 ans",
@@ -7618,19 +7816,19 @@
    "lat": 48.857,
    "lon": 2.352
   },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "non précisé",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
   "redaction": "ia",
   "langueOrigine": "fr",
-  "rubrique": "telecom",
+  "rubrique": "informatique",
   "verifieWeb": true,
   "score": 69,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 4,
+  "nbSources": 5,
   "date": "2026-12-17T08:43:18.284Z",
   "dateOriginale": "2026-12-17T08:32:57.000Z",
-  "majLe": "2026-12-17T12:44:07.677Z",
+  "majLe": "2026-12-17T14:04:24.490Z",
   "sources": [
    {
     "nom": "Phonandroid",
@@ -7663,9 +7861,16 @@
     "titre": "Réseaux sociaux interdits aux moins de 15 ans : l’Élysée vise le 1er avril pour faire passer le texte avant l’élection présidentielle",
     "date": "2026-12-17T12:35:18.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644893-reseaux-sociaux-interdits-aux-moins-de-15-ans-le-gouvernement-revient-a-la-charge.html",
+    "titre": "Réseaux sociaux interdits aux moins de 15 ans : le gouvernement revient à la charge",
+    "date": "2026-12-17T14:04:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 4,
+  "sourcesRedigees": 5,
   "themeOK": true,
   "galerie": [
    {
@@ -80940,144 +81145,6 @@
   ],
   "sourcesRedigees": 1,
   "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "980911fda5",
-  "titre": "Linux 7.4 : Linus Torvalds vise une sortie pour le 20 décembre",
-  "titreOriginal": "Rendez-vous le 20 décembre pour Linux 7.4, si Linus Torvalds tient son calendrier",
-  "chapo": null,
-  "resume": "Le développement du noyau Linux 7.4 suit son cours, avec une sortie finale espérée pour le 20 décembre. Le volume important de modifications intégrées lors de la fenêtre de fusion pourrait toutefois décaler ce calendrier d'une semaine.",
-  "corps": [
-   "La version 7.4 a enregistré un nombre record de commits, environ 19 700, lors de sa phase initiale d'intégration. Cette activité intense explique la taille imposante de la sixième version candidate (rc6) actuellement en test.",
-   "Bien que Linus Torvalds envisage une publication avant Noël, il reste prudent. Si la stabilité du code nécessite une huitième version candidate, la sortie officielle sera reportée au 27 décembre."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://s3.amazonaws.com/lemarson-testing/static/articles/500d5b7ac8fa8d8b863c4245473315070b6c7081.jpg",
-   "credit": "Photo : lemarson.com",
-   "lien": "https://www.lemarson.com/article/le-noyau-linux-ou-en-est-on",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Linux (noyau)",
-  "lieu": {
-   "nom": "Portland, États-Unis",
-   "lat": 45.515,
-   "lon": -122.678
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-08T16:17:36.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/os/gnu-linux/3357651_rendez-vous-le-20-decembre-pour-linux-7-4-si-linus-torvalds-tient-son-calendrier",
-    "titre": "Rendez-vous le 20 décembre pour Linux 7.4, si Linus Torvalds tient son calendrier",
-    "date": "2026-12-08T16:17:36.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA21jMmw.img?w=750&h=500&m=6",
-    "credit": "Photo : msn.com",
-    "lien": "https://www.msn.com/fr-fr/finance/autres/le-noyau-linux-abandonne-les-processeurs-russes-baikal/ar-AA21kog3",
-    "ia": false
-   },
-   {
-    "url": "https://www.developpez.net/forums/attachments/p472583d1/a/a/a",
-    "credit": "Photo : linux.developpez.com",
-    "lien": "https://linux.developpez.com/actu/259849/La-version-5-1-du-noyau-Linux-est-disponible-optimise-les-E-S-asynchrones-et-apporte-d-autres-nouvelles-fonctionnalites/",
-    "ia": false
-   },
-   {
-    "url": "https://inetdoc.developpez.com/tutoriels/fonctions-reseau-linux/images/noyau.png",
-    "credit": "Photo : inetdoc.developpez.com",
-    "lien": "https://inetdoc.developpez.com/tutoriels/fonctions-reseau-linux/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "6198266ed6",
-  "titre": "Cyberattaque : LG Energy Solution stoppe sa production mondiale",
-  "titreOriginal": "LG Energy Solution arrête toutes ses usines de batteries dans le monde après une cyberattaque",
-  "chapo": null,
-  "resume": "Le géant sud-coréen des batteries a dû déconnecter ses systèmes informatiques mondiaux suite à une intrusion détectée le 6 décembre. La production a été temporairement suspendue dans ses 15 usines pour sécuriser les infrastructures.",
-  "corps": [
-   "L'entreprise LG Energy Solution, fournisseur majeur de batteries pour des constructeurs automobiles comme Tesla, Renault et General Motors, a subi une cyberattaque dans la nuit du samedi 5 au dimanche 6 décembre. Par mesure de précaution, le groupe a immédiatement coupé ses réseaux informatiques à travers le monde, entraînant un arrêt complet de la production dans ses 15 sites industriels, situés notamment en Corée du Sud et en Pologne.",
-   "Si une partie des usines a pu reprendre ses activités après des inspections de sécurité, d'autres sites restent en attente de vérifications. À ce stade, aucune fuite de données n'a été confirmée et aucune revendication n'a été formulée par les auteurs de l'attaque."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.ajek8d1brshrbQFN5YaZCQ&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Autoplus via MSN",
-   "lien": "https://www.msn.com/fr-xl/actualite/other/lg-energy-solution-arr%C3%AAte-toutes-ses-usines-de-batteries-dans-le-monde-apr%C3%A8s-une-cyberattaque/ss-AA2j7Oae",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "LG Energy Solution",
-  "lieu": {
-   "nom": "Séoul, Corée du Sud",
-   "lat": 37.566,
-   "lon": 126.978
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-08T18:15:01.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/lg-energy-solution-arrete-toutes-ses-usines-de-batteries-dans-le-monde-apres-une-cyberattaque-1480400.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "LG Energy Solution arrête toutes ses usines de batteries dans le monde après une cyberattaque",
-    "date": "2026-12-08T18:15:01.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.LJd3RRNmkFOEtLXMlBI1nA&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Stéphane Larue",
-    "lien": "https://stephanelarue.com/lg-energy-solution-relance-13-de-ses-15-usines-de-batteries-apres-une-cyberattaque/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.WhmKKIOI94AvE4avwFDPOQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : energynews",
-    "lien": "https://energynews.pro/lg-energy-solution-relance-toutes-ses-usines-mondiales-apres-une-cyberattaque",
-    "ia": false
-   }
-  ],
   "photosOK": 2,
   "themeOK": true
  }
