@@ -3,20 +3,20 @@
   "id": "024c8096d0",
   "titre": "Gmail : fin de la récupération des mails Orange, Free et SFR sur ordinateur en 2027",
   "titreOriginal": "Gmail : vos mails Orange, Free et SFR n'arriveront plus en janvier, Google sauve une seule fonction",
-  "chapo": "Google simplifie la gestion de Gmail sur le web en supprimant la relève des courriers externes, tout en maintenant une option cruciale pour l'envoi de messages.",
-  "resume": "Gmail cessera de récupérer les emails de fournisseurs tiers via POP et Gmailify sur ordinateur en janvier 2027. Cependant, la fonction permettant d'envoyer des messages avec une adresse externe est maintenue.",
+  "chapo": "Google s'apprête à supprimer deux fonctionnalités de centralisation de courriels sur sa version web, impactant les utilisateurs qui rapatrient leurs messages de fournisseurs tiers.",
+  "resume": "En janvier 2027, Gmail sur ordinateur cessera de relever les messages via POP et Gmailify. La fonction permettant d'envoyer des mails avec une adresse tierce est toutefois maintenue.",
   "corps": [
-   "Google a annoncé la fin de Gmailify et de l'option « Consulter d'autres comptes de messagerie » pour la version web de Gmail. Prévue pour janvier 2027, cette mesure impacte les utilisateurs qui centralisent leurs courriers Orange, Free, SFR ou Yahoo dans leur boîte Google via le protocole POP. Depuis janvier 2026, il est déjà impossible de créer de nouvelles configurations de ce type, les installations existantes fonctionnant en sursis.",
-   "Toutefois, Google a fait machine arrière concernant la fonction « Envoyer en tant que ». Suite aux réactions des utilisateurs, le vice-président de l'ingénierie de Google Workspace a confirmé que l'envoi de mails via des serveurs SMTP externes restera possible. Pour continuer à recevoir leurs messages sur ordinateur, les utilisateurs devront désormais utiliser des logiciels de messagerie tiers comme Thunderbird, Outlook ou Apple Mail, ou configurer un transfert automatique vers Gmail."
+   "Google a annoncé l'arrêt définitif, prévu pour janvier 2027, de la relève POP et du service Gmailify sur sa version web. Ces outils permettaient aux utilisateurs de rapatrier et de gérer les courriels provenant d'adresses Orange, Free, SFR, Yahoo ou Outlook directement dans l'interface Gmail. Si les messages déjà importés seront conservés, la récupération des nouveaux courriers s'arrêtera totalement sur ordinateur.",
+   "Pour pallier cette perte, Google encourage l'utilisation du transfert automatique de mails ou le passage par l'application mobile Gmail, qui continuera de supporter les comptes en IMAP (et POP sur Android). Par ailleurs, après un revirement suite aux critiques des utilisateurs, Google a confirmé que la fonction « Envoyer en tant que » restera disponible, permettant toujours d'expédier des messages via un serveur SMTP externe."
   ],
   "lexique": [
    {
     "terme": "POP (Post Office Protocol)",
-    "definition": "Protocole permettant de récupérer des messages depuis un serveur de messagerie vers un client local."
+    "definition": "Protocole de messagerie qui permet de récupérer les courriels d'un serveur pour les stocker localement."
    },
    {
-    "terme": "SMTP (Simple Mail Transfer Protocol)",
-    "definition": "Protocole standard utilisé pour l'envoi de courriers électroniques à travers les réseaux."
+    "terme": "IMAP (Internet Message Access Protocol)",
+    "definition": "Protocole permettant de consulter ses messages tout en les laissant sur le serveur, assurant une synchronisation entre différents appareils."
    }
   ],
   "videos": [],
@@ -27,8 +27,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Le système utilisait la relève POP pour aspirer les messages d'un serveur externe vers Gmail, ou Gmailify pour appliquer les outils de tri et d'antispam de Google à des comptes tiers.",
-   "applications": "Centralisation de plusieurs adresses de messagerie provenant de différents fournisseurs au sein d'une interface unique."
+   "fonctionnement": "Suppression de la récupération automatique des messages via le protocole POP et du service de synchronisation Gmailify sur le web, tout en maintenant la capacité d'envoi via SMTP.",
+   "applications": "Gestion et centralisation de comptes de messagerie électronique multiples."
   },
   "format": "moyen",
   "sujetWikipedia": "Gmail",
@@ -46,10 +46,10 @@
   "score": 46,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-18T07:32:11.725Z",
   "dateOriginale": "2026-12-18T06:30:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-18T07:43:43.966Z",
   "sources": [
    {
     "nom": "Les Numériques",
@@ -57,9 +57,16 @@
     "titre": "Gmail : vos mails Orange, Free et SFR n'arriveront plus en janvier, Google sauve une seule fonction",
     "date": "2026-12-18T06:30:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/18/gmail-va-couper-cette-fonctionnalite-en-janvier-des-millions-dutilisateurs-vont-etres-impactes/",
+    "titre": "Gmail va couper cette fonctionnalité en janvier : des millions d’utilisateurs vont êtres impactés",
+    "date": "2026-12-18T07:37:07.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
@@ -774,18 +781,19 @@
  },
  {
   "id": "41a8a8e835",
-  "titre": "Just the Links : l’extension qui supprime les résumés IA de vos recherches Google et Bing",
+  "titre": "Just the Links : l'extension pour supprimer les résumés IA de Google et Bing",
   "titreOriginal": "Google : cette extension géniale chasse les résumés IA de vos recherches",
-  "chapo": "L’Electronic Frontier Foundation (EFF) propose une extension gratuite, Just the Links, qui masque les aperçus générés par l’IA (Gemini, Copilot) affichés en haut des résultats de recherche, sans altérer le reste de l’expérience utilisateur.",
-  "resume": "Just the Links bloque les résumés IA de Google et Bing en modifiant l’URL de la requête. Disponible sur Chrome, Firefox, Safari et Edge, l’outil ne collecte aucune donnée personnelle.",
+  "chapo": "L'Electronic Frontier Foundation a lancé un outil gratuit permettant de masquer les synthèses générées par intelligence artificielle en haut des résultats de recherche.",
+  "resume": "L'extension Just the Links bloque les Aperçus IA de Google et Bing en modifiant les paramètres des requêtes. Elle est disponible sur les principaux navigateurs, bien qu'une limitation subsiste pour les utilisateurs de google.fr.",
   "corps": [
-   "L’extension Just the Links, développée par l’association de défense des droits numériques Electronic Frontier Foundation, intervient face à la multiplication des « Aperçus IA » que Google et Bing affichent désormais en tête des pages de résultats. Ces résumés, produits par les modèles Gemini de Google ou Copilot de Microsoft, sont critiqués pour leurs risques de désinformation et pour le trafic qu’ils détournent des sites web classiques. Just the Links supprime ces blocs en modifiant simplement l’URL de la recherche, affichant ainsi la liste traditionnelle des liens sans perdre les fonctionnalités utiles comme les aperçus d’images ou de cartes.",
-   "L’outil, compatible avec les navigateurs Chrome, Firefox, Safari et Edge, se présente sous forme d’extension gratuite. Son installation se fait en quelques clics, puis l’utilisateur peut activer ou désactiver le bloqueur à tout moment via un interrupteur intégré. Selon l’EFF, l’extension ne collecte aucune donnée personnelle ni aucune information relative aux requêtes, garantissant ainsi la confidentialité des recherches tout en offrant une expérience de navigation plus épurée."
+   "Face à l'omniprésence des résumés Gemini et Copilot qui s'imposent désormais en tête des recherches web, l'association Electronic Frontier Foundation (EFF) a développé Just the Links. Cet outil répond aux critiques concernant la propagation de fausses informations et la baisse de visibilité des sites web traditionnels, alors que Google ne propose aucun moyen natif de désactiver ces fonctionnalités.",
+   "Techniquement, l'extension agit lors de l'envoi de la requête en ajoutant un paramètre spécifique à l'URL : « tbs=1 » pour Google et « noAI=1 » pour Bing. Cette méthode a été privilégiée par l'EFF car elle permet de supprimer les blocs d'IA sans altérer le reste des résultats, contrairement à d'autres astuces manuelles qui pourraient masquer des liens utiles ou des fonctionnalités comme les cartes et les images.",
+   "L'outil est compatible avec Chrome, Firefox, Safari et Edge, y compris sur mobile. Toutefois, les internautes français doivent noter que l'extension cible uniquement l'adresse google.com. Par conséquent, les recherches effectuées depuis la page d'accueil google.fr ou via des favoris pointant vers ce domaine ne seront pas filtrées. L'EFF précise enfin que le code est public et qu'aucune donnée personnelle n'est collectée."
   ],
   "lexique": [
    {
-    "terme": "Aperçu IA",
-    "definition": "Synthèse générée automatiquement par un modèle d'intelligence artificielle et affichée en haut des résultats de recherche pour résumer le contenu d'une requête."
+    "terme": "Aperçus IA",
+    "definition": "Résumés générés automatiquement par une intelligence artificielle et affichés en haut des résultats d'un moteur de recherche pour répondre directement à l'utilisateur."
    }
   ],
   "videos": [],
@@ -796,8 +804,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Just the Links intercepte la requête de recherche, ajoute un paramètre qui désactive le rendu des aperçus IA côté serveur, puis recharge la page avec le format de résultats traditionnel.",
-   "applications": "Permet aux internautes de retrouver une page de résultats sans résumés IA, améliore la visibilité des sites web classiques, réduit le risque de désinformation liée aux synthèses automatiques."
+   "fonctionnement": "L'extension modifie l'URL de la recherche en temps réel en y insérant des paramètres de filtrage (tbs=1 ou noAI=1) pour forcer le moteur de recherche à renvoyer la vue traditionnelle sans synthèse IA.",
+   "applications": "Nettoyage de l'interface de recherche, retour aux liens sources directs et évitement des contenus générés par IA."
   },
   "format": "moyen",
   "sujetWikipedia": "Electronic Frontier Foundation",
@@ -806,19 +814,19 @@
    "lat": 37.775,
    "lon": -122.419
   },
-  "modeleIA": "openai/gpt-oss-120b",
+  "modeleIA": "gemma-4-31b-it",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
-  "rubrique": "ia",
+  "rubrique": "informatique",
   "verifieWeb": false,
   "score": 48,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-18T06:25:08.235Z",
   "dateOriginale": "2026-12-18T06:15:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-18T07:43:43.966Z",
   "sources": [
    {
     "nom": "Tom's Guide FR",
@@ -826,9 +834,16 @@
     "titre": "Google : cette extension géniale chasse les résumés IA de vos recherches",
     "date": "2026-12-18T06:15:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/marre-des-resumes-ia-de-google-cette-extension-peut-les-faire-disparaitre.html",
+    "titre": "Marre des résumés IA de Google ? Cette extension peut les faire disparaître",
+    "date": "2026-12-18T07:33:31.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
@@ -2129,7 +2144,7 @@
   "nbSources": 1,
   "date": "2026-12-17T19:53:13.846Z",
   "dateOriginale": "2026-12-17T19:45:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-18T07:43:43.966Z",
   "sources": [
    {
     "nom": "Les Numériques",
