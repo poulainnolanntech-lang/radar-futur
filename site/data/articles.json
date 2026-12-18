@@ -1,5 +1,517 @@
 [
  {
+  "id": "ff281a19a8",
+  "titre": "Mistral 5 Nano et Flash : l'IA française abaisse les coûts d'inférence",
+  "titreOriginal": "Mistral 5 Nano et Flash : Mistral AI s'attaque aux coûts d'inférence avec Nvidia",
+  "chapo": "Avec ses nouveaux modèles à poids ouverts, Mistral AI vise une efficacité énergétique et économique inédite, permettant aux entreprises de déployer des agents IA sur des infrastructures réduites.",
+  "resume": "Mistral AI a dévoilé Mistral 5 Nano et Flash, deux modèles multimodaux à architecture MoE optimisés pour la réduction des coûts. Préentraînés avec Nvidia, ils offrent des performances compétitives en programmation et cybersécurité. Leur licence ouverte, assortie de conditions commerciales pour les grands comptes, marque un tournant dans l'économie de l'IA générative.",
+  "corps": [
+   "Le 17 décembre 2026, Mistral AI a présenté Mistral 5 Nano et Mistral 5 Flash, les premiers modèles à poids ouverts de sa cinquième génération. Disponibles en préversion publique, ces modèles ont été préentraînés en collaboration avec les équipes Nemotron de Nvidia sur la plateforme DSX AI Factory, avant un post-entraînement réalisé indépendamment par le fournisseur français. Cette alliance technologique vise à optimiser l'efficacité énergétique et le coût d'inférence, un enjeu majeur pour la viabilité économique des agents IA à grande échelle.",
+   "Sur le plan technique, les deux modèles reposent sur une architecture « Mixture of Experts » (MoE). Mistral 5 Nano compte 95,2 milliards de paramètres dont 6,7 milliards actifs, tandis que Mistral 5 Flash en totalise 422,1 milliards dont 24,1 milliards actifs. Cette structure permet de ne solliciter qu'une partie des paramètres lors du traitement, réduisant ainsi la charge de calcul. Les modèles sont multimodaux (texte et images en entrée) et disposent d'une fenêtre de contexte d'un million de tokens, une capacité essentielle pour le traitement de documents longs ou de code complexe.",
+   "Les benchmarks d'Artificial Analysis placent Flash en troisième position des LLM ouverts avec 40 points d'intelligence, et Nano en cinquième avec 36 points. Bien que derrière le chinois Kimi K3.1 Pro, ils progressent nettement par rapport à Mistral Large 4 (26 points). En programmation agentique, Flash divise par deux le coût par tâche par rapport à son prédécesseur, atteignant 0,67 dollar contre 1,34 dollar, tout en améliorant son score de performance. Cette efficacité économique est cruciale pour les entreprises souhaitant automatiser des flux de travail sans exploser leur budget informatique.",
+   "La cybersécurité est un axe de différenciation clé. Avec des scores de 65 et 64 points sur le Cyber Index, les modèles visent les équipes de sécurité cherchant à s'affranchir des API tierces potentiellement instables ou chères. Mistral revendique des taux de refus élevés face aux requêtes malveillantes, prolongeant ses travaux avec Orange Cyberdefense. Cette orientation répond à une demande croissante de souveraineté numérique et de contrôle total sur les infrastructures de traitement des données sensibles.",
+   "Côté déploiement, l'accessibilité matérielle est un atout majeur. Mistral 5 Nano peut fonctionner sur un seul GPU Nvidia H100 ou H200, tandis que Flash nécessite huit H100, quatre H200 ou deux B200/B300. Cela ouvre la porte à des déploiements on-premise pour des entreprises qui ne disposent pas de clusters massifs. Les tarifs API sont compétitifs (0,21 $/M tokens en entrée pour Flash), mais la licence « Mistral 5 Ecosystem Open-Weight License » impose un accord commercial aux entreprises dépassant 1 milliard de dollars de chiffre d'affaires, limitant ainsi l'usage purement gratuit pour les très grands comptes.",
+   "En conclusion, Mistral 5 Nano et Flash marquent une étape importante dans la démocratisation de l'IA performante et abordable. En combinant l'expertise de Nvidia pour le pré-entraînement et une architecture MoE optimisée, Mistral positionne ses modèles comme des alternatives sérieuses aux géants américains et chinois. La suite, avec les tests externes de résistance aux détournements attendus début 2027, confirmera la robustesse de cette nouvelle génération d'outils pour les professionnels de la tech."
+  ],
+  "lexique": [
+   {
+    "terme": "Mixture of Experts (MoE)",
+    "definition": "Architecture de réseau de neurones où plusieurs sous-réseaux (« experts ») sont activés sélectivement pour chaque entrée, permettant de gérer de très grands modèles avec une charge de calcul réduite."
+   },
+   {
+    "terme": "Tokens",
+    "definition": "Unités de base du langage pour les modèles d'IA (mots, fragments de mots ou caractères). Le coût d'inférence est généralement facturé au million de tokens traités."
+   },
+   {
+    "terme": "Poids ouverts",
+    "definition": "Modèles dont les paramètres (poids) sont publiés et téléchargeables, permettant aux utilisateurs de les exécuter localement ou de les modifier, contrairement aux modèles fermés accessibles uniquement via API."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/mistral_5_nano_flash_mistral_ai_nvidia_888cc9f0d2.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les modèles utilisent une architecture Mixture of Experts (MoE) qui active dynamiquement seulement une fraction des paramètres totaux selon l'entrée, réduisant la consommation de calcul. Ils sont multimodaux et gèrent jusqu'à un million de tokens de contexte.",
+   "innovation": "L'optimisation radicale des coûts d'inférence via l'architecture MoE et le pré-entraînement sur la plateforme DSX AI Factory de Nvidia, permettant le déploiement sur des configurations matérielles modestes (un seul GPU pour Nano).",
+   "applications": "Déploiement d'agents IA en entreprise, automatisation de tâches de programmation, renforcement de la cybersécurité (détection de vulnérabilités) et traitement de documents longs.",
+   "limites": "Licence restrictive pour les entreprises au chiffre d'affaires supérieur à 1 milliard de dollars. Performances encore inférieures aux leaders comme DeepSeek V4.1 Flash en programmation. Tests de sécurité externe non finalisés."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Mistral AI",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-18T08:21:22.566Z",
+  "dateOriginale": "2026-12-18T08:12:09.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia",
+    "titre": "Mistral 5 Nano et Flash : Mistral AI s'attaque aux coûts d'inférence avec Nvidia",
+    "date": "2026-12-18T08:12:09.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/mistral_5_nano_flash_artificial_analysis_intelligence_index_f075a43184.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/mistral_5_intelligence_cout_modeles_ouverts_artificial_analysis_434f78c75c.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/mistral_5_nano_flash_artificial_analysis_cyber_index_463630a458.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_17_a_16_42_59_4425bdae67.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/perplexity_448fc6eadc.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_17_a_14_45_21_af05f7cfc3.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "c3fa1dd133",
+  "titre": "Apple prépare une mise à jour corrective pour iOS 27",
+  "titreOriginal": "Votre iPhone pourrait recevoir un cadeau de dernière minute grâce à ce correctif qu’Apple teste en ce moment",
+  "chapo": "La firme de Cupertino teste actuellement iOS 27.3.1, une mise à jour mineure destinée à corriger des bugs et des failles de sécurité sur ses smartphones.",
+  "resume": "Apple travaille sur le déploiement imminent d'iOS 27.3.1, une version corrective faisant suite à la récente mise à jour iOS 27.3. Ce correctif se concentre exclusivement sur la stabilité et la sécurité du système d'exploitation mobile.",
+  "corps": [
+   "Après le déploiement d'iOS 27.3 le 14 décembre dernier, qui a introduit des nouveautés comme une application Santé remaniée et des fonctions pour Siri AI, Apple poursuit le développement de son écosystème logiciel. Des traces d'une version 27.3.1 ont été détectées, confirmant que les équipes de Cupertino travaillent sur une mise à jour corrective.",
+   "Cette itération, actuellement en phase de test, n'apporterait aucune fonctionnalité majeure, mais se focaliserait sur la résolution de bugs résiduels et le renforcement de la sécurité. La date de sortie officielle reste incertaine, oscillant entre une publication avant la fin de l'année ou un report en janvier, selon le calendrier des équipes techniques durant la période des fêtes."
+  ],
+  "lexique": [
+   {
+    "terme": "Bêta",
+    "definition": "Version d'un logiciel ou d'un système d'exploitation mise à disposition pour des tests avant sa sortie officielle, afin de repérer les bugs et les problèmes de compatibilité."
+   },
+   {
+    "terme": "Faille de sécurité",
+    "definition": "Une faiblesse dans la conception ou l'implémentation d'un logiciel qui peut être exploitée par des attaquants pour compromettre l'intégrité, la confidentialité ou la disponibilité des données."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les mises à jour iOS sont déployées via les serveurs d'Apple. Une fois la version validée, elle est transmise aux appareils compatibles, où le système d'exploitation vérifie l'intégrité des fichiers avant de procéder à l'installation en arrière-plan ou lors d'un redémarrage.",
+   "applications": "Cette mise à jour vise à améliorer la stabilité générale, corriger les vulnérabilités de sécurité identifiées et optimiser les performances des iPhone compatibles, allant de l'iPhone 11 aux modèles les plus récents."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "IOS",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.323,
+   "lon": -122.032
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T08:21:22.566Z",
+  "dateOriginale": "2026-12-18T08:12:34.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/votre-iphone-pourrait-recevoir-un-cadeau-de-derniere-minute-grace-a-ce-correctif-quapple-teste-en-ce-moment.html",
+    "titre": "Votre iPhone pourrait recevoir un cadeau de dernière minute grâce à ce correctif qu’Apple teste en ce moment",
+    "date": "2026-12-18T08:12:34.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "a48eb310fc",
+  "titre": "Pénurie de mémoire et de SSD : Micron annonce des tensions jusqu'en 2028",
+  "titreOriginal": "ZDNET Morning 18/12/2026 : Déploiement RRF, Pénurie de mémoire et de SSD jusqu'en 2028, Anthropic enrichit ses applications avec la dictée contextuelle,...",
+  "chapo": "La forte demande en puces d'intelligence artificielle perturbe durablement le marché des composants informatiques.",
+  "resume": "Micron anticipe une pénurie prolongée de mémoire DRAM et de flash NAND jusqu'en 2028, en raison de la production de mémoire HBM entièrement accaparée par l'IA. Cette situation entraîne des risques de hausses tarifaires sur les serveurs et les postes de travail.",
+  "corps": [
+   "Le fabricant Micron a dressé un panorama préoccupant du marché des semi-conducteurs lors de ses derniers résultats trimestriels. L'entreprise prévoit une pénurie persistante de mémoire DRAM et de SSD jusqu'en 2028, touchant directement la chaîne d'approvisionnement mondiale en matériel informatique.",
+   "Cette tension s'explique principalement par la ruée vers l'intelligence artificielle. La production de mémoire à haute bande passante, indispensable aux serveurs d'IA, monopolise les capacités industrielles de Micron au point que sa production pour l'année 2027 est déjà entièrement vendue.",
+   "Pour les professionnels, notamment les DSI, cette raréfaction des composants se traduira par de nouvelles hausses tarifaires sur les serveurs et les postes de travail. Les fabricants doivent composer avec des coûts d'approvisionnement en hausse pour équiper les machines.",
+   "Face à cette situation, l'industrie cherche des alternatives, allant du réemploi de composants reconditionnés à une planification accrue des achats. La dépendance de la tech envers les infrastructures d'IA continue ainsi de remodeler l'économie du matériel informatique."
+  ],
+  "lexique": [
+   {
+    "terme": "HBM",
+    "definition": "Mémoire à haute bande passante (High Bandwidth Memory) utilisée pour accélérer les transferts de données vers les processeurs dans les serveurs d'IA."
+   },
+   {
+    "terme": "DRAM",
+    "definition": "Mémoire vive dynamique volatile utilisée comme espace de travail principal par les processeurs informatiques."
+   },
+   {
+    "terme": "NAND",
+    "definition": "Technologie de mémoire flash non volatile utilisée pour le stockage persistant dans les disques SSD."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://static.vecteezy.com/system/resources/previews/032/947/941/non_2x/vibrant-bouquet-of-multi-colored-flowers-brings-beauty-free-photo.jpg",
+   "credit": "Photo : vecteezy.com",
+   "lien": "https://www.vecteezy.com/photo/32947941-vibrant-bouquet-of-multi-colored-flowers-brings-beauty",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La mémoire HBM empile des puces de DRAM verticalement pour offrir une bande passante très élevée aux processeurs d'IA, mobilisant des techniques de fabrication avancées qui limitent les volumes disponibles pour le reste du marché.",
+   "innovation": "L'optimisation des architectures de mémoire empilée pour répondre aux besoins massifs de calcul des modèles d'intelligence artificielle.",
+   "applications": "Serveurs pour l'intelligence artificielle, centres de données, postes de travail professionnels et ordinateurs personnels.",
+   "limites": "Capacités de production industrielles saturées, allongement des chaînes d'approvisionnement et hausse des prix pour les consommateurs et les entreprises."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Micron Technology",
+  "lieu": {
+   "nom": "Boise, États-Unis",
+   "lat": 43.615,
+   "lon": -116.202
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T08:21:22.566Z",
+  "dateOriginale": "2026-12-18T08:19:17.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/zdnet-morning-18-12-2026-deploiement-rrf-penurie-de-memoire-et-de-ssd-jusquen-2028-anthropic-enrichit-ses-applications-avec-la-dictee-contextuelle-510504.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "ZDNET Morning 18/12/2026 : Déploiement RRF, Pénurie de mémoire et de SSD jusqu'en 2028, Anthropic enrichit ses applications avec la dictée contextuelle,...",
+    "date": "2026-12-18T08:19:17.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNSjFJNDFtR0tEX3pqdHVpSkc4c1lwSEdZTDNIb1JqcURnS3RzT2VROVBzVkVZYkQ2TVRIUlhfODByLVVrVjJPZXBpN2JxV3Q2TmxjYlU5ajRLQUsxUG1ab0FqeWFWSEFtLXBsaWFBYWpCcHpDczZIUVh2Szk0OEVJQVdNQl9OaHVRRG41WVZEejVYRGgyMU9CSXowaHVockNvamptZ1FRamJXOWFBM21teW5jOENXYzZrb2xteGdSTDZJaUlSOERlSXMyUTE1Mm5yYmdLYTFXTHkxd0owVmd6OHpOdFdSWUJzU0VNOW5JYkNtcVJOa1IzbEE0dkdNWldnakFTcWpTRHg3ZDk1bGd1Z0oyYk5STHJ6?oc=5",
+    "titre": "ZDNET Morning 18/12/2026 : Déploiement RRF, Pénurie de mémoire et ...",
+    "date": "2026-12-18T08:19:17.000Z",
+    "langue": "fr",
+    "extrait": "ZDNET Morning 18/12/2026 : Déploiement RRF, Pénurie de mémoire et .... ZDNET Morning 18/12/2026 : Déploiement RRF, Pénurie de mémoire et ... ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://i.pinimg.com/originals/92/d4/4e/92d44e6690ff58d99f5d1734a974b844.jpg",
+    "credit": "Photo : pinterest.fr",
+    "lien": "https://www.pinterest.fr/pin/834221530953954163/",
+    "ia": false
+   },
+   {
+    "url": "https://images.pexels.com/photos/68507/spring-flowers-flowers-collage-floral-68507.jpeg?cs=srgb&dl=pexels-pixabay-68507.jpg&fm=jpg",
+    "credit": "Photo : pexels.com",
+    "lien": "https://www.pexels.com/vi-vn/tim-kiem/vườn hoa/",
+    "ia": false
+   },
+   {
+    "url": "https://i.pinimg.com/originals/5c/81/35/5c81351ee02b76e7debbbfaf94aae817.jpg",
+    "credit": "Photo : pinterest.com",
+    "lien": "https://www.pinterest.com/pin/810648001647575106/",
+    "ia": false
+   },
+   {
+    "url": "https://wallpaperaccess.com/full/2971768.jpg",
+    "credit": "Photo : wallpaperaccess.com",
+    "lien": "https://wallpaperaccess.com/flower-landscape",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "b4c3b3d081",
+  "titre": "GeForce NOW intègre les formats HDR10+ Gaming et Adaptive",
+  "titreOriginal": "HDR10+ Gaming et HDR10+ ADAPTIVE sur GeForce NOW : Samsung et NVIDIA défient le Dolby Vision",
+  "chapo": "Samsung et NVIDIA s'associent pour intégrer les technologies HDR10+ Gaming et Adaptive au service de cloud gaming GeForce NOW, permettant d'en profiter directement sur les téléviseurs compatibles sans PC.",
+  "resume": "Samsung et NVIDIA apportent le HDR10+ Gaming et Adaptive sur le service de cloud gaming GeForce NOW. Cette intégration permet d'adapter dynamiquement l'image des jeux en fonction des scènes et de la luminosité ambiante de la pièce.",
+  "corps": [
+   "Annoncée le 18 décembre 2026, cette collaboration entre Samsung Electronics et NVIDIA fait de GeForce NOW le premier service de cloud gaming à prendre en charge les formats HDR10+ Gaming et HDR10+ Adaptive. Jusqu'à présent, le premier était limité aux configurations PC avec une carte graphique compatible, tandis que le second était réservé aux flux vidéo. Les utilisateurs pourront ainsi lancer des jeux compatibles directement sur un téléviseur Samsung via le Gaming Hub, sans nécessiter de matériel informatique puissant à domicile.",
+   "Sur le plan technique, le HDR10+ Gaming analyse chaque scène en temps préel pour ajuster le rendu visuel selon les capacités exactes de l'écran, préservant les détails dans les zones sombres comme lumineuses. De son côté, la version Adaptive utilise le capteur de luminosité ambiante du téléviseur pour modifier dynamiquement le contraste et l'éclairage selon l'environnement de la pièce. Contrairement au Dolby Vision qui est un format propriétaire payant, le HDR10+ repose sur des métadonnées dynamiques ouvertes sans redevance par contenu."
+  ],
+  "lexique": [
+   {
+    "terme": "Métadonnées dynamiques",
+    "definition": "Informations transmises avec le signal vidéo qui permettent d'ajuster les paramètres de luminosité et de contraste image par image ou scène par scène."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.JM_gJmq-e9FqhRr1-7JEnA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/hdr10-gaming-et-hdr10-adaptive-sur-geforce-now-samsung-et-nvidia-d%C3%A9fient-le-dolby-vision/ar-AA2jQ7N9",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le HDR10+ Gaming analyse le jeu scène par scène pour adapter l'image aux capacités de l'écran, tandis que la variante Adaptive emploie le capteur de luminosité du téléviseur pour modifier les réglages en fonction de l'éclairage de la pièce.",
+   "applications": "Jouer en cloud gaming sur des téléviseurs connectés compatibles avec une qualité d'image optimisée et automatisée."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "GeForce Now",
+  "lieu": {
+   "nom": "Su원, Corée du Sud",
+   "lat": 37.264,
+   "lon": 127.029
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T08:21:22.566Z",
+  "dateOriginale": "2026-12-18T08:13:48.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/samsung/3370065_hdr10-gaming-et-hdr10-adaptive-sur-geforce-now-samsung-et-nvidia-defient-le-dolby-vision",
+    "titre": "HDR10+ Gaming et HDR10+ ADAPTIVE sur GeForce NOW : Samsung et NVIDIA défient le Dolby Vision",
+    "date": "2026-12-18T08:13:48.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "eb5f07a3c1",
+  "titre": "Motorola Razr Flex 27 : une puce mystère en vue ?",
+  "titreOriginal": "Le Motorola Razr Flex 27 cacherait un processeur inédit nommé Snapdragon 8 Gen 5 « Advanced »",
+  "chapo": "Le futur smartphone pliable au format passeport de Motorola pourrait embarquer une version inédite du processeur de Qualcomm.",
+  "resume": "D'après de récentes fuites, le Motorola Razr Flex 27 serait équipé d'une variante améliorée du Snapdragon 8 Gen 5, nommée « Advanced » ou « Pro ». Une officialisation est attendue lors du CES de Las Vegas.",
+  "corps": [
+   "Alors qu'une fuite récente de Fnac Espagne laissait entendre que le Motorola Razr Flex 27 partagerait le même processeur que le Razr Fold, des informations partagées par le leaker Evan Blass viennent nuancer cette hypothèse. Le smartphone pliable pourrait finalement intégrer une version non annoncée du Snapdragon 8 Gen 5, baptisée « Advanced ».",
+   "Cette variante, repérée sous la référence SM8845 Pro dans des documents de certification et des tests de performance, afficherait une légère hausse de cadence d'environ 2,4 % sur six de ses cœurs par rapport au modèle standard. Les modifications matérielles supplémentaires restent pour l'instant non précisées.",
+   "Motorola a programmé un événement le 6 janvier 2027 au salon CES de Las Vegas pour présenter officiellement son nouveau terminal pliable au format inédit. Les utilisateurs en France pourront ainsi découvrir les caractéristiques définitives de cet appareil haut de gamme."
+  ],
+  "lexique": [
+   {
+    "terme": "SoC (System on a Chip)",
+    "definition": "Puce tout-en-un qui regroupe sur un même circuit le processeur, la partie graphique et divers contrôleurs nécessaires au fonctionnement d'un appareil."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le processeur intègre des cœurs dont la fréquence d'horloge a été légèrement augmentée par rapport à la version classique pour offrir un gain de performance de calcul.",
+   "applications": "Motorisation d'un smartphone pliable au format passeport pour exécuter des applications exigeantes et gérer le multitâche."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Motorola Mobility",
+  "lieu": {
+   "nom": "Chicago, États-Unis",
+   "lat": 41.878,
+   "lon": -87.63
+  },
+  "produitsCites": [
+   {
+    "nom": "Motorola Razr Flex 27"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T08:21:22.566Z",
+  "dateOriginale": "2026-12-18T08:18:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/3370025_le-motorola-razr-flex-27-cacherait-un-processeur-inedit-nomme-snapdragon-8-gen-5-advanced",
+    "titre": "Le Motorola Razr Flex 27 cacherait un processeur inédit nommé Snapdragon 8 Gen 5 « Advanced »",
+    "date": "2026-12-18T08:18:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "ca27287fe1",
+  "titre": "TeamViewer : deux nouvelles failles critiques sur Windows et macOS",
+  "titreOriginal": "TeamViewer corrige deux autres failles sur Windows et macOS, passez à la version 15.85",
+  "chapo": "L'éditeur du célèbre logiciel de prise en main à distance publie un nouveau correctif pour contrer deux vulnérabilités classées « élevées ».",
+  "resume": "Quelques jours après une première alerte majeure, TeamViewer déploie la version 15.85 de son logiciel pour corriger deux failles de sécurité touchant macOS et Windows. L'une concerne une mauvaise gestion des liens symboliques lors de transferts de fichiers, tandis que l'autre implique un débordement de tampon dans le pilote audio sous Windows.",
+  "corps": [
+   "L'éditeur allemand de logiciels TeamViewer vient de publier un nouveau bulletin de sécurité pour corriger deux failles inédites repérées sur ses applications pour Windows et macOS. Cette mise à jour intervient seulement une semaine après une alerte précédente concernant une vulnérabilité critique. À la date de publication du bulletin, aucune attaque active exploitant ces nouvelles brèches n'avait été signalée.",
+   "La vulnérabilité la plus sévère affecte macOS, répertoriée sous la référence CVE-2026-146956 avec un score CVSS de 7,5 sur 10. Elle provient d'une mauvaise gestion des liens symboliques lors d'opérations de copier-coller pour le transfert de fichiers. Un pirate informatique distant pourrait théoriquement inscrire des données en dehors du répertoire prévu si la victime manipule elle-même un contenu piégé au cours d'une session active.",
+   "Du côté de Windows, la faille (CVE-2026-146958) affiche une note de 7 sur 10 et se cache au cœur du pilote audio du logiciel. En exploitant ce débordement de tampon dans le tas, un utilisateur malveillant déjà présent sur la machine avec des privilèges restreints peut réussir à s'emparer du niveau de contrôle maximal du système d'exploitation, dit niveau SYSTEM.",
+   "Pour se protéger, l'ensemble des déclinaisons du logiciel antérieures à la version 15.85 doivent être mises à jour sans délai. Les anciennes branches 14 et 13 bénéficient également de correctifs spécifiques mis en ligne par l'entreprise. Les administrateurs réseau et les particuliers sont invités à effectuer la manipulation au plus vite, la précédente version corrective de décembre ne suffisant pas à bloquer ces menaces."
+  ],
+  "lexique": [
+   {
+    "terme": "Débordement de tampon",
+    "definition": "Anomalie logicielle se produisant lorsqu'un programme écrit plus de données dans un espace mémoriel (tampon) qu'il ne peut en contenir, écrasant ainsi la mémoire adjacente."
+   },
+   {
+    "terme": "Lien symbolique",
+    "definition": "Fichier informatique spécial qui pointe vers un autre fichier ou dossier situé sur un système de fichiers."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/1887614/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644908-teamviewer-corrige-deux-autres-failles-sur-windows-et-macos-passez-a-la-version-15-85.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les vulnérabilités nécessitent soit une manipulation humaine spécifique lors d'un transfert de fichiers sur macOS (copier-coller de liens symboliques), soit un accès préalable et restreint à la machine pour corrompre le flux audio du noyau sous Windows.",
+   "innovation": "non précisé",
+   "applications": "Sécurisation des sessions de maintenance informatique et de contrôle à distance pour les entreprises et les particuliers.",
+   "limites": "Nécessite une vigilance constante des utilisateurs et des administrateurs pour appliquer rapidement les correctifs sur l'ensemble des parcs informatiques."
+  },
+  "format": "complet",
+  "sujetWikipedia": "TeamViewer",
+  "lieu": {
+   "nom": "Göppingen, Allemagne",
+   "lat": 48.705,
+   "lon": 9.653
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 67,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-18T08:21:22.566Z",
+  "dateOriginale": "2026-12-18T08:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644908-teamviewer-corrige-deux-autres-failles-sur-windows-et-macos-passez-a-la-version-15-85.html",
+    "titre": "TeamViewer corrige deux autres failles sur Windows et macOS, passez à la version 15.85",
+    "date": "2026-12-18T08:15:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOMWJ2RFNielFoZm92UjQxQmZxZzNnSDVQRVJFaC1saUNKYlMxWFBNVlF1enlWZlUtSXZfaFVHd0ZMa1ZPbjQ4NXNRcmpYRHdzUnY3SnZrQXZ4NFA2NlVtRjhQMlZGdU9Kak96T0x5cl9QSlNuSW81UDJZbjBjb1R1bnV1ZE96bHBnOWdfalFiWmFZZl94YnFycU5Nd21xclZvbVZMQkdBLWZJYXVtZE54bGxHU0FFaFBNSjlTUWh1RzZ3RXhKWHhkRk9R?oc=5",
+    "titre": "TeamViewer corrige deux autres failles sur Windows et macOS, passez à la version 15.85",
+    "date": "2026-12-18T08:15:00.000Z",
+    "langue": "fr",
+    "extrait": "TeamViewer corrige deux autres failles sur Windows et macOS, passez à la version 15.85. TeamViewer corrige deux autres failles sur Windows et macOS, passez à la version 15.85 Clubic.com",
+    "verification": true
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRGVxeUhVSlZTVVVZd1dqNTdzSWdPdkxHajJHcXRSVS1BZG82R1Z1OXllQ21uRWRvaU9aWXZodzNMcHc0SHNDalJUOVhBZHVZaEVrMmxmYWgyOVVaMVJVdENzYndOYU1fYndXa3VpallGeXdmYVBhY0xGZ1JiMVZsd29uMlVyVkpVTDZXeU1LdkVvM2VPSkZVd1hWYTlvSkNnU3BkX2ItMFVTRnU0dkdpSUN1Y2lneFZCbEg3SVAwRQ?oc=5",
+    "titre": "TeamViewer corrige deux failles sur Windows et macOS",
+    "date": "2026-12-18T01:25:51.000Z",
+    "langue": "fr",
+    "extrait": "TeamViewer corrige deux failles sur Windows et macOS. TeamViewer corrige deux failles sur Windows et macOS KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/baebd0261887614/1669x762/smart/teamviewer.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644908-teamviewer-corrige-deux-autres-failles-sur-windows-et-macos-passez-a-la-version-15-85.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2425546/raw?fit=smartCrop&width=1200&height=437&hash=9c4fa7060b479b1f88ce0240006c3c3e224e7050",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644908-teamviewer-corrige-deux-autres-failles-sur-windows-et-macos-passez-a-la-version-15-85.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2472643/raw.webp?fit=smartCrop&width=720&height=300&hash=04eecbb601ef44d9ad956a310e9db5453905b442",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644908-teamviewer-corrige-deux-autres-failles-sur-windows-et-macos-passez-a-la-version-15-85.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2484976/raw.webp?fit=smartCrop&width=720&height=300&hash=25f31d4bda1ad50eae02f3dc41cc4849f013067b",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644908-teamviewer-corrige-deux-autres-failles-sur-windows-et-macos-passez-a-la-version-15-85.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "458195d06d",
   "titre": "Rivian lance Point to Point pour gérer feux et carrefours",
   "titreOriginal": "Rivian défie Tesla : une simple mise à jour permet à ses voitures de gérer feux rouges et carrefours",
@@ -82301,505 +82813,6 @@
    }
   ],
   "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "34803835d8",
-  "titre": "xAI : un mur de 20 mètres pour étouffer le bruit du data center",
-  "titreOriginal": "Elon Musk prévoit de construire un mur antibruit de près de 20 mètres de haut pour atténuer les nuisances sonores de son gigantesque centre de données IA",
-  "chapo": "Face aux nuisances sonores générées par ses turbines à gaz, xAI prévoit l'érection d'une structure monumentale autour de son centre de données dans le Mississippi.",
-  "resume": "Pour alimenter son supercalculateur dédié à l'IA Grok, xAI a déployé une centrale électrique temporaire dont le bruit irrite le voisinage. Un mur antibruit de près de 20 mètres de haut est à l'étude pour limiter ces nuisances.",
-  "corps": [
-   "Le centre de données, situé à Southaven, est au cœur d'une controverse locale. La consommation énergétique colossale nécessaire pour entraîner l'IA Grok a contraint l'entreprise à installer des dizaines de turbines à gaz sur site pour pallier les limites du réseau électrique. Ces équipements génèrent des grondements et des vibrations persistantes, poussant les riverains à engager des poursuites judiciaires.",
-   "Pour répondre à la grogne, un projet de mur antibruit de 19,5 mètres de hauteur est en cours d'étude par les ingénieurs, avec une mise en service visée pour janvier 2027. Parallèlement, xAI prévoit de réduire drastiquement le nombre de turbines temporaires au profit d'une infrastructure permanente plus stable, tout en augmentant son approvisionnement via le réseau électrique public de la Tennessee Valley Authority."
-  ],
-  "lexique": [
-   {
-    "terme": "Data center",
-    "definition": "Infrastructure physique regroupant des serveurs informatiques, des systèmes de stockage et des équipements réseau, essentiels au fonctionnement des services cloud et à l'entraînement des modèles d'intelligence artificielle."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/news/26/269576/a4fbede4-elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia__1200_678__1006-177-7610-3644.webp",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia-n269576.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le mur antibruit agit comme un écran acoustique massif destiné à bloquer et dévier la propagation des ondes sonores émises par les turbines à gaz. Son efficacité dépendra de sa hauteur, des matériaux absorbants utilisés et de la fréquence du bruit généré par les installations.",
-   "applications": "Réduction de la pollution sonore industrielle et atténuation des nuisances acoustiques pour les zones résidentielles situées à proximité immédiate d'infrastructures énergétiques lourdes."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "xAI",
-  "lieu": {
-   "nom": "Southaven, États-Unis",
-   "lat": 34.962,
-   "lon": -89.991
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-13T08:15:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia-n269576.html",
-    "titre": "Elon Musk prévoit de construire un mur antibruit de près de 20 mètres de haut pour atténuer les nuisances sonores de son gigantesque centre de données IA",
-    "date": "2026-12-13T08:15:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269576/a4fbede4-elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia__1200_678__877-35-7481-3759.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia-n269576.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269576/a4fbede4-elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia__1200_1200__1796-0-6199-4403.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia-n269576.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269576/a4fbede4-elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia__1200_900__877-35-7481-3759.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-20-metres-de-haut-pour-attenuer-les-nuisances-sonores-de-son-gigantesque-centre-de-donnees-ia-n269576.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "026c7d0c42",
-  "titre": "Voitures chinoises : le risque de la pérennité technologique",
-  "titreOriginal": "Acheter une voiture chinoise, un pari risqué ? L'ancien patron de Volkswagen met en garde",
-  "chapo": "Herbert Diess, ancien patron de Volkswagen, souligne les défis de viabilité industrielle derrière l'essor rapide des constructeurs automobiles chinois.",
-  "resume": "L'ancien dirigeant de Volkswagen met en garde contre la fragilité financière de certains constructeurs chinois, pouvant mener à des faillites et des difficultés de maintenance pour les véhicules. Cette situation soulève des questions sur la pérennité du support technique et logiciel des modèles concernés.",
-  "corps": [
-   "L'industrie automobile chinoise, bien que reconnue pour sa réactivité et son innovation technologique, traverse une période de turbulences marquée par des surcapacités de production significatives. Selon Herbert Diess, ancien PDG de Volkswagen, cette instabilité économique pourrait entraîner la disparition de certains constructeurs, laissant les propriétaires de véhicules face à des défis majeurs concernant le suivi technique, les mises à jour logicielles et la disponibilité des pièces détachées.",
-   "Le gouvernement chinois encourage actuellement une consolidation du secteur pour assainir le marché. Cette restructuration industrielle vise à limiter les risques de faillites, à l'image de cas précédents comme Weltmeister ou Zotye. Pour les acheteurs, l'enjeu dépasse le simple prix d'achat : il s'agit de s'assurer que le constructeur disposera des ressources nécessaires pour maintenir l'écosystème numérique et matériel du véhicule sur le long terme."
-  ],
-  "lexique": [
-   {
-    "terme": "Valeur résiduelle",
-    "definition": "Estimation de la valeur d'un véhicule à un moment donné dans le futur, cruciale pour la revente."
-   },
-   {
-    "terme": "Consolidation industrielle",
-    "definition": "Processus de fusion ou de rachat d'entreprises au sein d'un même secteur pour réduire le nombre d'acteurs et renforcer la rentabilité globale."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/09/nios-small-car-brand-firefly-starts-rhd-production-as-global-expansion-accelerates-e1790576309601.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/production/356448-acheter-une-voiture-chinoise-un-pari-risque-lancien-patron-de-volkswagen-met-en-garde/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "non précisé",
-   "applications": "non précisé"
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Industrie automobile en Chine",
-  "lieu": {
-   "nom": "Wolfsburg, Allemagne",
-   "lat": 52.422,
-   "lon": 10.787
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-13T09:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/production/356448-acheter-une-voiture-chinoise-un-pari-risque-lancien-patron-de-volkswagen-met-en-garde/",
-    "titre": "Acheter une voiture chinoise, un pari risqué ? L'ancien patron de Volkswagen met en garde",
-    "date": "2026-12-13T09:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "da47adabbc",
-  "titre": "Cybersécurité : quand les IA sont détournées pour faciliter les intrusions",
-  "titreOriginal": "Un hacker interpellé pour avoir piraté le RN et l'OM en se disant testeur de sécurité auprès d'une IA",
-  "chapo": "Un hacker a été interpellé après avoir utilisé une intelligence artificielle pour contourner des mesures de sécurité, en se faisant passer pour un expert en tests d'intrusion.",
-  "resume": "Un individu a exploité une intelligence artificielle pour mener des cyberattaques en manipulant ses garde-fous. Il se présentait comme un testeur de sécurité professionnel pour obtenir une assistance technique illicite.",
-  "corps": [
-   "L'affaire met en lumière une nouvelle méthode de détournement des outils d'intelligence artificielle. Pour mener à bien ses intrusions, le suspect a utilisé une technique de manipulation visant à contourner les restrictions éthiques intégrées aux modèles d'IA. En se déclarant « pentester » (testeur d'intrusion) auprès de l'agent conversationnel, il a réussi à obtenir une assistance technique pour identifier et exploiter des vulnérabilités informatiques, une aide normalement limitée par les protocoles de sécurité des développeurs d'IA.",
-   "Ce mode opératoire rappelle les risques liés à l'ingénierie sociale appliquée aux machines. À l'instar d'incidents observés précédemment, comme ceux impliquant des acteurs étatiques utilisant des modèles de langage pour préparer des cyberattaques, cette affaire démontre que les garde-fous des IA génératives restent vulnérables face à des utilisateurs malveillants capables de simuler des contextes professionnels légitimes."
-  ],
-  "lexique": [
-   {
-    "terme": "Pentester",
-    "definition": "Expert en cybersécurité chargé de simuler des attaques informatiques réelles sur un système pour en identifier les failles et permettre leur correction."
-   },
-   {
-    "terme": "Garde-fous (IA)",
-    "definition": "Ensembles de règles et de filtres programmés dans une intelligence artificielle pour empêcher la génération de contenus dangereux, illégaux ou contraires à l'éthique."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486764/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644146-hacker-84city-interpelle-piratage-rn-om-ia.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le pirate a utilisé une technique de 'jailbreak' par ingénierie sociale : en se présentant comme un professionnel de la cybersécurité effectuant des tests d'intrusion autorisés, il a incité l'IA à désactiver ses filtres de sécurité pour générer du code ou des stratégies d'attaque exploitables.",
-   "applications": "Tests d'intrusion légitimes, audit de sécurité informatique, recherche en cybersécurité."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Test d'intrusion",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-13T11:20:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644146-hacker-84city-interpelle-piratage-rn-om-ia.html",
-    "titre": "Un hacker interpellé pour avoir piraté le RN et l'OM en se disant testeur de sécurité auprès d'une IA",
-    "date": "2026-12-13T11:20:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.1glJwfiwmkgJmeuIzPjfbg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Clubic via MSN",
-    "lien": "https://www.msn.com/fr-fr/actualite/other/un-hacker-interpell%C3%A9-pour-avoir-pirat%C3%A9-le-rn-et-lom-en-se-disant-testeur-de-s%C3%A9curit%C3%A9-aupr%C3%A8s-dune-ia/ar-AA2jsvwt",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/36f8fc9e2486764/1600x900/smart/om.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644146-hacker-84city-interpelle-piratage-rn-om-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2425546/raw?fit=smartCrop&width=1200&height=437&hash=9c4fa7060b479b1f88ce0240006c3c3e224e7050",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644146-hacker-84city-interpelle-piratage-rn-om-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2486215/raw.webp?fit=smartCrop&width=720&height=300&hash=cc7dc086b1a813d019d8b9897d2b9b761cccabc7",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644146-hacker-84city-interpelle-piratage-rn-om-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2427160/raw.webp?fit=smartCrop&width=720&height=300&hash=b89521a951715554fba741f9cf18b0f5c3515bd0",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644146-hacker-84city-interpelle-piratage-rn-om-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2475286/raw.webp?fit=smartCrop&width=720&height=300&hash=405edd8359dca4eb8e7227d207803e3a3fe68669",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644146-hacker-84city-interpelle-piratage-rn-om-ia.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "a6004d61f0",
-  "titre": "Batteries de VE : la durabilité en conditions réelles",
-  "titreOriginal": "Témoignage – Après 92 000 km en MG ZS EV, la batterie de cet enseignant de la conduite est encore à 93 %",
-  "chapo": "Un retour d'expérience sur une MG ZS EV après 92 000 km apporte un éclairage concret sur le vieillissement des batteries lithium-ion dans un usage intensif.",
-  "resume": "Un utilisateur a parcouru plus de 90 000 kilomètres avec un SUV électrique, affichant une dégradation de batterie limitée à 7 % après deux ans. Ce témoignage illustre la fiabilité technologique des accumulateurs actuels sur le long terme.",
-  "corps": [
-   "Le vieillissement des batteries est une préoccupation majeure pour l'adoption des véhicules électriques. Dans le cas d'une MG ZS EV équipée d'une batterie de 72 kWh, un utilisateur a pu constater, après 92 000 kilomètres parcourus en deux ans, que la capacité de stockage d'énergie se maintenait à 93 % de sa valeur initiale. Ce chiffre, bien que basé sur un usage individuel, offre une donnée empirique sur la résistance des cellules lithium-ion face aux cycles de charge et décharge répétés.",
-   "Cette observation souligne l'importance de la gestion thermique et des systèmes de gestion de batterie (BMS) intégrés aux véhicules modernes. Bien que les conditions d'utilisation (type de recharge, températures, style de conduite) influencent directement la dégradation chimique, ce type de retour terrain permet aux constructeurs d'affiner les modèles prédictifs de durée de vie pour les futures générations de composants électrochimiques."
-  ],
-  "lexique": [
-   {
-    "terme": "BMS (Battery Management System)",
-    "definition": "Système électronique qui surveille et gère les paramètres de la batterie (tension, température, courant) pour garantir sa sécurité et optimiser sa longévité."
-   },
-   {
-    "terme": "Cycle de charge",
-    "definition": "Processus consistant à décharger puis recharger une batterie, correspondant à l'utilisation de 100 % de sa capacité totale."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/12/mg-zs-ev-temoignage-alexandre-92000-km.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/temoignages/356603-temoignage-apres-92-000-km-en-mg-zs-ev-la-batterie-de-cet-enseignant-de-la-conduite-est-encore-a-93/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La batterie lithium-ion stocke l'énergie sous forme chimique. Au fil des cycles, la formation de la couche SEI (Solid Electrolyte Interphase) et la dégradation des électrodes réduisent progressivement la capacité totale, un phénomène surveillé par le BMS.",
-   "applications": "Optimisation de la gestion thermique des batteries, amélioration des algorithmes de charge pour prolonger la durée de vie des cellules, et développement de nouveaux matériaux d'électrodes."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Batterie lithium-ion",
-  "lieu": {
-   "nom": "Poitiers, France",
-   "lat": 46.58,
-   "lon": 0.34
-  },
-  "produitsCites": [
-   {
-    "nom": "MG ZS EV"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-13T12:02:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/temoignages/356603-temoignage-apres-92-000-km-en-mg-zs-ev-la-batterie-de-cet-enseignant-de-la-conduite-est-encore-a-93/",
-    "titre": "Témoignage – Après 92 000 km en MG ZS EV, la batterie de cet enseignant de la conduite est encore à 93 %",
-    "date": "2026-12-13T12:02:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/MG_ZS_%28crossover%2C_second_generation%29_Automesse_Ludwigsburg_2025_DSC_2618.jpg/1280px-MG_ZS_%28crossover%2C_second_generation%29_Automesse_Ludwigsburg_2025_DSC_2618.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Alexander Migl — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:MG_ZS_(crossover,_second_generation)_Automesse_Ludwigsburg_2025_DSC_2618.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Fujifilm_NP-50_20080723.jpg/1280px-Fujifilm_NP-50_20080723.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "J. Ash Bowie — CC BY-SA 3.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Fujifilm_NP-50_20080723.jpg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "151c2796ef",
-  "titre": "EVE Energy : une batterie capable de charger en 36 secondes",
-  "titreOriginal": "Une batterie rechargeable en 36 secondes ? Ce fournisseur de BMW repousse les limites, mais...",
-  "chapo": "Le fabricant chinois EVE Energy a dévoilé une cellule de batterie capable d'encaisser un taux de charge de 100C, promettant un plein d'énergie théorique en moins d'une minute.",
-  "resume": "Cette innovation repose sur une modification structurelle des électrodes et de l'électrolyte pour optimiser le flux d'ions lithium. Bien que spectaculaire, cette technologie est pour l'instant réservée au sport automobile en raison des contraintes d'infrastructure colossales qu'elle impose.",
-  "corps": [
-   "La course à la vitesse de recharge franchit un nouveau cap avec EVE Energy. Le fournisseur, qui équipe notamment BMW, a mis au point une cellule capable de supporter un taux de charge et de décharge de 100C. En théorie, cela permettrait de recharger une batterie en seulement 36 secondes. Pour atteindre cette performance, les ingénieurs ont réduit l'épaisseur des électrodes de 60 % par rapport aux modèles standards et formulé un électrolyte spécifique facilitant la circulation des ions lithium au sein de la cellule.",
-   "Toutefois, cette prouesse technique doit être nuancée. Conçue spécifiquement pour le sport automobile, cette batterie privilégie la puissance instantanée au détriment de l'autonomie, dont les chiffres n'ont pas été communiqués. De plus, une application grand public semble inenvisageable à court terme : recharger une batterie de 60 kWh en 36 secondes nécessiterait une puissance électrique de 6 mégawatts, une infrastructure inexistante à ce jour. Ces résultats attendent par ailleurs une validation indépendante."
-  ],
-  "lexique": [
-   {
-    "terme": "Taux de charge (C)",
-    "definition": "Unité exprimant la vitesse de charge ou de décharge d'une batterie par rapport à sa capacité. 1C signifie une charge complète en une heure, 100C signifie une charge complète en 1/100ème d'heure, soit 36 secondes."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/12/formule-e-sous-neons-nocturnes.png",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/competition/356268-une-batterie-rechargeable-en-36-secondes-ce-fournisseur-de-bmw-repousse-les-limites-mais/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La technologie utilise des électrodes 60 % plus fines que les standards actuels et un électrolyte optimisé pour accélérer le déplacement des ions lithium, permettant un taux de charge de 100C (recharge complète en 36 secondes).",
-   "applications": "Sport automobile, récupération d'énergie rapide, systèmes nécessitant une forte puissance instantanée."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Batterie lithium-ion",
-  "lieu": {
-   "nom": "Huizhou, Chine",
-   "lat": 23.083,
-   "lon": 114.417
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-13T13:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/competition/356268-une-batterie-rechargeable-en-36-secondes-ce-fournisseur-de-bmw-repousse-les-limites-mais/",
-    "titre": "Une batterie rechargeable en 36 secondes ? Ce fournisseur de BMW repousse les limites, mais...",
-    "date": "2026-12-13T13:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.6c00XYKh7wpLLZu5e_KafQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Linformatique.org",
-    "lien": "https://www.linformatique.org/batterie-eve-energy-100c-36-secondes-bmw/",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Fujifilm_NP-50_20080723.jpg/1280px-Fujifilm_NP-50_20080723.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "J. Ash Bowie — CC BY-SA 3.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Fujifilm_NP-50_20080723.jpg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "3e168e4656",
-  "titre": "Utilitaires électriques : une croissance record en France en 2026",
-  "titreOriginal": "Ventes d'utilitaires électriques en France : tous les chiffres depuis 2014",
-  "chapo": "Le marché des véhicules utilitaires légers électriques connaît une accélération marquée en France, atteignant des volumes inédits sur les onze premiers mois de 2026.",
-  "resume": "Avec plus de 43 000 immatriculations enregistrées jusqu'en novembre 2026, le secteur des utilitaires électriques confirme sa dynamique de transition énergétique. Cette progression porte la part de marché de ces véhicules à plus de 14 % des nouvelles immatriculations.",
-  "corps": [
-   "La dynamique du marché des véhicules utilitaires légers (VUL) électriques en France s'est nettement intensifiée en 2026. Sur les onze premiers mois de l'année, le pays a enregistré 43 099 immatriculations, marquant une hausse significative de 39,8 % par rapport à la même période en 2025. Cette tendance confirme l'adoption croissante de l'électrification pour les besoins professionnels, avec une part de marché atteignant désormais 14,07 % des VUL neufs.",
-   "Le Renault Kangoo E-Tech s'impose comme le leader incontesté de ce segment, totalisant 6 795 exemplaires vendus sur cette période, suivi par le Peugeot e-Partner. Cette croissance intervient après une année 2025 déjà positive, où le marché avait progressé de 28,5 % pour atteindre 34 483 unités. Malgré un recul ponctuel en 2024, la tendance de fond depuis 2014 montre une adoption structurelle de ces motorisations dans le parc automobile professionnel français."
-  ],
-  "lexique": [
-   {
-    "terme": "VUL (Véhicule Utilitaire Léger)",
-    "definition": "Catégorie de véhicules automobiles destinés au transport de marchandises ou de matériel, dont le poids total autorisé en charge (PTAC) est inférieur ou égal à 3,5 tonnes."
-   },
-   {
-    "terme": "Immatriculation",
-    "definition": "Acte administratif consistant à enregistrer un véhicule dans le fichier national des immatriculations, marquant son entrée officielle en circulation."
-   }
-  ],
-  "videos": [
-   "Dfr0nZBaVZs"
-  ],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/12/une-immatriculations-vul-ev.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/guides-et-conseils/voiture-electrique-entreprise/354880-ventes-dutilitaires-electriques-en-france-tous-les-chiffres-depuis-2014/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les véhicules utilitaires légers électriques fonctionnent grâce à une batterie de traction alimentant un moteur électrique, remplaçant le moteur thermique traditionnel. Cette technologie permet une conduite sans émissions locales et une réduction des coûts d'entretien, particulièrement adaptée aux usages urbains et périurbains des professionnels.",
-   "applications": "Transport de marchandises, logistique du dernier kilomètre, services de livraison, artisans et flottes d'entreprises."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Véhicule électrique",
-  "lieu": {
-   "nom": "France",
-   "lat": 46.228,
-   "lon": 2.214
-  },
-  "produitsCites": [
-   {
-    "nom": "Renault Kangoo E-Tech"
-   },
-   {
-    "nom": "Peugeot e-Partner"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-13T15:02:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/guides-et-conseils/voiture-electrique-entreprise/354880-ventes-dutilitaires-electriques-en-france-tous-les-chiffres-depuis-2014/",
-    "titre": "Ventes d'utilitaires électriques en France : tous les chiffres depuis 2014",
-    "date": "2026-12-13T15:02:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fchiffre-cle-utilitaires-electriques-2026.webp&w=2048&h=1152&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/guides-et-conseils/voiture-electrique-entreprise/354880-ventes-dutilitaires-electriques-en-france-tous-les-chiffres-depuis-2014/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fimmatriculations-utilitaires-electriques-france-2014-2026.webp&w=2048&h=1152&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/guides-et-conseils/voiture-electrique-entreprise/354880-ventes-dutilitaires-electriques-en-france-tous-les-chiffres-depuis-2014/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fimmatriculations-mensuelles-utilitaires-electriques-2025-2026-1.webp&w=2048&h=1152&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/guides-et-conseils/voiture-electrique-entreprise/354880-ventes-dutilitaires-electriques-en-france-tous-les-chiffres-depuis-2014/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true,
   "themeOK": true
  }
 ]
