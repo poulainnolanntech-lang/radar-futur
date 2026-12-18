@@ -7173,5 +7173,74 @@
    "Doute signalé par l'IA : Le produit décrit (iPhone Duo) et les dates mentionnées (septembre 2026) relèvent d'une fiction ou d'une projection future, et non d'une réalité technologique actuelle."
   ],
   "recuLe": "2026-12-17T17:15:53.040Z"
+ },
+ {
+  "id": "03ea2d6ab2",
+  "titre": "Sécurité des bases de données : Broadcom lance TrueSource",
+  "titreOriginal": "Database security is now a continuous engineering problem, not just a patching exercise, says Broadcom",
+  "chapo": "Face aux menaces amplifiées par l'intelligence artificielle, Broadcom fait évoluer TrueSource Data Services pour automatiser la sécurisation des moteurs de données open source.",
+  "resume": "L'utilisation croissante des moteurs de données open source et la rapidité des modèles d'intelligence artificielle à déceler des failles font exploser le nombre d'alertes de sécurité. Pour répondre à ce défi, Broadcom annonce une mise à jour de sa plateforme TrueSource Data Services visant à automatiser la détection, la priorisation et le déploiement des correctifs en production d'ici janvier 2027.",
+  "corps": [
+   "Les moteurs de données open source, tels que Postgres, MySQL, Valkey ou RabbitMQ, sont massivement adoptés par les entreprises, mais ils constituent des cibles privilégiées pour les cybercriminels. Selon une étude de Broadcom, le nombre d'avis de sécurité concernant ces outils a connu une forte hausse en 2026. L'utilisation d'intelligences artificielles frontières par des acteurs malveillants pour découvrir des vulnérabilités dans le code mature accélère considérablement le rythme des attaques, rendant les méthodes traditionnelles de mise à jour insuffisantes.",
+   "Protéger une base de données présente des complexités techniques majeures par rapport aux applications sans état. Contrairement à ces dernières que l'on peut redémarrer ou remplacer en quelques minutes, une base de données héberge des informations en direct et de nombreuses dépendances. Les équipes de développement doivent jongler avec des dizaines de projets open source interconnectés, un manque de visibilité sur les versions d'extensions installées et la nécessité d'éviter toute interruption de service lors des opérations de maintenance.",
+   "Pour répondre à cette problématique, la nouvelle version de TrueSource Data Services intègre un processus de sécurité continu. La plateforme analyse et priorise les vulnérabilités, renforce les systèmes sans réécriture de code et déploie les correctifs en production. Elle permet également d'obtenir un rapport d'état via des clusters Kubernetes connectés ou des scripts, tout en automatisant le retour en arrière en cas d'échec de mise à jour.",
+   "L'offre enrichit par ailleurs les fonctionnalités pour Postgres en y ajoutant des outils de chiffrement renforcé, de protection contre les injections SQL et de masquage des données personnelles. Enfin, l'intégration de VMware Data Services Manager permet aux clients de VMware Cloud Foundation de piloter le cycle de vie de leurs bases de données sur vSphere Kubernetes Service, simplifiant ainsi le provisionnement et la gestion centralisée."
+  ],
+  "lexique": [
+   {
+    "terme": "Moteur de données open source",
+    "definition": "Logiciel de gestion de base de données dont le code source est librement accessible et modifiable."
+   },
+   {
+    "terme": "Kubernetes",
+    "definition": "Système open source d'automatisation du déploiement, de la mise à l'échelle et de la gestion des applications conteneurisées."
+   },
+   {
+    "terme": "Injection SQL",
+    "definition": "Vulnérabilité de sécurité permettant à un attaquant d'interférer dans les requêtes faites à une base de données."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "TrueSource Data Services analyse les parcs de bases de données, identifie les composants et extensions touchés par des vulnérabilités, puis déploie des versions corrigées de manière automatisée en production tout en proposant un mécanisme de restauration en cas d'erreur.",
+   "innovation": "L'automatisation complète de la chaîne de sécurité des bases de données pour faire face aux failles détectées à grande vitesse par l'intelligence artificielle.",
+   "applications": "Sécurisation et gestion des moteurs de données open source (Postgres, MySQL, RabbitMQ, Valkey) dans les environnements d'entreprise et les architectures Kubernetes.",
+   "limites": "Nécessite une adoption de la plateforme et dépend de la compatibilité des correctifs automatisés avec les infrastructures existantes."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Broadcom",
+  "lieu": {
+   "nom": "San Jose, États-Unis",
+   "lat": 37.338,
+   "lon": -121.886
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 64,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-18T01:12:27.569Z",
+  "dateOriginale": "2026-12-18T01:03:30.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4262845/database-security-is-now-a-continuous-engineering-problem-not-just-a-patching-exercise-says-broadcom.html",
+    "titre": "Database security is now a continuous engineering problem, not just a patching exercise, says Broadcom",
+    "date": "2026-12-18T01:03:30.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-18T01:12:27.569Z"
  }
 ]
