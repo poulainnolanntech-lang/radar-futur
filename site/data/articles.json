@@ -1,5 +1,440 @@
 [
  {
+  "id": "a4f4cc48db",
+  "titre": "Cybersécurité automobile : les failles Bluetooth inquiètent",
+  "titreOriginal": "Pirater une voiture en Bluetooth, les failles qui inquiètent les experts",
+  "chapo": "Des chercheurs ont démontré qu'il est possible de pirater des véhicules via des vulnérabilités Bluetooth, soulevant des questions sur la réactivité des constructeurs.",
+  "resume": "Des failles de sécurité découvertes dans des systèmes Bluetooth automobiles permettent de prendre le contrôle de fonctions critiques à distance. Ces vulnérabilités mettent en lumière la lenteur du déploiement des correctifs logiciels par les constructeurs.",
+  "corps": [
+   "La voiture moderne, véritable ordinateur sur roues, multiplie les points d'entrée numériques. Des chercheurs de l'université de San Diego ont récemment mis en évidence une faille critique dans le système antivol KARR, utilisé par plusieurs constructeurs. En utilisant une clé cryptographique identique pour tous les boîtiers, il était possible, via une application dédiée, de déverrouiller les portes ou de désactiver l'antidémarrage en moins d'une minute.",
+   "Un second cas, baptisé « PerfektBlue », concerne la brique logicielle BlueSDK d'OpenSynergy, intégrée dans les systèmes multimédias de véhicules comme la Volkswagen ID.4 ou certains modèles Mercedes. Des experts ont réussi à localiser le véhicule, écouter l'habitacle et manipuler des équipements comme le chauffage ou les essuie-glaces. Au-delà de la faille technique, c'est le délai de correction qui préoccupe : il a fallu environ 18 mois pour que les correctifs soient déployés, une éternité dans le domaine de la cybersécurité."
+  ],
+  "lexique": [
+   {
+    "terme": "BlueSDK",
+    "definition": "Un ensemble de logiciels (stack Bluetooth) permettant aux systèmes embarqués de gérer les connexions sans fil Bluetooth."
+   },
+   {
+    "terme": "Clé cryptographique",
+    "definition": "Donnée numérique utilisée par un algorithme pour chiffrer ou déchiffrer des informations, assurant ici l'authentification sécurisée entre deux appareils."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Volkswagen_ID._Tiguan_01.jpg/1280px-Volkswagen_ID._Tiguan_01.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Y.Leclercq — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID._Tiguan_01.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les attaques exploitent des vulnérabilités dans les protocoles de communication Bluetooth (BlueSDK) ou des erreurs de conception (clés cryptographiques partagées) pour s'introduire dans le réseau interne du véhicule (CAN bus) et envoyer des commandes aux calculateurs.",
+   "applications": "Prise de contrôle à distance des fonctions du véhicule : ouverture des portes, démarrage, manipulation des systèmes de confort (chauffage, essuie-glaces) ou géolocalisation."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cybersécurité des véhicules connectés",
+  "lieu": {
+   "nom": "Budapest, Hongrie",
+   "lat": 47.498,
+   "lon": 19.04
+  },
+  "produitsCites": [
+   {
+    "nom": "ID.4"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-18T17:16:45.708Z",
+  "dateOriginale": "2026-12-18T17:00:47.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/pirater-une-voiture-en-bluetooth-les-failles-qui-inquietent-les-experts-1482085.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Pirater une voiture en Bluetooth, les failles qui inquiètent les experts",
+    "date": "2026-12-18T17:00:47.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "f72aecdd53",
+  "titre": "SpaceX : une double récupération historique pour le 16e vol de Starship",
+  "titreOriginal": "SpaceX va tenter d’attraper les 2 étages de la fusée Starship ce dimanche : voici comment suivre ce 16e vol en direct",
+  "chapo": "Pour son 16e vol d'essai, SpaceX ambitionne une manœuvre inédite : récupérer simultanément le propulseur Super Heavy et le vaisseau Starship via sa tour de lancement.",
+  "resume": "SpaceX prévoit de tenter la double récupération des étages de son lanceur Starship lors d'un vol programmé le 20 décembre 2026. Cette mission marque une étape cruciale vers la réutilisation totale et rapide des systèmes de lancement orbitaux.",
+  "corps": [
+   "Le 20 décembre 2026, SpaceX franchira un nouveau cap technologique depuis sa base de Starbase, au Texas. Après avoir réussi à capturer le propulseur Super Heavy lors de précédentes missions, l'entreprise vise désormais une manœuvre plus complexe : récupérer à la fois le premier étage et le vaisseau spatial Starship à l'aide des bras mécaniques de la tour de lancement. Aucune fusée orbitale n'a jamais accompli une telle prouesse technique, qui représente un défi majeur en matière de précision de guidage et de contrôle de vol.",
+   "Au-delà de cette démonstration de récupération, le vol servira également à des opérations logistiques concrètes. Le vaisseau, identifié comme le Ship 43, sera chargé de déployer 24 satellites Starlink V3 en orbite terrestre. La retransmission en direct, accessible via les canaux officiels de SpaceX, permettra de suivre ces manœuvres critiques, avec un retour vidéo continu assuré par la constellation Starlink, illustrant l'intégration croissante entre les capacités de lancement et l'infrastructure réseau de l'entreprise."
+  ],
+  "lexique": [
+   {
+    "terme": "Super Heavy",
+    "definition": "Le premier étage du lanceur Starship, un propulseur géant conçu pour être entièrement réutilisable."
+   },
+   {
+    "terme": "Starlink V3",
+    "definition": "Nouvelle génération de satellites de télécommunications en orbite basse développée par SpaceX pour fournir un accès internet mondial."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.pixabay.com/photo/2024/10/16/16/14/cat-9125207_1280.jpg",
+   "credit": "Photo : pixabay.com",
+   "lien": "https://pixabay.com/images/search/cats%20and%20kittens/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système Starship utilise des bras mécaniques, surnommés 'Chopsticks', installés sur la tour de lancement pour capturer les étages en vol stationnaire lors de leur retour au sol, évitant ainsi l'utilisation de pieds d'atterrissage lourds.",
+   "applications": "Réutilisation rapide et quasi immédiate des lanceurs spatiaux, réduction drastique des coûts d'accès à l'orbite, déploiement massif de constellations de satellites."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Starship (fusée)",
+  "lieu": {
+   "nom": "Starbase, Texas, États-Unis",
+   "lat": 25.997,
+   "lon": -97.156
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "spatial",
+  "verifieWeb": false,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T17:16:45.708Z",
+  "dateOriginale": "2026-12-18T17:05:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-dimanche-voici-comment-suivre-ce-16e-vol-en-direct.html",
+    "titre": "SpaceX va tenter d’attraper les 2 étages de la fusée Starship ce dimanche : voici comment suivre ce 16e vol en direct",
+    "date": "2026-12-18T17:05:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.thesprucepets.com/thmb/0vKXtwRwIQxOAxQ0I27Fr6f72Pk=/2121x0/filters:no_upscale():strip_icc()/GingerTabbyShorthair-e3b45511a76a4b25a6fb421e60f04025.jpg",
+    "credit": "Photo : thesprucepets.com",
+    "lien": "https://www.thesprucepets.com/top-ways-to-train-your-cat-5525834",
+    "ia": false
+   },
+   {
+    "url": "https://static.vecteezy.com/system/resources/thumbnails/054/322/471/small_2x/curious-cats-forming-a-circle-and-looking-down-at-the-camera-under-a-blue-sky-photo.jpg",
+    "credit": "Photo : vecteezy.com",
+    "lien": "https://www.vecteezy.com/free-photos/cute-cat-selfie",
+    "ia": false
+   },
+   {
+    "url": "https://images.alphacoders.com/682/682991.jpg",
+    "credit": "Photo : wall.alphacoders.com",
+    "lien": "https://wall.alphacoders.com/big.php?i=682991",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "7b900f59ee",
+  "titre": "Allianz veut un « permis » européen pour les véhicules autonomes",
+  "titreOriginal": "Qui paie si une voiture autonome provoque un accident ? La réponse très claire de cet assureur va faire débat",
+  "chapo": "Pour sécuriser le déploiement de la conduite autonome, l'assureur Allianz propose une harmonisation des normes européennes, incluant une homologation commune et un accès partagé aux données de sécurité.",
+  "resume": "Allianz plaide pour la création d'un cadre réglementaire européen unifié pour les véhicules autonomes. Cette initiative vise à standardiser les tests d'homologation et à centraliser les données sur les situations critiques pour améliorer la sécurité routière.",
+  "corps": [
+   "Le déploiement des véhicules autonomes, déjà présents sur nos routes avec des systèmes de niveau 3 et des tests en niveau 4, nécessite une approche coordonnée. Lors du dernier Allianz Motor Day, l'assureur a souligné que la mobilité autonome n'est plus une hypothèse mais une réalité industrielle. Pour accompagner cette transition, Allianz préconise l'instauration d'un « permis » européen, garantissant des procédures d'homologation uniformes et une interopérabilité transfrontalière essentielle à la sécurité.",
+   "Au-delà de l'homologation, l'assureur insiste sur la gestion des données. Il propose un cadre européen commun pour l'accès aux informations de sécurité, en s'appuyant sur le Data Act, afin que les assureurs et les régulateurs puissent analyser les accidents et les « quasi-accidents ». L'objectif final est ambitieux : Allianz prévoit une réduction de 20 % des accidents de la route d'ici 2035 grâce à ces technologies automatisées."
+  ],
+  "lexique": [
+   {
+    "terme": "Niveau 3 d'automatisation",
+    "definition": "Degré d'automatisation où le véhicule prend en charge la conduite dans certaines conditions spécifiques, tout en exigeant que le conducteur reste prêt à reprendre le contrôle à tout moment."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.DJg1iDj_egmyqR8HZmSpsw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Caradisiac",
+   "lien": "https://www.caradisiac.com/qui-paie-si-une-voiture-autonome-provoque-un-accident-la-reponse-tres-claire-de-cet-assureur-va-faire-debat-225623.htm",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le projet repose sur trois piliers : un cadre d'homologation européen standardisé, un accès réglementé aux données de sécurité des véhicules (conformément au Data Act) et la création d'une base de données commune recensant les incidents et quasi-accidents en mode autonome.",
+   "applications": "Déploiement sécurisé et harmonisé des véhicules autonomes de niveau 3 et 4 sur le territoire européen, amélioration de la prévention routière."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Véhicule autonome",
+  "lieu": {
+   "nom": "Munich, Allemagne",
+   "lat": 48.135,
+   "lon": 11.582
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T17:16:45.708Z",
+  "dateOriginale": "2026-12-18T16:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Caradisiac",
+    "url": "https://www.caradisiac.com/qui-paie-si-une-voiture-autonome-provoque-un-accident-la-reponse-tres-claire-de-cet-assureur-va-faire-debat-225623.htm#xtor=RSS-40",
+    "titre": "Qui paie si une voiture autonome provoque un accident ? La réponse très claire de cet assureur va faire débat",
+    "date": "2026-12-18T16:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "04a8ed861d",
+  "titre": "Superheat I2C : un chauffe-eau dopé aux RTX 4090 pour l'IA",
+  "titreOriginal": "Ce chauffe-eau d’un nouveau genre cache deux RTX 4090 pour chauffer votre douche grâce à l’IA",
+  "chapo": "L'entreprise américaine Superheat présente un chauffe-eau domestique intégrant un PC haute performance pour exploiter la chaleur dégagée par des calculs d'IA.",
+  "resume": "Ce cumulus de 189 litres utilise deux cartes graphiques RTX 4090 pour chauffer l'eau tout en effectuant des calculs d'intelligence artificielle. Le système récupère la chaleur dégagée par les composants informatiques pour assurer la montée en température du ballon.",
+  "corps": [
+   "Baptisé Superheat I2C, cet appareil hybride intègre sous son capot une configuration informatique musclée : deux cartes graphiques GeForce RTX 4090 refroidies par liquide, un processeur AMD Ryzen 9 9950X3D et 128 Go de mémoire vive. L'objectif est de transformer la chaleur fatale, générée par ces composants lorsqu'ils traitent des modèles d'intelligence artificielle, en énergie thermique pour chauffer l'eau du foyer jusqu'à 60 °C.",
+   "Le système, qui affiche une puissance totale de 4 200 W, dispose d'une résistance électrique classique en relais si les calculs informatiques sont interrompus ou en cas d'absence de connexion internet. Bien que le concept de récupération de chaleur informatique existe déjà, cette solution se distingue par son intégration directe dans un ballon d'eau chaude domestique, une innovation qui sera présentée lors du prochain CES de Las Vegas."
+  ],
+  "lexique": [
+   {
+    "terme": "Chaleur fatale",
+    "definition": "Énergie thermique produite par un procédé (ici, le fonctionnement de composants informatiques) qui n'est pas l'objectif premier de ce procédé et qui, sans récupération, serait perdue."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.opres-de-vous.fr/media/images/news/30.jpg",
+   "credit": "Photo : opres-de-vous.fr",
+   "lien": "https://www.opres-de-vous.fr/fr/la-maladie-a-corps-de-lewy",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les puces informatiques (GPU et CPU) effectuent des calculs d'IA. La chaleur dégagée par ces composants est captée par un système de refroidissement liquide, puis transmise via un échangeur thermique à l'eau contenue dans le ballon de 189 litres.",
+   "applications": "Chauffage de l'eau domestique et exécution de calculs pour des modèles d'intelligence artificielle."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "États-Unis",
+   "lat": 37.09,
+   "lon": -95.713
+  },
+  "produitsCites": [
+   {
+    "nom": "GeForce RTX 4090"
+   },
+   {
+    "nom": "Ryzen 9 9950X3D"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T17:16:45.708Z",
+  "dateOriginale": "2026-12-18T17:11:04.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/nvidia/3371965_ce-chauffe-eau-dun-nouveau-genre-cache-deux-rtx-4090-pour-chauffer-votre-douche-grace-a-lia",
+    "titre": "Ce chauffe-eau d’un nouveau genre cache deux RTX 4090 pour chauffer votre douche grâce à l’IA",
+    "date": "2026-12-18T17:11:04.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img-3.journaldesfemmes.fr/tFqSL9IGP-kl2s1v3esOA7zRoEA=/600x/smart/dd0a22a52294413c8ca49f9074401fee/ccmcms-jdf/40076397.png",
+    "credit": "Photo : sante.journaldesfemmes.fr",
+    "lien": "https://sante.journaldesfemmes.fr/fiches-maladies/3263193-les-3-premiers-symptomes-de-la-maladie-a-corps-de-lewy/",
+    "ia": false
+   },
+   {
+    "url": "https://www.planetesante.ch/var/ezdemo_site/storage/images/demence_corps_lewy_infog/407367-1-fre-CH/demence_corps_lewy_infog_ng_responsive_half.jpg",
+    "credit": "Photo : sparkcharter.org",
+    "lien": "https://sparkcharter.org/la-maladie-a-corps-de-lewy-maladie-corps-de-lewy-symptomes/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn8.futura-sciences.com/a1080/images/diagnostic-maladie-a-corps-de-Lewy.jpg",
+    "credit": "Photo : futura-sciences.com",
+    "lien": "https://www.futura-sciences.com/sante/actualites/maladie-maladie-corps-lewy-cette-maladie-neurocognitive-frequente-mais-peu-connue-emporte-nathalie-baye-133875/",
+    "ia": false
+   },
+   {
+    "url": "https://th.bing.com/th?id=OCII.11DE3C3F2BA9C1C5FCCDF9AAE942F575080944E4E44D5A9D48089EC76C59AA35&w=612&p=0",
+    "credit": "Photo : msn.com",
+    "lien": "https://www.msn.com/fr-fr/sante/probleme-de-sante/démence-à-corps-de-lewy/hp-lewy-body-dementia",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "af08bb7599",
+  "titre": "Paradox Interactive impose l'IA générative à ses salariés",
+  "titreOriginal": "« Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l’IA",
+  "chapo": "L'éditeur de jeux vidéo suédois intègre désormais l'intelligence artificielle générative comme un outil obligatoire dans les processus de travail de ses équipes.",
+  "resume": "Paradox Interactive a officialisé l'IA générative comme une orientation stratégique incontournable pour l'ensemble de ses employés. Cette directive impose une intégration concrète de ces outils technologiques dans les tâches quotidiennes.",
+  "corps": [
+   "Lors d'une réunion interne, la direction de Paradox Interactive a clarifié sa position : l'usage de l'intelligence artificielle générative n'est plus une option, mais une exigence opérationnelle. L'entreprise considère cette technologie comme un levier stratégique majeur pour ses activités de développement et de création. Les collaborateurs sont désormais tenus d'intégrer ces outils dans leurs flux de travail et devront être en mesure de justifier leur utilisation lors d'entretiens de suivi.",
+   "Bien que l'éditeur ait nuancé la forme de sa communication face aux critiques internes concernant le ton employé, le fond de la stratégie reste inchangé. L'entreprise maintient que l'IA représente un outil précieux pour ses équipes et exige désormais un plan d'adoption clair de la part de chaque département. Cette décision marque un tournant dans l'industrie du jeu vidéo, où l'automatisation par l'IA devient un standard de production imposé par la hiérarchie."
+  ],
+  "lexique": [
+   {
+    "terme": "IA générative",
+    "definition": "Type d'intelligence artificielle capable de créer du contenu nouveau (texte, images, code, son) à partir de modèles entraînés sur de vastes ensembles de données."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'IA générative est utilisée comme un outil d'assistance et d'automatisation dans les processus de travail, nécessitant une intégration active dans les tâches quotidiennes des employés.",
+   "applications": "Développement de logiciels, création de contenu et automatisation des processus de production au sein de l'entreprise."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Paradox Interactive",
+  "lieu": {
+   "nom": "Stockholm, Suède",
+   "lat": 59.329,
+   "lon": 18.069
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T17:16:45.708Z",
+  "dateOriginale": "2026-12-18T17:00:57.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/tout-refus-aura-des-consequences-un-editeur-de-jeux-video-oblige-ses-salaries-a-utiliser-lia.html",
+    "titre": "« Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l’IA",
+    "date": "2026-12-18T17:00:57.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZ3ZfUlM0WHJ4Y21NMUtrYWtuekJBY0xVcmpXUWJhYy1aUHhjYW1RVWE5ZnVlYlY3dkFuSHBaTVMzZzcwVkhJSERHSjZOQ1lEREFEYmpfYmdvUnpfTGdvQzZ0QnRKSkw5RW1yTXdvQTZ5ajJ2Y2s2SFRGYi1MWGhhODRMWGhxU2JxcWctOThPWjdFOFBFT0RuUnkzbHo0cXJDQkE2WE81YkVuS05nbzBZMWJrWERCVnh4ZFVWN0xyR0ZQYVZubmY4VnJB?oc=5",
+    "titre": "« Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l'IA",
+    "date": "2026-12-18T17:00:57.000Z",
+    "langue": "fr",
+    "extrait": "« Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l'IA. « Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l'IA 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "4718a3df01",
+  "titre": "Volvo cède 75 % de son usine de Gand à Geely pour produire des VE en Europe",
+  "titreOriginal": "En « situation critique », Volvo vend 75 % de son usine de Gand à Geely : bientôt des voitures électriques chinoises produites en Belgique",
+  "chapo": "Le constructeur suédois Volvo réorganise sa production européenne en cédant une majorité de son site belge à sa maison mère, Geely, pour y assembler des véhicules électriques multimarques.",
+  "resume": "Volvo va transformer son usine de Gand en un site de production partagé avec Geely pour optimiser les coûts et contourner les droits de douane. Cette coentreprise permettra d'assembler des modèles électriques basés sur des plateformes communes dès 2027.",
+  "corps": [
+   "Face à une situation économique complexe, Volvo a annoncé la vente de 75 % de son usine de Gand, en Belgique, au groupe chinois Geely. Cette opération, valorisée à 343 millions d'euros, marque une transition stratégique : le site deviendra un centre de production multimarque. L'objectif est de rationaliser la production mondiale de Volvo tout en intégrant des capacités d'assemblage local pour les véhicules du groupe Geely, évitant ainsi les surtaxes douanières appliquées aux modèles importés de Chine.",
+   "L'usine de Gand, qui a déjà adapté ses lignes pour la plateforme électrique SEA (Sustainable Experience Architecture) avec l'arrivée de l'EX30, est idéalement placée pour accueillir d'autres modèles du groupe, comme ceux des marques Zeekr ou Lynk & Co. Volvo prévoit également de financer, grâce à cette transaction, le développement d'un nouveau modèle à fort volume, conçu en collaboration avec Geely Auto. La coentreprise devrait être opérationnelle en juillet 2027, sous réserve de validation par les actionnaires et les autorités compétentes."
+  ],
+  "lexique": [
+   {
+    "terme": "SEA (Sustainable Experience Architecture)",
+    "definition": "Plateforme modulaire développée par Geely spécifiquement pour les véhicules électriques, conçue pour être utilisée par plusieurs marques du groupe avec différentes tailles et types de véhicules."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'usine utilisera la plateforme modulaire SEA (Sustainable Experience Architecture) de Geely, permettant d'assembler différents modèles électriques de marques variées sur des lignes de production communes.",
+   "applications": "Production locale en Europe de véhicules électriques pour les marques du groupe Geely (Volvo, Zeekr, Lynk & Co), réduisant les coûts logistiques et les droits de douane."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Volvo",
+  "lieu": {
+   "nom": "Gand, Belgique",
+   "lat": 51.054,
+   "lon": 3.717
+  },
+  "produitsCites": [
+   {
+    "nom": "Volvo EX40"
+   },
+   {
+    "nom": "Volvo EX30"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T17:16:45.708Z",
+  "dateOriginale": "2026-12-18T17:06:16.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/volvo/3371861_en-situation-critique-volvo-vend-75-de-son-usine-de-gand-a-geely-bientot-des-voitures-electriques-chinoises-produites-en-belgique",
+    "titre": "En « situation critique », Volvo vend 75 % de son usine de Gand à Geely : bientôt des voitures électriques chinoises produites en Belgique",
+    "date": "2026-12-18T17:06:16.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "097bc7953e",
   "titre": "Coriolis Télécom : l'évolution d'un opérateur virtuel français",
   "titreOriginal": "Avis Coriolis Télécom en 2026 : ce que l’on pense du MVNO avec le réseau mobile de SFR",
@@ -4457,22 +4892,22 @@
  },
  {
   "id": "4cc47ea2b2",
-  "titre": "Cyberattaques : des systèmes de réfrigération toujours vulnérables en France",
+  "titre": "Cyberattaque : l'ANSSI alerte sur des systèmes de réfrigération toujours vulnérables",
   "titreOriginal": "Piratage des frigos : l’ANSSI alerte sur des installations encore vulnérables en France",
-  "chapo": "L'ANSSI alerte sur la persistance de failles critiques dans les systèmes de réfrigération industriels, deux mois après une vague de piratages ayant provoqué des incendies.",
-  "resume": "L'agence nationale de sécurité informatique a identifié de nouveaux équipements frigorifiques exposés sur le web. Les propriétaires sont appelés à sécuriser leurs accès en urgence.",
+  "chapo": "Deux mois après le piratage massif ayant provoqué des départs de feu dans des supermarchés, l'ANSSI identifie encore des installations frigorifiques exposées et vulnérables en France.",
+  "resume": "L'Agence nationale de la sécurité des systèmes d'information met en garde contre des contrôleurs de réfrigération toujours accessibles via Internet. Ces failles exposent les installations à des cyberattaques critiques pouvant entraîner des incendies.",
   "corps": [
-   "En octobre 2026, une cyberattaque majeure a frappé les systèmes de réfrigération de 700 supermarchés en France, avant de s'étendre à l'Europe. En prenant le contrôle à distance de ces installations, les pirates ont pu modifier les températures, causant des dysfonctionnements graves et au moins 15 départs de feu. Le mode opératoire reposait sur l'exploitation de contrôleurs industriels directement accessibles via Internet, sans protection adéquate.",
-   "Malgré les mesures correctives déjà engagées, l'ANSSI a émis une nouvelle alerte le 16 décembre. Des installations restent exposées, poussant l'agence à collaborer avec les opérateurs télécoms pour identifier et prévenir les propriétaires concernés. Les recommandations sont strictes : isoler les accès derrière un VPN, mettre à jour les logiciels des contrôleurs et modifier impérativement les mots de passe par défaut pour contrer les campagnes d'attaques toujours actives."
+   "En octobre 2026, une cyberattaque d'envergure a ciblé les systèmes de réfrigération de 700 supermarchés en France, provoquant des hausses de température volontaires et au moins 15 départs de feu. Les pirates avaient exploité des contrôleurs industriels directement exposés sur Internet, sans protection adéquate. Malgré les mesures correctives engagées, l'ANSSI a détecté, mi-décembre, de nouvelles installations présentant les mêmes vulnérabilités.",
+   "L'agence a transmis les données techniques aux opérateurs télécoms pour qu'ils puissent contacter les propriétaires concernés. Les recommandations du CERT-FR sont formelles : il est impératif de supprimer l'exposition directe sur Internet, de sécuriser les accès via un VPN, de mettre à jour les micrologiciels et de remplacer les mots de passe par défaut. Cette situation souligne la persistance de failles de sécurité élémentaires sur des équipements critiques connectés."
   ],
   "lexique": [
    {
-    "terme": "ANSSI",
-    "definition": "Agence nationale de la sécurité des systèmes d'information, chargée de la défense et de la sécurité des systèmes d'information en France."
+    "terme": "CERT-FR",
+    "definition": "Centre gouvernemental de veille, d'alerte et de réponse aux attaques informatiques, rattaché à l'ANSSI."
    },
    {
-    "terme": "VPN",
-    "definition": "Réseau privé virtuel permettant de sécuriser une connexion à distance en créant un tunnel chiffré entre l'utilisateur et le réseau cible."
+    "terme": "Micrologiciel (Firmware)",
+    "definition": "Programme intégré dans un matériel informatique qui contrôle ses fonctions de base."
    }
   ],
   "videos": [],
@@ -4483,8 +4918,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Les pirates exploitent des contrôleurs de réfrigération connectés directement à Internet sans pare-feu ni VPN. En accédant à ces interfaces non sécurisées, ils peuvent modifier les paramètres de température à distance.",
-   "applications": "Sécurisation des systèmes de contrôle industriel (ICS) et des infrastructures critiques de la grande distribution."
+   "fonctionnement": "Les systèmes de réfrigération industriels utilisent des contrôleurs connectés pour la gestion à distance. Si ces interfaces sont exposées sur une adresse IP publique sans pare-feu ou VPN, des attaquants peuvent en prendre le contrôle, modifier les paramètres de température et détourner les fonctions de sécurité (comme le dégivrage) pour causer des dommages physiques.",
+   "applications": "Gestion et monitoring à distance des chaînes du froid dans la grande distribution, l'industrie agroalimentaire ou le secteur médical."
   },
   "format": "moyen",
   "sujetWikipedia": "Agence nationale de la sécurité des systèmes d'information",
@@ -4502,10 +4937,10 @@
   "score": 43,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-18T13:04:08.399Z",
   "dateOriginale": "2026-12-18T13:01:20.000Z",
-  "majLe": null,
+  "majLe": "2026-12-18T17:16:45.708Z",
   "sources": [
    {
     "nom": "01net",
@@ -4513,9 +4948,16 @@
     "titre": "Piratage des frigos : l’ANSSI alerte sur des installations encore vulnérables en France",
     "date": "2026-12-18T13:01:20.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Tom's Guide FR",
+    "url": "https://www.tomsguide.fr/cyberattaque-des-frigos-des-equipements-sont-encore-vulnerables-en-france/",
+    "titre": "Cyberattaque des frigos : des équipements sont encore « vulnérables » en France",
+    "date": "2026-12-18T16:58:17.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
@@ -84544,424 +84986,6 @@
   "sourcesRedigees": 1,
   "galerie": [],
   "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "cc05996521",
-  "titre": "Faille critique NemesIIS : l'Anssi alerte sur Microsoft .NET",
-  "titreOriginal": "Microsoft .NET : l'Anssi alerte sur une faille critique déjà exploitée",
-  "chapo": null,
-  "resume": "L'Anssi a émis une alerte concernant une vulnérabilité critique, référencée CVE-2026-142748, affectant Microsoft .NET Framework. Cette faille, surnommée NemesIIS, permet l'exécution de code à distance et fait déjà l'objet d'exploitations actives.",
-  "corps": [
-   "Identifiée par le chercheur Adam Kues, la faille NemesIIS affiche un score de criticité de 9,8 sur 10. Elle exploite une faiblesse dans le mécanisme de compilation de Microsoft .NET, permettant à un attaquant non authentifié de prendre le contrôle de serveurs Windows.",
-   "Microsoft a publié des correctifs le 8 décembre 2026 dans le cadre de son cycle de maintenance habituel. Les administrateurs système sont fortement incités à appliquer ces mises à jour sans délai, des preuves de concept étant déjà disponibles publiquement."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/microsoft_net_faille_critique_nemesiis_alerte_ba60129753.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-net-l-anssi-alerte-sur-une-faille-critique-deja-exploitee",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": ".NET Framework",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 29,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-09T17:38:45.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-net-l-anssi-alerte-sur-une-faille-critique-deja-exploitee",
-    "titre": "Microsoft .NET : l'Anssi alerte sur une faille critique déjà exploitée",
-    "date": "2026-12-09T17:38:45.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.9Te7AP4AhYBTsjDRcipKBQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : ChannelNews",
-    "lien": "https://www.channelnews.fr/microsoft-une-faille-critique-diis-et-dasp-net-deja-massivement-exploitee-160608",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/Building92microsoft_c86aa05f8c.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-net-l-anssi-alerte-sur-une-faille-critique-deja-exploitee",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/telemetrie_industrielle_equipement_ot_colonne_lumineuse_735e61b449.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-net-l-anssi-alerte-sur-une-faille-critique-deja-exploitee",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "03b74ea3ab",
-  "titre": "Bornes de recharge : 4 500 points de charge hors service en France",
-  "titreOriginal": "Début décembre, plus de 4 500 points de recharge suivis étaient hors service en moyenne en France",
-  "chapo": null,
-  "resume": "Début décembre 2026, plus de 4 500 points de recharge publics étaient indisponibles en moyenne sur le territoire français. Ce constat, issu des données du Point d'accès national aux données de transport, souligne les défis de maintenance du réseau électrique.",
-  "corps": [
-   "Le réseau français de bornes de recharge pour véhicules électriques compte désormais plus de 180 000 points de charge recensés. Toutefois, les données consolidées par Carbu.fr révèlent qu'une partie significative de ces infrastructures est régulièrement déclarée hors service, compliquant la planification des trajets pour les automobilistes.",
-   "Cette situation met en lumière les enjeux de fiabilité et de maintenance des infrastructures de recharge rapide et accélérée, essentielles au déploiement de la mobilité électrique à grande échelle."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.bvw0zxUN8CF4rVNfVl7AkA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Autoplus via MSN",
-   "lien": "https://www.msn.com/fr-xl/actualite/other/d%C3%A9but-d%C3%A9cembre-plus-de-4-500-points-de-recharge-suivis-%C3%A9taient-hors-service-en-moyenne-en-france/ar-AA2j7nUU",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Bornes de recharge pour véhicules électriques",
-  "lieu": {
-   "nom": "France",
-   "lat": 46.228,
-   "lon": 2.214
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-08T16:30:35.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/bornes-recharge-hors-service-france-decembre-1480309.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Début décembre, plus de 4 500 points de recharge suivis étaient hors service en moyenne en France",
-    "date": "2026-12-08T16:30:35.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "64cf5436c9",
-  "titre": "Embraer automatise le décollage des avions commerciaux",
-  "titreOriginal": "Cet avion peut décoller presque tout seul, c’est une première",
-  "chapo": null,
-  "resume": "Le constructeur aéronautique Embraer a mis au point l'Auto Takeoff System, une technologie capable d'automatiser la phase de décollage des avions. Ce système permet de gérer la poussée et le maintien de l'axe, bien que le pilote conserve un rôle de supervision.",
-  "corps": [
-   "Si l'atterrissage automatisé est une réalité depuis plusieurs décennies, le décollage restait jusqu'ici une manœuvre manuelle. Le système développé par Embraer, baptisé EATS, vise à automatiser cette étape critique du vol pour optimiser la sécurité et l'efficacité opérationnelle.",
-   "Cette innovation technologique, bien que limitée par les réglementations aériennes actuelles, marque une avancée significative vers une automatisation accrue des phases de vol, promettant à terme une meilleure gestion de la consommation et de la charge utile."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Berlin_Brandenburg_Airport_KLM_Cityhopper_Embraer_E195-E2_PH-NXC_%28DSC02878%29.jpg/1280px-Berlin_Brandenburg_Airport_KLM_Cityhopper_Embraer_E195-E2_PH-NXC_%28DSC02878%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "MarcelX42 — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Berlin_Brandenburg_Airport_KLM_Cityhopper_Embraer_E195-E2_PH-NXC_(DSC02878).jpg",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Embraer",
-  "lieu": {
-   "nom": "São José dos Campos, Brésil",
-   "lat": -23.224,
-   "lon": -45.885
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-08T17:30:36.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/cet-avion-peut-decoller-presque-tout-seul-cest-une-premiere.html",
-    "titre": "Cet avion peut décoller presque tout seul, c’est une première",
-    "date": "2026-12-08T17:30:36.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://embraer.com/media/yzjpooux/commercial-e190-1.jpg",
-    "credit": "Photo : embraer.com",
-    "lien": "https://embraer.com/e-jets/en/",
-    "ia": false
-   },
-   {
-    "url": "https://embraer.com/media/1bkhjr2u/commercial-e190-2.jpg?v=1db1efc60b8b070",
-    "credit": "Photo : embraer.com",
-    "lien": "https://embraer.com/e-jets/e190/en/",
-    "ia": false
-   },
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Embraer_190.jpg",
-    "credit": "Photo : pt.wikipedia.org",
-    "lien": "https://pt.wikipedia.org/wiki/Ficheiro:Embraer_190.jpg",
-    "ia": false
-   }
-  ],
-  "themeOK": true
- },
- {
-  "id": "b375ed7b32",
-  "titre": "Nothing lance les Ear (note), des écouteurs dopés à l'IA",
-  "titreOriginal": "Nothing Ear (note) officiels : l'IA s'invite dans vos écouteurs sur abonnement, mais la France patiente",
-  "chapo": null,
-  "resume": "La marque britannique Nothing officialise ses nouveaux écouteurs, les Ear (note), intégrant une plateforme d'intelligence artificielle baptisée Essential. Ce dispositif permet la transcription audio, l'analyse de conversations et l'organisation de réunions via un système d'abonnement.",
-  "corps": [
-   "Ces écouteurs ne se limitent pas à la restitution sonore et ambitionnent de transformer la voix en outil de productivité. Grâce à l'IA, le système peut extraire des informations clés des échanges enregistrés et préparer des comptes-rendus de réunions.",
-   "Le matériel est couplé à une plateforme logicielle dédiée, positionnant ces écouteurs comme des assistants personnels intelligents, dans une approche similaire à d'autres solutions de transcription audio sur le marché."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/news/26/269400/f29c6e11-nothing__1200_678__556-0-3756-1680.webp",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/ecouteurs-sans-fil/nothing-ear-note-officiels-l-ia-s-invite-dans-vos-ecouteurs-sur-abonnement-mais-la-france-patiente-n269400.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Nothing (entreprise)",
-  "lieu": {
-   "nom": "Londres, Royaume-Uni",
-   "lat": 51.507,
-   "lon": -0.128
-  },
-  "produitsCites": [
-   {
-    "nom": "Ear (note)"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-08T17:41:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/ecouteurs-sans-fil/nothing-ear-note-officiels-l-ia-s-invite-dans-vos-ecouteurs-sur-abonnement-mais-la-france-patiente-n269400.html",
-    "titre": "Nothing Ear (note) officiels : l'IA s'invite dans vos écouteurs sur abonnement, mais la France patiente",
-    "date": "2026-12-08T17:41:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269400/f29c6e11-nothing__1200_678__454-0-3646-1800.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/ecouteurs-sans-fil/nothing-ear-note-officiels-l-ia-s-invite-dans-vos-ecouteurs-sur-abonnement-mais-la-france-patiente-n269400.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269400/f29c6e11-nothing__1200_1200__906-0-3156-2250.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/ecouteurs-sans-fil/nothing-ear-note-officiels-l-ia-s-invite-dans-vos-ecouteurs-sur-abonnement-mais-la-france-patiente-n269400.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269400/f29c6e11-nothing__1200_900__454-0-3646-1800.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/ecouteurs-sans-fil/nothing-ear-note-officiels-l-ia-s-invite-dans-vos-ecouteurs-sur-abonnement-mais-la-france-patiente-n269400.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "5da9afa062",
-  "titre": "Canva déploie Cora, son nouvel agent d'intelligence artificielle",
-  "titreOriginal": "Canva officialise Cora, son IA gratuite, et encore plus intelligente",
-  "chapo": null,
-  "resume": "Après avoir suspendu le déploiement de ses outils IA initiaux pour améliorer la qualité, Canva présente Cora, un nouvel agent de conception assistée. Cette technologie vise à offrir une expérience de création plus performante et conversationnelle aux utilisateurs.",
-  "corps": [
-   "Huit mois après la mise en pause de sa précédente version, la plateforme de design australienne a entièrement reconstruit son moteur d'intelligence artificielle. Cora est désormais positionné comme un véritable partenaire de création pour les utilisateurs.",
-   "Ce revirement stratégique souligne les défis techniques liés à l'intégration de modèles génératifs à grande échelle au sein d'outils de production graphique destinés au grand public."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://static.canva.cn/domain-assets/canva/static/images/fb_cover-1.jpg",
-   "credit": "Photo : canva.cn",
-   "lien": "https://www.canva.cn/en/help/create-designs-using-templates-cn/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Canva",
-  "lieu": {
-   "nom": "Sydney, Australie",
-   "lat": -33.869,
-   "lon": 151.209
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-08T18:00:44.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/08/canva-officialise-cora-son-ia-gratuite-et-encore-plus-intelligente/",
-    "titre": "Canva officialise Cora, son IA gratuite, et encore plus intelligente",
-    "date": "2026-12-08T18:00:44.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://content-management-files.canva.com/c37135f6-6d9a-4920-b659-4f5e12698b8d/og-image-global-1200x630.jpg",
-    "credit": "Photo : klog.kr",
-    "lien": "https://www.klog.kr/info/캔바-canva-홈페이지",
-    "ia": false
-   },
-   {
-    "url": "https://static-cse.canva.com/blob/1683181/ARTICLETHUMBNAIL1920x10801.png",
-    "credit": "Photo : canva.com",
-    "lien": "https://www.canva.com/newsroom/news/introducing-canva-websites/",
-    "ia": false
-   },
-   {
-    "url": "https://static-cse.canva.com/blob/1738194/feature_canva-live_how-to.jpg",
-    "credit": "Photo : canva.com",
-    "lien": "https://www.canva.com/fr_fr/outils/canva-live/",
-    "ia": false
-   }
-  ],
-  "themeOK": true
- },
- {
-  "id": "d91742b973",
-  "titre": "Vol d'une roue du rover lunaire VIPER : un ancien prestataire arrêté",
-  "titreOriginal": "Il vend la roue volée d’un rover lunaire de la NASA sur Facebook Marketplace et risque 10 ans de prison",
-  "chapo": null,
-  "resume": "Une roue expérimentale du rover lunaire VIPER de la NASA a été mise en vente sur Facebook Marketplace par un ancien prestataire de l'agence spatiale. L'individu, âgé de 28 ans, risque désormais jusqu'à dix ans de prison pour ce vol de matériel technologique spatial.",
-  "corps": [
-   "L'affaire a éclaté en juin 2025 lorsqu'une roue destinée au rover VIPER, un engin robotisé conçu pour l'exploration lunaire, est apparue sur la plateforme de vente entre particuliers pour 2 000 euros. La NASA a rapidement identifié le vendeur, Christopher Garcia, un ancien réserviste de l'US Air Force ayant travaillé sur le projet.",
-   "Le rover VIPER (Volatiles Investigating Polar Exploration Rover) est un robot mobile sophistiqué conçu pour cartographier les ressources en glace d'eau au pôle Sud de la Lune. Ce vol de composants souligne les enjeux de sécurité entourant les technologies spatiales de pointe."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://s.hdnux.com/photos/01/35/65/07/24596947/3/1920x0.jpg",
-   "credit": "Photo : houstonchronicle.com",
-   "lien": "https://www.houstonchronicle.com/news/houston-texas/trending/article/viper-rover-nasa-names-to-moon-surface-south-pole-18590972.php",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "VIPER (rover)",
-  "lieu": {
-   "nom": "Washington, États-Unis",
-   "lat": 38.895,
-   "lon": -77.036
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 28,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-09T09:07:43.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/il-vend-la-roue-volee-dun-rover-lunaire-de-la-nasa-sur-facebook-marketplace-et-risque-10-ans-de-prison.html",
-    "titre": "Il vend la roue volée d’un rover lunaire de la NASA sur Facebook Marketplace et risque 10 ans de prison",
-    "date": "2026-12-09T09:07:43.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/6JaGvaXNWqKcr8yhpZTEze-1200-80.png",
-    "credit": "Photo : space.com",
-    "lien": "https://www.space.com/nasa-viper-moon-exploration-artificial-intelligence",
-    "ia": false
-   },
-   {
-    "url": "https://chimniii.com/images/assets/nasaviperrover.jpg",
-    "credit": "Photo : chimniii.com",
-    "lien": "https://chimniii.com/news/Science/Space/nasas-viper-rover-revived-for-lunar-mission-as-art.html",
-    "ia": false
-   },
-   {
-    "url": "https://scitechdaily.com/images/NASA-VIPER-Robotic-Moon-Rover-Mast-Install.jpg",
-    "credit": "Photo : scitechdaily.com",
-    "lien": "https://scitechdaily.com/this-week-nasa-following-the-shadow-of-the-total-solar-eclipse-astronaut-returns-viper-moon-rover/",
-    "ia": false
-   }
-  ],
   "themeOK": true
  }
 ]
