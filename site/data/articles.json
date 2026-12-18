@@ -1,5 +1,424 @@
 [
  {
+  "id": "d2da4d98b4",
+  "titre": "Cybersécurité : une IA aide Synacktiv à pirater le bastion Wallix Bastion",
+  "titreOriginal": "Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA",
+  "chapo": "Le cabinet Synacktiv a publié un exploit pour une faille critique de Wallix Bastion, développé avec l'aide de l'intelligence artificielle, permettant un accès root sans authentification.",
+  "resume": "Synacktiv a rendu publique une preuve de concept exploitant une vulnérabilité critique dans la solution de gestion des accès à privilèges Wallix Bastion. L'analyse technique et le script d'attaque ont été assistés par une IA, marquant une évolution des méthodes de recherche offensive. Les correctifs sont disponibles depuis octobre 2026, mais la publication de l'exploit accélère la nécessité de mise à jour.",
+  "corps": [
+   "Le cabinet français de cybersécurité Synacktiv a publié sur GitHub l'analyse technique et une preuve de concept (PoC) ciblant la vulnérabilité WSA-2026-10-0702. Cette faille affecte Wallix Bastion, une solution logicielle de gestion des accès à privilèges (PAM) qui sert de point de passage obligatoire entre les administrateurs et les ressources critiques d'une entreprise. Si ce système est compromis, un attaquant peut contourner les barrières de sécurité et accéder à l'ensemble des serveurs sensibles protégés.",
+   "Le détail le plus notable de cette publication est l'implication de l'intelligence artificielle dans le processus de recherche offensive. Les chercheurs de Synacktiv précisent que le script d'exploitation permettant de déclencher l'attaque a été développé avec l'aide de l'IA. Cette approche illustre l'évolution des méthodes de cybersécurité, où les outils génératifs commencent à être utilisés pour identifier et exploiter des vulnérabilités complexes, réduisant potentiellement le temps nécessaire pour créer des exploits fonctionnels.",
+   "Techniquement, la faille réside dans la bibliothèque libsashimi, chargée de gérer les connexions du proxy SSH. En envoyant des messages SSH_MSG_EXT_INFO malformés avant toute authentification, un attaquant peut provoquer une corruption mémoire spécifique (un appel à free() sur un pointeur non initialisé). Cette manipulation permet d'exécuter du code à distance et d'obtenir un accès root grâce aux privilèges élevés du service sashimi, entraînant la compromission totale de la solution.",
+   "La vulnérabilité avait été signalée à l'éditeur Wallix le 13 octobre 2026, après avoir été identifiée en interne. Un bulletin officiel a été publié le 26 octobre 2026, rendant disponibles les correctifs dans les versions 12.0.27 et 12.5.0. Bien que l'éditeur ait initialement évalué la sévérité à 6,9 (CVSS 4.0) ou 8,6 (CVSS 3.1), Synacktiv la classe comme critique. La version 12.5.0 est particulièrement recommandée car elle corrige également 14 autres failles du proxy SSH, dont une autre critique (CVSS 9,1), ainsi que des vulnérabilités dans le proxy RDP et l'API REST.",
+   "La publication publique d'un exploit fonctionnel réduit drastiquement la marge de manœuvre des organisations n'ayant pas encore appliqué les mises à jour. Pour les responsables de la sécurité (RSSI), la migration vers la branche 12.5.0 est devenue une urgence absolue. Cet incident souligne l'importance de la veille technologique et de la rapidité de patching, surtout lorsque des outils d'IA facilitent la création d'armes offensives contre les infrastructures critiques.",
+   "Ce cas met en lumière la double face de l'IA dans la cybersécurité : si elle peut aider à détecter des failles, elle peut aussi accélérer leur exploitation. Les équipes IT et OT doivent rester vigilantes et s'assurer que leurs systèmes de gestion des accès sont à jour, car la clé de voûte de la sécurité d'un système d'information ne doit jamais être laissée sans protection adéquate."
+  ],
+  "lexique": [
+   {
+    "terme": "PAM (Privileged Access Management)",
+    "definition": "Solution de sécurité qui gère et surveille les accès des utilisateurs privilégiés (administrateurs) aux ressources critiques d'une organisation."
+   },
+   {
+    "terme": "PoC (Proof of Concept)",
+    "definition": "Démonstration technique prouvant qu'une vulnérabilité peut être exploitée, souvent sous forme de code ou de script."
+   },
+   {
+    "terme": "CVSS (Common Vulnerability Scoring System)",
+    "definition": "Système standardisé d'évaluation de la sévérité des vulnérabilités de sécurité, attribuant une note de 0 à 10."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Buccaneer_by_Walter_Appleton_Clark_in_Scribner%27s_Magazine_of_March_1907.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "illustrator: Walter Appleton Clark (American, 1876-1906) — Public domain, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:The_Buccaneer_by_Walter_Appleton_Clark_in_Scribner%27s_Magazine_of_March_1907.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite une corruption mémoire dans la bibliothèque libsashimi du proxy SSH. L'envoi de paquets SSH malformés avant authentification déclenche un appel à free() sur un pointeur non initialisé, permettant l'exécution de code à distance et l'élévation de privilèges jusqu'à l'accès root.",
+   "innovation": "L'utilisation de l'intelligence artificielle pour développer le script d'exploitation (PoC) de la vulnérabilité, marquant une étape dans l'automatisation de la recherche offensive.",
+   "applications": "Gestion des accès à privilèges (PAM) dans les environnements IT et OT, protection des infrastructures critiques contre les accès non autorisés.",
+   "limites": "La publication de l'exploit augmente le risque pour les systèmes non patchés. La dépendance à l'IA pour la création d'exploits soulève des questions sur la rapidité d'adaptation des défenseurs."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Wallix",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 67,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T13:58:15.144Z",
+  "dateOriginale": "2026-12-18T13:44:12.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/faille-critique-dans-wallix-bastion-synacktiv-publie-un-exploit-developpe-avec-lia-510546.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA",
+    "date": "2026-12-18T13:44:12.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOa3pvUGhlNlBsWmx4dWZXS0dzak83V1Z5TGJ3T2kxLS1EaktYeDZjTUg5b1VBY3JIbExJa3RkYXZGQ3RYeDRYXzROTG1qQTBhVkVGUUdLMTJFNmNFYjltdzFCMjVVbDROLUxveExta1FHbGd6UTZ2UlNzWHZXNkdqblAzd1RDbm5TZnowdlVIQjBoUWFwLXU5ZGpsbHF6MDh4eHcza0ZuWW94SmZrdjZscDdJTGw4Ri1EbXYwV1dzN3hTZEU?oc=5",
+    "titre": "Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA",
+    "date": "2026-12-18T13:44:12.000Z",
+    "langue": "fr",
+    "extrait": "Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA. Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "5fd7d78de7",
+  "titre": "Linux Mint 27 « Adrien » débarque avec Cinnamon 6.8",
+  "titreOriginal": "[MàJ] Linux Mint 27 disponible : nouvelles applications, Cinnamon 6.8 et Ubuntu 26.04",
+  "chapo": "La nouvelle version majeure de la célèbre distribution Linux est disponible, apportant une base modernisée, un support de Wayland étendu et de nombreuses améliorations logicielles.",
+  "resume": "Linux Mint 27, surnommée « Adrien », est désormais disponible avec un cycle de mise à jour annuel et une base reposant sur Ubuntu 26.04. Cette version intègre l'environnement Cinnamon 6.8, qui offre un support complet de Wayland et diverses optimisations pour le gestionnaire de fichiers Nemo.",
+  "corps": [
+   "La distribution Linux Mint passe à la version 27 et inaugure une nouvelle convention de nommage, adoptant désormais des prénoms masculins avec « Adrien » ainsi qu'un rythme de parution annuel. Cette mouture majeure repose sur la base d'Ubuntu 26.04 LTS et s'appuie sur un noyau Linux 7.0, garantissant un support technique de cinq ans jusqu'en 2031.",
+   "L'une des principales évolutions réside dans l'intégration de l'environnement de bureau Cinnamon 6.8, qui apporte une prise en charge complète du serveur d'affichage Wayland. Cela inclut l'accélération 3D, la gestion du HiDPI, les gestes tactiles ainsi que de nouveaux composants pour l'écran de verrouillage, tout en conservant la compatibilité avec X11.",
+   "Du côté des applications, le gestionnaire de fichiers Nemo évolue sensiblement avec l'ajout d'un volet d'aperçu pour les fichiers multimédias, des affichages de dossiers accélérés et une barre de progression de copie optimisée tenant compte du cache. Les utilisateurs peuvent dès à présent télécharger les images ISO pour une installation neuve."
+  ],
+  "lexique": [
+   {
+    "terme": "Wayland",
+    "definition": "Un protocole de serveur d'affichage moderne destiné à remplacer X11 pour gérer l'affichage graphique sur Linux."
+   },
+   {
+    "terme": "Cinnamon",
+    "definition": "L'environnement de bureau principal développé pour Linux Mint, offrant une interface familière proche de celle de Windows."
+   }
+  ],
+  "videos": [
+   "SGeEb0I5jOI"
+  ],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/LinuxMint22-Wilma-English.png/1280px-LinuxMint22-Wilma-English.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "User:Mipinggrey — GPL, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:LinuxMint22-Wilma-English.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Linux Mint 27 fonctionne comme un système d'exploitation pour ordinateurs, gérant les composants matériels et l'interface utilisateur à travers l'environnement de bureau Cinnamon et le noyau Linux.",
+   "applications": "Utilisation sur des ordinateurs de bureau et portables pour la bureautique, la navigation web et le développement informatique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Linux Mint",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T13:58:15.144Z",
+  "dateOriginale": "2026-12-18T13:54:38.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/270777/linux-mint-27-beta-nouvelles-applications-cinnamon-6-8-et-ubuntu-26-04/",
+    "titre": "[MàJ] Linux Mint 27 disponible : nouvelles applications, Cinnamon 6.8 et Ubuntu 26.04",
+    "date": "2026-12-18T13:54:38.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-logiciel.webp",
+    "credit": "Photo : Next",
+    "lien": "https://next.ink/270777/linux-mint-27-beta-nouvelles-applications-cinnamon-6-8-et-ubuntu-26-04/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true,
+  "lieu": {
+   "nom": "Dublin, Irlande",
+   "lat": 53.35,
+   "lon": -6.26
+  }
+ },
+ {
+  "id": "87e73a1b12",
+  "titre": "Un processeur AMD Ryzen 9 Zen 6 à 22 cœurs aperçu sur Geekbench",
+  "titreOriginal": "Un AMD Ryzen 9 à 22 cœurs Zen 6 fuite sur Geekbench : Les Nvidia N1X et Ryzen AI MAX+ 395 battus",
+  "chapo": "Un premier échantillon d'ingénierie d'une puce mobile AMD Zen 6 haut de gamme a fait surface sur Geekbench, révélant des performances prometteuses.",
+  "resume": "Une référence de processeur AMD Ryzen 9 de la future gamme Medusa Point a été repérée sur Geekbench 6. Dotée de 22 cœurs sous architecture Zen 6, cette puce non finalisée surpasse déjà plusieurs solutions concurrentes et actuelles en calculs mono et multicœurs.",
+  "corps": [
+   "C'est une première pour la future gamme de processeurs mobiles « Medusa Point » d'AMD : un modèle haut de gamme estampillé Ryzen 9 a été aperçu sur le logiciel de benchmark Geekbench 6. Cette fuite confirme les prévisions de l'année dernière indiquant que ces puces pourraient embarquer jusqu'à 22 cœurs CPU.",
+   "Le modèle testé est un échantillon d'ingénierie identifié par la référence « 100-1000001709-21_N_QQ ». Il intègre 22 cœurs et 44 threads. Ses fréquences affichées lors du test se situent entre 2,40 et 3,90 GHz, bien que le logiciel ait enregistré une vitesse de 3,40 GHz durant l'évaluation. Les scores obtenus atteignent 3 105 points en monocœur et 21 277 points en multicœur.",
+   "Ces résultats demandent toutefois de la prudence, s'agissant d'une puce non finalisée dont les fréquences sont amenées à évoluer d'ici sa commercialisation. Malgré cela, ces performances permettent au processeur de devancer les puces NVIDIA N1X à 20 cœurs sur le plan multicœur, ainsi que la plupart des références Intel Core Ultra de série 3 « Panther Lake ».",
+   "L'échantillon intègre également un circuit graphique intégré, l'iGPU Radeon 960M, doté de 4 unités de calcul sous architecture RDNA 4m. Ce dernier a obtenu 27 046 points sous OpenCL, surpassant les anciennes solutions Radeon 780M et 860M.",
+   "Ces futurs processeurs mobiles Zen 6 sont attendus au début de l'année 2027 pour équiper les prochaines générations de PC portables et ultraportables."
+  ],
+  "lexique": [
+   {
+    "terme": "Geekbench",
+    "definition": "Un logiciel de test de performance (benchmark) mesurant la puissance de calcul d'un processeur et de sa mémoire."
+   },
+   {
+    "terme": "Échantillon d'ingénierie",
+    "definition": "Une version préliminaire d'un processeur fabriquée pour tester les performances et valider la conception avant la production en série."
+   },
+   {
+    "terme": "iGPU",
+    "definition": "Un processeur graphique intégré directement sur la même puce que le processeur central pour gérer l'affichage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2414716/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645082-un-amd-ryzen-9-a-22-c-urs-zen-6-fuite-sur-geekbench-les-nvidia-n1x-et-ryzen-ai-max-395-battus.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le processeur utilise l'architecture Zen 6 et combine 22 cœurs physiques divisés en 44 threads pour exécuter des calculs complexes et multitâches sur les ordinateurs portables.",
+   "innovation": "L'intégration de 22 cœurs dans une puce mobile et l'adoption de l'architecture graphique RDNA 4m permettent un gain de performance notable par rapport aux générations précédentes.",
+   "applications": "Équipement des futurs PC portables et ultraportables haut de gamme pour les utilisateurs recherchant de hautes performances de calcul.",
+   "limites": "Les scores actuels proviennent d'un échantillon d'ingénierie non finalisé dont les fréquences et la stabilité logicielle peuvent encore évoluer."
+  },
+  "format": "complet",
+  "sujetWikipedia": "AMD",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T13:58:15.144Z",
+  "dateOriginale": "2026-12-18T13:49:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645082-un-amd-ryzen-9-a-22-c-urs-zen-6-fuite-sur-geekbench-les-nvidia-n1x-et-ryzen-ai-max-395-battus.html",
+    "titre": "Un AMD Ryzen 9 à 22 cœurs Zen 6 fuite sur Geekbench : Les Nvidia N1X et Ryzen AI MAX+ 395 battus",
+    "date": "2026-12-18T13:49:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNWJBQVJ2TFhUZFZRUmwzQ1hGdkR4UlJVSWd0V1FPWnoxZ2hlekdZN2dEenUwNDZ1d2VuOEVleWVHY1dmbE5DR0ctVDJXdGxPUHoxQ2FOdjhzX3JDN09CVm9ONXFvTlB1dmg4MGdVWnBXM24yWG85dEh3OVpzYkVfd3JrVW5iYkhNVFcxUmtMZWFMU29Bd25VRVFFQzI3ZHYxdTVndzl5UmNNeDdzSFMtWVBlblB4cS1XTkVHY196Sjk0YnBSOWZjRGlyYjhIMzZVbi1NZg?oc=5",
+    "titre": "Un AMD Ryzen 9 à 22 cœurs Zen 6 fuite sur Geekbench : Les Nvidia N1X et Ryzen AI MAX+ 395 battus",
+    "date": "2026-12-18T13:49:00.000Z",
+    "langue": "fr",
+    "extrait": "Un AMD Ryzen 9 à 22 cœurs Zen 6 fuite sur Geekbench : Les Nvidia N1X et Ryzen AI MAX+ 395 battus. Un AMD Ryzen 9 à 22 cœurs Zen 6 fuite sur Geekbench : Les Nvidia N1X et Ryzen AI MAX+ 395 battus Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.nK9Jv9Hfzd1-gJC9KOM33A&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/un-amd-ryzen-9-%C3%A0-22-c%C5%93urs-zen-6-fuite-sur-geekbench-les-nvidia-n1x-et-ryzen-ai-max-395-battus/ar-AA2jRWxP",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/2485_Augustine_Drive_headquarters_in_Santa_Clara%2C_California.jpg/1280px-2485_Augustine_Drive_headquarters_in_Santa_Clara%2C_California.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Coolcaesar — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:2485_Augustine_Drive_headquarters_in_Santa_Clara,_California.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/45ded7562414716/1920x1080/smart/amd-gorgon-halo-ryzen-ai-max-pro-400.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645082-un-amd-ryzen-9-a-22-c-urs-zen-6-fuite-sur-geekbench-les-nvidia-n1x-et-ryzen-ai-max-395-battus.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/b3f03e192488144/2160x3054/smart/amd-ryzen-9-medusa-point-geekbench.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645082-un-amd-ryzen-9-a-22-c-urs-zen-6-fuite-sur-geekbench-les-nvidia-n1x-et-ryzen-ai-max-395-battus.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2440540/raw.webp?fit=smartCrop&width=720&height=300&hash=17dc323380e5e9ef6c221a0e65471a10ac10a2b0",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645082-un-amd-ryzen-9-a-22-c-urs-zen-6-fuite-sur-geekbench-les-nvidia-n1x-et-ryzen-ai-max-395-battus.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486746/raw.webp?fit=smartCrop&width=720&height=300&hash=507cd0905c29e0754ada086b0f6398cc41d79489",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645082-un-amd-ryzen-9-a-22-c-urs-zen-6-fuite-sur-geekbench-les-nvidia-n1x-et-ryzen-ai-max-395-battus.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "251bc7b403",
+  "titre": "BepiColombo : un pare-soleil bloque toujours la sonde",
+  "titreOriginal": "Enfin arrivée autour de Mercure, la mission BepiColombo accumule les couacs : elle traîne maintenant un bouclier dont elle ne peut pas se débarrasser",
+  "chapo": "Arrivée autour de Mercure, la mission conjointe de l'ESA et de la JAXA fait face à un nouveau souci technique.",
+  "resume": "La mission spatiale BepiColombo rencontre des difficultés après son arrivée autour de Mercure. Le pare-soleil MOSIF, qui devait être largué en décembre, est resté bloqué sur l'orbiteur européen MPO.",
+  "corps": [
+   "Après huit ans de voyage vers Mercure, la mission européano-japonaise BepiColombo accumule les incidents. Entrée en orbite le 21 novembre, la sonde avait déjà subi une coupure de ses moteurs lors du freinage. L'Agence spatiale européenne a ensuite confirmé que le bouclier thermique MOSIF, censé être largué le 16 décembre, était finalement toujours fixé à l'orbiteur MPO.",
+   "Bien que l'ESA affirme que la sonde est en sécurité, ce bouclier en trop pourrait perturber les prochaines manœuvres de descente vers l'orbite scientifique et la gestion du carburant. Une période d'analyse est en cours, et l'agence européenne prévoit de communiquer un nouveau point d'ici la mi-janvier, après la conjonction solaire."
+  ],
+  "lexique": [
+   {
+    "terme": "Télémétrie",
+    "definition": "Technique permettant de mesurer des données à distance et de les transmettre par radio."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/BepiColombo_acoustic_test.jpg/1280px-BepiColombo_acoustic_test.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "European Space Agency — CC BY-SA 3.0 igo, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:BepiColombo_acoustic_test.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le bouclier thermique MOSIF protégeait le module japonais Mio pendant le trajet vers Mercure et devait être largué une fois sur place.",
+   "applications": "Exploration scientifique de la planète Mercure."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "BepiColombo",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "spatial",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T13:58:15.144Z",
+  "dateOriginale": "2026-12-18T13:55:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/sciences/2404071-enfin-arrivee-autour-de-mercure-la-mission-bepicolombo-accumule-les-couacs-elle-traine-maintenant-un-bouclier-dont-elle-ne-peut-pas-se-debarrasser.html",
+    "titre": "Enfin arrivée autour de Mercure, la mission BepiColombo accumule les couacs : elle traîne maintenant un bouclier dont elle ne peut pas se débarrasser",
+    "date": "2026-12-18T13:55:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "14b65366eb",
+  "titre": "Google impose la connexion pour voir au-delà de la 3e page",
+  "titreOriginal": "Vous utilisez Google ? La connexion va bientôt devenir obligatoire pour certains utilisateurs",
+  "chapo": "Google restreint l'accès aux résultats de recherche sur ordinateur pour les utilisateurs non connectés, une mesure visant à limiter le moissonnage de données.",
+  "resume": "Google exige désormais une connexion à un compte pour consulter les résultats de recherche au-delà de la troisième page sur ordinateur. Cette mesure bloque le moissonnage automatisé et perturbe les outils de suivi du référencement SEO.",
+  "corps": [
+   "Sur les navigateurs pour PC, les internautes non identifiés se voient désormais bloquer l'accès aux résultats de recherche après avoir consulté les trois premières pages, soit environ trente liens. Une notification leur demande de se connecter afin de prouver qu'ils sont humains pour poursuivre leur navigation, tandis que la version mobile de Google Search n'est pas concernée.",
+   "D'après un porte-parole de l'entreprise, cette initiative sert à protéger les services contre le spam, les abus et le moissonnage automatisé de données à grande échelle. Cette nouveauté impacte directement les professionnels du secteur, contraignant des outils de suivi de référencement comme Semrush, Keyword.com ou AccuRanker à adapter leurs systèmes suite à la disparition des analyses comprises entre la trente et unième et la centième place."
+  ],
+  "lexique": [
+   {
+    "terme": "Moissonnage",
+    "definition": "Technique d'extraction automatisée de données à partir de pages web."
+   },
+   {
+    "terme": "SEO",
+    "definition": "Optimisation pour les moteurs de recherche, visant à améliorer la visibilité d'un site web."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2477797/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645103-vous-utilisez-google-la-connexion-va-bientot-devenir-obligatoire-pour-certains-utilisateurs.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'utilisateur effectuant une recherche sur ordinateur sans être connecté voit l'affichage des résultats s'interrompre après la troisième page, exigeant la connexion à un compte pour continuer.",
+   "applications": "Protection des moteurs de recherche contre le moissonnage automatisé de données et les outils de suivi de référencement."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google Search",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.422,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T13:58:15.144Z",
+  "dateOriginale": "2026-12-18T13:57:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645103-vous-utilisez-google-la-connexion-va-bientot-devenir-obligatoire-pour-certains-utilisateurs.html",
+    "titre": "Vous utilisez Google ? La connexion va bientôt devenir obligatoire pour certains utilisateurs",
+    "date": "2026-12-18T13:57:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/7e756b2f2477797/1600x900/smart/google-search.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645103-vous-utilisez-google-la-connexion-va-bientot-devenir-obligatoire-pour-certains-utilisateurs.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2476897/raw.webp?fit=smartCrop&width=720&height=300&hash=2f155b29c275c0a2d825313b58d92b1294c93ca8",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645103-vous-utilisez-google-la-connexion-va-bientot-devenir-obligatoire-pour-certains-utilisateurs.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "071ea46970",
   "titre": "Apple classe les iPhone XS Max et 6s Plus obsolètes, fin des réparations officielles",
   "titreOriginal": "Apple : les iPhone XS Max et 6s Plus deviennent obsolètes, ce que cela change pour vos réparations",
@@ -83850,350 +84269,6 @@
    }
   ],
   "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "de1fcafd81",
-  "titre": "Microsoft prolonge le support de l'Outlook classique",
-  "titreOriginal": "Vous aimez la version classique d’Outlook ? Bonne nouvelle, vous allez pouvoir en profiter plus longtemps",
-  "chapo": null,
-  "resume": "Microsoft a revu ses plans et ne forcera plus la migration automatique des utilisateurs vers le nouvel Outlook en 2027. La version classique restera disponible jusqu'en 2029 au moins.",
-  "corps": [
-   "Face aux retours négatifs de nombreux utilisateurs attachés à l'interface traditionnelle, Microsoft a modifié sa documentation officielle. L'entreprise renonce à basculer automatiquement les comptes vers la nouvelle version de sa messagerie.",
-   "Cette décision offre un sursis de deux ans supplémentaires aux partisans de l'ancienne interface, qui pourront continuer à l'utiliser sans contrainte immédiate."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://licendi.com/media/magefan_blog/outlook.jpg",
-   "credit": "Photo : licendi.com",
-   "lien": "https://licendi.com/en/blog/what-is-outlook/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Microsoft Outlook",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 27,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-11T07:00:09.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/vous-aimez-la-version-classique-doutlook-bonne-nouvelle-vous-allez-pouvoir-en-profiter-plus-longtemps.html",
-    "titre": "Vous aimez la version classique d’Outlook ? Bonne nouvelle, vous allez pouvoir en profiter plus longtemps",
-    "date": "2026-12-11T07:00:09.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/VerticalAccordion-1-1-656x504?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2066&hei=1537&qlt=100&fmt=png-alpha&fit=constrain",
-    "credit": "Photo : microsoft.com",
-    "lien": "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook?deeplink=/mail/0/?popoutv2=1&nlp=0&sdf=0",
-    "ia": false
-   },
-   {
-    "url": "https://images.hindustantimes.com/tech/img/2023/06/23/1600x900/Microsoft_Outlook_1687514139305_1687514139652.jpg",
-    "credit": "Photo : futur-en-seine.paris",
-    "lien": "https://futur-en-seine.paris/lapplication-outlook-alimentee-par-lia-pour-remplacer-les-applications-courrier-et-calendrier-sur-windows-11/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/snShUzMSaWRASiohLJ4sSo-1200-80.jpg",
-    "credit": "Photo : techradar.com",
-    "lien": "https://www.techradar.com/reviews/microsoft-outlook",
-    "ia": false
-   }
-  ],
-  "themeOK": true
- },
- {
-  "id": "ba6ea29f2b",
-  "titre": "pCloud adopte le chiffrement post-quantique",
-  "titreOriginal": "pCloud déploie le chiffrement post-quantique sur ses serveurs",
-  "chapo": null,
-  "resume": "Le service de stockage en ligne pCloud intègre désormais le chiffrement post-quantique pour sécuriser les échanges de clés lors des connexions. Cette protection sera étendue à l'ensemble de ses serveurs d'ici fin janvier 2027.",
-  "corps": [
-   "Cette mise à jour technologique intervient dans un contexte de renforcement de la cybersécurité mondiale, poussé par les recommandations d'agences comme la NSA et la CISA. Le chiffrement post-quantique vise à contrer les menaces futures liées à la puissance de calcul des ordinateurs quantiques.",
-   "Si le navigateur ou l'application de l'utilisateur est compatible, la connexion est désormais protégée par ce nouveau standard cryptographique."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486467/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-643927-pcloud-chiffrement-post-quantique-serveurs-pass.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Chiffrement post-quantique",
-  "lieu": {
-   "nom": "Suisse",
-   "lat": 46.818,
-   "lon": 8.227
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 27,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-11T08:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-643927-pcloud-chiffrement-post-quantique-serveurs-pass.html",
-    "titre": "pCloud déploie le chiffrement post-quantique sur ses serveurs",
-    "date": "2026-12-11T08:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.szhzXu_6C5wv-XWFjSRA3Q&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Clubic via MSN",
-    "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/pcloud-d%C3%A9ploie-le-chiffrement-post-quantique-sur-ses-serveurs/ar-AA2jk6D2",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.2LUZVsDCSATBV5zML3FuyA&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : IT for Business",
-    "lien": "https://www.itforbusiness.fr/chiffrement-post-quantique-plus-de-temps-a-perdre-111057",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/e28b7b532486467/1600x900/smart/pcloud.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643927-pcloud-chiffrement-post-quantique-serveurs-pass.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "447c18b7d2",
-  "titre": "iPhone Duo : une charnière testée pour durer 20 ans",
-  "titreOriginal": "On peut ouvrir et fermer un iPhone Duo plus d’un million de fois : sa charnière durera plus de 20 ans",
-  "chapo": null,
-  "resume": "Des tests en laboratoire ont confirmé la robustesse de la charnière de l'iPhone Duo, capable de supporter plus d'un million de cycles de pliage. Cela correspond à une durée de vie théorique supérieure à deux décennies pour un usage quotidien.",
-  "corps": [
-   "Le média Cnet a soumis le smartphone pliant à un test robotisé intensif, dépassant le million d'opérations d'ouverture et de fermeture. L'appareil est resté parfaitement fonctionnel à l'issue de cette épreuve.",
-   "Ce résultat démontre la fiabilité mécanique du mécanisme de pliage, bien que l'obsolescence logicielle ou l'évolution des usages puissent limiter l'utilisation réelle de l'appareil sur une telle période."
-  ],
-  "lexique": null,
-  "videos": [
-   "CaqkscvnGuw"
-  ],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.i3tREHIBiTJjw6SMG4zHcQ&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : iPhonote",
-   "lien": "https://www.iphonote.com/actu/389210/iphone-duo-charniere-million-pliages",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "IPhone",
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.323,
-   "lon": -122.032
-  },
-  "produitsCites": [
-   {
-    "nom": "iPhone Duo"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 27,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-11T10:19:56.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/on-peut-ouvrir-et-fermer-un-iphone-duo-plus-dun-million-de-fois-sa-charniere-durera-plus-de-20-ans.html",
-    "titre": "On peut ouvrir et fermer un iPhone Duo plus d’un million de fois : sa charnière durera plus de 20 ans",
-    "date": "2026-12-11T10:19:56.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "videoFr": true,
-  "themeOK": true
- },
- {
-  "id": "10029a5d3e",
-  "titre": "Sécurité Wi-Fi : l'ANSSI alerte sur le bouton WPS",
-  "titreOriginal": "Ce bouton présent sur votre box internet est une porte ouverte aux pirates, l’ANSSI recommande de le désactiver tout de suite !",
-  "chapo": null,
-  "resume": "L'ANSSI recommande de désactiver la fonction WPS des box internet, car elle présente une faille de sécurité persistante permettant de récupérer la clé Wi-Fi. Ce bouton est jugé trop vulnérable aux attaques informatiques.",
-  "corps": [
-   "La fonction WPS (Wi-Fi Protected Setup), conçue pour simplifier la connexion des appareils au réseau sans fil, est exploitée par des failles connues depuis 2011. Ces vulnérabilités permettent à des personnes malveillantes de contourner la protection du réseau.",
-   "L'agence nationale de la sécurité des systèmes d'information préconise donc de privilégier une configuration manuelle via la clé de sécurité WPA2 ou WPA3 pour garantir l'intégrité du réseau domestique."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.ookjcKdZUO0oeb9QdDEbtA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Journal du Geek via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/logiciel/ce-bouton-pr%C3%A9sent-sur-votre-box-internet-est-une-porte-ouverte-aux-pirates-l-anssi-recommande-de-le-d%C3%A9sactiver-tout-de-suite/ar-AA2jl9KS",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Wi-Fi Protected Setup",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 27,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-11T11:33:38.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/11/ce-bouton-present-sur-votre-box-internet-est-une-porte-ouverte-aux-pirates-lanssi-recommande-de-le-desactiver-tout-de-suite/",
-    "titre": "Ce bouton présent sur votre box internet est une porte ouverte aux pirates, l’ANSSI recommande de le désactiver tout de suite !",
-    "date": "2026-12-11T11:33:38.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/13/ce-bouton-present-sur-votre-box-internet-est-une-porte-ouverte-aux-pirates-lanssi-recommande-de-le-desactiver-tout-de-suite/",
-    "titre": "Ce bouton présent sur votre box internet est une porte ouverte aux pirates, il est recommandé de le désactiver tout de suite !",
-    "date": "2026-12-13T08:29:04.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "7877e66207",
-  "titre": "iPhone Duo : l'écosystème applicatif s'adapte au format pliable",
-  "titreOriginal": "iPhone Duo : 1 app iOS sur 5 est désormais optimisée pour l'iPhone pliable",
-  "chapo": null,
-  "resume": "Le nouvel iPhone Duo d'Apple, premier smartphone pliable de la marque, voit son catalogue d'applications s'adapter rapidement. Environ 400 000 applications iOS sont désormais optimisées pour tirer parti de son écran flexible.",
-  "corps": [
-   "Malgré les défis techniques rencontrés par l'appareil, notamment concernant la durabilité de l'écran, les développeurs multiplient les mises à jour pour offrir une expérience utilisateur adaptée au nouveau format. Cette transition logicielle rapide témoigne de l'adoption croissante de ce facteur de forme par les utilisateurs d'iOS."
-  ],
-  "lexique": null,
-  "videos": [
-   "rgO6qC3yFJ4"
-  ],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2483494/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-643084-iphone-duo-1-app-ios-sur-5-est-desormais-optimisee-pour-l-iphone-pliable.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "iPhone",
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.323,
-   "lon": -122.032
-  },
-  "produitsCites": [
-   {
-    "nom": "iPhone Duo"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 26,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-07T14:04:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-643084-iphone-duo-1-app-ios-sur-5-est-desormais-optimisee-pour-l-iphone-pliable.html",
-    "titre": "iPhone Duo : 1 app iOS sur 5 est désormais optimisée pour l'iPhone pliable",
-    "date": "2026-12-07T14:04:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.JRxCW6WqAisx72mE8mmwSg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Clubic via MSN",
-    "lien": "https://www.msn.com/fr-fr/actualite/other/iphone-duo-1-app-ios-sur-5-est-d%C3%A9sormais-optimis%C3%A9e-pour-liphone-pliable/ar-AA2j2HIz",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/3888ccdb2483494/1600x900/smart/iphone-duo.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643084-iphone-duo-1-app-ios-sur-5-est-desormais-optimisee-pour-l-iphone-pliable.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2486371/raw.webp?fit=smartCrop&width=720&height=300&hash=8f0ed33d3bede3dd9324977da4be64a36faeb60e",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-643084-iphone-duo-1-app-ios-sur-5-est-desormais-optimisee-pour-l-iphone-pliable.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true,
   "themeOK": true
  }
 ]
