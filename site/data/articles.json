@@ -1,5 +1,242 @@
 [
  {
+  "id": "86abe85e61",
+  "titre": "Android 18 prépare le mode SBC Dual Channel pour doper vos vieux écouteurs",
+  "titreOriginal": "Votre téléphone Android et vos anciens écouteurs pourraient bénéficier d'une importante amélioration de la qualité audio Bluetooth en 2027",
+  "chapo": "Google teste une option capable d'augmenter le débit audio des périphériques Bluetooth anciens ou d'entrée de gamme.",
+  "resume": "Découverte dans la première version bêta d'Android 18, la fonction SBC Dual Channel permet d'encoder indépendamment chaque canal audio. Cette méthode fait grimper le débit jusqu'à 551 kbit/s sans changer de matériel. Elle profitera principalement aux anciens accessoires qui reposent encore sur le codec standard SBC.",
+  "corps": [
+   "L'examen des entrailles de la première version bêta d'Android 18 révèle une surprise pour les amateurs d'équipements audio modestes. Les développeurs ont repéré l'intégration du mode « SBC Dual Channel », un protocole réclamé de longue date par les utilisateurs du système d'exploitation mobile de Google. Cette fonctionnalité logicielle vise à rehausser la fidélité sonore des écouteurs sans fil et enceintes vieillissants ou d'entrée de gamme, sans exiger l'achat d'un nouvel appareil.",
+   "Le codec SBC, standard universel et obligatoire sur tous les appareils Bluetooth, assure la liaison par défaut quand des formats plus évolués ne sont pas compatibles. Cependant, sa transmission classique limite le débit binaire entre 200 et 328 kbit/s, ce qui engendre une compression marquée et une latence notable. D'autres normes comme l'AAC dépendent de licences commerciales et varient fortement selon les fabricants, tandis que le LDAC ou l'aptX demeurent l'apanage de modèles plus coûteux.",
+   "Pour contourner ces faiblesses, le mode à double canal encode chaque flux audio ou écouteur de manière autonome. Ce procédé technique permet de hisser la bande passante à un niveau compris entre 452 et 551 kbit/s. L'amélioration du débit optimise la précision du signal transmis par les fréquences sans fil, même si le temps de latence reste inchangé.",
+   "Cette technologie apporte un soulagement particulier aux écouteurs utilisant une architecture « principal/secondaire ». Sur ces configurations répandues sur les accessoires d'il y a plusieurs années, le smartphone envoie le flux à une oreillette maîtresse, qui doit ensuite le réémettre vers la seconde. Ce schéma entraîne une décharge asymétrique de la batterie et des coupures fréquentes causées par l'obstacle physique de la tête. L'émission simultanée en deux flux indépendants élimine ces contraintes techniques.",
+   "Selon le calendrier évoqué, la version finale et stable d'Android 18 pourrait arriver vers le deuxième trimestre 2027. Comme toute fonctionnalité issue de versions préliminaires réservées aux développeurs, son maintien définitif n'est pas encore garanti, mais son intégration marquerait un progrès tangible pour prolonger la durée de vie des équipements électroniques du quotidien."
+  ],
+  "lexique": [
+   {
+    "terme": "Codec audio",
+    "definition": "Algorithme informatique servant à compresser puis à décompresser des signaux audio numériques afin de faciliter leur transmission sans fil."
+   },
+   {
+    "terme": "SBC (Subband Codec)",
+    "definition": "Format de compression audio de base et obligatoire pour tous les appareils prenant en charge le profil Bluetooth A2DP."
+   },
+   {
+    "terme": "Débit binaire",
+    "definition": "Volume de données numériques transféré par unité de temps, généralement exprimé en kilobits par seconde (kbit/s), déterminant la fidélité sonore."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le mode SBC Dual Channel encode les canaux audio gauche et droit de façon individuelle plutôt que conjointe. En générant deux flux distincts vers chaque oreillette, le système augmente le débit de transmission Bluetooth entre 452 et 551 kbit/s au lieu des 200 à 328 kbit/s habituels du codec SBC de base.",
+   "innovation": "L'optimisation logicielle d'un codec universel très ancien afin de doubler presque son débit binaire effectif sur du matériel existant, tout en supprimant l'architecture de relais asymétrique maître-esclave.",
+   "applications": "Écoute musicale et streaming audio de meilleure qualité sur des enceintes nomades anciennes et des écouteurs sans fil Bluetooth d'entrée de gamme.",
+   "limites": "La latence audio n'est pas réduite, et l'option n'apporte aucun bénéfice aux casques récents haut de gamme exploitant déjà des puces modernes et des codecs avancés."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Subband codec",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.422,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.8-flash",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 73,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-18T11:42:31.875Z",
+  "dateOriginale": "2026-12-18T11:38:50.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/votre-telephone-android-et-vos-anciens-ecouteurs-pourraient-beneficier-dune-importante-amelioration-de-la-qualite-audio-bluetooth-en-2027-510536.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Votre téléphone Android et vos anciens écouteurs pourraient bénéficier d'une importante amélioration de la qualité audio Bluetooth en 2027",
+    "date": "2026-12-18T11:38:50.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNVlZSNC02Z2d4bXVJYXJ0MHZvVm1xRVNLNnBoTDVXTm9KWjI5T1piUHlyblpUMTU0VzZZSWltTGUwbVF5bkwzTnpJZGNRX242aFdSS0VJa3F4UldUNlJYRVlHektqbERYZm5jdUVLMkViT2J6X3pTM29aMmtlY3o4MGVVbGFqU255VmNjT1dxMEVwd2VaR3hkUHg4NDlOMHpCNE5LNE9jZUx0S1hRVDV4NHlGS25hMGpNRlAzUzBtOVQ1N0ZzUXg1ZUUwT2JQYkVYUlY1T0UtUDhSTk5YVWFOX0VDWFpINEE0UXJNUDBoN00zWjBIcVlLRU11M3ltcXFGY1ZRdEpPaWpPMGYy?oc=5",
+    "titre": "Votre téléphone Android et vos anciens écouteurs pourraient bénéf ...",
+    "date": "2026-12-18T11:38:50.000Z",
+    "langue": "fr",
+    "extrait": "Votre téléphone Android et vos anciens écouteurs pourraient bénéf .... Votre téléphone Android et vos anciens écouteurs pourraient bénéf ... ZDNET",
+    "verification": true
+   },
+   {
+    "nom": "Samsung Magazine",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1xRHZ0Y18tVEFHb3NlYUN4UmdxZDhPR1haUzlOMFJ2ejdQMkJiZDBNOE14NmZwQmp6QWlEei11YjE1YW5SWEZlRHE5NUU2OHVqX05mYURhajM4ampuUV84b3p4ZTNZdnc?oc=5",
+    "titre": "Vos anciens écouteurs Bluetooth pourraient offrir un son bien meilleur ! Android 18 prépare une amélioration prometteuse",
+    "date": "2026-12-16T05:01:42.000Z",
+    "langue": "fr",
+    "extrait": "Vos anciens écouteurs Bluetooth pourraient offrir un son bien meilleur ! Android 18 prépare une amélioration prometteuse. Vos anciens écouteurs Bluetooth pourraient offrir un son bien meilleur ! Android 18 prépare une amélioration prometteuse Samsung Magazine",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "ee6560e64e",
+  "titre": "Des preuves mathématiques de l'IA Claude jugées illisibles",
+  "titreOriginal": "14,5 millions de lignes illisibles : les preuves de Claude divisent les mathématiciens, certains réclament un boycott",
+  "chapo": "La publication par un chercheur d'Anthropic de millions de lignes de code générées par l'intelligence artificielle Claude suscite la polémique chez les mathématiciens.",
+  "resume": "Un chercheur d'Anthropic a publié des millions de lignes de code pour démontrer des théorèmes mathématiques à l'aide de l'IA Claude. Jugé incompréhensible par une partie de la communauté, ce code a entraîné un appel au boycott, tandis qu'un mathématicien du MIT a réussi à le structurer et à y découvrir de nouveaux résultats.",
+  "corps": [
+   "Levent Alpöge, chercheur chez Anthropic, a publié 14,5 millions de lignes de code générées avec l'intelligence artificielle Claude pour appuyer des démonstrations mathématiques. Ses travaux incluent l'obtention de 41 nouveaux résultats, parmi lesquels les conjectures abc et de Vojta. Toutefois, la forme sous laquelle ces données ont été diffusées a immédiatement provoqué une vive controverse au sein de la communauté scientifique.",
+   "Dans un premier temps, les fichiers mis en ligne le 12 décembre présentaient des codes entièrement renommés de manière automatique, avec des identifiants obscurs tels que « w911996 » ou « P.M00010 ». Bien que le logiciel de vérification formelle Lean ait validé le fonctionnement de ces démonstrations sans détecter d'erreur, l'opacité du code a hérissé de nombreux chercheurs, incapables de suivre le raisonnement logique employé par l'IA.",
+   "Face à cette situation, une lettre ouverte publiée le 16 décembre par le professeur Álvaro Lozano-Robledo a appelé au boycott du chercheur, qualifiant sa démarche d'« antiscientifique ». Les signataires reprochent à Anthropic et à son salarié de présenter des résultats invérifiables par l'esprit humain. Néanmoins, cet appel ne fait pas l'unanimité, certains mathématiciens estimant qu'une condamnation nominative va trop loin.",
+   "La situation a évolué rapidement grâce à l'intervention d'Andrew Sutherland, mathématicien au MIT. En utilisant l'outil de programmation Claude Code, il a entrepris de réorganiser les archives pour proposer une édition plus lisible. Ce travail de nettoyage a permis de mettre au jour 62 théorèmes supplémentaires qui ne figuraient pas dans l'annonce initiale du chercheur.",
+   "Si cet épisode démontre la capacité des modèles d'intelligence artificielle à produire des résultats mathématiques valides aux yeux des logiciels de vérification, il pose la question fondamentale de la compréhension humaine. Valider un code informatique ne suffit pas à expliquer les idées mathématiques qui le sous-tendent, laissant ouverte le débat sur l'utilité d'une démonstration que personne ne peut décrypter."
+  ],
+  "lexique": [
+   {
+    "terme": "Lean",
+    "definition": "Un langage de programmation et un assistant de preuve qui permet de vérifier formellement la validité de démonstrations mathématiques par ordinateur."
+   },
+   {
+    "terme": "Conjecture",
+    "definition": "Une proposition mathématique que l'on suppose vraie mais qui n'a pas encore été formellement démontrée comme un théorème."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2488117/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645076-millions-de-lignes-illisibles-les-preuves-de-claude-divisent-les-mathematiciens-certains-reclament-un-boycott.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système repose sur l'utilisation du modèle d'intelligence artificielle Claude, associé au langage de programmation Lean qui permet à un ordinateur de contrôler des démonstrations mathématiques étape par étape.",
+   "innovation": "L'utilisation d'une intelligence artificielle pour générer des millions de lignes de code validant des théories mathématiques complexes et de nouveaux théorèmes inédits.",
+   "applications": "Résolution de problèmes mathématiques complexes, automatisation de démonstrations et exploration de conjectures par la machine.",
+   "limites": "L'illisibilité extrême du code généré pour les humains, rendant l'analyse et la compréhension des raisonnements mathématiques extrêmement difficiles."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T11:42:31.875Z",
+  "dateOriginale": "2026-12-18T11:34:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645076-millions-de-lignes-illisibles-les-preuves-de-claude-divisent-les-mathematiciens-certains-reclament-un-boycott.html",
+    "titre": "14,5 millions de lignes illisibles : les preuves de Claude divisent les mathématiciens, certains réclament un boycott",
+    "date": "2026-12-18T11:34:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPS3RxUWhqLUVzMlY2OHRYSVRoazBBaUhydDh5TlB2TEE1Q1RUYWlLem9zVGswMmxSWllDcDVCaE9TN1l4WUJQeElEajZ1aXU3bjAtZTRSYk1wa0djanFPN1VYSHRMdVUxZVlQdW9kbmo1MDduU01SNVhnSFNwYV90eEo5R0ttTEYwUmZNOEEyMVdVUkxvd3NHTi1mbG9fMDZXVWNkRzZ4aWJtaW02S1lOdU1fVHhNLWpqQ0hxSUpRakxEU3cwNTZ4aC1sbmh5ZjNzUFVreHdDMmQxUUtmMzROYWZRQ29jQjNvcHc?oc=5",
+    "titre": "14,5 millions de lignes illisibles : les preuves de Claude divisent les mathématiciens, certains réclament un boycott",
+    "date": "2026-12-16T08:00:00.000Z",
+    "langue": "fr",
+    "extrait": "14,5 millions de lignes illisibles : les preuves de Claude divisent les mathématiciens, certains réclament un boycott. 14,5 millions de lignes illisibles : les preuves de Claude divisent les mathématiciens, certains réclament un boycott Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.htRHj0elauR5mb2SQsMmXw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/145-millions-de-lignes-illisibles-les-preuves-de-claude-divisent-les-math%C3%A9maticiens-certains-r%C3%A9clament-un-boycott/ar-AA2jQPV1",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/3b97221a2488117/3344x1882/smart/collage-en-papiers-rouge-et-saumon.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645076-millions-de-lignes-illisibles-les-preuves-de-claude-divisent-les-mathematiciens-certains-reclament-un-boycott.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486692/raw.webp?fit=smartCrop&width=720&height=300&hash=314e0b4bcfe4d672ae2b81f00d252981b0087f8a",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645076-millions-de-lignes-illisibles-les-preuves-de-claude-divisent-les-mathematiciens-certains-reclament-un-boycott.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "3289166ecb",
+  "titre": "Mistral dévoile Mistral 5 Nano et Flash avec Nvidia",
+  "titreOriginal": "Qui fabrique vraiment Mistral 5 ? Le vrai poids de Nvidia dans l’IA française",
+  "chapo": "La jeune pousse française Mistral AI a publié deux nouveaux modèles d'intelligence artificielle, Mistral 5 Nano et Mistral 5 Flash, développés en collaboration avec Nvidia.",
+  "resume": "Mistral AI a lancé ses modèles Mistral 5 Nano et Flash en préversion sur plusieurs plateformes. Ces intelligences artificielles ont été conçues dans le cadre d'un partenariat avec Nvidia.",
+  "corps": [
+   "Mistral a mis en ligne les modèles Mistral 5 Nano et Mistral 5 Flash, disponibles notamment sur Hugging Face et via son API. Le modèle Nano possède 95 milliards de paramètres pour 7 milliards actifs, tandis que le Flash en affiche 422 milliards au total pour 24 milliards actifs.",
+   "Les deux entreprises ont précisé leur implication respective dans ce projet baptisé NemoChonk. Selon Mistral, les modèles ont été préentraînés conjointement avec Nvidia dans le cadre de la coalition Nemotron, bien que les détails exacts sur la contribution de chaque partenaire fassent l'objet de communications nuancées."
+  ],
+  "lexique": [],
+  "videos": [
+   "y51nKVgTsm8"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les modèles reposent sur une architecture de type transformeur avec des paramètres actifs réduits par rapport à leur taille totale, et ont bénéficié d'un préentraînement conjoint entre les équipes de Mistral et de Nvidia.",
+   "applications": "Utilisation de grands modèles de langage via une API pour le traitement automatique du texte et des requêtes d'intelligence artificielle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Mistral AI",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T11:42:31.875Z",
+  "dateOriginale": "2026-12-18T11:40:17.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise",
+    "titre": "Qui fabrique vraiment Mistral 5 ? Le vrai poids de Nvidia dans l’IA française",
+    "date": "2026-12-18T11:40:17.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "videoFr": true
+ },
+ {
   "id": "f8f3c45b47",
   "titre": "Boeing Starliner : un vol d'essai crucial prévu en janvier 2027",
   "titreOriginal": "Boeing Starliner : après le fiasco des astronautes coincés dans l’ISS, la Nasa va réessayer de faire voler la capsule spatiale sans équipage",
@@ -83439,201 +83676,6 @@
     "ia": false
    }
   ],
-  "themeOK": true
- },
- {
-  "id": "0f4c47e92a",
-  "titre": "L'Europe lance son portefeuille d'identité numérique",
-  "titreOriginal": "L’Europe impose son portefeuille d’identité numérique à partir du 24 décembre : voici ce qui change",
-  "chapo": null,
-  "resume": "Le règlement européen eIDAS 2 impose aux États membres de déployer un portefeuille d'identité numérique d'ici fin 2026. Ce dispositif vise à unifier la gestion des documents officiels et des signatures électroniques à travers l'Union européenne.",
-  "corps": [
-   "Le projet EUDI Wallet, encadré par le règlement européen eIDAS 2, franchit une étape décisive avec l'échéance du 24 décembre 2026. Ce portefeuille numérique sécurisé a pour vocation de centraliser les documents officiels des citoyens, tels que les permis de conduire, les diplômes ou les justificatifs de domicile, tout en facilitant les démarches administratives et la signature électronique à l'échelle européenne. Bien que la mise en œuvre soit complexe, ce standard technologique européen ambitionne de renforcer la sécurité des identités numériques en ligne."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://img-19.commentcamarche.net/sGDaeodGjFufl0Xw_STeYDV0_wQ=/1500x/smart/4e7594a2270842ccbbf8a32519112980/ccmcms-commentcamarche/39510215.jpg",
-   "credit": "Photo : Comment Ça Marche",
-   "lien": "https://www.commentcamarche.net/securite/39521-portefeuille-d-identite-numerique-europeen/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "eIDAS",
-  "lieu": {
-   "nom": "Bruxelles, Belgique",
-   "lat": 50.85,
-   "lon": 4.352
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 26,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-11T12:00:21.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/11/leurope-impose-son-portefeuille-didentite-numerique-a-partir-du-24-decembre-voici-ce-qui-change/",
-    "titre": "L’Europe impose son portefeuille d’identité numérique à partir du 24 décembre : voici ce qui change",
-    "date": "2026-12-11T12:00:21.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "5a3918b22d",
-  "titre": "Fuite massive de données biométriques via un moteur de recherche facial",
-  "titreOriginal": "Un moteur de reconnaissance faciale a exposé 115 millions d'empreintes biométriques issues de photos publiées sur Internet",
-  "chapo": null,
-  "resume": "Une base de données contenant 115 millions d'empreintes biométriques faciales a été exposée en ligne sans protection. Ces données, collectées par un moteur de recherche inversée, proviennent du moissonnage de photos sur les réseaux sociaux et divers sites web.",
-  "corps": [
-   "La cybersécurité est à nouveau mise en cause après la découverte, par des chercheurs de Cybernews, d'une base de données de 293 Go laissée en libre accès. Ce serveur appartenait à un moteur de recherche inversée capable d'identifier des individus à partir de leurs photographies. En extrayant les caractéristiques biométriques des visages moissonnés sur Internet, le service permettait de lier des profils en ligne, soulevant des questions critiques sur la protection de la vie privée et la gestion des données biométriques par les outils d'analyse faciale."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486584/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644041-un-moteur-de-reconnaissance-faciale-a-expose-115-millions-d-empreintes-biometriques-issues-de-photos-publiees-sur-internet.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Reconnaissance faciale",
-  "lieu": {
-   "nom": "Vilnius, Lituanie",
-   "lat": 54.687,
-   "lon": 25.28
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 26,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-11T14:01:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644041-un-moteur-de-reconnaissance-faciale-a-expose-115-millions-d-empreintes-biometriques-issues-de-photos-publiees-sur-internet.html",
-    "titre": "Un moteur de reconnaissance faciale a exposé 115 millions d'empreintes biométriques issues de photos publiées sur Internet",
-    "date": "2026-12-11T14:01:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.rLm3-FIhNFQviylt3U_Hxg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Clubic via MSN",
-    "lien": "https://www.msn.com/fr-fr/actualite/other/un-moteur-de-reconnaissance-faciale-a-expos%C3%A9-115-millions-dempreintes-biom%C3%A9triques-issues-de-photos-publi%C3%A9es-sur-internet/ar-AA2jlZ2r",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/10df21ff2486584/2344x1318/smart/reconnaissance-faciale.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644041-un-moteur-de-reconnaissance-faciale-a-expose-115-millions-d-empreintes-biometriques-issues-de-photos-publiees-sur-internet.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2457637/raw.webp?fit=smartCrop&width=720&height=300&hash=9083121a144b09537a0563ee110f74acf4a9d04f",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644041-un-moteur-de-reconnaissance-faciale-a-expose-115-millions-d-empreintes-biometriques-issues-de-photos-publiees-sur-internet.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "2a6cde9c7a",
-  "titre": "GitHub : des données clients exposées suite au piratage de mai",
-  "titreOriginal": "GitHub a prévenu les entreprises touchées par le piratage de mai",
-  "chapo": null,
-  "resume": "La plateforme GitHub a confirmé que des informations transmises par ses clients entreprises ont été compromises lors de l'intrusion survenue en mai dernier. Le nombre total de dépôts internes copiés par les attaquants a été réévalué à 4 300.",
-  "corps": [
-   "Initialement, GitHub affirmait qu'aucune donnée client n'avait été touchée lors de l'incident de sécurité détecté en mai. Après un examen approfondi de sept mois, la filiale de Microsoft a finalement identifié des données fournies par des entreprises clientes, qui étaient stockées au sein même des dépôts de la plateforme.",
-   "Bien que ces informations n'aient pas été extraites directement des comptes des clients, cette découverte contredit les premières assurances de l'entreprise. GitHub a procédé à la notification des organisations concernées par cette fuite de données."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486572/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644035-github-previent-clients-entreprises-piratage-mai-4300-depots.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "GitHub",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 26,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-11T14:12:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644035-github-previent-clients-entreprises-piratage-mai-4300-depots.html",
-    "titre": "GitHub a prévenu les entreprises touchées par le piratage de mai",
-    "date": "2026-12-11T14:12:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.Vr4sjhe1S4Ag9MqCR-haQA&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Clubic via MSN",
-    "lien": "https://www.msn.com/fr-fr/technologie/logiciel/github-a-pr%C3%A9venu-les-entreprises-touch%C3%A9es-par-le-piratage-de-mai/ar-AA2jlZaE",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/d8664f612486572/1600x900/smart/github.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644035-github-previent-clients-entreprises-piratage-mai-4300-depots.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2484655/raw.webp?fit=smartCrop&width=720&height=300&hash=f5dc08fc8b8d4f267e069c6db71b4ac81c669fd1",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644035-github-previent-clients-entreprises-piratage-mai-4300-depots.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
   "themeOK": true
  }
 ]
