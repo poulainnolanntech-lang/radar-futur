@@ -1,5 +1,218 @@
 [
  {
+  "id": "978daf6d34",
+  "titre": "Cloudflare sort de son réseau avec sa plateforme d'agents IA souveraine",
+  "titreOriginal": "Cloudflare va installer sa plateforme chez des clients « souverains »",
+  "chapo": "Cloudflare lance Everywhere, permettant d'exécuter ses Workers et agents IA dans les datacenters privés des clients, une première pour l'entreprise.",
+  "resume": "Cloudflare annonce Cloudflare Everywhere, une solution qui déplace ses briques logicielles, notamment les Workers, dans les infrastructures privées des entreprises. Cette initiative vise à répondre aux besoins de souveraineté des données et à la pénurie de processeurs pour les agents IA.",
+  "corps": [
+   "Le 17 décembre 2026, Cloudflare a dévoilé Cloudflare Everywhere, une offre qui marque un tournant stratégique pour l'entreprise : pour la première fois, ses briques de plateforme sortent de son propre réseau mondial. Cette solution permet aux clients d'exécuter des composants essentiels, comme Workers, directement dans leur cloud privé ou leur datacenter sur site. L'objectif est de s'adresser aux organisations, notamment les entités souveraines, qui doivent impérativement garder le contrôle total de leurs données sans renoncer aux outils de Cloudflare.",
+   "L'innovation technique repose sur l'utilisation des isolats (isolation) plutôt que sur des machines virtuelles ou des conteneurs classiques. Jusqu'ici, Workers ne fonctionnait que sur le réseau de Cloudflare. Avec Everywhere, les clients peuvent faire tourner des agents IA sur leurs propres serveurs. Cloudflare justifie ce choix par une contrainte matérielle majeure : selon l'entreprise, la production actuelle de processeurs est insuffisante pour attribuer une machine virtuelle ou un conteneur à chaque agent IA autonome, dont le nombre pourrait atteindre des milliards. Les isolats permettent de partager un même moteur sous-jacent, optimisant ainsi l'utilisation des ressources."
+  ],
+  "lexique": [
+   {
+    "terme": "Isolats",
+    "definition": "Environnements d'exécution qui séparent logiquement les programmes les uns des autres tout en partageant les mêmes ressources matérielles et le même moteur, contrairement aux machines virtuelles qui sont isolées physiquement ou virtuellement de manière plus lourde."
+   },
+   {
+    "terme": "Souveraineté numérique",
+    "definition": "Capacité d'une organisation ou d'un État à contrôler ses données et les infrastructures qui les hébergent, souvent pour des raisons de sécurité ou de conformité légale."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.0B-nc4ar2NS6dXYpcBnEhw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ITdaily",
+   "lien": "https://itdaily.fr/nouvelles/centre-de-donnees/cloudflare-everywhere-plateforme-datacenters-clients/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La plateforme utilise des isolats, des environnements logiciels qui isolent les programmes tout en partageant un moteur d'exécution commun, évitant ainsi la surcharge liée à l'attribution de machines virtuelles individuelles à chaque agent IA.",
+   "applications": "Exécution d'agents IA autonomes dans des environnements à haute sécurité, gestion de données sensibles pour les gouvernements et grandes entreprises, optimisation de l'infrastructure face à la pénurie de CPU."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cloudflare",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T12:10:36.875Z",
+  "dateOriginale": "2026-12-18T12:00:49.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cloud-1370/cloudflare-everywhere-etend-workers-aux-datacenters-des-231251",
+    "titre": "Cloudflare va installer sa plateforme chez des clients « souverains »",
+    "date": "2026-12-18T12:00:49.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "288fec3b83",
+  "titre": "Cybersécurité : l'Anssi durcit ses recommandations face aux IA",
+  "titreOriginal": "Face aux progrès de l'IA, l'Anssi recommande de renforcer la cryptographie RSA et ECC",
+  "chapo": "L'agence française de sécurité informatique préconise d'augmenter la taille des clés de chiffrement classiques pour contrer les nouvelles capacités d'analyse des intelligences artificielles.",
+  "resume": "Face aux progrès de l'IA dans l'analyse cryptographique, l'Anssi recommande de renforcer les standards RSA et ECC. Cette mesure transitoire vise à protéger les données avant la généralisation de la cryptographie post-quantique.",
+  "corps": [
+   "L'Agence nationale de la sécurité des systèmes d'information (Anssi) a publié un avis le 18 décembre 2026 imposant un renforcement immédiat des mécanismes cryptographiques. En cause : des modèles d'intelligence artificielle, développés notamment par Anthropic et OpenAI, qui auraient mis en lumière des faiblesses inédites dans les fondements mathématiques des courbes elliptiques (ECC). Bien qu'aucune menace opérationnelle immédiate ne soit confirmée, l'agence préfère anticiper en augmentant les paramètres de sécurité.",
+   "Concrètement, l'Anssi préconise désormais l'utilisation de clés RSA d'au moins 3 072 bits et de courbes elliptiques d'au moins 384 bits. Cette directive constitue une étape intermédiaire : elle ne protège pas contre les futurs ordinateurs quantiques, mais offre un sursis de sécurité. L'agence maintient par ailleurs sa stratégie d'hybridation, combinant méthodes classiques et post-quantiques pour les échanges de clés, tout en soulignant que la migration des signatures électroniques reste un défi technique plus complexe à court terme."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptographie sur les courbes elliptiques (ECC)",
+    "definition": "Une méthode de chiffrement basée sur les propriétés algébriques des courbes elliptiques, permettant d'obtenir un niveau de sécurité élevé avec des clés plus courtes que le RSA."
+   },
+   {
+    "terme": "Cryptographie post-quantique",
+    "definition": "Nouvelle génération d'algorithmes de chiffrement conçus pour résister à la puissance de calcul théorique des futurs ordinateurs quantiques."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/cisco_faille_critique_pare_feux_asa_ftd_jpg_7ddad863ad.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le renforcement consiste à augmenter la longueur des clés mathématiques utilisées pour chiffrer les données. Des clés plus longues exigent une puissance de calcul exponentiellement plus importante pour être déchiffrées par force brute ou par analyse algorithmique, rendant les méthodes d'attaque actuelles moins efficaces.",
+   "applications": "Sécurisation des communications réseau (protocoles TLS 1.3, SSH), protection des certificats électroniques et renforcement de l'intégrité des données sensibles au sein des infrastructures critiques et des entreprises."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cryptographie sur les courbes elliptiques",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T12:10:36.875Z",
+  "dateOriginale": "2026-12-18T12:03:45.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+    "titre": "Face aux progrès de l'IA, l'Anssi recommande de renforcer la cryptographie RSA et ECC",
+    "date": "2026-12-18T12:03:45.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/sergeitokmakov_gavel_7233485_1920_fb61647c6f.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/anssi_cisco_alerte_pare_feu_asa_ftd_ce6d1b62a5.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/i_tracing_agentic_voc_ia_agentique_vulnerabilites_31aa10ae0c.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "830cd126ac",
+  "titre": "Volvo EX60 : des retards de production confirmés",
+  "titreOriginal": "Volvo dément une refonte de son SUV électrique EX60, mais la batterie paralyse toujours sa fabrication",
+  "chapo": "Le constructeur automobile Volvo fait face à des difficultés pour accélérer la cadence de fabrication de son SUV électrique EX60, en raison de défis liés à l'automatisation des batteries.",
+  "resume": "Volvo rencontre des problèmes de production pour son SUV électrique EX60 en raison d'un processus d'automatisation des batteries plus lent que prévu. Bien que la marque démente toute refonte de la conception du véhicule, la pleine cadence ne sera pas atteinte avant 2027.",
+  "corps": [
+   "Le constructeur suédois Volvo est confronté à des ralentissements importants dans la production de l'EX60, son nouveau SUV électrique assemblé dans l'usine de Torslanda à Göteborg. Alors que le média économique EFN a évoqué la nécessité d'une refonte en profondeur de la conception du véhicule, Volvo a opposé un démenti formel, affirmant que le design de la voiture reste inchangé.",
+   "Les difficultés proviennent principalement de l'automatisation de l'assemblage des batteries structurelles, une technologie novatrice pour la marque inspirée des méthodes de Tesla. L'intégration de la technologie \"cell-to-body\", où les cellules de batterie forment le plancher de l'automobile, demande des ajustements complexes qui retardent la montée en puissance de la chaîne de montage."
+  ],
+  "lexique": [
+   {
+    "terme": "Cell-to-body",
+    "definition": "Technologie de fabrication où les cellules de la batterie sont intégrées directement dans la structure principale du véhicule, servant notamment de plancher."
+   },
+   {
+    "terme": "Megacasting",
+    "definition": "Procédé de fabrication qui consiste à mouler de grandes sections de la carrosserie d'une seule pièce d'aluminium."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'EX60 utilise des techniques de fabrication avancées telles que le megacasting pour mouler de grandes parties de la carrosserie en aluminium et le cell-to-body, qui intègre directement les cellules de batterie dans la structure porteuse du véhicule.",
+   "applications": "Ce SUV électrique est destiné à répondre à la demande du marché automobile européen avec plus de 50 000 commandes enregistrées."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Volvo EX60",
+  "lieu": {
+   "nom": "Göteborg, Suède",
+   "lat": 57.709,
+   "lon": 11.975
+  },
+  "produitsCites": [
+   {
+    "nom": "Volvo EX60"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T12:10:36.875Z",
+  "dateOriginale": "2026-12-18T12:10:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/vroom/2404125-volvo-dement-une-refonte-de-son-suv-electrique-ex60-mais-la-batterie-paralyse-toujours-sa-fabrication.html",
+    "titre": "Volvo dément une refonte de son SUV électrique EX60, mais la batterie paralyse toujours sa fabrication",
+    "date": "2026-12-18T12:10:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "b8e587132e",
   "titre": "Google Pixel 11a : une fuite dévoile la fiche technique",
   "titreOriginal": "La fiche technique du Pixel 11a a fuité sur une tablette de démo en Australie",
@@ -303,7 +516,7 @@
   ],
   "sourcesRedigees": 2,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "41bf54afa3",
@@ -6500,29 +6713,30 @@
  },
  {
   "id": "9a3c1ef68a",
-  "titre": "Claude d'Anthropic passe à la dictée et à la traduction vocale en 60 langues",
+  "titre": "Anthropic dote son IA Claude de nouvelles fonctions vocales",
   "titreOriginal": "Claude se met à l'oral : dictée, traduction en 50 langues et tâches lancées à la voix",
-  "chapo": "Anthropic enrichit son IA Claude d’une fonction Quick write qui permet de rédiger, corriger et traduire à la voix, disponible en bêta sur Mac, Windows, Linux et mobile.",
-  "resume": "Claude intègre la dictée et la traduction instantanée en 60 langues grâce à Quick write, une interface vocale qui écrit directement dans les champs texte. La fonction, en phase bêta, s’appuie sur des raccourcis clavier et ne conserve que le texte, pas l’audio.",
+  "chapo": "L'intelligence artificielle d'Anthropic intègre désormais une fonction de dictée globale et une traduction en direct pour faciliter la saisie de texte.",
+  "resume": "Anthropic a lancé « Quick write », une fonctionnalité en version bêta permettant de dicter et de modifier du texte à la voix dans n'importe quelle application sur ordinateur. L'entreprise étend également les capacités multilingues de Claude avec le support de 50 langues pour la traduction en direct sur mobile.",
   "corps": [
-   "Avec Quick write, l’utilisateur place le curseur dans n’importe quel champ de saisie (courriel, messagerie, document) et maintient un raccourci clavier : il dicte son texte et Claude le transcrit en temps réel, corrige les reformulations et ajuste les phrases au fur et à mesure. Une seconde combinaison permet de demander à Claude de rédiger un brouillon ou de reformuler un paragraphe déjà écrit, toujours à l’oral.",
-   "Sur mobile, Claude propose une traduction simultanée entre 50 langues : deux interlocuteurs parlant des langues différentes peuvent partager un même téléphone et entendre la traduction à voix haute. La fonction est en bêta, disponible pour les abonnements Free, Pro, Max et Ultra, mais exclut les champs de mot de passe et les terminaux. L’audio n’est pas stocké, les dictées sont conservées sous forme de texte uniquement pour la sécurité."
+   "L'entreprise Anthropic fait évoluer son intelligence artificielle Claude en misant sur l'interaction vocale. La nouvelle fonction « Quick write », disponible sur les applications de bureau pour Mac, Windows et Linux, permet aux utilisateurs de dicter directement du texte dans des courriels ou des logiciels de messagerie sans passer par un copier-coller. En maintenant un raccourci clavier tout en parlant, le texte s'inscrit là où se trouve le curseur, avec une prise en compte automatique des corrections formulées à l'oral.",
+   "En parallèle de cette dictée intelligente, Anthropic a élargi les compétences linguistiques de son assistant. La dictée vocale prend désormais en charge 60 langues, tandis que le mode de conversation et la traduction en direct sur smartphones passent à 50 langues. Sur les applications mobiles pour iOS et Android, cette traduction en direct permet à deux interlocuteurs de se comprendre en utilisant un seul téléphone."
   ],
   "lexique": [
    {
-    "terme": "speech‑to‑text",
-    "definition": "Technologie qui convertit la parole en texte écrit en temps réel."
-   },
-   {
-    "terme": "prompt",
-    "definition": "Instruction ou requête donnée à une IA pour générer une réponse."
+    "terme": "Bêta",
+    "definition": "Version d'un logiciel ou d'un service mise à disposition pour des tests avant sa sortie officielle définitive."
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://images.indianexpress.com/2023/07/AI-Safety-Body.jpg",
+   "credit": "Photo : indianexpress.com",
+   "lien": "https://indianexpress.com/article/technology/artificial-intelligence/google-microsoft-anthropic-openai-ai-saftey-body-8864900/",
+   "ia": false
+  },
   "details": {
-   "fonctionnement": "L’utilisateur active Quick write via un raccourci clavier, Claude écoute tant que le raccourci est maintenu, convertit la parole en texte grâce à un modèle de speech‑to‑text, puis insère le texte à l’endroit du curseur. En cas de correction vocale, le modèle ré‑analyse la phrase et la met à jour.",
-   "applications": "Rédaction d’emails, réponses rapides en support client, prise de notes en réunion, traduction instantanée lors d’échanges multilingues, amélioration de l’accessibilité pour les personnes à mobilité réduite."
+   "fonctionnement": "Un raccourci clavier maintenu active le microphone pour dicter ou demander un brouillon de réponse, le texte s'affichant directement dans l'application active.",
+   "applications": "Rédaction de courriels, saisie de messages professionnels et traduction instantanée sur mobile."
   },
   "format": "moyen",
   "sujetWikipedia": "Claude (assistant)",
@@ -6531,8 +6745,8 @@
    "lat": 37.775,
    "lon": -122.419
   },
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "prototype",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
   "redaction": "ia",
   "langueOrigine": "fr",
   "rubrique": "ia",
@@ -6540,10 +6754,10 @@
   "score": 50,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-18T07:14:29.455Z",
   "dateOriginale": "2026-12-18T07:01:39.000Z",
-  "majLe": null,
+  "majLe": "2026-12-18T12:10:36.875Z",
   "sources": [
    {
     "nom": "ZDNet France",
@@ -6551,11 +6765,26 @@
     "titre": "Claude se met à l'oral : dictée, traduction en 50 langues et tâches lancées à la voix",
     "date": "2026-12-18T07:01:39.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/claude-se-met-a-loral-dictee-traduction-en-50-langues-et-taches-lancees-a-la-voix.html",
+    "titre": "Claude se met à l’oral : dictée, traduction en 50 langues et tâches lancées à la voix",
+    "date": "2026-12-18T12:00:17.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
-  "photosOK": 2
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://s.laoyaoba.com/bianjifagao2024/ac5474814a853e13a18c5cd188b9aa81/832ebf6f39839ef65e7892caf6348f50.png?insert-from=article",
+    "credit": "Photo : ijiwei.com",
+    "lien": "https://www.ijiwei.com/n/990383",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "4041db566c",
@@ -83596,197 +83825,6 @@
     "ia": false
    }
   ],
-  "themeOK": true
- },
- {
-  "id": "0b94330a67",
-  "titre": "Tap to Pay : transformer le smartphone en terminal de paiement",
-  "titreOriginal": "Tap to Pay : Comment le smartphone gagne du terrain face aux terminaux de paiement",
-  "chapo": null,
-  "resume": "La technologie Tap to Pay, ou SoftPOS, permet aux smartphones de se substituer aux terminaux de paiement classiques grâce à la puce NFC. Cette solution logicielle facilite l'encaissement mobile pour les professionnels sans nécessiter de matériel supplémentaire.",
-  "corps": [
-   "Le système Tap to Pay, également désigné sous le terme SoftPOS (Software Point of Sale), repose sur une architecture logicielle exploitant l'antenne NFC intégrée à la quasi-totalité des smartphones récents. Cette innovation permet aux commerçants et indépendants d'accepter des paiements directement sur leur appareil mobile, sans avoir recours à un boîtier de paiement externe.",
-   "Bien que cette technologie ne remplace pas totalement les terminaux de paiement électroniques traditionnels, elle redéfinit les usages en point de vente en misant sur la mobilité. Elle offre une alternative flexible pour les transactions de proximité, transformant le smartphone en un outil d'encaissement polyvalent."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/native/0/0/7f471972__1200_678__overflow.jpg",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/societe-numerique/tap-to-pay-comment-le-smartphone-gagne-du-terrain-face-aux-terminaux-de-paiement-na269452.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Paiement sans contact",
-  "lieu": {
-   "nom": "France",
-   "lat": 46.228,
-   "lon": 2.214
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "disponible",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 26,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-09T12:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/societe-numerique/tap-to-pay-comment-le-smartphone-gagne-du-terrain-face-aux-terminaux-de-paiement-na269452.html",
-    "titre": "Tap to Pay : Comment le smartphone gagne du terrain face aux terminaux de paiement",
-    "date": "2026-12-09T12:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/0/0/7f471972__1200_1200__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/societe-numerique/tap-to-pay-comment-le-smartphone-gagne-du-terrain-face-aux-terminaux-de-paiement-na269452.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/0/0/7f471972__1200_900__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/societe-numerique/tap-to-pay-comment-le-smartphone-gagne-du-terrain-face-aux-terminaux-de-paiement-na269452.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/0/0/7f471972__548_308__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/societe-numerique/tap-to-pay-comment-le-smartphone-gagne-du-terrain-face-aux-terminaux-de-paiement-na269452.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "0971d0423a",
-  "titre": "Canva lance Cora, son nouvel assistant d'intelligence artificielle",
-  "titreOriginal": "Canva tente de s’imposer face aux géants de l’IA avec son nouvel assistant gratuit",
-  "chapo": null,
-  "resume": "La plateforme de création graphique Canva déploie Cora, une nouvelle intelligence artificielle gratuite visant à renforcer ses capacités de conception. Cet outil se positionne comme une alternative plus accessible face aux modèles concurrents d'IA générative.",
-  "corps": [
-   "Canva introduit Cora, une intelligence artificielle conçue pour assister les utilisateurs dans leurs tâches de création graphique. Après avoir dû suspendre le déploiement de sa précédente solution, l'entreprise propose ici un outil optimisé pour être moins coûteux en ressources tout en conservant une efficacité élevée.",
-   "L'atout majeur de cette solution réside dans son intégration au vaste catalogue de modèles graphiques de la plateforme. Cora permet ainsi de générer des visuels, des infographies et des logos, se plaçant en concurrence directe avec les outils d'IA générative proposés par les géants du secteur."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://static.canva.cn/domain-assets/canva/static/images/fb_cover-1.jpg",
-   "credit": "Photo : canva.cn",
-   "lien": "https://www.canva.cn/en/help/create-designs-using-templates-cn/",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Canva",
-  "lieu": {
-   "nom": "Sydney, Australie",
-   "lat": -33.869,
-   "lon": 151.209
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "disponible",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 26,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-09T16:07:57.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Siècle Digital",
-    "url": "https://siecledigital.fr/2026/12/09/canva-tente-de-simposer-face-aux-geants-de-lia-avec-son-nouvel-assistant-gratuit/",
-    "titre": "Canva tente de s’imposer face aux géants de l’IA avec son nouvel assistant gratuit",
-    "date": "2026-12-09T16:07:57.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://content-management-files.canva.com/c37135f6-6d9a-4920-b659-4f5e12698b8d/og-image-global-1200x630.jpg",
-    "credit": "Photo : klog.kr",
-    "lien": "https://www.klog.kr/info/캔바-canva-홈페이지",
-    "ia": false
-   },
-   {
-    "url": "https://static-cse.canva.com/blob/1683181/ARTICLETHUMBNAIL1920x10801.png",
-    "credit": "Photo : canva.com",
-    "lien": "https://www.canva.com/newsroom/news/introducing-canva-websites/",
-    "ia": false
-   },
-   {
-    "url": "https://static-cse.canva.com/blob/1738194/feature_canva-live_how-to.jpg",
-    "credit": "Photo : canva.com",
-    "lien": "https://www.canva.com/fr_fr/outils/canva-live/",
-    "ia": false
-   }
-  ],
-  "themeOK": true
- },
- {
-  "id": "9d35162f11",
-  "titre": "OpenAI dote ses agents IA d'adresses e-mail dédiées",
-  "titreOriginal": "ChatGPT donne à ses agents IA leur propre adresse e-mail pour accomplir des tâches",
-  "chapo": null,
-  "resume": "OpenAI intègre une nouvelle fonctionnalité à ses agents autonomes, les « Dots », qui peuvent désormais disposer d'une adresse e-mail sous le domaine @dotmail.com. Cette évolution permet aux utilisateurs de déléguer la gestion de leur messagerie en mettant simplement l'IA en copie des échanges.",
-  "corps": [
-   "Les agents autonomes d'OpenAI, baptisés « Dots », franchissent une étape en matière d'automatisation. Grâce à l'attribution d'une adresse e-mail spécifique, ces agents peuvent désormais interagir directement avec les flux de courriers électroniques des utilisateurs.",
-   "Le fonctionnement est simplifié : il suffit d'ajouter l'adresse de l'agent en copie d'un e-mail pour qu'il puisse traiter la demande ou rédiger une réponse. Cette mise à jour vise à automatiser des tâches de gestion de messagerie qui nécessitaient auparavant des configurations complexes."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": null,
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "OpenAI",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "disponible",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 26,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-09T16:19:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Siècle Digital",
-    "url": "https://siecledigital.fr/2026/12/09/chatgpt-donne-a-ses-agents-ia-leur-propre-adresse-e-mail-pour-accomplir-des-taches/",
-    "titre": "ChatGPT donne à ses agents IA leur propre adresse e-mail pour accomplir des tâches",
-    "date": "2026-12-09T16:19:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "photosOK": 2,
   "themeOK": true
  }
 ]
