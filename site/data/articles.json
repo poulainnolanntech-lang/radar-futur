@@ -1,5 +1,94 @@
 [
  {
+  "id": "8ffe6634e3",
+  "titre": "Linux : un démarrage logiciel jusqu'à 11 fois plus rapide",
+  "titreOriginal": "Deux chercheurs modifient le fonctionnement de Linux et parviennent à accélérer jusqu'à 11 fois le lancement de logiciels sans changer de matériel",
+  "chapo": "Deux chercheurs ont optimisé le noyau Linux et le processus de chargement des bibliothèques pour accélérer drastiquement le lancement des programmes.",
+  "resume": "En modifiant le noyau Linux et l'éditeur de liens, des chercheurs ont réussi à réduire drastiquement le temps de chargement des logiciels. Cette méthode parallélise les tâches et évite des calculs inutiles au démarrage.",
+  "corps": [
+   "Le démarrage d'un logiciel sous Linux implique souvent des tâches répétitives et séquentielles, comme l'ajustement des adresses mémoire des bibliothèques partagées, effectuées par un seul cœur processeur. Rui Ueyama et Takahiro Shinagawa ont repensé ce processus en modifiant le noyau Linux 7.2, le chargeur de glibc et l'éditeur de liens « mold ».",
+   "Grâce à cette approche, le système répartit désormais la charge sur plusieurs cœurs et ne corrige les adresses mémoire qu'au moment précis où le logiciel en a besoin. Les résultats sont impressionnants : des logiciels comme Wireshark voient leur temps de lancement passer de 35,8 à 3,2 millisecondes. Cette optimisation, testée sur Fedora 45, permet un gain de performance significatif sans changer de matériel."
+  ],
+  "lexique": [
+   {
+    "terme": "Bibliothèque partagée",
+    "definition": "Ensemble de fonctions et de données utilisées par plusieurs programmes pour éviter de dupliquer du code inutilement."
+   },
+   {
+    "terme": "Éditeur de liens",
+    "definition": "Outil logiciel qui combine différents morceaux de code compilé pour créer un fichier exécutable final."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269782/6c5e7d0c-deux-chercheurs-modifient-le-fonctionnement-de-linux-et-parviennent-a-accelerer-jusqu-a-11-fois-le-lancement-de-logiciels-sans-changer-de-materiel__1200_678__428-424-6034-3367.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/deux-chercheurs-modifient-le-fonctionnement-de-linux-et-parviennent-a-accelerer-jusqu-a-11-fois-le-lancement-de-logiciels-sans-changer-de-materiel-n269782.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système évite le chargement séquentiel et massif des bibliothèques au démarrage. Il utilise la parallélisation des tâches sur plusieurs cœurs et le chargement à la demande des adresses mémoire, ne traitant que les données nécessaires à l'exécution immédiate.",
+   "applications": "Accélération du lancement de logiciels complexes, optimisation des tâches courtes (encodage, conversion de fichiers), réduction de la consommation mémoire au démarrage."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Noyau Linux",
+  "produitsCites": [
+   {
+    "nom": "Ryzen Threadripper 7980X"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 56,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-18T19:08:17.102Z",
+  "dateOriginale": "2026-12-18T19:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/ordinateur-de-bureau/deux-chercheurs-modifient-le-fonctionnement-de-linux-et-parviennent-a-accelerer-jusqu-a-11-fois-le-lancement-de-logiciels-sans-changer-de-materiel-n269782.html",
+    "titre": "Deux chercheurs modifient le fonctionnement de Linux et parviennent à accélérer jusqu'à 11 fois le lancement de logiciels sans changer de matériel",
+    "date": "2026-12-18T19:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269782/6c5e7d0c-deux-chercheurs-modifient-le-fonctionnement-de-linux-et-parviennent-a-accelerer-jusqu-a-11-fois-le-lancement-de-logiciels-sans-changer-de-materiel__1200_678__155-324-5761-3485.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/deux-chercheurs-modifient-le-fonctionnement-de-linux-et-parviennent-a-accelerer-jusqu-a-11-fois-le-lancement-de-logiciels-sans-changer-de-materiel-n269782.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269782/6c5e7d0c-deux-chercheurs-modifient-le-fonctionnement-de-linux-et-parviennent-a-accelerer-jusqu-a-11-fois-le-lancement-de-logiciels-sans-changer-de-materiel__1200_1200__1178-119-4915-3856.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/deux-chercheurs-modifient-le-fonctionnement-de-linux-et-parviennent-a-accelerer-jusqu-a-11-fois-le-lancement-de-logiciels-sans-changer-de-materiel-n269782.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269782/6c5e7d0c-deux-chercheurs-modifient-le-fonctionnement-de-linux-et-parviennent-a-accelerer-jusqu-a-11-fois-le-lancement-de-logiciels-sans-changer-de-materiel__1200_900__155-324-5761-3485.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/deux-chercheurs-modifient-le-fonctionnement-de-linux-et-parviennent-a-accelerer-jusqu-a-11-fois-le-lancement-de-logiciels-sans-changer-de-materiel-n269782.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "San Francisco, USA",
+   "lat": 37.775,
+   "lon": -122.419
+  }
+ },
+ {
   "id": "23620fc834",
   "titre": "Salon de Bruxelles 2027 : les nouveautés électriques à suivre",
   "titreOriginal": "Salon de Bruxelles 2027 – Dates, nouveautés, tarifs : ce qu'il faut savoir pour préparer sa visite",
@@ -85114,70 +85203,6 @@
    }
   ],
   "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "a143291eca",
-  "titre": "Ukraine : un drone intercepté grâce à l'IA",
-  "titreOriginal": "L’Ukraine abat un Geran-5 de front grâce à l’IA, Microsoft alerte sur le « neuralese », NemesIIS expose les serveurs Windows : on vous raconte la semaine Cyberguerre",
-  "chapo": "Pour la première fois, un drone intercepteur ukrainien a abattu un appareil russe Geran-5 en plein vol grâce à un système de guidage autonome par intelligence artificielle.",
-  "resume": "L'Ukraine a réussi une interception frontale inédite d'un drone Geran-5 en utilisant un intercepteur piloté par IA. Cette technologie permet de gérer la phase finale du vol à une vitesse dépassant les capacités humaines.",
-  "corps": [
-   "La manœuvre, qualifiée de quasi impossible pour un pilote humain, repose sur la capacité de l'intelligence artificielle à calculer en temps réel la trajectoire d'interception. Lors de cette opération, l'IA a pris le contrôle total de la phase finale, identifiant la cible et ajustant la trajectoire de l'intercepteur jusqu'à l'impact direct contre le drone russe Geran-5 à réaction.",
-   "Cette réussite illustre l'accélération du développement des systèmes autonomes sur le front ukrainien. Plusieurs équipes locales travaillent activement sur ces technologies de guidage terminal par IA, conçues pour neutraliser des cibles rapides et mobiles où la réactivité humaine atteint ses limites physiques."
-  ],
-  "lexique": [
-   {
-    "terme": "Guidage terminal",
-    "definition": "Phase finale du vol d'un projectile ou d'un drone où le système de navigation se verrouille sur la cible pour assurer l'impact."
-   }
-  ],
-  "videos": [
-   "oIe1VLC5NOs"
-  ],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/IAI_Heron%28_framed%29.jpg/1280px-IAI_Heron%28_framed%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "SSGT REYNALDO RAMON — Public domain, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:IAI_Heron(_framed).jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système utilise des algorithmes de vision par ordinateur pour repérer la cible et des modèles de calcul de trajectoire pour corriger le vol de l'intercepteur en temps réel, permettant une collision précise malgré la vitesse de rapprochement élevée.",
-   "applications": "Interception de drones ennemis, défense antiaérienne autonome, systèmes de guidage de précision pour munitions rôdeuses."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Drone",
-  "lieu": {
-   "nom": "Ukraine",
-   "lat": 49.274,
-   "lon": 31.458
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-13T17:42:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/cyberguerre/2399589-lukraine-abat-un-geran-5-de-front-grace-a-lia-microsoft-alerte-sur-le-neuralese-nemesiis-expose-les-serveurs-windows-on-vous-raconte-la-semaine-cyberguerre.html",
-    "titre": "L’Ukraine abat un Geran-5 de front grâce à l’IA, Microsoft alerte sur le « neuralese », NemesIIS expose les serveurs Windows : on vous raconte la semaine Cyberguerre",
-    "date": "2026-12-13T17:42:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "videoFr": true,
   "themeOK": true
  }
 ]
