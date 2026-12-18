@@ -1,5 +1,193 @@
 [
  {
+  "id": "a4f4816e3c",
+  "titre": "iOS 27.3 : Safari active le Global Privacy Control pour bloquer la revente de données",
+  "titreOriginal": "iOS 27.3 : ce réglage caché de Safari protège mieux vos données sur iPhone, voici comment l’activer",
+  "chapo": "La dernière mise à jour d'Apple intègre un standard ouvert dans Safari qui permet aux utilisateurs de signaler leur opposition à la vente de leurs données personnelles.",
+  "resume": "iOS 27.3 introduit la prise en charge du Global Privacy Control (GPC) dans Safari sur iPhone, iPad et Mac. Cette fonctionnalité, désactivée par défaut, envoie un signal automatique aux sites web pour refuser le partage de données, une exigence rendue obligatoire par la loi dans certaines juridictions.",
+  "corps": [
+   "Apple a déployé iOS 27.3 en début de semaine, apportant des améliorations notables à Safari, notamment un mode sombre adaptatif. Parmi les nouveautés plus discrètes, la prise en charge du Global Privacy Control (GPC) se distingue. Cette option, enfouie dans les paramètres du navigateur et désactivée par défaut, offre aux utilisateurs un moyen de mieux encadrer l'utilisation de leurs données personnelles sur le web.",
+   "Le GPC n'est pas une invention d'Apple, mais un standard ouvert développé par un collectif d'acteurs du web et de la protection de la vie privée. Désormais intégré dans les versions 27.3 d'iOS, iPadOS, macOS et visionOS, il permet de centraliser la gestion du consentement. L'activation se fait via un simple interrupteur dans les réglages de Safari, signalant aux sites que l'utilisateur s'oppose à la vente ou au partage de ses informations.",
+   "L'efficacité de ce dispositif repose sur une logique de signal technique. Safari ne bloque pas les trackers de force, mais transmet une requête HTTP indiquant le refus de l'utilisateur. Dans de nombreuses régions, comme la Californie ou l'Union européenne, la loi oblige les entreprises à respecter ce signal comme une opposition officielle. Près de 400 000 sites signalent déjà leur conformité au GPC, limitant ainsi la circulation des données sans intervention manuelle de l'utilisateur sur chaque page.",
+   "Apple a choisi de laisser cette option désactivée par prudence, avertissant que certains sites pourraient mal réagir au signal et ne plus fonctionner correctement. Cependant, les premiers tests menés par des spécialisés comme 9to5Mac n'ont révélé aucun comportement inhabituel. En cas de problème, l'utilisateur peut simplement désactiver l'option temporairement ou définitivement pour rétablir la compatibilité avec le site concerné.",
+   "Cette intégration marque une étape importante dans la protection de la vie privée par défaut dans les écosystèmes mobiles. En automatisant le signal de refus, Apple réduit la charge cognitive des utilisateurs qui n'ont plus besoin de naviguer dans des dizaines de bandeaux de consentement. Pour les entreprises, c'est un rappel que la conformité aux réglementations sur la protection des données devient un critère technique d'interopérabilité avec les navigateurs majeurs."
+  ],
+  "lexique": [
+   {
+    "terme": "Global Privacy Control (GPC)",
+    "definition": "Un standard ouvert qui permet aux utilisateurs de signaler leur opposition à la vente ou au partage de leurs données personnelles via un signal technique envoyé par le navigateur."
+   },
+   {
+    "terme": "Signal HTTP",
+    "definition": "Un en-tête spécifique envoyé par le navigateur au serveur web pour transmettre des informations sur les préférences de l'utilisateur, ici le refus de la revente de données."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269791/043217a6-ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer__1200_678__556-418-5471-2998.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/telephone-portable/ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer-n269791.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le navigateur Safari envoie une en-tête HTTP spécifique (Global Privacy Control) aux sites visités. Cette en-tête informe les serveurs que l'utilisateur s'oppose à la vente ou au partage de ses données personnelles. Les sites conformes doivent alors interpréter ce signal comme un refus de consentement, conformément aux lois locales (comme la CCPA en Californie ou le RGPD en Europe).",
+   "innovation": "L'innovation réside dans l'intégration native d'un standard ouvert de protection de la vie privée directement dans le système d'exploitation et le navigateur par défaut d'Apple. Cela transforme un processus manuel et fastidieux (cliquer sur des bandeaux de consentement) en un signal technique automatique et global, simplifiant la gestion de la vie privée pour l'utilisateur final.",
+   "applications": "Cette fonctionnalité s'applique à la navigation web sur iPhone, iPad, Mac et Vision Pro. Elle est particulièrement utile pour les utilisateurs vivant dans des juridictions où la loi impose le respect du GPC, leur permettant de protéger leurs données sans effort supplémentaire lors de la consultation de sites e-commerce, de médias ou de réseaux sociaux.",
+   "limites": "L'efficacité dépend entièrement du respect du signal par les sites web. Dans les régions sans loi contraignante, certains sites peuvent ignorer le GPC. De plus, Apple avertit que certains sites pourraient présenter des dysfonctionnements si le signal est activé, bien que les tests actuels ne confirment pas ces problèmes à grande échelle."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Global Privacy Control",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.335,
+   "lon": -122.009
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 64,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T10:53:21.739Z",
+  "dateOriginale": "2026-12-18T10:46:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/telephone-portable/ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer-n269791.html",
+    "titre": "iOS 27.3 : ce réglage caché de Safari protège mieux vos données sur iPhone, voici comment l’activer",
+    "date": "2026-12-18T10:46:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "iPhoneAddict.fr",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbTNTM09TMXFZQ0pTMVc3ZDF4a1BtU1pMTUpaemJoc2p3OWRsMVV2RDVYOTVPQ0JzMWx2R1FDbjhxanFUekpnTzlUSFNsRE5QbXdwLUMxeTVsMWY1TGRLS0RnX2tVM05xVXNYYkZuU2tTVVpjMHhlYzIzcmJoM3RYdWFOVi1KVXZq?oc=5",
+    "titre": "iOS 27.3 : Safari peut empêcher la revente de vos données",
+    "date": "2026-12-17T18:16:35.000Z",
+    "langue": "fr",
+    "extrait": "iOS 27.3 : Safari peut empêcher la revente de vos données. iOS 27.3 : Safari peut empêcher la revente de vos données iPhoneAddict.fr",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269791/043217a6-ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer__1200_678__534-270-5471-3054.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer-n269791.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269791/043217a6-ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer__1200_1200__1518-0-5171-3653.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer-n269791.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269791/043217a6-ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer__1200_900__534-270-5471-3054.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer-n269791.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.SPNjgEB0VSTIJI24L4kQoA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : iPhonote",
+    "lien": "https://www.iphonote.com/actu/391408/safari-controle-global-confidentialite-ios-27-3",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269791/cb76e367-ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/ios-27-3-ce-reglage-cache-de-safari-protege-mieux-vos-donnees-sur-iphone-voici-comment-l-activer-n269791.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "c84bc22e72",
+  "titre": "Anthropic débloque 100 millions pour vérifier les hypothèses de Claude",
+  "titreOriginal": "Claude a formulé des dizaines de milliers d’hypothèses biologiques : Anthropic paie jusqu’à 100 millions de dollars pour les vérifier",
+  "chapo": "L'entreprise Anthropic met une enveloppe record sur la table pour encourager les chercheurs à tester en laboratoire les théories biologiques générées par ses agents IA.",
+  "resume": "Des agents de l'intelligence artificielle Claude ont analysé d'immenses bases de données ADN pour formuler des dizaines de milliers d'hypothèses biologiques. Pour vérifier ces pistes, Anthropic propose un financement allant jusqu'à 100 millions de dollars destiné aux laboratoires indépendants.",
+  "corps": [
+   "L'intelligence artificielle franchit une nouvelle étape dans le domaine des sciences du vivant. L'équipe de biologie d'Anthropic a publié « Claude Conjectures », un vaste catalogue regroupant plusieurs centaines de théories et d'hypothèses formulées par ses modèles. Pour arriver à ce résultat, des agents conversationnels ont passé au peigne fin de gigantesques bases de données publiques consacrées à l'ADN, en croisant leurs trouvailles avant de soumettre leurs idées.",
+   "Ces suggestions couvrent des domaines variés, allant des virus et bactéries jusqu'aux organismes végétaux et animaux. Certaines de ces pistes suggèrent par exemple une lecture de l'ADN par paquets de cinq ou huit lettres au lieu des trois traditionnellement admises, ou pointent du doigt des gènes jusqu'ici ignorés dans le cerveau humain. Les responsables du projet affirment observer de premiers indices encourageants en laboratoire sur quelques-unes de ces théories.",
+   "Afin de séparer les intuitions valides des erreurs ou des pistes déjà connues, Anthropic a décidé de financer la recherche empirique. L'entreprise a ainsi débloqué une enveloppe pouvant atteindre 100 millions de dollars. Chaque équipe de chercheurs indépendants sélectionnée pourra recevoir une aide initiale pour mener ses expériences, à condition de publier ses résultats dans un délai de six mois, sans qu'Anthropic ne revendique de droits sur les futurs brevets.",
+   "Cette initiative susmuscite des réactions contrastées au sein de la communauté scientifique. Si certains chercheurs appellent à la prudence face aux hallucinations potentielles des modèles de langage, d'autres saluent une démarche audacieuse capable de renouveler l'approche de la recherche fondamentale et d'accélérer la découverte de nouveaux traitements médicaux."
+  ],
+  "lexique": [
+   {
+    "terme": "ADN",
+    "definition": "Acide désoxyribonucléique, la molécule qui contient le code génétique de tous les organismes vivants."
+   },
+   {
+    "terme": "Agent IA",
+    "definition": "Programme d'intelligence artificielle capable d'exécuter des tâches complexes de manière autonome ou semi-autonome."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.567oUyVpQkLObyhWiMVL6w&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Stéphane Larue",
+   "lien": "https://stephanelarue.com/anthropic-reserve-jusqua-100-millions-de-dollars-aux-labos-testant-les-pistes-de-claude/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Des agents IA analysent des bases de données publiques sur l'ADN, comparent leurs analyses et génèrent des hypothèses biologiques transmises ensuite à des chercheurs humains pour vérification en laboratoire.",
+   "innovation": "La génération automatisée à grande échelle d'hypothèses scientifiques en biologie par des modèles d'intelligence artificielle, couplée à un programme de financement ouvert pour les tester.",
+   "applications": "Recherche fondamentale en biologie, découverte de nouveaux médicaments, modification génétique sur mesure et exploration de mécanismes cellulaires inédits.",
+   "limites": "Les hypothèses générées nécessitent une vérification expérimentale rigoureuse en laboratoire, certaines pistes pouvant s'avérer fausses, inexactes ou déjà connues."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T10:53:21.739Z",
+  "dateOriginale": "2026-12-18T10:50:30.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/claude-formule-dizaines-milliers-hypotheses-biologiques-anthropic-paie-jusqua-100-millions-dollars-pour-les-verifier.html",
+    "titre": "Claude a formulé des dizaines de milliers d’hypothèses biologiques : Anthropic paie jusqu’à 100 millions de dollars pour les vérifier",
+    "date": "2026-12-18T10:50:30.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNc1F3M0RMcU1mdFp1LXFnNktpdnk2eWdFcWIwSzkxWW5sanlhRHRKWHJNNm1pWXVzUDMtUDM5bGhoRHhkamRzTkFKTktuTXNmWElMWnlVOVZLWDRoRVdkOUtNbURnclROWDlXX2xYdEZfb2hVZm11RWM5dzhOaXd0MnY1RGpnVDJrTUJGeEtRTm9iT3o2WmZFQVdZRFdjdlBuaDEyWXBBVUZmQ0xIQ0tTT3Y3WDNuT1lvbzBjVE9tNU1LbkFjbHN4N09CVGlPX3loMnh6UFRKRTlUVjhHZjdULUdOckVOVEVEbWc?oc=5",
+    "titre": "Claude a formulé des dizaines de milliers d'hypothèses biologiques : Anthropic paie jusqu'à 100 millions de dollars pour les vérifier",
+    "date": "2026-12-18T10:50:30.000Z",
+    "langue": "fr",
+    "extrait": "Claude a formulé des dizaines de milliers d'hypothèses biologiques : Anthropic paie jusqu'à 100 millions de dollars pour les vérifier. Claude a formulé des dizaines de milliers d'hypothèses biologiques : Anthropic paie jusqu'à 100 millions de dollars pour les vérifier 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "66cd7e3943",
   "titre": "Anthropic dévoile Claude Conjectures : l'IA au service de la biologie",
   "titreOriginal": "Claude : lâchée sur l'ADN du vivant, l'IA est revenue avec des dizaines de milliers de découvertes folles en biologie",
@@ -905,30 +1093,24 @@
  },
  {
   "id": "446e74655a",
-  "titre": "ChatGPT arrive sur Apple Watch, mais seulement pour les abonnés payants",
+  "titre": "ChatGPT débarque sur l'Apple Watch avec les agents Dot",
   "titreOriginal": "ChatGPT débarque enfin sur Apple Watch, mais uniquement pour les abonnés payants",
-  "chapo": "OpenAI déploie une application officielle sur la montre d'Apple, mais elle est limitée à l'interaction avec les agents 'Dot', réservés aux offres payantes.",
-  "resume": "L'application ChatGPT pour Apple Watch permet désormais d'interagir avec les agents personnels 'Dot' d'OpenAI. Contrairement à son concurrent Claude, cette fonctionnalité nécessite un abonnement payant (Plus, Pro ou Business) et ne permet pas de conversations classiques. Le déploiement est progressif et nécessite watchOS 26.",
+  "chapo": "OpenAI lance sa première application pour l'Apple Watch, entièrement dédiée à ses agents IA personnels.",
+  "resume": "OpenAI a déployé une application officielle ChatGPT pour l'Apple Watch, réservée aux abonnés payants. Celle-ci ne permet pas de lancer des conversations classiques, mais d'interagir directement avec son Dot, un agent IA personnel. En parallèle, l'assistant gagne en autonomie sur iPhone en se connectant aux applications natives de la marque.",
   "corps": [
-   "OpenAI a annoncé le déploiement d'une application officielle ChatGPT sur Apple Watch, comblant un retard face à Anthropic, dont l'assistant Claude est disponible gratuitement sur la plateforme depuis le 1er décembre. Cette application, annoncée dans la nuit du 17 au 18 décembre, ne permet pas d'accéder aux conversations classiques de l'IA. Elle sert exclusivement à interagir avec les 'Dots', des agents personnels qui continuent de travailler en arrière-plan sur des serveurs cloud.",
-   "L'accès à cette fonctionnalité est strictement conditionné par un abonnement payant. Les 'Dots' sont réservés aux utilisateurs des offres ChatGPT Plus, Pro et Business, ainsi qu'aux personnes majeures. En France, l'offre d'entrée de gamme, ChatGPT Plus, coûte 23 euros par mois. Sans un agent actif, l'application sur la montre reste inutilisable, ce qui la rend plus restrictive que celle de Claude, qui permet de lancer ou reprendre des conversations vocales sans abonnement obligatoire.",
-   "Côté compatibilité matérielle, l'application exige watchOS 26 ou une version ultérieure. Elle est donc utilisable sur les Apple Watch Series 6 à 12, toutes les versions de l'Apple Watch Ultra jusqu'à l'Ultra 4, ainsi que sur les Apple Watch SE de deuxième génération et suivantes. Pour les utilisateurs de montres équipées de Wear OS, comme les Galaxy Watch ou Pixel Watch, aucune version native n'a été annoncée, les obligeant à recourir à des applications tierces.",
-   "Le déploiement se fait de manière progressive. Les utilisateurs doivent mettre à jour l'application ChatGPT sur leur iPhone associé pour que la version watchOS s'installe automatiquement. Si l'agent 'Dot' n'apparaît pas immédiatement, OpenAI recommande de vérifier sa disponibilité via le site web depuis un ordinateur. Cette stratégie de lancement par vagues s'applique aussi bien à l'application qu'à la création des agents eux-mêmes.",
-   "Cette annonce s'inscrit dans une course technologique intense sur le marché des assistants vocaux portables. En limitant son offre aux abonnés payants, OpenAI adopte une approche monétisée qui contraste avec la gratuité de ses concurrents directs sur cette plateforme spécifique. Cela pourrait influencer le choix des utilisateurs français, qui doivent désormais peser le coût de l'abonnement contre la valeur ajoutée d'un agent IA accessible au poignet.",
-   "La suite de cette évolution dépendra de l'adoption des 'Dots' par la communauté et de la réactivité d'OpenAI à élargir les fonctionnalités. L'absence de version pour Wear OS laisse un vide sur le marché des montres Android, tandis que la restriction aux conversations 'Dot' sur Apple Watch pourrait être perçue comme un frein à l'usage quotidien pour les non-abonnés."
+   "Jusqu'à présent, les utilisateurs d'Apple Watch souhaitant interagir avec ChatGPT devaient se tourner vers des applications tierces, ou se tourner vers des concurrents comme Anthropic et son assistant Claude. OpenAI comble en partie ce retard en lançant sa propre application officielle pour watchOS.",
+   "Toutefois, cette application ne fonctionne pas comme un client de discussion traditionnel. Elle est exclusivement conçue pour interroger ou consulter ses \"Dots\", ces agents IA autonomes présentés par OpenAI lors de sa conférence DevDay. Sans un Dot actif, l'application de la montre connectée ne peut pas être utilisée.",
+   "Pour en profiter, plusieurs conditions sont requises : posséder une montre sous watchOS 26 ou une version plus récente, être abonné aux formules payantes Plus, Pro ou Business d'OpenAI, et avoir au moins 18 ans. L'interface permet de lire les messages de son agent, d'y répondre par dictée vocale ou de l'appeler directement depuis le poignet.",
+   "Cette nouveauté s'accompagne d'autres intégrations dans l'écosystème d'Apple. Sur iPhone, ChatGPT peut désormais se connecter directement aux applications natives Rappels, Maison, Contacts et Alarmes grâce à des API officielles, permettant d'exécuter des tâches en langage naturel sans passer par un ordinateur distant."
   ],
   "lexique": [
    {
-    "terme": "Agent IA (Dot)",
-    "definition": "Un programme d'intelligence artificielle capable d'exécuter des tâches de manière autonome ou semi-autonome, souvent en arrière-plan, et de continuer à travailler entre deux interactions avec l'utilisateur."
+    "terme": "Agent IA",
+    "definition": "Un programme d'intelligence artificielle capable de mener des tâches de manière autonome en arrière-plan sur un serveur."
    },
    {
     "terme": "watchOS",
     "definition": "Le système d'exploitation développé par Apple pour ses montres connectées Apple Watch."
-   },
-   {
-    "terme": "Wear OS",
-    "definition": "Le système d'exploitation pour montres connectées développé par Google, utilisé par des fabricants comme Samsung ou Fossil."
    }
   ],
   "videos": [],
@@ -939,9 +1121,10 @@
    "ia": false
   },
   "details": {
-   "innovation": "L'intégration native des agents autonomes ('Dots') sur un wearable permet une supervision en temps réel des tâches IA déléguées, sans avoir à consulter un smartphone ou un ordinateur. C'est une avancée dans la gestion des agents IA personnels sur des appareils à faible puissance de calcul.",
-   "applications": "Suivi de projets en cours, vérification de l'avancement de tâches automatisées, interaction vocale rapide avec un assistant personnel dédié, gestion de flux de travail IA depuis le poignet.",
-   "limites": "Nécessite un abonnement payant (à partir de 23 €/mois en France). Inaccessible aux utilisateurs de l'offre gratuite. Pas de support pour les conversations classiques de ChatGPT. Absence de version pour les montres Wear OS. Déploiement progressif pouvant causer des délais d'accès."
+   "fonctionnement": "L'application watchOS se connecte aux agents Dot hébergés dans le cloud par OpenAI, permettant des échanges vocaux et textuels directement depuis le poignet.",
+   "innovation": "L'intégration d'un agent IA personnel autonome sur une montre connectée avec un accès direct aux fonctionnalités vocales.",
+   "applications": "Gestion de rappels, pilotage d'accessoires domotiques, mise à jour de contacts et consultation d'agents IA en mobilité.",
+   "limites": "L'application est strictement réservée aux abonnés payants disposant d'un agent Dot, et ne permet pas de lancer des conversations textuelles classiques."
   },
   "format": "complet",
   "sujetWikipedia": "ChatGPT",
@@ -958,7 +1141,7 @@
     "nom": "Apple Watch Ultra 4"
    }
   ],
-  "modeleIA": "qwen/qwen3.8-27b",
+  "modeleIA": "gemini-3.5-flash-lite",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -967,10 +1150,10 @@
   "score": 67,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 3,
   "date": "2026-12-18T10:10:20.132Z",
   "dateOriginale": "2026-12-18T10:03:47.000Z",
-  "majLe": null,
+  "majLe": "2026-12-18T10:53:21.739Z",
   "sources": [
    {
     "nom": "Frandroid",
@@ -987,9 +1170,16 @@
     "langue": "fr",
     "extrait": "ChatGPT sur Apple Watch : qui peut en profiter et comment. ChatGPT sur Apple Watch : qui peut en profiter et comment iPhonote",
     "verification": true
+   },
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html",
+    "titre": "App Apple Watch, accès à Rappels, Maison et Alarmes… ChatGPT déclare la guerre à Siri",
+    "date": "2026-12-18T10:46:39.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2,
+  "sourcesRedigees": 3,
   "themeOK": true,
   "galerie": [
    {
@@ -83221,131 +83411,6 @@
     "url": "https://www.frandroid.com/produits-android/hardware/stockage/3355653_des-disques-durs-de-60-to-grace-a-lia-ce-que-les-chercheurs-japonais-ont-vraiment-trouve",
     "titre": "Des disques durs de 60 To grâce à l’IA ? Ce que les chercheurs japonais ont vraiment trouvé",
     "date": "2026-12-07T15:16:44.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "e9ddac274f",
-  "titre": "Windows 11 : l'Explorateur de fichiers précise enfin les blocages d'accès",
-  "titreOriginal": "Windows 11 : l'Explorateur de fichiers va enfin indiquer ce qui empêche de modifier un dossier",
-  "chapo": null,
-  "resume": "Microsoft améliore l'Explorateur de fichiers de Windows 11 pour identifier clairement le programme qui empêche la modification d'un dossier. Cette fonctionnalité, repérée dans une version Preview, met fin aux messages d'erreur vagues.",
-  "corps": [
-   "Les utilisateurs de Windows 11 seront bientôt informés précisément de la cause d'un blocage lors de la manipulation de fichiers ou de dossiers. Jusqu'à présent, le système affichait un avertissement générique sans indiquer quel processus verrouillait l'élément, rendant toute action (déplacement, renommage, suppression) impossible sans diagnostic manuel.",
-   "Cette mise à jour, introduite dans la version Preview 26340.10147, permet à l'Explorateur de fichiers de nommer explicitement l'application responsable du verrouillage. Cette évolution vise à simplifier la gestion des fichiers au quotidien pour les utilisateurs du système d'exploitation de Microsoft."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/news/26/269326/f805eaa1-windows-11-l-explorateur-de-fichiers-va-enfin-indiquer-ce-qui-empeche-de-supprimer-un-element__1200_678__0-0-7008-3679.webp",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/appli-logiciel/windows-11-l-explorateur-de-fichiers-va-enfin-indiquer-ce-qui-empeche-de-modifier-un-dossier-n269326.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Windows 11",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "déploiement",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 25,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-07T15:18:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/appli-logiciel/windows-11-l-explorateur-de-fichiers-va-enfin-indiquer-ce-qui-empeche-de-modifier-un-dossier-n269326.html",
-    "titre": "Windows 11 : l'Explorateur de fichiers va enfin indiquer ce qui empêche de modifier un dossier",
-    "date": "2026-12-07T15:18:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269326/f805eaa1-windows-11-l-explorateur-de-fichiers-va-enfin-indiquer-ce-qui-empeche-de-supprimer-un-element__1200_678__0-0-7008-3951.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/appli-logiciel/windows-11-l-explorateur-de-fichiers-va-enfin-indiquer-ce-qui-empeche-de-modifier-un-dossier-n269326.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269326/f805eaa1-windows-11-l-explorateur-de-fichiers-va-enfin-indiquer-ce-qui-empeche-de-supprimer-un-element__1200_1200__373-0-5052-4679.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/appli-logiciel/windows-11-l-explorateur-de-fichiers-va-enfin-indiquer-ce-qui-empeche-de-modifier-un-dossier-n269326.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269326/f805eaa1-windows-11-l-explorateur-de-fichiers-va-enfin-indiquer-ce-qui-empeche-de-supprimer-un-element__1200_900__0-0-7008-3951.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/appli-logiciel/windows-11-l-explorateur-de-fichiers-va-enfin-indiquer-ce-qui-empeche-de-modifier-un-dossier-n269326.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "539af6f18d",
-  "titre": "TSMC : le flou persiste sur la localisation de la gravure 1,4 nm",
-  "titreOriginal": "« Les premières puces 1,4 nm au monde » : Trump les promet à l’Arizona, TSMC les lance à Taïwan",
-  "chapo": null,
-  "resume": "Alors que des promesses politiques évoquent une production de puces 1,4 nm en Arizona, le fondeur TSMC semble réserver cette technologie de pointe à ses usines taïwanaises. La phase pilote de cette gravure est actuellement en cours à Hsinchu et Taichung.",
-  "corps": [
-   "Lors de l'inauguration de la Fab 5 à Phoenix, des discours officiels ont mis en avant la production future de puces gravées en 1,4 nanomètre sur le sol américain. Cependant, les réalités industrielles diffèrent : TSMC a déjà entamé la phase pilote de cette technologie de gravure avancée dans ses installations situées à Hsinchu et Taichung, à Taïwan.",
-   "Cet écart entre les annonces politiques et la stratégie industrielle de TSMC souligne la complexité du transfert de technologies de pointe. Le fondeur taïwanais reste le leader mondial de la fabrication de semi-conducteurs, avec des investissements massifs qui se poursuivent à la fois aux États-Unis et sur son île d'origine."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/TSMC_Global_R%EF%BC%86D_Center_at_night.jpg/1280px-TSMC_Global_R%EF%BC%86D_Center_at_night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "曾 成訓 — CC BY 2.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:TSMC_Global_R%EF%BC%86D_Center_at_night.jpg",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "TSMC",
-  "lieu": {
-   "nom": "Hsinchu, Taïwan",
-   "lat": 24.814,
-   "lon": 120.968
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "déploiement",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 25,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:55:23.117Z",
-  "dateOriginale": "2026-12-07T15:22:49.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/les-premieres-puces-14-nm-au-monde-trump-les-promet-a-larizona-tsmc-les-lance-a-taiwan.html",
-    "titre": "« Les premières puces 1,4 nm au monde » : Trump les promet à l’Arizona, TSMC les lance à Taïwan",
-    "date": "2026-12-07T15:22:49.000Z",
     "langue": "fr"
    }
   ],
