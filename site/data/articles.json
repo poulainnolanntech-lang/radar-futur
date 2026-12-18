@@ -1,5 +1,124 @@
 [
  {
+  "id": "569a2b86d8",
+  "titre": "Testez Android 17 directement dans votre navigateur web",
+  "titreOriginal": "Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer",
+  "chapo": "Le projet open source wasmdroid permet de lancer le système d'exploitation mobile d'ici un navigateur, sans installation préalable.",
+  "resume": "Grâce au format WebAssembly et à un émulateur, le projet wasmdroid fait tourner Android (jusqu'à la version 17 basée sur LineageOS) directement dans les navigateurs sur PC. Tous les calculs s'effectuent localement, offrant un accès à des applications et des fichiers APK sans modifier son smartphone.",
+  "corps": [
+   "Essayer une nouvelle version d'Android sans risquer de bloquer son smartphone ou d'installer une lourde machine virtuelle est désormais possible. Le projet open source wasmdroid propose de faire tourner le système d'exploitation directement dans une simple page web, gratuitement et sans inscription.",
+   "Sous le capot, le système repose sur LineageOS et un véritable noyau Linux. Celui-ci est compilé en WebAssembly, un format exécutable rapidement par les navigateurs modernes. Comme le code cible initialement les architectures arm64, un émulateur intégré se charge de le traduire à la volée, tandis que l'affichage est géré par WebGL2.",
+   "L'ensemble des calculs est réalisé directement sur la machine de l'utilisateur et non dans le cloud. Les internautes peuvent ainsi configurer les paramètres de l'émulateur, choisir entre plusieurs versions d'Android (15, 16 ou 17) et même installer des applications via le navigateur Fennec préinstallé ou par glisser-déposer de fichiers APK compatibles.",
+   "Pour faire fonctionner le système, il faut compter environ 3 Go de RAM et télécharger près de 400 Mo de données au lancement. La solution est compatible avec Windows ou macOS via des navigateurs comme Chrome, Edge, Opera ou Firefox, bien que les appareils iOS d'Apple restent pour l'instant exclus de l'expérience."
+  ],
+  "lexique": [
+   {
+    "terme": "WebAssembly",
+    "definition": "Un format de code binaire compact qui permet d'exécuter des applications à haute performance dans les navigateurs web à des vitesses proches du natif."
+   },
+   {
+    "terme": "LineageOS",
+    "definition": "Un système d'exploitation libre et open source pour smartphones et tablettes, basé sur le code source d'Android."
+   },
+   {
+    "terme": "APK",
+    "definition": "Le format de fichier utilisé par le système d'exploitation Android pour la distribution et l'installation de logiciels."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487868/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "wasmdroid compile un noyau Linux et LineageOS en WebAssembly pour les exécuter dans le navigateur. Un émulateur traduit le code arm64 à la volée et WebGL2 gère l'affichage, le tout calculé localement sur l'ordinateur de l'utilisateur.",
+   "innovation": "Permettre d'exécuter un système d'exploitation mobile complet avec ses applications directement dans un navigateur web sans installation de machine virtuelle.",
+   "applications": "Tester de nouvelles versions d'Android, exécuter des fichiers APK sur ordinateur, ou partager une instance d'Android via un simple lien web.",
+   "limites": "Nécessite environ 3 Go de RAM et 400 Mo de téléchargement, limité aux architectures compatibles, non disponible sur iPhone et iPad, avec un relais internet bridé à 3 Mo/s."
+  },
+  "format": "complet",
+  "sujetWikipedia": "LineageOS",
+  "lieu": {
+   "nom": "Helsinki, Finlande",
+   "lat": 60.17,
+   "lon": 24.938
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T06:59:46.559Z",
+  "dateOriginale": "2026-12-18T06:44:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "titre": "Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer",
+    "date": "2026-12-18T06:44:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOGVUWDZldGlNTkZwOExzUzE2ZlZQbGg1UlFtR2l5UmttLXg4dElhb1BTLVpwV21RS2hZMk13VGNFSVVJa1I2YzlDOUlJTl9YS29DamVmcng0eXluZGpjMXBKUlhvSFlaZHBnVmFuUlAzMDFxRV9WcDdNWjRVOHQ4U1EtSnh0YTVSX2dQdnlFOEVISWVBZjdXVFQ4c01zZEZFeDNkSlNITV9KQ0NFZjVWWElYNzROQQ?oc=5",
+    "titre": "Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer",
+    "date": "2026-12-18T06:44:00.000Z",
+    "langue": "fr",
+    "extrait": "Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer. Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.GBHwtRaBT8zgX2BOXmlcgg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/vous-pouvez-essayer-gratuitement-android-17-dans-votre-navigateur-sans-rien-installer/ar-AA2jPJil",
+    "ia": false
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/LineageOS_23.2_Home_Screen.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "By the LineageOS Project (Interface Design), Santy8X (Who took the screenshot) — CC BY 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:LineageOS_23.2_Home_Screen.png",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/185c69ff2487856/1600x1000/smart/wasmdroid-android-17-navigateur.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486716/raw.webp?fit=smartCrop&width=720&height=300&hash=6006f5c56bd3639c04ebfdb187f68543bbfe9ca1",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2481895/raw.webp?fit=smartCrop&width=720&height=300&hash=d5e6f3cceb5b12de3953a1d0339b2bc2efd0e431",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2452534/raw.webp?fit=smartCrop&width=720&height=300&hash=49864338c7807e5890da89e18bca974aa0a8b826",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "ad6d75f344",
   "titre": "Cadillac envisage d’acquérir l’usine Renault de Viry‑Châtillon, cœur de l’expertise F1",
   "titreOriginal": "L’expertise moteur de Renault en Formule 1 bientôt vendue aux Américains ? Cadillac voudrait racheter l’usine de Viry-Châtillon",
@@ -82728,77 +82847,6 @@
     "url": "https://pic.clubic.com/v1/images/2485006/raw.webp?fit=smartCrop&width=720&height=300&hash=1308d4eeec2c36fcd46bfce778c0e696c58d6674",
     "credit": "Photo : Clubic",
     "lien": "https://www.clubic.com/actualite-643954-batterie-centrale-et-sieges-inverses-cette-drole-d-idee-pourrait-changer-l-avenir-des-petites-voitures-electriques.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "3fd274f761",
-  "titre": "Wikipédia France lutte contre les sources générées par IA",
-  "titreOriginal": "Wikipédia ouvre un calendrier de l'Avent pour nettoyer ses sources générées par IA",
-  "chapo": null,
-  "resume": "Wikimédia France et le site Next ont lancé une opération pour identifier et nettoyer les références encyclopédiques issues de sites d'actualité générés par intelligence artificielle.",
-  "corps": [
-   "Jusqu'à la fin de l'année, des bénévoles de l'encyclopédie en ligne analysent une liste de plus de 2 000 sites identifiés comme produisant du contenu automatisé. Cette initiative vise à maintenir la fiabilité des sources en supprimant les liens vers ces contenus générés par IA qui polluent les notes de bas de page."
-  ],
-  "lexique": null,
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486773/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644149-wikipedia-noel-sans-ia-sites-generes-par-ia-sources.html",
-   "ia": false
-  },
-  "details": null,
-  "format": "breve",
-  "sujetWikipedia": "Wikipédia",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.85,
-   "lon": 2.35
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 40,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-13T18:29:47.730Z",
-  "dateOriginale": "2026-12-13T12:15:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644149-wikipedia-noel-sans-ia-sites-generes-par-ia-sources.html",
-    "titre": "Wikipédia ouvre un calendrier de l'Avent pour nettoyer ses sources générées par IA",
-    "date": "2026-12-13T12:15:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/0d20291c2486773/1600x900/smart/wikipedia.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644149-wikipedia-noel-sans-ia-sites-generes-par-ia-sources.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2486215/raw.webp?fit=smartCrop&width=720&height=300&hash=cc7dc086b1a813d019d8b9897d2b9b761cccabc7",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644149-wikipedia-noel-sans-ia-sites-generes-par-ia-sources.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2427160/raw.webp?fit=smartCrop&width=720&height=300&hash=b89521a951715554fba741f9cf18b0f5c3515bd0",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644149-wikipedia-noel-sans-ia-sites-generes-par-ia-sources.html",
     "ia": false
    }
   ],
