@@ -89,8 +89,11 @@ async function organisationIA(env) {
 const enPause = new Map();
 async function demanderIA(env, messages, { json = false, max = 900, niveau = 'moyen' } = {}) {
   const niveaux = await organisationIA(env);
-  const essais = (niveaux[niveau] || niveaux.moyen).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !(enPause.get(m) > Date.now()));
+  const essais = (niveaux[niveau] || niveaux.moyen).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
   if (!essais.length) throw new Error('IA saturée pour le moment');
+  // Groq répond en 1 à 3 secondes, les modèles Google qui « réfléchissent » en 8 à 15 : Groq passe en premier,
+  // Google prend le relais s'il est saturé ou trop lent.
+  essais.sort((a, b) => (a[0] === 'groq' ? 0 : 1) - (b[0] === 'groq' ? 0 : 1));
   // Un seul modèle à la fois, mais s'il tarde, le suivant est lancé en parallèle : la première bonne réponse gagne.
   // Ainsi un modèle lent ou saturé ne fait plus attendre le lecteur une minute.
   const relance = max > 1200 ? 8000 : 4000;
