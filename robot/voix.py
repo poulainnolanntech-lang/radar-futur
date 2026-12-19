@@ -148,6 +148,7 @@ def principal():
     a_faire.sort(key=lambda x: x[0].get("date", ""), reverse=True)
     a_faire.sort(key=lambda x: x[0].get("niveau") != "exceptionnel")
     faits = 0
+    erreurs = []
     for a, t, h in a_faire:
         if faits >= MAX_PAR_PASSAGE or time.time() > FIN:
             break
@@ -156,10 +157,17 @@ def principal():
             duree = generer(a, t, DOSSIER / f"{a['id']}.mp3")
         except Exception as e:
             print(f"! {a['id']} : {e}")
+            erreurs.append(f"{a['id']} : {str(e)[-500:]}")
+            if len(erreurs) >= 3 and faits == 0:
+                break   # même erreur à chaque fois : inutile d'insister pendant 28 minutes
             continue
         index[a["id"]] = {"h": h, "d": duree, "voix": VOIX, "le": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         faits += 1
         print(f"Voix créée : {a['titre'][:70]} ({duree} s, en {round(time.time() - debut)} s)")
+    # diagnostic lisible depuis le site (branche audio) : version de Pocket TTS, aide de la commande, dernières erreurs
+    aide = lancer(["pocket-tts", "generate", "--help"])
+    (DOSSIER / "diagnostic.json").write_text(json.dumps({"le": datetime.now(timezone.utc).isoformat(timespec="seconds"), "faits": faits, "a_faire": len(a_faire),
+        "erreurs": erreurs[-5:], "aide": (aide.stdout or aide.stderr)[-2500:], "version": lancer(["pip", "show", "pocket-tts"]).stdout[:300]}, ensure_ascii=False, indent=1), "utf-8")
     (DOSSIER / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"{faits} voix créée(s), {len(index)} article(s) avec voix, {len(a_faire) - faits} en attente.")
     publier_branche()
