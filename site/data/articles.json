@@ -1,5 +1,64 @@
 [
  {
+  "id": "9425a3dca8",
+  "titre": "Surfshark déploie son protocole Dausos sur Windows pour plus de vitesse",
+  "titreOriginal": "Surfshark booste les performances de son VPN sur Windows : voici comment en profiter",
+  "chapo": "Le fournisseur de VPN Surfshark étend la disponibilité de son protocole propriétaire Dausos à la plateforme Windows, promettant des débits supérieurs et une sécurité renforcée contre les menaces quantiques.",
+  "resume": "Dausos, déjà présent sur macOS, arrive sur Windows avec des performances annoncées 30 % plus rapides que les standards comme WireGuard. Il intègre également un chiffrement post-quantique pour sécuriser les connexions face aux futurs ordinateurs quantiques.",
+  "corps": [
+   "Surfshark a rendu son protocole propriétaire Dausos disponible sur Windows, après son lancement sur macOS en avril. Cette mise à jour vise à améliorer significativement les performances des utilisateurs. Contrairement aux protocoles classiques comme WireGuard ou OpenVPN qui font transiter le trafic de plusieurs abonnés via une même interface réseau, Dausos crée une interface dédiée sur le serveur pour chaque connexion. Cette isolation permet de traiter le trafic de chaque utilisateur séparément, évitant ainsi qu'un abonné très actif ne ralentisse les autres partageant le même serveur.",
+   "En termes de vitesse, le protocole optimise la bande passante en limitant les métadonnées ajoutées aux paquets et en traitant le chiffrement directement dans le noyau de Windows. Selon les tests, cela se traduit par des débits environ 25 à 30 % supérieurs aux protocoles précédents. Surtout, Dausos intègre une protection contre les attaques futures : il utilise un chiffrement post-quantique. Cela signifie que même si un pirate interceptait les données aujourd'hui, il ne pourrait pas les déchiffrer demain avec un ordinateur quantique puissant, car la signature du serveur est vérifiée avec des algorithmes résistants à ce type de calcul."
+  ],
+  "lexique": [
+   {
+    "terme": "Chiffrement post-quantique",
+    "definition": "Ensemble d'algorithmes cryptographiques conçus pour résister aux attaques menées par des ordinateurs quantiques, qui pourraient casser les systèmes de sécurité actuels."
+   },
+   {
+    "terme": "Protocole VPN",
+    "definition": "Règles et méthodes utilisées pour établir une connexion sécurisée et chiffrée entre un appareil et un serveur distant, créant un tunnel privé pour le trafic internet."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le protocole crée une interface réseau unique par utilisateur sur le serveur, isole le trafic pour éviter les ralentissements collectifs et chiffre les données dans le noyau du système d'exploitation. Il utilise des algorithmes de chiffrement post-quantiques pour sécuriser l'établissement de la connexion.",
+   "applications": "Navigation web sécurisée, streaming et téléchargement à haute vitesse, protection des données sur les réseaux publics ou restrictifs, anticipation des menaces de cybersécurité liées au calcul quantique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Surfshark",
+  "lieu": {
+   "nom": "Amsterdam, Pays-Bas",
+   "lat": 52.37,
+   "lon": 4.9
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-19T10:30:44.208Z",
+  "dateOriginale": "2026-12-19T10:30:27.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/surfshark-booste-performances-vpn-sur-windows-voici-comment-profiter.html",
+    "titre": "Surfshark booste les performances de son VPN sur Windows : voici comment en profiter",
+    "date": "2026-12-19T10:30:27.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "13358fa8ed",
   "titre": "Cybersécurité : les IA de langage peuvent-elles révéler des données personnelles ?",
   "titreOriginal": "Une IA peut-elle recracher des données personnelles apprises à l'entraînement ?",
@@ -85412,87 +85471,6 @@
    }
   ],
   "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "5565cad5ec",
-  "titre": "OpenAI dévoile GPT-6.3 Astra, axé sur la maîtrise des coûts",
-  "titreOriginal": "GPT-6.3 Astra : OpenAI mise sur les coûts d'inférence pour se démarquer",
-  "chapo": "OpenAI présente GPT-6.3 Astra, un nouveau modèle d'intelligence artificielle conçu pour optimiser les coûts d'inférence et accélérer le traitement pour les entreprises.",
-  "resume": "OpenAI a annoncé le lancement de GPT-6.3 Astra, un modèle d'intelligence artificielle performant en programmation et en analyse. Il promet des coûts d'inférence maîtrisés et une vitesse de traitement accrue pour les professionnels.",
-  "corps": [
-   "Présenté le 11 décembre 2026, GPT-6.3 Astra se positionne comme une réponse aux enjeux économiques liés à l'industrialisation de l'intelligence artificielle par les entreprises. Selon OpenAI, ce nouveau modèle surpasse ses concurrents sur plusieurs évaluations comparatives, notamment dans le développement logiciel, la recherche scientifique et l'analyse financière, tout en maintenant les tarifs de son API.",
-   "Le modèle apporte également des améliorations techniques notables, avec une hausse de 25 % de la vitesse de traitement et des limites d'utilisation triplées pour les abonnés aux offres payantes. Ces évolutions facilitent le déploiement d'architectures agentiques complexes, où la multiplication des requêtes pèse traditionnellement sur les budgets d'exploitation des entreprises."
-  ],
-  "lexique": [
-   {
-    "terme": "Coût d'inférence",
-    "definition": "Le coût informatique et financier engendré par l'utilisation d'un modèle d'intelligence artificielle formé pour générer des réponses à de nouvelles requêtes."
-   },
-   {
-    "terme": "Architecture agentique",
-    "definition": "Un système informatique où des agents autonomes basés sur l'intelligence artificielle collaborent, exécutent des tâches et multiplient les interactions pour résoudre un problème complexe."
-   }
-  ],
-  "videos": [
-   "CzzHz69UZxg"
-  ],
-  "image": {
-   "url": "https://cdn.overlord.media/openai_gpt_6_3_astra_visuel_lancement_c29cbea3b7.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/gpt-6-3-astra-openai-mise-sur-les-couts-d-inference-pour-se-demarquer",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le modèle traite les requêtes via l'API d'OpenAI en optimisant les ressources mobilisées pour le raisonnement et la vitesse d'exécution.",
-   "applications": "Développement logiciel, migration de code, recherche scientifique, analyse financière et automatisation des processus métier."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "OpenAI",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T06:42:27.986Z",
-  "dateOriginale": "2026-12-14T06:30:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/gpt-6-3-astra-openai-mise-sur-les-couts-d-inference-pour-se-demarquer",
-    "titre": "GPT-6.3 Astra : OpenAI mise sur les coûts d'inférence pour se démarquer",
-    "date": "2026-12-14T06:30:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/gpt_6_3_astra_benchmarks_comparatif_claude_gemini_4323a89d1c.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/gpt-6-3-astra-openai-mise-sur-les-couts-d-inference-pour-se-demarquer",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg/1280px-Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "HaeB — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true,
   "themeOK": true
  }
 ]
