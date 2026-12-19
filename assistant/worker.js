@@ -175,25 +175,27 @@ async function listeModeles(env, niveaux, niveau) {
 // le suivant si le premier est saturé ou ne commence pas à écrire assez vite.
 async function diffuserIA(env, messages, { max = 900, niveau = 'fort' } = {}, surTexte) {
   const essais = (await listeModeles(env, await organisationIA(env), niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
-  let derniere = '';
-  for (const [fournisseur, modele] of essais) {
+  if (!essais.length) throw new Error('IA saturée pour le moment');
+  // Les deux meilleurs modèles partent ensemble ; si aucun n'écrit au bout de 3 s, le suivant part aussi.
+  // Le premier qui écrit gagne (les autres sont arrêtés) : on garde le modèle le plus intelligent qui répond vite.
+  let derniere = '', gagnant = null, fini = false;
+  const controles = [];
+  const unEssai = async ([fournisseur, modele], c) => {
     const corps = { model: modele, temperature: 0.3, max_tokens: max, messages, stream: true };
     if (/gpt-oss/.test(modele)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
     if (/qwen/.test(modele)) corps.reasoning_effort = 'none';
     if (fournisseur === 'gemini') { corps.reasoning_effort = 'low'; corps.max_tokens = max + 4096; }
     const adresse = fournisseur === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
     const cle = fournisseur === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
-    const c = new AbortController(); let premier = false;
-    const attente = setTimeout(() => { if (!premier) c.abort(); }, 14000);   // aucun mot après 14 s : modèle suivant
     let rep;
     try { rep = await fetch(adresse, { method: 'POST', headers: { 'Authorization': `Bearer ${cle}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: c.signal }); }
-    catch { clearTimeout(attente); derniere = `${modele} : trop lent`; enPause.set(modele, Date.now() + 120e3); continue; }
+    catch { if (!c.signal.aborted) derniere = `${modele} : réseau`; return null; }
     if (!rep.ok) {
-      clearTimeout(attente); derniere = `${modele} : ${rep.status}`;
+      derniere = `${modele} : ${rep.status}`;
       const t = await rep.text().catch(() => '');
       if (rep.status === 429) enPause.set(modele, Date.now() + (/PerDay|per day|limit:\s*0\b/i.test(t) ? 3600e3 : 60e3));
       if (rep.status === 404 || rep.status === 400) enPause.set(modele, Date.now() + 6 * 3600e3);
-      continue;
+      return null;
     }
     let texte = '', reste = '';
     const lecteur = rep.body.getReader(), dec = new TextDecoder();
@@ -204,21 +206,42 @@ async function diffuserIA(env, messages, { max = 900, niveau = 'fort' } = {}, su
           reste += dec.decode(value, { stream: true });
           const lignes = reste.split('\n'); reste = lignes.pop();
           for (const l of lignes) {
-            const d = l.replace(/^data:\s*/, '').trim(); if (!d || d === '[DONE]' || !l.startsWith('data:')) continue;
+            if (!l.startsWith('data:')) continue;
+            const d = l.slice(5).trim(); if (!d || d === '[DONE]') continue;
             let o; try { o = JSON.parse(d); } catch { continue; }
             const morceau = o.choices?.[0]?.delta?.content || '';
-            if (morceau) { if (!premier) { premier = true; clearTimeout(attente); } texte += morceau; await surTexte(morceau); }
+            if (!morceau) continue;
+            if (!gagnant) { gagnant = c; controles.forEach(x => x !== c && x.abort()); }
+            if (gagnant !== c) return null;
+            texte += morceau; await surTexte(morceau);
           }
         }
         if (done) break;
       }
-    } catch { if (!premier) { derniere = `${modele} : trop lent`; enPause.set(modele, Date.now() + 120e3); continue; } }
-    clearTimeout(attente);
+    } catch { return null; }
     texte = texte.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-    if (texte) return texte;
-    derniere = `${modele} : vide`;
-  }
-  throw new Error(`IA saturée pour le moment (${derniere})`);
+    if (!texte) derniere = `${modele} : vide`;
+    return texte || null;
+  };
+  return await new Promise((ok, ko) => {
+    let i = 0, enCours = 0, minuterie = 0;
+    const lancer = () => {
+      clearTimeout(minuterie);
+      if (fini || gagnant) return;
+      if (i >= essais.length) { if (!enCours) { fini = true; ko(new Error(`IA saturée pour le moment (${derniere})`)); } return; }
+      const c = new AbortController(); controles.push(c); enCours++;
+      const limite = setTimeout(() => { if (gagnant !== c) c.abort(); }, 45000);
+      unEssai(essais[i++], c).then(t => {
+        enCours--; clearTimeout(limite);
+        if (fini) return;
+        if (t && gagnant === c) { fini = true; clearTimeout(minuterie); ok(t); }
+        else if (gagnant === c) { fini = true; ko(new Error('Réponse interrompue')); }
+        else if (!gagnant) lancer();
+      });
+      minuterie = setTimeout(lancer, 3000);
+    };
+    lancer(); setTimeout(lancer, 0);   // les deux meilleurs modèles partent ensemble
+  });
 }
 
 // ---------- Recherche d'informations sur un produit (Google Actualites, Wikipedia, tests deja publies sur le site) ----------
