@@ -131,20 +131,30 @@ void main(){
     const cible = { eveil: 0, reflexion: 0, px: 0, py: 0, pression: 0 }, actuel = { ...cible };
     const onde = { x: 0, y: 0, debut: -10 };
     let teinteIA = 0, phase = Math.random() * 60, debut = performance.now() - Math.random() * 60, image = 0, visible = true, precedent = performance.now();
-    const dimension = () => {
-      const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-      const l = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+    // taille mesurée seulement quand elle change (avant : à chaque image, ce qui forçait le navigateur à tout recalculer)
+    let taille = null;
+    new ResizeObserver(e => { const b = e[0].contentRect; taille = [b.width, b.height]; }).observe(canvas);
+    const dimension = calme => {
+      if (!taille) { const r = canvas.getBoundingClientRect(); taille = [r.width, r.height]; }
+      const dpr = Math.min(calme ? 1.25 : 2, devicePixelRatio || 1);
+      const l = Math.max(2, Math.round(taille[0] * dpr)), h = Math.max(2, Math.round(taille[1] * dpr));
       if (canvas.width !== l || canvas.height !== h) { canvas.width = l; canvas.height = h; gl.viewport(0, 0, l, h); }
     };
+    let dernierDessin = 0;
     const dessiner = maintenant => {
       image = 0;
       if (!visible || !pret) return;
+      // au repos, l'orbe ondule doucement à 20 images/s seulement : elle ne coûte presque rien ;
+      // dès qu'on la survole, qu'on la touche ou que l'IA réfléchit, elle repasse à pleine fluidité
+      const calme = actuel.eveil < 0.02 && actuel.reflexion < 0.02 && actuel.pression < 0.02 && cible.eveil === 0 && cible.reflexion === 0 && cible.pression < 0.02;
+      if (calme && maintenant - dernierDessin < 48) { image = requestAnimationFrame(dessiner); return; }
+      dernierDessin = maintenant;
       // lissage independant de la frequence de l'ecran (60, 90, 120 Hz)
       const dt = Math.min(0.1, (maintenant - precedent) / 1000); precedent = maintenant;
       const k = 1 - Math.exp(-dt * 3.2), kp = 1 - Math.exp(-dt * 6);
       for (const c in cible) actuel[c] += (cible[c] - actuel[c]) * (c === 'pression' ? kp : k);
       cible.pression *= Math.exp(-dt * 2.2);
-      dimension();
+      dimension(calme);
       gl.uniform2f(u.res, canvas.width, canvas.height);
       // temps gardé petit (précision du GPU) et phase intégrée : l'animation accélère en douceur, sans saut
       phase += dt * (1 + 1.1 * actuel.eveil + 2.4 * actuel.reflexion + 1.5 * actuel.pression);

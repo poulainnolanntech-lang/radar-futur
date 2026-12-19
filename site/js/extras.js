@@ -207,29 +207,66 @@
     const dessin = { soleil: astre, 'nuages-soleil': `<g transform="translate(-6 -6) scale(.8)">${astre}</g>${nuage(2, 2)}`, nuages: `${nuage(-4, -4, .7)}${nuage(2, 2)}`, pluie: `${nuage(0, -4)}${gouttes}`, neige: `${nuage(0, -4)}${flocons}`, orage: `${nuage(0, -6)}${eclair}`, brouillard: `${nuage(0, -10, .8)}${brume}` }[type] || nuage();
     return `<svg class="xm-icone" width="${taille}" height="${taille}" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="xm-or" cx=".4" cy=".35"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb020"/></radialGradient><linearGradient id="xm-nuage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdd7ee"/></linearGradient></defs>${dessin}</svg>`;
   }
-  // illustrations de ciel (générées avec ChatGPT) : on essaie la version jour/nuit, puis la version unique
+  // illustrations de ciel (scènes générées avec Google Flow) : on essaie la version jour/nuit, puis la version unique
   // carte.json (écrite par l'installation) relie chaque ciel au fichier image correspondant
   let ILLUS = {};
   const carteIllus = fetch('images-site/meteo/carte.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(c => { ILLUS = c || {}; });
+  // carte.json : pour chaque ciel, l'image du décor vide, l'image avec la promeneuse, la vidéo d'arrivée et la vidéo en boucle
+  const entree = nom => { const e = ILLUS[nom]; return !e ? null : typeof e === 'string' ? { image: e } : e; };
   function choixIllu(type, jour) {
-    const m = jour ? 'jour' : 'nuit', t = type === 'nuages-soleil' && !jour ? 'nuages' : type;
-    const nom = ILLUS[`${t}-${m}`] ? `${t}-${m}` : ILLUS[t] ? t : ILLUS[`${t}-jour`] ? `${t}-jour` : '';
-    return nom ? { nom, url: `images-site/meteo/${encodeURIComponent(ILLUS[nom])}`, nuit: !jour && !nom.endsWith('-nuit') && nom !== 'orage' } : null;
+    const m = jour ? 'jour' : 'nuit', t = type === 'nuages-soleil' ? (jour ? 'nuages-soleil' : 'nuages') : type;
+    const essais = [`${t}-${m}`, t, `${t}-jour`, ...(t === 'nuages-soleil' ? [`nuages-${m}`, 'soleil-jour'] : [])];
+    const nom = essais.find(n => entree(n)); if (!nom) return null;
+    const e = entree(nom), d = 'images-site/meteo/', u = f => f ? d + encodeURIComponent(f) : '';
+    return { nom, url: u(e.personne || e.image), vide: u(e.image), entree: u(e.entree), boucle: u(e.boucle || e.video), nuit: !jour && nom.endsWith('-jour') };
   }
   function illu(type, jour) {
     const c = choixIllu(type, jour);
     return c ? `<img class="xm-illu${c.nuit ? ' xm-nuit' : ''}" alt="" decoding="async" src="${c.url}" onload="this.classList.add('ok')" onerror="this.remove()">` : '';
   }
-  function animerCiel(zone, type, jour) {
-    const choix = choixIllu(type, jour);
-    return choix && zone && window.RFMeteoScene?.monter(zone, choix);
+  // ciel vivant, façon Samsung : la promeneuse arrive (vidéo d'arrivée, une fois), puis la scène vit en boucle.
+  // Les vidéos sont décodées par la puce du téléphone ou de l'ordinateur : fluides même sur un appareil modeste.
+  // Sans vidéo (connexion lente, économie de données, mouvements réduits) : la belle image fixe.
+  function animerCiel(zone, type, jour, avecArrivee = false) {
+    const c = choixIllu(type, jour); if (!c || !zone) return null;
+    zone.closest('.x-meteo, .xm-ciel')?.classList.add('vivant');
+    if (!c.boucle || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return null;
+    const video = (src, poster, boucle) => {
+      const v = document.createElement('video');
+      v.className = `xm-video${c.nuit ? ' xm-nuit' : ''}`; v.muted = true; v.loop = boucle; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.poster = poster; v.src = src;
+      return v;
+    };
+    const boucle = video(c.boucle, c.url, true);
+    let arrivee = null;
+    if (avecArrivee && c.entree) {
+      arrivee = video(c.entree, c.vide, false);
+      zone.appendChild(boucle); zone.appendChild(arrivee);
+      arrivee.addEventListener('playing', () => arrivee.classList.add('ok'), { once: true });
+      // à la fin de l'arrivée, la boucle prend le relais exactement sur la même image
+      // fondu enchaîné : la boucle démarre sous l'arrivée un peu avant la fin, puis l'arrivée s'efface en douceur
+      let passe = false;
+      const relais = () => { if (passe) return; passe = true; boucle.currentTime = 0; boucle.play().catch(() => {}); boucle.classList.add('ok'); requestAnimationFrame(() => arrivee.classList.add('fini')); };
+      arrivee.addEventListener('timeupdate', () => { if (arrivee.duration && arrivee.duration - arrivee.currentTime < 0.9) relais(); });
+      arrivee.addEventListener('ended', relais, { once: true });
+      arrivee.addEventListener('error', relais, { once: true });
+      arrivee.play().catch(relais);
+    } else {
+      zone.appendChild(boucle);
+      boucle.addEventListener('playing', () => boucle.classList.add('ok'), { once: true });
+      boucle.play().catch(() => {});
+    }
+    // économie : rien ne tourne quand ce n'est pas à l'écran
+    const io = new IntersectionObserver(e => { const v = arrivee && !arrivee.classList.contains('fini') ? arrivee : boucle; if (e[0].isIntersecting) v.play().catch(() => {}); else v.pause(); });
+    io.observe(boucle);
+    return { arreter() { io.disconnect(); [boucle, arrivee].forEach(v => { if (!v) return; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }); } };
   }
   const pointsCardinaux = d => ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
   const heure = iso => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   async function donneesMeteo(pos) {
-    const cle = `meteo-${pos.lat},${pos.lon}`, deja = sessionStorage.getItem(cle);
+    const cle = `meteo2-${pos.lat},${pos.lon}`, deja = sessionStorage.getItem(cle);
     if (deja) { try { const d = JSON.parse(deja); if (Date.now() - d.t < 15 * 6e4) return d.j; } catch { /* cache abîmé */ } }
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day,precipitation&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=7`);
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day,precipitation,surface_pressure,visibility,uv_index,cloud_cover&hourly=temperature_2m,weather_code,precipitation_probability,precipitation,is_day,surface_pressure&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,precipitation_sum&timezone=auto&forecast_days=7`);
     if (!r.ok) throw new Error('météo indisponible');
     const j = await r.json(); try { sessionStorage.setItem(cle, JSON.stringify({ t: Date.now(), j })); } catch { /* stockage plein */ }
     return j;
@@ -269,44 +306,91 @@
       const c = j.current, d = j.daily, [txt, type] = ciel(c.weather_code, !!c.is_day);
       zone.innerHTML = `<button type="button" class="x-meteo" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
         ${illu(type, !!c.is_day)}<span class="xm-ville">${R().esc(ville || 'Chez vous')}</span>${iconeMeteo(type, !!c.is_day, 52)}<b>${Math.round(c.temperature_2m)}°</b>
-        <span class="xm-txt">${txt}</span><small>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · voir les prévisions</small></button>`;
+        <span class="xm-txt">${txt}</span><small>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}°</small>
+        <span class="xm-mini">${(() => { const h = j.hourly, i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= Date.now() - 36e5)); return [1, 2, 3, 4].map(k => `<span><small>${new Date(h.time[i0 + k]).getHours()} h</small>${iconeMeteo(ciel(h.weather_code[i0 + k])[1], !!h.is_day?.[i0 + k], 20)}<b>${Math.round(h.temperature_2m[i0 + k])}°</b></span>`).join(''); })()}</span></button>`;
       const tuile = zone.querySelector('.x-meteo');
       tuile.onclick = () => grandeMeteo(pos, j, ville);
-
+      animerCiel(tuile, type, !!c.is_day);
     } catch { zone.innerHTML = '<p class="aide">Météo indisponible pour le moment.</p>'; }
   }
   // la grande fenêtre : fond animé selon le ciel et l'heure, prochaines heures, 7 jours, détails
+  // qualité de l'air (Open-Meteo, gratuit, sans clé)
+  async function qualiteAir(pos) {
+    try { const r = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${pos.lat}&longitude=${pos.lon}&current=european_aqi,pm2_5,pm10&timezone=auto`); return r.ok ? (await r.json()).current : null; } catch { return null; }
+  }
+  const niveauAir = v => v == null ? ['—', 0] : v <= 20 ? ['Bonne', 0.1] : v <= 40 ? ['Correcte', 0.3] : v <= 60 ? ['Moyenne', 0.5] : v <= 80 ? ['Dégradée', 0.7] : v <= 100 ? ['Mauvaise', 0.85] : ['Très mauvaise', 1];
+  // la phrase qui résume les prochaines heures (comme les applis météo des téléphones)
+  function resume(heures, c) {
+    const pluie = heures.slice(1, 13).find(x => (x.pluie ?? 0) >= 50 || x.mm >= 0.3);
+    const enCours = c.precipitation > 0 || [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99, 71, 73, 75].includes(c.weather_code);
+    if (enCours) { const fin = heures.slice(1, 13).find(x => (x.pluie ?? 0) < 30 && x.mm < 0.1); return fin ? `Précipitations jusque vers ${new Date(fin.t).getHours()} h.` : 'Précipitations pour les prochaines heures.'; }
+    if (pluie) return `${[71, 73, 75, 77, 85, 86].includes(pluie.code) ? 'Neige' : 'Pluie'} probable vers ${new Date(pluie.t).getHours()} h (${pluie.pluie ?? 0} %).`;
+    const ts = heures.slice(0, 12).map(x => x.temp), dt = Math.round(Math.max(...ts) - Math.min(...ts));
+    return `Pas de pluie prévue dans les 12 prochaines heures${dt >= 4 ? `, jusqu’à ${Math.round(Math.max(...ts))}°` : ''}.`;
+  }
   function grandeMeteo(pos, j, ville) {
     const c = j.current, d = j.daily, h = j.hourly, [txt, type] = ciel(c.weather_code, !!c.is_day), { esc } = R();
     const maintenant = Date.now(), i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= maintenant - 36e5));
-    const heures = h.time.slice(i0, i0 + 24).map((t, k) => ({ t, temp: h.temperature_2m[i0 + k], code: h.weather_code[i0 + k], pluie: h.precipitation_probability?.[i0 + k], jour: h.is_day?.[i0 + k] }));
+    const heures = h.time.slice(i0, i0 + 25).map((t, k) => ({ t, temp: h.temperature_2m[i0 + k], code: h.weather_code[i0 + k], pluie: h.precipitation_probability?.[i0 + k], mm: h.precipitation?.[i0 + k] || 0, jour: h.is_day?.[i0 + k] }));
     const min = Math.min(...d.temperature_2m_min), max = Math.max(...d.temperature_2m_max), plage = Math.max(1, max - min);
     const jours = d.time.map((t, k) => ({ nom: k === 0 ? 'Aujourd’hui' : new Date(t).toLocaleDateString('fr-FR', { weekday: 'long' }), code: d.weather_code[k], bas: d.temperature_2m_min[k], haut: d.temperature_2m_max[k], pluie: d.precipitation_probability_max?.[k] }));
-    const uv = d.uv_index_max?.[0] ?? null, niveauUV = uv == null ? '' : uv < 3 ? 'faible' : uv < 6 ? 'modéré' : uv < 8 ? 'élevé' : 'très élevé';
-    const fond = document.createElement('div'); fond.className = 'xm-fenetre'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', 'Météo');
+    const uv = c.uv_index ?? d.uv_index_max?.[0] ?? null, niveauUV = uv == null ? '' : uv < 3 ? 'Faible' : uv < 6 ? 'Modéré' : uv < 8 ? 'Élevé' : uv < 11 ? 'Très élevé' : 'Extrême';
+    const lever = Date.parse(d.sunrise[0]), coucher = Date.parse(d.sunset[0]), k = Math.min(1, Math.max(0, (maintenant - lever) / (coucher - lever)));
+    const p3 = h.surface_pressure?.[i0 + 3], tendance = p3 == null ? '' : p3 - c.surface_pressure > 0.8 ? 'en hausse' : c.surface_pressure - p3 > 0.8 ? 'en baisse' : 'stable';
+    const vis = c.visibility == null ? null : c.visibility / 1000;
+    const pluie12 = heures.slice(0, 12), maxMm = Math.max(0.5, ...pluie12.map(x => x.mm));
+    // courbe des températures heure par heure
+    const ts = heures.map(x => x.temp), lo = Math.min(...ts), hi = Math.max(...ts), L = 62, pt = (v, i) => [i * L + L / 2, 10 + (hi - v) / Math.max(1, hi - lo) * 34];
+    const chemin = ts.map((v, i) => { const [x, y] = pt(v, i); if (!i) return `M${x},${y}`; const [x0, y0] = pt(ts[i - 1], i - 1); return `C${x0 + L / 2},${y0} ${x - L / 2},${y} ${x},${y}`; }).join(' ');
+    const tete = `<div class="xm-actuel"><span class="xm-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(ville || 'Chez vous')}</span><div class="xm-gros">${Math.round(c.temperature_2m)}°</div><b>${txt}</b><span>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · ressenti ${Math.round(c.apparent_temperature)}°</span><p class="xm-resume">${resume(heures, c)}</p></div>`;
+    const carte = (titre, ic, corps, cls = '') => `<div class="xm-bloc xm-carte ${cls}"><h3><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${titre}</h3>${corps}</div>`;
+    const fond = document.createElement('div'); fond.className = 'xm-fenetre'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', `Météo à ${ville || 'votre position'}`);
     fond.innerHTML = `<div class="xm-ciel" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
-      <div class="xm-decor" aria-hidden="true">${illu(type, !!c.is_day)}<i class="xm-astre"></i><i class="xm-n1"></i><i class="xm-n2"></i><i class="xm-n3"></i><div class="xm-precip"></div></div>
+      <div class="xm-decor" aria-hidden="true">${illu(type, !!c.is_day)}</div>
+      <div class="xm-scene-texte">${tete}</div>
+      <div class="xm-haut"><button type="button" class="icone-bouton xm-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="bouton discret xm-changer">Changer de ville</button></div>
       <div class="xm-contenu">
-        <div class="xm-haut"><button type="button" class="icone-bouton xm-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="bouton discret xm-changer">Changer de ville</button></div>
-        <div class="xm-actuel"><span class="xm-lieu">${esc(ville || 'Chez vous')}</span><div class="xm-gros">${Math.round(c.temperature_2m)}°</div><b>${txt}</b><span>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · ressenti ${Math.round(c.apparent_temperature)}°</span></div>
-        <section class="xm-bloc"><h3>Prochaines heures</h3><div class="xm-heures">${(() => { const ts = heures.map(x => x.temp), lo = Math.min(...ts), hi = Math.max(...ts), pt = (v, k) => `${k * 58 + 29},${8 + (hi - v) / Math.max(1, hi - lo) * 30}`; return `<svg class="xm-courbe" width="${heures.length * 58}" height="46" aria-hidden="true"><polyline points="${ts.map(pt).join(' ')}"/>${ts.map((v, k) => `<circle cx="${pt(v, k).split(',')[0]}" cy="${pt(v, k).split(',')[1]}" r="3"/>`).join('')}</svg>`; })()}${heures.map((x, k) => `<div><small>${k === 0 ? 'Maint.' : new Date(x.t).getHours() + ' h'}</small>${iconeMeteo(ciel(x.code)[1], !!x.jour, 30)}<b>${Math.round(x.temp)}°</b>${x.pluie ? `<em>${x.pluie} %</em>` : '<em></em>'}</div>`).join('')}</div></section>
-        <section class="xm-bloc"><h3>7 jours</h3><ul class="xm-jours">${jours.map(x => `<li><span>${esc(x.nom)}</span>${iconeMeteo(ciel(x.code)[1], true, 28)}<em>${x.pluie ? `${x.pluie} %` : ''}</em><small>${Math.round(x.bas)}°</small><i class="xm-barre"><b style="left:${(x.bas - min) / plage * 100}%;right:${(max - x.haut) / plage * 100}%"></b></i><small>${Math.round(x.haut)}°</small></li>`).join('')}</ul></section>
+        <div class="xm-mobile-tete">${tete}</div>
+        <section class="xm-bloc xm-apparait"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Prochaines 24 heures</h3>
+          <div class="xm-heures"><svg class="xm-courbe" width="${heures.length * L}" height="54" aria-hidden="true"><defs><linearGradient id="xm-grad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="xm-aire" d="${chemin} L${(heures.length - 1) * L + L / 2},54 L${L / 2},54 Z"/><path class="xm-ligne" d="${chemin}"/>${ts.map((v, i) => `<circle cx="${pt(v, i)[0]}" cy="${pt(v, i)[1]}" r="3"/>`).join('')}</svg>
+          ${heures.map((x, i) => `<div><b>${Math.round(x.temp)}°</b>${iconeMeteo(ciel(x.code, !!x.jour)[1], !!x.jour, 30)}<em>${(x.pluie ?? 0) >= 10 ? `${x.pluie} %` : ''}</em><small>${i === 0 ? 'Maint.' : new Date(x.t).getHours() + ' h'}</small></div>`).join('')}</div></section>
+        ${pluie12.some(x => x.mm > 0) ? `<section class="xm-bloc xm-apparait"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Précipitations (12 h)</h3><div class="xm-barres-pluie">${pluie12.map((x, i) => `<div title="${x.mm} mm"><i style="height:${Math.max(4, x.mm / maxMm * 100)}%;${x.mm ? '' : 'opacity:.25'}"></i><small>${i % 3 === 0 ? (i ? new Date(x.t).getHours() + ' h' : 'Maint.') : ''}</small></div>`).join('')}</div><small class="xm-note">Total aujourd’hui : ${d.precipitation_sum?.[0] ?? 0} mm</small></section>` : ''}
+        <section class="xm-bloc xm-apparait"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>7 jours</h3><ul class="xm-jours">${jours.map(x => `<li><span>${esc(x.nom)}</span>${iconeMeteo(ciel(x.code)[1], true, 28)}<em>${(x.pluie ?? 0) >= 10 ? `${x.pluie} %` : ''}</em><small>${Math.round(x.bas)}°</small><i class="xm-barre"><b style="left:${(x.bas - min) / plage * 100}%;right:${(max - x.haut) / plage * 100}%"></b></i><small>${Math.round(x.haut)}°</small></li>`).join('')}</ul></section>
         <div class="xm-details">
-          <div class="xm-bloc"><h3>Vent</h3><b>${Math.round(c.wind_speed_10m)} km/h</b><small>${pointsCardinaux(c.wind_direction_10m)}</small></div>
-          <div class="xm-bloc"><h3>Humidité</h3><b>${Math.round(c.relative_humidity_2m)} %</b><small>${c.precipitation ? `${c.precipitation} mm en ce moment` : 'pas de pluie en ce moment'}</small></div>
-          <div class="xm-bloc"><h3>Indice UV</h3><b>${uv == null ? '—' : Math.round(uv)}</b><small>${niveauUV}</small></div>
-          <div class="xm-bloc"><h3>Soleil</h3><b>${heure(d.sunrise[0])}</b><small>coucher ${heure(d.sunset[0])}</small></div>
+          ${carte('Vent', '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>', `<div class="xm-boussole"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><text x="50" y="16">N</text><text x="88" y="54">E</text><text x="50" y="94">S</text><text x="12" y="54">O</text><g style="transform:rotate(${c.wind_direction_10m + 180}deg);transform-origin:50px 50px"><path class="xm-fleche" d="M50 18 L57 50 L50 44 L43 50 Z"/></g></svg><div><b>${Math.round(c.wind_speed_10m)}</b><small>km/h</small></div></div><small>Vient du ${pointsCardinaux(c.wind_direction_10m)} · rafales ${Math.round(c.wind_gusts_10m ?? c.wind_speed_10m)} km/h</small>`)}
+          ${carte('Lever et coucher', '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v3M4.9 9.9l2 2M19.1 9.9l-2 2"/>', `<svg class="xm-arc" viewBox="0 0 200 90" aria-hidden="true"><path class="xm-arc-fond" d="M10 80 A90 70 0 0 1 190 80"/><path class="xm-arc-fait" d="M10 80 A90 70 0 0 1 190 80" style="stroke-dasharray:${(k * 245).toFixed(0)} 400"/><line x1="0" y1="80" x2="200" y2="80"/>${c.is_day ? `<circle class="xm-arc-soleil" cx="${(100 - 90 * Math.cos(Math.PI * k)).toFixed(1)}" cy="${(80 - 70 * Math.sin(Math.PI * k)).toFixed(1)}" r="7"/>` : ''}</svg><div class="xm-deux"><span>Lever <b>${heure(d.sunrise[0])}</b></span><span>Coucher <b>${heure(d.sunset[0])}</b></span></div>`)}
+          ${carte('Indice UV', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>', `<b class="xm-grand">${uv == null ? '—' : Math.round(uv)}</b><small>${niveauUV}</small><i class="xm-jauge"><b style="left:${Math.min(100, (uv || 0) / 11 * 100)}%"></b></i><small class="xm-note">Max aujourd’hui : ${Math.round(d.uv_index_max?.[0] ?? 0)}</small>`)}
+          ${carte('Humidité', '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', `<b class="xm-grand">${Math.round(c.relative_humidity_2m)} %</b><i class="xm-jauge xm-jauge-eau"><b style="left:${c.relative_humidity_2m}%"></b></i><small class="xm-note">Point de rosée : ${Math.round(c.dew_point_2m ?? 0)}°</small>`)}
+          ${carte('Qualité de l’air', '<path d="M3 12h13a3 3 0 1 0-3-3M3 16h9a3 3 0 1 1-3 3"/>', `<b class="xm-grand xm-air-valeur">…</b><small class="xm-air-niveau">Chargement</small><i class="xm-jauge xm-jauge-air"><b class="xm-air-repere" style="left:0%"></b></i><small class="xm-note xm-air-detail">Indice européen</small>`, 'xm-air')}
+          ${carte('Pression', '<circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/>', `<b class="xm-grand">${Math.round(c.surface_pressure ?? 0)}</b><small>hPa · ${tendance || '—'}</small>`)}
+          ${carte('Ressenti', '<path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/>', `<b class="xm-grand">${Math.round(c.apparent_temperature)}°</b><small class="xm-note">${Math.round(c.apparent_temperature) < Math.round(c.temperature_2m) ? 'Le vent fait paraître plus froid.' : Math.round(c.apparent_temperature) > Math.round(c.temperature_2m) ? 'L’humidité fait paraître plus chaud.' : 'Proche de la température réelle.'}</small>`)}
+          ${carte('Visibilité', '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', `<b class="xm-grand">${vis == null ? '—' : vis >= 10 ? Math.round(vis) : vis.toFixed(1)}</b><small>km · ${vis == null ? '' : vis >= 10 ? 'excellente' : vis >= 4 ? 'bonne' : vis >= 1 ? 'réduite' : 'très faible'}</small>`)}
         </div>
-        <p class="xm-credit">Prévisions <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · lieu © OpenStreetMap</p>
+        <p class="xm-credit">Prévisions et qualité de l’air <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · lieu © OpenStreetMap</p>
       </div></div>`;
     document.body.appendChild(fond); document.body.classList.add('x-sans-defilement');
-    const scene = animerCiel(fond.querySelector('.xm-decor'), type, !!c.is_day);
+    const large = matchMedia('(min-width: 900px)').matches;
+    const scene = animerCiel(fond.querySelector('.xm-decor'), type, !!c.is_day, true);
+    // les cartes apparaissent l'une après l'autre
+    fond.querySelectorAll('.xm-apparait, .xm-carte').forEach((el, i) => el.style.animationDelay = `${0.08 + i * 0.05}s`);
+    // l'heure actuelle au début de la bande horaire
+    qualiteAir(pos).then(q => {
+      const v = q?.european_aqi ?? null, [n, x] = niveauAir(v);
+      fond.querySelector('.xm-air-valeur').textContent = v == null ? '—' : Math.round(v);
+      fond.querySelector('.xm-air-niveau').textContent = v == null ? 'Indisponible' : n;
+      fond.querySelector('.xm-air-repere').style.left = `${x * 100}%`;
+      if (q) fond.querySelector('.xm-air-detail').textContent = `PM2,5 : ${Math.round(q.pm2_5 ?? 0)} µg/m³ · PM10 : ${Math.round(q.pm10 ?? 0)} µg/m³`;
+    });
+    // téléphone : en faisant défiler les prévisions, le ciel se floute et s'assombrit (comme sur les téléphones)
+    const contenu = fond.querySelector('.xm-contenu'), decor = fond.querySelector('.xm-decor');
+    if (!large) { let attente = 0; contenu.addEventListener('scroll', () => { if (attente) return; attente = requestAnimationFrame(() => { attente = 0; decor.style.setProperty('--voile', Math.min(1, contenu.scrollTop / 360).toFixed(3)); }); }, { passive: true }); }
     const fermer = () => { setTimeout(() => scene?.arreter(), 320); fond.classList.add('xm-sort'); document.body.classList.remove('x-sans-defilement'); removeEventListener('keydown', cl); setTimeout(() => fond.remove(), 300); };
     const cl = e => { if (e.key === 'Escape') fermer(); };
     addEventListener('keydown', cl);
     fond.querySelector('.xm-fermer').onclick = fermer;
     fond.addEventListener('click', e => { if (e.target === fond) fermer(); });
     fond.querySelector('.xm-changer').onclick = () => { fermer(); R().memoire.ecrire('meteo-position', null); meteo(document.getElementById('x-meteo')); };
+    fond.querySelector('.xm-fermer').focus({ preventScroll: true });
   }
   async function pageBrief() {
     const { main, esc, lienArticle, etat } = R();

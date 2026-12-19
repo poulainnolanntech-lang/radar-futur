@@ -2,9 +2,9 @@
 // Pages, styles et scripts : la version en mémoire tout de suite, mise à jour en arrière-plan.
 // Données (articles, tests...) : le réseau d'abord, la mémoire si pas de connexion.
 // V doit être la même que le « ?v= » des fichiers dans index.html : ainsi un ancien fichier ne se mélange jamais au nouveau.
-const V = '2026-12-14-r19';
+const V = '2026-12-19-r20';
 const VERSION = `rf-${V}`;
-const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/extras.js?v=${V}`, `js/meteo-scene.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
+const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/extras.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-2.webp',
   'images-site/orbe-ia-grande.webp', 'images-site/logo-site.webp', 'mentions-legales.html', '404.html'];
 const DONNEES = ['data/articles.json', 'data/rubriques.json', 'data/tests.json', 'data/comparatifs.json', 'data/meta.json', 'data/brief.json'];
@@ -27,7 +27,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || req.destination === 'video' || req.headers.has('range')) return;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) {
     // polices Google et images : mémoire d'abord
@@ -35,6 +35,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.pathname.includes('/audio/')) { if (url.pathname.endsWith('index.json')) e.respondWith(reseauDabord(req)); return; }   // voix : lecture directe (avance rapide possible)
+  if (/\.(mp4|webm)$/i.test(url.pathname)) return;                       // vidéos météo : lecture directe par le navigateur (requêtes partielles)
+  if (url.pathname.endsWith('carte.json')) { e.respondWith(reseauDabord(req)); return; }
   if (req.mode === 'navigate') e.respondWith(page(req));                 // ouverture du site ou de l'application
   else if (url.pathname.includes('/data/')) e.respondWith(reseauDabord(req));
   else if (url.pathname.includes('/images/')) e.respondWith(memoireDabord(req));

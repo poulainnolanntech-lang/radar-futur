@@ -2002,26 +2002,140 @@ html.refraction .assistant.apparition, .assistant.apparition { -webkit-backdrop-
 .assistant.apparition::before { opacity: 1; transition: opacity .8s; }
 @media (prefers-reduced-motion: reduce) { .aura-ia, .reflet-ia { display: none; } }
 
-/* Météo — conserver la ligne des toits au-dessus des prévisions. */
-.xm-ciel.vivant .xm-decor { filter: none; transform: none; overflow: hidden; }
-.xm-ciel.vivant .xm-decor .xm-illu { display: block !important; z-index: 0; mask: none; animation: none; transform: none; }
-.xm-ciel.vivant .xm-decor :is(.xm-illu, .xm-scene) { object-fit: cover; object-position: 50% 64%; }
-.xm-ciel.vivant .xm-decor .xm-nuit { filter: brightness(.42) saturate(.8); }
-.xm-ciel.vivant .xm-decor::before { background: linear-gradient(180deg,#06173866, #0b214c70 30%,transparent 54%, transparent 66%, #07193366 82%, #06142aab); }
-.xm-ciel.vivant .xm-actuel { min-height: max(215px, calc(min(100dvh,900px) * .79 - 108px)); padding-top: clamp(8px,4dvh,46px); text-shadow: 0 2px 12px #07183088; }
-@media (min-width:600px) { .xm-ciel.vivant .xm-actuel { min-height: max(215px, calc(min(92vh,860px) * .79 - 108px)); } }
-.xm-ciel.vivant .xm-bloc { background: rgba(8,24,49,.62); backdrop-filter: none; -webkit-backdrop-filter:none; }
-.xm-fenetre, .verre-carte, html.refraction :is(.entete,.barre-app,.assistant) { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-html[data-verre="oui"] :is(.entete,.barre-app,.assistant,.verre-carte) { background-color:color-mix(in srgb,var(--surface) 95%, transparent); }
-.aura-ia { filter:none; }
-.reflet-ia { display:none; }
-.x-meteo .xm-illu.ok { animation:none; object-position:50% 62%; }
-.xm-ciel.vivant:is([data-ciel="soleil"],[data-ciel="nuages-soleil"]) .xm-decor :is(.xm-illu,.xm-scene) { object-position: 76% 64%; }
-.xm-ciel.vivant[data-ciel="orage"] .xm-decor :is(.xm-illu,.xm-scene) { object-position: 19% 64%; }
-.xm-ciel.vivant:is([data-ciel="neige"],[data-ciel="nuages"],[data-ciel="brouillard"]) .xm-decor::before { background:linear-gradient(180deg,#071d3b88,#0b214c99 32%,transparent 55%,transparent 65%,#07193366 82%,#06142aab); }
-.xm-ciel.vivant .xm-actuel span:last-child { opacity:1; font-weight:500; text-shadow:0 1px 5px #061530; }
-.xm-ciel.vivant .xm-haut button { background: #0617364d; color: white; }
-@media (max-height:640px) {
-  .xm-ciel.vivant .xm-actuel { padding-top:0; }
-  .xm-ciel.vivant .xm-gros { font-size:clamp(48px,12dvh,76px); }
+/* ---------- Fluidité (v19) ----------
+   Mesuré sur le vrai site : le flou d'arrière-plan sur les dizaines de cartes qui défilent et le filtre de réfraction
+   divisaient le nombre d'images par seconde par deux. Le flou reste là où il se voit vraiment (en-tête, barre du bas,
+   menus, assistant, fenêtres) ; les cartes gardent leur verre translucide, sans recalcul coûteux à chaque image. */
+main *:not(.rub):not(.marque):not(.x-puce-meteo):not(.xm-bloc), .pied, .pied * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.entete, .barre-app, .menu-deroulant { -webkit-backdrop-filter: blur(14px) saturate(1.8) !important; backdrop-filter: blur(14px) saturate(1.8) !important; }
+.fil-direct { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.assistant:not(.apparition) { -webkit-backdrop-filter: blur(18px) saturate(1.6) !important; backdrop-filter: blur(18px) saturate(1.6) !important; }
+/* cartes : un peu plus opaques pour garder la lisibilité sans flou */
+main .lentille, main .carte, main .tuile, main .carte-test, main .carte-comp { background-color: color-mix(in srgb, var(--surface) 58%, transparent); }
+/* mesuré en vrai : le reflet et le flou de l'aura coûtaient cher pendant l'ouverture → retirés (l'aura reste, en dégradés doux) */
+.reflet-ia { display: none !important; }
+.aura-ia { filter: none !important; background: radial-gradient(50% 50% at 85% 90%, rgba(255, 61, 127, .55), transparent 75%), radial-gradient(55% 55% at 15% 35%, rgba(19, 181, 166, .45), transparent 75%), radial-gradient(60% 50% at 60% 8%, rgba(123, 82, 255, .5), transparent 75%), radial-gradient(45% 45% at 20% 95%, rgba(255, 140, 60, .4), transparent 75%); }
+
+/* =========================== Météo, version complète (v19) =========================== */
+/* tuile du brief : plus riche (4 prochaines heures) */
+.x-meteo { grid-template-rows: auto auto auto auto auto; min-height: 190px; }
+.xm-mini { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .22); }
+.xm-mini > span { display: grid; justify-items: center; gap: 1px; }
+.xm-mini small { font-size: .7rem !important; opacity: .85; }
+.xm-mini b { font-size: .88rem !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+/* fenêtre */
+.xm-ciel .xm-haut { position: absolute; z-index: 3; top: 0; left: 0; right: 0; padding: calc(14px + env(safe-area-inset-top)) 16px 0; pointer-events: none; }
+.xm-ciel .xm-haut > * { pointer-events: auto; }
+.xm-ciel .xm-haut .bouton, .xm-ciel .xm-haut .icone-bouton { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); background: rgba(0, 0, 0, .18); }
+.xm-scene-texte { display: none; }
+.xm-contenu { padding-top: calc(64px + env(safe-area-inset-top)); }
+.xm-lieu { display: inline-flex; align-items: center; gap: 4px; }
+.xm-lieu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.xm-resume { margin: 10px auto 0; max-width: 30ch; font-size: .95rem; line-height: 1.35; opacity: .95; }
+.xm-bloc h3 { display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; }
+.xm-bloc h3 svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+/* bande horaire : température en haut, courbe, icône, pluie, heure */
+.xm-heures { padding-top: 0; position: relative; align-items: start; }
+.xm-heures > div { width: 62px; padding-top: 0; gap: 2px; }
+.xm-heures > div > b { font-size: 1rem; margin-bottom: 52px; }
+.xm-courbe { top: 22px; }
+.xm-courbe .xm-ligne { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 2.2; stroke-linecap: round; }
+.xm-courbe .xm-aire { fill: url(#xm-grad); stroke: none; }
+.xm-courbe polyline { display: none; }
+.xm-heures em { min-height: 14px; }
+.xm-heures small { font-size: .74rem; }
+/* barres de pluie */
+.xm-barres-pluie { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 4px; height: 90px; }
+.xm-barres-pluie > div { display: grid; grid-template-rows: 1fr auto; height: 100%; align-items: end; }
+.xm-barres-pluie i { display: block; width: 100%; border-radius: 4px 4px 2px 2px; background: linear-gradient(#9fd8ff, #4f9dff); animation: xm-monte .8s cubic-bezier(.16, 1, .3, 1) both; transform-origin: bottom; }
+.xm-barres-pluie small { font-size: .66rem; opacity: .8; height: 14px; white-space: nowrap; }
+@keyframes xm-monte { from { transform: scaleY(0); } }
+.xm-note { display: block; margin-top: 6px; font-size: .78rem; opacity: .8; line-height: 1.3; }
+/* cartes de détail */
+.xm-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.xm-carte { min-height: 150px; display: flex; flex-direction: column; }
+.xm-carte .xm-grand { font-size: 2rem; font-weight: 600; line-height: 1.1; display: block; }
+.xm-carte > small { opacity: .85; }
+.xm-jauge { position: relative; display: block; height: 6px; margin-top: auto; border-radius: 6px; background: linear-gradient(90deg, #3ddc84, #ffe14d, #ff9a3d, #ff4d4d, #b04dff); }
+.xm-jauge-eau { background: linear-gradient(90deg, rgba(255, 255, 255, .25), #6fc3ff, #2f7cff); }
+.xm-jauge-air { background: linear-gradient(90deg, #4be3c4, #8ee35b, #ffe14d, #ff9a3d, #ff4d4d, #9b3dff); }
+.xm-jauge b { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(0, 0, 0, .25); transition: left 1s cubic-bezier(.16, 1, .3, 1); }
+.xm-carte .xm-jauge + .xm-note { margin-top: 8px; }
+.xm-boussole { display: flex; align-items: center; gap: 12px; margin: 2px 0 8px; }
+.xm-boussole svg { width: 84px; height: 84px; flex: none; }
+.xm-boussole circle { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 2; stroke-dasharray: 2 5; }
+.xm-boussole text { fill: rgba(255, 255, 255, .8); font: 700 11px system-ui, sans-serif; text-anchor: middle; }
+.xm-boussole .xm-fleche { fill: #fff; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .3)); }
+.xm-boussole g { animation: xm-boussole 1.2s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes xm-boussole { from { opacity: 0; } }
+.xm-boussole div b { font-size: 2rem; font-weight: 600; display: block; line-height: 1; }
+.xm-arc { width: 100%; height: auto; margin: 4px 0; overflow: visible; }
+.xm-arc path { fill: none; stroke-width: 3; stroke-linecap: round; }
+.xm-arc .xm-arc-fond { stroke: rgba(255, 255, 255, .25); stroke-dasharray: 3 6; }
+.xm-arc .xm-arc-fait { stroke: #ffd36b; animation: xm-arc 1.4s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes xm-arc { from { stroke-dasharray: 0 400; } }
+.xm-arc line { stroke: rgba(255, 255, 255, .35); stroke-width: 1; }
+.xm-arc-soleil { fill: #ffd36b; filter: drop-shadow(0 0 8px rgba(255, 211, 107, .9)); }
+.xm-deux { display: flex; justify-content: space-between; font-size: .8rem; opacity: .9; }
+.xm-deux b { display: block; font-size: 1rem; }
+.xm-apparait, .xm-carte { animation: xm-entre .7s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes xm-entre { from { opacity: 0; transform: translateY(16px); } }
+/* téléphone : en-tête dans le défilement (scène d'abord) */
+.xm-mobile-tete .xm-actuel { padding-top: 0; }
+/* grand écran : la scène vivante à gauche, toutes les prévisions à droite, rien de caché */
+@media (min-width: 900px) {
+  .xm-ciel, .xm-ciel.vivant { width: min(1180px, 94vw); height: min(780px, 90vh); border-radius: 30px; }
+  .xm-ciel .xm-decor { right: 46%; }
+  .xm-scene-texte { display: grid; position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; right: 46%; align-content: start; justify-items: center; padding-top: 70px; pointer-events: none; }
+  .xm-scene-texte .xm-actuel { min-height: 0 !important; padding: 20px 24px; }
+  .xm-scene-texte .xm-gros { font-size: 7rem; }
+  .xm-mobile-tete { display: none; }
+  .xm-contenu { left: 54%; padding: 70px 22px 22px; background: linear-gradient(180deg, rgba(8, 14, 40, .55), rgba(8, 14, 40, .72)); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); border-left: 1px solid rgba(255, 255, 255, .12); scrollbar-width: thin; }
+  .xm-ciel.vivant .xm-bloc { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .12); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .xm-ciel .xm-haut { left: auto; right: 0; width: 46%; justify-content: space-between; }
+  .xm-ciel .xm-haut .xm-fermer { order: 2; }
+  .xm-ciel.vivant .xm-decor::before { background: linear-gradient(180deg, rgba(0, 0, 0, .25), transparent 30%, transparent 70%, rgba(0, 0, 0, .3)); }
+  .xm-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (prefers-reduced-motion: reduce) { .xm-apparait, .xm-carte, .xm-barres-pluie i, .xm-arc .xm-arc-fait, .xm-boussole g { animation: none; } }
+
+/* =========================== Météo : illustrations + vidéos (v20) ===========================
+   Plus aucun calcul d'image en direct : l'illustration, puis la vidéo en boucle quand elle existe.
+   Seuls transform et opacity bougent, donc fluide partout. */
+.xm-ciel .xm-decor { filter: none !important; transform: none !important; }
+.xm-illu, .xm-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; -webkit-mask: none !important; mask: none !important; z-index: 0; }
+.xm-illu { opacity: 0; transition: opacity .6s ease; }
+.xm-illu.ok { opacity: 1; animation: xm-camera 45s ease-in-out infinite alternate; transform-origin: 50% 55%; }
+@keyframes xm-camera { from { transform: scale(1.01); } to { transform: scale(1.06); } }
+.xm-video { opacity: 0; transition: opacity .8s ease; }
+.xm-video.ok { opacity: 1; }
+.xm-video.ok ~ .xm-illu, .vivant:has(.xm-video.ok) .xm-illu { animation: none; }
+.xm-nuit { filter: brightness(.5) saturate(.85) hue-rotate(10deg); }
+/* voile qui s'assombrit quand on fait défiler les prévisions (téléphone) */
+.xm-ciel .xm-decor::after { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(6, 10, 28, .55); opacity: var(--voile, 0); pointer-events: none; }
+/* lisibilité de la température : léger dégradé en haut et en bas */
+.xm-ciel.vivant .xm-decor::before { z-index: 1; background: linear-gradient(180deg, rgba(0, 0, 0, .28), rgba(0, 0, 0, .05) 30%, transparent 45%, transparent 68%, rgba(0, 0, 0, .35)) !important; }
+/* tuile du brief : cadrée sur la ville */
+.x-meteo .xm-illu, .x-meteo .xm-video { object-position: 50% 56%; z-index: -1; }
+.x-meteo.vivant::before { background: linear-gradient(90deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .1) 60%, rgba(0, 0, 0, .25)) !important; }
+@media (min-width: 900px) { .xm-illu, .xm-video { object-position: 50% 60%; } }
+@media (prefers-reduced-motion: reduce) { .xm-illu.ok { animation: none; } }
+.vivant .xm-illu { display: block !important; }
+.x-meteo.vivant > .xm-illu, .x-meteo.vivant > .xm-video { position: absolute !important; inset: 0; z-index: -1 !important; border-radius: inherit; }
+.x-meteo { min-height: 200px; }
+@media (min-width: 900px) { .xm-ciel .xm-decor { inset: 0 46% 0 0 !important; width: auto !important; max-width: none !important; } .xm-illu, .xm-video { object-position: 50% 58%; } }
+
+/* ---------- Fluidité générale (v21), mesurée sur un ordinateur modeste ----------
+   L'aurore animée obligeait le navigateur à recalculer le flou de l'en-tête et de la barre à chaque image,
+   et son grain en « mélange » recomposait tout l'écran : elle devient fixe (même rendu, coût quasi nul). */
+.aurore i { animation: none !important; will-change: auto; }
+.aurore::after { mix-blend-mode: normal; opacity: .05; }
+/* vidéo d'arrivée par-dessus la boucle ; elle s'efface quand la boucle prend le relais */
+.xm-video.fini { opacity: 0; transition: opacity .8s ease; }
+/* téléphone : on voit toute la scène (et la promeneuse) avant les prévisions */
+.xm-ciel.vivant .xm-actuel { min-height: calc(min(100dvh, 860px) - 150px); }
+@media (min-width: 600px) { .xm-ciel.vivant .xm-actuel { min-height: calc(min(92vh, 860px) - 150px); } }
+@media (min-width: 900px) { .xm-ciel.vivant .xm-scene-texte .xm-actuel { min-height: 0 !important; } }
+
+/* v22 — scènes Flow : la promeneuse et la ville toujours dans le cadre sur ordinateur */
+@media (min-width: 900px) { .xm-ciel .xm-illu, .xm-ciel .xm-video { object-position: 50% 74%; } }
