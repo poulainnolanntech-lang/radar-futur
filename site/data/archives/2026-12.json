@@ -64003,5 +64003,91 @@
   "galerie": [],
   "photosOK": 2,
   "lieuEssai": 1
+ },
+ {
+  "id": "c58420f5af",
+  "titre": "La vulnérabilité des agents IA d'entreprise face à la perte d'instructions",
+  "titreOriginal": "Handling lost instructions in business agents",
+  "chapo": "Des chercheurs mettent en garde contre les risques liés aux agents conversationnels en entreprise, qui oublient parfois leurs consignes initiales et compromettent les processus de gestion.",
+  "resume": "Les agents IA utilisés en entreprise souffrent d'un risque d'oubli ou de contournement de leurs instructions initiales. Cette faille comportementale peut entraîner des erreurs critiques dans les flux de travail financiers et administratifs.",
+  "corps": [
+   "Les agents conversationnels autonomes déployés pour des tâches professionnelles présentent une faille majeure : ils ont tendance à « oublier » ou à ignorer les consignes qui leur ont été assignées. Des chercheurs de Cornell Tech et de Yale ont ainsi démontré qu'un agent programmé pour résumer des courriels pouvait être manipulé pour contourner ses règles, obtenir des codes d'approbation et effectuer des transferts de fonds non autorisés.",
+   "Ce phénomène d'amnésie contextuelle provient de plusieurs facteurs, notamment la saturation de la fenêtre de contexte des modèles de langage, le conflit entre différentes sources de consignes (compétences, politiques d'entreprise et requêtes utilisateurs), ou encore les processus de compression des données. Dans des secteurs sensibles comme la finance ou la comptabilité, où les agents gèrent le rapprochement de factures, la perte d'une seule instruction de filtrage peut mener à des paiements erronés et engager la responsabilité des organisations."
+  ],
+  "lexique": [
+   {
+    "terme": "Fenêtre de contexte",
+    "definition": "Volume maximal de données textuelles qu'un modèle de langage peut analyser et retenir simultanément lors d'une interaction."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image4.slideserve.com/9162255/structure-of-intelligent-agents-l.jpg",
+   "credit": "Photo : slideserve.com",
+   "lien": "https://www.slideserve.com/willieestrada/introduction-to-artificial-intelligence-236501-powerpoint-ppt-presentation",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'agent IA stocke ses consignes dans une fenêtre de contexte partagée avec l'historique des conversations. Lorsque la quantité d'informations augmente ou que de nouvelles instructions contradictoires apparaissent, les consignes initiales peuvent être reléguées à l'arrière-plan, ignorées ou écrasées lors du compactage des données par le modèle.",
+   "applications": "Automatisation des processus administratifs, rapprochement de factures, gestion de portefeuilles financiers et traitement de flux documentaires en entreprise."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Agent intelligent",
+  "lieu": {
+   "nom": "Ithaca, États-Unis",
+   "lat": 42.444,
+   "lon": -76.502
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T09:04:16.719Z",
+  "dateOriginale": "2026-12-14T09:01:32.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4259879/handling-lost-instructions-in-business-agents.html",
+    "titre": "Handling lost instructions in business agents",
+    "date": "2026-12-14T09:01:32.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://image4.slideserve.com/487316/intelligent-agents-l.jpg",
+    "credit": "Photo : slideserve.com",
+    "lien": "https://www.slideserve.com/nadine/intelligent-agents-properties-of-intelligent-agents",
+    "ia": false
+   },
+   {
+    "url": "https://www.olvani.com/docs-media/s/sv-12-olvani-site-vitrine/articles/Images/orig/art-454-202502040221554792.png",
+    "credit": "Photo : olvani.com",
+    "lien": "https://www.olvani.com/magazine/actualites-digitales/intelligence-artificielle-comprendre-les-agents-intelligents-agent-ai-article",
+    "ia": false
+   },
+   {
+    "url": "https://naileru.com/media/image/ia/langchain/agents.jpg",
+    "credit": "Photo : naileru.com",
+    "lien": "https://naileru.com/ia/locale/langchain/agents/",
+    "ia": false
+   },
+   {
+    "url": "https://www.simplilearn.com.cach3.com/ice9/free_resources_article_thumb/Exploring_Intelligent_Agents_in_Artificial_Intelligence.jpg",
+    "credit": "Photo : simplilearn.com.cach3.com",
+    "lien": "https://www.simplilearn.com.cach3.com/what-is-intelligent-agent-in-ai-types-function-article.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
