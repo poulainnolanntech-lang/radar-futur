@@ -1,5 +1,115 @@
 [
  {
+  "id": "1f38fae9d1",
+  "titre": "Californie : l'étiquetage obligatoire des contenus générés par IA dès 2027",
+  "titreOriginal": "California Compels Big Tech to Label Media to Reveal Deepfakes",
+  "chapo": "Pour lutter contre les deepfakes, la Californie impose aux géants du numérique de détecter et afficher les signatures cryptographiques des médias créés par l'intelligence artificielle.",
+  "resume": "La loi CAITA oblige les grandes plateformes à révéler l'origine des contenus générés par IA à partir de janvier 2027. Cette mesure vise à contrer les arnaques et la désinformation en rendant les fichiers non étiquetés suspects aux yeux des utilisateurs. Le passage à l'échelle mondiale pose des défis techniques majeurs pour la robustesse des filigranes numériques.",
+  "corps": [
+   "À partir de janvier 2027, la Californie appliquera la phase la plus contraignante de sa loi sur la transparence de l'IA (CAITA). Les grandes plateformes en ligne, comme Meta, seront tenues de détecter les étiquettes génératives intégrées aux images, audios et vidéos, et de les rendre lisibles par les utilisateurs. Cette obligation s'inscrit dans une escalade réglementaire : depuis août 2025, les fournisseurs d'IA générative doivent déjà apposer ces signatures, et dès janvier 2028, les fabricants de smartphones et d'appareils photo devront intégrer des fonctions de marquage (watermarking) directement dans leurs dispositifs.",
+   "La décision s'explique par l'ampleur des dégâts causés par les deepfakes. Selon l'entreprise de cybersécurité Surfshark, les arnaques par usurpation vidéo ont coûté environ 1,73 milliard de dollars aux consommateurs et entreprises en 2025. Un cas emblématique a vu le président d'une banque privée italienne transférer par erreur 95 millions d'euros après avoir été trompé par une vidéo générée par IA. Face à cette menace, la stratégie réglementaire vise à faire du fichier étiqueté la norme : à terme, tout média dépourvu de signature cryptographique devra éveiller les soupçons de l'utilisateur.",
+   "Sur le plan technique, deux approches coexistent. La première repose sur les métadonnées signées, standardisées par la coalition C2PA (Coalition for Content Provenance and Authenticity), créée par Adobe, Microsoft et d'autres acteurs en 2021. Cependant, ces métadonnées sont vulnérables : elles peuvent être supprimées ou modifiées facilement, et leur capture est souvent défaillante. Des tests menés par des chercheurs ont révélé que des outils de Google, Leica, Nikon ou Sony échouaient parfois à conserver ou à générer correctement ces informations lors de la conversion de fichiers.",
+   "C'est pourquoi le « watermarking » (filigrane numérique) gagne du terrain. Contrairement à un filigrane visible, cette technique modifie subtilement les données internes du média pour y cacher une signature. Plus résistante aux compressions, recadrages et manipulations, elle offre une traçabilité plus durable. Nicolas Bodin, PDG de l'entreprise parisienne Label4.AI, considère le watermarking comme la seule approche suffisamment robuste pour garantir la provenance, bien qu'il implique des coûts de calcul et des latences plus élevés lors de l'encodage.",
+   "Le déploiement de ces technologies soulève toutefois des défis de sécurité et d'interopérabilité. Si un filigrane est trop fort ou mal chiffré, il risque d'être détecté ou même contrefait par des attaquants qui inverseraient le processus de génération. Pour éviter la fragmentation, des standards communs sont nécessaires. En octobre 2026, Google a ouvert l'accès public à son outil de vérification SynthID, mais il reste à voir si les autres acteurs du secteur adopteront cette approche ou développeront leurs propres systèmes concurrents, une question cruciale pour l'efficacité globale de la lutte contre la désinformation numérique.",
+   "L'Union européenne a également mis en place des exigences similaires en 2026, alignant ainsi la réglementation mondiale sur cette trajectoire. Pour les ingénieurs, l'année 2027 marquera le passage de la théorie à la pratique industrielle : il faudra déployer des logiciels et du matériel capables de gérer ces signatures à l'échelle du web, tout en assurant leur durabilité face aux manipulations quotidiennes des fichiers numériques."
+  ],
+  "lexique": [
+   {
+    "terme": "Deepfake",
+    "definition": "Contenu audiovisuel falsifié ou synthétisé par intelligence artificielle, souvent utilisé pour imiter une personne réelle de manière trompeuse."
+   },
+   {
+    "terme": "Watermarking (Filigrane numérique)",
+    "definition": "Technique qui insère une signature invisible dans les données d'un fichier média (image, vidéo, audio) pour en prouver l'origine, résistante aux manipulations comme la compression."
+   },
+   {
+    "terme": "C2PA",
+    "definition": "Coalition for Content Provenance and Authenticity, un consortium industriel qui développe des standards ouverts pour signer numériquement les contenus et garantir leur authenticité."
+   },
+   {
+    "terme": "Métadonnées",
+    "definition": "Données descriptives stockées dans l'en-tête d'un fichier numérique, indiquant par exemple la date de création, l'appareil utilisé ou l'origine du contenu."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://spectrum.ieee.org/media-library/image.png?id=68899479&width=1200&height=600&coordinates=0%2C143%2C0%2C144",
+   "credit": "Photo : IEEE Spectrum (AI)",
+   "lien": "https://spectrum.ieee.org/california-deepfake-law",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La loi CAITA impose l'usage de signatures cryptographiques (métadonnées C2PA ou filigranes) intégrées aux fichiers média. Les plateformes doivent extraire et afficher ces informations pour prouver l'origine artificielle du contenu. Le watermarking modifie les pixels ou les échantillons audio de manière imperceptible pour créer une empreinte numérique résistante aux transformations.",
+   "innovation": "L'obligation légale de rendre la provenance des contenus générés par IA transparente et vérifiable par l'utilisateur final, en passant de simples métadonnées vulnérables à des systèmes de watermarking cryptographiques plus robustes.",
+   "applications": "Lutte contre les arnaques financières par usurpation d'identité, protection contre la désinformation politique, authentification des médias journalistiques et éducation des utilisateurs à la vérification de l'origine des contenus numériques.",
+   "limites": "Vulnérabilité des métadonnées classiques à la suppression, coûts de calcul élevés pour le watermarking, risque de contrefaçon si les clés cryptographiques sont compromises, et manque d'interopérabilité entre les différents systèmes de marquage des fournisseurs d'IA."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Deepfake",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-19T14:01:15.542Z",
+  "dateOriginale": "2026-12-19T14:00:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "IEEE Spectrum (AI)",
+    "url": "https://spectrum.ieee.org/california-deepfake-law",
+    "titre": "California Compels Big Tech to Label Media to Reveal Deepfakes",
+    "date": "2026-12-19T14:00:01.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://spectrum.ieee.org/media-library/abstract-portrait-of-a-bespectacled-person-fragmented-by-digital-glitch-blocks.png?id=68899479&width=1200&height=1200&coordinates=357%2C0%2C358%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/california-deepfake-law",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/abstract-portrait-of-a-bespectacled-person-fragmented-by-digital-glitch-blocks.png?id=68899479&width=2000&height=1500&coordinates=142%2C0%2C143%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/california-deepfake-law",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/abstract-portrait-of-a-bespectacled-person-fragmented-by-digital-glitch-blocks.png?id=68899479&width=1245&height=700&coordinates=0%2C81%2C0%2C81",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/california-deepfake-law",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Dictators_-_Kim_Jong-Un_by_RepresentUs.webm/1280px-Dictators_-_Kim_Jong-Un_by_RepresentUs.webm.jpg",
+    "credit": "RepresentUs — CC BY 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Dictators_-_Kim_Jong-Un_by_RepresentUs.webm",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/abstract-portrait-of-a-bespectacled-person-fragmented-by-digital-glitch-blocks.png?id=68899479&width=1200&height=771",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/california-deepfake-law",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "8cadde8694",
   "titre": "Des géants des data centers s'installent dans un Texas assoiffé",
   "titreOriginal": "Les habitants n'ont pas eu le droit de laver leur voiture à cause de la sécheresse, quatre gigantesques centres de données doivent pourtant sortir de terre près de chez eux",
@@ -85371,84 +85481,6 @@
   ],
   "sourcesRedigees": 2,
   "themeOK": true,
-  "photosOK": 2
- },
- {
-  "id": "b82d6a345c",
-  "titre": "Devoteam parie sur les ingénieurs de terrain pour l'IA",
-  "titreOriginal": "Godefroy de Bentzmann (Devoteam) : « On n’est plus à améliorer les processus, on bouleverse les modèles »",
-  "chapo": "Face à la nécessité d'obtenir des résultats économiques mesurables, les entreprises intègrent l'intelligence artificielle en profondeur grâce à de nouvelles méthodes d'ingénierie.",
-  "resume": "L'intégration de l'intelligence artificielle en entreprise évolue vers la transformation des modèles économiques et non plus une simple recherche de productivité. Pour y parvenir, des sociétés comme Devoteam misent sur les ingénieurs de terrain, dits Forward Deployed Engineers, et sur l'utilisation des ontologies pour structurer les données.",
-  "corps": [
-   "Après trois années d'investissements axés sur la productivité individuelle, les entreprises cherchent désormais à obtenir des résultats économiques mesurables grâce à l'intelligence artificielle. Selon Godefroy de Bentzmann, dirigeant de Devoteam, seule une infime minorité d'organisations explore actuellement la transformation profonde de leurs modèles économiques.",
-   "Pour combler cet écart, le modèle des Forward Deployed Engineers, popularisé par Palantir, gagne en popularité. Il s'agit d'associer des ingénieurs maîtrisant le cloud et l'IA à des experts capables de comprendre les contraintes sectorielles de chaque client. Cette approche s'appuie également sur des architectures de données repensées, faisant appel aux ontologies pour structurer et donner du sens aux informations au-delà des logiciels de gestion traditionnels."
-  ],
-  "lexique": [
-   {
-    "terme": "Forward Deployed Engineer (FDE)",
-    "definition": "Ingénieur informatique travaillant directement au sein des équipes clientes pour relier les compétences techniques aux besoins métiers."
-   },
-   {
-    "terme": "Ontologie",
-    "definition": "Modèle de données formalisant les relations entre différents concepts d'un domaine pour les rendre exploitables par des systèmes informatiques."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/godefroy_de_bentzmann_devoteam_jpg_e8aa8543ab.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/it-direction/godefroy-de-bentzmann-devoteam-on-n-est-plus-a-ameliorer-les-processus-on-bouleverse-les-modeles",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les Forward Deployed Engineers travaillent au plus près des équipes clientes pour analyser les sources d'information, comprendre les processus métiers et qualifier les données indispensables aux projets d'intelligence artificielle.",
-   "applications": "Transformation des modèles économiques des entreprises, optimisation des processus industriels et financiers, et structuration avancée des données d'entreprise."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Devoteam",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T08:13:25.900Z",
-  "dateOriginale": "2026-12-14T08:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/it-direction/godefroy-de-bentzmann-devoteam-on-n-est-plus-a-ameliorer-les-processus-on-bouleverse-les-modeles",
-    "titre": "Godefroy de Bentzmann (Devoteam) : « On n’est plus à améliorer les processus, on bouleverse les modèles »",
-    "date": "2026-12-14T08:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Dev_logo_rgb.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "credit": "Unknown author Unknown author — Public domain, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Dev_logo_rgb.png",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/noemie_coget_tech_rocks_summit_2026_jpg_15da72ed24.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/it-direction/godefroy-de-bentzmann-devoteam-on-n-est-plus-a-ameliorer-les-processus-on-bouleverse-les-modeles",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]
