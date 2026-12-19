@@ -1,5 +1,67 @@
 [
  {
+  "id": "a5404f6d8b",
+  "titre": "Anthropic bloque Claude Opus pour le préentraînement des IA",
+  "titreOriginal": "Sécurité ou monopole ? Anthropic bloque l’usage de Claude Opus pour la recherche en IA et déclenche un tollé",
+  "chapo": "La décision d'Anthropic de restreindre l'usage de son prochain modèle Claude Opus pour le préentraînement des intelligences artificielles suscite de vives réactions dans le secteur.",
+  "resume": "Anthropic a décidé de bloquer l'utilisation de son futur modèle Claude Opus pour le préentraînement des grands modèles de langage, invoquant des risques liés à la sécurité et aux technologies sensibles. Cette mesure unilatérale provoque un tollé parmi les développeurs et les acteurs de l'IA ouverte.",
+  "corps": [
+   "Sam McCandlish, cofondateur d'Anthropic, a annoncé que le prochain Claude Opus refusera de participer au préentraînement des modèles de langage, étape cruciale où l'IA ingère de grandes quantités de données. Ce blocage s'applique à tous, des étudiants aux laboratoires de recherche, avec un basculement automatique vers des versions plus anciennes en cas de refus.",
+   "Pour justifier cette décision, l'entreprise met en avant les risques de prolifération de technologies non sécurisées, notamment en matière de cybersécurité et de conception d'armes biologiques. Elle pointe également le besoin de contrer les multiplicateurs de puissance de calcul et de freiner la concurrence, en particulier face aux laboratoires chinois confrontés à des pénuries de puces."
+  ],
+  "lexique": [
+   {
+    "terme": "Préentraînement",
+    "definition": "Première étape de fabrication d'un modèle de langage où l'IA ingère d'importants volumes de données textuelles pour apprendre les structures de la langue."
+   },
+   {
+    "terme": "Grand modèle de langage",
+    "definition": "Modèle d'intelligence artificielle entraîné sur un volume massif de textes pour comprendre et générer du langage naturel."
+   }
+  ],
+  "videos": [
+   "n-jlJphlj-4"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système analyse les requêtes liées au préentraînement des modèles de langage et refuse d'exécuter celles impliquant cette étape clé, basculant si besoin vers une version logicielle antérieure.",
+   "applications": "Développement de grands modèles de langage, recherche en intelligence artificielle et cybersécurité."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-19T15:59:51.724Z",
+  "dateOriginale": "2026-12-19T15:55:05.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3372291_securite-ou-monopole-anthropic-bloque-lusage-de-claude-opus-pour-la-recherche-en-ia-et-declenche-un-tolle",
+    "titre": "Sécurité ou monopole ? Anthropic bloque l’usage de Claude Opus pour la recherche en IA et déclenche un tollé",
+    "date": "2026-12-19T15:55:05.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "videoFr": true
+ },
+ {
   "id": "e55d896a75",
   "titre": "BYD prépare un SUV électrique surpuissant pour 2027",
   "titreOriginal": "Calendrier secret de BYD : toutes les nouveautés que le constructeur chinois prépare pour 2027",
@@ -85337,102 +85399,6 @@
     "url": "https://gbaike-image.cdn.bcebos.com/730e0cf3d7ca7bcb0416c6abbe096b63f724a8c0/730e0cf3d7ca7bcb0416c6abbe096b63f724a8c0_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_400,limit_1",
     "credit": "Photo : baike.baidu.com",
     "lien": "https://baike.baidu.com/fr/item/Android/1542755",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "e506925a52",
-  "titre": "L'outil de code IA de Google use prématurément les SSD",
-  "titreOriginal": "L'outil de code IA de Google userait les SSD à toute vitesse : jusqu'à 210 To écrits chez un développeur",
-  "chapo": "Un bug dans l'environnement de programmation Google Antigravity entraîne une réécriture excessive de données, réduisant rapidement la durée de vie des disques SSD des développeurs.",
-  "resume": "L'outil de code Google Antigravity souffre d'un défaut majeur qui provoque l'écriture massive et répétée de fichiers journaux en arrière-plan. Cette surconsommation anormale des disques SSD inquiète la communauté des développeurs, sans réaction officielle de Google pour le moment.",
-  "corps": [
-   "Plusieurs développeurs ont sonné l'alerte concernant Google Antigravity, un environnement de programmation piloté par intelligence artificielle. En cause, un fichier journal qui est réécrit en intégralité chaque seconde lorsqu'une tâche tourne en arrière-plan, provoquant une usure prématurée et massive des composants de stockage.",
-   "Sur certaines machines, les volumes de données écrits atteignent des sommets, grignotant une part importante de l'endurance garantie des SSD en seulement quelques mois d'utilisation. Le problème a pu être reproduit sur différents systèmes d'exploitation, de macOS à Windows en passant par Linux, mettant en lumière un défaut de conception persistant dans la gestion des processus de l'application."
-  ],
-  "lexique": [
-   {
-    "terme": "SSD",
-    "definition": "Disque de stockage électronique à mémoire flash, rapide mais dont l'usure dépend du volume total de données écrites."
-   },
-   {
-    "terme": "TBW",
-    "definition": "Téraoctets écrits, un indicateur qui mesure la quantité maximale de données qu'un SSD peut encaisser avant que son fabricant ne garantisse plus son bon fonctionnement."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2416006/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'application réécrit l'intégralité d'un fichier journal à chaque modification en arrière-plan, générant un volume d'écritures disproportionné par rapport aux données réellement ajoutées.",
-   "applications": "Développement logiciel et programmation assistée par intelligence artificielle."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Google",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T08:39:42.297Z",
-  "dateOriginale": "2026-12-14T08:37:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
-    "titre": "L'outil de code IA de Google userait les SSD à toute vitesse : jusqu'à 210 To écrits chez un développeur",
-    "date": "2026-12-14T08:37:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/58b955f12416006/6800x5100/smart/ssd-nvme.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2476897/raw.webp?fit=smartCrop&width=720&height=300&hash=2f155b29c275c0a2d825313b58d92b1294c93ca8",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2481916/raw.webp?fit=smartCrop&width=720&height=300&hash=a783d3dfd31ffecc5ba82ed667335bdb8075903a",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2484091/raw.webp?fit=smartCrop&width=720&height=300&hash=5041c5180da40f50642881000ec892fa70325e94",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2484781/raw.webp?fit=smartCrop&width=720&height=300&hash=a9e35e2cd0cbd354ed0cc0bd7bb4bdeba4858e54",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644209-l-outil-de-code-ia-de-google-userait-les-ssd-a-toute-vitesse-jusqu-a-210-to-ecrits-chez-un-developpeur.html",
     "ia": false
    }
   ],
