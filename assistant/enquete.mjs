@@ -184,13 +184,17 @@ export async function rechercheWeb(requetes, { tavilyCle = '', n = 8 } = {}) {
 }
 
 /* ---------- Dossier complet ---------- */
-export async function enqueter(nom, idCategorie, { tavilyCle = '', avecTavily = true } = {}) {
+export async function enqueter(nom, idCategorie, { tavilyCle = '', avecTavily = true, etape = () => {} } = {}) {
   const cat = categorie(idCategorie);
   const mobile = ['smartphone', 'tablette', 'montre'].includes(idCategorie);
+  etape(`Recherche de « ${nom} » : ${mobile ? 'GSMArena, ' : ''}Wikipédia et tests de la presse…`);
   const [wiki, gsm, articles] = await Promise.all([wikipedia(nom), mobile ? gsmarena(nom) : null, presse(nom)]);
+  etape(`Trouvé : ${[gsm && 'fiche technique GSMArena', wiki && 'Wikipédia', articles.length && `${articles.length} article${articles.length > 1 ? 's' : ''} de presse`].filter(Boolean).join(', ') || 'peu de choses'}`);
   // La recherche web (quota limite) ne sert que si les sources gratuites sont maigres
   const maigre = !gsm && (!wiki || wiki.infobox.length < 300);
-  const web = avecTavily && tavilyCle && (maigre || articles.length < 3)
+  const veutWeb = avecTavily && tavilyCle && (maigre || articles.length < 3);
+  if (veutWeb) etape('Recherche complémentaire sur Internet (fiche technique, prix, tests)…');
+  const web = veutWeb
     ? await tavily(tavilyCle, `${nom} ${cat ? cat.singulier : ''} fiche technique caractéristiques prix test note`) : [];
   const sources = [
     ...(gsm ? [{ nom: 'GSMArena', titre: gsm.titre, url: gsm.lien }] : []),
@@ -277,8 +281,24 @@ export async function ficheComplete(nom, idCategorie, demander, options = {}) {
   if (!cat) throw new Error('Catégorie inconnue');
   const dossier = await enqueter(nom, idCategorie, options);
   if (dossier.richesse < 1) throw new Error(`Je n'ai trouvé presque aucune information fiable sur « ${nom} ». Vérifiez le nom exact du modèle.`);
-  const r = await demander(consigneFiche(cat), texteDossier(dossier, options.max || 9000), 1800);
-  const fiche = nettoyerFicheProduit(r, cat, dossier);
+  const etape = options.etape || (() => {});
+  etape('L’IA lit les sources et note chaque critère…');
+  let r = await demander(consigneFiche(cat), texteDossier(dossier, options.max || 9000), 1800);
+  let fiche = nettoyerFicheProduit(r, cat, dossier);
+  // Trop de caractéristiques manquantes : une recherche ciblée sur ce qui manque, puis la fiche est complétée
+  const manque = cat.specs.filter(x => fiche.specs[x.cle] === undefined);
+  if (options.tavilyCle && manque.length > cat.specs.length * 0.35) {
+    etape(`${manque.length} caractéristiques manquantes : recherche ciblée sur Internet…`);
+    const plus = await tavily(options.tavilyCle, `${nom} ${manque.slice(0, 6).map(x => x.nom).join(' ')} caractéristiques techniques`, 6).catch(() => []);
+    if (plus.length) {
+      dossier.web = [...(dossier.web || []), ...plus]; dossier.tavilyUtilise = true;
+      dossier.sources.push(...plus.map(w => ({ nom: (() => { try { return new URL(w.url).hostname.replace(/^www\./, ''); } catch { return 'Web'; } })(), titre: w.titre, url: w.url })).filter(x => x.url && !dossier.sources.some(y => y.url === x.url)));
+      etape('L’IA complète la fiche avec ces nouvelles sources…');
+      const r2 = await demander(consigneFiche(cat), texteDossier(dossier, options.max || 9000), 1800).catch(() => null);
+      const f2 = r2 && nettoyerFicheProduit(r2, cat, dossier);
+      if (f2 && Object.keys(f2.specs).length >= Object.keys(fiche.specs).length) fiche = f2;
+    }
+  }
   // Photo libre de droits de Wikipedia (avec son credit)
   if (dossier.wikipedia?.image && correspondance(nom, dossier.wikipedia.titre) >= 0.75) {
     const c = await creditCommons(dossier.wikipedia.image.fichier).catch(() => null);

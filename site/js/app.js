@@ -89,6 +89,7 @@
   /* ======================= IA (Worker Cloudflare, Groq gratuit) ======================= */
   const assistantURL = (window.RADAR_CONFIG && window.RADAR_CONFIG.assistant) || '';
   let appelsEnCours = 0;
+  const suiviIA = new Set();   // affichages qui suivent les étapes réelles de l'IA
   async function appelIA(action, donnees) {
     appelsEnCours++; document.body.classList.add('ia-reflechit');
     try { return await appelIABrut(action, donnees); }
@@ -98,8 +99,22 @@
     if (!assistantURL) throw new Error('L’IA n’est pas branchée sur cette version du site.');
     let rep;
     try {
-      rep = await fetch(assistantURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...donnees }) });
+      rep = await fetch(assistantURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...donnees, flux: true }) });
     } catch { throw new Error(navigator.onLine ? 'L’IA ne répond pas. Réessayez dans un instant.' : 'Pas de connexion : l’IA a besoin d’Internet.'); }
+    // Réponse en direct : chaque ligne est une vraie étape du travail de l'IA, la dernière contient le résultat
+    if (rep.ok && /ndjson/.test(rep.headers.get('Content-Type') || '') && rep.body) {
+      const lecteurFlux = rep.body.getReader(), dec = new TextDecoder(); let reste = '', fin = null;
+      const traiterLigne = l => { if (!l.trim()) return; let o; try { o = JSON.parse(l); } catch { return; }
+        if (o.etape) suiviIA.forEach(f => f(o.etape)); if (o.erreur) throw new Error(o.erreur); if (o.fin) fin = o.fin; };
+      for (;;) {
+        const { value, done } = await lecteurFlux.read().catch(() => ({ done: true }));
+        if (value) { reste += dec.decode(value, { stream: true }); const lignes = reste.split('\n'); reste = lignes.pop(); lignes.forEach(traiterLigne); }
+        if (done) break;
+      }
+      traiterLigne(reste);
+      if (!fin) throw new Error('L’IA a été interrompue. Réessayez dans un instant.');
+      return fin;
+    }
     let json = {};
     try { json = await rep.json(); } catch { /* réponse vide */ }
     if (!rep.ok) throw new Error(json.erreur || 'L’IA est indisponible pour le moment.');
@@ -311,7 +326,7 @@
       ${tests.length ? `<section class="section"><div class="tete-section"><h2>Derniers tests</h2><a class="lien-fleche" href="#/tests">Tous les tests</a></div><div class="rangee">${tests.map(carteTest).join('')}</div></section>` : ''}
       ${comps.length ? `<section class="section"><div class="tete-section"><h2>Comparatifs</h2><a class="lien-fleche" href="#/comparatifs">Tous les comparatifs</a></div><div class="rangee">${comps.map(carteComp).join('')}</div></section>` : ''}
       <section class="section">${radarHTML()}</section>
-      <section class="section"><div class="tete-section"><h2>Toutes les actualités</h2>${masquees.size ? `<button type="button" class="lien-fleche bouton-texte" id="voir-masquees">${pluriel(masquees.size, 'rubrique')} masquée${masquees.size > 1 ? 's' : ''} · Modifier</button>` : ''}</div>${barreFiltres(liste.length)}${listeAvecPlus(liste)}</section>`;
+      <section class="section"><div class="tete-section"><h2>Toutes les actualités</h2><a class="lien-fleche" href="#/actus">L’historique complet</a>${masquees.size ? `<button type="button" class="lien-fleche bouton-texte" id="voir-masquees">${pluriel(masquees.size, 'rubrique')} masquée${masquees.size > 1 ? 's' : ''} · Modifier</button>` : ''}</div>${barreFiltres(liste.length)}${listeAvecPlus(liste)}</section>`;
     brancherFiltres(g => pageAccueil(g));
     $('#bienvenue-ok')?.addEventListener('click', () => { memoire.ecrire('bienvenue', true); $('#bienvenue').remove(); });
     $('#voir-masquees')?.addEventListener('click', () => $('#bouton-reglages').click());
@@ -739,13 +754,16 @@
   // Toujours la voix du site : le fichier préparé à l'avance (Pocket TTS), sinon la voix IA du site créée à la demande (Gemini).
   // La voix de l'appareil n'est plus jamais utilisée.
   const voixDemandees = new Map();
-  async function voixALaDemande(a) {
-    if (voixDemandees.has(a.id)) return voixDemandees.get(a.id);
+  function voixALaDemande(a) {
+    if (!voixDemandees.has(a.id)) { const p = creerVoix(a); voixDemandees.set(a.id, p); p.catch(() => voixDemandees.delete(a.id)); }
+    return voixDemandees.get(a.id);
+  }
+  async function creerVoix(a) {
     const texte = [a.titre, a.chapo, ...(Array.isArray(a.corps) && a.corps.length ? a.corps : [a.resume])].filter(Boolean).join('. ').replace(/\bIA\b/g, 'I.A.');
     if (!assistantURL) throw new Error('La voix du site n’est pas disponible pour le moment.');
     const r = await fetch(assistantURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'voix', texte }) });
     if (!r.ok) { let m = 'La voix du site n’est pas disponible pour le moment.'; try { m = (await r.json()).erreur || m; } catch { /* réponse audio vide */ } throw new Error(m); }
-    const url = URL.createObjectURL(await r.blob()); voixDemandees.set(a.id, url); return url;
+    return URL.createObjectURL(await r.blob());
   }
   const lecteur = {
     async basculer(a) {
@@ -822,7 +840,7 @@
     return `<div class="fiche-tete"><div><div class="surtitre"><span class="rub">${esc(t.categorie || 'Produit')}</span>${t.gamme ? `<span>${esc(t.gamme)}</span>` : ''}<span class="etiquette-origine">${origineTest(t)}</span></div>
         <h1>${esc(t.titre || t.produit)}</h1>${t.resume ? `<p class="chapo">${esc(t.resume)}</p>` : ''}</div>
       <div class="note-bloc">${note(t.noteGlobale, 118)}<small>${t.origineNote === 'testeurs' ? `Moyenne de ${pluriel(nbPresse, 'test')} de la presse` : 'Note de l’IA, d’après les tests et la fiche technique'}${t.origineNote === 'testeurs' && t.noteIA ? `<br>Avis de l’IA : ${nombre(t.noteIA)}/10` : ''}</small></div></div>
-      ${t.image ? `<figure style="margin:24px 0 0">${visuel(t.image, t.id, 'electronique', { badge: true })}</figure>` : ''}
+      ${t.image?.url ? `<figure class="fiche-photo">${imgPhoto(t.image.url, 900, 'loading="lazy" onload="this.parentNode.classList.add(\'ok\')"').replace(/onerror="[^"]*"/, 'onerror="if(!this.dataset.d&amp;&amp;this.dataset.o){this.dataset.d=1;this.src=this.dataset.o}else{this.parentNode.remove()}"')}${t.image.auteur ? `<figcaption>${esc(t.image.auteur)}${t.image.licence ? ` · ${esc(t.image.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
       ${(t.criteres || []).length ? `<h2 class="titre-bloc">Les notes, critère par critère</h2><div class="criteres">${t.criteres.map(c => { const v = Math.max(0, Math.min(10, num(c.note) ?? 0)); return `<div class="critere"><div class="critere-ligne"><span>${esc(c.nom)}</span><span style="color:${couleurNote(v)}">${nombre(v)}/10</span></div><div class="jauge"><i style="width:${v * 10}%;background:${couleurNote(v)}"></i></div>${c.commentaire ? `<p>${esc(c.commentaire)}</p>` : ''}</div>`; }).join('')}</div>` : ''}
       ${(t.pointsForts || []).length || (t.pointsFaibles || []).length ? `<div class="pour-contre"><div class="pour"><h2>Points forts</h2><ul>${(t.pointsForts || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="contre"><h2>Points faibles</h2><ul>${(t.pointsFaibles || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
       ${(t.caracteristiques || []).length ? `<h2 class="titre-bloc">Fiche technique</h2><table class="table"><tbody>${t.caracteristiques.map(c => `<tr><th>${esc(c.nom)}</th><td>${esc(c.valeur)}</td></tr>`).join('')}${precise(t.prixIndicatif) ? `<tr><th>Prix indicatif</th><td>${esc(t.prixIndicatif)}</td></tr>` : ''}</tbody></table>` : ''}
@@ -946,7 +964,7 @@
     const minuterie = animerEtapes(corps);
     try {
       const { comparaison: r } = await appelIA('comparer', { produits: fiches });
-      clearInterval(minuterie);
+      arreterEtapes(minuterie);
       if (!r || !Array.isArray(r.tableau)) throw new Error('L’IA n’a pas pu comparer ces produits. Réessayez.');
       const c = { titre: r.titre, intro: r.intro, produits: fiches.map(t => ({ id: t.id, nom: t.produit, note: t.noteGlobale })), tableau: (r.tableau || []).map(l => ({ critere: enTexte(l.critere), valeurs: (l.valeurs || []).map(enTexte), meilleur: ix(l.meilleur) })),
         pourQui: (Array.isArray(r.pourQui) ? r.pourQui : []).map(enTexte), verdict: enTexte(r.verdict), gagnant: ix(r.gagnant) };
@@ -955,16 +973,18 @@
         <p class="avertissement">Comparaison générée en direct par l’IA à partir des fiches notées du site.</p>`;
       $('#quest-direct').onclick = () => questionnaire(fiches, $('#zone-quest-direct'));
       enregistrerLabo({ type: 'comparer', titre: c.titre || c.produits.map(p => p.nom).join(' vs '), comparaison: c });
-    } catch (e) { clearInterval(minuterie); corps.innerHTML = `<p class="erreur" style="margin-top:18px">${esc(e.message)}</p>`; }
+    } catch (e) { arreterEtapes(minuterie); corps.innerHTML = `<p class="erreur" style="margin-top:18px">${esc(e.message)}</p>`; }
   }
   const etapesIA = etapes => `<div class="etapes-ia" style="margin-top:18px">${etapes.map((e, i) => `<div class="${i ? 'attend' : 'encours'}">${esc(e)}</div>`).join('')}</div>`;
-  function animerEtapes(zone, pas = 2600) {
-    return setInterval(() => {
-      const enCours = $('.etapes-ia .encours', zone); if (!enCours) return;
-      const suite = enCours.nextElementSibling; if (!suite) return;
-      enCours.className = 'fait'; suite.className = 'encours';
-    }, pas);
+  // Liste d'étapes : chaque vraie étape envoyée par l'IA s'ajoute, la précédente est cochée
+  function animerEtapes(zone) {
+    const liste = $('.etapes-ia', zone); if (!liste) return null;
+    liste.innerHTML = `<div class="encours">${esc(liste.querySelector('div')?.textContent || 'Envoi de la demande à l’IA…')}</div>`;
+    const suivre = e => { const l = $('.etapes-ia', zone); if (!l) return; l.querySelector('.encours')?.classList.replace('encours', 'fait'); const d = document.createElement('div'); d.className = 'encours'; d.textContent = e; l.appendChild(d); };
+    suiviIA.add(suivre);
+    return suivre;
   }
+  const arreterEtapes = s => { if (s) suiviIA.delete(s); };
 
   /* ======================= Labo IA ======================= */
   let laboHistorique = memoire.lire('labo', []);
@@ -1061,7 +1081,7 @@
       dessinerHistorique();
     } catch (e) {
       zone.innerHTML = `<div class="erreur">${esc(e.message)}</div>`;
-    } finally { clearInterval(minuterie); document.body.classList.remove('ia-reflechit'); if (bouton) bouton.disabled = false; }
+    } finally { arreterEtapes(minuterie); document.body.classList.remove('ia-reflechit'); if (bouton) bouton.disabled = false; }
   }
 
   /* ======================= Favoris et historique ======================= */
@@ -1159,11 +1179,13 @@
     $('[data-fermer]', f).focus();
     return f;
   }
+  let accueilARefaire = false;
   function montrerFeuille(f) { fermerFeuille(); focusAvant = document.activeElement; f.hidden = false; voile.hidden = false; feuilleOuverte = f; document.body.style.overflow = 'hidden'; $('[data-fermer]', f)?.focus(); }
   function fermerFeuille() {
     if (!feuilleOuverte) return;
     if (feuilleOuverte.dataset.temporaire) feuilleOuverte.remove(); else feuilleOuverte.hidden = true;
     feuilleOuverte = null; voile.hidden = true; document.body.style.overflow = '';
+    if (accueilARefaire) { accueilARefaire = false; if (!location.hash || location.hash === '#/' || location.hash === '#') router(true); }
     $('#bouton-reglages').setAttribute('aria-expanded', 'false');
     focusAvant?.focus?.();
   }
@@ -1200,7 +1222,7 @@
     if (r) {
       if (masquees.has(r.dataset.rub)) masquees.delete(r.dataset.rub); else if (masquees.size < etat.rubriques.length - 1) masquees.add(r.dataset.rub); else return toast('Gardez au moins une rubrique');
       memoire.ecrire('rubriques-masquees', [...masquees]); marquerReglages();
-      if (!location.hash || location.hash === '#/') pageAccueil(true);
+      accueilARefaire = true;   // l'accueil sera remis à jour à la fermeture des réglages (pas pendant : la page sous le panneau disparaissait)
       return;
     }
     const b = e.target.closest('.segments button'); if (!b) return;
@@ -1330,11 +1352,13 @@
   }
   const liensArticles = liste => liste.length ? `<div class="liens">${liste.map(a => `<a href="${lienArticle(a)}">${esc(a.titre)}</a>`).join('')}</div>` : '';
   // L'IA réfléchit : texte lumineux qui raconte ce qu'elle fait, puis réponse qui apparaît mot par mot
+  // Message d'attente : il affiche les vraies étapes envoyées par l'IA (recherche dans les articles, sur Internet, rédaction…)
   function reflexionIA(zone, etapes) {
     zone.innerHTML = `<div class="reflexion-ia"><span class="ri-aura" aria-hidden="true"></span><span class="ri-texte">${esc(etapes[0])}</span></div>`;
-    const t = $('.ri-texte', zone); let i = 0;
-    const m = setInterval(() => { i = Math.min(etapes.length - 1, i + 1); t.classList.add('change'); setTimeout(() => { t.textContent = etapes[i]; t.classList.remove('change'); }, 220); if (i === etapes.length - 1) clearInterval(m); }, 1500);
-    return () => clearInterval(m);
+    const t = $('.ri-texte', zone); let prochain = null;
+    const suivre = e => { clearTimeout(prochain); t.classList.add('change'); prochain = setTimeout(() => { t.textContent = e; t.classList.remove('change'); }, 200); };
+    suiviIA.add(suivre);
+    return () => { suiviIA.delete(suivre); clearTimeout(prochain); };
   }
   const sourcesWeb = l => Array.isArray(l) && l.length ? `<div class="sources-web"><span>Complété par une recherche sur Internet</span>${l.slice(0, 6).map(x => `<a href="${esc(lienSur(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.nom || 'source')}</a>`).join('')}</div>` : '';
   function revelerTexte(el, { suivre = null } = {}) {
@@ -1394,14 +1418,11 @@
       orbes.forEach(x => x.pression());
       orbes.forEach(x => x.eveil(true));
       if (!mouvementReduit()) {
-        // ouverture « IA » : le panneau naît de l'orbe, une aura de couleurs s'épanouit derrière, un reflet le traverse
+        // ouverture : le panneau grandit depuis l'orbe (point de départ calculé à chaque ouverture, toujours au bon endroit)
         const pr3 = p.getBoundingClientRect();
-        const aura = document.createElement('div'); aura.className = 'aura-ia'; aura.setAttribute('aria-hidden', 'true');
-        Object.assign(aura.style, { left: `${pr3.left}px`, top: `${pr3.top}px`, width: `${pr3.width}px`, height: `${pr3.height}px`, transformOrigin: `${r.left + r.width / 2 - pr3.left}px ${r.top + r.height / 2 - pr3.top}px` });
-        document.body.appendChild(aura); setTimeout(() => aura.remove(), 1300);
-        p.classList.add('apparition');
-        if (!$('.reflet-ia', p)) p.insertAdjacentHTML('beforeend', '<span class="reflet-ia" aria-hidden="true"></span>');
-        clearTimeout(basculerAssistant.fin); basculerAssistant.fin = setTimeout(() => p.classList.remove('apparition'), 950);
+        p.style.transformOrigin = `${Math.round(r.left + r.width / 2 - pr3.left)}px ${Math.round(r.top + r.height / 2 - pr3.top)}px`;
+        p.classList.remove('ouvre'); void p.offsetWidth; p.classList.add('ouvre');
+        clearTimeout(basculerAssistant.fin); basculerAssistant.fin = setTimeout(() => p.classList.remove('ouvre'), 600);
       }
       if (matchMedia('(min-width: 861px)').matches) $('#assistant-question').focus();
     }
@@ -1411,7 +1432,7 @@
       <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant">
         <img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="128" height="128"><img class="orbe-img orbe-img-2" src="images-site/orbe-ia-2.webp" alt="" width="128" height="128"><span class="etiquette-orbe">Une question sur l’actu ?</span></button>
       <section class="assistant" id="assistant" hidden aria-label="Assistant Radar Futur">
-        <div class="assistant-tete"><span class="orbe-tete"><img src="images-site/orbe-ia.webp" alt="" width="34" height="34"></span><div><strong>Assistant</strong><small>Retrouve et explique les articles du site</small></div>
+        <div class="assistant-tete"><span class="orbe-tete icone-assistant" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.4c-.5.4-1.3 0-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path class="etincelle" d="M12 6.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg></span><div><strong>Assistant</strong><small>Retrouve et explique les articles du site</small></div>
           <button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
           <div class="bulle ia"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
@@ -1423,7 +1444,7 @@
       </section>`);
     // Orbe vivante (WebGL) : sur le bouton et dans l'en-tête de l'assistant
     const bouton = $('#assistant-ouvrir');
-    const grande = window.RFOrbe?.monter(bouton), petite = window.RFOrbe?.monter($('.assistant-tete .orbe-tete'));
+    const grande = window.RFOrbe?.monter(bouton), petite = null;   // l'en-tête du panneau a sa propre icône (bulle de discussion), distincte de l'orbe
     orbes = [grande, petite].filter(Boolean);
     if (grande) {
       bouton.addEventListener('pointerenter', () => grande.eveil(true));
@@ -1456,7 +1477,7 @@
   addEventListener('scroll', () => { clearTimeout(minuteriePosition); minuteriePosition = setTimeout(sauverPosition, 400); }, { passive: true });
   document.addEventListener('click', e => { if (e.target.closest?.('a[href^="#"]')) sauverPosition(); }, true);
   // Outils partagés avec site/js/produits.js (comparateur, fiches produits, Labo IA)
-  window.RF = { $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, dateRelative, pluriel, questionnaire,
+  window.RF = { $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, arreterEtapes, prechargerVoix: a => { if (!voixDispo(a)) voixALaDemande(a).catch(() => {}); }, dateRelative, pluriel, questionnaire,
     etat, lecteur, voix: () => voixSite, rubrique, lienArticle, icone, mouvementReduit, revelerTexte, reflexionIA, sourcesWeb, imgPhoto, photo,
     ORBE: (t = 20) => ORBE(t),
     partagerLien: async (titre, url) => { try { if (navigator.share) await navigator.share({ title: titre, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié'); } } catch { /* partage annulé */ } } };

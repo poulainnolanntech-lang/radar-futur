@@ -72,7 +72,17 @@ def generer(a, texte, sortie):
         r = lancer(["pocket-tts", "generate", "--language", MODELE, "--voice", VOIX, "--text", texte,
                     "--output-path", str(wav), "-q"])
         if r.returncode != 0 or not wav.exists():
-            raise RuntimeError((r.stderr or r.stdout or "échec")[-400:])
+            # options qui ont changé selon les versions de Pocket TTS : on réessaie avec la forme la plus simple
+            # (le fichier est alors écrit sous le nom par défaut tts_output.wav dans le dossier courant)
+            erreur1 = (r.stderr or r.stdout or "échec")[-300:]
+            for options in (["--language", MODELE], []):
+                r = lancer(["pocket-tts", "generate", *options, "--voice", VOIX, "--text", texte], cwd=tmp)
+                defaut = Path(tmp) / "tts_output.wav"
+                if r.returncode == 0 and defaut.exists():
+                    defaut.rename(wav)
+                    break
+            if not wav.exists():
+                raise RuntimeError(erreur1 + " | " + (r.stderr or r.stdout or "échec")[-300:])
         # MP3 mono 48 kbit/s : léger, lisible partout (iPhone compris)
         r = lancer(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ac", "1", "-ar", "24000",
                     "-codec:a", "libmp3lame", "-b:a", "48k", str(sortie)])

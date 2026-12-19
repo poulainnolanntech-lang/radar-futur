@@ -97,13 +97,17 @@
     const vues = R().memoire.lire('stories-vues', {});
     const fond = document.createElement('div'); fond.className = 'x-stories'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', 'Stories');
     document.body.appendChild(fond); document.body.classList.add('x-sans-defilement');
-    const DUREE = 6500; let t0 = 0, pause = false, ecoule = 0, raf = 0;
+    let duree = 6500, t0 = 0, pause = false, ecoule = 0, raf = 0;
     const rendre = () => {
       const g = groupes[gi], a = g.articles[ai];
+      // story vidéo quand l'actu a une vidéo (YouTube, sans le son, en boucle) ; sinon la photo animée
+      const video = !navigator.connection?.saveData && Array.isArray(a.videos) && /^[\w-]{6,20}$/.test(a.videos[0] || '') ? a.videos[0] : '';
+      duree = video ? 14000 : 6500;
       vues[a.id] = 1; R().memoire.ecrire('stories-vues', Object.fromEntries(Object.entries(vues).slice(-400)));
       fond.innerHTML = `<div class="x-story" data-rub="${esc(a.rubrique)}">
         <img class="x-story-fond" src="${esc(photo(a.image.url, 1100))}" alt="" referrerpolicy="no-referrer">
         <img class="x-story-img" src="${esc(photo(a.image.url, 1100))}" alt="" referrerpolicy="no-referrer">
+        ${video ? `<div class="x-story-video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${encodeURIComponent(video)}&rel=0&iv_load_policy=3&disablekb=1" title="Vidéo de l’actu" allow="autoplay; encrypted-media" tabindex="-1" loading="eager" onload="this.parentNode.classList.add('ok')"></iframe></div><span class="x-story-badge">Vidéo</span>` : ''}
         <div class="x-barres">${g.articles.map((_, k) => `<i><b style="--p:${k < ai ? 1 : 0}"></b></i>`).join('')}</div>
         <div class="x-story-tete"><span class="rub" data-rub="${esc(a.rubrique)}">${esc(g.nom)}</span><small>${R().dateRelative(a.date)}</small><button type="button" class="icone-bouton x-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="x-story-texte"><h2>${esc(a.titre)}</h2><p>${esc(a.chapo || a.resume || '')}</p><a class="bouton plein" href="${lienArticle(a)}">Lire l’article</a></div>
@@ -116,7 +120,7 @@
     };
     const barre = () => fond.querySelectorAll('.x-barres b')[ai];
     const boucle = t => {
-      if (!pause) { const p = Math.min(1, (ecoule + (t - t0)) / DUREE); barre()?.style.setProperty('--p', p); if (p >= 1) { aller(1); } }
+      if (!pause) { const p = Math.min(1, (ecoule + (t - t0)) / duree); barre()?.style.setProperty('--p', p); if (p >= 1) { aller(1); } }
       raf = requestAnimationFrame(boucle);
     };
     const aller = s => {
@@ -173,7 +177,8 @@
     z.innerHTML = `<a class="x-brief-carte" href="#/brief"><div class="x-brief-gauche"><span class="x-etiquette">${!aujourdhui ? 'Le dernier brief' : new Date().getHours() < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</span><h2>${new Date().getHours() < 12 ? 'Bonjour !' : `${salut()}, voici l’essentiel`}</h2>
       <p>${esc(b.titre)} · ${b.sujets.length} sujets${duree ? ` · ${Math.max(1, Math.round(duree / 60))} min à écouter` : ''}</p></div>
       <div class="x-brief-vignettes">${b.sujets.filter(s => s.image).slice(0, 3).map(s => `<span>${R().imgPhoto(s.image, 200, 'loading="lazy"')}</span>`).join('')}</div>
-      <span class="x-brief-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>`;
+      <span class="x-brief-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="x-radar" aria-hidden="true"><span class="x-radar-balai"></span>${b.sujets.slice(0, 5).map((_, i) => { const a = [38, 112, 196, 258, 322][i]; return `<i style="--a:${a}deg;--r:${[.34, .62, .46, .78, .56][i]};--d:${(a / 60 - 6).toFixed(2)}s"></i>`; }).join('')}</span></a>`;
     puceMeteo(z.querySelector('.x-brief-carte'));
   }
   // petite pastille météo sur la carte du brief (seulement si la ville est déjà connue)
@@ -282,19 +287,39 @@
     } catch { return ''; }
   }
   function choisirLieu(zone, ensuite) {
-    zone.innerHTML = `<div class="x-meteo-vide"><span>La météo de chez vous, dans votre brief.</span>
-      <div class="xm-choix"><button type="button" class="bouton plein" id="xm-gps">Me localiser</button><form id="xm-ville"><input class="champ" placeholder="ou tapez une ville" aria-label="Ville" autocomplete="off"></form></div><div id="xm-sugg"></div></div>`;
-    const garder = p => { R().memoire.ecrire('meteo-position', p); ensuite(); };
-    document.getElementById('xm-gps').onclick = () => navigator.geolocation?.getCurrentPosition(p => garder({ lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2) }), () => R().toast('Position refusée : tapez plutôt votre ville'), { timeout: 10000, maximumAge: 36e5 });
-    document.getElementById('xm-ville').onsubmit = async e => {
-      e.preventDefault(); const q = e.target.querySelector('input').value.trim(); if (!q) return;
+    zone.innerHTML = `<div class="x-meteo-vide"><span>La météo de chez vous, dans votre brief.</span><button type="button" class="bouton plein xm-ouvrir-choix">Choisir ma ville</button></div>`;
+    zone.querySelector('.xm-ouvrir-choix').onclick = e => { e.stopPropagation(); fenetreLieu(ensuite); };
+  }
+  // fenêtre de choix de la ville : au-dessus de tout, jamais coupée par la tuile
+  function fenetreLieu(ensuite) {
+    const { esc, memoire, toast } = R();
+    document.querySelector('.xm-modale')?.remove();
+    const m = document.createElement('div'); m.className = 'xm-modale';
+    m.innerHTML = `<div class="xm-lieu" role="dialog" aria-modal="true" aria-label="Choisir la ville de la météo">
+      <div class="xm-lieu-tete"><h2>Ville de la météo</h2><button type="button" class="icone-bouton xm-lieu-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <button type="button" class="bouton plein xm-gps"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Me localiser</button>
+      <form class="xm-lieu-form"><input class="champ" type="search" placeholder="Tapez une ville" aria-label="Ville" autocomplete="off" enterkeyhint="search"></form>
+      <div class="xm-sugg" role="listbox"></div></div>`;
+    document.body.appendChild(m);
+    const fermer = () => { m.classList.add('sort'); setTimeout(() => m.remove(), 200); removeEventListener('keydown', echap); };
+    const echap = e => { if (e.key === 'Escape') fermer(); };
+    addEventListener('keydown', echap);
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('.xm-lieu-fermer')) fermer(); });
+    const garder = p => { memoire.ecrire('meteo-position', p); fermer(); ensuite(); };
+    m.querySelector('.xm-gps').onclick = () => navigator.geolocation?.getCurrentPosition(p => garder({ lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2) }), () => toast('Position refusée : tapez plutôt votre ville'), { timeout: 10000, maximumAge: 36e5 });
+    const champ = m.querySelector('input'), z = m.querySelector('.xm-sugg'); let res = [], minuterie = 0, n = 0;
+    const chercher = async () => {
+      const q = champ.value.trim(), moi = ++n; if (q.length < 2) { z.innerHTML = ''; return; }
       try {
-        const res = (await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=fr`)).json()).results || [];
-        const z = document.getElementById('xm-sugg');
-        z.innerHTML = res.length ? res.map((v, i) => `<button type="button" class="bouton discret" data-i="${i}">${R().esc(v.name)}${v.admin1 ? `, ${R().esc(v.admin1)}` : ''} (${R().esc(v.country_code || '')})</button>`).join('') : '<p class="aide">Ville introuvable.</p>';
-        z.onclick = ev => { const b = ev.target.closest('[data-i]'); if (b) { const v = res[+b.dataset.i]; garder({ lat: +v.latitude.toFixed(2), lon: +v.longitude.toFixed(2), ville: v.name }); } };
-      } catch { R().toast('Recherche de ville impossible'); }
+        const r = (await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=fr`)).json()).results || [];
+        if (moi !== n) return; res = r;
+        z.innerHTML = r.length ? r.map((v, i) => `<button type="button" role="option" data-i="${i}"><b>${esc(v.name)}</b><small>${[v.admin1, v.country].filter(Boolean).map(esc).join(', ')}</small></button>`).join('') : '<p class="aide">Ville introuvable.</p>';
+      } catch { toast('Recherche de ville impossible'); }
     };
+    champ.addEventListener('input', () => { clearTimeout(minuterie); minuterie = setTimeout(chercher, 250); });
+    m.querySelector('form').onsubmit = e => { e.preventDefault(); if (res[0]) garder({ lat: +res[0].latitude.toFixed(2), lon: +res[0].longitude.toFixed(2), ville: res[0].name }); else chercher(); };
+    z.onclick = ev => { const b = ev.target.closest('[data-i]'); if (b) { const v = res[+b.dataset.i]; garder({ lat: +v.latitude.toFixed(2), lon: +v.longitude.toFixed(2), ville: v.name }); } };
+    setTimeout(() => champ.focus(), 60);
   }
   // la tuile (brief) : ville, température, icône animée ; un appui ouvre la grande météo
   async function meteo(zone) {
@@ -389,7 +414,7 @@
     addEventListener('keydown', cl);
     fond.querySelector('.xm-fermer').onclick = fermer;
     fond.addEventListener('click', e => { if (e.target === fond) fermer(); });
-    fond.querySelector('.xm-changer').onclick = () => { fermer(); R().memoire.ecrire('meteo-position', null); meteo(document.getElementById('x-meteo')); };
+    fond.querySelector('.xm-changer').onclick = () => { fermer(); fenetreLieu(() => meteo(document.getElementById('x-meteo'))); };
     fond.querySelector('.xm-fermer').focus({ preventScroll: true });
   }
   async function pageBrief() {
@@ -415,6 +440,8 @@
     </div>`;
     meteo(document.getElementById('x-meteo'));
     document.getElementById('x-ecouter')?.addEventListener('click', () => R().lecteur.basculer(pseudoArticle(b)));
+    // la voix du brief se prépare en arrière-plan : elle démarre tout de suite au clic
+    if (b && document.getElementById('x-ecouter') && !navigator.connection?.saveData) setTimeout(() => R().prechargerVoix?.(pseudoArticle(b)), 1500);
   }
   function pageSuivis() {
     const { main, esc, lienArticle, dateRelative } = R();
@@ -602,7 +629,55 @@
     blocJeux(document.getElementById('x-jeux'));
     surveiller();
   }
-  window.RFExtras = { pages: { brief: pageBrief, suivis: pageSuivis, carte: pageCarte, histoire: pageHistoire, prix: pagePrix, stories: () => { location.hash = '#/'; setTimeout(() => { const g = groupesStories(); if (g.length) ouvrirStories(g, 0); }, 300); } }, accueil, boutonSuivre, suivis, frise, blocPrix };
+
+  /* ---------- Toutes les actus : la totalité des articles enregistrés (fichier du jour + archives mensuelles) ---------- */
+  let toutesCache = null;
+  async function chargerToutes() {
+    if (toutesCache) return toutesCache;
+    const { etat } = R(), vus = new Set(), liste = [];
+    const ajouter = l => { for (const a of l || []) if (a?.id && !vus.has(a.id)) { vus.add(a.id); liste.push(a); } };
+    ajouter(etat.articles);
+    // archives : un fichier par mois (les plus anciens articles quittent le fichier principal)
+    const d = new Date(), mois = [];
+    for (let i = 0; i < 12; i++) { const m = new Date(d.getFullYear(), d.getMonth() - i, 1); mois.push(`${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`); }
+    const res = await Promise.all(mois.map(m => fetch(`data/archives/${m}.json`).then(r => r.ok ? r.json() : []).catch(() => [])));
+    res.forEach(ajouter);
+    liste.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    return (toutesCache = liste);
+  }
+  async function pageToutes(param) {
+    const { main, esc, lienArticle, rubrique, norm, etat, pluriel } = R();
+    document.title = 'Toutes les actus — Radar Futur';
+    main.innerHTML = `<section class="tt"><header class="tt-tete"><h1>Toutes les actus</h1><p class="tt-compte">Chargement des archives…</p>
+      <form class="tt-filtre" role="search"><input class="champ" type="search" placeholder="Filtrer : un mot, une marque, un produit…" aria-label="Filtrer les actus"></form>
+      <div class="puces tt-rubs" role="group" aria-label="Rubriques"></div></header><div class="tt-liste" aria-live="polite"></div><div class="tt-plus"></div></section>`;
+    const toutes = await chargerToutes().catch(() => etat.articles);
+    if (!document.querySelector('.tt')) return;
+    const champ = main.querySelector('.tt-filtre input'), zone = main.querySelector('.tt-liste'), plus = main.querySelector('.tt-plus');
+    let rub = param || '', filtre = [], n = 80;
+    const rubs = [...new Set(toutes.map(a => a.rubrique).filter(Boolean))];
+    const dessinerRubs = () => { main.querySelector('.tt-rubs').innerHTML = `<button type="button" class="puce" data-r="" aria-pressed="${!rub}">Toutes</button>${rubs.map(r => `<button type="button" class="puce" data-r="${esc(r)}" aria-pressed="${rub === r}">${esc(rubrique(r).court)}</button>`).join('')}`; };
+    const jourDe = iso => { const t = new Date(iso), a = new Date(); const j = Math.round((new Date(a.toDateString()) - new Date(t.toDateString())) / 864e5);
+      return j === 0 ? 'Aujourd’hui' : j === 1 ? 'Hier' : t.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', ...(t.getFullYear() !== a.getFullYear() && { year: 'numeric' }) }); };
+    const dessiner = () => {
+      const q = norm(champ.value.trim()).split(/\s+/).filter(Boolean);
+      filtre = toutes.filter(a => (!rub || a.rubrique === rub) && (!q.length || q.every(m => norm(`${a.titre} ${a.resume || ''}`).includes(m))));
+      main.querySelector('.tt-compte').textContent = `${pluriel(filtre.length, 'actu')}${rub || q.length ? ` sur ${toutes.length}` : ' enregistrées sur le site'}${toutes.length ? `, depuis le ${new Date(toutes[toutes.length - 1].date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}` : ''}`;
+      let html = '', jour = '';
+      for (const a of filtre.slice(0, n)) {
+        const j = jourDe(a.date); if (j !== jour) { jour = j; html += `<h2 class="tt-jour">${esc(j.charAt(0).toUpperCase() + j.slice(1))}</h2>`; }
+        html += `<a class="tt-ligne" href="${lienArticle(a)}"><time>${new Date(a.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</time><span class="tt-texte"><span class="rub">${esc(rubrique(a.rubrique).court)}</span><b>${esc(a.titre)}</b></span></a>`;
+      }
+      zone.innerHTML = html || '<p class="aide">Aucune actu ne correspond.</p>';
+      plus.innerHTML = filtre.length > n ? `<button type="button" class="bouton">Afficher ${Math.min(100, filtre.length - n)} actus de plus</button>` : '';
+    };
+    dessinerRubs(); dessiner();
+    champ.addEventListener('input', () => { n = 80; dessiner(); });
+    main.querySelector('.tt-filtre').onsubmit = e => e.preventDefault();
+    main.querySelector('.tt-rubs').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; rub = b.dataset.r; n = 80; dessinerRubs(); dessiner(); };
+    plus.onclick = e => { if (e.target.closest('button')) { n += 100; dessiner(); } };
+  }
+  window.RFExtras = { pages: { brief: pageBrief, actus: pageToutes, suivis: pageSuivis, carte: pageCarte, histoire: pageHistoire, prix: pagePrix, stories: () => { location.hash = '#/'; setTimeout(() => { const g = groupesStories(); if (g.length) ouvrirStories(g, 0); }, 300); } }, accueil, boutonSuivre, suivis, frise, blocPrix };
   const demarrer = () => { reglagesAlertes(); dictee(); };
   new MutationObserver(() => { if (document.getElementById('assistant-form') && !document.querySelector('.x-micro')) dictee(); }).observe(document.body, { childList: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();

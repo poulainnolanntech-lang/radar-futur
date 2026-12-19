@@ -2139,3 +2139,95 @@ main .lentille, main .carte, main .tuile, main .carte-test, main .carte-comp { b
 
 /* v22 — scènes Flow : la promeneuse et la ville toujours dans le cadre sur ordinateur */
 @media (min-width: 900px) { .xm-ciel .xm-illu, .xm-ciel .xm-video { object-position: 50% 74%; } }
+
+/* =====================================================================
+   v23 — finitions : en-tête stable, panneau de l'assistant, fenêtre de ville
+   ===================================================================== */
+/* En-tête : il ne change plus de taille en défilant (le verre liquide était recalculé à chaque image : scintillement
+   et barre noire). Seuls l'ombre et le logo réagissent, en douceur. */
+.entete, body.defile .entete { height: var(--haut-entete) !important; background: var(--vl-fort) !important; transition: box-shadow .4s ease !important; }
+.entete .logo-img { transition: transform .4s cubic-bezier(.2, .8, .2, 1); transform-origin: left center; }
+body.defile .entete .logo-img { width: 42px; height: 42px; transform: scale(.88); }
+@media (max-width: 860px) { body.defile .entete .logo-img { width: 38px; height: 38px; } }
+
+/* Panneau de l'assistant : toujours en verre, il grandit depuis l'orbe (plus d'écran noir, plus de halo qui dépasse) */
+.assistant, .assistant.apparition, html.refraction .assistant.apparition { -webkit-backdrop-filter: blur(22px) saturate(1.7) !important; backdrop-filter: blur(22px) saturate(1.7) !important; background: color-mix(in srgb, var(--surface) 80%, transparent) !important; }
+.assistant:not([hidden]) { animation: none !important; }
+.assistant.ouvre { animation: ia-pousse .5s cubic-bezier(.2, .9, .25, 1) both !important; }
+@keyframes ia-pousse { 0% { opacity: 0; transform: scale(.25); border-radius: 60px; } 45% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.assistant.ouvre .assistant-tete, .assistant.ouvre .assistant-messages, .assistant.ouvre .assistant-saisie { animation: ia-contenu .45s .12s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes ia-contenu { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.aura-ia, .reflet-ia, .assistant::before { display: none !important; }
+.icone-assistant { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #7b52ff, #ff3d7f 60%, #ff6a2b); box-shadow: 0 6px 16px -6px rgba(123, 82, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.icone-assistant svg { width: 22px; height: 22px; fill: rgba(255, 255, 255, .95); stroke: none; }
+.icone-assistant .etincelle { fill: #7b52ff; }
+@media (min-width: 861px) {
+  .assistant { width: 440px !important; height: min(680px, calc(100vh - 130px)) !important; right: 24px !important; bottom: 104px !important; }
+}
+
+/* Fenêtre « Ville de la météo » */
+.xm-modale { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgba(10, 12, 30, .38); animation: xm-modale-in .22s ease both; }
+.xm-modale.sort { animation: xm-modale-out .2s ease both; }
+@keyframes xm-modale-in { from { opacity: 0; } } @keyframes xm-modale-out { to { opacity: 0; } }
+.xm-lieu { width: min(420px, 100%); max-height: min(560px, 100% - 32px); overflow: auto; display: grid; gap: 12px; padding: 18px; border-radius: 24px; background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); border: 1px solid var(--verre-bord, rgba(255, 255, 255, .4)); box-shadow: 0 30px 60px -20px rgba(20, 10, 60, .45); animation: xm-lieu-in .35s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes xm-lieu-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.xm-lieu-tete { display: flex; align-items: center; justify-content: space-between; }
+.xm-lieu-tete h2 { margin: 0; font-size: 1.15rem; }
+.xm-lieu .xm-gps { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.xm-lieu .xm-gps svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.xm-lieu .champ { width: 100%; }
+.xm-sugg { display: grid; gap: 6px; }
+.xm-sugg button { display: grid; text-align: left; gap: 2px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--ligne, rgba(0, 0, 0, .08)); background: color-mix(in srgb, var(--surface) 70%, transparent); color: inherit; font: inherit; cursor: pointer; }
+.xm-sugg button:hover, .xm-sugg button:focus-visible { border-color: var(--accent); }
+.xm-sugg small { color: var(--doux); font-size: .82rem; }
+.x-meteo-vide { display: grid; gap: 10px; align-content: center; height: 100%; }
+
+/* Toutes les actus */
+.tt { width: min(860px, 100% - 32px); margin: 24px auto 60px; }
+.tt-tete h1 { margin: 0 0 4px; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.02em; }
+.tt-compte { margin: 0 0 14px; color: var(--doux); }
+.tt-filtre .champ { width: 100%; height: 46px; }
+.tt-rubs { margin: 12px 0 8px; }
+.tt-jour { position: sticky; top: calc(var(--haut-entete) + 18px); z-index: 2; display: inline-block; margin: 26px 0 8px; padding: 6px 12px; border-radius: 999px; font-size: .95rem; background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--verre-bord, rgba(255, 255, 255, .4)); }
+.tt-ligne { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: baseline; padding: 11px 8px; border-bottom: 1px solid var(--ligne, rgba(0, 0, 0, .07)); color: inherit; text-decoration: none; border-radius: 10px; }
+.tt-ligne:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.tt-ligne time { color: var(--doux); font-variant-numeric: tabular-nums; font-size: .88rem; }
+.tt-texte { display: grid; gap: 3px; }
+.tt-texte .rub { font-size: .74rem; font-weight: 700; color: var(--accent); }
+.tt-texte b { font-weight: 600; line-height: 1.35; }
+.tt-plus { display: flex; justify-content: center; margin-top: 22px; }
+
+/* Carte du brief : un vrai radar balaie l'actualité (chaque point = un sujet du brief). Rotation seule : très léger. */
+.x-brief-carte::after { animation: none !important; opacity: .7; transform: none; }
+.x-brief-carte { min-height: 132px; }
+.x-radar { position: absolute; z-index: -1; right: -70px; top: 50%; width: 340px; height: 340px; margin-top: -170px; border-radius: 50%; pointer-events: none;
+  background: repeating-radial-gradient(circle, transparent 0 41px, rgba(255, 255, 255, .13) 41px 42px), radial-gradient(circle, rgba(var(--c-cyan), .16), transparent 70%);
+  -webkit-mask: radial-gradient(circle, #000 64%, transparent 71%); mask: radial-gradient(circle, #000 64%, transparent 71%); }
+.x-radar::before, .x-radar::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .1); }
+.x-radar::after { transform: rotate(90deg); }
+.x-radar-balai { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 290deg, rgba(var(--c-cyan), .05) 300deg, rgba(var(--c-cyan), .55) 359deg, rgba(255, 255, 255, .8) 360deg); animation: x-balaie 6s linear infinite; will-change: transform; }
+@keyframes x-balaie { to { transform: rotate(360deg); } }
+.x-radar i { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px rgba(var(--c-cyan), .9);
+  transform: rotate(var(--a)) translateY(calc(var(--r) * -150px)); opacity: 0; animation: x-point-radar 6s linear infinite; animation-delay: var(--d); }
+@keyframes x-point-radar { 0% { opacity: 1; scale: 1.5; } 8% { opacity: 1; scale: 1; } 60% { opacity: .15; } 100% { opacity: 0; } }
+.x-brief-carte h2 { animation: x-titre-entre .9s cubic-bezier(.2, .9, .25, 1) both; }
+.x-brief-carte p, .x-brief-carte .x-etiquette { animation: x-titre-entre .9s .12s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes x-titre-entre { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+@media (max-width: 600px) { .x-radar { right: -120px; opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .x-radar-balai, .x-radar i, .x-brief-carte h2, .x-brief-carte p { animation: none; } .x-radar i { opacity: .6; } }
+
+/* Stories vidéo : la vidéo YouTube de l'actu remplit l'écran (sans le son), la photo reste dessous le temps du chargement */
+.x-story-video { position: absolute; inset: 0; overflow: hidden; z-index: 0; container-type: size; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.x-story-video.ok { opacity: 1; transition-delay: 1.2s; }
+.x-story-video iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); border: 0; }
+.x-story-badge { position: absolute; z-index: 3; top: 58px; right: 14px; padding: 4px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; color: #fff; background: rgba(255, 61, 127, .85); }
+.menu-deroulant { left: auto !important; right: -80px; }
+/* Rangées de produits (« À comparer avec ») : chaque carte reste dans sa colonne, plus aucun chevauchement */
+.rangee:has(> .carte-produit) { grid-auto-columns: minmax(270px, 300px); padding: 4px 4px 10px; }
+.rangee .carte-produit { width: auto !important; min-width: 0; }
+.carte-produit .cp-texte h3 { overflow-wrap: anywhere; }
+/* Photo d'une fiche notée : la vraie photo du produit seulement (plus d'illustration générique si elle manque) */
+.fiche-photo { margin: 24px 0 0; display: grid; place-items: center; padding: 22px; border-radius: 22px; background: radial-gradient(80% 90% at 50% 40%, #fff, color-mix(in srgb, var(--surface) 70%, #eef0f6)); border: 1px solid var(--ligne, rgba(0,0,0,.07)); opacity: 0; transition: opacity .4s; }
+.fiche-photo.ok { opacity: 1; }
+.fiche-photo img { max-width: 100%; max-height: 320px; width: auto; height: auto; object-fit: contain; }
+.fiche-photo figcaption { margin-top: 10px; font-size: .75rem; color: #667; }

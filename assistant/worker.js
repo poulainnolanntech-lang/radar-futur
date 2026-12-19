@@ -88,45 +88,62 @@ async function organisationIA(env) {
 // un modèle dont le quota du jour est atteint n'est plus essayé pendant une heure (réponse plus rapide)
 const enPause = new Map();
 async function demanderIA(env, messages, { json = false, max = 900, niveau = 'moyen' } = {}) {
-  let derniere = '';
   const niveaux = await organisationIA(env);
   const essais = (niveaux[niveau] || niveaux.moyen).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !(enPause.get(m) > Date.now()));
-  let secours = '';   // réponse coupée nettement à la fin d'une phrase, si aucun modèle ne fait mieux
-  for (const [fournisseur, modele] of essais) {
+  if (!essais.length) throw new Error('IA saturée pour le moment');
+  // Un seul modèle à la fois, mais s'il tarde, le suivant est lancé en parallèle : la première bonne réponse gagne.
+  // Ainsi un modèle lent ou saturé ne fait plus attendre le lecteur une minute.
+  const relance = max > 1200 ? 8000 : 4000;
+  let derniere = '', secours = '';
+  const unEssai = async ([fournisseur, modele], arret) => {
     const corps = { model: modele, temperature: 0.3, max_tokens: max, messages };
     if (/gpt-oss/.test(modele)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
     if (/qwen/.test(modele)) corps.reasoning_effort = 'none';
-    if (/^gemini/.test(modele)) corps.reasoning_effort = 'low';   // réflexion courte : réponse en quelques secondes
+    if (/^gemini/.test(modele)) corps.reasoning_effort = 'low';
     // chez Google, la réflexion est comptée dans max_tokens : on ajoute une marge, sinon la réponse est coupée en plein milieu
     if (fournisseur === 'gemini') corps.max_tokens = max + 4096;
     if (json && fournisseur === 'groq') corps.response_format = { type: 'json_object' };
     const adresse = fournisseur === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
     const cle = fournisseur === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
-    let rep;
-    // un modèle trop lent cède sa place au suivant (l'assistant doit répondre vite)
-    try { rep = await fetch(adresse, { method: 'POST', headers: { 'Authorization': `Bearer ${cle}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: AbortSignal.timeout(max > 1200 ? 30000 : 16000) }); }
-    catch (e) { derniere = `${modele} : ${e.name === 'TimeoutError' ? 'trop lent' : 'réseau'}`; enPause.set(modele, Date.now() + 120e3); continue; }
+    let rep, trop = false;
+    const c = new AbortController(); arret.addEventListener('abort', () => c.abort(), { once: true });
+    const delaiMax = setTimeout(() => { trop = true; c.abort(); }, max > 1200 ? 40000 : 25000);
+    try { rep = await fetch(adresse, { method: 'POST', headers: { 'Authorization': `Bearer ${cle}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: c.signal }); }
+    catch (e) { if (!arret.aborted) { derniere = `${modele} : ${trop ? 'trop lent' : 'réseau'}`; enPause.set(modele, Date.now() + 120e3); } return null; }
     if (!rep.ok) {
       derniere = `${modele} : ${rep.status}`;
-      if (rep.status === 429) { const t = await rep.text().catch(() => ''); if (/PerDay|per day|tokens per day|limit:\s*0\b/i.test(t)) enPause.set(modele, Date.now() + 3600e3); }
+      if (rep.status === 429) { const t = await rep.text().catch(() => ''); enPause.set(modele, Date.now() + (/PerDay|per day|tokens per day|limit:\s*0\b/i.test(t) ? 3600e3 : 60e3)); }
       if (rep.status === 404) enPause.set(modele, Date.now() + 6 * 3600e3);
-      continue;
+      return null;
     }
-    const data = await rep.json().catch(() => null);
-    // réponse coupée (limite de longueur atteinte) : on essaie le modèle suivant plutôt que d'afficher une phrase tronquée
+    const data = await rep.json().catch(() => null); clearTimeout(delaiMax);
     if (data?.choices?.[0]?.finish_reason === 'length' && !json) {
       const brut = (data.choices[0].message?.content || '').trim();
       derniere = `${modele} : coupé`;
       if (brut.length > 200) { const fin = Math.max(brut.lastIndexOf('. '), brut.lastIndexOf('.\n'), brut.lastIndexOf('!'), brut.lastIndexOf('?')); if (fin > brut.length * 0.6) secours = secours || brut.slice(0, fin + 1); }
-      continue;
+      return null;
     }
     const texte = (data?.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^```(?:json)?|```$/gm, '').trim();
-    if (!texte) { derniere = `${modele} : vide`; continue; }
-    if (!json) return texte;
-    try { return JSON.parse(texte.slice(texte.indexOf('{'), texte.lastIndexOf('}') + 1)); } catch { derniere = `${modele} : JSON`; continue; }
-  }
-  if (secours) return secours;
-  throw new Error(`IA saturée pour le moment (${derniere})`);
+    if (!texte) { derniere = `${modele} : vide`; return null; }
+    if (!json) return { v: texte };
+    try { return { v: JSON.parse(texte.slice(texte.indexOf('{'), texte.lastIndexOf('}') + 1)) }; } catch { derniere = `${modele} : JSON`; return null; }
+  };
+  return await new Promise((ok, ko) => {
+    const arret = new AbortController(); let i = 0, enCours = 0, fini = false, minuterie = null;
+    const lancer = () => {
+      clearTimeout(minuterie);
+      if (fini) return;
+      if (i >= essais.length) { if (!enCours) { fini = true; secours ? ok(secours) : ko(new Error(`IA saturée pour le moment (${derniere})`)); } return; }
+      enCours++;
+      unEssai(essais[i++], arret.signal).then(r => {
+        enCours--;
+        if (fini) return;
+        if (r) { fini = true; clearTimeout(minuterie); arret.abort(); ok(r.v); } else lancer();
+      });
+      minuterie = setTimeout(lancer, relance);
+    };
+    lancer();
+  });
 }
 
 // ---------- Recherche d'informations sur un produit (Google Actualites, Wikipedia, tests deja publies sur le site) ----------
@@ -164,8 +181,9 @@ function similaires(index, f) {
 // Quand l'article ne donne pas la réponse, l'IA cherche sur Internet (Tavily, sinon Wikipédia) puis complète, sources à l'appui.
 const MANQUE = /RECHERCHE\s*:|n['’](en )?(parle|évoque|aborde|donne|explique) pas|ne (donne|fournit|détaille|précise|indique|mentionne) (pas|aucun)|pas de (détails?|précisions?|chiffres?|données)|rien n['’]est (dit|précisé|indiqué)|non mentionn|on ne sait pas|n['’]est pas (encore )?connu|reste (flou|inconnu)|ne (le )?pr[ée]cise pas|pas pr[ée]cis[ée]|non pr[ée]cis[ée]|ne mentionne pas|n['’]indique pas|ne dit pas|aucune information|pas d['’]information|je ne sais pas|n['’]est pas (mentionn|indiqu|pr[ée]cis)|ne permet pas de (le )?(dire|savoir)|inconnu[es]? à ce jour/i;
 const SI_MANQUE = `Si une information utile n'est PAS dans l'article, n'écris jamais « l'article ne précise pas » : réponds avec ce que tu as, puis ajoute à la toute fin une ligne « RECHERCHE: requête web courte | autre requête » décrivant ce qu'il faudrait chercher sur Internet.`;
-async function completerParLeWeb(env, { titre, question, brouillon, consigne }) {
+async function completerParLeWeb(env, { titre, question, brouillon, consigne }, etape = () => {}) {
   if (!MANQUE.test(brouillon)) return null;
+  etape('Il manque des informations : recherche sur Internet…');
   const marquees = (brouillon.match(/RECHERCHE\s*:\s*(.+)$/m) || [])[1];
   brouillon = brouillon.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim();
   let requetes = marquees ? marquees.split('|').map(x => x.trim()).filter(x => x.length > 2).slice(0, 2) : [];
@@ -176,8 +194,10 @@ async function completerParLeWeb(env, { titre, question, brouillon, consigne }) 
     if (!requetes.length) requetes = (Array.isArray(r.requetes) ? r.requetes : []).map(enTexte).filter(Boolean).slice(0, 2);
   } catch { if (!requetes.length) requetes = [titre]; }
   if (!requetes.length) requetes = [titre];
+  etape(`Recherche sur Internet : « ${coupe(requetes[0], 60)} »`);
   const resultats = await rechercheWeb(requetes, { tavilyCle: env.TAVILY_API_KEY, n: 8 });
   if (!resultats.length) return { reponse: brouillon };
+  etape(`${resultats.length} pages web trouvées : réécriture de la réponse…`);
   const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consigne}
 Ta première réponse laissait des points sans réponse. Voici des résultats de recherche sur Internet : réécris la réponse COMPLÈTE en comblant ces manques grâce à eux.
 N'écris JAMAIS « l'article ne précise pas » ni « l'article ne dit pas » : utilise les résultats web et indique la source entre parenthèses (nom du site). Si même Internet ne permet pas de répondre sur un point, dis simplement que l'information n'est pas encore connue publiquement. N'ajoute pas de ligne RECHERCHE.` },
@@ -185,7 +205,7 @@ N'écris JAMAIS « l'article ne précise pas » ni « l'article ne dit pas » : 
   return { reponse: texte, sourcesWeb: resultats.map(x => ({ titre: x.titre, url: x.url, nom: (() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })() })) };
 }
 
-async function traiter(env, corps) {
+async function traiter(env, corps, etape = () => {}) {
   const action = corps.action || 'question';
   if (action === 'outil' || action === 'resume' || action === 'simplifier' || action === 'approfondir') {
     const type = action === 'outil' ? String(corps.type || '') : action;
@@ -210,10 +230,11 @@ Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"
         .map(q => ({ question: enTexte(q.question), options: q.options.map(enTexte).slice(0, 4), bonne: indice(q.bonne, Math.min(4, q.options.length)), explication: enTexte(q.explication) })) };
     }
     if (!consignes[type]) throw new Error('Outil inconnu');
+    etape('L’IA lit l’article…');
     const avecWeb = type !== 'tweet' && type !== 'anglais';
     const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consignes[type]}${avecWeb ? '\n' + SI_MANQUE : ''}` }, { role: 'user', content: texteArticle(a) }], { max: type === 'expliquer' || type === 'tweet' ? 340 : 800, niveau: ['tweet', 'anglais', 'expliquer'].includes(type) ? 'leger' : 'moyen' });
     if (avecWeb) {
-      const web = await completerParLeWeb(env, { titre: a.titre || '', question: type === 'expliquer' ? corps.passage : '', brouillon: texte, consigne: consignes[type] }).catch(() => null);
+      const web = await completerParLeWeb(env, { titre: a.titre || '', question: type === 'expliquer' ? corps.passage : '', brouillon: texte, consigne: consignes[type] }, etape).catch(() => null);
       if (web) return web;
     }
     return { reponse: texte.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim() };
@@ -227,7 +248,9 @@ Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"
       sujet = coupe(enTexte(r.sujet), 80).trim() || coupe(a.titre, 80);
     }
     const cle = `frise:${norm(sujet)}`, deja = lireCache(cle); if (deja) return deja;
+    etape(`Recherche de l’histoire de « ${sujet} » sur Internet…`);
     const [web, liste] = await Promise.all([rechercheWeb([`histoire ${sujet} dates clés`, `${sujet} chronologie`], { tavilyCle: env.TAVILY_API_KEY, n: 8 }), articles(env)]);
+    etape(`${web.length} pages trouvées : l’IA met les dates en ordre…`);
     const mots = norm(sujet).split(/\s+/).filter(m => m.length > 3);
     const surLeSite = liste.filter(x => mots.length && mots.every(m => norm(x.titre).includes(m))).slice(0, 6);
     const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
@@ -245,6 +268,7 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","etapes":[{"date":"","titre":
     return ecrireCache(cle, { frise: { sujet, titre: enTexte(r.titre) || `L’histoire de ${sujet}`, intro: enTexte(r.intro), etapes, avenir: enTexte(r.avenir) } });
   }
   if (action === 'formulaire') {
+    etape('L’IA compare les fiches…');
     const fiches = (corps.produits || []).slice(0, 12);
     const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
 On te donne les fiches de produits comparés. Crée un court questionnaire pour aider un lecteur à savoir lequel est fait pour lui.
@@ -253,6 +277,7 @@ Réponds en JSON : {"questions":[{"id":"q1","question":"","options":[""]}]}` }, 
     return { questions: (Array.isArray(r.questions) ? r.questions : []).filter(q => q && q.question && Array.isArray(q.options) && q.options.length >= 2).slice(0, 6).map((q, i) => ({ id: `q${i + 1}`, question: enTexte(q.question), options: q.options.map(enTexte).filter(Boolean).slice(0, 5) })) };
   }
   if (action === 'conseil') {
+    etape('L’IA compare les fiches…');
     const fiches = (corps.produits || []).slice(0, 12);
     const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}
 On te donne les fiches de produits et les réponses d'un lecteur à un questionnaire. Recommande-lui LE produit le plus adapté, en t'adressant à lui (« pour vous… »).
@@ -261,6 +286,7 @@ Format : une première ligne « Notre conseil : <produit> », puis 3 à 4 phrase
     return { reponse: texte };
   }
   if (action === 'comparer') {
+    etape('L’IA compare les fiches…');
     const fiches = (corps.produits || []).slice(0, 12);
     if (fiches.length < 2) throw new Error('Choisissez au moins deux produits');
     const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
@@ -275,10 +301,11 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
     const catDemandee = categorie(corps.categorie)?.id || '';
     const index = await indexCatalogue(env);
     // 1. deja dans le catalogue du site : fiche complete, instantanee, sans IA
+    etape('Recherche dans le catalogue du site…');
     const connu = chercherDansCatalogue(index, nom, catDemandee);
     if (connu) {
       const f = await ficheCatalogue(env, connu.id, connu.categorie);
-      if (f) return { fiche: f, depuisCatalogue: true, similaires: similaires(index, f) };
+      if (f) { etape('Fiche trouvée dans le catalogue'); return { fiche: f, depuisCatalogue: true, similaires: similaires(index, f) }; }
     }
     const cle = `fiche:${catDemandee}:${norm(nom)}`, deja = lireCache(cle); if (deja) return deja;
     const demander = (systeme, utilisateur, max) => demanderIA(env, [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }], { json: true, max, niveau: 'fort' });
@@ -286,7 +313,7 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
     const cat = catDemandee || await trouverCategorie(nom, demander);
     if (!cat) throw new Error(`« ${nom} » ne correspond à aucune catégorie high-tech prise en charge (smartphones, PC, TV, audio, voitures électriques…). Précisez le modèle.`);
     // 3. enquete sur Internet + fiche par l'IA
-    const fiche = await ficheComplete(nom, cat, demander, { tavilyCle: env.TAVILY_API_KEY, max: 8000 });
+    const fiche = await ficheComplete(nom, cat, demander, { tavilyCle: env.TAVILY_API_KEY, max: 8000, etape });
     fiche.aLaDemande = true;
     return ecrireCache(cle, { fiche, depuisCatalogue: false, similaires: similaires(index, fiche) });
   }
@@ -297,6 +324,7 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
     if (fiches.length < 2) throw new Error('Choisissez au moins deux produits');
     if (fiches.some(f => f.categorie && f.categorie !== cat.id)) throw new Error('On ne peut comparer que des produits de la même catégorie');
     const cle = `verdict:${fiches.map(f => f.id || norm(f.nom)).join('|')}`, deja = lireCache(cle); if (deja) return deja;
+    etape('L’IA compare les fiches critère par critère…');
     const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
 Tu compares des ${cat.nom.toLowerCase()} pour un lecteur français, à partir de leurs fiches (caractéristiques, notes par critère, avis de la presse).
 Sois concret : cite les chiffres qui font la différence. Ne parle que des produits fournis, dans l'ordre reçu (numérotés à partir de 0).
@@ -309,6 +337,7 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","verdict":"3 à 4 phrases","g
   // question libre
   const question = coupe(corps.question, 500).trim();
   if (!question) throw new Error('Question vide');
+  etape('Recherche dans les articles du site…');
   const choisis = choisir(await articles(env), question, Array.isArray(corps.articles) ? corps.articles.map(String) : []);
   // produits du catalogue cites dans la question (notes, prix, caracteristiques)
   const index = await indexCatalogue(env);
@@ -324,11 +353,12 @@ Termine par la liste des identifiants d'articles utilisés, sur une dernière li
 
 Articles du site :
 ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site :\n${fichesProduits.map(f => ficheTexte(f, 1500)).join('\n')}` : ''}`;
+  etape(choisis.length ? `${choisis.length} article${choisis.length > 1 ? 's' : ''} du site trouvé${choisis.length > 1 ? 's' : ''} : rédaction de la réponse…` : 'Rédaction de la réponse…');
   const texte = await demanderIA(env, [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }], { max: 700, niveau: 'fort' });
   const ligne = texte.match(/ARTICLES:\s*(.*)$/m);
   const ids = ligne ? ligne[1].split(/[,\s]+/).filter(id => choisis.some(a => a.id === id)) : [];
   const brouillon = texte.replace(/ARTICLES:.*$/m, '').trim();
-  const web = await completerParLeWeb(env, { titre: choisis[0]?.titre || question, question, brouillon, consigne: 'Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus).' }).catch(() => null);
+  const web = await completerParLeWeb(env, { titre: choisis[0]?.titre || question, question, brouillon, consigne: 'Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus).' }, etape).catch(() => null);
   return web ? { ...web, articles: ids } : { reponse: brouillon.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim(), articles: ids };
 }
 
@@ -363,7 +393,7 @@ async function voixDuSite(env, texte, h) {
     if (enPause.get(modele) > Date.now()) continue;
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
       method: 'POST', headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: `Lis ce texte en français, d'une voix naturelle et posée de présentatrice d'actualités : ${texte}` }] }],
+      body: JSON.stringify({ contents: [{ parts: [{ text: texte }] }],
         generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } } } }),
       signal: AbortSignal.timeout(60000)
     }).catch(() => null);
@@ -379,7 +409,7 @@ async function voixDuSite(env, texte, h) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const h = entetes(env);
     if (request.method === 'OPTIONS') return new Response(null, { headers: h });
     if (request.method !== 'POST') return new Response(JSON.stringify({ erreur: 'Méthode non autorisée' }), { status: 405, headers: h });
@@ -387,6 +417,18 @@ export default {
       const corps = await request.json();
       if (corps.action === 'voix') return await voixDuSite(env, corps.texte, h);
       if (await quotaDepasse(env)) return new Response(JSON.stringify({ erreur: 'Limite de questions atteinte pour aujourd’hui' }), { status: 429, headers: h });
+      // Suivi en direct : le site affiche les vraies étapes du travail de l'IA (lignes JSON successives)
+      if (corps.flux) {
+        const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
+        const ligne = o => w.write(enc.encode(JSON.stringify(o) + '\n')).catch(() => {});
+        const travail = (async () => {
+          try { const r = await traiter(env, corps, e => ligne({ etape: e })); await ligne({ fin: r }); }
+          catch (e) { await ligne({ erreur: String(e.message || e) }); }
+          finally { await w.close().catch(() => {}); }
+        })();
+        ctx?.waitUntil?.(travail);
+        return new Response(readable, { headers: { ...h, 'Content-Type': 'application/x-ndjson', 'Cache-Control': 'no-store' } });
+      }
       return new Response(JSON.stringify(await traiter(env, corps)), { headers: h });
     } catch (e) {
       return new Response(JSON.stringify({ erreur: String(e.message || e) }), { status: 500, headers: h });

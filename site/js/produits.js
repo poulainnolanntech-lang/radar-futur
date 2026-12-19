@@ -223,7 +223,7 @@
       if (allerALaFiche) { location.hash = `#/produit/${r.fiche.categorie}/${encodeURIComponent(r.fiche.id)}`; zone.remove(); }
       return r.fiche;
     } catch (e) { zone.innerHTML = `<div class="erreur">${esc(e.message)}</div>`; return null; }
-    finally { clearInterval(minuterie); document.body.classList.remove('ia-reflechit'); }
+    finally { R().arreterEtapes(minuterie); document.body.classList.remove('ia-reflechit'); }
   }
 
   /* ---------- #/produit/<cat>/<id> : fiche complète ---------- */
@@ -349,7 +349,7 @@
             <div class="pour-qui-grille">${choisis.map((f, i) => `<div class="${v.gagnant === i ? 'gagnant' : ''}">${v.gagnant === i ? '<span class="badge-choix">Notre choix</span>' : v.meilleurPrix === i ? '<span class="badge-choix prix">Meilleur rapport qualité-prix</span>' : ''}<b>${esc(court(f.nom))}</b><p>${esc(v.pourQui[i] || '')}</p></div>`).join('')}</div>
             ${v.verdict ? `<p class="verdict-texte">${esc(v.verdict)}</p>` : ''}<p class="avertissement">Avis généré par l’IA à partir des fiches ci-dessus.</p>`;
         } catch (e) { zone.innerHTML = `<p class="erreur">${esc(e.message)}</p>`; vi.disabled = false; }
-        finally { clearInterval(m); }
+        finally { R().arreterEtapes(m); }
       };
       document.getElementById('vi-quest').onclick = () => R().questionnaire(choisis.map(f => ({ ...f, produit: f.nom })), document.getElementById('vi-zone'));
     }

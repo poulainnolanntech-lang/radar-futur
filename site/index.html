@@ -21,9 +21,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://poulainnolanntech-lang.github.io/radar-futur/images-site/partage.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Radar Futur","url":"https://poulainnolanntech-lang.github.io/radar-futur/","inLanguage":"fr","description":"Actualité high-tech, tests et comparatifs expliqués en français."}</script>
-  <link rel="icon" href="icones/favicon-64.png?v=2026-12-19-r20" type="image/png">
+  <link rel="icon" href="icones/favicon-64.png?v=2026-12-20-r21" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png?v=2026-12-19-r20">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png?v=2026-12-20-r21">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -33,13 +33,13 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap"></noscript>
   <link rel="alternate" type="application/rss+xml" title="Radar Futur" href="rss.xml">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-19-r20">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-20-r21">
   <script>try { const r = document.documentElement, l = k => JSON.parse(localStorage.getItem('rf-' + k));
     const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     if (app) r.classList.add('mode-app');
     if (!app && sessionStorage.getItem('rf-vu')) r.classList.add('sans-demarrage'); sessionStorage.setItem('rf-vu', '1');
-    r.dataset.theme = l('theme') || 'auto'; r.dataset.taille = l('taille') || 'normal';
-    r.dataset.lecture = l('lecture') || 'non'; /* effet de réfraction (filtre SVG) retiré : il divisait la fluidité par deux */ r.dataset.verre = l('verre') || 'oui'; r.dataset.police = l('police') || 'classique'; r.dataset.ambiance = l('ambiance') || 'oui'; } catch (e) {}</script>
+    r.dataset.theme = 'auto'; r.dataset.taille = 'normal';
+    r.dataset.lecture = l('lecture') || 'non'; /* effet de réfraction (filtre SVG) retiré : il divisait la fluidité par deux */ r.dataset.verre = 'oui'; r.dataset.police = 'classique'; r.dataset.ambiance = 'oui'; } catch (e) {}</script>
 </head>
 <body>
   <div class="aurore" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -51,7 +51,7 @@
     <div class="dm-scene">
       <div class="dm-radar"><i class="dm-anneau"></i><i class="dm-anneau"></i><i class="dm-anneau"></i><i class="dm-balayage"></i>
         <b class="dm-point" style="--x:-31%;--y:-19%;--d:.42s"></b><b class="dm-point" style="--x:29%;--y:-29%;--d:.66s"></b><b class="dm-point" style="--x:35%;--y:20%;--d:.95s"></b><b class="dm-point" style="--x:-24%;--y:32%;--d:1.22s"></b></div>
-      <img class="dm-logo" src="images-site/logo-site.webp?v=2026-12-19-r20" alt="" width="256" height="256">
+      <img class="dm-logo" src="images-site/logo-site.webp?v=2026-12-20-r21" alt="" width="256" height="256">
     </div>
     <div class="dm-nom"><span style="--i:0">R</span><span style="--i:1">a</span><span style="--i:2">d</span><span style="--i:3">a</span><span style="--i:4">r</span><span class="dm-espace" style="--i:5"> </span><span style="--i:6">F</span><span style="--i:7">u</span><span style="--i:8">t</span><span style="--i:9">u</span><span style="--i:10">r</span></div>
     <div class="dm-ligne">L’actualité high-tech, décodée par l’IA</div>
@@ -61,11 +61,12 @@
   <header class="entete lentille" id="entete">
     <button class="icone-bouton" id="bouton-retour" type="button" aria-label="Retour" title="Retour" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <a class="logo" href="#/" aria-label="Radar Futur, accueil">
-      <img class="logo-img" src="images-site/logo-site.webp?v=2026-12-19-r20" width="42" height="42" alt="">
+      <img class="logo-img" src="images-site/logo-site.webp?v=2026-12-20-r21" width="42" height="42" alt="">
       <span class="logo-nom">Radar Futur</span>
     </a>
     <nav class="nav-principale" id="nav-principale" aria-label="Sections">
       <a href="#/" data-page="">À la une</a>
+      <a href="#/actus" data-page="actus">Toutes les actus</a>
       <a href="#/tests" data-page="tests">Tests</a>
       <a href="#/comparateur" data-page="comparateur">Comparateur</a>
       <a href="#/carte" data-page="carte">Carte</a>
@@ -95,7 +96,7 @@
         <div><strong>Radar Futur</strong><span>L’actualité high-tech expliquée par l’IA, à partir des meilleurs médias.</span><span id="maj"></span></div>
       </div>
       <nav class="pied-liens" aria-label="Pied de page">
-        <a href="#/tests">Tests</a><a href="#/comparateur">Comparateur</a><a href="#/comparatifs">Comparatifs</a><a href="#/labo">Labo IA</a><a href="#/favoris">Mes favoris</a><a href="rss.xml">Flux RSS</a>
+        <a href="#/actus">Toutes les actus</a><a href="#/tests">Tests</a><a href="#/comparateur">Comparateur</a><a href="#/comparatifs">Comparatifs</a><a href="#/labo">Labo IA</a><a href="#/favoris">Mes favoris</a><a href="rss.xml">Flux RSS</a>
         <a href="mentions-legales.html">Mentions légales et méthode</a><a href="admin.html" rel="nofollow">Administration</a>
       </nav>
     </div>
@@ -114,18 +115,12 @@
     <div class="feuille-tete"><h2 id="titre-reglages">Réglages</h2><button type="button" class="icone-bouton fermer" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="feuille-corps">
       <h3>Affichage</h3>
-      <div class="reglage"><span>Thème</span><div class="segments" data-reglage="theme"><button type="button" data-valeur="auto">Auto</button><button type="button" data-valeur="clair">Clair</button><button type="button" data-valeur="sombre">Sombre</button></div></div>
-      <div class="reglage"><span>Fond d’ambiance<small>Halos colorés très doux derrière le verre</small></span><div class="segments" data-reglage="ambiance"><button type="button" data-valeur="oui">Oui</button><button type="button" data-valeur="non">Non</button></div></div>
-      <div class="reglage"><span>Taille du texte</span><div class="segments" data-reglage="taille"><button type="button" data-valeur="normal" aria-label="Normale">A</button><button type="button" data-valeur="grand" aria-label="Grande" style="font-size:1.12em">A</button><button type="button" data-valeur="tres-grand" aria-label="Très grande" style="font-size:1.26em">A</button></div></div>
-      <div class="reglage"><span>Police des articles<small>Classique (avec empattements) ou moderne</small></span><div class="segments" data-reglage="police"><button type="button" data-valeur="classique" style="font-family:var(--lecture)">Classique</button><button type="button" data-valeur="moderne">Moderne</button></div></div>
-      <div class="reglage"><span>Verre liquide<small>Barres en verre qui déforment ce qui passe dessous</small></span><div class="segments" data-reglage="verre"><button type="button" data-valeur="oui">Oui</button><button type="button" data-valeur="non">Non</button></div></div>
       <div class="reglage"><span>Mode lecture<small>Sans animation, lignes plus espacées</small></span><div class="segments" data-reglage="lecture"><button type="button" data-valeur="non">Non</button><button type="button" data-valeur="oui">Oui</button></div></div>
       <h3>Rubriques à la une</h3>
       <p class="aide">Touchez une rubrique pour la masquer de l’accueil. Elle reste accessible dans ses pages.</p>
       <div class="puces puces-retour" id="choix-rubriques"></div>
-      <h3>Lecture à voix haute</h3>
-      <p class="aide">Les articles sont lus par la voix IA naturelle du site, jamais par la voix robotique de l’appareil.</p>
-      <div class="reglage"><span>Vitesse</span><div class="segments" data-reglage="vitesse"><button type="button" data-valeur="0.9">Lente</button><button type="button" data-valeur="1">Normale</button><button type="button" data-valeur="1.2">Rapide</button></div></div>
+      <h3>Voix du site</h3>
+            <div class="reglage"><span>Vitesse de lecture<small>Pour les articles et le brief lus à voix haute</small></span><div class="segments" data-reglage="vitesse"><button type="button" data-valeur="0.9">Lente</button><button type="button" data-valeur="1">Normale</button><button type="button" data-valeur="1.2">Rapide</button></div></div>
       <h3>Application</h3>
       <button type="button" class="bouton" id="reglages-installer">Installer l’application</button>
       <p class="aide" id="aide-installer"></p>
@@ -143,10 +138,10 @@
     <button type="button" class="icone-bouton" id="installer-non" aria-label="Plus tard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 
-  <script src="js/config.js?v=2026-12-19-r20"></script>
-  <script src="js/orbe.js?v=2026-12-19-r20"></script>
-  <script src="js/produits.js?v=2026-12-19-r20"></script>
-  <script src="js/app.js?v=2026-12-19-r20"></script>
-  <script src="js/extras.js?v=2026-12-19-r20"></script>
+  <script src="js/config.js?v=2026-12-20-r21"></script>
+  <script src="js/orbe.js?v=2026-12-20-r21"></script>
+  <script src="js/produits.js?v=2026-12-20-r21"></script>
+  <script src="js/app.js?v=2026-12-20-r21"></script>
+  <script src="js/extras.js?v=2026-12-20-r21"></script>
 </body>
 </html>
