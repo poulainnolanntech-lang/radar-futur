@@ -61793,5 +61793,89 @@
   ],
   "photosOK": 2,
   "themeOK": true
+ },
+ {
+  "id": "cf4c8b8e4d",
+  "titre": "OVHcloud détaille la conception de ses LLM Olala",
+  "titreOriginal": "6 choix d’OVHcloud qui ont guidé la conception des LLM Olala",
+  "chapo": "L'hébergeur français OVHcloud dévoile les choix architecturaux et énergétiques qui ont guidé le développement de ses modèles de langage Olala.",
+  "resume": "L'entraînement complet du modèle Olala 1.0 mini a nécessité 1,16 GWh en s'appuyant sur trois supercalculateurs européens. OVHcloud a opté pour une architecture hybride et innovante afin de réduire la consommation énergétique et d'optimiser les performances.",
+  "corps": [
+   "Pour concevoir son modèle, OVHcloud a fait appel à trois supercalculateurs EuroHPC : JUPITER, Jean Zay et MeluXina. L'entraînement d'Olala 1.0 mini a ainsi consommé 1,16 GWh au total, en mobilisant des milliards de tokens pour le préentraînement, le recuit et l'extension de la fenêtre de contexte.",
+   "Côté architecture, l'entreprise a retenu un agencement hybride et séquentiel mêlant des couches d'attention linéaire et globale. L'intégration d'une conception LatentMoE permet quant à elle de réduire la taille des matrices de poids pour chaque expert, autorisant ainsi un nombre d'experts actifs multiplié par quatre à budget de calcul égal."
+  ],
+  "lexique": [
+   {
+    "terme": "LLM",
+    "definition": "Modèle de langage de grande taille capable de comprendre et de générer du texte."
+   },
+   {
+    "terme": "MoE",
+    "definition": "Architecture de réseau de neurones (Mixture of Experts) où seule une fraction des sous-réseaux est activée pour chaque tâche."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://corporate.ovhcloud.com/sites/default/files/styles/large_screens_1x/public/2021-05/2019_DEC_FR_PARIS_IMAGE_0014_BD.jpg",
+   "credit": "Photo : corporate.ovhcloud.com",
+   "lien": "https://corporate.ovhcloud.com/en/newsroom/assets/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle associe 29 couches d'attention linéaire et 7 couches d'attention globale de manière séquentielle. La technique LatentMoE projette le signal d'entrée à dimension réduite pour chaque expert, diminuant la quantité de données à transférer et le nombre de paramètres par expert.",
+   "applications": "Génération de texte et traitement automatisé du langage naturel optimisés pour la Frugalité énergétique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "OVHcloud",
+  "lieu": {
+   "nom": "Roubaix, France",
+   "lat": 50.69,
+   "lon": 3.175
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T07:21:18.601Z",
+  "dateOriginale": "2026-12-14T07:09:17.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/data-ia-1372/ovhcloud-olala-choix-231088",
+    "titre": "6 choix d’OVHcloud qui ont guidé la conception des LLM Olala",
+    "date": "2026-12-14T07:09:17.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://www.ovhcloud.com/sites/default/files/styles/large_screens_1x/public/2024-11/rise-s_1200x800_transparent.png",
+    "credit": "Photo : ovhcloud.com",
+    "lien": "https://www.ovhcloud.com/en-ie/",
+    "ia": false
+   },
+   {
+    "url": "https://corporate.ovhcloud.com/sites/default/files/styles/large_screens_1x/public/2021-05/2019_DEC_FR_PARIS_IMAGE_0119_BD.jpg",
+    "credit": "Photo : corporate.ovhcloud.com",
+    "lien": "https://corporate.ovhcloud.com/fr/newsroom/assets/",
+    "ia": false
+   },
+   {
+    "url": "https://corporate.ovhcloud.com/sites/default/files/styles/large_screens_1x/public/2021-03/2019_DEC_FR_PARIS_IMAGE_0111_Web.png",
+    "credit": "Photo : corporate.ovhcloud.com",
+    "lien": "https://corporate.ovhcloud.com/es/company/history/",
+    "ia": false
+   }
+  ]
  }
 ]
