@@ -1,5 +1,233 @@
 [
  {
+  "id": "13358fa8ed",
+  "titre": "Cybersécurité : les IA de langage peuvent-elles révéler des données personnelles ?",
+  "titreOriginal": "Une IA peut-elle recracher des données personnelles apprises à l'entraînement ?",
+  "chapo": "Des chercheurs ont démontré qu'il est possible d'extraire des informations sensibles, comme des adresses e-mail, des modèles d'IA via des attaques spécifiques.",
+  "resume": "Une étude publiée à l'ICLR 2025 confirme que des modèles comme ChatGPT peuvent restituer des données d'entraînement, y compris des informations personnelles. Cette vulnérabilité, liée à la mémorisation des paramètres, soulève des questions cruciales sur la conformité au RGPD.",
+  "corps": [
+   "Des chercheurs, dont Nicholas Carlini de Google DeepMind, ont mis en évidence une faille de sécurité majeure dans les grands modèles de langage. Contrairement à une base de données, une IA ne stocke pas les textes mais ajuste des milliards de paramètres pour prédire le mot suivant. Malheureusement, certains passages du corpus d'entraînement peuvent s'inscrire dans ces paramètres de manière quasi littérale, permettant leur extraction par un attaquant.",
+   "L'attaque dite par divergence, testée sur ChatGPT (GPT-3.5 Turbo), consiste à forcer le modèle à répéter un mot indéfiniment. Après un certain seuil, le modèle perd le fil de sa génération et bascule dans un mode de restitution de ses données apprises, avec une fréquence 150 fois supérieure à la normale. Pour moins de 200 dollars de requêtes API, les chercheurs ont ainsi extrait plus de 10 000 exemples uniques, incluant des coordonnées réelles.",
+   "La vulnérabilité est aggravée par la taille du modèle et la répétition des données dans le corpus. Les modèles les plus volumineux sont plus sensibles, et les textes présents sur de nombreux sites sont les plus faciles à extraire. Bien qu'OpenAI ait filtré les requêtes de répétition simple, d'autres méthodes, comme la répétition de séquences de plusieurs tokens ou l'exploitation de l'API de fine-tuning, permettent de contourner les protections d'alignement.",
+   "Il est important de distinguer la mémorisation (restitution exacte) de l'association (recoupement d'informations séparées) et de l'hallucination (invention plausible). Sur le plan juridique, cette capacité à recracher des données personnelles pose un problème direct de conformité au RGPD, car le modèle agit comme un vecteur de fuite d'informations qu'il n'est pas censé divulguer.",
+   "Cette découverte, validée par la publication à la conférence ICLR en 2025, oblige les développeurs d'IA à repenser leurs méthodes d'entraînement et de filtrage. La capacité d'un modèle à 'oublier' ou à masquer les données sensibles devient un enjeu technique majeur pour la cybersécurité des systèmes génératifs déployés à l'échelle mondiale."
+  ],
+  "lexique": [
+   {
+    "terme": "Extraction de données",
+    "definition": "Processus par lequel un attaquant force un modèle d'IA à restituer des passages exacts de son jeu de données d'entraînement."
+   },
+   {
+    "terme": "Alignement",
+    "definition": "Ensemble des techniques d'entraînement qui apprennent au modèle à refuser les demandes inappropriées ou dangereuses."
+   },
+   {
+    "terme": "Token",
+    "definition": "Unité de base du texte pour les modèles de langage, correspondant à un mot, une partie de mot ou un symbole."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2483800/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/dossier-642523-une-ia-peut-elle-recracher-des-donnees-personnelles-apprises-a-l-entrainement.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle, en répétant un token, entre dans un état d'incertitude calculée (pic d'entropie) qui le pousse à piocher dans les séquences mémorisées dans ses poids plutôt que de générer du texte nouveau.",
+   "innovation": "Mise en évidence d'une méthode d'extraction de données par divergence de génération et par contournement de l'alignement via le fine-tuning, validée sur des modèles de production.",
+   "applications": "Audit de sécurité des modèles d'IA, développement de techniques de 'machine unlearning' (désapprentissage) et renforcement des filtres de sortie pour les API de langage.",
+   "limites": "La fréquence naturelle de ces fuites est faible sans attaque ciblée, et il est difficile de distinguer à l'œil nu une donnée réelle d'une hallucination plausible. Le filtrage par les éditeurs réduit le risque immédiat mais ne l'élimine pas totalement."
+  },
+  "format": "complet",
+  "sujetWikipedia": "ChatGPT",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-19T10:21:42.580Z",
+  "dateOriginale": "2026-12-19T10:14:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/dossier-642523-une-ia-peut-elle-recracher-des-donnees-personnelles-apprises-a-l-entrainement.html",
+    "titre": "Une IA peut-elle recracher des données personnelles apprises à l'entraînement ?",
+    "date": "2026-12-19T10:14:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxON1lHdlZHazdpNERraXVXcjczQVc4dkF0R0hhMWtoRXVRNm5kUUxLbnRqOXFrT1JxNjF2c2xhbFR4bzQ0UGM2WnlFYzBJaEdVNGFseExOSWZHczEzV1hmZ0EwQjVfMWJaNm5MM2FpY3Bnc01KWUw0b053el9Mc0FIOU5LdV9HUl9UUXhVMVZyblR2Q3hOTG9oMUJxOFk2VUhFenRFTHBiRUYybURjODVndFdTX0Z0MmtLZDJxSQ?oc=5",
+    "titre": "Une IA peut-elle recracher des données personnelles apprises à l'entraînement ?",
+    "date": "2026-12-19T10:14:00.000Z",
+    "langue": "fr",
+    "extrait": "Une IA peut-elle recracher des données personnelles apprises à l'entraînement ?. Une IA peut-elle recracher des données personnelles apprises à l'entraînement ? Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/d4cbc2902483797/2720x1530/smart/ia-donne-es.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-642523-une-ia-peut-elle-recracher-des-donnees-personnelles-apprises-a-l-entrainement.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/aef4433a2483995/2720x1530/smart/ia-donne-es.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-642523-une-ia-peut-elle-recracher-des-donnees-personnelles-apprises-a-l-entrainement.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/df4624fd1781064/1400x900/smart/cnil.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-642523-une-ia-peut-elle-recracher-des-donnees-personnelles-apprises-a-l-entrainement.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2478121/raw.webp?fit=smartCrop&width=720&height=300&hash=9ff84743cc8a575f29db4b8c2855e704bd5c0084",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-642523-une-ia-peut-elle-recracher-des-donnees-personnelles-apprises-a-l-entrainement.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2119099/raw.webp?fit=smartCrop&width=720&height=300&hash=a88adb46e82a384a7b931e439e392aee963c2939",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-642523-une-ia-peut-elle-recracher-des-donnees-personnelles-apprises-a-l-entrainement.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2488147/raw.webp?fit=smartCrop&width=720&height=300&hash=971fe1503b8f3e635bbbfa0e35933a00351a71dd",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-642523-une-ia-peut-elle-recracher-des-donnees-personnelles-apprises-a-l-entrainement.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "4e2e2cdec4",
+  "titre": "Comment l'assistant Lean aide les IA à faire des mathématiques",
+  "titreOriginal": "Lean, qu’est-ce que c’est et pourquoi les IA en ont-elles besoin pour faire des maths ?",
+  "chapo": "Utilisé par OpenAI, Anthropic et Google, le logiciel libre Lean s'impose comme un outil indispensable pour vérifier les démonstrations mathématiques produites par les intelligences artificielles.",
+  "resume": "Créé initialement par Microsoft Research, le logiciel Lean sert d'assistant de preuve et de langage de programmation pour formaliser des démonstrations mathématiques. Couplé aux grands modèles de langage, il permet de valider automatiquement des millions de lignes de code et de s'assurer de la rigueur des raisonnements, comme l'ont récemment illustré des projets sur le théorème de Fermat.",
+  "corps": [
+   "En mathématiques, obtenir un résultat ne suffit pas ; il faut également démontrer sa véracité grâce à une succession d'étapes rigoureuses. Traditionnellement rédigées en langage naturel, ces démonstrations complexes nécessitent des mois ou des années de vérification par des spécialistes. Pour pallier cette difficulté, le logiciel libre Lean propose une approche novatrice en combinant langage de programmation et assistant de preuve.",
+   "Développé à l'origine en 2013 chez Microsoft Research par l'informaticien Leonardo de Moura, Lean permet d'exprimer des définitions et des théorèmes sous une forme directement compréhensible par un ordinateur, un processus que l'on nomme la formalisation. Au cœur du système, un « noyau » joue le rôle de correcteur intraitable en rejetant toute étape logique injustifiée, tandis que des outils automatisent certaines parties du raisonnement.",
+   "L'efficacité de Lean repose en grande partie sur Mathlib, une vaste bibliothèque collaborative s'apparentant à un Wikipédia des mathématiques formalisées. Elle regroupe près de 300 000 théorèmes et 143 000 définitions que les chercheurs et les intelligences artificielles peuvent réutiliser directement pour construire de nouvelles démonstrations sans avoir à tout redémontrer de zéro.",
+   "Les laboratoires spécialisés en intelligence artificielle, tels qu'Anthropic, OpenAI et Google, s'emparent désormais de cet outil pour fiabiliser les productions de leurs modèles. En septembre 2026, une IA a ainsi traduit en onze jours la version du dernier théorème de Fermat dans Lean, générant des millions de lignes de code validées par des mathématiciens.",
+   "Si ces systèmes ne découvrent pas nécessairement de nouvelles mathématiques par eux-mêmes, la formalisation offre la possibilité de soumettre des raisonnements inédits et complexes à un contrôle logique indépendant. Cette alliance entre la puissance de génération des grands modèles et la rigueur implacable de Lean ouvre de nouvelles perspectives pour la recherche mathématique assistée."
+  ],
+  "lexique": [
+   {
+    "terme": "Formalisation",
+    "definition": "Action de traduire des énoncés et des démonstrations mathématiques dans un langage formel compréhensible par un ordinateur."
+   },
+   {
+    "terme": "Assistant de preuve",
+    "definition": "Logiciel interactif permettant de construire, de modifier et de vérifier la valadité logique de démonstrations mathématiques."
+   },
+   {
+    "terme": "Mathlib",
+    "definition": "Bibliothèque collaborative de code mathématique vérifiable, regroupant des centaines de milliers de théorèmes et définitions réutilisables."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2488330/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/dossier-645160-lean-qu-est-ce-que-c-est-et-pourquoi-les-ia-en-ont-elles-besoin-pour-faire-des-maths.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Lean utilise un programme central appelé « noyau » qui vérifie de manière stricte la validité logique de chaque étape d'une démonstration mathématique traduite en code informatique, s'appuyant sur une immense bibliothèque de théorèmes préexistants.",
+   "innovation": "L'utilisation combinée des grands modèles de langage et d'assistants de preuve formels pour générer et vérifier automatiquement des millions de lignes de raisonnements mathématiques complexes.",
+   "applications": "Vérification automatisée de théorèmes mathématiques complexes, assistance à la recherche fondamentale et sécurisation des démonstrations produites par des intelligences artificielles.",
+   "limites": "Lean ne se prononce ni sur l'élégance d'un raisonnement ni sur son intérêt scientifique, et les IA peuvent parfois générer des volumes massifs de code nécessitant des compilations et des vérifications rigoureuses."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Lean (proof assistant)",
+  "lieu": {
+   "nom": "Londres, Royaume-Uni",
+   "lat": 51.507,
+   "lon": -0.128
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-19T10:21:42.580Z",
+  "dateOriginale": "2026-12-19T10:20:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/dossier-645160-lean-qu-est-ce-que-c-est-et-pourquoi-les-ia-en-ont-elles-besoin-pour-faire-des-maths.html",
+    "titre": "Lean, qu’est-ce que c’est et pourquoi les IA en ont-elles besoin pour faire des maths ?",
+    "date": "2026-12-19T10:20:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOY29NblhzNUlTcjZqZ3JoRmJZUkNPUVlEQTY0Q2VydlF0REZWaVlPQmxHMmtNaEUxclVETE1uelJKcTQ3RDhRNjNjaU9rQmxLcmdOcnJiT1JubjQ5ekR0eTRBY3BreUxYWXIzSk9tcjAtYzFYWEpwZjFpaWtrQVBIRXlqT0hVd3RMN29pZ2RTV1UwQzBXbm5GYjd0SGlWNmY5SzJtOF85dlpMVzhnZTNLSHVFVFhQcGI1Tll6ajhNV3pCTG0ybUE?oc=5",
+    "titre": "Lean, qu’est-ce que c’est et pourquoi les IA en ont-elles besoin pour faire des maths ?",
+    "date": "2026-12-19T10:15:00.000Z",
+    "langue": "fr",
+    "extrait": "Lean, qu’est-ce que c’est et pourquoi les IA en ont-elles besoin pour faire des maths ?. Lean, qu’est-ce que c’est et pourquoi les IA en ont-elles besoin pour faire des maths ? Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/v1/images/2455825/raw",
+    "credit": "Photo : Télécharger",
+    "lien": "https://www.clubic.com/dossier-630997-un-token-qu-est-ce-que-c-est-et-pourquoi-les-ia-en-ont-elles-besoin.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.I-LnT2XQQr69NoRbrWMSvg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/lean-qu-est-ce-que-c-est-et-pourquoi-les-ia-en-ont-elles-besoin-pour-faire-des-maths/ar-AA2jVgtB",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/b087e7242488330/3344x1882/smart/la-preuve-passe-au-gabarit.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-645160-lean-qu-est-ce-que-c-est-et-pourquoi-les-ia-en-ont-elles-besoin-pour-faire-des-maths.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2474872/raw.webp?fit=smartCrop&width=720&height=300&hash=382600ef47b5c30ab315583a953496f685346293",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-645160-lean-qu-est-ce-que-c-est-et-pourquoi-les-ia-en-ont-elles-besoin-pour-faire-des-maths.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "3b6f83046a",
   "titre": "Du ciment produit en 20 secondes grâce aux micro-ondes",
   "titreOriginal": "Des chercheurs fabriquent du ciment en 20 secondes au micro-ondes, au lieu d’une heure de four",
@@ -85265,185 +85493,6 @@
   ],
   "photosOK": 2,
   "videoFr": true,
-  "themeOK": true
- },
- {
-  "id": "e6a834baa6",
-  "titre": "SpaceX : un projet d'un million de satellites contesté aux États-Unis",
-  "titreOriginal": "Une association menace d'attaquer la FCC pour le million de satellites de SpaceX",
-  "chapo": "L'association PEER menace de porter plainte contre la FCC après l'autorisation accordée à SpaceX pour déployer un million de satellites d'ici 2040.",
-  "resume": "Une association américaine conteste le feu vert donné par la FCC à SpaceX pour son projet de centres de données spatiaux. Le régulateur a exclu ces opérations spatiales de la loi environnementale américaine en raison de leur caractère extraterritorial.",
-  "corps": [
-   "L'association Public Employees for Environmental Responsibility (PEER) envisage de saisir la justice pour contester l'autorisation accordée par la Federal Communications Commission (FCC) à SpaceX. Fin novembre, le régulateur a permis à l'entreprise de placer en orbite jusqu'à un million de satellites de calcul, baptisés Starmind, d'ici à 2040. L'association reproche à la FCC d'avoir délivré ce feu vert sans exiger d'évaluation environnementale préalable.",
-   "Pour justifier l'absence d'étude d'impact, la FCC s'appuie sur une modification de ses règles adoptée en octobre, qui classe les activités spatiales comme des opérations extraterritoriales situées en dehors du territoire américain et donc exemptes de la loi nationale sur la politique environnementale. De leur côté, les défenseurs de l'environnement s'inquiètent des conséquences de cette constellation sur l'atmosphère, notamment lors des lancements et de la fin de vie des engins."
-  ],
-  "lexique": [
-   {
-    "terme": "Bande Ka",
-    "definition": "Plage de fréquences radioélectriques utilisée notamment pour les télécommunications par satellite."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486791/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644179-association-peer-fcc-starmind-spacex-evaluation-environnementale.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le projet Starmind prévoit le déploiement de centres de données en orbite utilisant des liaisons laser pour communiquer et des fréquences radio en bande Ka pour le pilotage de secours.",
-   "applications": "Hébergement de centres de calcul directement dans l'espace pour répondre à des besoins croissants en traitement de données."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "SpaceX",
-  "lieu": {
-   "nom": "Washington, États-Unis",
-   "lat": 38.895,
-   "lon": -77.036
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "projet",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": true,
-  "score": 59,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-14T06:42:27.986Z",
-  "dateOriginale": "2026-12-14T06:30:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644179-association-peer-fcc-starmind-spacex-evaluation-environnementale.html",
-    "titre": "Une association menace d'attaquer la FCC pour le million de satellites de SpaceX",
-    "date": "2026-12-14T06:30:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic.com",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdHBBMHIyX2tKdi0xWExGMVRsaHhTT3NaaDNGV3lMT0c0d0pPN3d4cFdod3VPUmtIOE1YZXVfWVF5NVVMYUx1d0l1Y2hSMUwyVjYzbkFGMXNiT2dRQTQ5eGhyN2RwTTdCNFBaRllDSVFvakVFRndJSkE4TmJ4Tjk2WUwyYzFQUmpEMFR5QVNsdDRzZTBhS25WUi1rRVRNQW5qQXJsMEprdFNTRUJuZ1E?oc=5",
-    "titre": "Une association menace d'attaquer la FCC pour le million de satellites de SpaceX",
-    "date": "2026-12-14T06:30:00.000Z",
-    "langue": "fr",
-    "extrait": "Une association menace d'attaquer la FCC pour le million de satellites de SpaceX. Une association menace d'attaquer la FCC pour le million de satellites de SpaceX Clubic.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Iridium-4_Mission_%2825557986177%29.jpg/1280px-Iridium-4_Mission_%2825557986177%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Official SpaceX Photos — CC0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Iridium-4_Mission_(25557986177).jpg",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/bea4120b2486791/1600x900/smart/data-center.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644179-association-peer-fcc-starmind-spacex-evaluation-environnementale.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2486737/raw.webp?fit=smartCrop&width=720&height=300&hash=9bcd48a1653718e14766f1941e858012348799b1",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644179-association-peer-fcc-starmind-spacex-evaluation-environnementale.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
- },
- {
-  "id": "51f0df5dd7",
-  "titre": "Kodak relance le microfilm pour contrer les cyberattaques",
-  "titreOriginal": "Kodak ressort le bon vieux microfilm pour mettre les archives à l’abri des cyberattaques",
-  "chapo": "Face aux menaces informatiques, Kodak remet en production des bobines de microfilm capables de conserver des archives physiques hors ligne pendant 500 ans.",
-  "resume": "Kodak reprend la fabrication de microfilms pour offrir aux administrations et universités une solution d'archivage hors ligne immunisée contre les cyberattaques. Distribuées par Genus dès l'année prochaine, ces pellicules en polyester garantissent une conservation de longue durée sans consommation d'énergie.",
-  "corps": [
-   "Près d'un siècle après avoir popularisé le procédé, Kodak fait le pari du microfilm pour répondre aux besoins de sécurité des institutions. Alors que le dernier grand acteur du marché a cessé ses activités en 2025, le fabricant américain relance la production de huit références de pellicules. Cette technique consiste à photographier des documents en format miniature pour les stocker sur des bandes de 16 ou 35 mm, pouvant atteindre plus de 300 mètres de long.",
-   "Si le support numérique reste indispensable pour la consultation quotidienne et rapide, il présente des failles face aux rançongiciels et aux pannes informatiques. En conservant une copie physique sur une émulsion argentique à la gélatine, les bibliothèques et universités s'assurent de préserver leurs données sur une période estimée à 500 ans. Totalement indépendantes du réseau électrique et des évolutions logicielles, ces bobines nécessitent toutefois des conditions d'entreposage strictes et l'utilisation d'un lecteur ou d'un scanner spécifique pour retrouver les documents."
-  ],
-  "lexique": [
-   {
-    "terme": "Microfilm",
-    "definition": "Pellicule photographique contenant des reproductions de documents à très grande réduction, nécessitant un lecteur ou un agrandisseur pour être consultés."
-   },
-   {
-    "terme": "Rançongiciel",
-    "definition": "Logiciel malveillant qui prend en otage des données informatiques en les chiffrant, en échange d'une rançon."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://i2-prod.mirror.co.uk/incoming/article2247963.ece/ALTERNATES/s1200/620-KODAK.jpg",
-   "credit": "Photo : mirror.co.uk",
-   "lien": "http://www.mirror.co.uk/news/technology-science/technology/kodak-125-how-cameras-through-2245987",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Des documents sont photographiés en miniature sur une pellicule en polyester dotée d'une émulsion argentique à la gélatine, puis lus ou numérisés à l'aide d'un équipement spécialisé.",
-   "applications": "Archivage à long terme et sécurisé hors ligne pour les administrations, les universités et les bibliothèques afin de se protéger des cyberattaques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Kodak",
-  "lieu": {
-   "nom": "Rochester, États-Unis",
-   "lat": 43.157,
-   "lon": -77.609
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T06:42:27.986Z",
-  "dateOriginale": "2026-12-14T06:28:53.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/14/kodak-ressort-le-bon-vieux-microfilm-pour-mettre-les-archives-a-labri-des-cyberattaques/",
-    "titre": "Kodak ressort le bon vieux microfilm pour mettre les archives à l’abri des cyberattaques",
-    "date": "2026-12-14T06:28:53.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/guvJTZyXqwVfbx5Pxt9UgW.jpg",
-    "credit": "Photo : digitalcameraworld.com",
-    "lien": "https://www.digitalcameraworld.com/news/kodak-disposable-camera-sales-double-thanks-to-snoop-dogg-and-millennials",
-    "ia": false
-   },
-   {
-    "url": "https://www.kodak.com/content/images/_1422x900_crop_center-center_61_line/fz45-blk-07.jpg",
-    "credit": "Photo : kodak.com",
-    "lien": "https://www.kodak.com/en/consumer/product/cameras/digital/fz45/",
-    "ia": false
-   },
-   {
-    "url": "https://www.notebookcheck.net/fileadmin/_processed_/1/b/csm_Kodak-charmera-1_ad10b8fc65.jpg",
-    "credit": "Photo : notebookcheck.net",
-    "lien": "https://www.notebookcheck.net/Kodak-Charmera-launches-as-30-keychain-camera-with-lo-fi-images-and-retro-looks.1111140.0.html",
-    "ia": false
-   },
-   {
-    "url": "https://library.torontomu.ca/asc/files/2014/02/2008_001_341.jpg",
-    "credit": "Photo : library.torontomu.ca",
-    "lien": "https://library.torontomu.ca/asc/2014/07/the-early-days-of-kodak-the-strategies-eastman-used-to-form-his-legacy/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
   "themeOK": true
  }
 ]
