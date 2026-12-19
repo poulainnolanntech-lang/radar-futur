@@ -1,5 +1,101 @@
 [
  {
+  "id": "bbbfd91efe",
+  "titre": "Sans AI : la police de caractères qui brouille le texte pour les IA",
+  "titreOriginal": "Cette police est lisible par tout le monde, sauf par les IA",
+  "chapo": "L'université RMIT de Melbourne a dévoilé une police de caractères gratuite qui rend le texte illisible pour les algorithmes d'intelligence artificielle, tout en restant parfaitement lisible pour les humains.",
+  "resume": "Cette innovation repose sur un système de codes aléatoires que seuls les navigateurs équipés de la police savent décoder. Bien que séduisante, la solution présente des limites techniques notables, notamment face à la reconnaissance optique de caractères et pour les lecteurs d'écran.",
+  "corps": [
+   "Conçue par l'école de médias de la RMIT University en collaboration avec l'agence TBWA et la guilde australienne des scénaristes, la police « Sans AI » utilise un mécanisme de substitution aléatoire. Chaque caractère est remplacé par un code que seul le fichier de police intégré au document sait redessigner correctement. Résultat : un humain voit une phrase normale, tandis qu'un robot d'indexation ne récupère qu'une suite de signes incohérents. L'outil est distribué gratuitement via une extension Chrome qui transforme le texte sélectionné en version « obscurée » localement, sans envoi de données sur un serveur.",
+   "Cependant, cette barrière numérique n'est pas infranchissable. Les experts soulignent que la reconnaissance optique de caractères (OCR) permet de récupérer le texte à partir d'une simple capture d'écran. De plus, si un robot parvenait à télécharger le fichier de police, il pourrait théoriquement reconstituer la table de correspondance. Enfin, le système pose un problème d'accessibilité majeur : les lecteurs d'écran et les logiciels de traduction, qui lisent le code source, ne peuvent pas décoder le message, rendant le contenu inaccessible aux personnes aveugles ou malvoyantes."
+  ],
+  "lexique": [
+   {
+    "terme": "OCR (Reconnaissance Optique de Caractères)",
+    "definition": "Technologie qui convertit une image de texte (comme une capture d'écran) en texte numérique sélectionnable et modifiable."
+   },
+   {
+    "terme": "Scraping",
+    "definition": "Technique d'extraction automatique de données depuis des sites web, souvent utilisée par les robots d'indexation ou les IA pour collecter des informations."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/RMIT_University_Building_01.jpg/1280px-RMIT_University_Building_01.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Donaldytong — CC BY-SA 3.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:RMIT_University_Building_01.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La police remplace chaque lettre par un code aléatoire. Le navigateur, ayant chargé le fichier de police, utilise une table de correspondance interne pour afficher la lettre correcte à l'écran. Les outils d'extraction de texte standard ne voient que le code brut, tandis que les humains perçoivent le texte final.",
+   "applications": "Protection du contenu web contre le scraping massif par les IA, préservation de la propriété intellectuelle des auteurs et scénaristes, expérimentation sur les limites de la lisibilité machine."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "RMIT University",
+  "lieu": {
+   "nom": "Melbourne, Australie",
+   "lat": -37.814,
+   "lon": 144.963
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-19T11:11:38.884Z",
+  "dateOriginale": "2026-12-19T11:00:39.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/19/cette-police-est-lisible-par-tout-le-monde-sauf-par-les-ia/",
+    "titre": "Cette police est lisible par tout le monde, sauf par les IA",
+    "date": "2026-12-19T11:00:39.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://media.admiddleeast.com/photos/683066f371702c1ffc4c6254/master/w_1600%2Cc_limit/RMIT-University-Image-Gallery-3.jpeg",
+    "credit": "Photo : admiddleeast.com",
+    "lien": "https://www.admiddleeast.com/story/best-design-schools-from-around-the-world-that-are-design-icons-themselves",
+    "ia": false
+   },
+   {
+    "url": "https://www.riteapply.com/cdn/shop/collections/rmit_713x400.jpg?v=1664291864",
+    "credit": "Photo : riteapply.com",
+    "lien": "https://www.riteapply.com/collections/royal-melbourne-institute-of-technology-rmit-melbourne",
+    "ia": false
+   },
+   {
+    "url": "https://www.rmit.edu.vn/content/dam/rmit/vn/en/assets-for-production/images/rmit-sgs-campus-facilities/2015-campus-photos/rmit-sgs-b2-14.jpg",
+    "credit": "Photo : rmit.edu.vn",
+    "lien": "https://www.rmit.edu.vn/about-us/who-we-are",
+    "ia": false
+   },
+   {
+    "url": "https://media.istockphoto.com/id/1364858834/photo/building-8-of-rmit-university-in-melbourne-australia.jpg?s=612x612&w=0&k=20&c=qKapiada8CQXSjYv16T_CnJjO3DBBLu5-UHHBVWVXLQ=",
+    "credit": "Photo : istockphoto.com",
+    "lien": "https://www.istockphoto.com/photos/rmit-university",
+    "ia": false
+   },
+   {
+    "url": "https://www.instructure.com/sites/default/files/image/2023-09/RMIT University.jpg",
+    "credit": "Photo : instructure.com",
+    "lien": "https://www.instructure.com/en-au/resources/case-studies/rmit-university",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "b55c3201a4",
   "titre": "Anthropic bride son IA Claude pour freiner la course aux LLM",
   "titreOriginal": "« Je ne prends pas cette décision à la légère » : accusée de « sabotage », Anthropic va brider davantage Claude pour freiner la course à l’IA, sauf dans ses propres laboratoires",
@@ -56,7 +152,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "735a8379b9",
@@ -85442,84 +85538,5 @@
     "ia": false
    }
   ]
- },
- {
-  "id": "16e4a53b43",
-  "titre": "IBM accélère sur le quantique : cap sur les 1 000 qubits et la rentabilité",
-  "titreOriginal": "IBM vise 30 milliards de dollars de revenus annuels dans le quantique d'ici 2036",
-  "chapo": "Le géant américain de l'informatique a dévoilé sa feuille de route financière et technologique pour la prochaine décennie, misant sur la correction d'erreurs pour passer à l'échelle industrielle.",
-  "resume": "IBM prévoit d'atteindre 30 milliards de dollars de revenus annuels dans le quantique d'ici 2036. Pour y parvenir, le groupe mise sur une montée en puissance de ses processeurs, visant un système de plus de 1 000 qubits dès 2027.",
-  "corps": [
-   "IBM a tracé une trajectoire ambitieuse pour la décennie à venir. Lors d'une présentation aux investisseurs, le constructeur a annoncé un plan d'investissement massif de plus de 10 milliards de dollars sur cinq ans, destiné à renforcer sa R&D, ses capacités de fabrication et ses partenariats. L'objectif est clair : transformer l'informatique quantique, encore expérimentale, en une activité commerciale majeure pesant 30 milliards de dollars par an à l'horizon 2036.",
-   "Sur le plan technique, la stratégie repose sur la maîtrise de la tolérance aux erreurs, le principal verrou technologique actuel. Après le processeur Nighthawk r2, IBM prépare pour 2027 le modèle Nighthawk r3, qui devrait atteindre 520 qubits. En interconnectant deux de ces puces, l'entreprise ambitionne de créer un système dépassant les 1 000 qubits physiques, une étape cruciale pour valider la viabilité industrielle de ces machines."
-  ],
-  "lexique": [
-   {
-    "terme": "Qubit",
-    "definition": "Unité d'information fondamentale de l'informatique quantique, capable de représenter simultanément plusieurs états grâce au phénomène de superposition, contrairement au bit classique qui est soit 0, soit 1."
-   },
-   {
-    "terme": "Tolérance aux erreurs",
-    "definition": "Capacité d'un système informatique à détecter et corriger les erreurs de calcul causées par le bruit ou les interférences, indispensable pour rendre les ordinateurs quantiques fiables."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/Sans_titre_24_novembre_2026_a_23_12_03_56551750bc.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/ibm-vise-30-milliards-de-dollars-de-revenus-annuels-dans-le-quantique-d-ici-2036",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les ordinateurs quantiques d'IBM utilisent des qubits supraconducteurs pour effectuer des calculs complexes. La feuille de route actuelle se concentre sur l'augmentation du nombre de qubits physiques tout en intégrant des mécanismes de correction d'erreurs pour stabiliser les calculs face aux perturbations environnementales.",
-   "applications": "Recherche pharmaceutique, optimisation de chaînes logistiques complexes, cryptographie et simulation de matériaux avancés."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "IBM",
-  "lieu": {
-   "nom": "Yorktown Heights, États-Unis",
-   "lat": 41.273,
-   "lon": -73.783
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "emergentes",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-14T07:06:54.456Z",
-  "dateOriginale": "2026-12-14T07:00:00.000Z",
-  "majLe": "2026-12-14T10:08:27.113Z",
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/ibm-vise-30-milliards-de-dollars-de-revenus-annuels-dans-le-quantique-d-ici-2036",
-    "titre": "IBM vise 30 milliards de dollars de revenus annuels dans le quantique d'ici 2036",
-    "date": "2026-12-14T07:00:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/business-1367/quantique-ibm-vise-30-milliards-de-chiffre-d-affaires-annuel-231110",
-    "titre": "Quantique : IBM vise 30 milliards $ de CA dans 10 ans",
-    "date": "2026-12-14T09:53:43.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/IBM_CHQ_-_Oct_2014.jpg/1280px-IBM_CHQ_-_Oct_2014.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Treesmittenex — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:IBM_CHQ_-_Oct_2014.jpg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "themeOK": true
  }
 ]
