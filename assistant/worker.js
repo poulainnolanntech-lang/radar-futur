@@ -85,11 +85,29 @@ async function organisationIA(env) {
   organisationCache = { quand: Date.now(), org: { fort: (org.assistant || org.premium || []).map(x => { const [f, ...id] = x.cle.split(':'); return [f, id.join(':')]; }), moyen: enListe(org.fort), leger: enListe(org.outil) } };
   return organisationCache.org;
 }
+// Les meilleurs modèles Gemini du moment, lus directement chez Google (toutes les 6 h) : un nouveau modèle
+// (Gemini 4 Helium, Hydrogen…) est utilisé dès sa sortie, sans attendre la mise à jour hebdomadaire du robot.
+let geminiCache = { quand: 0, liste: [] };
+function rangGemini(id) {
+  const m = /^gemini-(\d+)(?:\.(\d+))?-([a-z]+)(?:-([a-z]+))?/.exec(id); if (!m) return -1;
+  if (/tts|image|live|audio|embed|robotics|computer|lite/.test(id)) return -1;
+  const palier = { argon: 9, neon: 8, pro: 8, carbon: 7, hydrogen: 6, helium: 5, flash: 4 }[m[3]] ?? 3;
+  return Number(m[1]) * 100 + Number(m[2] || 0) * 10 + palier - (/preview|exp/.test(id) ? 0.5 : 0);
+}
+async function meilleursGemini(env) {
+  if (geminiCache.liste.length && Date.now() - geminiCache.quand < 6 * 3600e3) return geminiCache.liste;
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key=${encodeURIComponent(env.GEMINI_API_KEY)}`, { signal: AbortSignal.timeout(4000) });
+    const ids = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => String(m.name).replace(/^models\//, ''));
+    geminiCache = { quand: Date.now(), liste: ids.filter(id => rangGemini(id) > 0).sort((a, b) => rangGemini(b) - rangGemini(a)).slice(0, 6) };
+  } catch { geminiCache.quand = Date.now() - 5 * 3600e3; }
+  return geminiCache.liste;
+}
 // un modèle dont le quota du jour est atteint n'est plus essayé pendant une heure (réponse plus rapide)
 const enPause = new Map();
 async function demanderIA(env, messages, { json = false, max = 900, niveau = 'moyen' } = {}) {
   const niveaux = await organisationIA(env);
-  const essais = (niveaux[niveau] || niveaux.moyen).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
+  const essais = (await listeModeles(env, niveaux, niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
   if (!essais.length) throw new Error('IA saturée pour le moment');
   // Un seul modèle à la fois, mais s'il tarde, le suivant est lancé en parallèle : la première bonne réponse gagne.
   // Ainsi un modèle lent ou saturé ne fait plus attendre le lecteur une minute.
@@ -146,6 +164,63 @@ async function demanderIA(env, messages, { json = false, max = 900, niveau = 'mo
   });
 }
 
+// liste des modèles à essayer : pour l'assistant (« fort »), les meilleurs Gemini du moment passent devant
+async function listeModeles(env, niveaux, niveau) {
+  const base = niveaux[niveau] || niveaux.moyen;
+  if (niveau !== 'fort' || !env.GEMINI_API_KEY) return base;
+  const tete = (await meilleursGemini(env)).map(id => ['gemini', id]);
+  return [...tete, ...base.filter(([f, m]) => !tete.some(t => t[1] === m))];
+}
+// Réponse écrite en direct (mot par mot, comme dans l'application Gemini) : le meilleur modèle disponible,
+// le suivant si le premier est saturé ou ne commence pas à écrire assez vite.
+async function diffuserIA(env, messages, { max = 900, niveau = 'fort' } = {}, surTexte) {
+  const essais = (await listeModeles(env, await organisationIA(env), niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
+  let derniere = '';
+  for (const [fournisseur, modele] of essais) {
+    const corps = { model: modele, temperature: 0.3, max_tokens: max, messages, stream: true };
+    if (/gpt-oss/.test(modele)) { corps.reasoning_effort = 'low'; corps.include_reasoning = false; }
+    if (/qwen/.test(modele)) corps.reasoning_effort = 'none';
+    if (fournisseur === 'gemini') { corps.reasoning_effort = 'low'; corps.max_tokens = max + 4096; }
+    const adresse = fournisseur === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
+    const cle = fournisseur === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
+    const c = new AbortController(); let premier = false;
+    const attente = setTimeout(() => { if (!premier) c.abort(); }, 14000);   // aucun mot après 14 s : modèle suivant
+    let rep;
+    try { rep = await fetch(adresse, { method: 'POST', headers: { 'Authorization': `Bearer ${cle}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: c.signal }); }
+    catch { clearTimeout(attente); derniere = `${modele} : trop lent`; enPause.set(modele, Date.now() + 120e3); continue; }
+    if (!rep.ok) {
+      clearTimeout(attente); derniere = `${modele} : ${rep.status}`;
+      const t = await rep.text().catch(() => '');
+      if (rep.status === 429) enPause.set(modele, Date.now() + (/PerDay|per day|limit:\s*0\b/i.test(t) ? 3600e3 : 60e3));
+      if (rep.status === 404 || rep.status === 400) enPause.set(modele, Date.now() + 6 * 3600e3);
+      continue;
+    }
+    let texte = '', reste = '';
+    const lecteur = rep.body.getReader(), dec = new TextDecoder();
+    try {
+      for (;;) {
+        const { value, done } = await lecteur.read();
+        if (value) {
+          reste += dec.decode(value, { stream: true });
+          const lignes = reste.split('\n'); reste = lignes.pop();
+          for (const l of lignes) {
+            const d = l.replace(/^data:\s*/, '').trim(); if (!d || d === '[DONE]' || !l.startsWith('data:')) continue;
+            let o; try { o = JSON.parse(d); } catch { continue; }
+            const morceau = o.choices?.[0]?.delta?.content || '';
+            if (morceau) { if (!premier) { premier = true; clearTimeout(attente); } texte += morceau; await surTexte(morceau); }
+          }
+        }
+        if (done) break;
+      }
+    } catch { if (!premier) { derniere = `${modele} : trop lent`; enPause.set(modele, Date.now() + 120e3); continue; } }
+    clearTimeout(attente);
+    texte = texte.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+    if (texte) return texte;
+    derniere = `${modele} : vide`;
+  }
+  throw new Error(`IA saturée pour le moment (${derniere})`);
+}
+
 // ---------- Recherche d'informations sur un produit (Google Actualites, Wikipedia, tests deja publies sur le site) ----------
 const decoder = t => String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 async function testsDuSite(env) {
@@ -181,7 +256,7 @@ function similaires(index, f) {
 // Quand l'article ne donne pas la réponse, l'IA cherche sur Internet (Tavily, sinon Wikipédia) puis complète, sources à l'appui.
 const MANQUE = /RECHERCHE\s*:|n['’](en )?(parle|évoque|aborde|donne|explique) pas|ne (donne|fournit|détaille|précise|indique|mentionne) (pas|aucun)|pas de (détails?|précisions?|chiffres?|données)|rien n['’]est (dit|précisé|indiqué)|non mentionn|on ne sait pas|n['’]est pas (encore )?connu|reste (flou|inconnu)|ne (le )?pr[ée]cise pas|pas pr[ée]cis[ée]|non pr[ée]cis[ée]|ne mentionne pas|n['’]indique pas|ne dit pas|aucune information|pas d['’]information|je ne sais pas|n['’]est pas (mentionn|indiqu|pr[ée]cis)|ne permet pas de (le )?(dire|savoir)|inconnu[es]? à ce jour/i;
 const SI_MANQUE = `Si une information utile n'est PAS dans l'article, n'écris jamais « l'article ne précise pas » : réponds avec ce que tu as, puis ajoute à la toute fin une ligne « RECHERCHE: requête web courte | autre requête » décrivant ce qu'il faudrait chercher sur Internet.`;
-async function completerParLeWeb(env, { titre, question, brouillon, consigne }, etape = () => {}) {
+async function completerParLeWeb(env, { titre, question, brouillon, consigne }, etape = () => {}, surTexte = null) {
   if (!MANQUE.test(brouillon)) return null;
   etape('Il manque des informations : recherche sur Internet…');
   const marquees = (brouillon.match(/RECHERCHE\s*:\s*(.+)$/m) || [])[1];
@@ -198,14 +273,15 @@ async function completerParLeWeb(env, { titre, question, brouillon, consigne }, 
   const resultats = await rechercheWeb(requetes, { tavilyCle: env.TAVILY_API_KEY, n: 8 });
   if (!resultats.length) return { reponse: brouillon };
   etape(`${resultats.length} pages web trouvées : réécriture de la réponse…`);
-  const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consigne}
+  const messagesWeb = [{ role: 'system', content: `${STYLE}\n${consigne}
 Ta première réponse laissait des points sans réponse. Voici des résultats de recherche sur Internet : réécris la réponse COMPLÈTE en comblant ces manques grâce à eux.
 N'écris JAMAIS « l'article ne précise pas » ni « l'article ne dit pas » : utilise les résultats web et indique la source entre parenthèses (nom du site). Si même Internet ne permet pas de répondre sur un point, dis simplement que l'information n'est pas encore connue publiquement. N'ajoute pas de ligne RECHERCHE.` },
-    { role: 'user', content: `${question ? 'Question : ' + question + '\n\n' : ''}Première réponse :\n${coupe(brouillon, 2500)}\n\nRésultats web :\n${resultats.map((x, i) => `[${i + 1}] ${x.titre} (${(() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })()}) : ${coupe(x.contenu, 700)}`).join('\n')}` }], { max: 900, niveau: 'fort' });
+    { role: 'user', content: `${question ? 'Question : ' + question + '\n\n' : ''}Première réponse :\n${coupe(brouillon, 2500)}\n\nRésultats web :\n${resultats.map((x, i) => `[${i + 1}] ${x.titre} (${(() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })()}) : ${coupe(x.contenu, 700)}`).join('\n')}` }];
+  const texte = surTexte ? (await surTexte(null), await diffuserIA(env, messagesWeb, { max: 900 }, surTexte)) : await demanderIA(env, messagesWeb, { max: 900, niveau: 'fort' });
   return { reponse: texte, sourcesWeb: resultats.map(x => ({ titre: x.titre, url: x.url, nom: (() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })() })) };
 }
 
-async function traiter(env, corps, etape = () => {}) {
+async function traiter(env, corps, etape = () => {}, surTexte = null) {
   const action = corps.action || 'question';
   if (action === 'outil' || action === 'resume' || action === 'simplifier' || action === 'approfondir') {
     const type = action === 'outil' ? String(corps.type || '') : action;
@@ -354,11 +430,12 @@ Termine par la liste des identifiants d'articles utilisés, sur une dernière li
 Articles du site :
 ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site :\n${fichesProduits.map(f => ficheTexte(f, 1500)).join('\n')}` : ''}`;
   etape(choisis.length ? `${choisis.length} article${choisis.length > 1 ? 's' : ''} du site trouvé${choisis.length > 1 ? 's' : ''} : rédaction de la réponse…` : 'Rédaction de la réponse…');
-  const texte = await demanderIA(env, [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }], { max: 700, niveau: 'fort' });
+  const msgs = [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }];
+  const texte = surTexte ? await diffuserIA(env, msgs, { max: 700 }, surTexte) : await demanderIA(env, msgs, { max: 700, niveau: 'fort' });
   const ligne = texte.match(/ARTICLES:\s*(.*)$/m);
   const ids = ligne ? ligne[1].split(/[,\s]+/).filter(id => choisis.some(a => a.id === id)) : [];
   const brouillon = texte.replace(/ARTICLES:.*$/m, '').trim();
-  const web = await completerParLeWeb(env, { titre: choisis[0]?.titre || question, question, brouillon, consigne: 'Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus).' }, etape).catch(() => null);
+  const web = await completerParLeWeb(env, { titre: choisis[0]?.titre || question, question, brouillon, consigne: 'Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus).' }, etape, surTexte).catch(() => null);
   return web ? { ...web, articles: ids } : { reponse: brouillon.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim(), articles: ids };
 }
 
@@ -422,7 +499,7 @@ export default {
         const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
         const ligne = o => w.write(enc.encode(JSON.stringify(o) + '\n')).catch(() => {});
         const travail = (async () => {
-          try { const r = await traiter(env, corps, e => ligne({ etape: e })); await ligne({ fin: r }); }
+          try { const r = await traiter(env, corps, e => ligne({ etape: e }), m => ligne(m === null ? { nouveau: true } : { texte: m })); await ligne({ fin: r }); }
           catch (e) { await ligne({ erreur: String(e.message || e) }); }
           finally { await w.close().catch(() => {}); }
         })();

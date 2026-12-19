@@ -2231,3 +2231,7 @@ body.defile .entete .logo-img { width: 42px; height: 42px; transform: scale(.88)
 .fiche-photo.ok { opacity: 1; }
 .fiche-photo img { max-width: 100%; max-height: 320px; width: auto; height: auto; object-fit: contain; }
 .fiche-photo figcaption { margin-top: 10px; font-size: .75rem; color: #667; }
+/* Réponse de l'assistant écrite en direct */
+.curseur-ia { display: inline-block; width: 8px; height: 1em; margin-left: 2px; vertical-align: -2px; border-radius: 2px; background: linear-gradient(180deg, #7b52ff, #ff3d7f); animation: curseur-ia 1s steps(1) infinite; }
+.corps-ia.en-direct > p:last-of-type { display: inline; }
+@keyframes curseur-ia { 50% { opacity: 0; } }

@@ -90,6 +90,7 @@
   const assistantURL = (window.RADAR_CONFIG && window.RADAR_CONFIG.assistant) || '';
   let appelsEnCours = 0;
   const suiviIA = new Set();   // affichages qui suivent les étapes réelles de l'IA
+  const suiviTexte = new Set(); // affichages qui reçoivent la réponse mot par mot
   async function appelIA(action, donnees) {
     appelsEnCours++; document.body.classList.add('ia-reflechit');
     try { return await appelIABrut(action, donnees); }
@@ -105,7 +106,8 @@
     if (rep.ok && /ndjson/.test(rep.headers.get('Content-Type') || '') && rep.body) {
       const lecteurFlux = rep.body.getReader(), dec = new TextDecoder(); let reste = '', fin = null;
       const traiterLigne = l => { if (!l.trim()) return; let o; try { o = JSON.parse(l); } catch { return; }
-        if (o.etape) suiviIA.forEach(f => f(o.etape)); if (o.erreur) throw new Error(o.erreur); if (o.fin) fin = o.fin; };
+        if (o.etape) suiviIA.forEach(f => f(o.etape)); if (o.texte !== undefined || o.nouveau) suiviTexte.forEach(f => f(o.nouveau ? null : o.texte));
+        if (o.erreur) throw new Error(o.erreur); if (o.fin) fin = o.fin; };
       for (;;) {
         const { value, done } = await lecteurFlux.read().catch(() => ({ done: true }));
         if (value) { reste += dec.decode(value, { stream: true }); const lignes = reste.split('\n'); reste = lignes.pop(); lignes.forEach(traiterLigne); }
@@ -1388,12 +1390,23 @@
     document.body.classList.add('ia-reflechit');
     const trouves = rechercheLocale(q);
     const versLabo = /\b(compar\w*|vs|versus|note[rz]?|test\w*|lequel|laquelle|meilleur\w*|acheter|choisir)\b/i.test(q) ? `<p style="margin-top:8px"><a href="#/labo/${/compar|\bvs\b|versus|lequel|laquelle|choisir/i.test(q) ? 'comparer' : 'noter'}/">Pour noter ou comparer des produits précis, ouvrez le Labo IA</a></p>` : '';
+    // la réponse s'écrit en direct, mot par mot, dès que l'IA commence à rédiger
+    let brut = '', direct = null, image = 0;
+    const zoneMsg = $('#assistant-messages');
+    const dessiner = () => { image = 0; if (!direct) return; const bas = zoneMsg.scrollHeight - zoneMsg.scrollTop - zoneMsg.clientHeight < 80;
+      direct.innerHTML = texteIA(brut.replace(/^\s*(ARTICLES|RECHERCHE)\s*:.*$/gim, '').replace(/\n?\s*(ARTICLES|RECHERCHE)\s*:?[^\n]*$/i, '')) + '<span class="curseur-ia" aria-hidden="true"></span>'; if (bas) zoneMsg.scrollTop = 1e9; };
+    const recevoir = m => {
+      if (m === null) { brut = ''; if (direct) direct.innerHTML = '<span class="curseur-ia" aria-hidden="true"></span>'; return; }   // réécriture avec les résultats web
+      if (!direct) { finReflexion(); attente.innerHTML = '<div class="corps-ia en-direct"></div>'; direct = $('.corps-ia', attente); }
+      brut += m; if (!image) image = requestAnimationFrame(dessiner);
+    };
+    suiviTexte.add(recevoir);
     try {
-      const json = await appelIA('question', { question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) });
+      const json = await appelIA('question', { question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) }).finally(() => suiviTexte.delete(recevoir));
       const lies = (json.articles || []).map(id => etat.articles.find(a => a.id === id)).filter(Boolean);
-      finReflexion();
+      finReflexion(); cancelAnimationFrame(image);
       attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + liensArticles(lies.length ? lies : trouves.slice(0, 3)) + versLabo;
-      revelerTexte($('.corps-ia', attente), { suivre: $('#assistant-messages') });
+      if (!direct) revelerTexte($('.corps-ia', attente), { suivre: $('#assistant-messages') });
       historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
     } catch (e) {
       finReflexion();
