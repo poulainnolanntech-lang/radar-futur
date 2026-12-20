@@ -2786,3 +2786,7 @@ body.ex-fenetre-ouverte { overflow: hidden; }
 .x-pause *, .x-pause::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .x-ciel i, .x-astre, .x-brief-play::after, .x-brief-carte h2 span span, .x-premiere .x-brief-vignettes span, .x-ticker-label::before { animation: none !important; } }
 .ex-vers-conseil { margin: 10px 0 30px; max-width: 640px; min-height: 120px; }
+/* r28 : côtés du voyage dans le temps alignés en haut */
+.ex-duel-scene { align-items: start; }
+.ex-duel-ecart { margin-top: 110px; }
+@media (max-width: 860px) { .ex-duel-ecart { margin-top: 14px; } }
