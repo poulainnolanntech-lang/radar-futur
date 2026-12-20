@@ -100,14 +100,11 @@
     let duree = 6500, t0 = 0, pause = false, ecoule = 0, raf = 0;
     const rendre = () => {
       const g = groupes[gi], a = g.articles[ai];
-      // story vidéo quand l'actu a une vidéo (YouTube, sans le son, en boucle) ; sinon la photo animée
-      const video = !navigator.connection?.saveData && Array.isArray(a.videos) && /^[\w-]{6,20}$/.test(a.videos[0] || '') ? a.videos[0] : '';
-      duree = video ? 14000 : 6500;
+      duree = 6500;
       vues[a.id] = 1; R().memoire.ecrire('stories-vues', Object.fromEntries(Object.entries(vues).slice(-400)));
       fond.innerHTML = `<div class="x-story" data-rub="${esc(a.rubrique)}">
         <img class="x-story-fond" src="${esc(photo(a.image.url, 1100))}" alt="" referrerpolicy="no-referrer">
         <img class="x-story-img" src="${esc(photo(a.image.url, 1100))}" alt="" referrerpolicy="no-referrer">
-        ${video ? `<div class="x-story-video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${encodeURIComponent(video)}&rel=0&iv_load_policy=3&disablekb=1" title="Vidéo de l’actu" allow="autoplay; encrypted-media" tabindex="-1" loading="eager" onload="this.parentNode.classList.add('ok')"></iframe></div><span class="x-story-badge">Vidéo</span>` : ''}
         <div class="x-barres">${g.articles.map((_, k) => `<i><b style="--p:${k < ai ? 1 : 0}"></b></i>`).join('')}</div>
         <div class="x-story-tete"><span class="rub" data-rub="${esc(a.rubrique)}">${esc(g.nom)}</span><small>${R().dateRelative(a.date)}</small><button type="button" class="icone-bouton x-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="x-story-texte"><h2>${esc(a.titre)}</h2><p>${esc(a.chapo || a.resume || '')}</p><a class="bouton plein" href="${lienArticle(a)}">Lire l’article</a></div>
@@ -167,14 +164,14 @@
   }
 
   /* =================== Brief du matin (façon « Now Brief ») =================== */
-  const salut = () => { const h = new Date().getHours(); return h < 5 ? 'Bonne nuit' : h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'; };
+  const salut = () => { const h = new Date().getHours(); return h < 5 ? 'Bonsoir' : h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'; };
   const pseudoArticle = b => ({ id: b.id, titre: b.titre, chapo: b.intro, resume: '', corps: [...b.sujets.map(s => s.texte), b.conclusion].filter(Boolean), rubrique: 'ia', date: b.le });
   function carteBrief(z) {
     if (!z) return;
     const b = donnees.brief; if (!b) { z.innerHTML = ''; return; }
     const { esc } = R(), duree = R().voix()[b.id]?.d;
     const aujourdhui = b.jour === jour();
-    z.innerHTML = `<a class="x-brief-carte" href="#/brief"><div class="x-brief-gauche"><span class="x-etiquette">${!aujourdhui ? 'Le dernier brief' : new Date().getHours() < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</span><h2>${new Date().getHours() < 12 ? 'Bonjour !' : `${salut()}, voici l’essentiel`}</h2>
+    z.innerHTML = `<a class="x-brief-carte" href="#/brief"><div class="x-brief-gauche"><span class="x-etiquette">${!aujourdhui ? 'Le dernier brief' : new Date().getHours() >= 5 && new Date().getHours() < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</span><h2>${salut()}, voici l’essentiel</h2>
       <p>${esc(b.titre)} · ${b.sujets.length} sujets${duree ? ` · ${Math.max(1, Math.round(duree / 60))} min à écouter` : ''}</p></div>
       <div class="x-brief-vignettes">${b.sujets.filter(s => s.image).slice(0, 3).map(s => `<span>${R().imgPhoto(s.image, 200, 'loading="lazy"')}</span>`).join('')}</div>
       <span class="x-brief-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -295,7 +292,7 @@
     const { esc, memoire, toast } = R();
     document.querySelector('.xm-modale')?.remove();
     const m = document.createElement('div'); m.className = 'xm-modale';
-    m.innerHTML = `<div class="xm-lieu" role="dialog" aria-modal="true" aria-label="Choisir la ville de la météo">
+    m.innerHTML = `<div class="xm-lieu-carte" role="dialog" aria-modal="true" aria-label="Choisir la ville de la météo">
       <div class="xm-lieu-tete"><h2>Ville de la météo</h2><button type="button" class="icone-bouton xm-lieu-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <button type="button" class="bouton plein xm-gps"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Me localiser</button>
       <form class="xm-lieu-form"><input class="champ" type="search" placeholder="Tapez une ville" aria-label="Ville" autocomplete="off" enterkeyhint="search"></form>

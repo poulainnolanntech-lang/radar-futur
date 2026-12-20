@@ -1379,7 +1379,7 @@
     }
     el.classList.add('revelation-ia');
     // le texte reste visible pendant qu'il s'écrit
-    if (suivre) { const fin = performance.now() + i * pas + 600; const boucle = () => { suivre.scrollTop = suivre.scrollHeight; if (performance.now() < fin) requestAnimationFrame(boucle); }; requestAnimationFrame(boucle); }
+    if (suivre) { const fin = performance.now() + i * pas + 600; const bulle = el.closest('.bulle') || el; const boucle = () => { const c = cibleAncrage(suivre, bulle); if (c > suivre.scrollTop) suivre.scrollTop = c; if (performance.now() < fin) requestAnimationFrame(boucle); }; requestAnimationFrame(boucle); }
     setTimeout(() => el.classList.add('revelee'), i * pas + 900);
   }
 
@@ -1390,38 +1390,73 @@
     document.body.classList.add('ia-reflechit');
     const trouves = rechercheLocale(q);
     const versLabo = /\b(compar\w*|vs|versus|note[rz]?|test\w*|lequel|laquelle|meilleur\w*|acheter|choisir)\b/i.test(q) ? `<p style="margin-top:8px"><a href="#/labo/${/compar|\bvs\b|versus|lequel|laquelle|choisir/i.test(q) ? 'comparer' : 'noter'}/">Pour noter ou comparer des produits précis, ouvrez le Labo IA</a></p>` : '';
-    // la réponse s'écrit en direct, mot par mot, dès que l'IA commence à rédiger
-    let brut = '', direct = null, image = 0;
+    // la réponse s'écrit en direct, lettre par lettre et à vitesse régulière (même si l'IA envoie de gros morceaux)
+    let brut = '', montre = 0, direct = null, image = 0;
     const zoneMsg = $('#assistant-messages');
-    const dessiner = () => { image = 0; if (!direct) return; const bas = zoneMsg.scrollHeight - zoneMsg.scrollTop - zoneMsg.clientHeight < 80;
-      direct.innerHTML = texteIA(brut.replace(/^\s*(ARTICLES|RECHERCHE)\s*:.*$/gim, '').replace(/\n?\s*(ARTICLES|RECHERCHE)\s*:?[^\n]*$/i, '')) + '<span class="curseur-ia" aria-hidden="true"></span>'; if (bas) zoneMsg.scrollTop = 1e9; };
+    const propre = t => t.replace(/^\s*(ARTICLES|RECHERCHE|WEB)\s*:.*$/gim, '').replace(/\n?\s*(ARTICLES|RECHERCHE|WEB)\s*:?[^\n]*$/i, '');
+    const suivre = () => { const c = cibleAncrage(zoneMsg, attente); if (c > zoneMsg.scrollTop) zoneMsg.scrollTop = c; };   // on suit l'écriture sans faire sortir le début de la réponse
+    const dessiner = () => {
+      image = 0; if (!direct) return;
+      const reste = brut.length - montre;
+      if (reste > 0) montre += Math.max(2, Math.ceil(reste / 14));
+      direct.innerHTML = texteIA(propre(brut.slice(0, montre))) + '<span class="curseur-ia" aria-hidden="true"></span>';
+      suivre();
+      if (montre < brut.length) image = requestAnimationFrame(dessiner);
+    };
     const recevoir = m => {
-      if (m === null) { brut = ''; if (direct) direct.innerHTML = '<span class="curseur-ia" aria-hidden="true"></span>'; return; }   // réécriture avec les résultats web
+      if (m === null) { brut = ''; montre = 0; if (direct) direct.innerHTML = '<span class="curseur-ia" aria-hidden="true"></span>'; return; }
       if (!direct) { finReflexion(); attente.innerHTML = '<div class="corps-ia en-direct"></div>'; direct = $('.corps-ia', attente); }
       brut += m; if (!image) image = requestAnimationFrame(dessiner);
     };
+    // attend que l'écriture affichée ait rattrapé le texte reçu avant de poser la version finale
+    const rattrape = () => new Promise(ok => { const v = () => (!direct || montre >= brut.length) ? ok() : setTimeout(v, 50); v(); });
     suiviTexte.add(recevoir);
     try {
       const json = await appelIA('question', { question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) }).finally(() => suiviTexte.delete(recevoir));
       const lies = (json.articles || []).map(id => etat.articles.find(a => a.id === id)).filter(Boolean);
-      finReflexion(); cancelAnimationFrame(image);
+      await rattrape(); finReflexion(); cancelAnimationFrame(image);
       attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + liensArticles(lies.length ? lies : trouves.slice(0, 3)) + versLabo;
       if (!direct) revelerTexte($('.corps-ia', attente), { suivre: $('#assistant-messages') });
       historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
     } catch (e) {
       finReflexion();
       attente.innerHTML = (trouves.length ? `<p>${esc(e.message)} Voici les articles du site qui en parlent :</p>` : `<p>${esc(e.message)}</p><p>Je n’ai pas trouvé d’article sur ce sujet. Essayez un autre mot.</p>`) + liensArticles(trouves) + versLabo;
-    } finally { document.body.classList.remove('ia-reflechit'); $('#assistant-messages').scrollTop = 1e9; }
+    } finally { document.body.classList.remove('ia-reflechit'); const z = $('#assistant-messages'); z.scrollTop = cibleAncrage(z, attente); }
   }
   let orbes = [];
+  // position de défilement qui montre la fin d'une réponse sans jamais en cacher le début
+  function cibleAncrage(zone, el) {
+    const zr = zone.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const haut = zone.scrollTop + er.top - zr.top - 12, bas = zone.scrollTop + er.bottom - zr.bottom + 12;
+    return Math.max(0, Math.min(haut, bas));
+  }
+  // Accueil de l'assistant : salutation selon l'heure et suggestions tirées de l'actualité du moment (jamais figées)
+  function accueilAssistant() {
+    const z = $('#assistant-accueil'); if (!z || z.dataset.fait === location.hash + new Date().getHours()) return;
+    z.dataset.fait = location.hash + new Date().getHours();
+    const h = new Date().getHours(), salut = h < 5 || h >= 18 ? 'Bonsoir' : h < 12 ? 'Bonjour' : 'Bon après-midi';
+    const recents = etat.articles.filter(a => Date.now() - Date.parse(a.date) < 48 * 3600e3);
+    const court = t => t.length > 54 ? t.slice(0, 52).replace(/\s+\S*$/, '') + '…' : t;
+    const sug = [];
+    const ouvert = location.hash.startsWith('#/article/') && etat.articles.find(a => location.hash.includes(a.id));
+    if (ouvert) sug.push(`Résume-moi « ${court(ouvert.titre)} »`);
+    sug.push(h >= 18 || h < 5 ? 'Que retenir de la journée ?' : h < 12 ? 'Quoi de neuf ce matin ?' : 'Quoi de neuf aujourd’hui ?');
+    const majeur = [...recents].sort((a, b) => (b.score || 0) - (a.score || 0)).find(a => a !== ouvert);
+    if (majeur) sug.push(`Explique-moi : ${court(majeur.titre)}`);
+    const compte = {}; recents.forEach(a => { compte[a.rubrique] = (compte[a.rubrique] || 0) + 1; });
+    const top = Object.entries(compte).sort((a, b) => b[1] - a[1]).map(([r]) => rubrique(r).nom).find(Boolean);
+    if (top && sug.length < 3) sug.push(`Les dernières annonces : ${top.toLowerCase()}`);
+    z.innerHTML = `<p>${salut} ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, de vous expliquer un sujet ou de comparer des produits.</p><div class="suggestions">${sug.slice(0, 3).map(t => `<button type="button">${esc(t)}</button>`).join('')}</div>`;
+  }
   function basculerAssistant(vis) {
     const p = $('#assistant'), o = $('#assistant-ouvrir'); if (!p) return;
+    if (vis) accueilAssistant();
     // l'assistant jaillit de l'orbe : point de départ de l'animation = centre de l'orbe
     const r = o.getBoundingClientRect(), pr = p.hidden ? null : p.getBoundingClientRect();
     p.style.setProperty('--ox', `${r.left + r.width / 2}px`); p.style.setProperty('--oy', `${r.top + r.height / 2}px`);
     if (!vis && !p.hidden && !mouvementReduit()) {
       p.classList.add('se-ferme'); o.setAttribute('aria-expanded', 'false');
-      setTimeout(() => { p.hidden = true; p.classList.remove('se-ferme'); }, 320);
+      setTimeout(() => { p.hidden = true; p.classList.remove('se-ferme'); }, 240);
       orbes.forEach(x => x.eveil(false)); return;
     }
     p.hidden = !vis; o.setAttribute('aria-expanded', String(vis));
@@ -1435,7 +1470,7 @@
         const pr3 = p.getBoundingClientRect();
         p.style.transformOrigin = `${Math.round(r.left + r.width / 2 - pr3.left)}px ${Math.round(r.top + r.height / 2 - pr3.top)}px`;
         p.classList.remove('ouvre'); void p.offsetWidth; p.classList.add('ouvre');
-        clearTimeout(basculerAssistant.fin); basculerAssistant.fin = setTimeout(() => p.classList.remove('ouvre'), 600);
+        clearTimeout(basculerAssistant.fin); basculerAssistant.fin = setTimeout(() => p.classList.remove('ouvre'), 400);
       }
       if (matchMedia('(min-width: 861px)').matches) $('#assistant-question').focus();
     }
@@ -1448,8 +1483,8 @@
         <div class="assistant-tete"><span class="orbe-tete icone-assistant" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.4c-.5.4-1.3 0-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path class="etincelle" d="M12 6.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg></span><div><strong>Assistant</strong><small>Retrouve et explique les articles du site</small></div>
           <button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
-          <div class="bulle ia"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
-          <div class="suggestions"><button type="button">Quoi de neuf aujourd’hui ?</button><button type="button">Les dernières annonces en IA</button><button type="button">Explique-moi la 6G</button></div></div>
+          <div class="bulle ia" id="assistant-accueil"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
+          <div class="suggestions"></div></div>
         </div>
         <form class="assistant-saisie" id="assistant-form"><label class="cache" for="assistant-question">Votre question</label>
           <textarea id="assistant-question" placeholder="Votre question…" maxlength="500" rows="1" enterkeyhint="send"></textarea>

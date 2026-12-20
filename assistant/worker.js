@@ -62,10 +62,13 @@ function choisir(liste, question, idsProposes) {
     if (s && idsProposes.includes(a.id)) s += 2;
     return [s + (Date.parse(a.date) || 0) / 1e14, a, s];
   }).filter(x => x[2] >= (utiles.length > 1 ? 2 : 1));
-  const trouves = notes.sort((x, y) => y[0] - x[0]).slice(0, 6).map(x => x[1]);
+  notes.sort((x, y) => y[0] - x[0]);
+  // seulement les articles vraiment proches du meilleur (pas 6 d'office)
+  const meilleur = notes[0]?.[2] || 0;
+  const trouves = notes.filter(x => x[2] >= Math.max(1, meilleur * 0.6)).slice(0, 5).map(x => x[1]);
   if (trouves.length) return trouves;
   // question sur l'actualité en général : les derniers articles ; sinon aucun (l'IA répond avec ses connaissances)
-  return GENERAL.test(question) ? liste.slice(0, 6) : [];
+  return GENERAL.test(question) ? liste.slice(0, 5) : [];
 }
 async function quotaDepasse(env) {
   const limite = Number(env.LIMITE_JOUR || 200), jour = new Date().toISOString().slice(0, 10);
@@ -321,7 +324,7 @@ async function traiter(env, corps, etape = () => {}, surTexte = null) {
     const type = action === 'outil' ? String(corps.type || '') : action;
     const a = corps.article || {};
     const consignes = {
-      resume: 'Résume cet article en 4 à 6 points courts et clairs (une liste de points commençant par « • »), puis une phrase « En bref : … ».',
+      resume: 'Fais un VRAI résumé, très court : exactement 3 points commençant par « • », de 15 mots maximum chacun, avec seulement l’essentiel (qui, quoi, pourquoi c’est important). Puis une seule phrase « En bref : … » de 20 mots maximum. Au total, moins de 80 mots. Aucun détail secondaire, aucune répétition.',
       simplifier: 'Explique cet article simplement, comme à un collégien curieux : 2 courts paragraphes, avec une comparaison de la vie de tous les jours. Explique les mots techniques.',
       approfondir: 'Aide le lecteur à aller plus loin : 1) le contexte (ce qui s\'est passé avant), 2) pourquoi c\'est important, 3) trois questions à se poser. Appuie-toi sur l\'article et sur tes connaissances générales.',
       impact: 'Explique concrètement ce que cette actualité change pour un lecteur en France : au quotidien, pour son portefeuille, pour ses appareils, et à quelle échéance. 3 à 5 points « • ».',
@@ -341,8 +344,8 @@ Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"
     }
     if (!consignes[type]) throw new Error('Outil inconnu');
     etape('L’IA lit l’article…');
-    const avecWeb = type !== 'tweet' && type !== 'anglais';
-    const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consignes[type]}${avecWeb ? '\n' + SI_MANQUE : ''}` }, { role: 'user', content: texteArticle(a) }], { max: type === 'expliquer' || type === 'tweet' ? 340 : 800, niveau: ['tweet', 'anglais', 'expliquer'].includes(type) ? 'leger' : 'moyen' });
+    const avecWeb = type !== 'tweet' && type !== 'anglais' && type !== 'resume';   // un résumé s'en tient à l'article
+    const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consignes[type]}${avecWeb ? '\n' + SI_MANQUE : ''}` }, { role: 'user', content: texteArticle(a) }], { max: type === 'expliquer' || type === 'tweet' || type === 'resume' ? 340 : 800, niveau: ['tweet', 'anglais', 'expliquer'].includes(type) ? 'leger' : 'moyen' });
     if (avecWeb) {
       const web = await completerParLeWeb(env, { titre: a.titre || '', question: type === 'expliquer' ? corps.passage : '', brouillon: texte, consigne: consignes[type] }, etape).catch(() => null);
       if (web) return web;
@@ -457,15 +460,41 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","verdict":"3 à 4 phrases","g
   const contexte = choisis.map(a => `[${a.id}] ${a.titre} (${(a.date || '').slice(0, 10)})\n${a.resume}\n${(a.corps || []).join('\n').slice(0, 900)}`).join('\n\n');
   const historique = (Array.isArray(corps.historique) ? corps.historique : []).filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').slice(-6).map(m => ({ role: m.role, content: m.content.slice(0, 1500) }));
   const systeme = `${STYLE}
+DOMAINE : tu ne traites QUE la high-tech et les sciences et technologies (IA, informatique, smartphones et appareils, internet, jeux vidéo, espace, robotique, énergie et voitures électriques, cybersécurité, entreprises de la tech) ainsi que les articles, produits, comparatifs et notes du site. Pour toute autre demande (cuisine, recettes, santé, devoirs sans lien avec la tech, conseils personnels…), réponds en une ou deux phrases aimables que tu es l'assistant high-tech de Radar Futur et propose une question en rapport avec la tech, sans traiter la demande.
 Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus). Appuie-toi en priorité sur les articles du site ci-dessous ; pour l'actualité récente, n'utilise QUE ces articles.
-Tu peux expliquer des notions générales avec tes connaissances. ${SI_MANQUE}
+Tu peux expliquer des notions générales avec tes connaissances. ${surTexte ? `Si répondre correctement exige une information récente ou précise que ni les articles ni tes connaissances sûres ne donnent, ta réponse doit être UNIQUEMENT une ligne « WEB: requête de recherche courte » (rien d'autre) : une recherche sera faite et tu pourras répondre ensuite.` : SI_MANQUE}
 Termine par la liste des identifiants d'articles utilisés, sur une dernière ligne au format : ARTICLES: id1, id2
 
 Articles du site :
 ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site :\n${fichesProduits.map(f => ficheTexte(f, 1500)).join('\n')}` : ''}`;
   etape(choisis.length ? `${choisis.length} article${choisis.length > 1 ? 's' : ''} du site sur ce sujet : rédaction de la réponse…` : 'Rédaction de la réponse…');
   const msgs = [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }];
-  const texte = surTexte ? await diffuserIA(env, msgs, { max: 700 }, surTexte) : await demanderIA(env, msgs, { max: 700, niveau: 'fort' });
+  let texte;
+  if (surTexte) {
+    // la réponse est transmise mot par mot ; si l'IA demande une recherche (« WEB: … »), rien n'est affiché :
+    // la recherche est faite, puis la réponse complète s'écrit une seule fois
+    let tampon = '', decide = false, recherche = false;
+    texte = await diffuserIA(env, msgs, { max: 700 }, async m => {
+      if (decide) { if (!recherche) await surTexte(m); return; }
+      tampon += m; const debut = tampon.replace(/^[\s*_`]+/, '');
+      if (debut.length < 5 && !/\n/.test(debut)) return;
+      decide = true; recherche = /^WEB\s*:/i.test(debut);
+      if (!recherche) await surTexte(tampon);
+    });
+    if (!decide && tampon && !/^\s*WEB\s*:/i.test(tampon)) await surTexte(tampon);   // réponse très courte
+    const req = (texte.replace(/^[\s*_`]+/, '').match(/^WEB\s*:\s*(.+)$/im) || [])[1];
+    if (req) {
+      const web = await completerParLeWeb(env, { titre: choisis[0]?.titre || question, question, brouillon: `RECHERCHE: ${req}`, consigne: 'Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus).' }, etape, surTexte).catch(() => null);
+      if (web?.reponse) return { ...web, articles: [] };
+      // recherche impossible : réponse avec les connaissances de l'IA, écrite en direct
+      await surTexte(null);
+      const sansWeb = await diffuserIA(env, [{ role: 'system', content: systeme.replace(/Si répondre correctement exige[^\n]*/, 'Aucune recherche web n’est possible : réponds avec ce que tu sais, en le disant si tu n’es pas sûr.') }, ...historique, { role: 'user', content: question }], { max: 700 }, surTexte);
+      return { reponse: sansWeb.replace(/ARTICLES:.*$/m, '').replace(/^.*(RECHERCHE|WEB)\s*:.*$/gm, '').trim(), articles: [] };
+    }
+    const ligneA = texte.match(/ARTICLES:\s*(.*)$/m);
+    return { reponse: texte.replace(/ARTICLES:.*$/m, '').replace(/^.*(RECHERCHE|WEB)\s*:.*$/gm, '').trim(), articles: ligneA ? ligneA[1].split(/[,\s]+/).filter(id => choisis.some(a => a.id === id)) : [] };
+  }
+  texte = await demanderIA(env, msgs, { max: 700, niveau: 'fort' });
   const ligne = texte.match(/ARTICLES:\s*(.*)$/m);
   const ids = ligne ? ligne[1].split(/[,\s]+/).filter(id => choisis.some(a => a.id === id)) : [];
   const brouillon = texte.replace(/ARTICLES:.*$/m, '').trim();

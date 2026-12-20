@@ -2169,13 +2169,13 @@ body.defile .entete .logo-img { width: 42px; height: 42px; transform: scale(.88)
 .xm-modale { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgba(10, 12, 30, .38); animation: xm-modale-in .22s ease both; }
 .xm-modale.sort { animation: xm-modale-out .2s ease both; }
 @keyframes xm-modale-in { from { opacity: 0; } } @keyframes xm-modale-out { to { opacity: 0; } }
-.xm-lieu { width: min(420px, 100%); max-height: min(560px, 100% - 32px); overflow: auto; display: grid; gap: 12px; padding: 18px; border-radius: 24px; background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); border: 1px solid var(--verre-bord, rgba(255, 255, 255, .4)); box-shadow: 0 30px 60px -20px rgba(20, 10, 60, .45); animation: xm-lieu-in .35s cubic-bezier(.2, .9, .25, 1) both; }
+.xm-lieu-carte { width: min(420px, 100%); max-height: min(560px, 100% - 32px); overflow: auto; display: grid; gap: 12px; padding: 18px; border-radius: 24px; background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); border: 1px solid var(--verre-bord, rgba(255, 255, 255, .4)); box-shadow: 0 30px 60px -20px rgba(20, 10, 60, .45); animation: xm-lieu-in .35s cubic-bezier(.2, .9, .25, 1) both; }
 @keyframes xm-lieu-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
 .xm-lieu-tete { display: flex; align-items: center; justify-content: space-between; }
 .xm-lieu-tete h2 { margin: 0; font-size: 1.15rem; }
-.xm-lieu .xm-gps { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.xm-lieu .xm-gps svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
-.xm-lieu .champ { width: 100%; }
+.xm-lieu-carte .xm-gps { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.xm-lieu-carte .xm-gps svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.xm-lieu-carte .champ { width: 100%; }
 .xm-sugg { display: grid; gap: 6px; }
 .xm-sugg button { display: grid; text-align: left; gap: 2px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--ligne, rgba(0, 0, 0, .08)); background: color-mix(in srgb, var(--surface) 70%, transparent); color: inherit; font: inherit; cursor: pointer; }
 .xm-sugg button:hover, .xm-sugg button:focus-visible { border-color: var(--accent); }
@@ -2235,3 +2235,21 @@ body.defile .entete .logo-img { width: 42px; height: 42px; transform: scale(.88)
 .curseur-ia { display: inline-block; width: 8px; height: 1em; margin-left: 2px; vertical-align: -2px; border-radius: 2px; background: linear-gradient(180deg, #7b52ff, #ff3d7f); animation: curseur-ia 1s steps(1) infinite; }
 .corps-ia.en-direct > p:last-of-type { display: inline; }
 @keyframes curseur-ia { 50% { opacity: 0; } }
+
+/* v24 — finitions */
+.xm-actuel .xm-lieu { justify-content: center; }
+/* Étiquettes posées sur les photos (Informatique, Majeur, Dossier…) : fond net au lieu du verre (le flou
+   recalculé au survol de la photo faisait scintiller) */
+main .rub, main .marque, .une .rub, .une .marque { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.une .rub, .une .marque, .carte .rub, .carte .marque { background: rgba(14, 16, 32, .62) !important; color: #fff !important; }
+.une img, .carte img { will-change: transform; backface-visibility: hidden; }
+/* Menu « Rubriques » : verre plus opaque, textes bien lisibles */
+.menu-deroulant { background: color-mix(in srgb, var(--surface) 92%, transparent) !important; -webkit-backdrop-filter: blur(24px) saturate(1.6) !important; backdrop-filter: blur(24px) saturate(1.6) !important; box-shadow: 0 24px 60px -18px rgba(10, 8, 40, .45) !important; }
+.menu-deroulant a, .menu-deroulant button { color: var(--texte) !important; }
+/* Ouverture de l'assistant : mouvement court et léger (petite échelle + fondu), fluide même avec le verre */
+.assistant { will-change: transform, opacity; }
+.assistant.ouvre { animation: ia-pousse2 .34s cubic-bezier(.2, .9, .3, 1) both !important; }
+@keyframes ia-pousse2 { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: none; } }
+.assistant.ouvre .assistant-tete, .assistant.ouvre .assistant-messages, .assistant.ouvre .assistant-saisie { animation: none !important; }
+.assistant.se-ferme { animation: ia-ferme2 .24s ease-in both !important; }
+@keyframes ia-ferme2 { to { opacity: 0; transform: translateY(14px) scale(.96); } }
