@@ -65144,5 +65144,95 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
+ },
+ {
+  "id": "cf9cf4760a",
+  "titre": "Cybersécurité : des malwares dissimulés dans de faux projets GTA 6",
+  "titreOriginal": "GTA 6 sur PC : de faux projets GitHub gonflés aux étoiles pillent vos comptes Steam et crypto",
+  "chapo": "Des campagnes malveillantes exploitent l'attente autour de GTA 6 pour infecter les PC des utilisateurs via des dépôts GitHub piégés et des scripts PowerShell.",
+  "resume": "Des cybercriminels utilisent la popularité de GTA 6 pour diffuser des logiciels espions et des scripts malveillants. L'entreprise Huntress a identifié plusieurs vecteurs d'attaque, incluant des DLL piégées et des commandes PowerShell frauduleuses.",
+  "corps": [
+   "L'engouement autour de la sortie de GTA 6 est détourné par des acteurs malveillants pour propager des menaces informatiques. Des dépôts GitHub, conçus pour paraître légitimes grâce à une manipulation du nombre d'étoiles, servent de plateforme de distribution pour des logiciels malveillants. Ces projets promettent un accès anticipé ou un portage PC du jeu, une pratique qui brouille les pistes avec les véritables projets de développement communautaires.",
+   "Les techniques d'infection identifiées par la société de cybersécurité Huntress sont variées. Certains scripts demandent aux utilisateurs de désactiver leur protection antivirus pour exécuter des commandes PowerShell distantes. D'autres méthodes utilisent le détournement de DLL, où un fichier légitime est modifié pour charger un code malveillant au démarrage. Un logiciel espion nommé REVSTEALER a également été détecté, dissimulé sous l'apparence d'un exécutable système."
+  ],
+  "lexique": [
+   {
+    "terme": "DLL Hijacking",
+    "definition": "Technique consistant à remplacer une bibliothèque de liens dynamiques légitime par une version malveillante pour exécuter du code non autorisé par le système."
+   },
+   {
+    "terme": "Ingénierie sociale",
+    "definition": "Méthode de manipulation psychologique visant à inciter des personnes à effectuer des actions dangereuses pour la sécurité de leur système informatique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://lefildelau.fr/storage/2024/01/cb42454f022b753e6725c715a6e46e9cfac5f4a7.png",
+   "credit": "Photo : lefildelau.fr",
+   "lien": "https://lefildelau.fr/categorie-de-logiciel-malveillant/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les attaquants utilisent l'ingénierie sociale en exploitant l'attente des utilisateurs pour les inciter à télécharger des fichiers infectés. Une fois sur la machine, ces fichiers exploitent des vulnérabilités de configuration ou des failles de chargement de bibliothèques pour installer des logiciels espions ou des scripts de contrôle à distance.",
+   "applications": "Cybersécurité, protection des systèmes d'exploitation, détection de menaces."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Logiciel malveillant",
+  "lieu": {
+   "nom": "États-Unis",
+   "lat": 37.09,
+   "lon": -95.713
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T09:50:02.123Z",
+  "dateOriginale": "2026-12-14T09:44:50.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/produits-android/console/3363463_gta-6-sur-pc-de-faux-projets-github-gonfles-aux-etoiles-pillent-vos-comptes-steam-et-crypto",
+    "titre": "GTA 6 sur PC : de faux projets GitHub gonflés aux étoiles pillent vos comptes Steam et crypto",
+    "date": "2026-12-14T09:44:50.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.aomei.fr/screenshot/ab/adv/tools/protection-contre-les-ransomware/protection-contre-ransomwares.png",
+    "credit": "Photo : aomei.fr",
+    "lien": "https://www.aomei.fr/backup-tips/logiciel-malveillant-qui-rend-les-fichiers-inaccessibles-0478-gc.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.prod.website-files.com/68f9f52a9e52acc3f4801fba/69207365bbed8963ee85a85c_categorie-logiciel-malveillant.png",
+    "credit": "Photo : bemsp.fr",
+    "lien": "https://www.bemsp.fr/article/categorie-logiciel-malveillant",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.futura-sciences.com/cdn-cgi/image/width=1024,quality=60,format=auto/sources/images/Hacker.jpg",
+    "credit": "Photo : futura-sciences.com",
+    "lien": "https://www.futura-sciences.com/tech/definitions/securite-malware-2542/",
+    "ia": false
+   },
+   {
+    "url": "https://thumbs.dreamstime.com/b/ransomware-logiciel-malveillant-qui-bloque-l-accès-aux-données-de-victimes-le-pirate-informatique-attaque-le-réseau-vecteur-95447332.jpg",
+    "credit": "Photo : fr.dreamstime.com",
+    "lien": "https://fr.dreamstime.com/illustration-stock-ransomware-logiciel-malveillant-qui-bloque-l-accès-aux-données-victimes-pirate-informatique-attaque-réseau-vecteur-image95447332",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
