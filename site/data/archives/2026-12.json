@@ -67237,5 +67237,85 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "5635fa15ad",
+  "titre": "Une faille de l'outil Vite exploitée pour pirater des IA",
+  "titreOriginal": "Des pirates exploitent une faille critique de Vite pour faire main basse sur les accès à Claude Code et Codex",
+  "chapo": "Des cybercriminels profitent d'une vulnérabilité critique dans le serveur de développement web Vite pour dérober des accès à des assistants de programmation comme Claude Code et Codex.",
+  "resume": "Une faille de sécurité critique affectant l'outil de développement Vite est activement exploitée par des logiciels malveillants. Les attaquants visent principalement à détourner les jetons d'authentification d'assistants IA pour revendre leur accès.",
+  "corps": [
+   "Référencée sous le nom de CVE-2026-140097 et affichant un score de 9,1 sur 10, cette vulnérabilité touche l'outil open source Vite, très populaire pour tester des applications web en local. Lorsque le serveur est configuré pour accepter des connexions extérieures, un défaut de génération de code permet à distance de contourner les restrictions d'accès et d'exécuter des instructions sans authentification.",
+   "Plusieurs variantes de logiciels malveillants ont rapidement été déployées pour cibler les répertoires des développeurs. Les pirates récupèrent ainsi les jetons d'authentification d'outils comme Claude Code, Codex ou Gemini CLI, ainsi que des clés SSH et des identifiants de services cloud, menaçant directement les infrastructures des entreprises concernées."
+  ],
+  "lexique": [
+   {
+    "terme": "CVE",
+    "definition": "Common Vulnerabilities and Exposures, un système de référence public pour les failles de sécurité informatique."
+   },
+   {
+    "terme": "Porte dérobée",
+    "definition": "Un dispositif secret intégré à un logiciel pour permettre un accès futur à l'insu de l'utilisateur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2486905/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644263-des-pirates-exploitent-une-faille-critique-de-vite-pour-faire-main-basse-sur-les-acces-a-claude-code-et-codex.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le logiciel malveillant s'introduit via un serveur Vite mal configuré, installe une porte dérobée pour piloter ses opérations, puis fouille les dossiers personnels et le trousseau macOS à la recherche de jetons d'authentification d'IA et de clés d'accès.",
+   "applications": "Sécurisation des environnements de développement web et protection des accès aux API d'intelligence artificielle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Vite (logiciel)",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T10:49:23.472Z",
+  "dateOriginale": "2026-12-14T10:31:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644263-des-pirates-exploitent-une-faille-critique-de-vite-pour-faire-main-basse-sur-les-acces-a-claude-code-et-codex.html",
+    "titre": "Des pirates exploitent une faille critique de Vite pour faire main basse sur les accès à Claude Code et Codex",
+    "date": "2026-12-14T10:31:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/ec35a6352486905/2500x1407/smart/cyberattaque-ia.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644263-des-pirates-exploitent-une-faille-critique-de-vite-pour-faire-main-basse-sur-les-acces-a-claude-code-et-codex.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2425546/raw?fit=smartCrop&width=1200&height=437&hash=9c4fa7060b479b1f88ce0240006c3c3e224e7050",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644263-des-pirates-exploitent-une-faille-critique-de-vite-pour-faire-main-basse-sur-les-acces-a-claude-code-et-codex.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486788/raw.webp?fit=smartCrop&width=720&height=300&hash=7757f9c46cc4cffec859fda2613bb55da7072101",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644263-des-pirates-exploitent-une-faille-critique-de-vite-pour-faire-main-basse-sur-les-acces-a-claude-code-et-codex.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieuEssai": 1
  }
 ]
