@@ -184,6 +184,8 @@ async function listeModeles(env, niveaux, niveau) {
 async function diffuserIA(env, messages, { max = 900, niveau = 'fort' } = {}, surTexte) {
   const essais = (await listeModeles(env, await organisationIA(env), niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
   if (!essais.length) throw new Error('IA saturée pour le moment');
+  essais.sort((x, y) => (x[0] === 'gemini' ? 0 : 1) - (y[0] === 'gemini' ? 0 : 1));   // Gemini d'abord, les autres seulement en secours
+  const gem = () => essais[i]?.[0] === 'gemini';
   // Les deux meilleurs modèles partent ensemble ; si aucun n'écrit au bout de 3 s, le suivant part aussi.
   // Le premier qui écrit gagne (les autres sont arrêtés) : on garde le modèle le plus intelligent qui répond vite.
   let derniere = '', gagnant = null, fini = false;
@@ -231,8 +233,9 @@ async function diffuserIA(env, messages, { max = 900, niveau = 'fort' } = {}, su
     if (!texte) derniere = `${modele} : vide`;
     return texte || null;
   };
+  let i = 0;
   return await new Promise((ok, ko) => {
-    let i = 0, enCours = 0, minuterie = 0;
+    let enCours = 0, minuterie = 0;
     const lancer = () => {
       clearTimeout(minuterie);
       if (fini || gagnant) return;
@@ -246,9 +249,9 @@ async function diffuserIA(env, messages, { max = 900, niveau = 'fort' } = {}, su
         else if (gagnant === c) { fini = true; ko(new Error('Réponse interrompue')); }
         else if (!gagnant) lancer();
       });
-      minuterie = setTimeout(lancer, 3000);
+      minuterie = setTimeout(() => { if (gem()) lancer(); }, 3000);   // en parallèle : seulement un autre Gemini
     };
-    lancer(); setTimeout(lancer, 0);   // les deux meilleurs modèles partent ensemble
+    lancer(); setTimeout(() => { if (gem()) lancer(); }, 0);   // les deux meilleurs modèles partent ensemble
   });
 }
 
