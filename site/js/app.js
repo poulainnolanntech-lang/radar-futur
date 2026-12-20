@@ -1491,7 +1491,7 @@
       <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant">
         <img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="128" height="128"><img class="orbe-img orbe-img-2" src="images-site/orbe-ia-2.webp" alt="" width="128" height="128"><span class="etiquette-orbe">Une question sur l’actu ?</span></button>
       <section class="assistant" id="assistant" hidden aria-label="Assistant Radar Futur">
-        <div class="assistant-tete"><span class="orbe-tete icone-assistant" aria-hidden="true"><img src="images-site/icone-assistant.webp" srcset="images-site/icone-assistant@2x.webp 2x" alt="" width="38" height="38" decoding="async"></span><div><strong>Assistant</strong><small>Questions, notes de produits, comparatifs et conseils d’achat</small></div>
+        <div class="assistant-tete"><span class="orbe-tete" aria-hidden="true"><img src="images-site/orbe-ia.webp" alt="" width="38" height="38" decoding="async"></span><div><strong>Assistant</strong><small>Questions, notes de produits, comparatifs et conseils d’achat</small></div>
           <button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
           <div class="bulle ia" id="assistant-accueil"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
