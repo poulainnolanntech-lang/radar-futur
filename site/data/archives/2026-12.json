@@ -64646,5 +64646,85 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "a78e70b966",
+  "titre": "Panne mondiale d'Azure : Microsoft de nouveau touché",
+  "titreOriginal": "Microsoft a dû suspendre ses déploiements pour enrayer une panne mondiale d'Azure, la France touchée",
+  "chapo": "Une panne majeure a frappé les infrastructures de stockage cloud d'Azure, touchant la France et plusieurs régions du monde à cause d'un incident logiciel.",
+  "resume": "Une panne mondiale des infrastructures de stockage d'Azure a perturbé plusieurs services de Microsoft, dont la France. L'incident, provoqué par un problème sur le composant logiciel Host Agent, a nécessité la suspension des déploiements pour rétablir les serveurs affectés.",
+  "corps": [
+   "Entre le dimanche 14 décembre à 18h20 et 5h30 le lendemain, une partie des serveurs de stockage d'Azure a cessé de répondre correctement. Cette défaillance a entraîné des temps de latence élevés, des échecs de requêtes et une indisponibilité intermittente des données pour une douzaine de services, parmi lesquels Azure SQL Database, Azure Backup et les machines virtuelles de Microsoft.",
+   "En enquêtant sur l'incident, l'éditeur a découvert que le composant logiciel Host Agent (RDAgent), chargé d'administrer les serveurs, présentait des signes de corruption de mémoire et s'interrompait en cours d'exécution. Pour endiguer la propagation, Microsoft a suspendu ses déploiements internes et mis en place une procédure de réinitialisation de l'agent sans redémarrer les serveurs, permettant de restaurer une grande majorité des nœuds affectés."
+  ],
+  "lexique": [
+   {
+    "terme": "Cloud computing",
+    "definition": "Utilisation de serveurs informatiques distants par l'intermédiaire d'Internet pour stocker, gérer et traiter des données."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2486860/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644224-microsoft-a-du-suspendre-ses-deploiements-pour-enrayer-une-panne-mondiale-d-azure-la-france-touchee.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le composant logiciel Host Agent administre les serveurs de stockage. Suite à une corruption de sa mémoire, il s'est interrompu ou a échoué à démarrer, provoquant des pannes en cascade sur les opérations de lecture et d'écriture.",
+   "applications": "Hébergement de données, bases de données cloud, machines virtuelles et services de sauvegarde pour les entreprises."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft Azure",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T09:30:09.947Z",
+  "dateOriginale": "2026-12-14T09:24:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644224-microsoft-a-du-suspendre-ses-deploiements-pour-enrayer-une-panne-mondiale-d-azure-la-france-touchee.html",
+    "titre": "Microsoft a dû suspendre ses déploiements pour enrayer une panne mondiale d'Azure, la France touchée",
+    "date": "2026-12-14T09:24:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/7853f5882486860/2500x1407/smart/microsoft-azure.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644224-microsoft-a-du-suspendre-ses-deploiements-pour-enrayer-une-panne-mondiale-d-azure-la-france-touchee.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2461987/raw.webp?fit=smartCrop&width=720&height=300&hash=7decf5020afbee2ac9cdea43c9cc693c7381cc6c",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644224-microsoft-a-du-suspendre-ses-deploiements-pour-enrayer-une-panne-mondiale-d-azure-la-france-touchee.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2423185/raw.webp?fit=smartCrop&width=720&height=300&hash=d8ce72415dda9d6c3a16c359a789201a4ea4c31f",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644224-microsoft-a-du-suspendre-ses-deploiements-pour-enrayer-une-panne-mondiale-d-azure-la-france-touchee.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
