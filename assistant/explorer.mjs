@@ -17,7 +17,7 @@ Réponds UNIQUEMENT en JSON strict, dans l'ordre des champs indiqué (le site af
 // L'exploration est écrite en deux moitiés, en même temps, par deux IA : le récit (a) et le dossier (b)
 export function consigneExploration(partie = 'a') {
   if (partie === 'a') return `${BASE_EXPLORATION}
-Ta partie : le RÉCIT.
+Ta partie : l'OUVERTURE (d'autres rédacteurs écrivent en parallèle la frise chronologique et le dossier : ne les écris pas).
 {
  "type": "entreprise" | "produit" | "technologie",
  "titre": "nom officiel",
@@ -25,13 +25,17 @@ Ta partie : le RÉCIT.
  "resume": "3 phrases vivantes",
  "couleur": "couleur emblématique du sujet en hexadécimal (#RRGGBB), assez soutenue pour un texte blanc posé dessus",
  "chiffres": [ 4 à 6 { "label": "Chiffre d'affaires", "valeur": "391", "unite": "Md$", "precision": "2024" } ],
- "frise": [ 8 à 12 moments clés, du plus ancien au plus récent : { "annee": "1976", "titre": "titre court", "texte": "2 à 3 phrases", "image": "titre d'article Wikipédia illustrant ce moment (produit, personne, lieu)" } ],
  "anecdote": "un fait étonnant et vrai",
  "pistes": ["4 à 6 sujets à explorer ensuite : produits, technologies, filiales, rivaux"]
+}`;
+  if (partie === 'f') return `${BASE_EXPLORATION}
+Ta partie : la FRISE CHRONOLOGIQUE (d'autres rédacteurs écrivent le reste en parallèle).
+{
+ "frise": [ 8 à 12 moments clés, du plus ancien au plus récent : { "annee": "1976", "titre": "titre court", "texte": "2 à 3 phrases", "image": "titre d'article Wikipédia illustrant ce moment (produit, personne, lieu)" } ]
 }
-Pour une technologie, la frise raconte son invention et ses grandes étapes. Pour un produit, la frise raconte sa lignée (générations successives).`;
+Pour une technologie, la frise raconte son invention et ses grandes étapes. Pour un produit, sa lignée (générations successives). Va droit au but : commence la frise tout de suite.`;
   return `${BASE_EXPLORATION}
-Ta partie : le DOSSIER (un autre rédacteur écrit en parallèle la frise et les chiffres clés : ne les répète pas).
+Ta partie : le DOSSIER (d'autres rédacteurs écrivent en parallèle la frise et les chiffres clés : ne les répète pas).
 {
  "type": "entreprise" | "produit" | "technologie",
  "chapitres": [ 4 à 5 { "titre": "Comment elle gagne de l'argent", "texte": "4 à 6 phrases", "points": ["3 à 4 faits courts"], "image": "titre d'article Wikipédia" } ],
@@ -155,8 +159,8 @@ export function nettoyerExploration(r, sujet, d = {}) {
 export async function exploration(sujet, demander, { tavilyCle = '', etape = () => {} } = {}) {
   const d = await dossierExploration(sujet, { tavilyCle, etape });
   const source = texteExploration(sujet, d);
-  const [a, b] = await Promise.all([demander(consigneExploration('a'), source, 4500), demander(consigneExploration('b'), source, 4500).catch(() => ({}))]);
-  return nettoyerExploration({ ...(b || {}), ...(a || {}) }, sujet, d);
+  const [a, f, b] = await Promise.all([demander(consigneExploration('a'), source, 2000), demander(consigneExploration('f'), source, 3500).catch(() => ({})), demander(consigneExploration('b'), source, 4500).catch(() => ({}))]);
+  return nettoyerExploration({ ...(b || {}), ...(f || {}), ...(a || {}) }, sujet, d);
 }
 
 export function nettoyerDuel(r, nomA, nomB) {
