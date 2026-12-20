@@ -48,16 +48,24 @@ async function articles(env) {
   cacheArticles = { quand: Date.now(), liste: Array.isArray(liste) ? liste : [] };
   return cacheArticles.liste;
 }
+// Mots vides : ils se trouvent dans tous les articles et ne disent rien du sujet de la question
+const MOTS_VIDES = new Set('les des une est que qui quoi pour par avec dans sur pas plus mais son ses leur leurs cette ces ete etre avoir fait faire tout tous toute comme aussi bien tres peu moi toi lui nous vous ils elles mon ton mes tes notre votre quel quelle quels quelles comment pourquoi quand combien explique expliquer dis dire raconte raconter parle parler peux veux sais savoir bonjour salut merci stp svp histoire question chose choses truc trucs ca cela ceci voila alors donc car entre depuis avant apres encore jamais toujours deja vers chez sans sous selon the and for you what how'.split(' '));
+const GENERAL = /quoi de neuf|actu(alit[ée]s?)?\b|derni[eè]res? (annonces?|nouvelles?|infos?|actus?)|aujourd.?hui|cette semaine|r[ée]cemment|nouveaut[ée]s/i;
 function choisir(liste, question, idsProposes) {
-  const termes = norm(question).split(/\W+/).filter(m => m.length > 2);
-  const notes = liste.map(a => {
-    const t = norm([a.titre, a.titreOriginal, a.resume, (a.corps || []).join(' ')].join(' '));
-    let s = idsProposes.includes(a.id) ? 3 : 0;
-    for (const m of termes) if (t.includes(m)) s += 1;
-    return [s + (Date.parse(a.date) || 0) / 1e14, a];
-  }).filter(x => x[0] >= 1);
+  const termes = [...new Set(norm(question).split(/\W+/).filter(m => (m.length > 2 || /\d/.test(m)) && !MOTS_VIDES.has(m)))];
+  const textes = liste.map(a => norm([a.titre, a.titreOriginal, a.resume, (a.corps || []).join(' ')].join(' ')));
+  // un mot présent dans plus d'un article sur six ne sert pas à trouver le sujet
+  const utiles = termes.filter(m => textes.filter(t => t.includes(m)).length < Math.max(8, liste.length / 6));
+  const notes = liste.map((a, i) => {
+    const titre = norm(a.titre || ''); let s = 0;
+    for (const m of utiles) if (textes[i].includes(m)) s += titre.includes(m) ? 2 : 1;
+    if (s && idsProposes.includes(a.id)) s += 2;
+    return [s + (Date.parse(a.date) || 0) / 1e14, a, s];
+  }).filter(x => x[2] >= (utiles.length > 1 ? 2 : 1));
   const trouves = notes.sort((x, y) => y[0] - x[0]).slice(0, 6).map(x => x[1]);
-  return trouves.length ? trouves : liste.slice(0, 6);
+  if (trouves.length) return trouves;
+  // question sur l'actualité en général : les derniers articles ; sinon aucun (l'IA répond avec ses connaissances)
+  return GENERAL.test(question) ? liste.slice(0, 6) : [];
 }
 async function quotaDepasse(env) {
   const limite = Number(env.LIMITE_JOUR || 200), jour = new Date().toISOString().slice(0, 10);
@@ -452,7 +460,7 @@ Termine par la liste des identifiants d'articles utilisés, sur une dernière li
 
 Articles du site :
 ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site :\n${fichesProduits.map(f => ficheTexte(f, 1500)).join('\n')}` : ''}`;
-  etape(choisis.length ? `${choisis.length} article${choisis.length > 1 ? 's' : ''} du site trouvé${choisis.length > 1 ? 's' : ''} : rédaction de la réponse…` : 'Rédaction de la réponse…');
+  etape(choisis.length ? `${choisis.length} article${choisis.length > 1 ? 's' : ''} du site sur ce sujet : rédaction de la réponse…` : 'Rédaction de la réponse…');
   const msgs = [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }];
   const texte = surTexte ? await diffuserIA(env, msgs, { max: 700 }, surTexte) : await demanderIA(env, msgs, { max: 700, niveau: 'fort' });
   const ligne = texte.match(/ARTICLES:\s*(.*)$/m);
