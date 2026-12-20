@@ -403,9 +403,10 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","etapes":[{"date":"","titre":
     } else {
       const d = await dossierExploration(sujet, { tavilyCle: env.TAVILY_API_KEY, etape });
       const source = texteExploration(sujet, d);
-      const [ta, tb] = await Promise.all(['a', 'b'].map(p => diffuserIA(env, [{ role: 'system', content: consigneExploration(p) }, { role: 'user', content: source }], { max: 4500, niveau: 'fort' }, morceaux(p))
+      // trois rédacteurs en parallèle : l'ouverture, la frise et le dossier (la page se remplit trois fois plus vite)
+      const [ta, tf, tb] = await Promise.all([['a', 2000], ['f', 3500], ['b', 4500]].map(([p, max]) => diffuserIA(env, [{ role: 'system', content: consigneExploration(p) }, { role: 'user', content: source }], { max, niveau: 'fort' }, morceaux(p))
         .catch(e => { if (p === 'a') throw e; return ''; })));
-      x = nettoyerExploration({ ...(jsonPartiel(tb) || {}), ...(jsonPartiel(ta) || {}) }, sujet, d);
+      x = nettoyerExploration({ ...(jsonPartiel(tb) || {}), ...(jsonPartiel(tf) || {}), ...(jsonPartiel(ta) || {}) }, sujet, d);
     }
     await caches.default.put(cle, new Response(JSON.stringify(x), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800' } })).catch(() => {});
     return x;
