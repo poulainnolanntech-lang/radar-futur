@@ -13,6 +13,7 @@
 import { categorie, CATEGORIES } from './categories.mjs';
 import { organiser, modelesParDefaut } from './ia-modeles.mjs';
 import { ficheComplete, trouverCategorie, correspondance, identifiantProduit, tavily, wikipedia, rechercheWeb } from './enquete.mjs';
+import { consigneExploration, dossierExploration, texteExploration, nettoyerExploration, consigneDuel, nettoyerDuel, consigneQuestions, nettoyerQuestions, consigneResultat, nettoyerResultat, jsonPartiel, slugExploration } from './explorer.mjs';
 const MODELES = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 let cacheArticles = { quand: 0, liste: [] };
 const UA = { 'User-Agent': 'RadarFutur/1.0 (https://poulainnolanntech-lang.github.io/radar-futur/; assistant du site)' };
@@ -380,6 +381,58 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","etapes":[{"date":"","titre":
     if (etapes.length < 4) throw new Error('Pas assez d’informations pour raconter cette histoire');
     return ecrireCache(cle, { frise: { sujet, titre: enTexte(r.titre) || `L’histoire de ${sujet}`, intro: enTexte(r.intro), etapes, avenir: enTexte(r.avenir) } });
   }
+  // Explorations immersives (entreprise, produit, technologie) et voyages dans le temps entre deux produits.
+  // Le texte de l'IA est envoyé au fur et à mesure : le site construit la page pendant qu'elle s'écrit.
+  if (action === 'explorer' || action === 'duel') {
+    const a = coupe(corps.a, 70).trim(), b = coupe(corps.b, 70).trim(), sujet = coupe(corps.sujet, 80).trim();
+    if (action === 'duel' ? (a.length < 2 || b.length < 2) : sujet.length < 2) throw new Error('Indiquez ce que vous voulez explorer');
+    const cle = new Request(`https://explorer.radar-futur.invalid/v1/${action}/${slugExploration(action === 'duel' ? `${a}--${b}` : sujet)}`);
+    const memo = await caches.default.match(cle).catch(() => null);
+    if (memo) { etape('Exploration déjà prête'); return await memo.json(); }
+    const morceaux = p => m => { if (m) etape({ morceau: p, t: m }); };
+    let x;
+    if (action === 'duel') {
+      etape(`Recherche sur ${a} et ${b}…`);
+      const [wa, wb] = await Promise.all([wikipedia(a).catch(() => null), wikipedia(b).catch(() => null)]);
+      etape('L’IA compare les deux époques…');
+      const source = [[a, wa], [b, wb]].map(([n, w]) => `PRODUIT : ${n}\n${w ? `Wikipédia (${w.titre}) : ${coupe(w.texte, 2500)}\nInfobox : ${coupe(JSON.stringify(w.infobox || {}), 1200)}` : '(pas de page Wikipédia trouvée)'}`).join('\n\n');
+      const t = await diffuserIA(env, [{ role: 'system', content: consigneDuel() }, { role: 'user', content: source }], { max: 3500, niveau: 'fort' }, morceaux('d'));
+      x = nettoyerDuel(jsonPartiel(t), a, b);
+      x.images = { a: wa?.image?.url || '', b: wb?.image?.url || '' };
+      x.sources = [wa, wb].filter(Boolean).map(w => ({ titre: `Wikipédia — ${w.titre}`, url: w.lien }));
+    } else {
+      const d = await dossierExploration(sujet, { tavilyCle: env.TAVILY_API_KEY, etape });
+      const source = texteExploration(sujet, d);
+      const [ta, tb] = await Promise.all(['a', 'b'].map(p => diffuserIA(env, [{ role: 'system', content: consigneExploration(p) }, { role: 'user', content: source }], { max: 4500, niveau: 'fort' }, morceaux(p))
+        .catch(e => { if (p === 'a') throw e; return ''; })));
+      x = nettoyerExploration({ ...(jsonPartiel(tb) || {}), ...(jsonPartiel(ta) || {}) }, sujet, d);
+    }
+    await caches.default.put(cle, new Response(JSON.stringify(x), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800' } })).catch(() => {});
+    return x;
+  }
+  // Conseiller d'achat : questionnaire sur mesure en deux temps, puis les produits parfaits pour le lecteur
+  if (action === 'questions') {
+    const produit = coupe(corps.produit, 80).trim(); if (produit.length < 2) throw new Error('Dites-nous ce que vous cherchez');
+    const phase = corps.phase === 2 ? 2 : 1;
+    const deja = phase === 1 && lireCache(`questions:${norm(produit)}`); if (deja) return deja;
+    etape(phase === 1 ? `L’IA prépare des questions sur mesure pour « ${produit} »…` : 'L’IA affine selon vos réponses…');
+    const contexte = phase === 2 ? `\n\nRéponses déjà données :\n${coupe(JSON.stringify(corps.reponses || {}), 2500)}` : '';
+    const t = await diffuserIA(env, [{ role: 'system', content: consigneQuestions(phase) }, { role: 'user', content: `Produit recherché : ${produit}${contexte}` }], { max: 2200, niveau: 'fort' }, m => { if (m) etape({ morceau: 'q', t: m }); });
+    const r = nettoyerQuestions(jsonPartiel(t), phase === 1 ? 'q' : 'p');
+    if (r.questions.length < 2) throw new Error('Questionnaire incomplet : réessayez');
+    return phase === 1 ? ecrireCache(`questions:${norm(produit)}`, r) : r;
+  }
+  if (action === 'recommandation') {
+    const produit = coupe(corps.produit, 80).trim(); if (produit.length < 2) throw new Error('Dites-nous ce que vous cherchez');
+    etape('Recherche des modèles et des prix actuels…');
+    const reponses = coupe(JSON.stringify(corps.reponses || {}), 4000);
+    const web = await rechercheWeb([`meilleur ${produit} 2026 comparatif`, `${produit} prix guide d'achat 2026`], { tavilyCle: env.TAVILY_API_KEY, n: 8 }).catch(() => []);
+    etape(`${web.length ? `${web.length} pages lues` : 'Connaissances de l’IA'} : l’IA choisit les produits faits pour vous…`);
+    const t = await diffuserIA(env, [{ role: 'system', content: consigneResultat() }, { role: 'user', content: `Produit recherché : ${produit}\n\nRéponses du lecteur :\n${reponses}\n\nSources récentes :\n${web.map(w => `- ${w.titre} (${w.url}) : ${coupe(w.texte || w.contenu || '', 700)}`).join('\n') || '(aucune)'}` }], { max: 3200, niveau: 'fort' }, m => { if (m) etape({ morceau: 'r', t: m }); });
+    const r = nettoyerResultat(jsonPartiel(t));
+    r.sources = web.slice(0, 6).map(w => ({ titre: coupe(w.titre, 100) || w.url, url: w.url }));
+    return r;
+  }
   if (action === 'formulaire') {
     etape('L’IA compare les fiches…');
     const fiches = (corps.produits || []).slice(0, 12);
@@ -562,7 +615,7 @@ export default {
         const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
         const ligne = o => w.write(enc.encode(JSON.stringify(o) + '\n')).catch(() => {});
         const travail = (async () => {
-          try { const r = await traiter(env, corps, e => ligne({ etape: e }), m => ligne(m === null ? { nouveau: true } : { texte: m })); await ligne({ fin: r }); }
+          try { const r = await traiter(env, corps, e => ligne(typeof e === 'string' ? { etape: e } : e), m => ligne(m === null ? { nouveau: true } : { texte: m })); await ligne({ fin: r }); }
           catch (e) { await ligne({ erreur: String(e.message || e) }); }
           finally { await w.close().catch(() => {}); }
         })();

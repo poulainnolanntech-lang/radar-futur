@@ -91,12 +91,12 @@
   let appelsEnCours = 0;
   const suiviIA = new Set();   // affichages qui suivent les étapes réelles de l'IA
   const suiviTexte = new Set(); // affichages qui reçoivent la réponse mot par mot
-  async function appelIA(action, donnees) {
+  async function appelIA(action, donnees, options) {
     appelsEnCours++; document.body.classList.add('ia-reflechit');
-    try { return await appelIABrut(action, donnees); }
+    try { return await appelIABrut(action, donnees, options); }
     finally { if (--appelsEnCours <= 0) { appelsEnCours = 0; document.body.classList.remove('ia-reflechit'); } }
   }
-  async function appelIABrut(action, donnees) {
+  async function appelIABrut(action, donnees, { surMorceau = null, surEtape = null } = {}) {
     if (!assistantURL) throw new Error('L’IA n’est pas branchée sur cette version du site.');
     let rep;
     try {
@@ -106,7 +106,8 @@
     if (rep.ok && /ndjson/.test(rep.headers.get('Content-Type') || '') && rep.body) {
       const lecteurFlux = rep.body.getReader(), dec = new TextDecoder(); let reste = '', fin = null;
       const traiterLigne = l => { if (!l.trim()) return; let o; try { o = JSON.parse(l); } catch { return; }
-        if (o.etape) suiviIA.forEach(f => f(o.etape)); if (o.texte !== undefined || o.nouveau) suiviTexte.forEach(f => f(o.nouveau ? null : o.texte));
+        if (o.etape) { suiviIA.forEach(f => f(o.etape)); surEtape?.(o.etape); } if (o.texte !== undefined || o.nouveau) suiviTexte.forEach(f => f(o.nouveau ? null : o.texte));
+        if (o.morceau && surMorceau) surMorceau(o.morceau, o.t || '');
         if (o.erreur) throw new Error(o.erreur); if (o.fin) fin = o.fin; };
       for (;;) {
         const { value, done } = await lecteurFlux.read().catch(() => ({ done: true }));
@@ -1004,6 +1005,8 @@
     while (mode === 'comparer' && produitsInit.length < 2) produitsInit.push('');
     main.innerHTML = `<div class="labo">
       <header class="tete-page"><img src="images-site/orbe-ia-grande.webp" alt="" width="64" height="64"><h1>Labo IA</h1><p>Notez ou comparez n’importe quel produit high-tech. L’IA cherche les tests de la presse et les fiches techniques sur Internet, puis rédige une analyse.</p></header>
+      <div class="labo-portails"><a class="labo-portail portail-explorer" href="#/explorer"><b>Explorer</b><span>Une entreprise, un produit ou une technologie racontés de A à Z : frise, chiffres, anatomie, voyage dans le temps.</span></a>
+        <a class="labo-portail portail-conseil" href="#/conseiller"><b>Conseiller d’achat</b><span>Quelques questions sur mesure, et l’IA trouve le produit parfait pour vous : téléphone, voiture, aspirateur…</span></a></div>
       <form class="labo-carte" id="labo-form">
         <div class="segments" role="group" aria-label="Que voulez-vous faire ?"><button type="button" data-mode="noter" aria-pressed="${mode === 'noter'}">Noter un produit</button><button type="button" data-mode="comparer" aria-pressed="${mode === 'comparer'}">Comparer des produits</button></div>
         <div class="labo-champs" id="labo-champs"></div>
@@ -1390,7 +1393,14 @@
     const finReflexion = reflexionIA(attente, ['Recherche dans les articles du site…', 'Lecture des sources…', 'Vérification sur Internet si besoin…', 'Rédaction de la réponse…']);
     document.body.classList.add('ia-reflechit');
     const trouves = rechercheLocale(q);
-    const versLabo = /\b(compar\w*|vs|versus|note[rz]?|test\w*|lequel|laquelle|meilleur\w*|acheter|choisir)\b/i.test(q) ? `<p style="margin-top:8px"><a href="#/labo/${/compar|\bvs\b|versus|lequel|laquelle|choisir/i.test(q) ? 'comparer' : 'noter'}/">Pour noter ou comparer des produits précis, ouvrez le Labo IA</a></p>` : '';
+    const sujetQ = (() => { let t = q.replace(/[?!.]+$/, '').trim(); for (let k = 0; k < 3; k++) t = t.replace(/^(c['’]est quoi|qu['’]est-ce que( c['’]est)?|raconte[- ]moi|parle[- ]moi( de)?|explique[- ]moi|l['’]histoire( de| d['’])?|histoire( de| d['’])?|comment (fonctionne|marche)|qui est|présente[- ]moi)\s*/i, '').replace(/^(l['’]|la |le |les |de |du |des |d['’])/i, '').trim(); return t.split(/\s+/).length <= 4 && t.length >= 2 ? t : ''; })();
+    const actionsIA = [
+      /\b(acheter|achat|choisir|conseill?\w*|quel(le)?s? \w+ (prendre|acheter)|recommand\w*)\b/i.test(q) && `<a href="#/conseiller">Trouver le produit idéal</a>`,
+      /\b(compar\w*|vs|versus|lequel|laquelle)\b/i.test(q) && `<a href="#/labo/comparer/">Comparer dans le Labo</a>`,
+      /\b(note[rz]?|test\w*|vaut[- ]il)\b/i.test(q) && `<a href="#/labo/noter/">Noter un produit</a>`,
+      sujetQ && /\b(histoire|c['’]est quoi|qu['’]est-ce|raconte|explique|fonctionne|marche|qui est|présente|entreprise|marque|société)\b/i.test(q) && `<a href="#/explorer/${encodeURIComponent(sujetQ)}">Explorer « ${esc(sujetQ)} »</a>`
+    ].filter(Boolean);
+    const versLabo = actionsIA.length ? `<div class="ia-actions">${actionsIA.join('')}</div>` : '';
     // la réponse s'écrit en direct, lettre par lettre et à vitesse régulière (même si l'IA envoie de gros morceaux)
     let brut = '', montre = 0, direct = null, image = 0;
     const zoneMsg = $('#assistant-messages');
@@ -1481,7 +1491,7 @@
       <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant">
         <img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="128" height="128"><img class="orbe-img orbe-img-2" src="images-site/orbe-ia-2.webp" alt="" width="128" height="128"><span class="etiquette-orbe">Une question sur l’actu ?</span></button>
       <section class="assistant" id="assistant" hidden aria-label="Assistant Radar Futur">
-        <div class="assistant-tete"><span class="orbe-tete icone-assistant" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.4c-.5.4-1.3 0-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path class="etincelle" d="M12 6.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg></span><div><strong>Assistant</strong><small>Retrouve et explique les articles du site</small></div>
+        <div class="assistant-tete"><span class="orbe-tete icone-assistant" aria-hidden="true"><img src="images-site/icone-assistant.webp" srcset="images-site/icone-assistant@2x.webp 2x" alt="" width="38" height="38" decoding="async"></span><div><strong>Assistant</strong><small>Questions, notes de produits, comparatifs et conseils d’achat</small></div>
           <button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
           <div class="bulle ia" id="assistant-accueil"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
@@ -1528,7 +1538,7 @@
   // Outils partagés avec site/js/produits.js (comparateur, fiches produits, Labo IA)
   window.RF = { $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, arreterEtapes, prechargerVoix: a => { voixALaDemande(a).catch(() => {}); }, dateRelative, pluriel, questionnaire,
     etat, lecteur, voix: () => voixSite, rubrique, lienArticle, icone, mouvementReduit, revelerTexte, reflexionIA, sourcesWeb, imgPhoto, photo,
-    ORBE: (t = 20) => ORBE(t),
+    ORBE: (t = 20) => ORBE(t), poserQuestion: q => { basculerAssistant(true); setTimeout(() => demander(q), 280); },
     partagerLien: async (titre, url) => { try { if (navigator.share) await navigator.share({ title: titre, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié'); } } catch { /* partage annulé */ } } };
   const P = () => window.RFProduits;
 
@@ -1546,6 +1556,7 @@
     fermerFeuille();
     const section = { test: 'tests', comparatif: 'tests', comparatifs: 'tests', produit: 'comparateur', comparer: 'comparateur', rubrique: '', recherche: null, article: null }[page] ?? page;
     $$('#nav-principale a, #barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === section));
+    if (['explorer', 'conseiller'].includes(page)) $$('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === 'labo'));
     document.body.classList.toggle('page-article', page === 'article');
     if (page === 'article' && !memo) setTimeout(() => proposerReprise(p), 1200);
     $('#entete').classList.remove('recherche-ouverte');
@@ -1567,7 +1578,7 @@
     else if (!garder) scrollTo(0, 0);
     brancherRangees();
     // bouton Retour sur les pages de détail (indispensable dans l'appli sur iPhone, qui n'a pas de bouton retour)
-    const retour = $('#bouton-retour'); if (retour) retour.hidden = !['article', 'test', 'comparatif', 'recherche', 'rubrique', 'produit', 'comparer'].includes(page);
+    const retour = $('#bouton-retour'); if (retour) retour.hidden = !['article', 'test', 'comparatif', 'recherche', 'rubrique', 'produit', 'comparer'].includes(page) && !(['explorer', 'conseiller'].includes(page) && p);
     if (page !== 'tests' && page !== 'test' && page !== 'favoris') $('#panier')?.remove(); else majPanier();
     P()?.majBarre();
     progression.hidden = !['article', 'produit'].includes(page); progression.style.setProperty('--p', 0);

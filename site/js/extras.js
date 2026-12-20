@@ -171,12 +171,54 @@
     const b = donnees.brief; if (!b) { z.innerHTML = ''; return; }
     const { esc } = R(), duree = R().voix()[b.id]?.d;
     const aujourdhui = b.jour === jour();
-    z.innerHTML = `<a class="x-brief-carte" href="#/brief"><div class="x-brief-gauche"><span class="x-etiquette">${!aujourdhui ? 'Le dernier brief' : new Date().getHours() >= 5 && new Date().getHours() < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</span><h2>${salut()}, voici l’essentiel</h2>
-      <p>${esc(b.titre)} · ${b.sujets.length} sujets${duree ? ` · ${Math.max(1, Math.round(duree / 60))} min à écouter` : ''}</p></div>
-      <div class="x-brief-vignettes">${b.sujets.filter(s => s.image).slice(0, 3).map(s => `<span>${R().imgPhoto(s.image, 200, 'loading="lazy"')}</span>`).join('')}</div>
+    const h = new Date().getHours(), moment = h >= 5 && h < 11 ? 'matin' : h >= 11 && h < 17 ? 'jour' : h >= 17 && h < 21 ? 'soir' : 'nuit';
+    const sujets = b.sujets.slice(0, 7), n = sujets.length;
+    const angles = sujets.map((_, i) => Math.round((i * 360 / n + 24 + (i % 2) * 11) % 360));
+    const premiere = !sessionStorage.getItem('rf-brief-vu'); sessionStorage.setItem('rf-brief-vu', '1');
+    const titre = `${salut()}, voici l’essentiel`;
+    let k = 0;
+    const lettres = premiere && !R().mouvementReduit() ? titre.split(' ').map(m => `<span class="x-salut-mot">${[...m].map(c => `<span style="--l:${k++}">${esc(c)}</span>`).join('')}</span>`).join(' ') : esc(titre);
+    z.innerHTML = `<a class="x-brief-carte x-moment-${moment}${premiere ? ' x-premiere' : ''}" href="#/brief">
+      <span class="x-ciel" aria-hidden="true">${moment === 'nuit' || moment === 'soir' ? Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 7) % 90}%;--t:${(i % 5) * .7}s"></i>`).join('') : ''}<span class="x-astre"></span></span>
+      <div class="x-brief-gauche"><span class="x-etiquette">${!aujourdhui ? 'Le dernier brief' : h >= 5 && h < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</span><h2 aria-label="${esc(titre)}"><span aria-hidden="true">${lettres}</span></h2>
+      <p class="x-ticker"><span class="x-ticker-label">Sur le radar</span><span class="x-ticker-fen"><span class="x-ticker-texte">${esc(sujets[0]?.titre || b.titre)}</span></span></p>
+      <p class="x-brief-meta">${b.sujets.length} sujets${duree ? ` · ${Math.max(1, Math.round(duree / 60))} min à écouter` : ''}</p></div>
+      <div class="x-brief-vignettes">${b.sujets.filter(s => s.image).slice(0, 3).map((s, i) => `<span style="--v:${i}">${R().imgPhoto(s.image, 200, 'loading="lazy"')}</span>`).join('')}</div>
       <span class="x-brief-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="x-radar" aria-hidden="true"><span class="x-radar-balai"></span>${b.sujets.slice(0, 5).map((_, i) => { const a = [38, 112, 196, 258, 322][i]; return `<i style="--a:${a}deg;--r:${[.34, .62, .46, .78, .56][i]};--d:${(a / 60 - 6).toFixed(2)}s"></i>`; }).join('')}</span></a>`;
+      <span class="x-radar" aria-hidden="true"><span class="x-radar-balai"></span>${sujets.map((_, i) => { const a = angles[i]; return `<i data-a="${a}" style="--a:${a}deg;--r:${[.34, .62, .46, .78, .56, .7, .4][i]};--d:${(a / 60 - 6).toFixed(2)}s"></i>`; }).join('')}</span></a>`;
+    radarVivant(z.querySelector('.x-brief-carte'), sujets, angles);
     puceMeteo(z.querySelector('.x-brief-carte'));
+  }
+  // Le balai du radar « détecte » les sujets : quand il passe sur un point, ce point s'allume et son titre s'affiche.
+  function radarVivant(carte, sujets, angles) {
+    if (!carte || !sujets.length) return;
+    const balai = carte.querySelector('.x-radar-balai'), texte = carte.querySelector('.x-ticker-texte'), points = [...carte.querySelectorAll('.x-radar i')];
+    let courant = 0, visible = true, minuterie = 0;
+    const majTexte = i => {
+      if (i === courant) return; courant = i;
+      points.forEach((p, k) => p.classList.toggle('repere', k === i));
+      if (R().mouvementReduit()) { texte.textContent = sujets[i].titre; return; }
+      texte.classList.add('sort');
+      setTimeout(() => { texte.textContent = sujets[i].titre; texte.classList.remove('sort'); texte.classList.add('entre'); requestAnimationFrame(() => requestAnimationFrame(() => texte.classList.remove('entre'))); }, 260);
+    };
+    const tic = () => {
+      if (!carte.isConnected) { clearInterval(minuterie); obs.disconnect(); return; }
+      if (!visible || document.hidden) return;
+      const an = balai.getAnimations?.()[0]; if (!an || an.currentTime == null) return;
+      const angle = (an.currentTime % 6000) / 6000 * 360;
+      let i = -1, meilleur = -1;
+      angles.forEach((a, k) => { if (a <= angle && a > meilleur) { meilleur = a; i = k; } });
+      if (i < 0) i = angles.indexOf(Math.max(...angles));
+      majTexte(i);
+    };
+    const obs = new IntersectionObserver(e => { visible = e[0].isIntersecting; carte.classList.toggle('x-pause', !visible); });
+    obs.observe(carte);
+    minuterie = setInterval(tic, 120);
+    // léger relief au survol (ordinateur) : le radar et les vignettes suivent la souris
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !R().mouvementReduit()) {
+      carte.addEventListener('pointermove', e => { const r = carte.getBoundingClientRect(); carte.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); carte.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+      carte.addEventListener('pointerleave', () => { carte.style.setProperty('--px', 0); carte.style.setProperty('--py', 0); });
+    }
   }
   // petite pastille météo sur la carte du brief (seulement si la ville est déjà connue)
   async function puceMeteo(carte) {
@@ -431,7 +473,7 @@
         ${m ? `<a class="x-tuile lentille" href="${lienArticle(m.article)}"><span class="x-etiquette">Le mot du jour</span><b>${esc(m.terme)}</b><small>${esc(m.definition.slice(0, 90))}${m.definition.length > 90 ? '…' : ''}</small></a>` : ''}
       </div>
       ${b ? `${b.intro ? `<p class="x-brief-intro">${esc(b.intro)}</p>` : ''}
-      <ol class="x-brief-sujets">${b.sujets.map((s, i) => { const a = etat.articles.find(x => x.id === s.id); return `<li class="lentille"><span class="x-num">${i + 1}</span>${s.image ? `<span class="x-sujet-img">${R().imgPhoto(s.image, 400, 'loading="lazy"')}</span>` : ''}<div><h2>${esc(s.titre)}</h2><p>${esc(s.texte)}</p>${a ? `<a class="lien-fleche" href="${lienArticle(a)}">Lire l’article</a>` : ''}</div></li>`; }).join('')}</ol>
+      <ol class="x-brief-sujets">${b.sujets.map((s, i) => { const a = etat.articles.find(x => x.id === s.id); const img = s.image || a?.image?.url; return `<li class="lentille${img ? '' : ' sans-img'}"><span class="x-num">${i + 1}</span>${img ? `<span class="x-sujet-img">${R().imgPhoto(img, 400, 'loading="lazy"')}</span>` : ''}<div><h2>${esc(s.titre)}</h2><p>${esc(s.texte)}</p>${a ? `<a class="lien-fleche" href="${lienArticle(a)}">Lire l’article</a>` : ''}</div></li>`; }).join('')}</ol>
       ${b.conclusion ? `<p class="x-brief-intro">${esc(b.conclusion)}</p>` : ''}
       <p class="mention-ia">Brief écrit par l’IA à partir des articles du site, ${R().dateRelative(b.le)}.</p>` : ''}
     </div>`;

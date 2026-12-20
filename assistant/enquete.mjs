@@ -59,7 +59,7 @@ export async function wikipedia(nom) {
     const titres = (s?.query?.search || []).map(x => x.title);
     const titre = titres.map(t => [correspondance(nom, t), t]).sort((x, y) => y[0] - x[0]).find(x => x[0] >= 0.6)?.[1];
     if (!titre) continue;
-    const p = await lire(`${base}&action=query&prop=extracts|pageimages|revisions&rvprop=content&rvslots=main&rvsection=0&explaintext=1&exchars=3500&piprop=thumbnail|name&pithumbsize=900&titles=${encodeURIComponent(titre)}`, { json: true });
+    const p = await lire(`${base}&action=query&prop=extracts|pageimages|revisions&rvprop=content&rvslots=main&rvsection=0&explaintext=1&exchars=3500&piprop=thumbnail|name&pithumbsize=960&titles=${encodeURIComponent(titre)}`, { json: true });
     const page = Object.values(p?.query?.pages || {})[0];
     if (!page?.extract) continue;
     const wt = page.revisions?.[0]?.slots?.main?.['*'] || '';
