@@ -2253,3 +2253,16 @@ main .rub, main .marque, .une .rub, .une .marque { -webkit-backdrop-filter: none
 .assistant.ouvre .assistant-tete, .assistant.ouvre .assistant-messages, .assistant.ouvre .assistant-saisie { animation: none !important; }
 .assistant.se-ferme { animation: ia-ferme2 .24s ease-in both !important; }
 @keyframes ia-ferme2 { to { opacity: 0; transform: translateY(14px) scale(.96); } }
+/* Ouverture de l'assistant sans clignotement : simple fondu + glissement (pas de mise à l'échelle, qui
+   obligeait le navigateur à redessiner le panneau en verre par morceaux pendant l'animation) */
+.assistant { will-change: auto !important; }
+.assistant.ouvre { animation: ia-glisse .26s cubic-bezier(.2, .8, .3, 1) both !important; }
+@keyframes ia-glisse { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+.assistant.ouvre *, .assistant.se-ferme * { animation: none !important; transition: none !important; }
+.assistant.se-ferme { animation: ia-glisse-sort .2s ease-in both !important; }
+@keyframes ia-glisse-sort { to { opacity: 0; transform: translate3d(0, 10px, 0); } }
+/* Les éléments du panneau ne rejouent plus d'animation d'apparition (c'est ce qui les faisait disparaître puis
+   revenir juste après l'ouverture) ; seules les nouvelles bulles de discussion glissent en douceur */
+.assistant:not([hidden]) .assistant-tete, .assistant:not([hidden]) .bulle, .assistant:not([hidden]) .assistant-saisie, .assistant:not([hidden]) .assistant-messages { animation: none !important; }
+.assistant:not([hidden]) .bulle.bulle-entre { animation: bulle-entre .3s cubic-bezier(.2, .8, .3, 1) !important; }
+@keyframes bulle-entre { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
