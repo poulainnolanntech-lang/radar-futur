@@ -128,6 +128,8 @@
       } catch { /* stockage plein ou interdit */ }
     }
   };
+  // « 234.1 » -> « 234,1 », « 259149 » -> « 259 149 » (les années restent telles quelles)
+  const joli = v => { const t = String(v).trim(); if (!/^\d+([.,]\d+)?$/.test(t) || (/^\d{4}$/.test(t) && +t >= 1800 && +t <= 2100)) return t; const d = (t.split(/[.,]/)[1] || '').length; return nf(parseFloat(t.replace(',', '.')), d); };
   function compteur(el) {
     const brut = el.dataset.valeur || el.textContent, m = /^(\D*?)(\d[\d\s\u202f.,]*\d|\d)(.*)$/.exec(brut);
     if (!m || reduit()) return;
@@ -137,7 +139,7 @@
     const d = virgule ? chiffres.split(virgule)[1].length : 0, annee = !d && n >= 1800 && n <= 2100 && !/\s/.test(m[2]);
     if (annee) return;
     const t0 = performance.now(), duree = 1300;
-    const pas = t => { const k = Math.min(1, (t - t0) / duree), e = 1 - Math.pow(1 - k, 3); el.textContent = `${m[1]}${nf(n * e, d)}${m[3]}`; if (k < 1 && el.isConnected) requestAnimationFrame(pas); else el.textContent = brut; };
+    const pas = t => { const k = Math.min(1, (t - t0) / duree), e = 1 - Math.pow(1 - k, 3); el.textContent = `${m[1]}${nf(n * e, d)}${m[3]}`; if (k < 1 && el.isConnected) requestAnimationFrame(pas); else el.textContent = joli(brut); };
     requestAnimationFrame(pas);
   }
   // une seule observation pour toutes les apparitions (compteurs, graphiques)
@@ -232,10 +234,10 @@
       <section class="ex-bloc" data-sec="pistes" id="ex-pistes"></section>
       <footer class="ex-bloc ex-sources" data-sec="sources"></footer>
     </article>`;
-    const ex = $('#ex'), etat = { a: '', b: '', x: {}, rendu: {}, fini: false };
+    const ex = $('#ex'), etat = { a: '', f: '', b: '', x: {}, rendu: {}, fini: false };
     couleurs(ex, '#6d4dff');
     // image principale tout de suite (avant même que l'IA écrive)
-    imageWiki(sujet, 960).then(im => { if (g === generation) poserImage($('.ex-hero-visuel', ex), im, { mode: 'contain', alt: sujet }); });
+    imageWiki(sujet, 960).then(im => { if (g === generation) poserImage($('.ex-hero-visuel', ex), im, { alt: sujet }); });
     $$('.ex-bloc', ex).forEach(b => { if (b.dataset.sec !== 'chiffres') b.classList.add('attente'); });
     squelettes(ex);
     brancherFrise(ex);
@@ -251,16 +253,16 @@
     let image = 0;
     const majLive = () => {
       image = 0; if (g !== generation) return;
-      const a = jsonPartiel(etat.a) || {}, b = jsonPartiel(etat.b) || {};
-      etat.x = { ...b, ...a, _a: a, _b: b };
+      const a = jsonPartiel(etat.a) || {}, f = jsonPartiel(etat.f) || {}, b = jsonPartiel(etat.b) || {};
+      etat.x = { ...b, ...f, ...a, _a: a, _b: b, _f: f };
       dessiner(ex, etat, false, g);
-      const nFr = termines(a, 'frise', ORDRE_A, false).length, nCh = termines(b, 'chapitres', ORDRE_B, false).length;
+      const nFr = termines(f, 'frise', ['frise', '_'], false).length, nCh = termines(b, 'chapitres', ORDRE_B, false).length;
       if (nFr || nCh) statut(`L’IA écrit l’exploration… ${[nFr && `${nFr} moment${nFr > 1 ? 's' : ''}`, nCh && `${nCh} chapitre${nCh > 1 ? 's' : ''}`].filter(Boolean).join(', ')}`);
     };
     try {
       const x = await R().appelIA('explorer', { sujet }, {
         surEtape: statut,
-        surMorceau: (p, t) => { if (g !== generation) return; if (p === 'a') etat.a += t; else if (p === 'b') etat.b += t; if (!image) image = requestAnimationFrame(majLive); }
+        surMorceau: (p, t) => { if (g !== generation) return; if (p === 'a' || p === 'f' || p === 'b') etat[p] += t; if (!image) image = requestAnimationFrame(majLive); }
       });
       if (g !== generation) { memoExplo.ecrire(`s-${cle}`, x); return; }
       cancelAnimationFrame(image);
@@ -284,7 +286,7 @@
 
   // Termine la page avec les données définitives (même rendu que pendant l'écriture, sans tout redessiner)
   function terminer(ex, x, sujet, g, instantane) {
-    const etat = { x: { ...x, _a: x, _b: x }, rendu: ex._rendu || {}, fini: true };
+    const etat = { x: { ...x, _a: x, _b: x, _f: x }, rendu: ex._rendu || {}, fini: true };
     if (instantane) ex.classList.add('ex-instantane');
     dessiner(ex, etat, true, g);
     ex.classList.remove('ex-en-cours'); ex.removeAttribute('aria-busy');
@@ -314,20 +316,20 @@
     if (x.titre && r.titre !== x.titre) { r.titre = x.titre; const h = $('.ex-titre', ex); if (h.textContent !== x.titre) { h.textContent = x.titre; h.classList.remove('apparait'); void h.offsetWidth; h.classList.add('apparait'); } }
     if (x.accroche && !r.accroche) { r.accroche = 1; const p = $('.ex-accroche', ex); p.textContent = x.accroche; p.classList.add('apparait'); }
     if (x.resume && !r.resume) { r.resume = 1; const p = $('.ex-resume', ex); p.textContent = x.resume; p.classList.add('apparait'); }
-    if (fini && x.image?.url && !$('.ex-hero-visuel img', ex)) poserImage($('.ex-hero-visuel', ex), { url: x.image.url, fichier: x.image.fichier }, { mode: 'contain', alt: x.titre });
+    if (fini && x.image?.url && !$('.ex-hero-visuel img', ex)) poserImage($('.ex-hero-visuel', ex), { url: x.image.url, fichier: x.image.fichier }, { alt: x.titre });
     if (x.type && x.type !== 'produit') ['anatomie', 'comparaison'].forEach(k => $(`[data-sec="${k}"]`, ex)?.remove());
     // chiffres clés
     const chiffres = termines(a, 'chiffres', ORDRE_A, fini).filter(c => c?.label && c?.valeur);
     const zc = $('.ex-chiffres', ex); r.chiffres = r.chiffres || 0;
     for (const c of chiffres.slice(r.chiffres)) {
       const d = document.createElement('div'); d.className = 'ex-chiffre apparait';
-      d.innerHTML = `<b class="ex-chiffre-valeur" data-valeur="${esc(c.valeur)}">${esc(c.valeur)}</b>${c.unite ? `<span class="ex-chiffre-unite">${esc(c.unite)}</span>` : ''}<span class="ex-chiffre-label">${esc(c.label)}</span>${c.precision ? `<small>${esc(c.precision)}</small>` : ''}`;
+      d.innerHTML = `<b class="ex-chiffre-valeur" data-valeur="${esc(c.valeur)}">${esc(joli(c.valeur))}</b>${c.unite ? `<span class="ex-chiffre-unite">${esc(c.unite)}</span>` : ''}<span class="ex-chiffre-label">${esc(c.label)}</span>${c.precision ? `<small>${esc(c.precision)}</small>` : ''}`;
       zc.appendChild(d); quandVisible(d, () => compteur($('.ex-chiffre-valeur', d)));
     }
     r.chiffres = Math.max(r.chiffres, chiffres.length);
     if (chiffres.length) $('[data-sec="chiffres"]', ex).classList.remove('attente');
     // frise
-    const frise = termines(a, 'frise', ORDRE_A, fini).filter(f => f?.annee && f?.titre && f?.texte);
+    const frise = termines(x._f || a, 'frise', x._f ? ['frise', '_'] : ORDRE_A, fini).filter(f => f?.annee && f?.titre && f?.texte);
     r.frise = r.frise || 0;
     if (frise.length > r.frise) {
       const rail = $('.ex-frise-rail', ex); $$('.squelette', rail).forEach(s => s.remove());
