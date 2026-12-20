@@ -1742,7 +1742,13 @@
     const avait = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update().catch(() => {})).catch(() => {});
     let recharge = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (avait && !recharge) { recharge = true; location.reload(); } });
+    // nouvelle version du site : rechargement immédiat seulement si la page vient de s'ouvrir ; sinon, discrètement,
+    // au prochain changement de page (plus de panneau qui se ferme tout seul pendant qu'on l'utilise)
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!avait || recharge) return; recharge = true;
+      if (performance.now() < 4000 && !document.querySelector('#assistant:not([hidden])')) { location.reload(); return; }
+      addEventListener('hashchange', () => { if (document.querySelector('#assistant:not([hidden])')) return; location.reload(); });
+    });
   }
   let invitation = null;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
