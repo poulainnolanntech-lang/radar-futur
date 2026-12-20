@@ -64726,5 +64726,89 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "4f5616a125",
+  "titre": "Discord Phoenix : une refonte en Rust pour alléger les PC",
+  "titreOriginal": "Discord Phoenix arrive : la nouvelle appli promet 10 fois moins de ressources, voici comment l'essayer",
+  "chapo": "Discord déploie Phoenix, une nouvelle architecture logicielle remplaçant Electron par le langage Rust pour réduire drastiquement la consommation de ressources système.",
+  "resume": "L'application Discord entame une transition majeure avec Phoenix, un moteur réécrit en Rust pour optimiser les performances. Cette mise à jour promet une réduction significative de l'utilisation de la mémoire vive et du processeur.",
+  "corps": [
+   "Jusqu'à présent, l'application de bureau Discord reposait sur le framework Electron, qui intègre un navigateur Chromium complet, entraînant une consommation de mémoire vive parfois excessive, pouvant atteindre 4 Go sur certains systèmes. Avec Phoenix, Discord opère un changement technologique radical en adoptant le langage Rust. Ce choix permet d'alléger considérablement l'empreinte logicielle : les premiers tests indiquent une consommation de RAM réduite à environ 200 Mo, contre des valeurs bien plus élevées auparavant.",
+   "Les gains de performance concernent également la réactivité. Sur un ordinateur portable, le temps de démarrage passerait de plus de 5 secondes à seulement 33 millisecondes. Cette optimisation est particulièrement bénéfique pour les joueurs, car elle libère des ressources processeur et mémoire pour les jeux tournant en arrière-plan. Actuellement en phase d'accès anticipé pour les abonnés Nitro sur Windows, Mac, iOS et Android, cette version permet de basculer facilement vers l'ancienne interface en cas de besoin."
+  ],
+  "lexique": [
+   {
+    "terme": "Electron",
+    "definition": "Framework permettant de créer des applications de bureau en utilisant des technologies web (HTML, CSS, JavaScript) en intégrant un moteur de navigateur Chromium, ce qui peut rendre les logiciels gourmands en ressources."
+   },
+   {
+    "terme": "Rust",
+    "definition": "Langage de programmation système conçu pour la performance et la sécurité, notamment en gérant la mémoire de manière rigoureuse sans avoir besoin d'un ramasse-miettes (garbage collector)."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2455477/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644212-discord-phoenix-arrive-la-nouvelle-appli-promet-10-fois-moins-de-ressources-voici-comment-l-essayer.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Phoenix remplace l'architecture Electron, basée sur Chromium, par un cœur commun écrit en Rust, un langage de programmation système reconnu pour sa gestion efficace de la mémoire et sa rapidité d'exécution.",
+   "applications": "Optimisation des performances des logiciels de communication en temps réel, libération de ressources système pour les applications gourmandes (jeux vidéo, montage), réduction de la latence au démarrage."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Discord (logiciel)",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T09:30:09.947Z",
+  "dateOriginale": "2026-12-14T09:21:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644212-discord-phoenix-arrive-la-nouvelle-appli-promet-10-fois-moins-de-ressources-voici-comment-l-essayer.html",
+    "titre": "Discord Phoenix arrive : la nouvelle appli promet 10 fois moins de ressources, voici comment l'essayer",
+    "date": "2026-12-14T09:21:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/0650ec992455477/1600x900/smart/discord.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644212-discord-phoenix-arrive-la-nouvelle-appli-promet-10-fois-moins-de-ressources-voici-comment-l-essayer.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2461987/raw.webp?fit=smartCrop&width=720&height=300&hash=7decf5020afbee2ac9cdea43c9cc693c7381cc6c",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644212-discord-phoenix-arrive-la-nouvelle-appli-promet-10-fois-moins-de-ressources-voici-comment-l-essayer.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2423185/raw.webp?fit=smartCrop&width=720&height=300&hash=d8ce72415dda9d6c3a16c359a789201a4ea4c31f",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644212-discord-phoenix-arrive-la-nouvelle-appli-promet-10-fois-moins-de-ressources-voici-comment-l-essayer.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
