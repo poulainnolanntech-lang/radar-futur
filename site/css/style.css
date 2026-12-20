@@ -2790,3 +2790,38 @@ body.ex-fenetre-ouverte { overflow: hidden; }
 .ex-duel-scene { align-items: start; }
 .ex-duel-ecart { margin-top: 110px; }
 @media (max-width: 860px) { .ex-duel-ecart { margin-top: 14px; } }
+
+/* =====================================================================
+   r29 — Carte du brief : aperçu des sujets façon stories (plus de radar), et orbe dans l'en-tête de l'assistant
+   ===================================================================== */
+.assistant-tete .orbe-tete { width: 38px; height: 38px; border-radius: 50%; background: none !important; box-shadow: 0 0 18px -2px rgba(var(--c-violet), .55) !important; overflow: visible !important; }
+.assistant-tete .orbe-tete img { width: 38px; height: 38px; border-radius: 50%; animation: orbe-tourne 24s linear infinite; }
+.x-brief-carte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); align-items: center; gap: 22px; min-height: 0; padding: 22px; }
+.x-brief-carte h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.1; animation: x-titre-entre .8s cubic-bezier(.2, .9, .25, 1) both; }
+.x-brief-meta { margin-top: 6px; opacity: .8; font-size: .9rem; }
+.x-brief-ecouter { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-weight: 650; font-size: .92rem; width: max-content; transition: background .2s; }
+.x-brief-carte:hover .x-brief-ecouter { background: rgba(255, 255, 255, .22); }
+.x-brief-ecouter .x-brief-play { width: 34px; height: 34px; box-shadow: none; }
+.x-brief-ecouter .x-brief-play svg { width: 16px; height: 16px; }
+.x-brief-ecouter .x-brief-play::after { display: none; }
+.x-apercu { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.x-apercu-barres { display: flex; gap: 4px; }
+.x-apercu-barres i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .28); overflow: hidden; }
+.x-apercu-barres b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.x-apercu-barres i.plein b { transform: scaleX(1); }
+.x-apercu-scene { position: relative; display: grid; }
+.x-apercu-scene figure { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; gap: 10px; opacity: 0; transform: translateX(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.x-apercu-scene figure.actif { opacity: 1; transform: none; }
+.x-apercu-img { display: block; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, .1); box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .7); }
+.x-apercu-img img { width: 100%; height: 100%; object-fit: cover; }
+.x-apercu-img.vide { background: linear-gradient(135deg, rgba(var(--c-cyan), .35), rgba(var(--c-violet), .4)); }
+.x-apercu figcaption { display: grid; gap: 3px; }
+.x-apercu figcaption small { font-size: .76rem; font-weight: 650; opacity: .75; }
+.x-apercu figcaption b { font-size: 1rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.x-ciel i { opacity: .25; }
+@media (max-width: 700px) {
+  .x-brief-carte { grid-template-columns: 1fr; gap: 16px; padding: 20px 18px; }
+  .x-apercu-scene figure { flex-direction: row; align-items: center; gap: 12px; }
+  .x-apercu-img { width: 92px; flex: none; aspect-ratio: 4 / 3; border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .x-apercu-scene figure { transition: none; } }
