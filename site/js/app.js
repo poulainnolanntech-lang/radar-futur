@@ -1349,7 +1349,8 @@
     }).filter(x => x[0] >= 1).sort((x, y) => y[0] - x[0]).slice(0, 5).map(x => x[1]);
   }
   function bulle(classe, html) {
-    const d = document.createElement('div'); d.className = `bulle ${classe}`; d.innerHTML = html;
+    const d = document.createElement('div'); d.className = `bulle ${classe} bulle-entre`; d.innerHTML = html;
+    d.addEventListener('animationend', () => d.classList.remove('bulle-entre'), { once: true });
     $('#assistant-messages').appendChild(d); $('#assistant-messages').scrollTop = 1e9; return d;
   }
   const liensArticles = liste => liste.length ? `<div class="liens">${liste.map(a => `<a href="${lienArticle(a)}">${esc(a.titre)}</a>`).join('')}</div>` : '';
