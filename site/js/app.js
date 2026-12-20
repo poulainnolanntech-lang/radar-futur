@@ -770,10 +770,10 @@
   const lecteur = {
     async basculer(a) {
       if (lecteurFichier.ouvert() && lecteurFichier.articleId() === a.id) { lecteurFichier.arreter(); return; }
-      if (voixDispo(a)) { lecteurFichier.basculer(a); return; }
-      const b = $('#b-ecouter'); b?.classList.add('chargement'); toast('La voix du site se prépare…');
+      // la voix IA naturelle (Gemini) passe en premier ; la voix préparée d'avance ne sert qu'en secours
+      const b = $('#b-ecouter'); b?.classList.add('chargement'); if (!voixDemandees.has(a.id)) toast('La voix du site se prépare…');
       try { lecteurFichier.basculer(a, await voixALaDemande(a)); }
-      catch (e) { toast(e.message); }
+      catch (e) { if (voixDispo(a)) lecteurFichier.basculer(a); else toast(e.message); }
       finally { b?.classList.remove('chargement'); }
     },
     arreter() { lecteurFichier.arreter(); lecteurAppareil.arreter(); },
@@ -1525,7 +1525,7 @@
   addEventListener('scroll', () => { clearTimeout(minuteriePosition); minuteriePosition = setTimeout(sauverPosition, 400); }, { passive: true });
   document.addEventListener('click', e => { if (e.target.closest?.('a[href^="#"]')) sauverPosition(); }, true);
   // Outils partagés avec site/js/produits.js (comparateur, fiches produits, Labo IA)
-  window.RF = { $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, arreterEtapes, prechargerVoix: a => { if (!voixDispo(a)) voixALaDemande(a).catch(() => {}); }, dateRelative, pluriel, questionnaire,
+  window.RF = { $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, arreterEtapes, prechargerVoix: a => { voixALaDemande(a).catch(() => {}); }, dateRelative, pluriel, questionnaire,
     etat, lecteur, voix: () => voixSite, rubrique, lienArticle, icone, mouvementReduit, revelerTexte, reflexionIA, sourcesWeb, imgPhoto, photo,
     ORBE: (t = 20) => ORBE(t),
     partagerLien: async (titre, url) => { try { if (navigator.share) await navigator.share({ title: titre, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié'); } } catch { /* partage annulé */ } } };
