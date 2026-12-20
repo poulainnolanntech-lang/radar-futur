@@ -172,53 +172,48 @@
     const { esc } = R(), duree = R().voix()[b.id]?.d;
     const aujourdhui = b.jour === jour();
     const h = new Date().getHours(), moment = h >= 5 && h < 11 ? 'matin' : h >= 11 && h < 17 ? 'jour' : h >= 17 && h < 21 ? 'soir' : 'nuit';
-    const sujets = b.sujets.slice(0, 7), n = sujets.length;
-    const angles = sujets.map((_, i) => Math.round((i * 360 / n + 24 + (i % 2) * 11) % 360));
+    const sujets = b.sujets.slice(0, 7);
     const premiere = !sessionStorage.getItem('rf-brief-vu'); sessionStorage.setItem('rf-brief-vu', '1');
     const titre = `${salut()}, voici l’essentiel`;
-    let k = 0;
-    const lettres = premiere && !R().mouvementReduit() ? titre.split(' ').map(m => `<span class="x-salut-mot">${[...m].map(c => `<span style="--l:${k++}">${esc(c)}</span>`).join('')}</span>`).join(' ') : esc(titre);
+    const img = s => s.image || R().etat.articles.find(a => a.id === s.id)?.image?.url || '';
     z.innerHTML = `<a class="x-brief-carte x-moment-${moment}${premiere ? ' x-premiere' : ''}" href="#/brief">
-      <span class="x-ciel" aria-hidden="true">${moment === 'nuit' || moment === 'soir' ? Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 7) % 90}%;--t:${(i % 5) * .7}s"></i>`).join('') : ''}<span class="x-astre"></span></span>
-      <div class="x-brief-gauche"><span class="x-etiquette">${!aujourdhui ? 'Le dernier brief' : h >= 5 && h < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</span><h2 aria-label="${esc(titre)}"><span aria-hidden="true">${lettres}</span></h2>
-      <p class="x-ticker"><span class="x-ticker-label">Sur le radar</span><span class="x-ticker-fen"><span class="x-ticker-texte">${esc(sujets[0]?.titre || b.titre)}</span></span></p>
-      <p class="x-brief-meta">${b.sujets.length} sujets${duree ? ` · ${Math.max(1, Math.round(duree / 60))} min à écouter` : ''}</p></div>
-      <div class="x-brief-vignettes">${b.sujets.filter(s => s.image).slice(0, 3).map((s, i) => `<span style="--v:${i}">${R().imgPhoto(s.image, 200, 'loading="lazy"')}</span>`).join('')}</div>
-      <span class="x-brief-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="x-radar" aria-hidden="true"><span class="x-radar-balai"></span>${sujets.map((_, i) => { const a = angles[i]; return `<i data-a="${a}" style="--a:${a}deg;--r:${[.34, .62, .46, .78, .56, .7, .4][i]};--d:${(a / 60 - 6).toFixed(2)}s"></i>`; }).join('')}</span></a>`;
-    radarVivant(z.querySelector('.x-brief-carte'), sujets, angles);
+      <span class="x-ciel" aria-hidden="true">${moment === 'nuit' ? Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 7) % 90}%;--t:${(i % 5) * .9}s"></i>`).join('') : ''}<span class="x-astre"></span></span>
+      <div class="x-brief-gauche"><span class="x-etiquette">${!aujourdhui ? 'Le dernier brief' : h >= 5 && h < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</span><h2>${esc(titre)}</h2>
+      <p class="x-brief-meta">${b.sujets.length} sujets${duree ? ` · ${Math.max(1, Math.round(duree / 60))} min à écouter` : ''}</p>
+      <span class="x-brief-ecouter"><span class="x-brief-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Écouter le brief</span></div>
+      <div class="x-apercu" aria-label="Les sujets du brief">
+        <div class="x-apercu-barres" aria-hidden="true">${sujets.map(() => '<i><b></b></i>').join('')}</div>
+        <div class="x-apercu-scene">${sujets.map((s, i) => { const u = img(s), r = R().rubrique(s.rubrique); return `<figure class="${i === 0 ? 'actif' : ''}"${i ? ' aria-hidden="true"' : ''}><span class="x-apercu-img${u ? '' : ' vide'}">${u ? R().imgPhoto(u, 480, i < 2 ? '' : 'loading="lazy"') : ''}</span><figcaption><small>${i + 1} / ${sujets.length}${r?.court ? ` · ${esc(r.court)}` : ''}</small><b>${esc(s.titre)}</b></figcaption></figure>`; }).join('')}</div>
+      </div></a>`;
+    apercuVivant(z.querySelector('.x-brief-carte'));
     puceMeteo(z.querySelector('.x-brief-carte'));
   }
-  // Le balai du radar « détecte » les sujets : quand il passe sur un point, ce point s'allume et son titre s'affiche.
-  function radarVivant(carte, sujets, angles) {
-    if (!carte || !sujets.length) return;
-    const balai = carte.querySelector('.x-radar-balai'), texte = carte.querySelector('.x-ticker-texte'), points = [...carte.querySelectorAll('.x-radar i')];
-    let courant = 0, visible = true, minuterie = 0;
-    const majTexte = i => {
-      if (i === courant) return; courant = i;
-      points.forEach((p, k) => p.classList.toggle('repere', k === i));
-      if (R().mouvementReduit()) { texte.textContent = sujets[i].titre; return; }
-      texte.classList.add('sort');
-      setTimeout(() => { texte.textContent = sujets[i].titre; texte.classList.remove('sort'); texte.classList.add('entre'); requestAnimationFrame(() => requestAnimationFrame(() => texte.classList.remove('entre'))); }, 260);
+  // Aperçu des sujets du brief, un par un (comme des stories) : 6 s par sujet, pause au survol ou hors de l'écran
+  function apercuVivant(carte) {
+    if (!carte) return;
+    const figs = [...carte.querySelectorAll('.x-apercu-scene figure')], barres = [...carte.querySelectorAll('.x-apercu-barres i')];
+    if (figs.length < 2) { barres.forEach(b => b.classList.add('plein')); return; }
+    const DUREE = 6000; let i = 0, ecoule = 0, avant = performance.now(), pause = false, visible = true;
+    const montrer = k => {
+      i = (k + figs.length) % figs.length; ecoule = 0;
+      figs.forEach((f, n) => { f.classList.toggle('actif', n === i); f.toggleAttribute('aria-hidden', n !== i); });
+      barres.forEach((b, n) => { b.classList.toggle('plein', n < i); b.querySelector('b').style.transform = n < i ? 'scaleX(1)' : 'scaleX(0)'; });
     };
-    const tic = () => {
-      if (!carte.isConnected) { clearInterval(minuterie); obs.disconnect(); return; }
-      if (!visible || document.hidden) return;
-      const an = balai.getAnimations?.()[0]; if (!an || an.currentTime == null) return;
-      const angle = (an.currentTime % 6000) / 6000 * 360;
-      let i = -1, meilleur = -1;
-      angles.forEach((a, k) => { if (a <= angle && a > meilleur) { meilleur = a; i = k; } });
-      if (i < 0) i = angles.indexOf(Math.max(...angles));
-      majTexte(i);
+    const boucle = t => {
+      if (!carte.isConnected) return;
+      const dt = t - avant; avant = t;
+      if (!pause && visible && !document.hidden) {
+        ecoule += dt;
+        const b = barres[i]?.querySelector('b'); if (b) b.style.transform = `scaleX(${Math.min(1, ecoule / DUREE)})`;
+        if (ecoule >= DUREE) montrer(i + 1);
+      }
+      requestAnimationFrame(boucle);
     };
-    const obs = new IntersectionObserver(e => { visible = e[0].isIntersecting; carte.classList.toggle('x-pause', !visible); });
-    obs.observe(carte);
-    minuterie = setInterval(tic, 120);
-    // léger relief au survol (ordinateur) : le radar et les vignettes suivent la souris
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !R().mouvementReduit()) {
-      carte.addEventListener('pointermove', e => { const r = carte.getBoundingClientRect(); carte.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); carte.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
-      carte.addEventListener('pointerleave', () => { carte.style.setProperty('--px', 0); carte.style.setProperty('--py', 0); });
-    }
+    if (R().mouvementReduit()) { montrer(0); return; }
+    carte.addEventListener('pointerenter', () => { pause = true; });
+    carte.addEventListener('pointerleave', () => { pause = false; });
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(carte);
+    montrer(0); requestAnimationFrame(boucle);
   }
   // petite pastille météo sur la carte du brief (seulement si la ville est déjà connue)
   async function puceMeteo(carte) {
