@@ -1,5 +1,117 @@
 [
  {
+  "id": "c185152858",
+  "titre": "L'IA reconstitue en quelques heures des documents déchiquetés échappés au FBI",
+  "titreOriginal": "Un étudiant utilise ChatGPT pour reconstituer 182 documents déchiquetés de l'affaire Epstein en quelques heures, là où le FBI avait échoué en grande partie",
+  "chapo": "Un étudiant de Stanford a utilisé le dernier modèle d'OpenAI pour assembler 182 documents détruits, là où le logiciel du FBI avait échoué.",
+  "resume": "Thijs Simonian a exploité les capacités de vision de GPT-6.3 Astra pour reconstituer des fragments de papier numérisés. L'IA a placé près de 90 % des morceaux, contre 25 % pour les examinateurs du FBI, en quelques heures seulement.",
+  "corps": [
+   "Thijs Simonian, étudiant en informatique à l'université Stanford et ancien stagiaire chez OpenAI, a mis à l'épreuve les capacités de l'intelligence artificielle sur un cas concret : la reconstitution de documents déchiquetés liés à l'affaire Epstein. Le FBI avait numérisé 2 735 fragments de papier retrouvés sur l'île de Little Saint James et les avait traités avec le logiciel Matchmaker, n'obtenant qu'une reconstitution partielle avec un score de 22,11 %.",
+   "Simonian a transmis les fichiers PDF des numérisations à GPT-6.3 Astra, le modèle d'OpenAI. L'IA a généré 17 637 découpages numériques en isolant chaque fragment et en associant les faces recto et verso. Contrairement au logiciel traditionnel qui se base sur des algorithmes de forme, l'IA a croisé la lecture du texte avec l'analyse des lignes physiques et des formes des morceaux pour optimiser l'assemblage.",
+   "Les résultats sont significatifs : l'étudiant a replacé 8 768 morceaux sur environ 9 772, soit 89,7 % des fragments, contre 24,7 % pour le FBI. Cette performance a permis de reconstituer 182 documents, dont des listes de personnel et des justificatifs d'achats. L'IA a même corrigé des erreurs de placement en détectant que les lignes tracées au verso ne se rejoignaient pas, réduisant un décalage de 436 pixels à seulement 3 pixels.",
+   "Cette prouesse technique survient dans un contexte politique tendu aux États-Unis, où le Congrès a récemment voté l'Epstein Files Transparency Act II pour forcer la transparence des dossiers. La capacité de l'IA à rendre lisibles des documents détruits ou illisibles pose de nouvelles questions sur la préservation des preuves et la sécurité de l'information.",
+   "Simonian souligne que le déchiquetage n'est plus une méthode de destruction sûre face aux progrès de la vision par ordinateur. Les documents reconstitués ont été publiés en ligne, avec les occultations nécessaires pour protéger les victimes. Cette expérience démontre que l'IA peut désormais rivaliser, voire surpasser, les outils spécialisés en forensique numérique sur des tâches de reconstitution complexe.",
+   "La suite de cette expérience pourrait voir l'adoption de modèles d'IA par les forces de l'ordre pour traiter de grandes quantités de preuves physiques numérisées. Cependant, la fiabilité absolue reste à prouver, certains emplacements restant incertains, et les enjeux éthiques liés à l'analyse de données sensibles par des modèles généralistes demeurent un sujet de débat."
+  ],
+  "lexique": [
+   {
+    "terme": "Forensique numérique",
+    "definition": "Discipline qui consiste à collecter, analyser et présenter des preuves numériques dans le cadre d'enquêtes judiciaires ou scientifiques."
+   },
+   {
+    "terme": "Vision par ordinateur",
+    "definition": "Branche de l'intelligence artificielle qui permet aux machines d'interpréter et de comprendre le contenu d'images ou de vidéos."
+   },
+   {
+    "terme": "GPT-6.3 Astra",
+    "definition": "Modèle d'intelligence artificielle développé par OpenAI, capable de traiter du texte et des images (multimodal)."
+   }
+  ],
+  "videos": [
+   "U5TqSHVEwQU"
+  ],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269860/034b3f2b-un-etudiant-utilise-chatgpt-pour-reconstituer-182-documents-dechiquetes-de-l-affaire-epstein-en-quelques-heures-la-ou-le-fbi-avait-echoue-en-grande-partie__1200_678__0-574-5926-3685.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-etudiant-utilise-chatgpt-pour-reconstituer-182-documents-dechiquetes-de-l-affaire-epstein-en-quelques-heures-la-ou-le-fbi-avait-echoue-en-grande-partie-n269860.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'IA analyse les images numérisées des fragments pour identifier le texte et les formes géométriques. Elle associe les rectos et versos, puis utilise des agents parallèles pour tester les assemblages en vérifiant la continuité des lignes et la cohérence du contenu textuel.",
+   "innovation": "L'utilisation d'un grand modèle de langage multimodal (GPT-6.3 Astra) pour la reconstitution physique de documents, surpassant les algorithmes dédiés comme Matchmaker grâce à sa capacité à comprendre le contexte sémantique et visuel simultanément.",
+   "applications": "Forensique numérique, archivage de documents endommagés, analyse de preuves physiques numérisées, restauration d'archives historiques.",
+   "limites": "Certains fragments n'ont pas pu être placés avec certitude, laissant des trous dans les documents. La méthode dépend de la qualité des numérisations et peut être coûteuse en calcul. Des questions de confidentialité et de biais des modèles d'IA subsistent."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "Stanford, États-Unis",
+   "lat": 37.428,
+   "lon": -122.17
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-20T06:35:55.519Z",
+  "dateOriginale": "2026-12-20T06:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/un-etudiant-utilise-chatgpt-pour-reconstituer-182-documents-dechiquetes-de-l-affaire-epstein-en-quelques-heures-la-ou-le-fbi-avait-echoue-en-grande-partie-n269860.html",
+    "titre": "Un étudiant utilise ChatGPT pour reconstituer 182 documents déchiquetés de l'affaire Epstein en quelques heures, là où le FBI avait échoué en grande partie",
+    "date": "2026-12-20T06:30:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcXF0VkRCejJBQ3VrVWtTMEhIUFpaYXI1YmNNSUM3YVNJS1ZBcEhkTXJOZkd6VTdrRW5GTGJiTEFUcEhfVl9lRmFjckViRE85Wk15MHlRb2dWcU9JUV9aMWF0aTYwSTk3UVhDQlZLQTUxeGxSeWJfRGl3NEUycTlVd3VwOVRwOFliTW1KNlVsVVFqSGxFVEUzWVY1VnZEcmIzYmdOaUc2YzZLc1FfQjNOYVlEZWt4dGE3dzFUdUxR?oc=5",
+    "titre": "ChatGPT reconstitue les documents déchiquetés d'Epstein",
+    "date": "2026-12-18T04:00:04.000Z",
+    "langue": "fr",
+    "extrait": "ChatGPT reconstitue les documents déchiquetés d'Epstein. ChatGPT reconstitue les documents déchiquetés d'Epstein KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269860/034b3f2b-un-etudiant-utilise-chatgpt-pour-reconstituer-182-documents-dechiquetes-de-l-affaire-epstein-en-quelques-heures-la-ou-le-fbi-avait-echoue-en-grande-partie__1200_678__0-379-5926-3720.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-etudiant-utilise-chatgpt-pour-reconstituer-182-documents-dechiquetes-de-l-affaire-epstein-en-quelques-heures-la-ou-le-fbi-avait-echoue-en-grande-partie-n269860.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269860/034b3f2b-un-etudiant-utilise-chatgpt-pour-reconstituer-182-documents-dechiquetes-de-l-affaire-epstein-en-quelques-heures-la-ou-le-fbi-avait-echoue-en-grande-partie__1200_1200__1987-7-5925-3945.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-etudiant-utilise-chatgpt-pour-reconstituer-182-documents-dechiquetes-de-l-affaire-epstein-en-quelques-heures-la-ou-le-fbi-avait-echoue-en-grande-partie-n269860.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269860/034b3f2b-un-etudiant-utilise-chatgpt-pour-reconstituer-182-documents-dechiquetes-de-l-affaire-epstein-en-quelques-heures-la-ou-le-fbi-avait-echoue-en-grande-partie__1200_900__0-379-5926-3720.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-etudiant-utilise-chatgpt-pour-reconstituer-182-documents-dechiquetes-de-l-affaire-epstein-en-quelques-heures-la-ou-le-fbi-avait-echoue-en-grande-partie-n269860.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.franceinfo.fr/pictures/MwnmGGvUNMT9OLNvniLx-suegCw/0x253:1719x1219/1500x843/2026/12/19/6b26593d9c018143848747.png",
+    "credit": "Photo : France Info",
+    "lien": "https://www.franceinfo.fr/monde/usa/affaire-jeffrey-epstein/un-etudiant-a-reconstitue-grace-a-l-ia-des-documents-dechiquetes-de-l-affaire-epstein_8336280.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "ecdcb0d0f1",
   "titre": "Google Pixel : une fonction Deep Dive en préparation pour Now Playing",
   "titreOriginal": "Now Playing prépare une nouveauté sur les Pixel, Android 18 pourrait mieux bloquer les appels indésirables, c’est le récap’ de la semaine",
@@ -85220,74 +85332,5 @@
   ],
   "photosOK": 2,
   "videoFr": true
- },
- {
-  "id": "e3a58d9fed",
-  "titre": "Galaxy S27 Ultra : une luminosité en hausse pour l'écran",
-  "titreOriginal": "Galaxy S27 Ultra : Samsung corrigerait enfin le plus gros défaut de l’écran du Galaxy S26 Ultra",
-  "chapo": "Le futur smartphone de Samsung pourrait corriger le principal point noir de son prédécesseur en matière d'affichage confidentiel.",
-  "resume": "Le futur Samsung Galaxy S27 Ultra bénéficierait d'une version améliorée de son écran de confidentialité. Sa luminosité serait augmentée de 40 % par rapport au modèle précédent lorsque cette fonction est activée.",
-  "corps": [
-   "L'écran de confidentialité introduit sur le Galaxy S26 Ultra a rapidement montré ses limites, entraînant une perte notable de luminosité et des couleurs ternies une fois activé. Face aux critiques des utilisateurs, le constructeur coréen prépare une évolution majeure pour son prochain flagship attendu début 2027.",
-   "Selon des informations relayées par le leaker Ice Universe, le futur Galaxy S27 Ultra intégrerait un « Privacy Display 2.0 » offrant une luminosité supérieure de 40 % en mode confidentiel face à la génération actuelle. Cette amélioration technique devrait rendre l'utilisation de la fonction plus confortable, notamment en plein soleil."
-  ],
-  "lexique": [
-   {
-    "terme": "Écran de confidentialité",
-    "definition": "Technologie d'affichage qui restreint les angles de vision pour préserver la vie privée de l'utilisateur."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.qhQD29-Mi5KQmO_Yx4vQAA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : iPhonote",
-   "lien": "https://www.iphonote.com/actu/389043/galaxy-s27-ultra-luminosite-3000-nits",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'affichage confidentiel réduit l'angle de vision de l'écran pour empêcher les regards indiscrets, ce qui impacte la luminosité globale que le nouveau modèle cherche à compenser.",
-   "applications": "Utilisation sécurisée d'un smartphone dans les lieux publics sans compromettre la visibilité de l'écran."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Samsung Galaxy",
-  "lieu": {
-   "nom": "Séoul, Corée du Sud",
-   "lat": 37.566,
-   "lon": 126.978
-  },
-  "produitsCites": [
-   {
-    "nom": "Galaxy S26 Ultra"
-   },
-   {
-    "nom": "Galaxy S27 Ultra"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "concept",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T09:15:26.516Z",
-  "dateOriginale": "2026-12-14T09:05:05.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/samsung/3363403_galaxy-s27-ultra-samsung-corrigerait-enfin-le-plus-gros-defaut-de-lecran-du-galaxy-s26-ultra",
-    "titre": "Galaxy S27 Ultra : Samsung corrigerait enfin le plus gros défaut de l’écran du Galaxy S26 Ultra",
-    "date": "2026-12-14T09:05:05.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
  }
 ]
