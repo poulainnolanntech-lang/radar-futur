@@ -3,7 +3,7 @@
 name: Installation
 on:
   push:
-    paths: ["*.zip", "*.png", "*.webp", "*.jpg"]
+    paths: ["*.zip", "*.png", "*.webp", "*.jpg", "*.mp4"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -49,6 +49,23 @@ jobs:
             ls -1 site/images-site/meteo
             git add -A
             git commit -m "Illustrations meteo"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi
+      - name: Videos meteo (arrivees deposees a la racine, ex. neige-entree_1234.mp4)
+        run: |
+          if ls *-entree*.mp4 >/dev/null 2>&1; then
+            command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+            D=site/images-site/meteo
+            for f in *-entree*.mp4; do
+              nom=$(printf '%s' "$f" | sed 's/-entree.*//' | tr -cd 'a-z-')
+              ffmpeg -v error -y -i "$f" -t 8 -an -vf "scale=720:1280:flags=lanczos" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -g 24 -movflags +faststart "$D/$nom-entree.mp4"
+              ffmpeg -v error -y -i "$D/$nom-entree.mp4" -frames:v 1 /tmp/vide.png && convert /tmp/vide.png -quality 80 "$D/$nom-vide.webp"
+              jq --arg n "$nom" '.[$n] = (.[$n] + {image: ($n + "-vide.webp"), personne: ($n + ".webp"), entree: ($n + "-entree.mp4")})' $D/carte.json > /tmp/carte.json && mv /tmp/carte.json $D/carte.json
+              git rm -q "$f" 2>/dev/null || rm -f "$f"
+              echo "Arrivee installee : $nom"
+            done
+            git add -A
+            git commit -m "Videos d'arrivee meteo"
             for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
           fi
       - name: Ajouter les voix des articles
