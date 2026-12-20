@@ -1,5 +1,83 @@
 [
  {
+  "id": "4f1235478f",
+  "titre": "Toyota et Stanford imaginent un volant connecté au rythme de la musique",
+  "titreOriginal": "Toyota imagine un système qui synchronise les changements de voie avec le rythme de la musique grâce à un volant connecté à l’assistance à la conduite",
+  "chapo": "Un brevet déposé par Toyota et l'université Stanford explore une assistance à la conduite qui synchronise les changements de voie avec le tempo des morceaux écoutés à bord.",
+  "resume": "Toyota et Stanford ont imaginé un système qui utilise le rythme de la musique pour synchroniser une assistance au changement de voie. Un logiciel embarqué analyse les morceaux pour modifier la résistance d'un volant connecté sur les temps forts.",
+  "corps": [
+   "Le document, publié par l'office américain des brevets sous le nom de « Coordinating Lane Changes Using Audio », détaille une technologie développée conjointement par Toyota Motor Corporation, le Toyota Research Institute et l'université Stanford. Ce système repose sur un logiciel embarqué qui analyse le son provenant des haut-parleurs de la voiture, qu'il s'agisse de radio, de streaming ou d'une connexion Bluetooth. L'algorithme repère le tempo et particulièrement le premier battement marqué de chaque mesure pour servir de repère à la direction.",
+   "Concrètement, lorsque ce temps fort musical arrive, l'assistant de maintien dans la voie diminue brièvement son intervention et le couple de correction du volant connecté se réduit. La voiture offre ainsi moins de résistance si le conducteur entame un changement de file. En dehors de ces instants précis, l'assistance maintient son niveau habituel, voire le renforce pour décourager une manœuvre décalée. Le dispositif ne conduit pas de manière autonome, mais suggère le bon timing par un signal visuel tout en laissant le contrôle au conducteur."
+  ],
+  "lexique": [
+   {
+    "terme": "Downbeat",
+    "definition": "Le premier temps fort marqué d'une mesure musicale, utilisé ici comme repère temporel par l'algorithme."
+   },
+   {
+    "terme": "Volant connecté",
+    "definition": "Un volant relié aux systèmes d'aide à la conduite capable d'ajuster sa résistance ou son couple de correction selon les situations."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image-cdn.hypb.st/https%3A%2F%2Ffr.hypebeast.com%2Ffiles%2F2026%2F12%2Ftoyota-patents-system-syncing-lane-changes-to-music-beats-tw.jpg?cbr=1&q=90&w=1200&h=630&fit=crop",
+   "credit": "Photo : Hypebeast",
+   "lien": "https://hypebeast.com/fr/2026/12/toyota-patents-system-syncing-lane-changes-to-music-beats",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Un logiciel embarqué analyse la musique diffusée dans l'habitacle pour identifier le tempo et le premier battement de chaque mesure. Lorsque ce temps fort se produit, il réduit temporairement la résistance de l'assistance au maintien dans la voie sur le volant connecté, facilitant ainsi l'action du conducteur pour changer de file au rythme de la musique.",
+   "applications": "Assistance à la conduite automobile, intégration de systèmes d'aide au changement de file, interactions ludiques et ergonomiques pour les conducteurs."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Toyota",
+  "lieu": {
+   "nom": "Toyota City, Japon",
+   "lat": 35.083,
+   "lon": 137.156
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-20T18:57:56.146Z",
+  "dateOriginale": "2026-12-20T17:45:54.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/insolite/toyota-imagine-un-systeme-qui-synchronise-les-changements-de-voie-avec-le-rythme-de-la-musique-grace-a-un-volant-connecte-a-lassistance-a-la-conduite-1482213.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Toyota imagine un système qui synchronise les changements de voie avec le rythme de la musique grâce à un volant connecté à l’assistance à la conduite",
+    "date": "2026-12-20T17:45:54.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.BuyW-XO-2oub89QiChKFjg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Autoplus",
+    "lien": "https://www.autoplus.fr/actualite/insolite/toyota-imagine-un-systeme-qui-synchronise-les-changements-de-voie-avec-le-rythme-de-la-musique-grace-a-un-volant-connecte-a-lassistance-a-la-conduite-1482213.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ORMS.d0b2cbe1bfeefdd6bad4bd85329ffb1e&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Auto Journal via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/toyota-veut-que-vous-changiez-de-voie-au-rythme-de-la-musique-que-vous-%C3%A9coutez-au-volant/ar-AA2jMcou",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "6f40bb605e",
   "titre": "Anthropic bride Claude pour freiner la course aux LLM",
   "titreOriginal": "Anthropic restreint l'usage de Claude pour la recherche et l'entraînement des LLM",
@@ -85647,72 +85725,6 @@
     "ia": false
    }
   ],
-  "photosOK": 2
- },
- {
-  "id": "6406a5d9f0",
-  "titre": "Discord Phoenix : la refonte en Rust divise la consommation mémoire par cinq",
-  "titreOriginal": "☕️ Discord Phoenix : la version native en Rust est en test chez les abonnés Nitro",
-  "chapo": "Discord teste sa nouvelle application native « Phoenix », réécrite en Rust, qui promet des performances radicalement améliorées par rapport à l'ancienne version basée sur Electron.",
-  "resume": "L'application Discord est en cours de réécriture complète en Rust sous le nom de code Phoenix, actuellement accessible aux abonnés Nitro. Cette version native réduit drastiquement la consommation de mémoire et accélère le démarrage du logiciel.",
-  "corps": [
-   "Discord déploie depuis le 10 décembre une nouvelle version de son client, baptisée Phoenix, pour Windows, macOS, Linux, Android et iOS. Contrairement à la version actuelle qui utilise le framework Electron (basé sur Chromium et Node.js), cette nouvelle itération est intégralement codée en Rust. Réservée pour l'instant aux abonnés Nitro, cette mise à jour est facultative et coexiste avec l'ancienne application. L'objectif principal est de résoudre les problèmes de lourdeur de l'application classique, qui consomme entre 600 Mo et 1 Go de mémoire, au point que Discord avait dû implémenter un redémarrage automatique si la consommation atteignait 4 Go sous Windows.",
-   "Selon les retours des utilisateurs testeurs, la différence est significative : le lancement est quasi instantané et la consommation de mémoire est divisée par cinq environ. Techniquement, Phoenix s'appuie sur GPUI pour le rendu de l'interface et sur AccessKit pour l'accessibilité système. GPUI est une bibliothèque encore jeune, n'ayant pas atteint sa version 1.0 stable, ce qui implique des risques de changements d'API. De nombreux bugs sont encore signalés sur les forums, et Discord n'a pas encore annoncé de date pour une disponibilité plus large ou une version stable, préférant attendre que le logiciel soit « prêt ».",
-   "Le passage à Rust, langage connu pour sa sécurité mémoire et ses performances élevées, marque un tournant dans l'architecture de Discord. Bien que le langage soit déjà utilisé pour certaines routines internes, c'est la première fois qu'il structure l'ensemble de l'application. Cette refonte vise à offrir une expérience plus fluide et plus légère, un enjeu majeur pour une plateforme de communication utilisée massivement par les gamers et les professionnels."
-  ],
-  "lexique": [
-   {
-    "terme": "Electron",
-    "definition": "Framework permettant de créer des applications de bureau en utilisant des technologies web (HTML, CSS, JavaScript), souvent au prix d'une consommation de ressources élevée."
-   },
-   {
-    "terme": "Rust",
-    "definition": "Langage de programmation système réputé pour sa sécurité mémoire, ses performances élevées et sa fiabilité, de plus en plus utilisé pour les applications critiques."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Pigeon_ex3_discord_bot.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "credit": "Sparkfire298 — Public domain, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Pigeon_ex3_discord_bot.png",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'application utilise le langage Rust pour le cœur du code, GPUI pour le rendu graphique et AccessKit pour l'interface utilisateur, remplaçant l'architecture Electron/Chromium/Node.js.",
-   "applications": "Messagerie instantanée, voix et vidéo, communautés en ligne."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Discord",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 54,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T11:14:52.984Z",
-  "dateOriginale": "2026-12-14T11:08:06.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/discord-phoenix-la-version-native-en-rust-est-en-test-chez-les-abonnes-nitro/",
-    "titre": "☕️ Discord Phoenix : la version native en Rust est en test chez les abonnés Nitro",
-    "date": "2026-12-14T11:08:06.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
   "photosOK": 2
  }
 ]
