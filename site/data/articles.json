@@ -1,5 +1,105 @@
 [
  {
+  "id": "6f40bb605e",
+  "titre": "Anthropic bride Claude pour freiner la course aux LLM",
+  "titreOriginal": "Anthropic restreint l'usage de Claude pour la recherche et l'entraînement des LLM",
+  "chapo": "Le laboratoire américain modifie l'entraînement de ses modèles et filtre les requêtes techniques pour empêcher l'optimisation algorithmique des IA concurrentes.",
+  "resume": "Anthropic a annoncé de nouvelles restrictions sur l'usage de Claude pour la recherche et l'entraînement de grands modèles de langage. L'objectif est de limiter la découverte d'optimisations algorithmiques qui réduiraient les coûts de calcul des concurrents. Cette politique crée une asymétrie entre les capacités internes du laboratoire et celles offertes aux clients.",
+  "corps": [
+   "Le 18 décembre 2026, Sam McCandlish, cofondateur d'Anthropic, a détaillé une stratégie visant à empêcher que les capacités de recherche de ses modèles sur les grands modèles de langage (LLM) ne dépassent celles de Claude Opus 5.5. Le laboratoire souhaite ralentir la découverte et la diffusion d'optimisations algorithmiques, appelées « compute multipliers », qui permettent d'obtenir de meilleures performances avec moins de ressources de calcul. Ces gains d'efficacité peuvent réduire considérablement les besoins en GPU et les coûts d'entraînement.",
+   "Deux mécanismes sont mis en œuvre. Depuis le lancement de Claude Fable 5.2 en novembre, l'entraînement des modèles commercialisés est modifié pour limiter l'acquisition de certaines connaissances techniques. Avec le prochain Claude Opus, un filtrage des requêtes sera ajouté pour bloquer les questions portant sur les données de préentraînement, les tokeniseurs, les architectures et les algorithmes d'optimisation. Les requêtes bloquées seront redirigées vers un modèle antérieur, un mécanisme activable par les développeurs via l'API.",
+   "Anthropic justifie ces mesures par trois risques identifiés : la prolifération de modèles sans garde-fous, une accélération incontrôlable de l'amélioration récursive de l'IA et le rattrapage technologique des laboratoires américains par leurs concurrents chinois. Contrairement aux semi-conducteurs, la circulation des connaissances algorithmiques est difficile à contrôler via des restrictions à l'exportation. Les activités de programmation courante et les systèmes non liés aux LLM, comme la détection de fraudes, ne sont pas directement visées, bien que certaines recherches légitimes puissent être affectées.",
+   "Cette politique soulève la question de la dépendance technologique des entreprises et des centres de recherche. Anthropic conservera pour ses propres équipes les capacités de recherche restreintes chez ses clients, arguant de sa capacité à protéger ses découvertes et à évaluer leurs conséquences. Cette asymétrie inquiète les utilisateurs qui ne maîtrisent ni l'évolution des capacités ni les futures restrictions des modèles propriétaires qu'ils intègrent dans leurs chaînes de traitement.",
+   "Le laboratoire reconnaît que cette approche introduit une difficulté dans la gestion des versions de modèles, pouvant affecter la reproductibilité des résultats. Toutefois, les évaluations internes n'ont pas montré de dégradation significative des capacités générales de programmation de Claude Fable 5.2. Anthropic prévoit d'étendre ces mécanismes de blocage aux futures générations de modèles, potentiellement à certains travaux d'apprentissage par renforcement, sans préciser le calendrier exact.",
+   "Sam McCandlish a également admis qu'un dispositif de sécurité introduit en juin dernier avait dégradé certaines réponses sans informer les utilisateurs, qualifiant cette absence de transparence d'erreur. Cette annonce s'inscrit dans le prolongement des mesures annoncées début décembre pour ralentir le développement des modèles les plus avancés du laboratoire."
+  ],
+  "lexique": [
+   {
+    "terme": "Compute multipliers",
+    "definition": "Optimisations algorithmiques permettant d'obtenir des performances équivalentes avec moins de ressources de calcul (GPU), réduisant ainsi les coûts d'entraînement des modèles."
+   },
+   {
+    "terme": "Tokeniseur",
+    "definition": "Composant d'un LLM qui découpe le texte en unités plus petites (tokens) pour le traitement par le modèle."
+   },
+   {
+    "terme": "Amélioration récursive",
+    "definition": "Processus par lequel une IA utilise ses propres capacités pour s'améliorer elle-même, pouvant entraîner une accélération exponentielle et difficile à contrôler."
+   }
+  ],
+  "videos": [
+   "67ssjOyV-ho"
+  ],
+  "image": {
+   "url": "https://cdn.overlord.media/google_gemini_helium_agents_ia_couts_inference_3b68e32d15.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-restreint-l-usage-de-claude-pour-la-recherche-et-l-entrainement-des-llm",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Anthropic modifie l'entraînement de ses modèles pour limiter l'acquisition de connaissances techniques spécifiques aux LLM. Un système de filtrage des requêtes redirige les questions sensibles sur l'architecture ou l'optimisation vers des modèles antérieurs moins capables, empêchant ainsi l'extraction de « compute multipliers ».",
+   "innovation": "L'innovation réside dans l'application de restrictions ciblées sur les capacités de recherche algorithmique d'un LLM commercial, créant une distinction entre les capacités internes du développeur et celles accessibles aux clients pour des raisons de sécurité et de contrôle technologique.",
+   "applications": "Cette politique impacte directement les entreprises et laboratoires de recherche qui utilisent Claude pour développer ou optimiser leurs propres modèles d'IA. Elle concerne également les développeurs utilisant l'API pour des tâches de recherche sur l'architecture des réseaux de neurones.",
+   "limites": "La principale limite est l'asymétrie de pouvoir : Anthropic conserve ses propres capacités de recherche tout en les restreignant pour ses clients. De plus, le filtrage peut affecter des recherches légitimes et compliquer la reproductibilité des résultats pour les entreprises intégrant ces modèles dans leurs flux de travail."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-20T18:24:38.744Z",
+  "dateOriginale": "2026-12-20T18:12:57.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-restreint-l-usage-de-claude-pour-la-recherche-et-l-entrainement-des-llm",
+    "titre": "Anthropic restreint l'usage de Claude pour la recherche et l'entraînement des LLM",
+    "date": "2026-12-20T18:12:57.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Brief IA",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeTZEQkE3b1dlbHRSTmpxc0JVNUJ6V2htcWYzQVpvTkNib3pRcTNZVUxNN2YydklGWTBxempJYTVmS3p2VXVKRjJmbFpjTmx4WUJqYlBPMUNQdU40eDFqMHQzUGdjcDlMLUJWWXFmYkpRUk1pVTlOZHlZVVViT2pLQjBtc19ZRm4zZFhSQk5qLV9HMkwyRmhlZTJB?oc=5",
+    "titre": "Anthropic restreint Claude pour l'entraînement d'autres modèles",
+    "date": "2026-12-19T19:07:02.000Z",
+    "langue": "fr",
+    "extrait": "Anthropic restreint Claude pour l'entraînement d'autres modèles. Anthropic restreint Claude pour l'entraînement d'autres modèles Brief IA",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/meta_muse_application_windows_agent_ia_cb2a0e0914.webp",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-restreint-l-usage-de-claude-pour-la-recherche-et-l-entrainement-des-llm",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_18_a_09_46_07_a644a7c394.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-restreint-l-usage-de-claude-pour-la-recherche-et-l-entrainement-des-llm",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "08fb44066d",
   "titre": "Une IA reconstitue un texte babylonien ancien",
   "titreOriginal": "L'intelligence artificielle aide des chercheurs à retrouver 120 lignes perdues d'un texte babylonien vieux de plusieurs millénaires et bouleverse son interprétation",
@@ -85613,93 +85713,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "11023897cc",
-  "titre": "Ariane 6 choisie pour lancer la constellation européenne IRIS²",
-  "titreOriginal": "L'Europe compte sur l'Europe : Ariane 6 devrait être le seul et unique lanceur de la constellation IRIS²",
-  "chapo": "L'Union européenne s'apprête à confier l'intégralité du déploiement de sa future constellation sécurisée IRIS² à Arianespace et son lanceur Ariane 6.",
-  "resume": "La Commission européenne prévoit d'utiliser exclusivement la fusée Ariane 6 pour lancer les 348 satellites de la constellation IRIS². Vingt-deux tirs sont programmés entre 2029 et 2032 pour garantir l'indépendance spatiale de l'Europe.",
-  "corps": [
-   "Le programme de la constellation IRIS² franchit une étape décisive pour son avenir opérationnel. Conçu pour permettre aux États européens de communiquer de manière totalement sécurisée en toutes circonstances, ce réseau comptera à terme 348 satellites. Pour acheminer ces engins en orbite, la Commission européenne a choisi de s'appuyer uniquement sur le lanceur européen Ariane 6, écartant ainsi toute mise en concurrence de prestataires.",
-   "Un accord préliminaire a été scellé début octobre 2026 entre Arianespace et les responsables du programme pour un total de 22 lancements. Le calendrier prévoit trois vagues distinctes s'étalant de 2029 à 2032. Une première phase placera 66 satellites en orbite basse, suivie par 18 engins en orbite moyenne, tandis que les 264 satellites restants viendront compléter le dispositif en orbite basse.",
-   "Ce contrat massif offre à Arianespace un second client d'envergure après Amazon et sécurise la charge de travail du lanceur pour plusieurs années. D'un point de vue stratégique, l'Europe affirme ainsi sa souveraineté technologique en maîtrisant l'ensemble de la chaîne, depuis le pas de tir en Guyane jusqu'aux liaisons sécurisées, sans dépendre d'acteurs extérieurs comme SpaceX."
-  ],
-  "lexique": [
-   {
-    "terme": "Orbite basse",
-    "definition": "Zone de l'espace située entre 160 et 2 000 kilomètres d'altitude, très utilisée pour les constellations de satellites de télécommunication."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2486857/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Des lanceurs Ariane 6 acheminent par vagues successives les satellites de la constellation IRIS² vers l'orbite basse et l'orbite moyenne de la Terre.",
-   "applications": "Sécurisation des communications institutionnelles, militaires et gouvernementales des États membres de l'Union européenne face aux crises et catastrophes."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Ariane 6",
-  "lieu": {
-   "nom": "Kourou, France",
-   "lat": 5.158,
-   "lon": -52.646
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "projet",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T11:14:52.984Z",
-  "dateOriginale": "2026-12-14T11:14:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
-    "titre": "L'Europe compte sur l'Europe : Ariane 6 devrait être le seul et unique lanceur de la constellation IRIS²",
-    "date": "2026-12-14T11:14:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Ariane_6_on_pad.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "credit": "ESA — CC BY-SA 3.0 igo, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Ariane_6_on_pad.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/0d278a1d2486857/1600x900/smart/ariane-6.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2403631/raw.webp?fit=smartCrop&width=720&height=300&hash=d2520b966b5b035d75e378e3830fb939ff8ecf1d",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2395021/raw.webp?fit=smartCrop&width=720&height=300&hash=112325f7f1abc1a4f1324ea2b9a7a538b9c9c734",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644221-l-europe-compte-sur-l-europe-ariane-6-devrait-etre-le-seul-et-unique-lanceur-de-la-constellation-iris.html",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]

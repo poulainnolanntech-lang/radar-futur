@@ -1,6 +1,26 @@
 {
- "maj": "2026-12-13T18:24:22.061Z",
+ "maj": "2026-12-20T18:27:45.896Z",
  "modeles": [
+  {
+   "cle": "gemini:gemini-helium",
+   "fournisseur": "gemini",
+   "id": "gemini-helium",
+   "note": 55,
+   "rpd": 20,
+   "tpm": 250000,
+   "estime": false,
+   "noteInternet": true
+  },
+  {
+   "cle": "gemini:gemini-4-helium",
+   "fournisseur": "gemini",
+   "id": "gemini-4-helium",
+   "note": 55,
+   "rpd": 20,
+   "tpm": 250000,
+   "estime": false,
+   "noteInternet": true
+  },
   {
    "cle": "gemini:gemini-4-hydrogen",
    "fournisseur": "gemini",
@@ -133,6 +153,16 @@
  "organisation": {
   "assistant": [
    {
+    "cle": "gemini:gemini-helium",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-4-helium",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
     "cle": "gemini:gemini-4-hydrogen",
     "garde": 0,
     "rpd": 20
@@ -210,6 +240,16 @@
   ],
   "premium": [
    {
+    "cle": "gemini:gemini-4-helium",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-4-hydrogen",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
     "cle": "gemini:gemini-3.8-flash",
     "garde": 0,
     "rpd": 20
@@ -275,7 +315,7 @@
     "rpd": 1000
    },
    {
-    "cle": "gemini:gemini-4-hydrogen",
+    "cle": "gemini:gemini-helium",
     "garde": 20,
     "rpd": 20
    },
@@ -330,6 +370,16 @@
     "cle": "groq:allam-2-7b",
     "garde": 0,
     "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-helium",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-4-helium",
+    "garde": 20,
+    "rpd": 20
    },
    {
     "cle": "gemini:gemini-4-hydrogen",
@@ -409,6 +459,16 @@
     "rpd": 1000
    },
    {
+    "cle": "gemini:gemini-helium",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-4-helium",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
     "cle": "gemini:gemini-4-hydrogen",
     "garde": 20,
     "rpd": 20
@@ -486,6 +546,16 @@
     "rpd": 1000
    },
    {
+    "cle": "gemini:gemini-helium",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-4-helium",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
     "cle": "gemini:gemini-4-hydrogen",
     "garde": 20,
     "rpd": 20
@@ -561,6 +631,16 @@
     "cle": "groq:allam-2-7b",
     "garde": 500,
     "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-helium",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-4-helium",
+    "garde": 20,
+    "rpd": 20
    },
    {
     "cle": "gemini:gemini-4-hydrogen",
