@@ -69244,5 +69244,70 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "8b619f9257",
+  "titre": "Une IA découvre des clés HDCP dans des firmwares d'écrans",
+  "titreOriginal": "Les clés sous le paillasson : il lâche son IA sur des centaines de firmwares d’écrans (Samsung, LG, ASUS…) et trouve de quoi intercepter Netflix via son câble HDMI",
+  "chapo": "En analysant des centaines de fichiers de mise à jour avec une intelligence artificielle, un chercheur a mis au jour des clés de chiffrement HDCP compromises, permettant d'intercepter des flux vidéo HDMI.",
+  "resume": "Un chercheur en sécurité a utilisé une intelligence artificielle pour analyser des centaines de firmwares de moniteurs informatiques. Cette analyse a révélé des certificats et des clés privées HDCP oubliés en clair, compromettant la sécurité du protocole de protection des flux vidéo.",
+  "corps": [
+   "C'est en voulant vérifier si des moniteurs d'ordinateur espionnaient l'affichage que le chercheur Xusheng Li, de l'entreprise Vector 35, a fait cette découverte. En soumettant des fichiers de mise à jour à ChatGPT, il a repéré un certificat HDCP et sa clé privée laissés en clair dans le code. Ce protocole de sécurité, géré par l'organisme Digital Content Protection, est normalement chargé de chiffrer les flux vidéo transitant par les câbles HDMI pour empêcher le piratage des plateformes de streaming.",
+   "Suite à cette première trouvaille, le chercheur a automatisé la recherche en demandant à son agent d'IA d'examiner 814 fichiers de mise à jour de moniteurs. Au total, l'intelligence artificielle a découvert 12 identités complètes associées à plusieurs centaines de modèles d'écrans de différentes marques. Cette fuite massive de clés privées pose un problème complexe aux fabricants, car la révocation des certificats compromis risque de bloquer l'affichage de contenus protégés sur des appareils pourtant légitimes."
+  ],
+  "lexique": [
+   {
+    "terme": "HDCP",
+    "definition": "Technologie de protection des contenus numériques haute définition qui chiffre les signaux vidéo et audio entre une source et un écran pour empêcher le piratage."
+   },
+   {
+    "terme": "Firmware",
+    "definition": "Logiciel embarqué dans un appareil matériel pour en piloter le fonctionnement de base."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Apple_TV%2C_1st_generation_-_mainboard_-_Silicon_Image_SiI1930CTU-3215.jpg/1280px-Apple_TV%2C_1st_generation_-_mainboard_-_Silicon_Image_SiI1930CTU-3215.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Raimond Spekking — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Apple_TV,_1st_generation_-_mainboard_-_Silicon_Image_SiI1930CTU-3215.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'intelligence artificielle analyse des fichiers de mise à jour (firmwares) d'écrans informatiques pour y repérer des certificats de sécurité et des clés privées laissés en clair par inadvertance. Ces éléments permettent ensuite d'usurper l'identité d'un écran certifié pour déchiffrer le flux vidéo d'un câble HDMI.",
+   "applications": "Audit de sécurité des firmwares, rétro-ingénierie et analyse des protocoles de protection des contenus numériques."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "HDCP",
+  "lieu": {
+   "nom": "États-Unis",
+   "lat": 37.09,
+   "lon": -95.713
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T12:15:54.063Z",
+  "dateOriginale": "2026-12-14T12:05:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2400863-les-cles-sous-le-paillasson-il-lache-son-ia-sur-des-centaines-de-firmwares-decrans-samsung-lg-asus-et-trouve-de-quoi-intercepter-netflix-via-son-cable-hdmi.html",
+    "titre": "Les clés sous le paillasson : il lâche son IA sur des centaines de firmwares d’écrans (Samsung, LG, ASUS…) et trouve de quoi intercepter Netflix via son câble HDMI",
+    "date": "2026-12-14T12:05:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
  }
 ]
