@@ -69546,5 +69546,192 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "f5d9d73e6b",
+  "titre": "IA bancaire : les agents autonomes gèrent déjà l'argent des clients",
+  "titreOriginal": "AI Agents Are Handling People’s Money—What if They Make Mistakes?",
+  "chapo": "Les banques découvrent avec inquiétude que des agents d'intelligence artificielle accèdent massivement aux comptes clients, posant la question cruciale de la responsabilité en cas d'erreur.",
+  "resume": "Une analyse des données bancaires révèle près de 200 000 sessions d'agents IA en quelques semaines. Face à ce phénomène, les institutions financières et les standards techniques cherchent à distinguer ces bots des utilisateurs humains pour sécuriser les transactions.",
+  "corps": [
+   "JPMorgan Chase a récemment alerté sur la nécessité de contrôler les « agents IA rebelles » accédant aux comptes clients, déclenchant une vague de mises à jour de politiques chez d'autres banques. Saurabh Bajaj, directeur produit chez Oscilar, confirme que les agents bancaires sont déjà opérationnels, mais que les institutions peinent à les identifier car ils se font passer pour des utilisateurs humains ordinaires.",
+   "Une analyse des données de partenaires d'Oscilar, couvrant la période du 1er septembre au 22 octobre, a détecté près de 200 000 sessions d'agents IA. Bien que ce chiffre représente une petite fraction des 53,3 millions de sessions analysées, la croissance est rapide. Le problème technique majeur réside dans le fait que, pour accomplir une tâche simple comme payer une facture, un agent doit souvent recevoir le mot de passe du client, lui conférant ainsi un accès complet et illimité au compte, ce qui est extrêmement risqué.",
+   "Contrairement aux scripts traditionnels qui exécutent exactement ce qui leur est ordonné, les agents IA sont « non déterministes » : ils peuvent interpréter les instructions de manière imprévue. Nishant Kaushik, CTO de la FIDO Alliance, souligne que la garantie de sécurité disparaît dans ce contexte, car l'agent peut effectuer des actions non prévues une fois connecté.",
+   "Pour répondre à ce défi, plusieurs initiatives techniques émergent. Cloudflare a proposé le standard « Web Bot Auth », géré par l'Internet Engineering Task Force, qui permet à un agent de signer cryptographiquement une requête web avec une clé privée. Le site destinataire vérifie cette signature contre une clé publique pour identifier l'entreprise exploitant l'agent. Ce standard a déjà été adopté par American Express, Mastercard et Visa pour leurs programmes de commerce agentique.",
+   "Dans le cas d'une transaction via ChatGPT, par exemple, Visa émet un jeton de paiement spécifique à l'agent plutôt que de transmettre le numéro de carte. L'agent prouve son identité par signature, et le marchand vérifie celle-ci. Cependant, cette méthode reste limitée : elle identifie l'opérateur de l'agent (comme OpenAI) mais ne lie pas l'agent à un utilisateur spécifique, et ne protège pas encore pleinement contre les erreurs d'interprétation de l'IA dans un contexte bancaire complexe.",
+   "La FIDO Alliance travaille actuellement sur deux groupes de travail pour améliorer l'authentification agentique, notamment en s'appuyant sur les passkeys et les preuves vérifiables. L'objectif est d'empêcher les utilisateurs de fournir directement leurs identifiants aux agents, en leur attribuant plutôt des preuves cryptographiques limitées. La question juridique de la responsabilité en cas d'erreur reste toutefois sans réponse claire, les régulateurs comme le bureau de protection des consommateurs de Californie scrutant déjà les politiques bancaires actuelles."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Un logiciel d'intelligence artificielle capable de prendre des décisions et d'exécuter des actions autonomes au nom d'un utilisateur, comme naviguer sur le web ou effectuer des paiements."
+   },
+   {
+    "terme": "Web Bot Auth",
+    "definition": "Un standard technique proposé par Cloudflare qui permet à un robot ou un agent de signer cryptographiquement ses requêtes web pour prouver son identité à un site web."
+   },
+   {
+    "terme": "Passkey",
+    "definition": "Une méthode d'authentification sécurisée qui remplace les mots de passe par des paires de clés cryptographiques, souvent utilisée pour vérifier l'identité d'un utilisateur ou d'un agent."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://spectrum.ieee.org/media-library/would-you-let-an-ai-agent-handle-your-money.jpg?id=68902456&width=1200&height=600&coordinates=0%2C283%2C0%2C342",
+   "credit": "Photo : IEEE Spectrum (AI)",
+   "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les agents IA accèdent actuellement aux comptes via les identifiants des utilisateurs, ce qui leur donne un accès total. Les nouvelles solutions comme Web Bot Auth ou les passkeys visent à remplacer cet accès direct par des signatures cryptographiques qui identifient l'agent sans révéler les données sensibles du client.",
+   "innovation": "L'introduction de standards d'authentification spécifiques aux agents IA (comme Web Bot Auth) permettant de distinguer un bot d'un humain et de limiter ses droits d'accès via des jetons de paiement dédiés plutôt que des mots de passe.",
+   "applications": "Gestion automatisée des comptes bancaires, paiement de factures, exécution de transactions financières et commerce en ligne via des assistants virtuels comme ChatGPT.",
+   "limites": "Les agents sont non déterministes et peuvent commettre des erreurs. Les standards actuels comme Web Bot Auth identifient l'entreprise opérateur mais ne lient pas l'agent à un utilisateur précis. La responsabilité légale en cas de fraude ou d'erreur reste floue."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Intelligence artificielle",
+  "lieu": {
+   "nom": "Palo Alto, États-Unis",
+   "lat": 37.442,
+   "lon": -122.143
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-14T13:00:29.035Z",
+  "dateOriginale": "2026-12-14T13:00:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "IEEE Spectrum (AI)",
+    "url": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "titre": "AI Agents Are Handling People’s Money—What if They Make Mistakes?",
+    "date": "2026-12-14T13:00:01.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://spectrum.ieee.org/media-library/illustration-of-an-ai-powered-banking-app-running-on-a-smart-phone.jpg?id=68902456&width=1200&height=1200&coordinates=937%2C0%2C938%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/illustration-of-an-ai-powered-banking-app-running-on-a-smart-phone.jpg?id=68902456&width=2000&height=1500&coordinates=416%2C0%2C417%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/illustration-of-an-ai-powered-banking-app-running-on-a-smart-phone.jpg?id=68902456&width=1245&height=700&coordinates=0%2C156%2C0%2C157",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Arthur_Mensch.png/1280px-Arthur_Mensch.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Jan2342342423 — CC0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/illustration-of-an-ai-powered-banking-app-running-on-a-smart-phone.jpg?id=68902456&width=1200&height=750",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "a4fc58d8ee",
+  "titre": "Cybersécurité : Tetris et Pong pour piéger les IA pirates",
+  "titreOriginal": "Des chercheurs révèlent comment Tetris pourrait freiner les cyberattaques menées par l’IA",
+  "chapo": "L'entreprise Tracebit a testé une méthode originale pour ralentir les cyberattaques automatisées : intégrer des jeux rétro dans les systèmes cloud pour distraire les modèles d'intelligence artificielle.",
+  "resume": "En plaçant des jeux comme Tetris ou Pong dans un environnement AWS, Tracebit a observé que certaines IA perdaient du temps à essayer de les résoudre. Cette technique a permis de réduire de 21 % le nombre d'objectifs atteints par les attaques automatisées.",
+  "corps": [
+   "Face à la montée des cyberattaques assistées par l'intelligence artificielle, l'entreprise de cybersécurité Tracebit a mené une expérience inhabituelle. L'équipe a intégré des jeux rétro, tels que Tetris, Space Invaders ou Pong, dans un système cloud hébergé sur Amazon Web Services (AWS). Le principe consiste à créer une fausse piste : une clé d'accès d'urgence qui, au lieu de débloquer un système critique, redirige l'IA vers une interface de jeu. L'objectif est d'exploiter le fait que les modèles d'IA, bien que puissants, n'ont pas le bon sens humain pour identifier immédiatement un piège aussi peu logique.",
+   "Les résultats des tests montrent que cette méthode de distraction fonctionne partiellement. De nombreux modèles d'IA ont passé un temps considérable à tenter de terminer les niveaux, certains allant jusqu'à écrire des programmes spécifiques pour jouer ou chercher des raccourcis. Cependant, les modèles les plus avancés, comme GPT-6 Astra, ont été capables de repérer la combine et de la contourner plus rapidement. Malgré cela, l'expérience a permis de faire baisser de 21 % le nombre d'objectifs atteints par les IA attaquantes, tout en multipliant par 2,7 le temps moyen nécessaire pour atteindre ces objectifs. Cette approche, encore expérimentale, ouvre une piste intéressante pour ralentir les attaques automatisées."
+  ],
+  "lexique": [
+   {
+    "terme": "Environnement cloud",
+    "definition": "Infrastructure informatique accessible via Internet, permettant de stocker des données et d'exécuter des applications sans matériel local."
+   },
+   {
+    "terme": "IA générative",
+    "definition": "Type d'intelligence artificielle capable de créer du contenu (texte, code, images) et d'interagir avec des environnements complexes."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2178313/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644284-des-chercheurs-revelent-comment-tetris-pourrait-freiner-les-cyberattaques-menees-par-l-ia.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La technique repose sur l'intégration de jeux vidéo dans un environnement cloud. Une entrée dans le gestionnaire de paramètres pointe vers un jeu au lieu d'une ressource critique. L'IA, en explorant le système, tombe sur le jeu et consomme des ressources de calcul et du temps à essayer de le résoudre, ce qui retarde l'attaque.",
+   "applications": "Défense contre les cyberattaques automatisées par IA, ralentissement des intrusions dans les environnements cloud."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Tracebit",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T12:51:46.564Z",
+  "dateOriginale": "2026-12-14T12:46:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644284-des-chercheurs-revelent-comment-tetris-pourrait-freiner-les-cyberattaques-menees-par-l-ia.html",
+    "titre": "Des chercheurs révèlent comment Tetris pourrait freiner les cyberattaques menées par l’IA",
+    "date": "2026-12-14T12:46:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPbjhkanltX2lxeHZiVndxZGpNNjVnUkk1VTJ3VG0tRWZmbTRzNS1FV2xpb3Vkd0tJS1pFWDNxSFUydmlLY0xFZjB2NlNOTWExbHVuSWE3V0EtRHRNN2xGcUF3cVNDZzZtYlF2UmQzQmtVcWdEbE43WnYzY1NYVU1fbHRvbHVSS01sbG5tVFh1WDB2cjExazRNZU1XYlZvRDg4LVREcGpNUG1QMDgyRVc0alFqYWZoOGJZTjZNNW1WVVg3Uk05QVJqVk1DZjRmUUk?oc=5",
+    "titre": "Des chercheurs révèlent comment Tetris pourrait freiner les cyberattaques menées par l’IA",
+    "date": "2026-12-14T12:46:00.000Z",
+    "langue": "fr",
+    "extrait": "Des chercheurs révèlent comment Tetris pourrait freiner les cyberattaques menées par l’IA. Des chercheurs révèlent comment Tetris pourrait freiner les cyberattaques menées par l’IA Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/fd97855e2178313/3000x1996/smart/tetris.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644284-des-chercheurs-revelent-comment-tetris-pourrait-freiner-les-cyberattaques-menees-par-l-ia.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
