@@ -1,5 +1,348 @@
 [
  {
+  "id": "f8f6b53121",
+  "titre": "Anthropic restreint l'usage de Claude pour l'entraînement d'IA",
+  "titreOriginal": "« Pas terrible pour rendre la pareille » : le patron de Mistral AI enfonce Anthropic, déjà menacé d’une hémorragie d’abonnés à Claude",
+  "chapo": "La nouvelle politique d'Anthropic, limitant l'utilisation de son futur modèle Claude Opus pour l'entraînement d'autres IA, suscite une vive controverse au sein de la communauté des développeurs.",
+  "resume": "Anthropic a annoncé que son prochain modèle, Claude Opus, refusera d'assister au pré-entraînement de grands modèles de langage pour des raisons de sécurité. Cette décision, jugée restrictive par une partie de la communauté tech, a provoqué des appels au boycott et des critiques de la part de concurrents.",
+  "corps": [
+   "L'entreprise américaine Anthropic a récemment communiqué une restriction majeure concernant son futur modèle d'intelligence artificielle, Claude Opus. Ce dernier sera programmé pour refuser toute assistance dans le processus de pré-entraînement d'autres modèles de langage, une étape cruciale où l'IA ingère des volumes massifs de données pour apprendre. Anthropic justifie cette mesure par des impératifs de sécurité, arguant qu'elle ne peut garantir un usage éthique de ses outils par des tiers, tout en conservant la possibilité d'utiliser ses propres modèles sans cette restriction pour ses besoins internes.",
+   "Cette annonce a déclenché une vague de mécontentement parmi les développeurs et les utilisateurs, certains dénonçant une politique à deux vitesses. Arthur Mensch, cofondateur de Mistral AI, a notamment critiqué cette décision, soulignant le paradoxe d'une entreprise qui a bénéficié des recherches ouvertes du secteur pour se développer, mais qui restreint désormais l'accès à ses propres capacités. En réaction, une partie de la communauté appelle au désabonnement, illustrant les tensions croissantes autour de l'ouverture et du contrôle des outils d'intelligence artificielle générative."
+  ],
+  "lexique": [
+   {
+    "terme": "Pré-entraînement",
+    "definition": "Phase initiale et intensive durant laquelle un modèle d'IA apprend à partir de vastes bases de données textuelles pour acquérir une compréhension générale du langage."
+   },
+   {
+    "terme": "LLM (Large Language Model)",
+    "definition": "Modèle d'intelligence artificielle entraîné sur d'énormes quantités de données pour comprendre et générer du texte de manière cohérente."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.tKWq97V0Vky3RMah7Me9-A&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Numerama via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/pas-terrible-pour-rendre-la-pareille-le-patron-de-mistral-ai-enfonce-anthropic-d%C3%A9j%C3%A0-menac%C3%A9-d-une-h%C3%A9morragie-d-abonn%C3%A9s-%C3%A0-claude/ar-AA2k3Im9",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le pré-entraînement est une phase fondamentale du développement d'une IA, consistant à alimenter un modèle avec d'immenses corpus de textes pour qu'il apprenne les structures, la grammaire et les connaissances du langage avant d'être affiné pour des tâches spécifiques.",
+   "applications": "Développement et entraînement de nouveaux modèles de langage (LLM) plus performants."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T17:18:22.385Z",
+  "dateOriginale": "2026-12-21T17:03:15.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2405701-pas-terrible-pour-rendre-la-pareille-le-patron-de-mistral-ai-enfonce-anthropic-deja-menace-dune-hemorragie-dabonnes-a-claude.html",
+    "titre": "« Pas terrible pour rendre la pareille » : le patron de Mistral AI enfonce Anthropic, déjà menacé d’une hémorragie d’abonnés à Claude",
+    "date": "2026-12-21T17:03:15.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "5516963b9d",
+  "titre": "Windows 11 sur PS4 : une prouesse technique de virtualisation",
+  "titreOriginal": "Votre vieille PS4 peut enfin faire tourner Windows 11 en natif, mais à une condition très risquée",
+  "chapo": "Le projet PS4-EDK2 permet désormais d'installer Windows nativement sur une PlayStation 4, transformant la console en un ordinateur x86 fonctionnel.",
+  "resume": "Grâce à un nouveau firmware UEFI, il est possible de contourner les restrictions logicielles de Sony pour exécuter Windows 11 directement sur le matériel de la PS4. Cette manipulation technique permet une communication directe avec le processeur et la puce graphique, bien que la stabilité reste limitée.",
+  "corps": [
+   "La PlayStation 4, équipée d'une architecture x86-64 similaire à celle des PC, peut désormais accueillir le système d'exploitation de Microsoft sans passer par une couche de virtualisation lourde. Le projet PS4-EDK2, développé par NarYuki, fournit un firmware UEFI personnalisé permettant de démarrer Windows directement sur la console. Contrairement aux méthodes précédentes qui utilisaient des machines virtuelles, cette approche autorise le système à interagir sans intermédiaire avec le processeur et le processeur graphique.",
+   "Pour fonctionner, cette installation nécessite une console modifiée (jailbreakée) et l'utilisation de microcodes spécifiques pour la puce graphique, non diffusés officiellement par AMD. Si des composants essentiels comme l'Ethernet, l'affichage HDMI et les périphériques USB sont opérationnels, d'autres comme le Wi-Fi et le Bluetooth demeurent instables. Cette expérimentation technique démontre la flexibilité de l'architecture matérielle de la console, bien que son usage reste réservé à un public averti en raison des risques de corruption logicielle."
+  ],
+  "lexique": [
+   {
+    "terme": "UEFI",
+    "definition": "Interface logicielle située entre le micrologiciel (firmware) et le système d'exploitation d'un ordinateur. Il remplace le BIOS traditionnel pour gérer le démarrage et l'initialisation du matériel."
+   },
+   {
+    "terme": "x86-64",
+    "definition": "Architecture de processeur développée par AMD, devenue le standard pour les ordinateurs personnels et les consoles de salon modernes, permettant l'exécution d'instructions 64 bits."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/PS4-Console-wDS4.png/1280px-PS4-Console-wDS4.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Evan-Amos — Public domain, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le projet utilise un firmware UEFI personnalisé (42EDK II) qui remplace le processus de démarrage standard de la PS4. Il crée un disque virtuel sur le stockage interne de la console, permettant à Windows de s'installer et de s'exécuter comme sur une machine PC classique, en accédant directement aux ressources matérielles.",
+   "applications": "Expérimentation technique, test de compatibilité logicielle sur architecture x86, détournement d'usage matériel."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "PlayStation 4",
+  "lieu": {
+   "nom": "Tokyo, Japon",
+   "lat": 35.676,
+   "lon": 139.65
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T17:18:22.385Z",
+  "dateOriginale": "2026-12-21T17:05:27.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/sony/3373033_votre-vieille-ps4-peut-enfin-faire-tourner-windows-11-en-natif-mais-a-une-condition-tres-risquee",
+    "titre": "Votre vieille PS4 peut enfin faire tourner Windows 11 en natif, mais à une condition très risquée",
+    "date": "2026-12-21T17:05:27.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://delivro.ca/files/2017-03/content-medium-6.jpg",
+    "credit": "Photo : delivro.ca",
+    "lien": "https://www.delivro.ca/courrier-express",
+    "ia": false
+   },
+   {
+    "url": "https://delivro.ca/files/2017-03/content-medium-4.jpg",
+    "credit": "Photo : delivro.ca",
+    "lien": "https://delivro.ca/",
+    "ia": false
+   },
+   {
+    "url": "https://www.delivro.com/files/2017-03/content-medium-1.jpg",
+    "credit": "Photo : delivro.com",
+    "lien": "https://www.delivro.com/emploi-livreur",
+    "ia": false
+   },
+   {
+    "url": "https://m1.quebecormedia.com/emp/emp/65384082_163715e98b82e6-3c6b-48eb-97ca-97cb903b7435_ORIGINAL.jpg?impolicy=crop-resize&x=0&y=0&w=2000&h=1363&width=1400",
+    "credit": "Photo : journaldequebec.com",
+    "lien": "https://www.journaldequebec.com/2021/11/15/acquisition-de-delivro-groupe-bernieres-soffre-des-talents-et-un-nouveau-marche",
+    "ia": false
+   },
+   {
+    "url": "https://www.delivro.com/files/2017-03/content-medium-2.jpg",
+    "credit": "Photo : delivro.com",
+    "lien": "https://www.delivro.com/transporteur-local",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "20c8fe844b",
+  "titre": "Pi Roam : un système d'exploitation pour agents IA open source",
+  "titreOriginal": "Earendil releases Pi Roam, an open-source agentic operating system",
+  "chapo": "La startup Earendil lance Pi Roam, une plateforme innovante permettant de concevoir et de piloter collectivement des agents IA.",
+  "resume": "Earendil, la jeune pousse autrichienne à l'origine de l'outil open source Pi, vient de lever 25 millions de dollars. Elle dévoile simultanément Pi Roam, un système d'exploitation agentique conçu pour faire collaborer des agents d'intelligence artificielle en réseau de manière sécurisée.",
+  "corps": [
+   "La startup Earendil, basée à Vienne en Autriche, poursuit le développement de son écosystème logiciel autour de Pi, un harnais open source très prisé pour interagir avec les grands modèles de langage (LLM). L'entreprise annonce une levée de fonds de 25 millions de dollars menée par plusieurs grands fonds d'investissement américains et européens, dont USV et Accel. Cette injection de capital doit permettre à l'équipe d'étoffer ses effectifs et de structurer un modèle économique pérenne autour de ses technologies libres.",
+   "Après le succès de Pi et de sa déclinaison Pi Durable dédiée aux tâches de longue durée, Earendil introduit Pi Roam. Décrite comme un « système d'exploitation agentique », cette nouvelle plateforme permet à plusieurs utilisateurs de collaborer, de partager et d'exécuter des agents IA de manière synchrone et à distance. Le logiciel se distingue par sa capacité à s'adapter dynamiquement aux besoins des équipes, allant jusqu'à générer des applications sur mesure à la volée.",
+   "Selon les cofondateurs de l'entreprise, cet outil offre une flexibilité inédite en entreprise. Les collaborateurs peuvent ainsi lancer des mini-logiciels éphémères — comme un éditeur de graphismes ou un mini-jeu — créés à la demande par les agents IA pour répondre à un besoin immédiat avant d'être refermés. Cette approche modulaire séduit de nombreux acteurs du secteur technologique cherchant à s'affranchir des contraintes des écosystèmes propriétaires.",
+   "Pour les investisseurs, l'intérêt réside dans la volonté des grandes entreprises de conserver une totale liberté de choix face aux fournisseurs de modèles d'IA. Bien que le code de base demeure gratuit et accessible, Earendil propose un service d'infrastructure payant baptisé Radius pour générer des revenus. Une stratégie commerciale qui rappelle celle d'autres géants du logiciel libre et qui pourrait redéfinir la manière dont les organisations déploient l'automatisation intelligente."
+  ],
+  "lexique": [
+   {
+    "terme": "Harnais (AI harness)",
+    "definition": "Logiciel intermédiaire qui fournit du contexte et des outils pour connecter un utilisateur ou une application à un grand modèle de langage (LLM)."
+   },
+   {
+    "terme": "Agent IA",
+    "definition": "Programme informatique autonome capable d'utiliser des outils et d'accomplir des tâches complexes en prenant des initiatives."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Pi Roam s'exécute comme un système d'exploitation où les utilisateurs gèrent des rôles et des permissions partagés. La plateforme coordonne des agents IA capables de générer dynamiquement des outils logiciels et d'interagir en direct avec les équipes.",
+   "innovation": "La possibilité de faire collaborer à distance plusieurs utilisateurs et agents IA sur des applications éphémères générées automatiquement selon les besoins instantanés.",
+   "applications": "Coordination d'agents conversationnels en interne, développement collaboratif de code, création à la volée de mini-logiciels et gestion de projets complexes en entreprise.",
+   "limites": "non précisé"
+  },
+  "format": "complet",
+  "lieu": {
+   "nom": "Vienne, Autriche",
+   "lat": 48.208,
+   "lon": 16.374
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 68,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-21T17:18:22.385Z",
+  "dateOriginale": "2026-12-21T17:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+    "titre": "Earendil releases Pi Roam, an open-source agentic operating system",
+    "date": "2026-12-21T17:00:00.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "TechCrunch",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZVUyV0FCNVpZVURGMjdvYVg5MzZucGowMXYweENZT3RzMWxjLXdRWk1EQ1A1dHR4NGZ5ZzNGYXRFWWFsS0lZYnJaWDhqQ0FKeTBmbS1jaXJGLU8tVE16VTNEVFFKTkVsV1VFYUN5OFJ1Y3VfdmI5X296WFRtT1NvLWZRSnNhZGozazdvVkRsNlcxVXFrTVVWX2ZCbHI3cTEyY3c?oc=5",
+    "titre": "Earendil releases Pi Roam, an open-source agentic operating system",
+    "date": "2026-12-21T17:00:00.000Z",
+    "langue": "en",
+    "extrait": "Earendil releases Pi Roam, an open-source agentic operating system. Earendil releases Pi Roam, an open-source agentic operating system TechCrunch",
+    "verification": true
+   },
+   {
+    "nom": "Crypto Briefing",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORzV4aHh1RTdybGVqUERGUzRRLThDYzBmOERzMkZReVppaGJVOTB1TTRZbFdWNGNmMXo0Yk9waDhRLWE1YnJ1dG5yNElGdF92UXR4R2VDbHVPTVl1NGg2RGNMWTRkSmZPNklER2xrVkQ4b1h2NGEtZjJlNDZCenlsNWQ2Ri1PeG9ya05TV25EaDZjRFQwYjV4Qw?oc=5",
+    "titre": "Earendil releases Pi Roam, an open-source agentic operating system",
+    "date": "2026-12-21T17:07:40.000Z",
+    "langue": "en",
+    "extrait": "Earendil releases Pi Roam, an open-source agentic operating system. Earendil releases Pi Roam, an open-source agentic operating system Crypto Briefing",
+    "verification": true
+   },
+   {
+    "nom": "Howl.link",
+    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBYQzVtbU10NXNmWDgtLVJjdVhPOERPSDU0Y0dWTUp2NlY1ZGVmX1ZZa0Q0azBfWFVnenVF?oc=5",
+    "titre": "Earendil releases Pi Roam, an open-source agentic operating system | TechCrunch",
+    "date": "2026-12-21T17:00:00.000Z",
+    "langue": "en",
+    "extrait": "Earendil releases Pi Roam, an open-source agentic operating system | TechCrunch. Earendil releases Pi Roam, an open-source agentic operating system | TechCrunch Howl.link",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "4e92b426d1",
+  "titre": "Proton Translate : un traducteur IA qui mise tout sur la confidentialité",
+  "titreOriginal": "Google Traduction a du souci à se faire : Proton lance son propre traducteur ultra-confidentiel",
+  "chapo": "L'entreprise suisse Proton dévoile un outil de traduction multilingue promettant une sécurité maximale grâce au chiffrement local des données.",
+  "resume": "Proton lance une alternative confidentielle à Google Traduction capable de traiter textes et documents. L'outil s'appuie sur l'IA Lumo et garantit l'absence de collecte de données personnelles.",
+  "corps": [
+   "Proton Translate se distingue par son approche axée sur la vie privée. Contrairement aux services classiques, cet outil chiffre les données directement dans le navigateur de l'utilisateur avant tout transfert. L'assistant IA Lumo effectue la traduction, puis renvoie les résultats chiffrés qui sont déchiffrés localement sur l'appareil. Aucune requête n'est conservée sur les serveurs de l'entreprise, et aucune donnée n'est utilisée pour entraîner des modèles d'intelligence artificielle.",
+   "L'outil prend en charge 75 langues et permet de traduire des textes, des images ainsi que des documents tout en préservant leur mise en page. Il propose des fonctionnalités avancées comme l'ajustement du ton, du genre ou du style, ainsi qu'un mode « Careful » pour la dictée. Développé initialement lors d'un hackathon, Proton Translate est désormais accessible gratuitement et propose également une API pour les développeurs souhaitant intégrer cette technologie sécurisée à leurs propres solutions."
+  ],
+  "lexique": [
+   {
+    "terme": "Chiffrement",
+    "definition": "Procédé cryptographique visant à rendre des données illisibles sans une clé spécifique, garantissant leur confidentialité."
+   },
+   {
+    "terme": "API",
+    "definition": "Interface de programmation permettant à deux logiciels de communiquer et d'échanger des données de manière automatisée."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.modress.com/cdn/shop/files/ori-bottes-femme-noires-en-su-dine-revers-et-talon-carr-l-gant-17917_bf9d9271-d959-4670-8643-f9a842372830.jpg?v=1753260503&width=2048",
+   "credit": "Photo : modress.com",
+   "lien": "https://www.modress.com/products/bottes-femme-noires-en-su-dine-revers-et-talon-carr-l-gant",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le navigateur de l'utilisateur chiffre les données avant envoi. L'IA Lumo traite la traduction côté serveur, puis renvoie les données chiffrées qui sont déchiffrées directement sur l'appareil de l'utilisateur.",
+   "applications": "Traduction de textes, d'images et de documents dans 75 langues avec des options de style et de ton."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Proton (entreprise)",
+  "lieu": {
+   "nom": "Genève, Suisse",
+   "lat": 46.204,
+   "lon": 6.143
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-21T17:18:22.385Z",
+  "dateOriginale": "2026-12-21T17:11:32.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/google-traduction-a-du-souci-a-se-faire-proton-lance-son-propre-traducteur-ultra-confidentiel.html",
+    "titre": "Google Traduction a du souci à se faire : Proton lance son propre traducteur ultra-confidentiel",
+    "date": "2026-12-21T17:11:32.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQLV9yeG15Sm1peE1VQmhHVlVQRzB2ai04QllxcVhzbWtKaEdKSktFWWVjb0poYnN5c0dfRDQ1VWlMemhxYTlMMDFNb1RzYzNWTUt5dkZKeTdzOVhrMlpabktwOWx1OGR3akxBZUxuaGhNbm5fVnVkajFqQ1dBd0l2MzV6TDZrajAyWjlTVGswQzFGRHc5STdVTmxPN0l1NTVObk5RdFVEWTA3c19QZ0FvTEpDa0R3dERZRTFLYVcxcnJscFJMaUVWZTdFZw?oc=5",
+    "titre": "Google Traduction a du souci à se faire : Proton lance son propre traducteur ultra-confidentiel",
+    "date": "2026-12-21T17:11:32.000Z",
+    "langue": "fr",
+    "extrait": "Google Traduction a du souci à se faire : Proton lance son propre traducteur ultra-confidentiel. Google Traduction a du souci à se faire : Proton lance son propre traducteur ultra-confidentiel 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://latelierdelabotte.com/11636-large_default/bottes-femme-cuir-graine-noir.jpg",
+    "credit": "Photo : latelierdelabotte.com",
+    "lien": "https://latelierdelabotte.com/bottes-cavalieres-a-talon/2397-82253-bottes-femme-cuir-graine-noir.html",
+    "ia": false
+   },
+   {
+    "url": "https://gemo-gemo-fr-storage.omn.proximis.com/Imagestorage/imagesSynchro/1534/1848/427edb78b145a36defda5c8f51ed783353ba7885_798491_1.jpeg",
+    "credit": "Photo : gemo.fr",
+    "lien": "https://www.gemo.fr/produit/bottes-femme-cavalieres-a-talon-avec-dessus-en-cuir-uni-taneo/GEMO_798491",
+    "ia": false
+   },
+   {
+    "url": "https://latelierdelabotte.com/9729-large_default/bottes-cowboy-femme-daim-beige.jpg",
+    "credit": "Photo : latelierdelabotte.com",
+    "lien": "https://latelierdelabotte.com/bottes-santiags-bottes-country/2152-80280-bottes-cowboy-femme-daim-beige.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "95347e90ef",
   "titre": "Un indice de réparabilité pour les voitures électriques d'occasion",
   "titreOriginal": "Voiture électrique d’occasion : un nouvel indice de réparabilité vient d’être lancé pour faciliter votre choix",
@@ -85249,374 +85592,6 @@
     "url": "https://pic.clubic.com/f824edf72487244/1600x900/smart/nasa.jpg",
     "credit": "Photo : Clubic",
     "lien": "https://www.clubic.com/actualite-644410-des-hackers-dopes-a-l-ia-compromettent-la-nasa-et-80-agences-americaines.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "f3d6638977",
-  "titre": "GPT-6.3 Astra : Epic Games pense qu'une IA peut recréer GTA 6 en quelques mois",
-  "titreOriginal": "GPT-6.3 Astra capable de faire un GTA 6 ? Epic Games y croit, les joueurs beaucoup moins",
-  "chapo": "Le COO d'Epic Games estime que le nouveau modèle d'OpenAI rend obsolète la création manuelle de jeux vidéo, une vision jugée déconnectée de la réalité par la communauté.",
-  "resume": "Daniel Vogel, directeur des opérations d'Epic Games, affirme que l'IA générative, notamment via GPT-6.3 Astra, permettra de produire un jeu comparable à GTA 6 en quelques mois. Cette déclaration suscite une vive controverse, les développeurs soulignant que l'assemblage technique ne remplace pas la cohérence artistique et le design de jeu.",
-  "corps": [
-   "Le 11 décembre 2026, OpenAI a dévoilé GPT-6.3 Astra, un modèle présenté comme capable de gérer des projets de bout en bout, y compris la génération de mondes 3D à partir de simples croquis ou de descriptions textuelles. Daniel Vogel, COO d'Epic Games, a qualifié cette sortie de « tournant » pour l'industrie, estimant que la sculpture et le texturing manuels allaient disparaître au profit d'une création pilotée par l'intelligence artificielle. Selon lui, les aspects mécaniques du développement, tels que la taille du monde ou les systèmes d'interaction, deviendront « simples et rapides » à cloner grâce à la courbe exponentielle des performances de l'IA.",
-   "Interrogé sur la possibilité de recréer GTA 6, élu jeu de l'année aux Game Awards, Vogel a estimé qu'un délai de deux ans était trop long. Il a avancé l'hypothèse d'un développement de quelques mois, où les équipes humaines ne seraient mobilisées que pour « valider le fun » du jeu. Cette vision a été vivement critiquée par les développeurs et les joueurs, qui rappellent que GTA 6 a nécessité huit ans de travail et environ 5 000 personnes chez Rockstar, sans recours à l'IA générative. La controverse intervient alors qu'Epic Games a licencié plus de 1 000 employés en mars 2026, un contexte qui rend le discours du dirigeant particulièrement sensible."
-  ],
-  "lexique": [
-   {
-    "terme": "Texturing",
-    "definition": "Processus consistant à appliquer des images ou des matériaux sur les surfaces d'un objet 3D pour lui donner une apparence réaliste (couleur, rugosité, etc.)."
-   },
-   {
-    "terme": "Agents IA",
-    "definition": "Programmes autonomes capables d'exécuter des tâches complexes et séquentielles, souvent en collaboration, pour atteindre un objectif spécifique."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://images.hindustantimes.com/tech/img/2025/03/21/1600x900/Epic_Games_Store_1742533415428_1742533415587.jpg",
-   "credit": "Photo : playersforlife.com",
-   "lien": "https://playersforlife.com/es/2026/02/27/epic-games-store-libera-cajas-de-juegos-fragmentos-perdidos-y-mi-trabajo-nocturno-gratis/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "GPT-6.3 Astra utilise des agents IA et une puissance de calcul massive pour générer des assets 3D (géométrie, textures) et des systèmes de jeu à partir d'instructions naturelles, remplaçant ainsi les outils traditionnels de modélisation.",
-   "applications": "Création de jeux vidéo, génération de mondes virtuels, automatisation de la production d'assets 3D."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Epic Games",
-  "lieu": {
-   "nom": "Cary, États-Unis",
-   "lat": 35.787,
-   "lon": -78.789
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-15T08:18:50.976Z",
-  "dateOriginale": "2026-12-15T08:09:03.000Z",
-  "majLe": "2026-12-15T09:43:15.017Z",
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/produits-android/console/3365039_gpt-6-3-astra-capable-de-faire-un-gta-6-epic-games-y-croit-les-joueurs-beaucoup-moins",
-    "titre": "GPT-6.3 Astra capable de faire un GTA 6 ? Epic Games y croit, les joueurs beaucoup moins",
-    "date": "2026-12-15T08:09:03.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/pop-culture/2401789-refaire-gta-6-en-quelques-mois-pour-le-n2-depic-games-aucune-de-ses-fonctionnalites-nest-hors-de-portee-de-lia.html",
-    "titre": "Refaire GTA 6 en quelques mois : pour le n°2 d’Epic Games, « aucune de ses fonctionnalités n’est hors de portée de l’IA »",
-    "date": "2026-12-15T09:23:13.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.videogameschronicle.com/files/2021/01/Epic-Games-Store-c.jpg",
-    "credit": "Photo : videogameschronicle.com",
-    "lien": "https://www.videogameschronicle.com/news/epic-games-store-reports-a-surge-in-users-to-160m/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn2.unrealengine.com/epic-games-store-bg-1665x933-4e29c08e33b5.jpg",
-    "credit": "Photo : epicgames.com",
-    "lien": "https://www.epicgames.com/help/fr/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn2.unrealengine.com/epic-games-store-launches-self-publishing-tools-for-game-developers-and-publishers-1920x1080-0a74d3b52f80.jpg",
-    "credit": "Photo : gamerinsideth.com",
-    "lien": "https://www.gamerinsideth.com/content/1370/epic-games-store-%E0%B8%9A%E0%B8%99%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%96%E0%B8%B7%E0%B8%AD-%E0%B8%A2%E0%B8%AD%E0%B8%94%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8-40-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99-%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%80%E0%B8%9B%E0%B9%89%E0%B8%B2-70-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B8%9B%E0%B8%B5%E0%B8%99%E0%B8%B5%E0%B9%89-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94-web-shops",
-    "ia": false
-   },
-   {
-    "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/epic-games-store-july-24-giveaway-kv.jpg",
-    "credit": "Photo : notebookcheck.net",
-    "lien": "https://www.notebookcheck.net/Epic-Games-Store-releases-new-PC-free-game-of-the-week-in-latest-limited-time-deal.1066752.0.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "35460fb3b5",
-  "titre": "Ordinateur quantique : C12 franchit une étape sur les nanotubes",
-  "titreOriginal": "C12 progresse vers un ordinateur quantique à nanotubes de carbone",
-  "chapo": "La société parisienne C12 a dévoilé de nouveaux résultats expérimentaux pour fiabiliser ses processeurs quantiques basés sur des nanotubes de carbone.",
-  "resume": "La startup C12 a présenté des avancées concernant le niveau de bruit et la cohérence de ses composants quantiques. Ces travaux visent à préparer l'arrivée d'ordinateurs quantiques tolérants aux fautes.",
-  "corps": [
-   "La course à l'ordinateur quantique ne se limite pas à l'augmentation du nombre de qubits, mais nécessite aussi de réduire les erreurs de calcul. Le 14 décembre 2026, l'entreprise C12 a exposé trois résultats expérimentaux pour ses processeurs qui associent des qubits de spin dans des nanotubes de carbone et des résonateurs supraconducteurs.",
-   "Parmi ces avancées, la société affirme avoir atteint un niveau de bruit proche du seuil requis pour la correction d'erreurs quantiques, s'appuyant sur des simulations et des mesures menées à l'University College London. Elle a également mis au point un qubit de charge accordable dont la cohérence serait supérieure à celle de modèles en silicium comparables."
-  ],
-  "lexique": [
-   {
-    "terme": "Qubit",
-    "definition": "Unité de base d'information dans un ordinateur quantique, équivalent du bit classique mais capable d'exister dans plusieurs états simultanément."
-   },
-   {
-    "terme": "Nanotube de carbone",
-    "definition": "Structure cylindrique à l'échelle nanométrique constituée d'atomes de carbone aux propriétés électroniques remarquables."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/c12_ordinateur_quantique_nanotubes_carbone_laboratoire_jpg_b4308e4174.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/c12-progresse-vers-un-ordinateur-quantique-a-nanotubes-de-carbone",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La technologie utilise des qubits de spin logés dans des nanotubes de carbone reliés par des résonateurs supraconducteurs, permettant de faire communiquer des qubits éloignés tout en cherchant à limiter les perturbations.",
-   "applications": "Développement de processeurs quantiques plus stables et tolérants aux fautes pour le calcul haute performance."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Ordinateur quantique",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "emergentes",
-  "verifieWeb": false,
-  "score": 55,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T08:09:00.775Z",
-  "dateOriginale": "2026-12-15T07:45:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/c12-progresse-vers-un-ordinateur-quantique-a-nanotubes-de-carbone",
-    "titre": "C12 progresse vers un ordinateur quantique à nanotubes de carbone",
-    "date": "2026-12-15T07:45:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/capgemini_technovision_2027_ia_agentique_autonomie_efce25dd72.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/c12-progresse-vers-un-ordinateur-quantique-a-nanotubes-de-carbone",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "860675b4f4",
-  "titre": "Windows abandonnera le support des anciens BIOS en 2027",
-  "titreOriginal": "☕️ La prochaine version de Windows ne prendra plus en charge les anciens BIOS",
-  "chapo": "Microsoft a annoncé que les futures versions de test de son système d'exploitation nécessiteront obligatoirement un firmware UEFI à partir de janvier 2027.",
-  "resume": "Microsoft va abandonner la prise en charge des anciens BIOS pour les futures versions de son système d'exploitation dès 2027. Cette évolution technique préparera notamment l'intégration de fonctionnalités de sécurité avancées comme la cryptographie postquantique.",
-  "corps": [
-   "Dans un récent billet destiné aux testeurs de son programme Windows Insider, Microsoft a précisé qu'à partir du début de l'année 2027, les nouvelles préversions du système d'exploitation ne démarreront plus sur les machines utilisant un BIOS hérité. Les appareils concernés ne recevront plus non plus de configurations inédites. Ce changement s'appliquera spécifiquement aux futures versions de la plateforme, tandis que les éditions actuellement publiées ne seront pas touchées.",
-   "Si l'UEFI constitue déjà un prérequis officiel depuis plusieurs années, cette décision technique pourrait bloquer définitivement les ordinateurs plus anciens sur lesquels les utilisateurs contournent habituellement les restrictions matérielles à l'aide d'outils spécifiques. Cette transition est liée à l'arrivée prévue de nouveautés majeures dans les prochaines moutures du système, parmi lesquelles figurent un démarrage sécurisé renforcé par de la cryptographie postquantique et de nouvelles normes matérielles."
-  ],
-  "lexique": [
-   {
-    "terme": "UEFI",
-    "definition": "Interface micrologicielle standardisée qui remplace le BIOS traditionnel pour assurer la liaison entre le matériel d'un ordinateur et son système d'exploitation."
-   },
-   {
-    "terme": "Cryptographie postquantique",
-    "definition": "Ensemble d'algorithmes cryptographiques conçus pour sécuriser les données face aux capacités de calcul des futurs ordinateurs quantiques."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.techjockey.com/web/assets/images/techjockey/products/24172_MicrosoftWindows11pro.jpg",
-   "credit": "Photo : techjockey.com",
-   "lien": "https://www.techjockey.com/detail/microsoft-windows-11-pro",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le firmware UEFI remplace l'ancien BIOS pour initialiser le matériel informatique et lancer le système d'exploitation lors du démarrage de l'ordinateur.",
-   "applications": "Sécurisation du démarrage des ordinateurs et compatibilité avec les technologies matérielles et cryptographiques modernes."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Microsoft Windows",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 55,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T08:09:00.775Z",
-  "dateOriginale": "2026-12-15T08:02:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/la-prochaine-version-de-windows-ne-prendra-plus-en-charge-les-anciens-bios/",
-    "titre": "☕️ La prochaine version de Windows ne prendra plus en charge les anciens BIOS",
-    "date": "2026-12-15T08:02:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://products.eneba.games/drms/Microsoft Windows-1743398109.png",
-    "credit": "Photo : eneba.com",
-    "lien": "https://www.eneba.com/us/microsoft-windows-microsoft-windows-11-oem-home-key-global",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/7kZUkvTX3qs2LE52ZBteaN-2560-80.jpg",
-    "credit": "Photo : memesita.com",
-    "lien": "https://www.memesita.com/windows-11-ai-user-backlash-the-future-of-agentic-computing/",
-    "ia": false
-   },
-   {
-    "url": "https://i.pinimg.com/originals/a7/5a/a2/a75aa23e735b67b17cb6c808fe32282d.png",
-    "credit": "Photo : pinterest.com",
-    "lien": "https://www.pinterest.com/pin/microsoft-windows-11-professional-in-2024--693343305161367856/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "eca4013721",
-  "titre": "Red Hat et IBM corrigent 1 000 failles logicielles inconnues grâce à l'IA",
-  "titreOriginal": "Cybersécurité : Red Hat corrige plus de 1 000 failles inconnues pour contrer les menaces liées à l’IA",
-  "chapo": "Face à l'essor des menaces automatisées par l'intelligence artificielle, Red Hat et IBM ont utilisé leur solution Lightwell pour identifier et réparer plus de 1 000 vulnérabilités non référencées dans les composants Java d'entreprise.",
-  "resume": "Red Hat annonce avoir corrigé plus de 1 000 failles de sécurité jusqu'alors inconnues grâce à Lightwell, une solution développée avec IBM. Cette initiative vise à sécuriser les infrastructures critiques sans imposer de mises à niveau lourdes, en utilisant le rétroportage des correctifs.",
-  "corps": [
-   "Le 15 décembre, Red Hat a révélé avoir identifié et corrigé plus de 1 000 vulnérabilités non divulguées grâce à Lightwell, une plateforme de cybersécurité co-développée avec IBM. Ces failles, présentes dans des composants Java utilisés par des infrastructures critiques comme les banques, les réseaux de télécommunications et les établissements de santé, n'avaient pas d'identifiant CVE et échappaient donc aux outils d'analyse traditionnels.",
-   "L'enjeu est de taille dans un contexte où l'IA agentique pourrait accélérer la découverte et l'exploitation de ces failles par les attaquants. Des vulnérabilités jusqu'ici considérées comme mineures ou inconnues risquent de devenir des vecteurs d'attaque majeurs. Red Hat souligne que la simple détection ne suffit plus : il faut pouvoir déployer rapidement des correctifs exploitables pour les entreprises.",
-   "Pour répondre à ce besoin, Red Hat applique la technique du rétroportage (backporting), déjà courante dans l'écosystème Linux. Plutôt que d'obliger les entreprises à mettre à jour l'ensemble de leurs logiciels, ce qui peut être coûteux et risqué, la solution consiste à adapter le correctif de la version récente à la version ancienne utilisée en production. L'IA aide à repérer les vulnérabilités, tandis que les ingénieurs humains élaborent et testent les correctifs pour garantir leur compatibilité.",
-   "Cette approche est particulièrement pertinente pour les organisations dépendant d'applications anciennes mais toujours critiques. En sécurisant l'existant sans migration, Red Hat et IBM permettent de réduire la surface d'attaque sans perturber les systèmes en production. Les correctifs sont ensuite distribués via les chaînes de déploiement habituelles des entreprises.",
-   "Parallèlement, Red Hat s'engage à partager ses travaux avec la communauté open source. Les correctifs de plus de 250 vulnérabilités ont été soumis aux mainteneurs des projets concernés. Mike McGrath, vice-président de l'ingénierie chez Red Hat Lightwell, insiste sur la nécessité de résoudre concrètement les menaces, au-delà de leur simple détection, face à l'expansion rapide des attaques assistées par IA.",
-   "Ce partenariat illustre un changement de paradigme dans la cybersécurité : l'automatisation de la détection par l'IA combinée à l'expertise humaine pour la correction. Alors que les agents autonomes redessinent l'équilibre entre attaquants et défenseurs, la capacité à corriger rapidement les failles inconnues devient un avantage stratégique majeur pour les entreprises."
-  ],
-  "lexique": [
-   {
-    "terme": "Rétroportage (Backporting)",
-    "definition": "Technique consistant à appliquer un correctif développé pour une version récente d'un logiciel à une version plus ancienne, sans mettre à jour l'ensemble du système."
-   },
-   {
-    "terme": "Identifiant CVE",
-    "definition": "Common Vulnerabilities and Exposures : un identifiant unique attribué aux vulnérabilités de sécurité publiques, permettant leur traçabilité dans les bases de données."
-   },
-   {
-    "terme": "IA agentique",
-    "definition": "Forme d'intelligence artificielle capable d'agir de manière autonome pour atteindre un objectif, comme découvrir et exploiter des failles logicielles."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Red_Hat_Tower_%28formerly_headquarters_of_Progress_Energy_Inc.%29_--_20_May_2012_%28panoramio.com%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "credit": "James Willamor — CC BY-SA 3.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Red_Hat_Tower_(formerly_headquarters_of_Progress_Energy_Inc.)_--_20_May_2012_(panoramio.com)_(cropped).jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Lightwell combine l'IA pour la détection des vulnérabilités non référencées et l'expertise humaine pour le développement de correctifs. La technique du rétroportage permet d'appliquer ces correctifs aux versions logicielles anciennes sans mise à jour complète.",
-   "innovation": "L'identification et la correction proactive de vulnérabilités sans identifiant CVE (non divulguées) grâce à l'IA, en évitant les migrations logicielles coûteuses via le backporting.",
-   "applications": "Sécurisation des infrastructures critiques (banques, santé, télécoms) utilisant des composants Java anciens, protection des environnements d'entreprise contre les attaques automatisées par IA.",
-   "limites": "La méthode dépend de la capacité des ingénieurs à adapter les correctifs aux versions spécifiques. Elle ne couvre que les failles détectées par l'IA et validées par les équipes techniques."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Red Hat",
-  "lieu": {
-   "nom": "Raleigh, États-Unis",
-   "lat": 35.78,
-   "lon": -78.638
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 63,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-15T08:09:00.775Z",
-  "dateOriginale": "2026-12-15T08:00:12.000Z",
-  "majLe": "2026-12-15T08:25:59.135Z",
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/actualites/cybersecurite-red-hat-corrige-plus-de-1-000-failles-inconnues-pour-contrer-les-menaces-liees-a-lia-510115.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Cybersécurité : Red Hat corrige plus de 1 000 failles inconnues pour contrer les menaces liées à l’IA",
-    "date": "2026-12-15T08:00:12.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "ZDNET",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOc2Ruc1QzcUd3ZS1iZnRwR29pODA4Y09jZklXR3kxTVljaW5hU2c1UUJYcDBLcXZraVY1Q2l5OVBtTFEyckhyS19kRFRvaHZORUJ1XzZFQ1hGWm9LaVJTeUZMTDhpaWhYZl9Zc1JWLXo5RV9JbXFYY0ZlZHhQSmN2ckZEc0tZbzVTcV9PbG9qYXEyUmJfVk9DeE9xMmhIelk1LUhYYUlrSGFfNklyRF9zX0RMWm53cGExRDREN3dXZWU3VUtINnEyU2ZqME96WXNkOGZoZzJSODY?oc=5",
-    "titre": "Cybersécurité : Red Hat corrige plus de 1 000 failles inconnues pour contrer les menaces liées à l’IA",
-    "date": "2026-12-15T08:00:06.000Z",
-    "langue": "fr",
-    "extrait": "Cybersécurité : Red Hat corrige plus de 1 000 failles inconnues pour contrer les menaces liées à l’IA. Cybersécurité : Red Hat corrige plus de 1 000 failles inconnues pour contrer les menaces liées à l’IA ZDNET",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.redhat.com/rhdc/managed-files/rhel-hero-ui-image-2x-optimized.png",
-    "credit": "Photo : redhat.com",
-    "lien": "https://www.redhat.com/fr/technologies/linux-platforms/enterprise-linux",
-    "ia": false
-   },
-   {
-    "url": "https://mkt-cdn.dynatrace.com/assets/Marketing/screenshots/redhat_openshift_Image.png",
-    "credit": "Photo : dynatrace.com",
-    "lien": "https://www.dynatrace.com/technologies/redhat-monitoring/",
-    "ia": false
-   },
-   {
-    "url": "https://images.credly.com/images/4b4ea68c-623c-4b23-9a0f-11c0cf5bce34/twitter_thumb_201604_image.png",
-    "credit": "Photo : credly.com",
-    "lien": "https://www.credly.com/org/red-hat-inc/badge/red-hat-enterprise-linux-seller",
-    "ia": false
-   },
-   {
-    "url": "https://d2908q01vomqb2.cloudfront.net/77de68daecd823babbb58edb1c8e14d7106e83bb/2022/07/13/IBM-Red-Hat-3.png",
-    "credit": "Photo : storage.googleapis.com",
-    "lien": "https://storage.googleapis.com/dkdmfepekxxpue/red-hat-management.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.neowin.com/news/images/uploaded/2025/05/1747810145_red-hat.jpg",
-    "credit": "Photo : neowin.net",
-    "lien": "https://www.neowin.net/news/red-hat-enterprise-linux-10-arrives-with-quantum-security-and-ai-features/",
     "ia": false
    }
   ],
