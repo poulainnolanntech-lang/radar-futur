@@ -1,5 +1,153 @@
 [
  {
+  "id": "b5d058e40c",
+  "titre": "Linux 7.4 : une mise à jour majeure pour les réseaux haute performance",
+  "titreOriginal": "Linux 7.4 boosts TCP performance and advances network hardware offload",
+  "chapo": "Le noyau Linux 7.4 vient d'être déployé, apportant des optimisations cruciales pour la gestion des flux réseau, la réduction de la charge CPU et le support matériel des centres de données.",
+  "resume": "Cette version majeure introduit des améliorations significatives pour le protocole TCP et le déchargement matériel sur les cartes réseau. Elle vise à optimiser les performances des infrastructures cloud et des réseaux d'entreprise.",
+  "corps": [
+   "La version 7.4 du noyau Linux marque une étape importante avec près de 24 000 modifications. Au cœur de cette mise à jour, les professionnels des réseaux bénéficient d'améliorations sur la technologie « BIG TCP », qui permet de traiter des lots de données plus volumineux pour alléger la charge du processeur. Une nouvelle fonctionnalité permet désormais de déléguer le cadencement des paquets sortants directement aux cartes réseau (NIC) compatibles, libérant ainsi des cycles CPU précieux pour d'autres tâches.",
+   "L'optimisation ne s'arrête pas là : le routage VLAN a été amélioré pour augmenter les débits de transfert de 10 %, tandis qu'un nouvel algorithme de contrôle de congestion, baptisé ROCCET, fait son apparition pour réduire la latence sur les réseaux cellulaires. Enfin, cette version renforce le support matériel pour les infrastructures de pointe, incluant les cartes réseau personnalisées de Meta et les adaptateurs réseau de Nvidia/Mellanox et Microsoft Azure."
+  ],
+  "lexique": [
+   {
+    "terme": "BIG TCP",
+    "definition": "Fonctionnalité du noyau Linux permettant de traiter des segments de données TCP beaucoup plus volumineux que la norme habituelle, réduisant ainsi la charge de travail du CPU."
+   },
+   {
+    "terme": "Déchargement matériel (Offload)",
+    "definition": "Processus consistant à transférer des tâches de traitement de données du processeur principal (CPU) vers un composant matériel spécialisé (comme une carte réseau) pour gagner en efficacité."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Ubuntu_22.04_LTS_Jammy_Jellyfish.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Canonical Ltd — GPL, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Ubuntu_22.04_LTS_Jammy_Jellyfish.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le noyau Linux 7.4 optimise le traitement des paquets réseau en déchargeant le processeur central (CPU) au profit des cartes réseau (NIC) et en améliorant la gestion des flux TCP par lots, tout en introduisant des algorithmes de contrôle de congestion plus intelligents.",
+   "applications": "Infrastructures cloud, centres de données, réseaux d'opérateurs télécoms et équipements de routage/commutation d'entreprise."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Linux",
+  "lieu": {
+   "nom": "Portland, États-Unis",
+   "lat": 45.515,
+   "lon": -122.678
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T19:26:02.087Z",
+  "dateOriginale": "2026-12-21T19:23:48.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4262743/linux-7-4-boosts-tcp-performance-and-advances-network-hardware-offload.html",
+    "titre": "Linux 7.4 boosts TCP performance and advances network hardware offload",
+    "date": "2026-12-21T19:23:48.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "3fb38853b8",
+  "titre": "Un GMC Suburban des années 50 greffé sur le châssis d'un Cadillac Escalade",
+  "titreOriginal": "Il dépense 350 000 dollars pour transformer un vieux GMC Suburban en SUV de luxe avec la technologie d’un Cadillac Escalade",
+  "chapo": "Pour marier esthétique rétro et confort moderne, un collectionneur a fait fusionner la carrosserie d'un GMC Suburban de 1950 avec la plateforme technologique d'un Cadillac Escalade actuel.",
+  "resume": "Ce projet de « body swap » radical intègre l'intégralité des systèmes électroniques, de sécurité et de motorisation d'un SUV moderne dans une structure ancienne. Huit mois de travail ont été nécessaires pour adapter les dimensions disparates des deux véhicules.",
+  "corps": [
+   "Loin d'un simple restomod esthétique, ce projet mené par l'atelier West Coast Customs repose sur une ingénierie complexe. La carrosserie originale du GMC Suburban a été entièrement désossée pour être adaptée sur le châssis roulant (« skateboard ») d'un Cadillac Escalade contemporain. Cette opération a nécessité une intégration complète du groupe motopropulseur, de la cloison pare-feu et de l'ensemble des systèmes électroniques et de climatisation du SUV moderne dans l'habitacle plus étroit du modèle des années 50.",
+   "Le défi technique majeur a résidé dans la différence de largeur entre les deux véhicules : 274 millimètres séparent le châssis de l'Escalade de la coque du Suburban. Pour compenser cet écart, les équipes ont dû réaliser un travail de tôlerie sur mesure, incluant des ailes élargies et un ajustement millimétré de la carrosserie. Le résultat final conserve les fonctionnalités de sécurité et de confort du SUV de série tout en affichant un design néo-rétro."
+  ],
+  "lexique": [
+   {
+    "terme": "Body swap",
+    "definition": "Technique de customisation automobile consistant à installer une carrosserie sur un châssis et une mécanique provenant d'un véhicule différent."
+   },
+   {
+    "terme": "Restomod",
+    "definition": "Restauration d'un véhicule ancien combinée à une modernisation de ses composants mécaniques ou électroniques."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.pPPrhDGRLv5nbcrNpCYyIg&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Autoplus",
+   "lien": "https://www.autoplus.fr/actualite/insolite/il-depense-350-000-dollars-pour-transformer-un-vieux-gmc-suburban-en-suv-de-luxe-avec-la-technologie-dun-cadillac-escalade-1482430.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La technologie repose sur le transfert complet de la plateforme technique (châssis, moteur, électronique, sécurité) d'un Cadillac Escalade moderne sous une carrosserie ancienne, nécessitant une adaptation structurelle majeure.",
+   "applications": "Usage quotidien d'un véhicule combinant le style classique des années 50 et les performances technologiques d'un SUV de luxe contemporain."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "GMC Suburban",
+  "lieu": {
+   "nom": "Burbank, Californie, États-Unis",
+   "lat": 34.181,
+   "lon": -118.309
+  },
+  "produitsCites": [
+   {
+    "nom": "Cadillac Escalade"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T19:26:02.087Z",
+  "dateOriginale": "2026-12-21T19:15:20.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/insolite/il-depense-350-000-dollars-pour-transformer-un-vieux-gmc-suburban-en-suv-de-luxe-avec-la-technologie-dun-cadillac-escalade-1482430.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Il dépense 350 000 dollars pour transformer un vieux GMC Suburban en SUV de luxe avec la technologie d’un Cadillac Escalade",
+    "date": "2026-12-21T19:15:20.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/07-Cadillac-Escalade.jpg/1280px-07-Cadillac-Escalade.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "IFCAR — Public domain, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:07-Cadillac-Escalade.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2015_Chevrolet_Suburban_1500_LTZ%2C_front_4.18.19.jpg/1280px-2015_Chevrolet_Suburban_1500_LTZ%2C_front_4.18.19.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Kevauto — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:2015_Chevrolet_Suburban_1500_LTZ,_front_4.18.19.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "08e8ed41d5",
   "titre": "Piloter le retour sur la Lune : la délicate question du contrôle",
   "titreOriginal": "Private companies will land astronauts on the Moon. But who's calling the shots?",
@@ -85660,149 +85808,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "599fbaf3f3",
-  "titre": "Google déploie son nouvel agent IA capable d'agir à votre place",
-  "titreOriginal": "Google veut que Gemini lise vos mails et vous rappelle de payer vos factures",
-  "chapo": "Google intègre un agent autonome au sein de Gemini, conçu pour automatiser des tâches quotidiennes comme la gestion d'e-mails ou la prise de rendez-vous.",
-  "resume": "Google lance un nouvel agent intelligent dans son application Gemini, capable d'interagir avec vos outils numériques pour effectuer des actions concrètes. Ce système peut gérer des agendas, payer des factures ou passer des appels téléphoniques, tout en restant sous le contrôle de l'utilisateur. Le déploiement est en cours dans plusieurs pays, bien que la France ne soit pas encore concernée.",
-  "corps": [
-   "Google franchit une étape supplémentaire dans l'automatisation avec le déploiement d'un agent intégré à son application Gemini. Contrairement aux chatbots classiques qui se limitent à répondre à des questions, ce nouvel outil est conçu pour exécuter des actions de bout en bout. Accessible via un nouvel onglet dédié, il centralise les interactions et les tâches en arrière-plan sur Android, iOS, macOS, Windows et le web.",
-   "Grâce à l'option « Personal Intelligence », l'utilisateur peut autoriser l'agent à accéder à ses données personnelles via Gmail, Google Drive, Google Photos et Google Agenda. Cette intégration permet à l'IA d'analyser les priorités, de détecter des conflits d'agenda ou de repérer des factures impayées. Pour les actions nécessitant une connexion à des sites tiers, l'agent utilise le gestionnaire de mots de passe de Google sans jamais exposer les identifiants.",
-   "Parmi les fonctionnalités les plus avancées, l'agent peut, dans certaines zones géographiques, passer des appels téléphoniques à des commerces pour obtenir des devis ou fixer des rendez-vous, résumant ensuite l'échange pour l'utilisateur. Une bêta sur Android permet également d'interagir avec Google Messages pour préparer des réponses. Pour garantir la sécurité, les opérations web sont isolées dans des machines virtuelles et chaque action critique, comme un paiement ou l'envoi d'un message, nécessite une confirmation explicite.",
-   "Le déploiement a débuté aux États-Unis, au Canada, en Australie et en Corée du Sud. Si Google prévoit d'étendre cette disponibilité, la France et l'ensemble de l'Espace économique européen restent pour l'instant exclus de ce lancement, tout comme les nouvelles capacités du mode « Gemini Live » qui permet de poursuivre des tâches même après la fermeture de l'application."
-  ],
-  "lexique": [
-   {
-    "terme": "Agent IA",
-    "definition": "Logiciel capable d'effectuer des tâches de manière autonome pour atteindre un objectif fixé par l'utilisateur, en interagissant avec d'autres logiciels ou services."
-   },
-   {
-    "terme": "Machine virtuelle",
-    "definition": "Environnement informatique isolé et sécurisé simulant un ordinateur, utilisé ici pour exécuter les tâches de navigation web de l'IA sans risque pour le système principal."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Thomson_TO-07-IMG_0414-white.jpg/1280px-Thomson_TO-07-IMG_0414-white.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Rama & Musée Bolo — CC BY-SA 2.0 fr, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Thomson_TO-07-IMG_0414-white.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'agent s'appuie sur une intégration profonde avec l'écosystème Google (Gmail, Drive, Agenda) et le gestionnaire de mots de passe. Il opère dans des machines virtuelles sécurisées pour la navigation web et demande une validation humaine pour les actions sensibles (paiements, envois de messages).",
-   "innovation": "Le passage d'un assistant conversationnel passif à un agent actif capable d'exécuter des tâches complexes (appels téléphoniques, gestion de factures) de manière autonome en arrière-plan.",
-   "applications": "Gestion d'agenda, paiement de factures, prise de rendez-vous, inventaire d'objets via la caméra, automatisation de tâches administratives.",
-   "limites": "Disponibilité géographique limitée (non disponible en France), quotas d'utilisation pour les comptes gratuits, dépendance à la connexion des services Google, nécessité de validation manuelle pour les actions critiques."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Gemini (modèle de langage)",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 46,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-15T08:54:07.035Z",
-  "dateOriginale": "2026-12-15T08:32:24.000Z",
-  "majLe": "2026-12-15T09:43:15.017Z",
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/15/google-veut-que-gemini-lise-vos-mails-et-vous-rappelle-de-payer-vos-factures/",
-    "titre": "Google veut que Gemini lise vos mails et vous rappelle de payer vos factures",
-    "date": "2026-12-15T08:32:24.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/google-lance-agent-gemini-gratuit-voici-ce-quil-sait-deja-faire-a-votre-place.html",
-    "titre": "Google lance son agent Gemini gratuit : voici ce qu’il sait déjà faire à votre place",
-    "date": "2026-12-15T09:25:15.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/lagent-ia-gemini-va-vous-epargner-les-longues-minutes-dattente-au-telephone-grace-a-cette-fonction.html",
-    "titre": "L’agent IA Gemini va vous épargner les longues minutes d’attente au téléphone grâce à cette fonction",
-    "date": "2026-12-15T09:26:29.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "839c3d4dd2",
-  "titre": "Facer lance la création de cadrans par IA sur montres connectées",
-  "titreOriginal": "Montres connectées : Facer vous permet de générer des cadrans par IA et arrivera bientôt sur Garmin",
-  "chapo": "L'application Facer intègre un générateur de cadrans par intelligence artificielle et annonce son arrivée prochaine sur les montres Garmin.",
-  "resume": "Facer dévoile Facer Imagine, un outil de création de cadrans par IA textuelle ou visuelle, et prépare son intégration sur l'écosystème Garmin. Cette nouveauté promet des cadrans personnalisés et animés prenant en compte la météo ou la santé.",
-  "corps": [
-   "L'application Facer, spécialisée dans la personnalisation de montres connectées, a officialisé le lancement de Facer Imagine. Cet outil permet de générer des cadrans complets à partir d'une simple description textuelle, vocale ou d'une photo. Les créations peuvent intégrer des éléments dynamiques tels que des animations, la météo en temps réel ou des données de santé, se distinguant ainsi des solutions plus basiques proposées directement par certains fabricants comme Google.",
-   "En parallèle, l'entreprise a confirmé son arrivée prochaine sur les montres connectées de marque Garmin. Jusqu'à présent cantonnés à la boutique officielle Connect IQ et à l'application Face It, les utilisateurs de Garmin pourront accéder au vaste catalogue de l'application ainsi qu'à son nouvel outil de génération par intelligence artificielle. Aucune date précise de déploiement ni liste de compatibilité n'ont toutefois été communiquées pour le moment."
-  ],
-  "lexique": [
-   {
-    "terme": "Cadran",
-    "definition": "Interface visuelle affichée sur l'écran d'une montre connectée, regroupant l'heure et divers widgets d'information."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.ad_Z52GrOKUQxrq9JXigMA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/montres-connect%C3%A9es-facer-vous-permet-de-g%C3%A9n%C3%A9rer-des-cadrans-par-ia-et-arrivera-bient%C3%B4t-sur-garmin/ar-AA2jAwop",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'utilisateur décrit le cadran souhaité par texte, voix ou via une photo. L'intelligence artificielle génère le design en quelques minutes, intégrant l'heure, des animations, la météo ou des données de santé. Le résultat peut ensuite être modifié via de nouvelles consignes ou ajusté manuellement dans l'outil d'édition Facer Creator.",
-   "applications": "Personnalisation de montres connectées sous Wear OS, Apple Watch et bientôt sur les appareils Garmin, avec des cadrans interactifs réagissant à l'activité physique et à l'environnement."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Facer (application)",
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 52,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T08:54:07.035Z",
-  "dateOriginale": "2026-12-15T08:48:33.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/produits-android/accessoires-objets-connectes/montres-connectees-2/3365109_montres-connectees-facer-vous-permet-de-generer-des-cadrans-par-ia-et-arrivera-bientot-sur-garmin",
-    "titre": "Montres connectées : Facer vous permet de générer des cadrans par IA et arrivera bientôt sur Garmin",
-    "date": "2026-12-15T08:48:33.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  }
  }
 ]
