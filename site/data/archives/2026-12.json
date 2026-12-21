@@ -82437,5 +82437,186 @@
     "ia": false
    }
   ]
+ },
+ {
+  "id": "d2491f1b64",
+  "titre": "Une faille critique repérée dans le VPN de PureVPN sur macOS",
+  "titreOriginal": "Une faille dans PureVPN offre aux logiciels malveillants les pleins pouvoirs sur macOS",
+  "chapo": "Une vulnérabilité majeure découverte dans d'anciennes versions de PureVPN sur macOS permet à des logiciels malveillants d'obtenir les privilèges les plus élevés.",
+  "resume": "Une faille de sécurité affectant le client macOS de PureVPN a été documentée par un chercheur. Elle permet à un programme malveillant d'exécuter des commandes avec les droits administrateur.",
+  "corps": [
+   "Un avis de sécurité publié par la base de données VulDB met en lumière une faille de sécurité importante dans le service auxiliaire de PureVPN sur macOS. Découverte par le chercheur Vinicius Batistella, cette vulnérabilité repose sur l'absence de vérification de l'identité des processus envoyant des requêtes au logiciel, qui fonctionne avec les privilèges root.",
+   "Un logiciel malveillant déjà installé sur la machine peut ainsi détourner ce service pour exécuter du code arbitraire, modifier les paramètres DNS ou altérer les règles du pare-feu. Référencée sous l'identifiant CVE-2026-150717, la faille obtient un score de gravité CVSS de 8,5 sur 10. Des problèmes similaires avaient déjà été signalés par le passé.",
+   "Les versions visées par cet avis ont été distribuées en 2019, mais le fournisseur n'a jamais explicitement confirmé la correction de ce défaut dans ses versions les plus récentes. L'incertitude demeure donc quant à la sécurité effective des clients actuels du service."
+  ],
+  "lexique": [
+   {
+    "terme": "Droits root",
+    "definition": "Niveau de privilèges maximal sur un système d'exploitation de type Unix, permettant d'effectuer toutes les modifications possibles sur la machine."
+   },
+   {
+    "terme": "CVE",
+    "definition": "Système de référencement public des vulnérabilités de sécurité informatique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487247/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644428-une-faille-dans-purevpn-offre-aux-logiciels-malveillants-les-pleins-pouvoirs-sur-macos.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le service auxiliaire de PureVPN utilise des privilèges root pour gérer les paramètres réseau, mais il ne vérifie pas l'origine des requêtes qu'il reçoit, permettant à des programmes tiers d'exécuter des commandes à sa place.",
+   "applications": "Sécurisation des connexions réseau via VPN sur les ordinateurs fonctionnant sous macOS."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Virtual Private Network",
+  "lieu": {
+   "nom": "Hong Kong",
+   "lat": 22.319,
+   "lon": 114.169
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T08:54:07.035Z",
+  "dateOriginale": "2026-12-15T08:52:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644428-une-faille-dans-purevpn-offre-aux-logiciels-malveillants-les-pleins-pouvoirs-sur-macos.html",
+    "titre": "Une faille dans PureVPN offre aux logiciels malveillants les pleins pouvoirs sur macOS",
+    "date": "2026-12-15T08:52:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/378875ba2487247/2500x1407/smart/danger-cyberse-curite.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644428-une-faille-dans-purevpn-offre-aux-logiciels-malveillants-les-pleins-pouvoirs-sur-macos.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486602/raw.webp?fit=smartCrop&width=720&height=300&hash=eb18cf47d4dd856a80bb0192bc0e2296a3c75097",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644428-une-faille-dans-purevpn-offre-aux-logiciels-malveillants-les-pleins-pouvoirs-sur-macos.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486479/raw.webp?fit=smartCrop&width=720&height=300&hash=9f886ce7c728d2824b86673ddbd647514b4ab494",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644428-une-faille-dans-purevpn-offre-aux-logiciels-malveillants-les-pleins-pouvoirs-sur-macos.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "9f1269055b",
+  "titre": "Project Vellum : Meta achète et scanne des millions de livres pour son IA",
+  "titreOriginal": "Project Vellum : Meta a acheté 2,39 millions de livres et en a déjà scanné 1,2 million pour son IA",
+  "chapo": "Pour entraîner ses modèles d'intelligence artificielle tout en évitant les poursuites liées au piratage, Meta a mis en place un vaste plan d'achat et de numérisation d'ouvrages imprimés.",
+  "resume": "Meta a acquis près de 2,4 millions de livres pour les scanner et alimenter ses IA en données textuelles de qualité. Cette stratégie industrielle vise à remplacer l'utilisation de bibliothèques pirates.",
+  "corps": [
+   "Révélé par des documents de justice, le « Project Vellum » détaille la méthode radicale employée par Meta pour s'approvisionner en livres : acheter des millions d'ouvrages physiques, détruire leur reliure, puis numériser leurs pages. Face aux risques juridiques posés par l'utilisation de plateformes pirates comme LibGen ou Anna's Archive, l'entreprise de Menlo Park a préféré se tourner vers l'achat direct de stocks.",
+   "Une présentation interne indique que se passer de ces sources textuelles, notamment en sciences et en technologies, pénalisait les performances des modèles de langage de l'entreprise. Pour industrialiser le processus, Meta a mobilisé des sous-traitants, réservé des stocks de scanners et acheté des millions de livres, dont plus d'un million ont déjà été numérisés.",
+   "La firme s'appuie sur le principe juridique du « fair use », estimant que l'achat préalable des ouvrages autorise leur numérisation à des fins d'entraînement, une approche similaire à celle adoptée par d'autres acteurs du secteur comme Anthropic."
+  ],
+  "lexique": [
+   {
+    "terme": "Fair use",
+    "definition": "Une exception au droit d'auteur en vigueur aux États-Unis qui autorise, sous certaines conditions, l'utilisation d'œuvres protégées sans l'autorisation des ayants droit."
+   }
+  ],
+  "videos": [
+   "NnN3FZCS-Qc"
+  ],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487076/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644371-meta-voulait-acheter-et-detruire-au-moins-3-millions-de-livres-pour-entrainer-son-ia-selon-des-documents-de-justice.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Achat massif de livres imprimés, destruction de la reliure, numérisation à grande échelle des pages par des prestataires et exploitation des données textuelles obtenues pour l'entraînement de modèles d'intelligence artificielle.",
+   "applications": "Entraînement de modèles de langage en intelligence artificielle pour améliorer leurs capacités en sciences, technologies et raisonnement."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Meta",
+  "lieu": {
+   "nom": "Menlo Park, États-Unis",
+   "lat": 37.453,
+   "lon": -122.182
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T08:54:07.035Z",
+  "dateOriginale": "2026-12-15T08:43:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644371-meta-voulait-acheter-et-detruire-au-moins-3-millions-de-livres-pour-entrainer-son-ia-selon-des-documents-de-justice.html",
+    "titre": "Project Vellum : Meta a acheté 2,39 millions de livres et en a déjà scanné 1,2 million pour son IA",
+    "date": "2026-12-15T08:43:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.ceRYPGEE6M9kIlbgsdgCBQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/project-vellum-meta-a-achet%C3%A9-239-millions-de-livres-et-en-a-d%C3%A9j%C3%A0-scann%C3%A9-12-million-pour-son-ia/ar-AA2jA2eR",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/aa3ce2412487076/4096x2236/smart/ai-books-livres-ia.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644371-meta-voulait-acheter-et-detruire-au-moins-3-millions-de-livres-pour-entrainer-son-ia-selon-des-documents-de-justice.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2482711/raw.webp?fit=smartCrop&width=720&height=300&hash=0300ac4b23fea1603eaeb4341f684955a4fa19f3",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644371-meta-voulait-acheter-et-detruire-au-moins-3-millions-de-livres-pour-entrainer-son-ia-selon-des-documents-de-justice.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2485765/raw.webp?fit=smartCrop&width=720&height=300&hash=228c6f17204e367b95c2fe96efe6720b4f253681",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644371-meta-voulait-acheter-et-detruire-au-moins-3-millions-de-livres-pour-entrainer-son-ia-selon-des-documents-de-justice.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2485231/raw.webp?fit=smartCrop&width=720&height=300&hash=b302174da8e8ff89fe5c30504926277904621532",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644371-meta-voulait-acheter-et-detruire-au-moins-3-millions-de-livres-pour-entrainer-son-ia-selon-des-documents-de-justice.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
  }
 ]
