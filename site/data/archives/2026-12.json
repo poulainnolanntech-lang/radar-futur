@@ -83003,5 +83003,77 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
+ },
+ {
+  "id": "e7736a6ab0",
+  "titre": "Microsoft corrige un bug critique du « hotpatching » sur Windows",
+  "titreOriginal": "Windows : Microsoft déploie deux correctifs hors cycle pour prévenir un nouveau bug du hotpatching",
+  "chapo": "Face à un risque de blocage au démarrage, Microsoft a déployé deux correctifs d'urgence pour Windows 11 et Windows Server 2025, visant à stabiliser sa technologie de mise à jour à chaud.",
+  "resume": "Microsoft a publié des correctifs hors cycle pour résoudre un bug affectant le démarrage des systèmes utilisant le « hotpatching ». Ce problème empêchait la vérification des signatures numériques de certains pilotes.",
+  "corps": [
+   "Le géant de Redmond a dû réagir rapidement après avoir identifié un dysfonctionnement lié à sa technologie de « hotpatching » (mise à jour à chaud). Ce système, conçu pour appliquer des correctifs de sécurité directement en mémoire sans interrompre l'activité des serveurs ou des postes de travail, provoquait une erreur au démarrage (code 0xC0000428). Le système échouait à vérifier la signature numérique des pilotes ayant reçu ces correctifs, bloquant ainsi le processus de lancement de Windows.",
+   "Bien que Microsoft affirme que ce bug a été détecté sur un nombre limité de machines, deux mises à jour correctives (KB5144098 pour Windows 11 et KB5143994 pour Windows Server 2025) ont été déployées le 14 décembre. Ces correctifs sont eux-mêmes appliqués via la technologie de hotpatching, permettant une installation automatique sans nécessiter de redémarrage. Les utilisateurs bénéficiant des mises à jour de sécurité classiques ne sont pas impactés par cet incident."
+  ],
+  "lexique": [
+   {
+    "terme": "Hotpatching",
+    "definition": "Technique permettant d'appliquer des correctifs logiciels sur un système en cours d'exécution sans avoir à redémarrer l'ordinateur ou le serveur."
+   },
+   {
+    "terme": "Signature numérique",
+    "definition": "Procédé cryptographique garantissant l'authenticité et l'intégrité d'un fichier ou d'un pilote, prouvant qu'il provient bien d'une source fiable et qu'il n'a pas été altéré."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2456428/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644440-windows-microsoft-deploie-deux-correctifs-hors-cycle-pour-prevenir-un-nouveau-bug-du-hotpatching.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le hotpatching permet d'injecter des correctifs de sécurité directement dans la mémoire vive (RAM) du système d'exploitation en cours d'exécution, évitant ainsi le redémarrage complet de la machine habituellement requis pour appliquer des modifications au niveau du noyau ou des pilotes.",
+   "applications": "Cette technologie est principalement utilisée dans les environnements professionnels et les centres de données (Windows Server) pour maintenir une disponibilité maximale des services en évitant les interruptions liées aux mises à jour de sécurité."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 11",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T09:18:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644440-windows-microsoft-deploie-deux-correctifs-hors-cycle-pour-prevenir-un-nouveau-bug-du-hotpatching.html",
+    "titre": "Windows : Microsoft déploie deux correctifs hors cycle pour prévenir un nouveau bug du hotpatching",
+    "date": "2026-12-15T09:18:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/e133e5602456428/2500x1407/smart/windows-11.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644440-windows-microsoft-deploie-deux-correctifs-hors-cycle-pour-prevenir-un-nouveau-bug-du-hotpatching.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
