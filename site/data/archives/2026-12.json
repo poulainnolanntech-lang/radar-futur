@@ -76559,5 +76559,86 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "65529b5ff6",
+  "titre": "ExpressVPN intègre le chiffrement post-quantique à ses protocoles",
+  "titreOriginal": "VPN post-quantique : ce qu'apporte ExpressVPN en 2027 et comment l'activer",
+  "chapo": "Pour contrer la menace future des ordinateurs quantiques, ExpressVPN renforce ses protocoles Lightway et WireGuard avec l'algorithme ML-KEM, standardisé par le NIST.",
+  "resume": "ExpressVPN déploie une protection hybride post-quantique pour sécuriser l'échange de clés de chiffrement sur ses connexions. Cette mise à jour vise à contrer la menace dite « récolter maintenant, déchiffrer plus tard ».",
+  "corps": [
+   "La menace quantique plane sur la cybersécurité actuelle. Si les ordinateurs quantiques capables de briser les méthodes de chiffrement classiques comme RSA ou les courbes elliptiques n'existent pas encore, les données interceptées aujourd'hui pourraient être déchiffrées dans le futur. Pour anticiper ce risque, ExpressVPN a intégré l'algorithme ML-KEM (issu de CRYSTALS-Kyber) à ses protocoles Lightway et WireGuard. Ce choix s'appuie sur la norme FIPS 203 publiée par le NIST en 2024.",
+   "L'approche adoptée est hybride : le chiffrement post-quantique ne remplace pas la cryptographie traditionnelle, mais s'y ajoute. Ainsi, la sécurité de la session est maintenue tant que l'une des deux méthodes reste inviolable. Cette mise à jour, déployée sur Windows, macOS, Android, iOS, Linux et Apple TV, s'active automatiquement sans intervention de l'utilisateur dès que le logiciel est à jour, avec un impact jugé minime sur les performances de connexion."
+  ],
+  "lexique": [
+   {
+    "terme": "ML-KEM",
+    "definition": "Mécanisme d'encapsulation de clé post-quantique, standardisé par le NIST, conçu pour résister aux attaques menées par des ordinateurs quantiques."
+   },
+   {
+    "terme": "Cryptographie post-quantique",
+    "definition": "Ensemble d'algorithmes cryptographiques conçus pour être sécurisés face à la puissance de calcul des futurs ordinateurs quantiques."
+   }
+  ],
+  "videos": [
+   "p8fRnVZQX0w"
+  ],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2486629/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644074-vpn-post-quantique-ce-qu-apporte-expressvpn-en-2027-et-comment-l-activer.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système utilise une approche hybride combinant la cryptographie classique avec l'algorithme post-quantique ML-KEM. Lors de l'établissement de la connexion, les deux méthodes sont utilisées simultanément pour générer la clé de session, garantissant une protection même si l'une des deux méthodes est compromise.",
+   "applications": "Sécurisation des communications réseau (VPN) contre l'interception et le déchiffrement futur par des ordinateurs quantiques, particulièrement pour les données sensibles à longue durée de vie comme les informations bancaires ou professionnelles."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cryptographie post-quantique",
+  "lieu": {
+   "nom": "Tortola, Îles Vierges britanniques",
+   "lat": 18.421,
+   "lon": -64.617
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T17:38:24.701Z",
+  "dateOriginale": "2026-12-14T17:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644074-vpn-post-quantique-ce-qu-apporte-expressvpn-en-2027-et-comment-l-activer.html",
+    "titre": "VPN post-quantique : ce qu'apporte ExpressVPN en 2027 et comment l'activer",
+    "date": "2026-12-14T17:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/IBM_Q_system_%28Fraunhofer_2%29.jpg/1280px-IBM_Q_system_%28Fraunhofer_2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "IBM Research — CC BY 2.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:IBM_Q_system_(Fraunhofer_2).jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/222066332486629/1600x900/smart/expressvpn.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644074-vpn-post-quantique-ce-qu-apporte-expressvpn-en-2027-et-comment-l-activer.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
  }
 ]
