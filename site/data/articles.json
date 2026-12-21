@@ -1,5 +1,166 @@
 [
  {
+  "id": "78a9543681",
+  "titre": "Efficacité des GPU : mesurer l'énergie par token en IA",
+  "titreOriginal": "Your monitoring measures what AI infrastructure consumes, never what it produces",
+  "chapo": "Une étude récente montre que l'utilisation des GPU reste constante tandis que l'efficacité énergétique varie considérablement selon la charge.",
+  "resume": "Des tests menés sur un processeur NVIDIA H200 révèlent que l'énergie consommée par token généré chute fortement à mesure que la charge augmente. Cette variation importante échappe pourtant aux tableaux de bord de surveillance actuels.",
+  "corps": [
+   "Lors de tests réalisés sur un processeur NVIDIA H200 exécutant un modèle de 27 milliards de paramètres, l'utilisation du GPU est restée comprise entre 95 % et 100 % quelle que soit la charge. Cependant, l'énergie nécessaire pour générer un token a été divisée par vingt, passant de 7,91 joules pour une requête simultanée à 0,39 joule pour 128 requêtes. Ce phénomène s'explique par le regroupement des requêtes qui permet d'exploiter plus efficacement la lecture des poids du modèle en mémoire.",
+   "Ces résultats soulignent les limites des outils de télémétrie traditionnels, qui mesurent la consommation brute de l'infrastructure sans quantifier la quantité réelle de travail utile produite. Des acteurs du secteur, comme l'entreprise Unconventional AI, estiment ainsi que l'optimisation de l'énergie par token, plutôt que le simple nombre de puces disponibles, constitue le véritable défi économique et technique pour l'avenir de l'intelligence artificielle."
+  ],
+  "lexique": [
+   {
+    "terme": "Token",
+    "definition": "Unité de texte de base (mot, partie de mot ou caractère) manipulée par les modèles de langage en intelligence artificielle."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système mesure l'énergie consommée par le processeur graphique en fonction du nombre de requêtes simultanées traitées pour générer des tokens textuels.",
+   "applications": "Optimisation de l'efficacité énergétique des centres de données et des infrastructures exécutant des modèles de langage de grande taille."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "NVIDIA",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T09:03:45.793Z",
+  "dateOriginale": "2026-12-21T09:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4263154/your-monitoring-measures-what-ai-infrastructure-consumes-never-what-it-produces.html",
+    "titre": "Your monitoring measures what AI infrastructure consumes, never what it produces",
+    "date": "2026-12-21T09:00:00.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "lieu": {
+   "nom": "Sainte-Claire, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  }
+ },
+ {
+  "id": "dafc707929",
+  "titre": "Roborock F25 : aspirateurs-laveurs à vapeur et IA",
+  "titreOriginal": "Les aspirateurs-laveurs Roborock en promo, pour nettoyer vos sols sans vous fatiguer",
+  "chapo": "La gamme d'aspirateurs-laveurs F25 de Roborock intègre des technologies de pointe pour le nettoyage des sols avec de la vapeur haute température.",
+  "resume": "La nouvelle gamme d'aspirateurs-laveurs F25 de Roborock propose des technologies avancées comme la vapeur à 180°C et l'aspiration puissante. Ces appareils visent à automatiser l'entretien des sols tout en éliminant bactéries et allergènes.",
+  "corps": [
+   "La gamme F25 de Roborock s'enrichit de nouveaux modèles conçus pour automatiser le nettoyage des sols intérieurs. Le modèle F25 Select Steam intègre la technologie VaporFlow qui diffuse de la vapeur à 180°C pour ramollir les taches sans produits chimiques, tout en affichant une puissance d'aspiration de 25 000 Pa.",
+   "De son côté, le modèle F25 Ultra combine un nettoyage vapeur à 180°C avec de l'eau chaude à 86°C, appuyé par des roues assistées par intelligence artificielle pour faciliter les déplacements. Ces appareils disposent également de systèmes d'auto-nettoyage du rouleau et de fonctionnalités permettant d'atteindre les recoins sous les meubles."
+  ],
+  "lexique": [
+   {
+    "terme": "VaporFlow",
+    "definition": "Technologie de diffusion constante de vapeur à haute température pour décoller les saletés."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/native/26/269306/3bf6b5fc-les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer__1200_678__overflow.jpg",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/aspirateur-robot/les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer-na269306.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les appareils utilisent une diffusion de vapeur à 180°C pour dissoudre les taches et éliminer les bactéries, couplée à une brosse rotative, une forte puissance d'aspiration et un système de lavage à plat.",
+   "applications": "Nettoyage automatisé et désinfection des sols résidentiels sans utilisation de produits chimiques."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Roborock",
+  "lieu": {
+   "nom": "Pékin, Chine",
+   "lat": 39.904,
+   "lon": 116.407
+  },
+  "produitsCites": [
+   {
+    "nom": "Roborock F25 Select Steam"
+   },
+   {
+    "nom": "Roborock F25 Ultra"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automatisation",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T09:03:45.793Z",
+  "dateOriginale": "2026-12-21T09:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/aspirateur-robot/les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer-na269306.html",
+    "titre": "Les aspirateurs-laveurs Roborock en promo, pour nettoyer vos sols sans vous fatiguer",
+    "date": "2026-12-21T09:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/native/26/269306/3bf6b5fc-les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer__1200_1200__overflow.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/aspirateur-robot/les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer-na269306.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/native/26/269306/3bf6b5fc-les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer__1200_900__overflow.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/aspirateur-robot/les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer-na269306.html",
+    "ia": false
+   },
+   {
+    "url": "https://cache.marieclaire.fr/media/cache/og_image/20k/2000x1000-roborock-lastcall-mcm.jpeg",
+    "credit": "Photo : Marie Claire",
+    "lien": "https://www.marieclaire.fr/maison/travaux-et-bricolage/repas-fetes-aspirateurs-laveurs-roborock-aspirent-lavent-sols-seul-passage-01a23770-6583-755f-adb7-2aeb3120eb5e",
+    "ia": false
+   },
+   {
+    "url": "https://i.f1g.fr/media/cms/1200x630_crop/2026/11/19/025e32e389ffd313485156fc30879f69c750b2a8f8af47a24a8fee9224796f42.jpg",
+    "credit": "Photo : Le Figaro",
+    "lien": "https://www.lefigaro.fr/bons-plans/maison/black-friday-roborock-reduit-le-prix-de-ses-aspirateurs-laveurs-et-vos-sols-vont-vous-dire-merci-20261119",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/native/26/269306/3bf6b5fc-les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer__548_308__overflow.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/aspirateur-robot/les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer-na269306.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/native/26/269306/585f8097-les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/aspirateur-robot/les-aspirateurs-laveurs-roborock-en-promo-pour-nettoyer-vos-sols-sans-vous-fatiguer-na269306.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "58f69830e0",
   "titre": "Signal alerte : les agents IA menacent la vie privée plus que les gouvernements",
   "titreOriginal": "Pour Meredith Whittaker (Signal), les agents sont un danger pour la vie privée",
@@ -85634,163 +85795,6 @@
     "url": "https://image1.slideserve.com/1633908/andoid-runtime-l.jpg",
     "credit": "Photo : slideserve.com",
     "lien": "https://www.slideserve.com/hanne/android-development-tutorial",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "433bbe0b42",
-  "titre": "Tesla déploie son FSD en Amérique du Sud",
-  "titreOriginal": "Tesla annonce le FSD en Amérique du Sud, mais la réglementation n’est pas encore prête",
-  "chapo": "Tesla annonce l'arrivée prochaine de son système de conduite autonome FSD au Chili, en Colombie, en Uruguay et en Argentine, malgré des réglementations locales encore en préparation.",
-  "resume": "Tesla va lancer son abonnement FSD supervisé dans quatre pays d'Amérique du Sud pour un coût estimé entre 100 et 120 euros par mois. Le déploiement effectif dépend toutefois des autorisations des autorités locales.",
-  "corps": [
-   "Tesla a officialisé l'arrivée prochaine de son FSD (Full Self-Driving) supervisé au Chili, en Colombie, en Uruguay et en Argentine. Les tarifs mensuels affichés par la marque s'échelonnent entre 100 et 120 euros selon les pays, dépassant légèrement les tarifs pratiqués aux États-Unis ou en Europe. En Uruguay et en Colombie, certains utilisateurs peuvent déjà s'abonner à une version réduite offrant des fonctions comme le stationnement automatique.",
-   "Cependant, la mise en service effective reste suspendue aux feux verts des gouvernements locaux. En Colombie, par exemple, le ministère des Transports élabore actuellement un nouveau cadre pour la conduite automatisée. De plus, les limitations techniques demeurent, la version actuelle nécessitant toujours l'attention du conducteur face à certains obstacles routiers, comme l'illustre l'attente de correctifs pour l'évitement des nids-de-poule."
-  ],
-  "lexique": [
-   {
-    "terme": "FSD (Full Self-Driving)",
-    "definition": "Ensemble de fonctionnalités de conduite automatisée développé par Tesla, nécessitant pour l'instant la supervision constante du conducteur."
-   }
-  ],
-  "videos": [
-   "ga-rTHxAt7c"
-  ],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.-O4DiB0nQf8BCUMt47Erww&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Numerama via MSN",
-   "lien": "https://www.msn.com/fr-fr/finance/other/tesla-annonce-le-fsd-en-am%C3%A9rique-du-sud-mais-la-r%C3%A9glementation-n-est-pas-encore-pr%C3%AAte/ar-AA2jw6Ud",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système FSD utilise des caméras et des algorithmes pour assister la conduite, déployé par une mise à jour logicielle à distance sur les véhicules compatibles.",
-   "applications": "Conduite automatisée supervisée et fonctionnalités de stationnement et de déplacement à basse vitesse sur parking."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Tesla",
-  "lieu": {
-   "nom": "Austin, États-Unis",
-   "lat": 30.267,
-   "lon": -97.743
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 56,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-14T14:23:12.241Z",
-  "dateOriginale": "2026-12-14T14:15:37.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/vroom/2401071-tesla-annonce-le-fsd-en-amerique-du-sud-mais-la-reglementation-nest-pas-encore-prete.html",
-    "titre": "Tesla annonce le FSD en Amérique du Sud, mais la réglementation n’est pas encore prête",
-    "date": "2026-12-14T14:15:37.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/TeslaMotors_HQ_PaloAlto.jpg/1280px-TeslaMotors_HQ_PaloAlto.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Tumbenhaur — CC BY-SA 3.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:TeslaMotors_HQ_PaloAlto.jpg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "d6d74775e6",
-  "titre": "Samsung dépose la marque Z Flex : vers un écran coulissant ?",
-  "titreOriginal": "Voici le nom que choisirait Samsung pour son smartphone à écran coulissant",
-  "chapo": "Le géant coréen a déposé le nom « Z Flex » en Corée du Sud, relançant les spéculations sur l'arrivée prochaine d'un smartphone à écran coulissant ou enroulable dans sa gamme pliable.",
-  "resume": "Samsung prépare le terrain pour un nouveau format de smartphone, potentiellement doté d'un écran extensible. Ce dépôt de marque s'ajoute aux précédentes pistes « Z Roll » et « Z Slide ».",
-  "corps": [
-   "Alors que la gamme Galaxy Z domine le marché des smartphones pliables avec ses modèles Fold et Flip, Samsung semble vouloir diversifier son offre. Le dépôt de la marque « Z Flex » en Corée du Sud suggère une volonté de nommer un appareil capable de modifier sa surface d'affichage. Contrairement aux modèles actuels qui se plient, cet appareil pourrait utiliser un mécanisme coulissant pour passer d'un format compact (16:9) à un format élargi (21:9), optimisé pour la vidéo.",
-   "Bien que la description technique reste volontairement floue pour protéger le secret industriel, ce type de technologie repose sur des écrans OLED flexibles capables de s'enrouler ou de glisser à l'intérieur du châssis. Si les rumeurs évoquent une commercialisation possible à l'horizon 2027, le choix du suffixe « Flex » s'alignerait stratégiquement avec la nomenclature actuelle de la marque, facilitant l'adoption par le grand public."
-  ],
-  "lexique": [
-   {
-    "terme": "Écran enroulable",
-    "definition": "Technologie d'affichage utilisant des matériaux souples (généralement OLED) permettant à l'écran de s'enrouler sur lui-même à l'intérieur d'un boîtier pour gagner de la place."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Samsung_Foldable_Phone.jpg/1280px-Samsung_Foldable_Phone.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Ka Kit Pang — Public domain, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Samsung_Foldable_Phone.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Un écran OLED flexible est monté sur un mécanisme motorisé permettant de déployer une partie de la dalle initialement enroulée ou stockée dans le châssis, augmentant ainsi la surface d'affichage sans changer la taille de l'appareil.",
-   "applications": "Adaptation dynamique de la surface d'affichage pour passer d'un usage nomade (smartphone compact) à un usage multimédia (format large type cinéma)."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Samsung Galaxy",
-  "lieu": {
-   "nom": "Suwon, Corée du Sud",
-   "lat": 37.264,
-   "lon": 127.029
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "concept",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 52,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T14:23:12.241Z",
-  "dateOriginale": "2026-12-14T14:22:58.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/voici-le-nom-que-choisirait-samsung-pour-son-smartphone-a-ecran-coulissant.html",
-    "titre": "Voici le nom que choisirait Samsung pour son smartphone à écran coulissant",
-    "date": "2026-12-14T14:22:58.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://media.ldlc.com/r1600/ld/products/00/06/20/57/LD0006205777.jpg",
-    "credit": "Photo : ldlc.com",
-    "lien": "https://www.ldlc.com/fiche/PB00662820.html?offerId=OF000001459274",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/nZsPWKJ7x8Sj2JP2TknnwM.jpg",
-    "credit": "Photo : global.techradar.com",
-    "lien": "https://global.techradar.com/fr-fr/phones/samsung-galaxy-phones/le-samsung-galaxy-s25-fe-se-devoile-decouvrez-toutes-ses-specifications",
-    "ia": false
-   },
-   {
-    "url": "https://image-us.samsung.com/us/smartphones/galaxy-s23-ultra/images/gallery/Red/1.jpg",
-    "credit": "Photo : archyde.com",
-    "lien": "https://www.archyde.com/samsung-galaxy-s25-s26-ultra-deals-huge-discounts-on-amazon-and-flipkart/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.beebom.com/mobile/samsung-galaxy-s26-ultra-front-back.png",
-    "credit": "Photo : gadgets.beebom.com",
-    "lien": "https://gadgets.beebom.com/mobile-list/samsung-galaxy-s-series-mobile-phones",
     "ia": false
    }
   ],
