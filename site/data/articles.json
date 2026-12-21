@@ -1,5 +1,255 @@
 [
  {
+  "id": "35f378a763",
+  "titre": "Piratage de 1Password : comment un faux entretien d'embauche a piégé le géant de la sécurité",
+  "titreOriginal": "Comment un faux entretien d’embauche a permis de pirater 1Password",
+  "chapo": "Victime d'un piratage complexe né d'un faux test technique de recrutement, l'éditeur de 1Password tire les leçons d'une intrusion assistée par intelligence artificielle.",
+  "resume": "Un développeur de 1Password a été piégé par un faux recruteur qui lui a soumis un exercice de code piégé sur sa machine personnelle. L'attaquant a ensuite rebondi sur son ordinateur professionnel pour voler des dépôts de code GitHub et injecter du code malveillant sur les serveurs américains. Si les coffres-forts chiffrés restent intacts, l'entreprise revoit drastiquement ses processus internes et abandonne Linux sur ses postes de travail.",
+  "corps": [
+   "L'attaque qui a touché 1Password au mois de novembre montre à quel point l'ingénierie sociale reste une arme redoutable contre les entreprises technologiques. Tout a commencé le 14 novembre, lorsqu'un faux recruteur a pris contact avec un développeur de la société. Invité à prouver ses compétences techniques sur son ordinateur personnel à travers un exercice de programmation, le salarié a exécuté un code piégé sans se douter du piège.",
+   "À partir de cette première brèche, le pirate a exploité une connexion SSH active entre l'ordinateur personnel et le poste de travail professionnel du développeur, une machine tournant sous Linux. Entre le 14 et le 17 novembre, l'intrus est parvenu à dérober un jeton d'accès GitHub, lui permettant de télécharger les dépôts privés contenant le code source de 1Password. Le 19 novembre, l'attaquant est allé encore plus loin en injectant du code malveillant directement dans un service serveur, aussitôt déployé en production par le système d'intégration automatisé de l'éditeur.",
+   "L'alerte a heureusement fonctionné rapidement : les équipes de sécurité ont détecté l'anomalie et sont revenues à la version saine du service en seulement 24 minutes, avant de geler les déploiements. Le pirate a toutefois réussi à dérober des noms, adresses email, identifiants internes et certains jetons de récupération. Les données les plus sensibles, à savoir les coffres-forts chiffrés contenant les mots de passe des utilisateurs ainsi que les applications et extensions, sont restées totalement protégées. Seule l'infrastructure américaine en .com a été affectée, épargnant les serveurs européens.",
+   "Dans son rapport technique, 1Password pointe plusieurs failles organisationnelles majeures. L'absence de blocage technique des connexions distantes entrantes, le manque d'outils de sécurité obligatoires sur les machines Linux et la possibilité de déployer du code non revu ont grandement facilité la tâche du hacker. Des indices matériels et l'usage de l'agent OpenCode laissent également penser que l'agresseur s'est appuyé sur l'intelligence artificielle pour générer du code et accélérer ses actions. En réaction, 1Password a pris la décision radicale de bannir progressivement Linux de son parc d'ordinateurs internes au profit d'environnements plus faciles à administrer."
+  ],
+  "lexique": [
+   {
+    "terme": "Ingénierie sociale",
+    "definition": "Technique de manipulation psychologique visant à tromper une personne pour l'inciter à divulguer des données confidentielles ou à exécuter un logiciel piégé."
+   },
+   {
+    "terme": "Connexion SSH",
+    "definition": "Protocole de communication sécurisé permettant de contrôler une machine ou d'échanger des données à distance via un terminal chiffré."
+   },
+   {
+    "terme": "Jeton d'authentification",
+    "definition": "Clé numérique temporaire ou permanente servant à prouver son identité auprès d'un service en ligne sans avoir à retaper son mot de passe."
+   }
+  ],
+  "videos": [
+   "ZfjRC0yJH_c"
+  ],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/1Password_login_screenshot.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Software: 1Password Screenshot: VulcanSphere — Public domain, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:1Password_login_screenshot.webp",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'attaque s'est déroulée en cascade : exécution d'un script malveillant sur une machine personnelle lors d'un prétendu test technique, pivot vers la machine professionnelle via le protocole de communication SSH, vol de jetons d'accès GitHub, puis injection de code dans la chaîne d'intégration continue de l'entreprise.",
+   "innovation": "L'incident illustre la montée en puissance d'attaques sophistiquées combinant ingénierie sociale ciblée et outils d'intelligence artificielle, capables de générer des messages de validation de code très crédibles et d'exécuter des opérations d'intrusion à très grande vitesse.",
+   "applications": "Ce cas d'école pousse l'industrie logicielle à durcir les contrôles des accès distants, à imposer la validation humaine obligatoire sur les déploiements de code et à réévaluer les politiques de gestion des appareils pour le travail hybride.",
+   "limites": "Bien que Linux ne présente aucune faille logicielle intrinsèque dans cette affaire, l'éditeur a préféré abandonner ce système d'exploitation en interne en raison de la difficulté à y standardiser et appliquer uniformément ses outils de surveillance et d'administration."
+  },
+  "format": "complet",
+  "sujetWikipedia": "1Password",
+  "lieu": {
+   "nom": "Toronto, Canada",
+   "lat": 43.653,
+   "lon": -79.383
+  },
+  "modeleIA": "gemini-3.7-flash",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 71,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-21T13:53:57.990Z",
+  "dateOriginale": "2026-12-21T13:47:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274959/comment-un-faux-entretien-dembauche-a-permis-de-pirater-1password/",
+    "titre": "Comment un faux entretien d’embauche a permis de pirater 1Password",
+    "date": "2026-12-21T13:47:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "next.ink",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVXNzUUJJa2ZBWG1PUUhUbkdNVExjV0g2M1B2d0U0a0NZbjZ1OGxsTGxCVkV4Z2M3YWtKUWo1SUJfQVQ5RGdjVnhSODg1cDVrQmV3SVZZNjg4bDJ3NVJxbDRnYzJSYUJzWXdfdHRXY0FrNE5IZ3pfbGo4STFxZkhPQUQzb3VXM2FTNEFtWXR1dTFkUjJp?oc=5",
+    "titre": "Comment un faux entretien d’embauche a permis de pirater 1Password",
+    "date": "2026-12-21T13:47:00.000Z",
+    "langue": "fr",
+    "extrait": "Comment un faux entretien d’embauche a permis de pirater 1Password. Comment un faux entretien d’embauche a permis de pirater 1Password next.ink",
+    "verification": true
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPQmxSTDlHcEtfUFNMMUxrT1lKV2Q0SnBLQmJfTHd4Q19jeGxack5OWVhaLUlYVDBCNG1CVjFYV3dMeUpzaGRkd2MtQWZxTWVzRG5FN2RnRjJNenRXclZzUzFpdC1DWjBvNUJHdDRpUk5yc291dzRKcGlRWUNnUE15ZkhuNmphU3ZyX2h0d2w1a1FwUG9BMm9mUWkwRWxmM1l4MURDcVVlYkxoUlRPUjdMZHY0OGxmUGxlRjZmbE1Hbw?oc=5",
+    "titre": "Piratage de 1Password lié à un faux entretien",
+    "date": "2026-12-18T09:00:05.000Z",
+    "langue": "fr",
+    "extrait": "Piratage de 1Password lié à un faux entretien. Piratage de 1Password lié à un faux entretien KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "908a722528",
+  "titre": "Epic Games mise sur l'IA mais l'interdit à ses joueurs",
+  "titreOriginal": "« Tout ce que nous pourrons améliorer grâce à l’IA, nous le ferons » : Epic Games mise tout sur l’IA, mais vous empêche d’en faire autant sur ses jeux",
+  "chapo": "Epic Games intègre massivement l'intelligence artificielle dans ses outils et jeux, tout en interdisant à ses utilisateurs d'entraîner des modèles d'IA avec le code de ses logiciels.",
+  "resume": "L'éditeur Epic Games a annoncé l'intégration de l'intelligence artificielle dans l'ensemble de ses processus de développement et de ses jeux. En revanche, les nouvelles conditions d'utilisation interdisent formellement aux joueurs d'utiliser le code ou le contenu des jeux pour entraîner des programmes d'IA générative.",
+  "corps": [
+   "Lors de récentes déclarations, le dirigeant d'Epic Games, Tim Sweeney, a affirmé la volonté de son entreprise d'utiliser l'intelligence artificielle pour améliorer et accélérer tous ses processus. L'éditeur derrière Fortnite et le moteur Unreal Engine a ainsi développé un lanceur de jeux à l'aide de l'IA générative et fait face à des interrogations concernant l'utilisation de visuels générés par des machines pour ses jeux.",
+   "Cependant, cette ouverture assumée s'accompagne de restrictions strictes imposées à la communauté. Les nouvelles conditions d'utilisation, prévues pour entrer en vigueur le 21 janvier 2027, interdisent explicitement d'utiliser du code ou du contenu extrait des produits de la marque comme données d'entraînement ou d'entrée pour des programmes d'IA générative, rendant les utilisateurs ou leurs parents responsables en cas de non-respect."
+  ],
+  "lexique": [
+   {
+    "terme": "IA générative",
+    "definition": "Technologie d'intelligence artificielle capable de générer de nouveaux contenus (texte, images, code) à partir de données d'apprentissage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.u03tkRXfoRWdfPMeevVx3w&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/tout-ce-que-nous-pourrons-am%C3%A9liorer-gr%C3%A2ce-%C3%A0-l-ia-nous-le-ferons-epic-games-mise-tout-sur-l-ia-mais-vous-emp%C3%AAche-d-en-faire-autant-sur-ses-jeux/ar-AA2k3wME",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'entreprise utilise l'IA pour automatiser la création et accélérer le développement de ses logiciels, tandis qu'elle interdit contractuellement l'extraction de données de ses jeux pour alimenter des algorithmes d'apprentissage automatique tiers.",
+   "applications": "Développement de logiciels, conception de jeux vidéo et protection de la propriété intellectuelle face aux modèles d'IA générative."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Epic Games",
+  "lieu": {
+   "nom": "Cary, États-Unis",
+   "lat": 35.788,
+   "lon": -78.787
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T13:53:57.990Z",
+  "dateOriginale": "2026-12-21T13:46:14.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3372633_tout-ce-que-nous-pourrons-ameliorer-grace-a-lia-nous-le-ferons-epic-games-mise-tout-sur-lia-mais-vous-empeche-den-faire-autant-sur-ses-jeux",
+    "titre": "« Tout ce que nous pourrons améliorer grâce à l’IA, nous le ferons » : Epic Games mise tout sur l’IA, mais vous empêche d’en faire autant sur ses jeux",
+    "date": "2026-12-21T13:46:14.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "a7152c2411",
+  "titre": "Singapour enquête sur Megaspeed pour contrebande de puces NVIDIA",
+  "titreOriginal": "NVIDIA : un inspecteur spécial nommé à Singapour pour enquêter sur Megaspeed",
+  "chapo": "La cité-État renforce la pression sur l'entreprise Megaspeed, soupçonnée d'alimenter un réseau de contrebande de processeurs graphiques NVIDIA vers la Chine.",
+  "resume": "Un inspecteur aux larges pouvoirs a été nommé à Singapour pour enquêter sur l'entreprise Megaspeed. Cette société est accusée d'être au centre d'un trafic de semi-conducteurs de pointe destinés à des entreprises chinoises.",
+  "corps": [
+   "Le gouvernement de Singapour a décidé de durcir le ton face à l'entreprise Megaspeed en nommant un inspecteur doté de pouvoirs étendus. Cette investigation dépasse le cadre d'une simple enquête pénale et fait suite à de nouvelles allégations relayées récemment lors d'auditions au Congrès américain et dans la presse internationale.",
+   "Bien que basée à Singapour pour ses opérations financières, Megaspeed n'y implante aucun centre de données. Les puces NVIDIA achetées seraient acheminées directement vers des serveurs situés à l'étranger, contournant ainsi les restrictions. La justice locale enquêtait déjà depuis février 2025 sur de potentielles fausses déclarations et infractions liées à ces acquisitions de serveurs."
+  ],
+  "lexique": [
+   {
+    "terme": "GPU",
+    "definition": "Processeur graphique spécialisé, largement utilisé aujourd'hui pour l'entraînement et le fonctionnement des modèles d'intelligence artificielle."
+   }
+  ],
+  "videos": [
+   "riBKFNIX4p8"
+  ],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2279487/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645367-nvidia-un-inspecteur-special-nomme-a-singapour-pour-enqueter-sur-megaspeed.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'entreprise enregistre ses transactions financières à Singapour tout en acheminant les puces électroniques directement vers des centres de données situés dans d'autres pays, échappant aux contrôles physiques locaux.",
+   "applications": "Alimentation en puissance de calcul de centres de données par le biais de semi-conducteurs de pointe."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "NVIDIA",
+  "lieu": {
+   "nom": "Singapour",
+   "lat": 1.352,
+   "lon": 103.82
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T13:53:57.990Z",
+  "dateOriginale": "2026-12-21T13:53:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645367-nvidia-un-inspecteur-special-nomme-a-singapour-pour-enqueter-sur-megaspeed.html",
+    "titre": "NVIDIA : un inspecteur spécial nommé à Singapour pour enquêter sur Megaspeed",
+    "date": "2026-12-21T13:53:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://media.sudouest.fr/31998230/1200x600/20261112144106-42766612.jpg",
+    "credit": "Photo : Sud Ouest",
+    "lien": "https://www.sudouest.fr/international/affaire-nvidia-singapour-nomme-un-inspecteur-aux-larges-pouvoirs-pour-enqueter-sur-megaspeed-31998230.php",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.ORvy5v0yJ9k4o_yD6fFNRQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Le Parisien",
+    "lien": "https://www.leparisien.fr/international/affaire-nvidia-singapour-nomme-un-inspecteur-pour-enqueter-sur-les-activites-de-lentreprise-megaspeed-au-coeur-du-scandale-21-12-2026-RZRQ63UORRDN5DEWFSZX2CWQLY.php",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.JF6o3PeyMEuc-f-16_P4yw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Zonebourse",
+    "lien": "https://www.zonebourse.com/actualite-bourse/affaire-nvidia-enquete-sur-megaspeed-a-singapour-ce7850d2d180f423",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/1a943f012279487/1920x1080/smart/singapour-chip-semi-conducteur.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645367-nvidia-un-inspecteur-special-nomme-a-singapour-pour-enqueter-sur-megaspeed.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2484127/raw.webp?fit=smartCrop&width=720&height=300&hash=40107e1e5e4cf24cd323eb031d80878dff0051da",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645367-nvidia-un-inspecteur-special-nomme-a-singapour-pour-enqueter-sur-megaspeed.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "63f1a9cf22",
   "titre": "EDF mise sur des datacenters de 500 MW sur d'anciens sites",
   "titreOriginal": "Un datacenter près de chez vous ? La règle des 500 MW",
@@ -85424,277 +85674,6 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 2
- },
- {
-  "id": "c5789fe883",
-  "titre": "iOS 27.3 est disponible : découvrez les nouveautés sur iPhone",
-  "titreOriginal": "iOS 27.3 est disponible : quelles sont les nouveautés sur iPhone ?",
-  "chapo": "Apple déploie iOS 27.3, une mise à jour majeure axée sur la santé, l'ergonomie des smartphones pliables et l'intelligence artificielle.",
-  "resume": "Apple a publié le 14 décembre la mise à jour iOS 27.3 pour les iPhone compatibles. Elle apporte une application Santé entièrement repensée, des fonctionnalités inédites pour le modèle pliable iPhone Duo et des améliorations pour Siri AI, bien que certaines options soient encore restreintes en Europe.",
-  "corps": [
-   "Apple vient de lancer iOS 27.3, présentée comme la mise à jour la plus importante depuis le déploiement d'iOS 27. Disponible pour les utilisateurs d'iPhone de l'iPhone 11 et SE de deuxième génération jusqu'aux derniers modèles, elle intègre un nombre de nouveautés particulièrement élevé pour une fin d'année.",
-   "L'un des principaux ajouts concerne l'application Santé, qui fait son retour avec un design moderne et trois onglets principaux : Statistiques, Longévité et Parcourir. Cette nouvelle version calcule notamment un « âge santé » et propose des évaluations physiques. Toutefois, elle requiert un iPhone 15 Pro, 15 Pro Max ou un modèle de la gamme iPhone 16 ou plus récent. En parallèle, Apple Fitness+ inaugure un programme de musculation sur mesure.",
-   "L'iPhone Duo, le smartphone pliable de la marque, profite également de cette mise à jour avec l'arrivée d'une reconnaissance faciale 2D via la caméra frontale externe, d'un verrouillage automatique à la fermeture, ainsi que de nouveaux réglages d'affichage et de navigation dans Safari, comme les onglets verticaux et un mode sombre adaptatif.",
-   "Enfin, Siri AI bénéficie d'une extension de ses capacités avec l'intégration d'applications tierces et le traitement de requêtes plus complexes. Cependant, ces fonctions liées à l'intelligence artificielle d'Apple restent pour l'instant bloquées ou limitées au sein de l'Union européenne."
-  ],
-  "lexique": [
-   {
-    "terme": "Siri AI",
-    "definition": "L'assistant vocal d'Apple enrichi par des fonctionnalités d'intelligence artificielle générative."
-   },
-   {
-    "terme": "iPhone Duo",
-    "definition": "Le modèle de smartphone pliable de la gamme Apple."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://img-api.mac4ever.com/1200/0/420bb6a36b_ios-27-3-beta-3.webp",
-   "credit": "Photo : Mac4ever",
-   "lien": "https://www.mac4ever.com/iphone/199402-ios-27-3-beta-3-quelles-sont-les-nouveautes-pour-l-iphone-et-le-homepod",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La mise à jour s'installe depuis les réglages du téléphone, dans la section Général puis Mise à jour logicielle, pour tous les appareils compatibles.",
-   "innovation": "Une refonte complète de l'application Santé incluant le calcul d'un âge de santé et l'ouverture de Siri AI aux applications tierces.",
-   "applications": "Suivi médical et sportif, personnalisation de programmes d'entraînement et ergonomie optimisée pour les écrans pliables.",
-   "limites": "Certaines fonctionnalités avancées de santé nécessitent des modèles récents d'iPhone, et plusieurs nouveautés liées à Siri AI ne sont pas disponibles dans l'Union européenne."
-  },
-  "format": "complet",
-  "sujetWikipedia": "iOS",
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.332,
-   "lon": -122.031
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 60,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 4,
-  "date": "2026-12-14T18:31:23.527Z",
-  "dateOriginale": "2026-12-14T18:19:16.000Z",
-  "majLe": "2026-12-15T10:10:16.787Z",
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/tech/2401449-ios-27-3-est-disponible-quelles-sont-les-nouveautes-sur-iphone.html",
-    "titre": "iOS 27.3 est disponible : quelles sont les nouveautés sur iPhone ?",
-    "date": "2026-12-14T18:19:16.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "iPhoneAddict.fr",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPek9tNVlaS1dZY21VQndkbjl5Tm1sclpaWEZoMjRJRWd0b1AwRXZuQmhqZ0hDd1VWRFEtYjBTX1JURUVjT3ZZZEY0Qk1HdmR6WGRLdW5ENHlCdkJWMzc4bUZkRlcybjZNOEhuVy1STTVkbWJ4UFcwYndRR3ZvZFRWYUdJYlhCQ2IxeVQtU09ES3VkQktIMjZV?oc=5",
-    "titre": "iOS 27.3 est disponible au téléchargement : voici les nouveautés",
-    "date": "2026-12-14T18:24:39.000Z",
-    "langue": "fr",
-    "extrait": "iOS 27.3 est disponible au téléchargement : voici les nouveautés. iOS 27.3 est disponible au téléchargement : voici les nouveautés iPhoneAddict.fr",
-    "verification": true
-   },
-   {
-    "nom": "Tom's Guide FR",
-    "url": "https://www.tomsguide.fr/ios-27-3-est-disponible-voici-ce-qui-change-sur-votre-iphone/",
-    "titre": "iOS 27.3 est disponible : voici ce qui change sur votre iPhone",
-    "date": "2026-12-15T08:22:11.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/telephone-portable/ios-27-3-est-disponible-sur-iphone-toutes-les-nouveautes-a-retenir-de-la-mise-a-jour-d-apple-n269650.html",
-    "titre": "iOS 27.3 est disponible sur iPhone : toutes les nouveautés à retenir de la mise à jour d’Apple",
-    "date": "2026-12-15T09:47:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 4,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.8ADItlrhNhZJ93Xr6RTzYA&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Numerama via MSN",
-    "lien": "https://www.msn.com/fr-fr/technologie/logiciel/ios-27-3-est-disponible-quelles-sont-les-nouveaut%C3%A9s-sur-iphone/ar-AA2jxrjF",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "cd1bc70745",
-  "titre": "Apple : quatre nouveaux appareils dopés à l'IA en préparation pour 2027",
-  "titreOriginal": "Apple prépare quatre nouveaux produits IA pour 2027",
-  "chapo": "Pour marquer le coup en 2027, Apple préparerait une offensive majeure dans le matériel intégrant l'intelligence artificielle, avec des lunettes, des écouteurs et des dispositifs pour la maison connectée.",
-  "resume": "La firme de Cupertino développerait quatre nouveaux produits incluant des caméras et des capacités d'IA. Ces appareils visent à enrichir l'écosystème de la marque avec des assistants personnels et des outils de sécurité domestique.",
-  "corps": [
-   "Selon les informations relayées par le journaliste Mark Gurman, Apple s'apprête à diversifier son offre matérielle avec quatre nouveaux produits centrés sur l'intelligence artificielle. Cette stratégie ambitieuse, décrite comme sans précédent pour l'entreprise, inclurait des lunettes connectées dotées de caméras capables d'analyser l'environnement pour Siri, ainsi que des écouteurs AirPods également équipés de capteurs visuels pour remplir des fonctions similaires.",
-   "L'effort d'Apple se porterait aussi sur la domotique. La société concevrait une version robotisée de son écran HomeView, dotée d'une base orientable pour suivre l'utilisateur, ainsi qu'un boîtier de sécurité domestique intelligent. Bien que le développement de ces technologies ait rencontré certains défis techniques, le calendrier viserait une sortie pour 2027, année symbolique marquant les vingt ans de l'iPhone."
-  ],
-  "lexique": [
-   {
-    "terme": "Domotique",
-    "definition": "Ensemble des technologies permettant de centraliser et d'automatiser le contrôle des différents équipements d'une maison (chauffage, éclairage, sécurité)."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2476282/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644383-apple-prepare-quatre-nouveaux-produits-ia-pour-2027.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Ces appareils utiliseraient des caméras et des capteurs pour capturer des données visuelles et environnementales, traitées ensuite par des algorithmes d'intelligence artificielle locale pour assister l'utilisateur ou automatiser des tâches de sécurité.",
-   "applications": "Assistance personnelle au quotidien, analyse visuelle de l'environnement, domotique intelligente et surveillance de sécurité domestique."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Apple",
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.323,
-   "lon": -122.032
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T18:31:23.527Z",
-  "dateOriginale": "2026-12-14T18:24:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644383-apple-prepare-quatre-nouveaux-produits-ia-pour-2027.html",
-    "titre": "Apple prépare quatre nouveaux produits IA pour 2027",
-    "date": "2026-12-14T18:24:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.G92CnBJvKQXb19o20Ju4mA&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Worldissmall",
-    "lien": "https://worldissmall.fr/2026/12/14/apple-prevoirait-de-lancer-quatre-nouveaux-produits-dedies-a-lia-en-2027/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.h108MK8HOF2wAzT1hcdpiQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : iPhonote",
-    "lien": "https://www.iphonote.com/actu/391385/apple-quatre-produits-ia-2027",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.JjATeBmB7xQ7Zcktw59Rpw&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : 01net",
-    "lien": "https://www.01net.com/actualites/voici-tous-les-nouveaux-produits-quapple-devrait-lancer-au-printemps-2027.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.vusaet0Z7JthBhc3KiGxKg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Linformatique.org",
-    "lien": "https://www.linformatique.org/apple-huit-produits-premier-semestre-2027/",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Aerial_view_of_Apple_Park_dllu.jpg/1280px-Aerial_view_of_Apple_Park_dllu.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Daniel L. Lu (user:dllu) — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park_dllu.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/c82f3c842476282/1600x900/smart/apple.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644383-apple-prepare-quatre-nouveaux-produits-ia-pour-2027.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "5762eba7da",
-  "titre": "Des clones numériques de médecins pour la recherche pharmaceutique",
-  "titreOriginal": "The AI clone economy",
-  "chapo": "La startup Brox développe des clones basés sur l'intelligence artificielle capables de simuler le raisonnement et les prescriptions de médecins réels pour les laboratoires.",
-  "resume": "La startup Brox crée des clones numériques de médecins formés à partir d'entretiens pour aider les entreprises pharmaceutiques à réaliser des études de marché. Cette technologie soulève des questions sur la capacité de l'IA à modéliser fidèlement la personnalité et le jugement humain.",
-  "corps": [
-   "Le principe est simple : Brox rémunère des médecins pour qu'ils répondent à des séries d'entretiens approfondis. Ces données servent ensuite à entraîner un modèle d'IA capable de simuler leur manière de penser et leurs choix cliniques. Ces clones numériques sont ensuite mis à disposition des laboratoires pharmaceutiques, qui les utilisent pour des études de marché. Cette méthode est présentée comme une alternative plus rapide et moins coûteuse que l'interview directe de praticiens occupés.",
-   "L'efficacité de ces modèles repose sur leur fidélité. Selon Brox, ses clones atteindraient un taux de précision de 87 % par rapport aux réponses réelles des médecins. Cette tendance s'inscrit dans un mouvement plus large de startups, comme Simile, qui cherchent à modéliser les comportements et les préférences humaines à partir de données limitées. Si la technologie semble convaincante pour certains professionnels, elle interroge sur la nature même de notre prédictibilité face aux algorithmes."
-  ],
-  "lexique": [
-   {
-    "terme": "Modèle de langage (LLM)",
-    "definition": "Type d'intelligence artificielle capable de comprendre, générer et simuler le langage humain en prédisant les séquences de mots les plus probables."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.futura-sciences.com/buildsv6/images/largeoriginal/7/e/f/7efcca9647_50209029_intelligence-artificielle-cerveau-humain.jpg",
-   "credit": "Photo : futura-sciences.com",
-   "lien": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-nouvelle-super-intelligence-q-openai-defie-intelligence-humaine-109521/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La technologie utilise des modèles de langage entraînés sur des entretiens structurés avec des experts. En analysant les réponses, l'IA construit une base de connaissances qui reproduit les biais, les préférences et la logique décisionnelle de la personne source.",
-   "applications": "Études de marché pour l'industrie pharmaceutique, simulation de comportements d'experts, aide à la décision pour les entreprises."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Intelligence artificielle",
-  "lieu": {
-   "nom": "New Jersey, États-Unis",
-   "lat": 40.058,
-   "lon": -74.406
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 54,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-14T18:19:35.738Z",
-  "dateOriginale": "2026-12-14T18:07:49.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "MIT Technology Review",
-    "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
-    "titre": "The AI clone economy",
-    "date": "2026-12-14T18:07:49.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.pixabay.com/photo/2025/03/23/20/36/ai-9489503_1280.png",
-    "credit": "Photo : pixabay.com",
-    "lien": "https://pixabay.com/fr/illustrations/ia-intelligence-artificielle-9489503/",
-    "ia": false
-   },
-   {
-    "url": "https://img.phonandroid.com/2017/08/intelligence-artificielle-smartphones-1.jpg",
-    "credit": "Photo : phonandroid.com",
-    "lien": "https://www.phonandroid.com/decryptoid-comment-intelligence-artificielle-transforme-smartphones.html",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]
