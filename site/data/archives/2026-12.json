@@ -71708,5 +71708,193 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "5fc1a9f939",
+  "titre": "Google dévoile apksim : exécuter Android sur Mac sans émulateur",
+  "titreOriginal": "Google a créé un outil pour exécuter des applis Android sur votre Mac",
+  "chapo": "Un nouvel outil expérimental de Google permet de lancer des applications Android directement sur macOS grâce à une architecture hybride optimisée pour les puces Apple Silicon.",
+  "resume": "Google a intégré un module nommé apksim (ou droidsim) à son interface en ligne de commande Android. Cet outil permet d'exécuter des applications Android sur Mac et Linux x86_64 sans machine virtuelle, offrant des performances supérieures aux émulateurs traditionnels grâce à l'utilisation native du processeur de l'hôte.",
+  "corps": [
+   "Google a développé un outil expérimental en ligne de commande baptisé apksim, également identifié sous le nom de droidsim. Intégré à l'interface Android CLI destinée aux développeurs, ce module permet d'exécuter des applications Android directement dans des fenêtres autonomes sur macOS (exclusivement sur les machines équipées d'une puce Apple Silicon) ainsi que sur Linux x86_64. L'objectif principal est de faciliter le test des applications par les développeurs en éliminant la nécessité d'un émulateur dédié ou d'une machine virtuelle.",
+   "L'innovation majeure de cet outil réside dans son architecture hybride. Contrairement aux émulateurs qui simulent un processeur, apksim exécute le code Android sur une version du moteur d'exécution Android (ART) directement compilée pour le processeur de la machine hôte. Pour le code natif, l'outil utilise des shims, de petits connecteurs qui traduisent les requêtes bas niveau d'Android vers macOS. De plus, au lieu de simuler un écran de téléphone, l'application exploite directement la puce graphique de l'ordinateur.",
+   "Cette approche se traduit par des performances nettement supérieures à celles des solutions traditionnelles. Apksim consomme environ 0,5 Go de mémoire vive, contre plus de 4 Go pour le processus QEMU d'un émulateur standard. Le temps de lancement d'une application déjà installée est d'environ une seconde, là où un émulateur en demande plus d'une dizaine. Cette fluidité est également due au fait que l'outil n'héberge qu'une seule application par processus.",
+   "Cependant, cette optimisation implique des limitations fonctionnelles. Comme l'outil ne simule pas un environnement Android complet, les services Google Play ne sont pas disponibles. Par conséquent, les applications qui dépendent de ces services ne pourront pas fonctionner. L'outil reste pour l'instant destiné à un public averti, nécessitant l'installation de l'Android CLI et l'exécution de commandes spécifiques dans le Terminal de macOS pour télécharger et lancer les fichiers APK.",
+   "Pour l'instant, apksim est un outil expérimental. Il nécessite une puce Apple Silicon et une certaine aisance avec la ligne de commande. Google pourrait toutefois s'inspirer de cette technologie pour proposer à l'avenir une solution plus accessible au grand public, permettant d'utiliser des applications Android sur Mac de manière plus intuitive, sans les lourdeurs des émulateurs actuels.",
+   "Ce développement s'inscrit dans une tendance plus large d'interopérabilité entre les systèmes d'exploitation. En permettant l'exécution native de composants Android sur macOS, Google explore de nouvelles frontières pour le développement cross-platform, offrant aux développeurs un environnement de test plus rapide et plus léger que les solutions actuelles."
+  ],
+  "lexique": [
+   {
+    "terme": "Shim",
+    "definition": "Un petit morceau de code qui sert d'intermédiaire ou d'adaptateur pour permettre la communication entre deux logiciels ou systèmes incompatibles, ici entre les appels système Android et macOS."
+   },
+   {
+    "terme": "ART (Android Runtime)",
+    "definition": "Le moteur d'exécution des applications Android. Il est responsable de l'exécution du code Java/Kotlin des applications sur l'appareil."
+   },
+   {
+    "terme": "Émulateur",
+    "definition": "Un logiciel qui simule le fonctionnement d'un autre système d'exploitation ou d'un matériel spécifique. Dans ce contexte, il simule un téléphone Android, ce qui est plus lent et gourmand en ressources que l'exécution native."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/AOSP_Android_Stack.png/330px-AOSP_Android_Stack.png",
+   "credit": "Photo : wikiland.org",
+   "lien": "https://wikiland.org/fr/Android_(operating_system)",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Apksim utilise une version du moteur d'exécution Android (ART) compilée pour le processeur de l'hôte (Apple Silicon). Il emploie des shims pour connecter les appels système Android à macOS et utilise directement la GPU de la machine pour le rendu graphique, évitant ainsi la simulation matérielle complète.",
+   "innovation": "L'exécution d'applications Android sans émulateur ni machine virtuelle, avec une consommation mémoire réduite (0,5 Go contre 4 Go) et des temps de démarrage très courts (1 seconde contre 10+ secondes), grâce à une compilation native du moteur d'exécution.",
+   "applications": "Principalement destiné aux développeurs pour le test rapide d'applications Android sur Mac. À terme, pourrait permettre aux utilisateurs finaux de lancer des apps Android sur macOS si une interface graphique plus simple est développée.",
+   "limites": "Exclusif aux Mac avec puce Apple Silicon (et Linux x86_64). Interface en ligne de commande uniquement. Incompatibilité avec les services Google Play et les applications qui en dépendent. N'exécute qu'une seule application à la fois par processus."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Android",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T14:23:12.241Z",
+  "dateOriginale": "2026-12-14T14:15:03.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/google-a-cree-un-outil-pour-executer-des-applis-android-sur-votre-mac.html",
+    "titre": "Google a créé un outil pour exécuter des applis Android sur votre Mac",
+    "date": "2026-12-14T14:15:03.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMWZ2UUtFNVIyLTdBdUYxZkhLRjE5Y0lNQWlXOU16ZTV2SU5fRDJvTkVHVVcySzJXcFRaellEUUhfbGU2Y0tVM2dzT1hMZFlaejIxVFhxd1gxMm5ZcEVKTWJXdDZ2UU12ZXo4clR4UG5tWEtYWFV4NHNMaGc2ekljNmpBQkhvN2V5Z3FsdVdvNE8yd3pqRG4zVnhENVlfODFvTkZvUkZjT1piZDA?oc=5",
+    "titre": "Google a créé un outil pour exécuter des applis Android sur votre Mac",
+    "date": "2026-12-14T14:15:03.000Z",
+    "langue": "fr",
+    "extrait": "Google a créé un outil pour exécuter des applis Android sur votre Mac. Google a créé un outil pour exécuter des applis Android sur votre Mac 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/831772869/original/1bc352b38c/1?v=1",
+    "credit": "Photo : fr.scribd.com",
+    "lien": "https://fr.scribd.com/document/831772869/D-veloppement-sous-Android",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/617194913/original/029e469c93/1?v=1",
+    "credit": "Photo : scribd.com",
+    "lien": "https://www.scribd.com/document/617194913/Cours-Mr-rhofir-Android-Initiation",
+    "ia": false
+   },
+   {
+    "url": "https://gbaike-image.cdn.bcebos.com/730e0cf3d7ca7bcb0416c6abbe096b63f724a8c0/730e0cf3d7ca7bcb0416c6abbe096b63f724a8c0_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_400,limit_1",
+    "credit": "Photo : baike.baidu.com",
+    "lien": "https://baike.baidu.com/fr/item/Android/1542755",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "44e077a227",
+  "titre": "Cyberattaques : l'IA accélère les intrusions dans 80 agences américaines",
+  "titreOriginal": "Cyberattaques : l’IA utilisée pour cibler près de 80 agences gouvernementales américaines",
+  "chapo": "Une campagne de cyberattaques massive a frappé des institutions américaines stratégiques, dont la NASA. Les assaillants ont utilisé l'intelligence artificielle pour automatiser l'exploitation d'une faille critique dans les serveurs Microsoft.",
+  "resume": "Des pirates informatiques ont exploité une vulnérabilité critique nommée NemesIIS pour infiltrer près de 80 organismes publics américains. L'utilisation d'outils d'intelligence artificielle a permis d'accélérer drastiquement la vitesse d'exécution de ces attaques.",
+  "corps": [
+   "L'incident repose sur l'exploitation de 'NemesIIS', une faille de sécurité critique affectant Internet Information Services (IIS), le serveur web de Microsoft présent sur Windows Server. Cette vulnérabilité, notée 9,8 sur 10 en gravité, permet à un attaquant d'exécuter du code à distance via une requête HTTP unique, sans nécessiter d'authentification. La rapidité de l'attaque a été démultipliée par l'usage d'outils d'IA, permettant aux pirates d'opérer jusqu'à 100 fois plus vite qu'avec des méthodes conventionnelles. Des chercheurs ont d'ailleurs noté que cette même faille avait été identifiée initialement grâce à l'IA.",
+   "Parmi les cibles identifiées figurent des institutions sensibles telles que la NASA, le département de l'Énergie américain et le laboratoire national d'Oak Ridge. Les données exposées accidentellement par les attaquants ont permis aux sociétés de cybersécurité SocRadar et Hudson Rock de confirmer l'ampleur de l'intrusion, avec au moins 80 agences touchées. Si Microsoft a déployé un correctif le 8 décembre, l'événement souligne la nouvelle ère de la cyberguerre où l'automatisation par l'IA permet de transformer une vulnérabilité logicielle en une menace systémique immédiate."
+  ],
+  "lexique": [
+   {
+    "terme": "NemesIIS",
+    "definition": "Une vulnérabilité critique (CVE) affectant le serveur web Microsoft IIS, permettant l'exécution de code à distance sans mot de passe."
+   },
+   {
+    "terme": "Artex",
+    "definition": "Un framework de test d'intrusion utilisant l'intelligence artificielle pour automatiser la reconnaissance réseau et l'exploitation de failles."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/images_c98c86a28b.jpeg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-l-ia-utilisee-pour-cibler-pres-de-80-agences-gouvernementales-americaines",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les attaquants utilisent des frameworks de test d'intrusion assistés par IA (comme Artex) pour scanner et exploiter automatiquement des vulnérabilités logicielles (ici NemesIIS) sur des serveurs web, permettant une compromission rapide sans intervention humaine manuelle constante.",
+   "applications": "Cybersécurité offensive, tests d'intrusion automatisés, exploitation de vulnérabilités à grande échelle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft",
+  "lieu": {
+   "nom": "Washington, États-Unis",
+   "lat": 38.895,
+   "lon": -77.036
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T14:23:12.241Z",
+  "dateOriginale": "2026-12-14T14:04:29.000Z",
+  "majLe": "2026-12-14T15:03:02.827Z",
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-l-ia-utilisee-pour-cibler-pres-de-80-agences-gouvernementales-americaines",
+    "titre": "Cyberattaques : l’IA utilisée pour cibler près de 80 agences gouvernementales américaines",
+    "date": "2026-12-14T14:04:29.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/cyberattaque-a-la-nasa-et-sur-un-site-nucleaire-l-ia-a-permis-a-deux-pirates-d-infiltrer-80-administrations-americaines-n269613.html",
+    "titre": "Cyberattaque à la Nasa et sur un site nucléaire : l'IA a permis à deux pirates d'infiltrer 80 administrations américaines",
+    "date": "2026-12-14T14:46:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/ey_france_pole_defense_securite_siege_5c17f3bf23.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-l-ia-utilisee-pour-cibler-pres-de-80-agences-gouvernementales-americaines",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/capgemini_frontier_ai_cybersecurity_rapport_couverture_b658c82b77.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-l-ia-utilisee-pour-cibler-pres-de-80-agences-gouvernementales-americaines",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
