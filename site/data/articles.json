@@ -1,5 +1,351 @@
 [
  {
+  "id": "1704640918",
+  "titre": "Incident majeur sur le chantier du datacenter IA de Nscale en Virginie-Occidentale",
+  "titreOriginal": "Nscale : un effondrement partiel fragilise le chantier de son datacenter destiné à Anthropic",
+  "chapo": "L'effondrement partiel de la structure métallique du Monarch Compute Campus, destiné à Anthropic, fragilise un projet stratégique de 45 milliards de dollars.",
+  "resume": "Une partie de la charpente du futur datacenter de Nscale s'est effondrée sous l'effet de vents violents en Virginie-Occidentale. Cet incident s'ajoute aux difficultés de financement qui ont déjà suspendu les travaux de ce campus destiné à héberger les modèles d'IA d'Anthropic.",
+  "corps": [
+   "Le chantier du Monarch Compute Campus, situé dans le comté de Mason en Virginie-Occidentale, a été marqué par un incident structurel au début du mois de décembre. Selon le Financial Times, des éléments de la charpente métallique d'un bâtiment en construction ont cédé sous l'effet de vents violents, endommageant également une grue mobile et au moins deux chariots élévateurs. Bien que le site fût inoccupé au moment des faits, l'entreprise a sécurisé la zone et lancé une enquête pour déterminer les causes exactes de l'effondrement.",
+   "Cet accident intervient dans un contexte déjà tendu pour Nscale, la société britannique soutenue par Nvidia. Le projet, qui doit fournir jusqu'à 460 MW de capacité de calcul à Anthropic pour ses modèles comme Claude, représente un enjeu financier colossal avec des accords estimés à 45 milliards de dollars. Les travaux avaient déjà été suspendus le 9 décembre en raison de difficultés à finaliser le financement global du projet, incluant les bâtiments, les infrastructures électriques et l'acquisition des équipements informatiques. La reprise des activités est attendue au premier trimestre 2027, après la clôture de cette opération financière.",
+   "Au-delà de l'incident américain, Nscale fait face à une série de problèmes opérationnels sur ses autres sites en Norvège, au Portugal et au Texas, incluant des fuites, des incendies de transformateurs et des complications administratives. Ces difficultés soulignent la complexité de la construction d'infrastructures massives dédiées à l'intelligence artificielle, où les contraintes techniques, énergétiques et financières se conjuguent pour ralentir le déploiement des capacités de calcul nécessaires au secteur."
+  ],
+  "lexique": [
+   {
+    "terme": "Datacenter IA",
+    "definition": "Centre de données spécifiquement conçu pour héberger des serveurs équipés de processeurs graphiques (GPU) ou d'accélérateurs dédiés au calcul intensif requis par les modèles d'intelligence artificielle."
+   },
+   {
+    "terme": "Capacité de calcul (MW)",
+    "definition": "Mesure de la puissance électrique maximale qu'une infrastructure peut consommer pour alimenter ses équipements informatiques, exprimée en mégawatts."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/financial_times_08afb4b451.avif",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/nscale-un-effondrement-partiel-fragilise-le-chantier-de-son-datacenter-destine-a-anthropic",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le Monarch Compute Campus est conçu pour fournir une capacité de calcul massive (jusqu'à 460 MW) destinée à l'entraînement et à l'inférence de modèles d'intelligence artificielle. Il repose sur une infrastructure lourde combinant bâtiments industriels, réseaux électriques haute puissance et équipements serveurs spécialisés (GPU).",
+   "applications": "Développement et exploitation des modèles d'IA d'Anthropic, notamment la famille Claude, nécessitant des ressources de calcul intensives pour l'entraînement et le service en temps réel."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Nscale",
+  "lieu": {
+   "nom": "Mason County, Virginie-Occidentale, États-Unis",
+   "lat": 38.4,
+   "lon": -81.9
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T10:03:36.798Z",
+  "dateOriginale": "2026-12-21T09:52:33.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/nscale-un-effondrement-partiel-fragilise-le-chantier-de-son-datacenter-destine-a-anthropic",
+    "titre": "Nscale : un effondrement partiel fragilise le chantier de son datacenter destiné à Anthropic",
+    "date": "2026-12-21T09:52:33.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_18_a_15_32_50_881995ea0d.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/nscale-un-effondrement-partiel-fragilise-le-chantier-de-son-datacenter-destine-a-anthropic",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/datacenters_8f721441d4.webp",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/nscale-un-effondrement-partiel-fragilise-le-chantier-de-son-datacenter-destine-a-anthropic",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "da1a095a0f",
+  "titre": "Anthropic présente Rattle, un langage pour sécuriser le code IA",
+  "titreOriginal": "Anthropic dévoile Rattle, un langage pour vérifier le code généré par l'IA",
+  "chapo": "Pour répondre aux défis de fiabilité du code généré par l'intelligence artificielle, Anthropic lance Rattle, un langage de programmation expérimental combinant vérification formelle et compilation sécurisée.",
+  "resume": "Anthropic a publié sur GitHub un nouveau langage de programmation expérimental nommé Rattle, conçu pour associer la génération de code par IA à une vérification formelle rigoureuse. Ce projet vise à garantir la correction mathématique des programmes jusqu'aux instructions exécutées par le processeur.",
+  "corps": [
+   "Inspiré de la syntaxe et de la gestion de mémoire de Rust, Rattle intègre des mécanismes de vérification formelle avancés. Les développeurs peuvent utiliser des annotations spécifiques, telles que 'requires' et 'ensures', pour définir les conditions d'exécution et les garanties des fonctions. Ces contrats sont analysés par AnTT, un assistant de preuve développé par l'éditeur de Claude, afin de transformer les spécifications en obligations de preuve mathématique à chaque étape de la compilation.",
+   "Le langage se distingue par sa volonté de couvrir l'intégralité de la chaîne de compilation en fournissant un modèle formel de processeurs x86 et de processus Linux. Les premiers tests d'Anthropic démontrent l'efficacité de cette approche, notamment avec une version vérifiée de la bibliothèque de compression zlib qui surpasse en vitesse certaines références non vérifiées, tout en incluant des démonstrations pour des moteurs de rendu graphique."
+  ],
+  "lexique": [
+   {
+    "terme": "Vérification formelle",
+    "definition": "Approche mathématique visant à prouver la correction d'un système informatique par rapport à une spécification formelle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/000000108360_058752b7cd.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-devoile-rattle-un-langage-pour-verifier-le-code-genere-par-l-ia",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Rattle associe la génération de code à des contrats de vérification (requires et ensures) traités par l'assistant de preuve AnTT. Le compilateur transforme ces spécifications en obligations de preuve pour s'assurer que chaque étape de transformation conserve la sémantique du programme jusqu'aux instructions x86.",
+   "applications": "Sécurisation de la production logicielle assistée par IA, développement de bibliothèques critiques et de moteurs de calcul vérifiés mathématiquement."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T10:03:36.798Z",
+  "dateOriginale": "2026-12-21T09:51:12.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-devoile-rattle-un-langage-pour-verifier-le-code-genere-par-l-ia",
+    "titre": "Anthropic dévoile Rattle, un langage pour vérifier le code généré par l'IA",
+    "date": "2026-12-21T09:51:12.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/openai_agents_ia_eim1_derive_objectifs_59f66f3a50.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-devoile-rattle-un-langage-pour-verifier-le-code-genere-par-l-ia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/google_gemini_helium_agents_ia_couts_inference_3b68e32d15.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-devoile-rattle-un-langage-pour-verifier-le-code-genere-par-l-ia",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "b2c94e2e2b",
+  "titre": "Le grand défi de l'infrastructure IA : quand les données et les GPU sont séparés",
+  "titreOriginal": "Your GPUs are rented in one cloud and your data lives in another",
+  "chapo": "Les entreprises confrontées à la pénurie de puces spécialisées adoptent une architecture fragmentée : les calculs d'intelligence artificielle s'exécutent dans un cloud tandis que les données restent stockées ailleurs, créant de nouveaux défis techniques.",
+  "resume": "La séparation entre les serveurs de calcul GPU et le stockage des données d'entreprise pose des difficultés logistiques majeures. Déplacer des pétaoctets d'informations reste complexe et coûteux, poussant les organisations à maintenir leurs données sur place.",
+  "corps": [
+   "Pour répondre rapidement aux besoins en intelligence artificielle, de nombreuses entreprises ont loué des capacités de calcul auprès de fournisseurs spécialisés ou de clouds dédiés. Cependant, les données stratégiques restent ancrées dans des environnements existants, dictées par des impératifs de sécurité, de gouvernance et de coûts de transfert élevés. Cette architecture éclatée, où le calcul et les données résident dans des lieux différents, complique l'entraînement des modèles et les requêtes d'inférence en raison de la distance entre les infrastructures.",
+   "Ce phénomène, lié à la difficulté de déplacer massivement des données sensibles, transforme la stratégie informatique des organisations. Le problème principal ne réside plus seulement dans l'accès aux processeurs graphiques, mais dans la capacité à relier efficacement ces ressources de calcul aux bases de données réparties dans les différents nuages informatiques et centres de stockage locaux."
+  ],
+  "lexique": [
+   {
+    "terme": "GPU",
+    "definition": "Processeur graphique hautement parallélisé, largement utilisé pour accélérer les calculs d'intelligence artificielle."
+   },
+   {
+    "terme": "Inférence",
+    "definition": "Phase durant laquelle un modèle d'intelligence artificielle formé applique ses connaissances pour répondre à une requête."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les modèles d'intelligence artificielle nécessitent un flux constant de données pour l'entraînement et l'inférence, obligeant les systèmes à relier des serveurs de calcul hébergés à distance aux espaces de stockage d'origine via des réseaux haut débit.",
+   "applications": "Optimisation des architectures cloud pour l'intelligence artificielle dans les grandes entreprises et gestion des flux de données à grande échelle."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 52,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-21T10:03:36.798Z",
+  "dateOriginale": "2026-12-21T10:03:13.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4263157/your-gpus-are-rented-in-one-cloud-and-your-data-lives-in-another.html",
+    "titre": "Your GPUs are rented in one cloud and your data lives in another",
+    "date": "2026-12-21T10:03:13.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "lieuEssai": 1
+ },
+ {
+  "id": "559f595b93",
+  "titre": "PS6 : Sony mise sur l'IA pour perfectionner le ray tracing",
+  "titreOriginal": "PS6 : Sony veut utiliser l’IA pour améliorer son ray tracing sur tous les jeux",
+  "chapo": "Un nouveau brevet déposé par Sony suggère que la future console PlayStation 6 utilisera l'intelligence artificielle pour optimiser le rendu du ray tracing et éliminer les défauts visuels.",
+  "resume": "Sony explore l'utilisation d'une intelligence artificielle basée sur le cloud pour améliorer le ray tracing sur sa future console, la PS6. Cette technologie vise à s'adapter aux besoins spécifiques de chaque jeu pour supprimer le bruit visuel.",
+  "corps": [
+   "Un brevet récent attribué à Sony indique que la firme japonaise envisage d'intégrer des fonctionnalités d'intelligence artificielle avancées dans sa future console, la PS6. Alors que le ray tracing actuel sur PS5 génère parfois du bruit visuel en raison d'une gestion uniformisée, le constructeur souhaite introduire une méthode plus personnalisée pour chaque titre vidéoludique.",
+   "Le système décrit repose sur une architecture d'apprentissage utilisant le cloud. Des séquences de jeu seraient d'abord analysées et nettoyées par une première IA distante, avant qu'une seconde intelligence artificielle n'adapte ces corrections aux spécificités graphiques de chaque jeu. Toutefois, des interrogations subsistent quant à l'acceptation de cette méthode par les studios de développement, notamment en matière de sécurité et de fuites de données."
+  ],
+  "lexique": [
+   {
+    "terme": "Ray tracing",
+    "definition": "Technique de synthèse d'image simulant le comportement physique de la lumière pour produire des reflets et des ombres ultra-réalistes."
+   },
+   {
+    "terme": "PSSR",
+    "definition": "Technologie de mise à l'échelle par intelligence artificielle développée par Sony pour ses consoles."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://m.media-amazon.com/images/I/51NbBH89m1L._AC_SL1500_.jpg",
+   "credit": "Photo : amazon.co.uk",
+   "lien": "https://www.amazon.co.uk/Playstation-Console-5-Numérique-Slim/dp/B0CLTBHXWQ",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le procédé utilise une méthode dite professeur-élève impliquant deux intelligences artificielles : la première traite les images dans le cloud pour éliminer les défauts, tandis que la seconde applique ces optimisations en fonction des spécificités du moteur graphique de chaque jeu.",
+   "applications": "Amélioration du rendu graphique et de la fidélité visuelle des jeux vidéo sur console de salon grâce à l'élimination des artéfacts liés au ray tracing."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "PlayStation",
+  "lieu": {
+   "nom": "Tokyo, Japon",
+   "lat": 35.676,
+   "lon": 139.65
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T10:03:36.798Z",
+  "dateOriginale": "2026-12-21T10:03:05.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/ps6-sony-veut-utiliser-lia-pour-ameliorer-son-ray-tracing-sur-tous-les-jeux.html",
+    "titre": "PS6 : Sony veut utiliser l’IA pour améliorer son ray tracing sur tous les jeux",
+    "date": "2026-12-21T10:03:05.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/b8e7683d-27a4-406a-aa50-5cc57fb988b5.jpg",
+    "credit": "Photo : bestbuy.com",
+    "lien": "https://www.bestbuy.com/site/reviews/playstation-5-slim-console-digital-edition-30th-anniversary-limited-edition-bundle-playstation-5/10886728",
+    "ia": false
+   },
+   {
+    "url": "https://assets-prd.ignimgs.com/2023/10/10/ps5-slim-comparison-1696966709023.jpg",
+    "credit": "Photo : prohardver.hu",
+    "lien": "https://prohardver.hu/tema/bemutatta_a_vekonyabb_playstation_5-ot_a_sony/friss.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "3eeb089203",
+  "titre": "Bug de lecture vidéo : évitez le nouveau pilote AMD",
+  "titreOriginal": "N’installez pas le dernier pilote AMD Adrenalin si vous avez une Radeon RX 6000 ou RX 7000",
+  "chapo": "Le dernier pilote graphique AMD Adrenalin provoque des saccades lors de la lecture vidéo sur les cartes Radeon RX 6000 et RX 7000.",
+  "resume": "La mise à jour de décembre du pilote AMD Adrenalin engendre des bugs de lecture vidéo avec l'accélération matérielle. AMD recommande de revenir à une version précédente en attendant un correctif.",
+  "corps": [
+   "Déployée le 16 décembre, la version 26.12.1 du pilote Adrenalin d'AMD devait initialement corriger des soucis de lecture sur YouTube. Cependant, elle génère des boucles d'images et des saccades sur de nombreuses cartes graphiques des séries Radeon RX 6000 et RX 7000. Le problème concerne l'accélération matérielle, affectant aussi bien les navigateurs web que des applications comme Discord, Microsoft Teams, WhatsApp Web et Steam.",
+   "Face à ces difficultés, les utilisateurs concernés doivent soit désactiver l'accélération matérielle, soit rétrograder vers la version 26.11.2 du pilote. Pour effectuer ce retour en arrière, AMD préconise d'utiliser son utilitaire Cleanup Utility afin de nettoyer proprement l'ancienne installation. L'entreprise indique enquêter sur le dysmfonctionnement, sans toutefois avancer de date pour la diffusion d'un correctif."
+  ],
+  "lexique": [
+   {
+    "terme": "Accélération matérielle",
+    "definition": "Technologie permettant de confier certaines tâches, comme le décodage vidéo, au processeur graphique (GPU) plutôt qu'au processeur central (CPU) pour de meilleures performances."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.xhTQrVQA75K5B_gqku8bGw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : MSN",
+   "lien": "https://www.msn.com/fr-fr/technologie/mat%C3%A9riel-et-appareils/n-installez-pas-le-dernier-pilote-amd-adrenalin-si-vous-avez-une-radeon-rx-6000-ou-rx-7000/ar-AA2k2095",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le pilote graphique gère la communication entre le système d'exploitation, les applications et la carte graphique, notamment en déléguant le décodage vidéo au processeur graphique (GPU) grâce à l'accélération matérielle.",
+   "applications": "Affichage de vidéos sur les navigateurs web et les applications de communication ou de jeu."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "AMD Radeon",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T10:03:36.798Z",
+  "dateOriginale": "2026-12-21T09:56:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/amd/3372635_ninstallez-pas-le-dernier-pilote-amd-adrenalin-si-vous-avez-une-radeon-rx-6000-ou-rx-7000",
+    "titre": "N’installez pas le dernier pilote AMD Adrenalin si vous avez une Radeon RX 6000 ou RX 7000",
+    "date": "2026-12-21T09:56:28.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "0a4ee00c43",
   "titre": "Samsung mise sur le MicroLED pour ses futures montres",
   "titreOriginal": "Galaxy Watch Ultra 3 : Samsung miserait sur le MicroLED alors qu’Apple et Garmin ont déjà jeté l’éponge",
@@ -85443,452 +85789,5 @@
   "galerie": [],
   "photosOK": 2,
   "videoFr": true
- },
- {
-  "id": "153dac964d",
-  "titre": "Samsung : le module RegiStar ajoute des raccourcis physiques aux Galaxy",
-  "titreOriginal": "Samsung Galaxy : cette fonction cachée transforme le dos et le bouton d’alimentation de votre smartphone en raccourcis",
-  "chapo": "Via son écosystème de personnalisation Good Lock, Samsung propose RegiStar, un module logiciel permettant de transformer le dos et le bouton d'alimentation des smartphones Galaxy en zones d'interaction tactiles.",
-  "resume": "Le module RegiStar de Samsung permet d'assigner des actions spécifiques à des gestes sur le dos du téléphone ou à des pressions sur le bouton d'alimentation. Cette fonctionnalité logicielle étend les capacités d'interaction physique des appareils Galaxy compatibles.",
-  "corps": [
-   "Samsung enrichit les capacités de ses smartphones grâce à RegiStar, un module intégré à sa suite de personnalisation Good Lock. Ce logiciel permet de détourner les composants matériels existants pour créer de nouveaux raccourcis physiques. Concrètement, les utilisateurs peuvent configurer le dos de leur appareil pour déclencher des actions spécifiques via des tapotements, ou transformer le bouton d'alimentation en un déclencheur multifonction, similaire à un bouton d'action dédié.",
-   "Cette solution logicielle, disponible via le Galaxy Store, offre une alternative aux fonctionnalités natives souvent limitées sur les appareils mobiles. En permettant une réorganisation des paramètres et l'ajout de commandes gestuelles, RegiStar illustre la stratégie de Samsung visant à offrir une flexibilité accrue sur l'interface utilisateur de ses terminaux, sans nécessiter de modification matérielle."
-  ],
-  "lexique": [
-   {
-    "terme": "Good Lock",
-    "definition": "Suite logicielle développée par Samsung permettant de personnaliser en profondeur l'interface utilisateur et les fonctionnalités système des smartphones Galaxy."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyZDdkMGFiMTI4MGQ0NzI0OTQwYjY4NWIzOTE0NmM3Njk?width=1260&height=708&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=cdd9d4123e948398df5f90253b8d5ebc3a5bffb3bf12585e4ac69f351bdedfc3",
-   "credit": "Photo : ouest-france.fr",
-   "lien": "https://www.ouest-france.fr/shopping/marques/back-market/le-samsung-galaxy-passe-de-1337-a-315-euros-ce-jeudi-plus-de-1-000-euros-rayes-dun-coup-sur-ce-smartphone-qui-deborde-de-puissance-eb5a6034-ed6c-11f1-abac-4b71c6510ef6",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le module utilise les capteurs de mouvement et l'interface de gestion des boutons physiques du système d'exploitation pour détecter des pressions ou des tapotements spécifiques, lesquels sont ensuite mappés vers des commandes logicielles définies par l'utilisateur.",
-   "applications": "Lancement rapide d'applications, capture d'écran, activation de la lampe torche ou déclenchement de fonctions système via des gestes physiques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Samsung Galaxy",
-  "lieu": {
-   "nom": "Suwon, Corée du Sud",
-   "lat": 37.264,
-   "lon": 127.029
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T15:16:28.574Z",
-  "dateOriginale": "2026-12-14T15:10:20.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/samsung-galaxy-dos-bouton-alimentation-raccourcis-registar-good-lock.html",
-    "titre": "Samsung Galaxy : cette fonction cachée transforme le dos et le bouton d’alimentation de votre smartphone en raccourcis",
-    "date": "2026-12-14T15:10:20.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyZWI3Y2I2MmUyNTA4OTg2MTE4ZjJhNzY4Y2Y1Yzk2Y2U?width=1260&height=708&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=defa1de0ae6da8aa18422054f84621ece582c6ebc0659a3fec34bd59c291e475",
-    "credit": "Photo : ouest-france.fr",
-    "lien": "https://www.ouest-france.fr/shopping/marques/back-market/ce-samsung-galaxy-passe-de-1-072-a-296-euros-ce-dimanche-un-concentre-de-puissance-qui-encaisse-jeux-photos-et-applis-sans-jamais-faiblir-4ae1a9aa-ef15-11f1-a017-cdc15e202018",
-    "ia": false
-   },
-   {
-    "url": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyZGNmYjNlNGNlMDdmMzZkNjVkZDdmNWI4YjUyYTBmYTc?width=1260&height=708&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=8be37d7b155f347f793716b81d7053a91ec81963558d1553956e6458762295bf",
-    "credit": "Photo : ouest-france.fr",
-    "lien": "https://www.ouest-france.fr/shopping/marques/back-market/ce-smartphone-samsung-galaxy-passe-de-1337-a-315-euros-a-ce-prix-difficile-de-trouver-plus-puissant-pour-remplacer-un-telephone-fatigue-2fdb98ce-eefb-11f1-a017-cdc15e202018",
-    "ia": false
-   },
-   {
-    "url": "https://img.20mn.fr/Vcc-HZfORUmg7kRbVDjY7ik/1444x920_pourquoi-payer-1000-pour-le-dernier-smartphone-samsung-quand-le-galaxy-s20-fe-est-a-seulement-160",
-    "credit": "Photo : 20minutes.fr",
-    "lien": "https://www.20minutes.fr/guide-achat/high-tech-image/4268900-20261210-pourquoi-payer-1000-dernier-smartphone-samsung-quand-galaxy-s20-fe-seulement-160",
-    "ia": false
-   },
-   {
-    "url": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyNDY1NWFiMDcyYzAzNGMyNDRkZjc2ODg1ZmIwYjVjYzI?width=630&height=354&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=eef68437058358e93570c2f942622eb07311725aa44b84a018fb8a21b21b0f6a",
-    "credit": "Photo : ouest-france.fr",
-    "lien": "https://www.ouest-france.fr/shopping/high-tech/smartphone/le-tout-dernier-samsung-galaxy-sorti-en-2026-croule-sous-les-commandes-ce-vendredi-11-decembre-depuis-quil-est-a-ce-prix-jamais-vu-1831b326-f4bd-11f1-af69-3079f260c458",
-    "ia": false
-   }
-  ]
- },
- {
-  "id": "1e1401af21",
-  "titre": "Cybersécurité : le protocole HDCP 2.x mis à mal par une IA",
-  "titreOriginal": "Netflix décrypté en 4K par une IA : des clés HDCP oubliées dans 303 moniteurs ont suffi à casser HDCP",
-  "chapo": "Une faille majeure dans la protection des contenus 4K a été révélée par un chercheur. En utilisant une IA pour scanner des firmwares, il a pu extraire les clés de chiffrement de centaines de moniteurs.",
-  "resume": "Un chercheur en cybersécurité a utilisé un agent IA pour extraire des clés privées HDCP 2.x dissimulées dans les firmwares de nombreux moniteurs. Cette découverte permet théoriquement de contourner la protection contre la copie des flux vidéo 4K.",
-  "corps": [
-   "Le chercheur Xusheng Li, de l'éditeur Vector 35, a mis au point une méthode automatisée pour analyser les firmwares de moniteurs informatiques. En utilisant un agent basé sur l'intelligence artificielle, il a passé au crible 814 images de logiciels internes. Résultat : l'IA a identifié 12 identités de récepteurs et leurs clés privées associées, réparties sur 303 modèles d'écrans provenant de constructeurs majeurs comme Samsung, LG, ASUS, Dell ou encore Alienware.",
-   "Pour valider cette découverte, le chercheur a combiné ces clés avec une constante secrète (LC128) extraite d'un smartphone. Il a ensuite programmé un récepteur HDCP sur une carte de développement AMD/Xilinx. Ce montage a permis de décrypter avec succès un flux vidéo 4K protégé, démontrant une vulnérabilité critique dans l'implémentation du protocole HDCP 2.x sur de nombreux appareils du marché. L'organisme DCP, en charge de cette norme, a été alerté de la situation."
-  ],
-  "lexique": [
-   {
-    "terme": "HDCP (High-bandwidth Digital Content Protection)",
-    "definition": "Protocole de protection des contenus numériques conçu pour empêcher la copie illégale de flux vidéo lors de leur transmission entre une source (lecteur, PC) et un écran."
-   },
-   {
-    "terme": "Firmware",
-    "definition": "Logiciel interne intégré directement dans un matériel pour contrôler son fonctionnement et ses communications."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.hSAhQ8SvoS4lcM8SE42Ryg&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/%C3%A9lectronique-grand-public/netflix-d%C3%A9crypt%C3%A9-en-4k-par-une-ia-des-cl%C3%A9s-hdcp-oubli%C3%A9es-dans-303-moniteurs-ont-suffi-%C3%A0-casser-hdcp/ar-AA2jwwXW",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'agent IA analyse automatiquement les firmwares pour détecter des certificats et clés privées HDCP laissés par erreur par les fabricants. Ces données, couplées à la constante secrète LC128, permettent de simuler un récepteur légitime et de déchiffrer le flux vidéo protégé.",
-   "applications": "Analyse de vulnérabilités matérielles, recherche en cryptographie, tests de sécurité sur les protocoles de protection des contenus numériques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "High-bandwidth Digital Content Protection",
-  "lieu": {
-   "nom": "États-Unis",
-   "lat": 37.09,
-   "lon": -95.713
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T15:16:28.574Z",
-  "dateOriginale": "2026-12-14T15:07:55.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/3364403_netflix-decrypte-en-4k-par-une-ia-des-cles-hdcp-oubliees-dans-303-moniteurs-ont-suffi-a-casser-hdcp",
-    "titre": "Netflix décrypté en 4K par une IA : des clés HDCP oubliées dans 303 moniteurs ont suffi à casser HDCP",
-    "date": "2026-12-14T15:07:55.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": []
- },
- {
-  "id": "bc256a134d",
-  "titre": "PC portables gaming : les nouvelles puces Nvidia GeForce RTX 50 arrivent",
-  "titreOriginal": "De la RTX 5060 à la RTX 5090 : voici 5 PC portables gaming en promo pour se faire plaisir avant Noël",
-  "chapo": "La nouvelle génération de processeurs graphiques Nvidia GeForce RTX 50 équipe désormais les premiers PC portables gaming, marquant une évolution dans les performances mobiles.",
-  "resume": "Les nouveaux ordinateurs portables intègrent les puces graphiques Nvidia GeForce RTX 50, utilisant la mémoire GDDR7 pour améliorer les capacités de calcul. Ces machines visent à répondre aux besoins croissants en puissance pour le traitement graphique et le jeu vidéo.",
-  "corps": [
-   "Le marché des ordinateurs portables haute performance accueille une nouvelle série de processeurs graphiques avec l'arrivée des Nvidia GeForce RTX 50. Ces composants, déclinés en plusieurs modèles comme la RTX 5060, 5070, 5080 et 5090, introduisent l'utilisation de la mémoire vidéo GDDR7. Cette technologie de mémoire offre une bande passante accrue par rapport aux générations précédentes, permettant une gestion plus efficace des textures complexes et des calculs de rendu en temps réel.",
-   "Différents constructeurs intègrent ces nouvelles puces dans des châssis variés. Des modèles comme l'Alienware 16 Aurora ou les séries MSI Crosshair et Stealth exploitent ces architectures pour proposer des configurations allant de l'entrée de gamme équilibrée aux stations de jeu ultra-performantes. Ces machines s'appuient également sur des processeurs récents, tels que les Intel Core Ultra, pour optimiser la synergie entre le calcul généraliste et le traitement graphique."
-  ],
-  "lexique": [
-   {
-    "terme": "GDDR7",
-    "definition": "Type de mémoire vive vidéo (VRAM) de nouvelle génération offrant une vitesse et une bande passante nettement supérieures à la GDDR6, essentielle pour le traitement rapide des données graphiques."
-   },
-   {
-    "terme": "Ray tracing",
-    "definition": "Technique de rendu informatique qui simule le comportement physique de la lumière pour créer des effets d'éclairage, d'ombres et de reflets ultra-réalistes."
-   }
-  ],
-  "videos": [
-   "MLBNe61-VME"
-  ],
-  "image": {
-   "url": "https://d.dlnws.com/64599/1795623102-71wputg5vkl.jpg?h=1024&w=1024",
-   "credit": "Photo : dealnews.com",
-   "lien": "https://www.dealnews.com/Alienware-16-X-Aurora-Core-Ultra-9-290-HX-16-Laptop-for-2-975-free-shipping/22431174.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les GPU Nvidia GeForce RTX 50 utilisent l'architecture Blackwell et la mémoire GDDR7 pour accélérer le rendu graphique 3D, le ray tracing et les calculs liés à l'intelligence artificielle, en augmentant la vitesse de transfert des données entre la mémoire vidéo et le processeur graphique.",
-   "applications": "Traitement graphique intensif, rendu 3D, simulation, jeu vidéo haute fidélité et calculs liés à l'IA générative sur plateforme mobile."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Nvidia GeForce",
-  "lieu": {
-   "nom": "Santa Clara, États-Unis",
-   "lat": 37.354,
-   "lon": -121.955
-  },
-  "produitsCites": [
-   {
-    "nom": "Alienware 16 Aurora"
-   },
-   {
-    "nom": "MSI Crosshair 17 HX AI"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T15:16:28.574Z",
-  "dateOriginale": "2026-12-14T15:09:22.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/bons-plans/3358497_de-la-rtx-5060-a-la-rtx-5090-voici-5-pc-portables-gaming-en-promo-pour-se-faire-plaisir-avant-noel",
-    "titre": "De la RTX 5060 à la RTX 5090 : voici 5 PC portables gaming en promo pour se faire plaisir avant Noël",
-    "date": "2026-12-14T15:09:22.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "videoFr": true,
-  "galerie": [
-   {
-    "url": "https://i.ebayimg.com/images/g/hBgAAeSwCNhrHtTn/s-l960.png",
-    "credit": "Photo : ebay.com.au",
-    "lien": "https://www.ebay.com.au/itm/880103561405",
-    "ia": false
-   },
-   {
-    "url": "https://sp628.liverpool.com.mx/i/1221723798.jpg",
-    "credit": "Photo : liverpool.com.mx",
-    "lien": "https://www.liverpool.com.mx/tienda/pdp/laptop-gamer-alienware-aurora-16-16-pulgadas-2560-x-1600-intel-core-7-240h-nvidia-geforce-rtx-5050-32-gb-ram-2-tb/999701761944",
-    "ia": false
-   },
-   {
-    "url": "https://i.ebayimg.com/images/g/TDcAAeSwIwxrHDGJ/s-l960.png",
-    "credit": "Photo : ebay.com.au",
-    "lien": "https://www.ebay.com.au/itm/880103561405",
-    "ia": false
-   },
-   {
-    "url": "https://i.ebayimg.com/images/g/R1sAAeSw0mxrHDGJ/s-l400.jpg",
-    "credit": "Photo : ebay.com.au",
-    "lien": "https://www.ebay.com.au/itm/880103561405",
-    "ia": false
-   }
-  ]
- },
- {
-  "id": "ec837d98ee",
-  "titre": "Logistique : les défis technologiques de La Poste pour Noël",
-  "titreOriginal": "Noël 2026 : voici les dernières dates pour commander sur Amazon, Cdiscount, ou envoyer un colis",
-  "chapo": "Face à une hausse des volumes de colis, le groupe La Poste déploie ses outils logistiques pour absorber 195 millions de livraisons en fin d'année 2026.",
-  "resume": "Le groupe La Poste mobilise ses infrastructures de tri et ses réseaux de distribution pour gérer un flux record de 195 millions de colis durant la période des fêtes. Cette opération logistique repose sur une optimisation des flux automatisés et une gestion accrue des points de retrait.",
-  "corps": [
-   "Pour faire face à une augmentation de 8,3 % du volume de colis par rapport à 2025, La Poste s'appuie sur une infrastructure logistique complexe. Le réseau, composé de Colissimo, Chronopost et DPD France, doit absorber des pics d'activité atteignant jusqu'à 3,2 millions de colis par jour en décembre. Cette performance repose sur une automatisation poussée des centres de tri et une coordination numérique des flux pour garantir les délais de livraison malgré la forte pression opérationnelle.",
-   "Le maillage territorial joue également un rôle clé dans cette stratégie technologique. Le réseau Pickup, qui compte 18 000 points relais et près de 8 000 consignes automatisées, permet de décentraliser la réception des colis. Ces consignes, véritables terminaux de retrait en libre-service, sont essentielles pour fluidifier le dernier kilomètre et réduire la charge sur les bureaux de poste traditionnels."
-  ],
-  "lexique": [
-   {
-    "terme": "Dernier kilomètre",
-    "definition": "Étape finale de la livraison d'un colis, depuis le dernier centre de tri jusqu'au destinataire final, souvent la plus complexe et coûteuse à optimiser."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Renault_4F4_1993_-_Mondial_de_l'Automobile_de_Paris_2016_-_001.jpg/960px-Renault_4F4_1993_-_Mondial_de_l'Automobile_de_Paris_2016_-_001.jpg",
-   "credit": "Photo : wikiwand.com",
-   "lien": "https://www.wikiwand.com/fr/articles/La_Poste_(entreprise_française)",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système repose sur une chaîne logistique automatisée de tri des colis couplée à un réseau de points de retrait digitaux (consignes automatiques) permettant une gestion décentralisée des flux.",
-   "applications": "Optimisation de la chaîne logistique, automatisation du tri postal, gestion du dernier kilomètre via des points de retrait connectés."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "La Poste (entreprise française)",
-  "lieu": {
-   "nom": "France",
-   "lat": 46.228,
-   "lon": 2.214
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automatisation",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-14T15:16:28.574Z",
-  "dateOriginale": "2026-12-14T15:03:24.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/14/noel-2026-voici-les-dernieres-dates-pour-commander-sur-amazon-cdiscount-ou-envoyer-un-colis/",
-    "titre": "Noël 2026 : voici les dernières dates pour commander sur Amazon, Cdiscount, ou envoyer un colis",
-    "date": "2026-12-14T15:03:24.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Patio%2C_poste_centrale_du_Louvre.jpg/1280px-Patio%2C_poste_centrale_du_Louvre.jpg",
-    "credit": "Photo : fr.wikipedia.org",
-    "lien": "https://fr.wikipedia.org/wiki/La_Poste_(entreprise_française)",
-    "ia": false
-   },
-   {
-    "url": "https://c8.alamy.com/compfr/mpcjr1/la-poste-le-service-postal-francais-en-dehors-de-signer-la-vente-au-detail-mpcjr1.jpg",
-    "credit": "Photo : alamyimages.fr",
-    "lien": "https://www.alamyimages.fr/photos-images/logo-de-la-poste-française.html",
-    "ia": false
-   },
-   {
-    "url": "https://fr-academic.com/pictures/frwiki/80/Paris_musee_de_la_poste02.jpg",
-    "credit": "Photo : fr-academic.com",
-    "lien": "https://fr-academic.com/dic.nsf/frwiki/1923155",
-    "ia": false
-   }
-  ]
- },
- {
-  "id": "e5c9257296",
-  "titre": "Fin du on-prem Atlassian : les DSI françaises misent sur l'open source",
-  "titreOriginal": "Fin du on-prem Atlassian : comment les DSI françaises préparent la sortie avec l’open source",
-  "chapo": "Face à l'arrêt de l'offre on-premise d'Atlassian en 2029, le Cigref et le Tosit s'allient avec OpenProject et XWiki pour construire une alternative européenne.",
-  "resume": "Atlassian a annoncé l'arrêt de son offre on-premise en mars 2029, forçant les grandes entreprises françaises à chercher des alternatives. Le Cigref et le Tosit cofinancent désormais le développement d'une plateforme open source basée sur OpenProject et XWiki. L'objectif est de réduire la dépendance technologique et de maîtriser les coûts à long terme.",
-  "corps": [
-   "Le géant du logiciel de gestion de projet Atlassian a confirmé la fin de son offre on-premise, c'est-à-dire l'installation des logiciels sur les serveurs internes des entreprises, à compter de mars 2029. Cette décision stratégique pousse les Directions des Systèmes d'Information (DSI) françaises à anticiper leur migration vers le cloud ou vers des solutions alternatives pour éviter une dépendance accrue aux fournisseurs propriétaires.",
-   "Pour répondre à ce défi, le Tosit, qui regroupe de grands organismes publics et privés français, a initié une démarche collective. L'objectif est de cofinancer le développement d'une alternative open source robuste. Cette initiative s'appuie sur deux solutions européennes existantes : OpenProject et XWiki, qui sont déjà des acteurs établis dans le domaine de la gestion collaborative du travail.",
-   "Le Cigref, association des DSI des grandes entreprises françaises, a rejoint cette coalition dans le cadre de l'initiative EuroCommons. L'ambition est de créer un « commun numérique » européen, ouvert à tous les contributeurs, afin de peser sur l'évolution des outils essentiels aux usines numériques. Les organisations visent à étendre et industrialiser ce socle éprouvé plutôt que de créer une nouvelle solution à partir de zéro.",
-   "Les développements financés par cette collaboration se feront sous les licences open source GPLv3 et LGPL 2.1, garantissant la transparence du code et la liberté de modification. Les entreprises utilisatrices estiment que cette approche est plus viable que de développer un logiciel ex nihilo, permettant de capitaliser sur une base technologique déjà testée en production.",
-   "La feuille de route prévoit l'intégration des fonctionnalités essentielles dès 2027, afin de laisser le temps nécessaire aux migrations avant l'échéance de 2029. Les partenaires s'engagent sur un accompagnement professionnel et une maintenance à long terme, visant à offrir une transition résiliente vers des technologies open source qui réduisent les risques juridiques et les coûts de licence.",
-   "Cette initiative s'inscrit dans une tendance plus large de souveraineté numérique en Europe. En mutualisant leurs moyens, les grandes entreprises françaises cherchent à reprendre le contrôle sur leurs données et leurs outils de travail, limitant ainsi l'impact des décisions commerciales unilatérales des éditeurs mondiaux sur leur infrastructure informatique."
-  ],
-  "lexique": [
-   {
-    "terme": "On-premise",
-    "definition": "Mode de déploiement d'un logiciel sur les serveurs et l'infrastructure informatique interne de l'entreprise, par opposition au cloud où le logiciel est hébergé par le fournisseur."
-   },
-   {
-    "terme": "Open source",
-    "definition": "Modèle de développement logiciel où le code source est librement accessible, modifiable et redistribuable par la communauté, contrairement aux logiciels propriétaires fermés."
-   },
-   {
-    "terme": "Cigref",
-    "definition": "Association française des Directions des Systèmes d'Information (DSI) des grandes entreprises, qui représente les intérêts des professionnels de l'informatique de gestion."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/George_Place_Sydney_001.jpg/1280px-George_Place_Sydney_001.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Sardaka — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:George_Place_Sydney_001.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La solution repose sur l'industrialisation de deux plateformes open source existantes, OpenProject et XWiki. Les entreprises membres du consortium cofinancent le développement de nouvelles fonctionnalités et l'industrialisation du code, qui reste disponible sous licences libres (GPLv3 et LGPL 2.1).",
-   "innovation": "L'innovation réside dans la création d'un « commun numérique » européen financé par les utilisateurs eux-mêmes, permettant de sortir de la dépendance aux éditeurs propriétaires tout en s'appuyant sur un socle technologique déjà éprouvé et maintenu par une communauté active.",
-   "applications": "Cette plateforme est destinée à la gestion collaborative du travail, à la gestion de projets et à la gestion des connaissances au sein des grandes entreprises et organismes publics. Elle remplace les solutions on-premise d'Atlassian comme Jira ou Confluence.",
-   "limites": "Le projet nécessite une contribution financière continue de la part des entreprises pour assurer la maintenance et le développement. La migration des données existantes depuis les solutions propriétaires vers l'open source peut être complexe et longue à mettre en œuvre."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Atlassian",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 64,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-14T15:03:02.827Z",
-  "dateOriginale": "2026-12-14T14:48:36.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/actualites/fin-du-on-prem-atlassian-comment-les-dsi-francaises-preparent-la-sortie-avec-lopen-source-510082.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Fin du on-prem Atlassian : comment les DSI françaises préparent la sortie avec l’open source",
-    "date": "2026-12-14T14:48:36.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "ZDNET",
-    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOampMTUtzUnlaZ252d2thREh3UnVoMm54ekRtbnE5bGk2TTBZRk92Y0JObmNUN285YjAxMVlaWTBpV0VyQ0ZBaE1ZOW9jd0JvSjZnMl9BZmcwN1N4c0k1WVBjRVNZN2NYRzE2SWFmZEZOWVlIY1NpRFhDWlZhQjYtQkdPX3R0OVVKU0pWVlhXd0xDbjBVSDFDSTZNUzlMSXFXWVhUS2JZNTRCcldGQVo3OWxqNVJyOEhBSktOdnNlbV95bUZnaHplejZSc0w?oc=5",
-    "titre": "Fin du on-prem Atlassian : comment les DSI françaises préparent la sortie avec l’open source",
-    "date": "2026-12-14T14:48:36.000Z",
-    "langue": "fr",
-    "extrait": "Fin du on-prem Atlassian : comment les DSI françaises préparent la sortie avec l’open source. Fin du on-prem Atlassian : comment les DSI françaises préparent la sortie avec l’open source ZDNET",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://wac-cdn.atlassian.com/dam/jcr:251372c8-3f42-4e4d-b709-c674b2379219/JSW-Guides-Homepage-Screen5.png?cdnVersion=3022",
-    "credit": "Photo : atlassian.com",
-    "lien": "https://www.atlassian.com/ru/software/jira/guides/getting-started/introduction",
-    "ia": false
-   },
-   {
-    "url": "https://wac-cdn.atlassian.com/dam/jcr:48987867-777a-433f-96b1-b010ac4d20fa/Hero-art-figma (1).png?cdnVersion=1373",
-    "credit": "Photo : atlassian.com",
-    "lien": "https://www.atlassian.com/partnerships/figma",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.pulse2.com/cdn/2023/10/Atlassian-feat.jpg",
-    "credit": "Photo : pulse2.com",
-    "lien": "https://pulse2.com/why-atlassian-is-buying-loom-for-nearly-1-billion/",
-    "ia": false
-   },
-   {
-    "url": "https://images.ctfassets.net/zsv3d0ugroxu/1RFV3d55hTmWcOG6P5wrZM/08ea7d8e6e5ad5ebd2d020ac17d75fd1/Screenshot_AtlassianHomeForYou",
-    "credit": "Photo : support.atlassian.com",
-    "lien": "https://support.atlassian.com/platform-experiences/docs/what-is-atlassian-home/",
-    "ia": false
-   },
-   {
-    "url": "https://diginomica.com/sites/default/files/images/2017-06/Atlassian-DevOps_MarketplaceLoop-740px.png",
-    "credit": "Photo : diginomica.com",
-    "lien": "https://diginomica.com/atlassian-bundles-devops-tools-enterprise-adoption",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
  }
 ]
