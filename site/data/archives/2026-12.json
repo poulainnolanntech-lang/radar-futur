@@ -73454,5 +73454,522 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "78bd45ed4e",
+  "titre": "DNS publics : Cisco et Cloudflare se retirent de Belgique face aux obligations de blocage",
+  "titreOriginal": "Enjoints au blocage, les DNS publics réagissent en ordre dispersé",
+  "chapo": "Face à une injonction judiciaire imposant le blocage dynamique de sites de streaming illégal, les fournisseurs de DNS OpenDNS (Cisco) et Cloudflare ont choisi de suspendre leurs services en Belgique.",
+  "resume": "Des décisions de justice obligent les fournisseurs de DNS à bloquer sélectivement des sites de streaming sportif. Face à cette contrainte technique, Cisco et Cloudflare préfèrent retirer leurs services du territoire belge plutôt que de modifier leur architecture réseau.",
+  "corps": [
+   "La justice belge a ordonné aux fournisseurs de DNS publics, dont Cisco (OpenDNS), Cloudflare et Google, de bloquer l'accès à plus d'une centaine de noms de domaine liés à la diffusion illégale de matchs de football. Cette mesure, validée par le SPF Économie, impose un blocage dynamique et géolocalisé, activable une heure et demie avant chaque rencontre sportive. Le non-respect de cette injonction expose les opérateurs à des astreintes financières pouvant atteindre 20 millions d'euros.",
+   "Pour Cisco et Cloudflare, cette exigence se heurte à des limites techniques majeures. Cisco a notamment souligné que l'architecture actuelle de son DNS public mondial ne permet pas de réaliser un filtrage sélectif, dynamique et géolocalisé sans compromettre l'intégrité du service. En conséquence, OpenDNS cessera ses activités en Belgique le 17 décembre 2026, suivi par Cloudflare le 2 janvier 2027, en attendant l'issue de leurs recours en appel."
+  ],
+  "lexique": [
+   {
+    "terme": "DNS (Domain Name System)",
+    "definition": "Système permettant de faire correspondre un nom de domaine lisible par l'humain à une adresse IP numérique utilisée par les machines pour communiquer sur le réseau."
+   },
+   {
+    "terme": "Blocage dynamique",
+    "definition": "Méthode de filtrage réseau qui active ou désactive l'accès à certaines ressources en temps réel, souvent en fonction d'un calendrier précis."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le DNS (Domain Name System) agit comme un annuaire d'Internet, traduisant les noms de domaine (ex: site.com) en adresses IP. Le blocage DNS consiste à empêcher cette résolution pour des domaines spécifiques, rendant les sites inaccessibles via ces serveurs.",
+   "applications": "Filtrage de contenu, cybersécurité, contrôle d'accès réseau, conformité aux injonctions judiciaires."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Domain Name System",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T15:55:36.977Z",
+  "dateOriginale": "2026-12-14T15:39:10.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/business-1367/dns-public-blocage-cisco-cloudflare-google-231121",
+    "titre": "Enjoints au blocage, les DNS publics réagissent en ordre dispersé",
+    "date": "2026-12-14T15:39:10.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2
+ },
+ {
+  "id": "8d9422982d",
+  "titre": "Cryptographie post-quantique : l'ANSSI impose la bascule avant 2030",
+  "titreOriginal": "Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain",
+  "chapo": "Face à la menace des futurs ordinateurs quantiques, les normes de sécurité informatique évoluent déjà pour protéger les données sensibles.",
+  "resume": "La NSA et l'ANSSI accélèrent la transition vers la cryptographie post-quantique pour contrer la stratégie « récolter maintenant, déchiffrer plus tard ». Les entreprises doivent migrer leurs systèmes avant 2030 pour protéger les données à vie longue, comme les e-mails confidentiels.",
+  "corps": [
+   "Le 2 décembre, la NSA a demandé aux opérateurs de systèmes de sécurité nationale américains d'adopter immédiatement la cryptographie post-quantique. Cette décision s'inscrit dans une stratégie de défense contre les futurs ordinateurs quantiques, capables théoriquement de casser les algorithmes de chiffrement actuels, comme RSA et les courbes elliptiques, en quelques heures. Huit grands acteurs de la technologie ont soutenu cet appel, signalant l'urgence de la transition.",
+   "La menace principale n'est pas l'attaque immédiate, mais la stratégie dite « récolter maintenant, déchiffrer plus tard ». Des attaquants copient et stockent aujourd'hui des données chiffrées, dans l'espoir de les déchiffrer le jour où la puissance quantique sera suffisante, un événement surnommé le « Q-day ». Les estimations situent ce jour dans la décennie 2030, mais la durée de confidentialité requise par certaines données, comme les e-mails de direction ou les dossiers médicaux, dépasse souvent ce délai.",
+   "En France, l'Agence nationale de la sécurité des systèmes d'information (ANSSI) a fixé un calendrier strict. Elle prévoit d'imposer la cryptographie post-quantique pour la qualification de certains produits dès 2027. Après 2030, il ne sera plus raisonnable d'acquérir des équipements ne respectant pas ces nouvelles normes. À l'échelle européenne, la feuille de route vise une migration complète des usages à haut risque d'ici fin 2030, et une transition aussi totale que possible d'ici 2035.",
+   "Pour sécuriser cette transition, l'ANSSI recommande l'hybridation des algorithmes. Il s'agit de combiner un algorithme classique éprouvé avec un nouvel algorithme post-quantique, tel que ML-KEM publié par le NIST en août 2024. Cette double protection garantit la sécurité tant que l'un des deux mécanismes résiste, réduisant le risque lié à la jeunesse des nouveaux standards mathématiques.",
+   "La migration technique est complexe car elle touche l'ensemble de la chaîne : serveurs, passerelles, postes de travail et partenaires extérieurs. De plus, le chiffrement actuel protège souvent le trajet des données mais pas toujours le message lui-même, qui peut être lu par les relais. Les organisations doivent donc auditer leurs systèmes dès maintenant pour identifier les données à vie longue et préparer leur bascule avant les échéances de 2027 et 2030."
+  ],
+  "lexique": [
+   {
+    "terme": "Q-day",
+    "definition": "Jour théorique où un ordinateur quantique sera suffisamment puissant pour casser les algorithmes de chiffrement classiques actuels."
+   },
+   {
+    "terme": "Cryptographie post-quantique",
+    "definition": "Ensemble de nouveaux algorithmes de chiffrement conçus pour résister aux attaques menées par des ordinateurs quantiques."
+   },
+   {
+    "terme": "Hybridation",
+    "definition": "Méthode consistant à utiliser simultanément un algorithme de chiffrement classique et un algorithme post-quantique pour renforcer la sécurité."
+   },
+   {
+    "terme": "ML-KEM",
+    "definition": "Standard post-quantique publié par le NIST en 2024 pour l'établissement de clés de chiffrement."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/IBM_Q_system_%28Fraunhofer_2%29.jpg/1280px-IBM_Q_system_%28Fraunhofer_2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "IBM Research — CC BY 2.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:IBM_Q_system_(Fraunhofer_2).jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La cryptographie post-quantique utilise de nouveaux algorithmes mathématiques (comme ML-KEM) conçus pour résister aux attaques des ordinateurs quantiques. L'approche recommandée est l'hybridation, qui combine ces nouveaux algorithmes avec les standards classiques actuels pour assurer une sécurité redondante.",
+   "innovation": "L'adoption de standards post-quantiques normalisés par le NIST et l'intégration de l'hybridation algorithmique dans les infrastructures de sécurité nationales et européennes.",
+   "applications": "Protection de la messagerie électronique, des paiements, des données de santé et des secrets industriels à vie longue contre les futures capacités de calcul quantique.",
+   "limites": "Les nouveaux algorithmes sont récents et n'ont pas encore subi l'épreuve du temps. La migration est longue et coûteuse, touchant de nombreux équipements et partenaires. Le chiffrement actuel reste vulnérable si les données ont déjà été interceptées et stockées."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Cryptographie post-quantique",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T15:55:36.977Z",
+  "dateOriginale": "2026-12-14T15:30:13.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/tribune/stephane-bouche-secuserve-ordinateur-quantique-vos-e-mails-daujourdhui-pourraient-etre-lus-demain-509487.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain",
+    "date": "2026-12-14T15:30:13.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdzJ1cmNRazlUc2FBX253S0NyXzlYdFByaEl1eWFNNlJDbjZLNDBJekJPcDBucEJTRVlWcWt6VGRZT09NbnFOc1lUa25yUl84ZnFQaFVKZUUydUxsNUtBRmw1Y0xMTEU1VHE4Sm84Y1FBWk5VcC1zcHlMdmg3YS16RTBrZVhlTktDZ1ZlMm1TVkdIcnVSbHRxVWdZaHRxWW5URHpic1JHaS1ENnJEcUhING5OeHY0Wkg3ZVRyRGVzeTNac1RCS01IVGk3Zm05cWk3MFRz?oc=5",
+    "titre": "Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain",
+    "date": "2026-12-14T15:30:13.000Z",
+    "langue": "fr",
+    "extrait": "Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain. Stéphane Bouché, Secuserve : Ordinateur quantique : vos e-mails d’aujourd’hui pourraient être lus demain ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "d6fc3732cc",
+  "titre": "Ciment : une cuisson express au micro-ondes pour réduire le CO2",
+  "titreOriginal": "Des chercheurs fabriquent du ciment en 20 secondes au micro-ondes, au lieu d’une heure de four",
+  "chapo": "Des chercheurs américains ont mis au point une méthode pour produire du clinker, l'ingrédient clé du ciment, en seulement 20 secondes grâce aux micro-ondes.",
+  "resume": "Cette innovation permet de réduire drastiquement l'empreinte carbone de la production de ciment. Le procédé utilise des fibres de carbone pour créer un plasma chauffant la matière instantanément.",
+  "corps": [
+   "La fabrication du ciment est une industrie extrêmement polluante, responsable de près de 7,5 % des émissions mondiales de CO2. Habituellement, le clinker est obtenu en chauffant du calcaire et de l'argile à 1 400 °C pendant une heure dans des fours rotatifs gourmands en énergie fossile. Des chercheurs de l'université de Berkeley et de Stanford ont radicalement changé la donne en utilisant des micro-ondes. En mélangeant la matière première à de fines fibres de carbone, ils parviennent à générer un plasma atteignant 2 400 °C en quelques secondes seulement.",
+   "Ce procédé offre un double avantage : une rapidité de production record et une efficacité énergétique accrue, consommant environ 30 % d'énergie en moins qu'un four traditionnel. En utilisant du béton recyclé et de l'électricité renouvelable, cette technologie permettrait de réduire les émissions de CO2 liées à la production de clinker de 90 %. Bien que la production actuelle soit limitée à quelques grammes par lot, le développement de réacteurs à plus grande échelle est déjà en cours pour industrialiser cette méthode prometteuse."
+  ],
+  "lexique": [
+   {
+    "terme": "Clinker",
+    "definition": "Constituant principal du ciment obtenu par cuisson de calcaire et d'argile."
+   },
+   {
+    "terme": "Plasma",
+    "definition": "État de la matière hautement énergétique et ionisée, ici généré par l'interaction entre micro-ondes et fibres de carbone."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.VHXN2ePIhU5wFsf-3DCXlQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : 01net",
+   "lien": "https://www.01net.com/actualites/20-secondes-au-lieu-dune-heure-de-four-des-chercheurs-fabriquent-du-ciment-au-micro-ondes.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La matière première (calcaire, argile ou béton recyclé) est mélangée à de fines fibres de carbone. Sous l'effet des micro-ondes, ces fibres concentrent l'énergie électrique pour générer un plasma atteignant 2 400 °C, transformant la poudre en clinker en 20 secondes.",
+   "applications": "Production industrielle de ciment bas carbone, recyclage du béton de démolition."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Ciment",
+  "lieu": {
+   "nom": "Berkeley, États-Unis",
+   "lat": 37.871,
+   "lon": -122.273
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "emergentes",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T15:55:36.977Z",
+  "dateOriginale": "2026-12-14T15:31:41.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/14/des-chercheurs-fabriquent-du-ciment-en-20-secondes-au-micro-ondes-au-lieu-dune-heure-de-four/",
+    "titre": "Des chercheurs fabriquent du ciment en 20 secondes au micro-ondes, au lieu d’une heure de four",
+    "date": "2026-12-14T15:31:41.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "cf400ba58a",
+  "titre": "Stag : simuler les changements logiciels pour éviter les pannes",
+  "titreOriginal": "Stag lève 10,2 M$ pour anticiper les défaillances liées au code généré par IA",
+  "chapo": "Avec l'IA générant toujours plus de code, les risques de bugs en production explosent. La start-up Stag lève 10,2 millions de dollars pour une plateforme capable de prédire les conséquences d'une mise à jour avant qu'elle ne soit déployée.",
+  "resume": "La jeune pousse Stag propose une solution de simulation pour anticiper les défaillances logicielles et d'infrastructure cloud. Cette technologie analyse en temps réel les dépendances complexes pour prévenir les erreurs avant la mise en production.",
+  "corps": [
+   "Le développement logiciel assisté par IA permet de produire du code à une vitesse inédite, mais cette accélération complique la vérification. Une simple modification peut impacter des services distants et provoquer des pannes en cascade. Pour répondre à ce défi, Stag a mis au point une plateforme qui modélise l'infrastructure cloud et les environnements Kubernetes des entreprises.",
+   "En s'appuyant sur un modèle causal, l'outil simule les effets d'une modification — comme un changement de règle réseau — avant son application réelle. Les équipes techniques peuvent ainsi identifier les ruptures de dépendances potentielles en amont. Cette approche, développée par une équipe issue de chez Tesla, vise à devenir un complément indispensable aux tests de code traditionnels dans des systèmes à haute fréquence de déploiement."
+  ],
+  "lexique": [
+   {
+    "terme": "Kubernetes",
+    "definition": "Système open-source permettant d'automatiser le déploiement, la mise à l'échelle et la gestion des applications conteneurisées."
+   },
+   {
+    "terme": "Modèle causal",
+    "definition": "Représentation mathématique qui permet de comprendre les relations de cause à effet au sein d'un système complexe."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/code_a7a24eb509.webp",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Utilise un modèle causal en temps réel de l'infrastructure cloud et des environnements Kubernetes pour analyser les interactions entre services et charges de travail.",
+   "applications": "Sécurisation des déploiements logiciels, prévention des pannes d'infrastructure, validation de configurations réseau complexes."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Orlando, États-Unis",
+   "lat": 28.538,
+   "lon": -81.379
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T15:29:29.958Z",
+  "dateOriginale": "2026-12-14T15:24:27.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+    "titre": "Stag lève 10,2 M$ pour anticiper les défaillances liées au code généré par IA",
+    "date": "2026-12-14T15:24:27.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/1784620871075_246b445089.jpeg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/images_c98c86a28b.jpeg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/ey_france_pole_defense_securite_siege_5c17f3bf23.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/stag-leve-10-2-m-pour-anticiper-les-defaillances-liees-au-code-genere-par-ia",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "f760878c2d",
+  "titre": "iLovePDF confirme une intrusion : noms et e-mails exposés, fichiers intacts",
+  "titreOriginal": "iLovePDF victime d’un piratage : voici les données concernées et ce qu’il faut surveiller",
+  "chapo": "La plateforme espagnole iLovePDF a subi une intrusion le 3 décembre 2026. Seuls les noms et adresses e-mail de certains utilisateurs ont été compromis, sans atteinte aux documents traités.",
+  "resume": "iLovePDF a confirmé une intrusion dans ses systèmes le 3 décembre 2026, ayant exposé les noms et e-mails d'un nombre limité d'utilisateurs. L'entreprise affirme que les fichiers, mots de passe et données de paiement sont restés intacts, mais met en garde contre des risques d'hameçonnage ciblés.",
+  "corps": [
+   "Le 14 décembre 2026, iLovePDF, célèbre outil en ligne pour manipuler des fichiers PDF, a confirmé avoir subi un accès non autorisé à une partie de son infrastructure le 3 décembre. Selon le courriel envoyé aux utilisateurs et les déclarations de l'entreprise, l'intrusion a été détectée et bloquée rapidement par les outils de surveillance internes. En revanche, l'attaquant aurait eu le temps de copier les prénoms, noms et adresses e-mail d'un « nombre limité » de comptes, sans que le volume exact ne soit précisé.",
+   "L'entreprise rassure sur l'intégrité des données sensibles : aucun document, mot de passe ou information de paiement n'aurait été touché, ce qui est cohérent avec la politique de suppression automatique des fichiers après traitement. Le principal risque identifié est l'utilisation de ces coordonnées pour lancer des campagnes d'hameçonnage plus crédibles, où les cybercriminels se feraient passer pour iLovePDF. L'entreprise a isolé le système concerné, renforcé ses mesures de protection et informé les autorités compétentes, sans divulguer publiquement leur identité ni les détails techniques de la faille exploitée."
+  ],
+  "lexique": [
+   {
+    "terme": "Hameçonnage",
+    "definition": "Technique de fraude consistant à se faire passer pour une entité de confiance pour inciter la victime à divulguer des informations sensibles ou à télécharger un logiciel malveillant."
+   },
+   {
+    "terme": "Exfiltration de données",
+    "definition": "Action de copier et d'extraire des informations d'un système informatique sans autorisation."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/ilovepdf_53bade8ed7.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/ilovepdf-victime-d-une-fuite-de-donnees-apres-une-intrusion",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'intrusion a permis l'exfiltration de métadonnées utilisateur (identité et contact) via une faille dans une partie de l'infrastructure, tandis que le stockage des fichiers et des identifiants est resté sécurisé.",
+   "applications": "Sécurité des services SaaS, protection des données personnelles, lutte contre l'hameçonnage ciblé."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Barcelone, Espagne",
+   "lat": 41.385,
+   "lon": 2.173
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T15:29:29.958Z",
+  "dateOriginale": "2026-12-14T15:22:19.000Z",
+  "majLe": "2026-12-15T10:34:59.053Z",
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2401345-ilovepdf-victime-dun-piratage-voici-les-donnees-concernees-et-ce-quil-faut-surveiller.html",
+    "titre": "iLovePDF victime d’un piratage : voici les données concernées et ce qu’il faut surveiller",
+    "date": "2026-12-14T15:22:19.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/ilovepdf-victime-d-une-fuite-de-donnees-apres-une-intrusion",
+    "titre": "iLovePDF victime d'une fuite de données après une intrusion",
+    "date": "2026-12-15T10:17:02.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 2,
+  "galerie": []
+ },
+ {
+  "id": "509a1fb3d0",
+  "titre": "Le Kazakhstan, berceau de la fusée soviétique, signe les Accords Artemis de la NASA",
+  "titreOriginal": "The Soviet space program was born there—now it's part of NASA's new Moon program",
+  "chapo": "Le pays qui a vu décoller Spoutnik et Gagarin rejoint officiellement l'effort lunaire américain, une manœuvre diplomatique et technologique majeure.",
+  "resume": "Le Kazakhstan est devenu le 79e signataire des Accords Artemis, s'alignant sur le programme lunaire de la NASA. Cette adhésion est symbolique car le cosmodrome de Baïkonour, situé sur son territoire, a lancé les premières missions spatiales soviétiques. Astana cherche ainsi à équilibrer ses relations avec les États-Unis, la Russie et la Chine.",
+  "corps": [
+   "Le Kazakhstan a officiellement signé les Accords Artemis, devenant le 79e pays à rejoindre l'initiative de la NASA visant à rétablir une présence humaine durable sur la Lune. La cérémonie s'est tenue à Miami Beach, en marge du sommet du G20, où le vice-Premier ministre kazakh Zhaslan Madiyev a apposé sa signature. Pour la NASA, il s'agit d'un geste fort qui renforce le réseau international de coopération spatiale autour de principes de transparence et d'exploration pacifique.",
+   "L'adhésion du Kazakhstan porte une charge historique considérable. C'est depuis le cosmodrome de Baïkonour, situé dans le désert kazakh, que l'Union soviétique a lancé Spoutnik en 1957 et envoyé Youri Gagarin dans l'espace en 1961. Bien que la Russie loue toujours cette infrastructure, le pays hôte cultive aujourd'hui une image de pont entre les grandes puissances spatiales, capitalisant sur son héritage technologique unique.",
+   "Sur le plan diplomatique, cette signature s'inscrit dans une stratégie de « multi-vectorialité ». Le Kazakhstan, frontalière de la Russie et de la Chine, cherche à diversifier ses partenariats sans rompre avec ses voisins historiques. En effet, le pays a déjà rejoint l'initiative lunaire chinoise en 2024. En signant les Accords Artemis, Astana ne choisit pas un camp exclusif, mais cultive des relations avec les trois principales puissances spatiales mondiales : les États-Unis, la Russie et la Chine.",
+   "Pour la NASA, cette adhésion est autant symbolique qu'opérationnelle. Le directeur de l'agence, Jared Isaacman, a souligné l'importance de bâtir sur le patrimoine spatial kazakh pour préparer les futures missions vers Mars. Bien que la contribution financière ou technologique directe du Kazakhstan au programme Artemis reste modeste par rapport à d'autres signataires, sa position géographique et son expertise historique en lancement font de lui un acteur stratégique dans la nouvelle course à la Lune.",
+   "Cette évolution illustre la puissance de la diplomatie spatiale américaine. En intégrant un pays historiquement lié à l'URSS, la NASA renforce son réseau d'alliances et son influence géopolitique. Pour les lecteurs français, cela confirme que la conquête spatiale du XXIe siècle ne se joue plus seulement dans les laboratoires, mais aussi dans les sommets internationaux et les alliances stratégiques entre nations."
+  ],
+  "lexique": [
+   {
+    "terme": "Accords Artemis",
+    "definition": "Ensemble d'accords internationaux signés par la NASA et plusieurs pays pour encadrer l'exploration spatiale pacifique et coopérative, notamment vers la Lune."
+   },
+   {
+    "terme": "Cosmodrome de Baïkonour",
+    "definition": "Base de lancement spatiale située au Kazakhstan, utilisée par l'URSS puis la Russie, et site historique des premiers lancements orbitaux humains."
+   },
+   {
+    "terme": "Multi-vectorialité",
+    "definition": "Stratégie diplomatique visant à maintenir des relations équilibrées avec plusieurs grandes puissances simultanément, sans s'aligner exclusivement sur l'une d'entre elles."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.pbs.org/wgbh/americanexperience/media/__sized__/canonical_images/feature/Moon_Soviet_Canonical-resize-1200x0-50.jpg",
+   "credit": "Photo : Public Broadcasting Service (PBS)",
+   "lien": "https://www.pbs.org/wgbh/americanexperience/features/moon-soviet-lunar-program-and-space-race/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les Accords Artemis sont un cadre juridique et politique non contraignant qui définit des principes communs pour l'exploration spatiale : transparence, partage des données scientifiques, sécurité et coopération. Les signataires s'engagent à respecter ces normes lors de leurs missions lunaires et martiennes futures.",
+   "innovation": "L'innovation réside ici dans la diplomatie spatiale : l'intégration d'un pays à l'héritage soviétique dans le programme lunaire occidental, créant un pont technologique et politique inédit entre les anciennes et nouvelles puissances spatiales.",
+   "applications": "Cette coopération pourrait faciliter l'accès aux infrastructures de lancement de Baïkonour pour des missions internationales, le partage de données scientifiques lunaires et la coordination des efforts pour l'exploration de Mars.",
+   "limites": "La contribution technique directe du Kazakhstan au programme Artemis reste limitée par ses capacités industrielles actuelles. De plus, la complexité diplomatique de gérer simultanément des relations avec la Russie, la Chine et les États-Unis peut freiner la profondeur de la coopération."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Accords Artemis",
+  "lieu": {
+   "nom": "Astana, Kazakhstan",
+   "lat": 51.167,
+   "lon": 71.466
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "spatial",
+  "verifieWeb": true,
+  "score": 68,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-14T15:16:28.574Z",
+  "dateOriginale": "2026-12-14T14:59:03.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Ars Technica - Space",
+    "url": "https://arstechnica.com/space/2026/12/the-soviet-space-program-was-born-there-now-its-part-of-nasas-new-moon-program/",
+    "titre": "The Soviet space program was born there—now it's part of NASA's new Moon program",
+    "date": "2026-12-14T14:59:03.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "Ars Technica",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPV09JWmdSNmtOYzU2RDJEMkJDeTZiNjZ1ZWZvYmZsQmFGdVU3Vk1GWXkyQThqLVpPSC1COWRLVVBuX1FoQ2JoSjhEUFczdU9tOUJndGx1Q2pYX1R1bU9qQ0VQd0Z1d2JDTzdSb1dKM3A1WW41ZlMzOFZ4VFNuMjFfdjBJUkI3cXVrakpsZG5hVGZCV0JieFk4dWRaNDBRaHRJOG01XzlManhmaWh3NHZqNUNoQ1M2bXVR?oc=5",
+    "titre": "The Soviet space program was born there—now it's part of NASA's new Moon program",
+    "date": "2026-12-14T14:59:03.000Z",
+    "langue": "en",
+    "extrait": "The Soviet space program was born there—now it's part of NASA's new Moon program. The Soviet space program was born there—now it's part of NASA's new Moon program Ars Technica",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "30c1debd46",
+  "titre": "Volvo : les retards de production du SUV EX60 pèsent sur l'avenir",
+  "titreOriginal": "“La situation est critique”, le patron de Volvo tire la sonnette d'alarme",
+  "chapo": "Le constructeur suédois Volvo traverse une zone de turbulences industrielles. Entre concurrence accrue sur l'électrique et difficultés de montée en cadence de son nouveau SUV EX60, la marque doit revoir ses priorités.",
+  "resume": "Volvo Cars fait face à des résultats financiers en baisse, marqués par des difficultés de production sur son nouveau modèle électrique EX60. Cette situation industrielle complexe est accentuée par une forte pression concurrentielle sur le marché des véhicules électriques.",
+  "corps": [
+   "La situation industrielle chez Volvo Cars est sous tension. Le constructeur suédois, pourtant engagé dans une transition vers le tout-électrique, peine à concrétiser ses ambitions commerciales. Au cœur de ces difficultés se trouve le SUV EX60, dont la montée en cadence de production accuse des retards significatifs. Ces problèmes opérationnels empêchent la marque de répondre efficacement à la demande et de maintenir ses objectifs de volume sur un marché automobile mondial de plus en plus exigeant.",
+   "Parallèlement, Volvo subit la pression technologique et tarifaire des constructeurs chinois, qui renouvellent leurs gammes électriques à un rythme soutenu. Cette concurrence, couplée aux incertitudes réglementaires et douanières aux États-Unis, fragilise la stratégie de Volvo. Pour redresser la barre, la direction a annoncé un renforcement des mesures d'économies et une réorganisation interne, afin de stabiliser ses capacités de production et de préserver sa compétitivité technologique sur le segment premium."
+  ],
+  "lexique": [
+   {
+    "terme": "Montée en cadence",
+    "definition": "Phase industrielle consistant à augmenter progressivement le volume de production d'un nouveau véhicule pour atteindre la capacité maximale de l'usine tout en garantissant la qualité."
+   }
+  ],
+  "videos": [
+   "Zq_87WYKRTs"
+  ],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Volvo_EX60_Auto_Zuerich_2026_IMG_9058.jpg/1280px-Volvo_EX60_Auto_Zuerich_2026_IMG_9058.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Alexander Migl — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Volvo_EX60_Auto_Zuerich_2026_IMG_9058.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le Volvo EX60 est un SUV 100 % électrique reposant sur une plateforme modulaire dédiée, conçue pour intégrer les dernières technologies de batteries et de systèmes d'aide à la conduite du constructeur.",
+   "applications": "Véhicule familial haut de gamme destiné au transport de passagers, optimisé pour l'électromobilité longue distance."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Volvo Cars",
+  "lieu": {
+   "nom": "Göteborg, Suède",
+   "lat": 57.709,
+   "lon": 11.975
+  },
+  "produitsCites": [
+   {
+    "nom": "Volvo EX60"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-14T15:16:28.574Z",
+  "dateOriginale": "2026-12-14T15:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/la-situation-est-critique-le-patron-de-volvo-tire-la-sonnette-dalarme-1481257.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "“La situation est critique”, le patron de Volvo tire la sonnette d'alarme",
+    "date": "2026-12-14T15:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "videoFr": true
  }
 ]
