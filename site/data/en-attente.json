@@ -8625,5 +8625,66 @@
    "Formulation forte à vérifier (record) avec une seule source"
   ],
   "recuLe": "2026-12-21T16:06:35.797Z"
+ },
+ {
+  "id": "a02521ca01",
+  "titre": "BitLocker contourné par une IA : une prouesse technique à confirmer",
+  "titreOriginal": "GPT-6.3 Astra a sauvé un PC bloqué par BitLocker, sans avoir la clé de récupération",
+  "chapo": "Un développeur affirme avoir déverrouillé un PC protégé par BitLocker grâce à l'IA GPT-6.3 Astra, relançant le débat sur la robustesse du TPM.",
+  "resume": "Grâce à l'analyse d'erreurs système par une IA, un utilisateur aurait réussi à restaurer l'accès à un PC verrouillé sans clé de récupération. Cette méthode, bien qu'impressionnante, reste pour l'heure une allégation non vérifiée.",
+  "corps": [
+   "L'incident concerne un ordinateur portable dont le système de chiffrement BitLocker s'est verrouillé suite à une réinitialisation du BIOS. Plutôt que de formater le disque, le développeur a soumis les captures d'écran des erreurs système au modèle d'intelligence artificielle GPT-6.3 Astra. L'IA aurait identifié des certificats Microsoft manquants et guidé l'utilisateur pour extraire et réinstaller manuellement des fichiers système spécifiques, permettant ainsi au module TPM de reconnaître à nouveau la machine et de libérer la clé de déchiffrement.",
+   "Cette méthode, si elle est avérée, démontrerait une capacité inédite des modèles de langage à effectuer des diagnostics de bas niveau et à manipuler des structures de fichiers complexes. Toutefois, l'opération repose uniquement sur le récit d'un utilisateur sans fichiers de preuve ni reproduction publique. Ni OpenAI, ni Microsoft n'ont commenté cette manipulation, et la procédure nécessite de conserver le matériel d'origine, rendant cette solution inapplicable en cas de remplacement de la carte mère."
+  ],
+  "lexique": [
+   {
+    "terme": "TPM (Trusted Platform Module)",
+    "definition": "Puce de sécurité matérielle soudée à la carte mère, chargée de stocker les clés de chiffrement et de vérifier l'intégrité du système au démarrage."
+   },
+   {
+    "terme": "BitLocker",
+    "definition": "Fonctionnalité de chiffrement de disque intégrée à Windows, conçue pour protéger les données en cas de vol ou de perte de l'appareil."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'IA a analysé les messages d'erreur du TPM pour identifier des certificats Microsoft manquants, permettant de reconstruire la liste de révocation (DBX) et de restaurer l'intégrité du système pour débloquer la clé de chiffrement.",
+   "applications": "Dépannage informatique complexe, récupération de données, analyse de sécurité système."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "BitLocker",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T16:21:11.723Z",
+  "dateOriginale": "2026-12-21T16:10:43.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/openai-chatgpt/3373389_gpt-6-3-astra-a-sauve-un-pc-bloque-par-bitlocker-sans-avoir-la-cle-de-recuperation",
+    "titre": "GPT-6.3 Astra a sauvé un PC bloqué par BitLocker, sans avoir la clé de récupération",
+    "date": "2026-12-21T16:10:43.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : Le récit repose sur le témoignage unique d'un développeur sans preuve technique publiée ni confirmation des éditeurs."
+  ],
+  "recuLe": "2026-12-21T16:21:11.723Z"
  }
 ]
