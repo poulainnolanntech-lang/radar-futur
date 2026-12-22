@@ -1,5 +1,416 @@
 [
  {
+  "id": "b59bd55038",
+  "titre": "IA : le grand retour de la récurrence pour alléger les modèles",
+  "titreOriginal": "AI’s Next New Thing Could Be an Old Idea",
+  "chapo": "Pour traiter des textes et des tâches de plus en plus longs sans exploser les coûts de calcul, l'intelligence artificielle réhabilite une méthode ancienne : les modèles à espace d'états.",
+  "resume": "Longtemps dominée par l'architecture Transformer apparue en 2017, l'intelligence artificielle se heurte aujourd'hui aux limites de mémoire et de puissance de calcul imposées par les contextes très longs. Des chercheurs et des entreprises de pointe misent désormais sur le retour des modèles récurrents, sous la forme de modèles à espace d'états (SSM), souvent combinés aux Transformers dans des architectures hybrides.",
+  "corps": [
+   "En 2017, un article scientifique fondateur intitulé « Attention Is All You Need » a bouleversé l'intelligence artificielle en introduisant le Transformer, la brique logicielle au cœur des grands modèles de langage comme ChatGPT. À l'époque, cette approche permettait d'abandonner complètement la « récurrence », la méthode standard jusqu'alors, qui analysait les données étape par étape.",
+   "Mais aujourd'hui, les usages ont changé. Les utilisateurs demandent aux modèles d'analyser d'immenses collections de documents, de mener de longs raisonnements étape par étape, de traiter des images, de la vidéo ou de l'audio, et d'agir comme des agents autonomes. Pour accomplir ces tâches, les modèles doivent conserver en mémoire des « contextes » gigantesques, ce qui met les Transformers en difficulté.",
+   "Le problème vient du mécanisme d'attention des Transformers : pour fonctionner, il calcule les relations entre chaque paire de mots ou fragments de mots (appelés jetons). La taille de cette carte d'attention augmente avec le carré de la longueur du contexte. Doubler la quantité de texte à retenir quadruple ainsi la mémoire et la puissance de calcul nécessaires, rendant l'opération très coûteuse.",
+   "Pour contourner cet obstacle, une nouvelle génération de modèles récurrents fait son retour : les modèles à espace d'états (SSM). Au lieu de tout garder en mémoire, ils maintiennent une mémoire de taille fixe dans chaque couche et la mettent à jour au fil de l'eau, jeton après jeton, en résumant l'information passée. Leur besoin en calcul n'augmente donc que de manière linéaire.",
+   "Pour Albert Gu, chercheur en informatique à l'université Carnegie-Mellon et co-créateur en 2021 du modèle S4, le Transformer ressemble à une base de données qui stocke tout pour pouvoir le relire, tandis que le SSM agit comme un cerveau qui synthétise les idées principales d'un livre sans mémoriser chaque phrase. Selon lui, la tendance d'ici 2027 va vers des architectures hybrides, mêlant Transformers et SSM, déjà adoptées par plusieurs grandes entreprises du secteur."
+  ],
+  "lexique": [
+   {
+    "terme": "Transformer",
+    "definition": "Architecture de réseau de neurones introduite en 2017 qui traite les mots en parallèle grâce à un mécanisme d'attention, servant de base aux grands modèles de langage actuels."
+   },
+   {
+    "terme": "Modèle à espace d'états (SSM)",
+    "definition": "Modèle mathématique récurrent qui traite les données séquentiellement en mettant à jour une mémoire de taille fixe résumant les informations passées."
+   },
+   {
+    "terme": "Jeton (Token)",
+    "definition": "Unité de texte de base, correspondant généralement à un mot ou à un fragment de mot, manipulée par un modèle d'intelligence artificielle."
+   },
+   {
+    "terme": "Contexte",
+    "definition": "Quantité totale d'informations (texte, instructions, historique) qu'un modèle d'IA garde active dans sa mémoire interne pour formuler sa réponse."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://spectrum.ieee.org/media-library/image.png?id=68941140&width=1200&height=600&coordinates=0%2C225%2C0%2C226",
+   "credit": "Photo : IEEE Spectrum (AI)",
+   "lien": "https://spectrum.ieee.org/recurrent-neural-network",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Un modèle à espace d'états (SSM) traite les données de manière séquentielle, jeton après jeton. Chaque couche du réseau dispose d'une mémoire interne de taille fixe qui est mise à jour à chaque nouveau jeton selon des règles apprises lors de l'entraînement. L'historique est ainsi compressé en un état résumé, contrairement au Transformer qui traite tous les mots en parallèle et conserve l'ensemble des relations entre eux.",
+   "innovation": "L'innovation réside dans l'adaptation de modèles mathématiques anciens — utilisés depuis des décennies pour la météo ou la finance — au traitement du langage et aux tâches complexes d'IA, ainsi que dans leur fusion avec les Transformers. Ces architectures hybrides permettent de réduire drastiquement les besoins en mémoire et en calcul sur de très longs contextes tout en conservant des performances élevées.",
+   "applications": "Ces modèles sont destinés aux grands modèles de langage, aux systèmes de raisonnement avancé, à l'analyse de vastes ensembles de documents, au traitement multimédia (image, vidéo, audio) et aux agents logiciels chargés d'exécuter des tâches en plusieurs étapes.",
+   "limites": "Parce qu'ils compressent l'information passée dans un état résumé au lieu de tout mémoriser mot pour mot, les modèles à espace d'états sont efficaces pour le raisonnement général mais moins performants lorsqu'il s'agit de retrouver ou de citer des passages précis. Par ailleurs, les premières versions comme S4 en 2021 accordaient le même poids à chaque jeton, ce qui limitait leur précision."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Transformeur",
+  "lieu": {
+   "nom": "Pittsburgh, États-Unis",
+   "lat": 40.443,
+   "lon": -79.944
+  },
+  "modeleIA": "gemini-4-hydrogen",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 78,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-22T14:09:55.977Z",
+  "dateOriginale": "2026-12-22T14:00:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "IEEE Spectrum (AI)",
+    "url": "https://spectrum.ieee.org/recurrent-neural-network",
+    "titre": "AI’s Next New Thing Could Be an Old Idea",
+    "date": "2026-12-22T14:00:01.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "New Scientist",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUWxxZGg1SURaMTZwMjduSDFIRGpRNHlUTVVHOXlkcUh5aERFX3VVOVg0b0lDeHVyUmFTcC1McFdmTDlwbW5jUkFuY29RTDBEbzlqY3h5SjlOdHJZRlN1a3oya0sxUTdRRGJjRGRkM0toZkJ5T3UzSkhXbGxEZnNUS29YbjZGVGFvSG03el9UTnZiRENrZUROcVRQVDhDUjN6UmZSZ1RXNjV6LUhuUlB0bHNJcEJJUTRW?oc=5",
+    "titre": "A 70-year-old idea may make cold fusion possible within the next decade",
+    "date": "2026-12-21T10:31:57.000Z",
+    "langue": "en",
+    "extrait": "A 70-year-old idea may make cold fusion possible within the next decade. A 70-year-old idea may make cold fusion possible within the next decade New Scientist",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://spectrum.ieee.org/media-library/diagram-of-neural-network-layers-and-attention-matrix-with-colored-shapes-and-squares.png?id=68941140&width=1200&height=1200&coordinates=375%2C0%2C375%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/recurrent-neural-network",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/diagram-of-neural-network-layers-and-attention-matrix-with-colored-shapes-and-squares.png?id=68941140&width=2000&height=1500&coordinates=99%2C0%2C100%2C0",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/recurrent-neural-network",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/diagram-of-neural-network-layers-and-attention-matrix-with-colored-shapes-and-squares.png?id=68941140&width=1245&height=700&coordinates=0%2C150%2C0%2C151",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/recurrent-neural-network",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Architecture_d%27un_Transformeur.png/1280px-Architecture_d%27un_Transformeur.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "K.W.G. Yipza — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Architecture_d%27un_Transformeur.png",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/diagram-of-neural-network-layers-and-attention-matrix-with-colored-shapes-and-squares.png?id=68941140&width=1200&height=825",
+    "credit": "Photo : IEEE Spectrum (AI)",
+    "lien": "https://spectrum.ieee.org/recurrent-neural-network",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "95194feb73",
+  "titre": "Voitures autonomes : moins d'accidents, mais des réparations plus complexes",
+  "titreOriginal": "Les voitures autonomes réduiraient les accidents de 50 % selon cet assureur",
+  "chapo": "L'assureur Allianz prévoit une baisse drastique des accidents de la route grâce à l'automatisation, tout en alertant sur l'envolée des coûts de maintenance technologique.",
+  "resume": "Allianz anticipe une réduction de 50 % des accidents de la route d'ici 2060 grâce au déploiement des technologies de conduite autonome. Cependant, la complexité des capteurs embarqués rendra les réparations nettement plus coûteuses en cas de sinistre.",
+  "corps": [
+   "Les aides à la conduite actuelles prouvent déjà leur efficacité. Selon une analyse portant sur 20 000 sinistres, le freinage automatique d'urgence (AEB) a permis de réduire les collisions par l'arrière de 30 % en circulation fluide. En se projetant vers l'avenir, Allianz estime que l'intégration massive de systèmes autonomes pourrait faire chuter le nombre d'accidents en Europe de 20 % d'ici 2035, pour atteindre une baisse de 50 % à l'horizon 2060.",
+   "Toutefois, cette avancée technologique s'accompagne d'un revers financier. La multiplication des capteurs, caméras et calculateurs rend les véhicules plus complexes et coûteux à réparer. Même un choc léger peut endommager plusieurs composants électroniques onéreux, nécessitant une main-d'œuvre spécialisée et des temps d'intervention allongés. Ce paradoxe, où la sécurité augmente tandis que le coût unitaire des sinistres grimpe, devrait mécaniquement influencer le montant des primes d'assurance."
+  ],
+  "lexique": [
+   {
+    "terme": "AEB (Automatic Emergency Braking)",
+    "definition": "Système de sécurité active qui détecte un risque de collision imminente et déclenche automatiquement le freinage du véhicule si le conducteur ne réagit pas."
+   },
+   {
+    "terme": "Capteurs",
+    "definition": "Dispositifs électroniques (caméras, radars, lidars) permettant à la voiture de percevoir son environnement immédiat."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les systèmes de conduite autonome utilisent une combinaison de capteurs (radars, caméras, lidars) et d'algorithmes de traitement de données pour analyser l'environnement en temps réel, anticiper les dangers et automatiser les manœuvres de freinage ou de direction.",
+   "applications": "Amélioration de la sécurité routière, réduction des erreurs humaines au volant, automatisation des transports urbains et développement des aides à la conduite (ADAS)."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Véhicule autonome",
+  "lieu": {
+   "nom": "Munich, Allemagne",
+   "lat": 48.154,
+   "lon": 11.591
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T14:09:55.977Z",
+  "dateOriginale": "2026-12-22T14:00:19.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/les-voitures-autonomes-reduiraient-les-accidents-de-50-selon-cet-assureur-1482467.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Les voitures autonomes réduiraient les accidents de 50 % selon cet assureur",
+    "date": "2026-12-22T14:00:19.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "1828d4afe1",
+  "titre": "Hongqi : l'offensive technologique chinoise sur l'électrique et l'autonomie",
+  "titreOriginal": "« L’Europe et le Japon ont déjà perdu » : le dirigeant d’une marque chinoise ne mâche pas ses mots",
+  "chapo": "La marque chinoise Hongqi s'apprête à conquérir le marché australien, portée par une ambition technologique assumée et une critique acerbe des constructeurs historiques.",
+  "resume": "Le constructeur chinois Hongqi mise sur l'électrification et le développement de la conduite autonome pour s'imposer face aux constructeurs européens et japonais. L'entreprise souligne le retard pris par ces derniers, tout en reconnaissant les défis liés à la fiabilité et au réseau de service après-vente.",
+  "corps": [
+   "La marque de luxe Hongqi, filiale du groupe FAW, s'apprête à lancer ses véhicules électriques en Australie. Son importateur local affiche une confiance totale, affirmant que les constructeurs chinois ont désormais une avance technologique décisive sur leurs homologues européens et japonais. Selon lui, les marques européennes manqueraient de vision pour les technologies d'avenir, notamment en ce qui concerne l'intégration poussée de la conduite autonome, un domaine où les acteurs chinois comme XPeng, BYD et Hongqi investissent massivement.",
+   "Si le dirigeant concède aux constructeurs japonais une dernière carte à jouer avec la batterie à électrolyte solide, il reste sceptique sur leur capacité à rivaliser avec les coûts et les performances des batteries actuelles produites par les géants chinois comme CATL ou BYD. La course à l'innovation ne se limite toutefois pas à la fiche technique : pour réussir son implantation, Hongqi devra également prouver sa fiabilité sur le long terme et structurer un réseau de maintenance solide, des points cruciaux pour convaincre les automobilistes au-delà des seules prouesses technologiques."
+  ],
+  "lexique": [
+   {
+    "terme": "Batterie solide",
+    "definition": "Technologie de batterie utilisant un électrolyte solide au lieu d'un électrolyte liquide, promettant une densité énergétique plus élevée, une sécurité accrue et des temps de charge réduits."
+   },
+   {
+    "terme": "Conduite autonome",
+    "definition": "Système permettant à un véhicule de se déplacer sans intervention humaine, classé par niveaux selon la capacité du système à gérer l'environnement et les situations de conduite."
+   }
+  ],
+  "videos": [
+   "0CZvHjjhgIc"
+  ],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.en4wLMXEffjqFUQv03wlcw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Autoplus",
+   "lien": "https://www.autoplus.fr/actualite/leurope-et-le-japon-ont-deja-perdu-le-dirigeant-dune-marque-chinoise-ne-mache-pas-ses-mots-1482516.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les véhicules électriques de Hongqi intègrent des systèmes de motorisation électrique avancés et visent l'intégration de fonctions de conduite autonome, tout en suivant les développements mondiaux sur les batteries à électrolyte liquide et solide.",
+   "applications": "Mobilité électrique haut de gamme, systèmes d'aide à la conduite et développement de nouvelles architectures de batteries pour véhicules particuliers."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Hongqi",
+  "lieu": {
+   "nom": "Changchun, Chine",
+   "lat": 43.88,
+   "lon": 125.32
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T14:09:55.977Z",
+  "dateOriginale": "2026-12-22T14:02:44.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/leurope-et-le-japon-ont-deja-perdu-le-dirigeant-dune-marque-chinoise-ne-mache-pas-ses-mots-1482516.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "« L’Europe et le Japon ont déjà perdu » : le dirigeant d’une marque chinoise ne mâche pas ses mots",
+    "date": "2026-12-22T14:02:44.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Hongqi_CA7180A2E_at_Shanghai_Stadium.jpg/1280px-Hongqi_CA7180A2E_at_Shanghai_Stadium.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Konstantin — CC BY-SA 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Hongqi_CA7180A2E_at_Shanghai_Stadium.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "03fb3b6a64",
+  "titre": "Une Tesla Model S franchit le cap symbolique du million de kilomètres",
+  "titreOriginal": "Il parcourt un million de kilomètres avec sa Tesla, le constructeur lui a remplacé la batterie gratuitement à 666 000 km grâce à une garantie qui n'existe plus",
+  "chapo": "Un chauffeur australien a atteint le million de kilomètres au volant de sa Tesla Model S, démontrant une endurance exceptionnelle pour la batterie et le groupe motopropulseur.",
+  "resume": "Un utilisateur a parcouru un million de kilomètres avec une Tesla Model S en huit ans, avec un seul remplacement de batterie. Cette performance met en lumière la durabilité des composants électriques sur le long terme.",
+  "corps": [
+   "Le véhicule, utilisé quotidiennement pour une activité de transport, a atteint ce kilométrage record après huit ans d'utilisation intensive. Malgré une recharge quasi exclusive sur des bornes rapides, souvent jusqu'à 100 % de la capacité, la batterie d'origine a tenu jusqu'à 666 000 km avant de nécessiter un remplacement sous garantie. La seconde batterie, installée en remplacement, a déjà parcouru plus de 330 000 km tout en conservant une autonomie réelle supérieure à 300 km.",
+   "Cette longévité souligne les différences de gestion de garantie et d'usure des composants électriques. Si Tesla proposait autrefois une garantie kilométrage illimité sur ses modèles haut de gamme, les conditions actuelles sont désormais plafonnées, généralement à 240 000 km pour les Model S et X. Ce cas d'usage illustre néanmoins la capacité des véhicules électriques à supporter des usages intensifs, contrairement aux idées reçues sur la dégradation rapide des accumulateurs."
+  ],
+  "lexique": [
+   {
+    "terme": "BMS (Battery Management System)",
+    "definition": "Système électronique embarqué qui surveille et gère les paramètres de la batterie (tension, température, courant) pour optimiser ses performances et assurer sa sécurité."
+   }
+  ],
+  "videos": [
+   "feOYD-qt-10"
+  ],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269936/b7d1641c-il-parcourt-un-million-de-kilometres-avec-sa-tesla-le-constructeur-lui-a-remplace-la-batterie-gratuitement-a-666-000-km-grace-a-une-garantie-qui-n-existe-plus__1200_678__0-0-2141-1124.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/voiture-electrique/il-parcourt-un-million-de-kilometres-avec-sa-tesla-le-constructeur-lui-a-remplace-la-batterie-gratuitement-a-666-000-km-grace-a-une-garantie-qui-n-existe-plus-n269936.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La batterie lithium-ion alimente le moteur électrique. La gestion thermique et logicielle du BMS (Battery Management System) permet de réguler la charge et la décharge pour préserver la chimie des cellules malgré des cycles intensifs.",
+   "applications": "Transport de personnes, logistique urbaine, usage intensif de flottes de véhicules électriques."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Tesla Model S",
+  "lieu": {
+   "nom": "Alexandria, Australie",
+   "lat": -33.91,
+   "lon": 151.19
+  },
+  "produitsCites": [
+   {
+    "nom": "Model S"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T14:09:55.977Z",
+  "dateOriginale": "2026-12-22T14:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/voiture-electrique/il-parcourt-un-million-de-kilometres-avec-sa-tesla-le-constructeur-lui-a-remplace-la-batterie-gratuitement-a-666-000-km-grace-a-une-garantie-qui-n-existe-plus-n269936.html",
+    "titre": "Il parcourt un million de kilomètres avec sa Tesla, le constructeur lui a remplacé la batterie gratuitement à 666 000 km grâce à une garantie qui n'existe plus",
+    "date": "2026-12-22T14:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269936/b7d1641c-il-parcourt-un-million-de-kilometres-avec-sa-tesla-le-constructeur-lui-a-remplace-la-batterie-gratuitement-a-666-000-km-grace-a-une-garantie-qui-n-existe-plus__1200_678__0-0-2128-1200.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture-electrique/il-parcourt-un-million-de-kilometres-avec-sa-tesla-le-constructeur-lui-a-remplace-la-batterie-gratuitement-a-666-000-km-grace-a-une-garantie-qui-n-existe-plus-n269936.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269936/b7d1641c-il-parcourt-un-million-de-kilometres-avec-sa-tesla-le-constructeur-lui-a-remplace-la-batterie-gratuitement-a-666-000-km-grace-a-une-garantie-qui-n-existe-plus__1200_1200__496-0-1696-1200.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture-electrique/il-parcourt-un-million-de-kilometres-avec-sa-tesla-le-constructeur-lui-a-remplace-la-batterie-gratuitement-a-666-000-km-grace-a-une-garantie-qui-n-existe-plus-n269936.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269936/b7d1641c-il-parcourt-un-million-de-kilometres-avec-sa-tesla-le-constructeur-lui-a-remplace-la-batterie-gratuitement-a-666-000-km-grace-a-une-garantie-qui-n-existe-plus__1200_900__0-0-2128-1200.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture-electrique/il-parcourt-un-million-de-kilometres-avec-sa-tesla-le-constructeur-lui-a-remplace-la-batterie-gratuitement-a-666-000-km-grace-a-une-garantie-qui-n-existe-plus-n269936.html",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Tesla_Model_S_%28Facelift_ab_04-2016%29_trimmed.jpg/1280px-Tesla_Model_S_%28Facelift_ab_04-2016%29_trimmed.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": ": Peteratkins *derivative work: Mariordo — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Tesla_Model_S_(Facelift_ab_04-2016)_trimmed.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "90448f53c9",
+  "titre": "Android : les malwares dopés à l'IA deviennent plus intelligents",
+  "titreOriginal": "Android, l'IA s'invite dans les logiciels malveillants, selon Zscaler",
+  "chapo": "Le rapport 2026 de Zscaler révèle une mutation inquiétante des menaces mobiles : les logiciels malveillants exploitent désormais l'intelligence artificielle pour s'adapter en temps réel.",
+  "resume": "Des cybercriminels utilisent l'IA pour automatiser la création de malwares et piloter des attaques adaptatives sur Android. La France figure parmi les pays les plus ciblés par cette nouvelle génération de menaces.",
+  "corps": [
+   "La cybersécurité mobile fait face à une évolution majeure avec l'intégration de l'intelligence artificielle dans les logiciels malveillants. Le rapport ThreatLabz de Zscaler met en lumière des programmes comme « PromptSpy », qui utilise des modèles d'IA comme Gemini pour « voir » et interpréter l'interface d'un smartphone infecté. Au lieu de suivre une séquence rigide, le malware analyse l'écran en temps réel pour décider des actions à effectuer, ce qui lui permet de s'adapter à n'importe quelle application bancaire ou de service. D'autres menaces, à l'instar du cheval de Troie « Gangsta RAT », tirent profit d'outils de programmation assistés par IA pour accélérer leur développement.",
+   "L'ampleur du phénomène est significative : entre juillet 2025 et juin 2026, 215 applications malveillantes ont été identifiées sur le Google Play Store, totalisant près de 10 millions d'installations. L'IA est également mise à contribution pour générer massivement des pages web frauduleuses, facilitant la diffusion de fichiers piégés. Dans ce contexte, la France se classe au cinquième rang mondial des pays les plus touchés par ces activités malveillantes, soulignant la nécessité d'une vigilance accrue face à ces attaques automatisées et adaptatives."
+  ],
+  "lexique": [
+   {
+    "terme": "Malware",
+    "definition": "Logiciel malveillant conçu pour s'infiltrer dans un système informatique afin de nuire, voler des données ou espionner l'utilisateur."
+   },
+   {
+    "terme": "Cheval de Troie",
+    "definition": "Type de malware qui se dissimule dans un logiciel apparemment légitime pour tromper l'utilisateur et s'exécuter à son insu."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_22_a_14_51_54_92e6a0838f.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/android-l-ia-s-invite-dans-les-logiciels-malveillants-selon-zscaler",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le malware utilise l'IA pour analyser visuellement l'interface utilisateur (UI) du smartphone. Il transmet une représentation de l'écran à un modèle d'IA qui lui renvoie les instructions nécessaires pour interagir avec les boutons ou les champs de saisie, rendant l'attaque dynamique et difficile à détecter par des méthodes classiques.",
+   "applications": "Fraude financière, vol de données personnelles, automatisation de campagnes de phishing et contournement des protections logicielles."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Logiciel malveillant",
+  "lieu": {
+   "nom": "San Jose, États-Unis",
+   "lat": 37.338,
+   "lon": -121.886
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T14:09:55.977Z",
+  "dateOriginale": "2026-12-22T13:55:30.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/android-l-ia-s-invite-dans-les-logiciels-malveillants-selon-zscaler",
+    "titre": "Android, l'IA s'invite dans les logiciels malveillants, selon Zscaler",
+    "date": "2026-12-22T13:55:30.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "8fa3fdbcb7",
   "titre": "Des cyclistes immobilisent un robotaxi Tesla à Austin",
   "titreOriginal": "Des cyclistes immobilisent un robotaxi Tesla en pleine rue, la scène fait réagir Elon Musk",
@@ -85549,425 +85960,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "2945b52cd7",
-  "titre": "iOS 27.2 : Apple simplifie le changement de navigateur web",
-  "titreOriginal": "☕️ Apple facilite la migration vers le remplaçant d’une app",
-  "chapo": "Avec sa nouvelle fonction « App Replacement », Apple facilite la migration des données vers des navigateurs alternatifs, une étape clé pour se conformer au DMA européen.",
-  "resume": "La mise à jour iOS 27.2 introduit un système permettant de transférer automatiquement les réglages et données entre deux applications. Cette innovation vise principalement à lever les freins techniques pour les navigateurs utilisant des moteurs de rendu autres que WebKit.",
-  "corps": [
-   "Jusqu'à présent, le Règlement sur les marchés numériques (DMA) imposait des contraintes complexes aux éditeurs de navigateurs souhaitant utiliser leur propre moteur de rendu en Europe. Obligés de créer des versions spécifiques pour l'UE, ils se heurtaient à la difficulté de convaincre les utilisateurs de changer d'application, ces derniers craignant de perdre leurs habitudes et leurs données de navigation.",
-   "La fonction « App Replacement » intégrée à iOS 27.2 change la donne. Lors du premier lancement d'une nouvelle application, le système propose désormais de migrer automatiquement les configurations et les données depuis l'ancienne version. L'icône de l'application originale est même remplacée par celle de la nouvelle. Bien que cette fonctionnalité nécessite une autorisation spécifique de la part d'Apple, elle représente une avancée notable pour l'interopérabilité logicielle imposée par la législation européenne."
-  ],
-  "lexique": [
-   {
-    "terme": "Moteur de rendu",
-    "definition": "Composant logiciel central d'un navigateur web qui interprète le code source (HTML, CSS, JavaScript) pour afficher les pages web à l'écran."
-   },
-   {
-    "terme": "DMA (Digital Markets Act)",
-    "definition": "Règlement européen visant à réguler les pratiques des grandes plateformes numériques pour garantir une concurrence plus équitable et favoriser l'innovation."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://digital-markets-act.ec.europa.eu/sites/default/files/2024-04/DMA_flyer_business-users_A4.jpg",
-   "credit": "Photo : digital-markets-act.ec.europa.eu",
-   "lien": "https://digital-markets-act.ec.europa.eu/about-dma_en",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Lorsqu'un utilisateur installe une application destinée à remplacer une version existante, iOS détecte la compatibilité et propose un transfert automatique des réglages et des données utilisateur. Le système remplace également l'icône de l'ancienne application par celle de la nouvelle.",
-   "applications": "Migration facilitée entre navigateurs web utilisant des moteurs de rendu différents (hors WebKit) et potentiellement d'autres catégories d'applications soumises à des contraintes de conformité."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Digital Markets Act",
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.323,
-   "lon": -122.032
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T15:36:07.530Z",
-  "dateOriginale": "2026-12-15T15:19:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/apple-facilite-la-migration-vers-le-remplacant-dune-app/",
-    "titre": "☕️ Apple facilite la migration vers le remplaçant d’une app",
-    "date": "2026-12-15T15:19:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://digital-markets-act.ec.europa.eu/sites/default/files/2025-11/DMA_flyer_consumers_A4.jpg",
-    "credit": "Photo : digital-markets-act.ec.europa.eu",
-    "lien": "https://digital-markets-act.ec.europa.eu/about-dma_en",
-    "ia": false
-   },
-   {
-    "url": "https://miro.medium.com/v2/resize:fit:1050/1*gwK5uH7Rb95rhI2sIRamrA.png",
-    "credit": "Photo : rosenfaszination.de",
-    "lien": "https://rosenfaszination.de/digital-markets-act-die-kommission-benennt-torwachter/",
-    "ia": false
-   },
-   {
-    "url": "https://images.prismic.io/secure-privacy/5cf655f6-745c-45d9-8348-886d30d86991_The EU Digital Markets Act (DMA) blog.png?ixlib=gatsbyFP&auto=compress%2Cformat&fit=max&q=45",
-    "credit": "Photo : secureprivacy.ai",
-    "lien": "https://secureprivacy.ai/blog/eu-digital-markets-act-dma",
-    "ia": false
-   },
-   {
-    "url": "https://a.storyblok.com/f/47007/1200x628/443018be01/digital-markets-act-meta.png/m/2880x0/filters:quality(80)",
-    "credit": "Photo : adjust.com",
-    "lien": "https://www.adjust.com/glossary/digital-markets-act/",
-    "ia": false
-   }
-  ]
- },
- {
-  "id": "bb82556683",
-  "titre": "Une moto propulsée par une turbine d'hélicoptère",
-  "titreOriginal": "Depuis 26 ans, un constructeur américain fabrique des motos équipées de moteurs d'hélicoptère",
-  "chapo": "Depuis plus de deux décennies, l'entreprise américaine MTT intègre des turbines Rolls-Royce dans des motos de route, défiant les conventions de la mécanique traditionnelle.",
-  "resume": "Marine Turbine Technologies produit des deux-roues équipés de turbines à gaz issues de l'aéronautique. Cette prouesse technique offre une puissance de 420 ch et une alternative aux moteurs à pistons classiques.",
-  "corps": [
-   "L'entreprise MTT, basée en Louisiane, a réussi l'intégration improbable d'une turbine Rolls-Royce-Allison Model 250, initialement conçue pour les hélicoptères, dans le châssis d'une moto. Contrairement aux prototypes de salon, ces machines sont homologuées pour la route et produites en série limitée. Le fondateur, Ted McIntyre, a puisé son inspiration dans les promesses technologiques futuristes de son enfance pour concevoir cette machine hors norme.",
-   "Techniquement, la turbine offre une souplesse et un rapport poids-puissance bien supérieurs aux moteurs à combustion interne à pistons. Avec une puissance atteignant 420 ch, cette moto représente une exception industrielle majeure. L'atelier continue d'assembler ces véhicules à la main, marquant plus de 25 ans d'existence pour ce projet qui a débuté par des applications industrielles, comme des pompes à eau haute performance."
-  ],
-  "lexique": [
-   {
-    "terme": "Turbine à gaz",
-    "definition": "Moteur thermique rotatif qui utilise l'énergie d'un flux de gaz pour entraîner un arbre de transmission, offrant un excellent rapport poids-puissance par rapport aux moteurs à pistons."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.3ujGBEhjWvbHIw9GJCf3NQ&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Autoplus via MSN",
-   "lien": "https://www.msn.com/fr-xl/auto/motos/depuis-26-ans-un-constructeur-am%C3%A9ricain-fabrique-des-motos-%C3%A9quip%C3%A9es-de-moteurs-d-h%C3%A9licopt%C3%A8re/ar-AA2jBBb7",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La turbine à gaz aspire l'air, le comprime, le mélange à du carburant pour une combustion continue, et utilise l'énergie des gaz d'échappement pour faire tourner une turbine reliée à la transmission, générant une poussée constante et puissante.",
-   "applications": "Transport routier haute performance, démonstrateur technologique, collection."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "MTT Turbine Superbike",
-  "lieu": {
-   "nom": "Franklin, Louisiane, États-Unis",
-   "lat": 29.791,
-   "lon": -91.507
-  },
-  "produitsCites": [
-   {
-    "nom": "MTT Turbine Superbike"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T15:36:07.530Z",
-  "dateOriginale": "2026-12-15T13:15:31.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/deux-roues/depuis-26-ans-un-constructeur-americain-fabrique-des-motos-equipees-de-moteurs-dhelicoptere-1481496.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Depuis 26 ans, un constructeur américain fabrique des motos équipées de moteurs d'hélicoptère",
-    "date": "2026-12-15T13:15:31.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "3ad8bb861b",
-  "titre": "Arke : une alternative rapide à l'Explorateur de fichiers",
-  "titreOriginal": "Windows 11 : j’ai remplacé l’Explorateur par cette application gratuite, je ne peux plus m’en passer",
-  "chapo": "Pour pallier les limites de l'Explorateur de fichiers natif de Windows 11, une nouvelle application nommée Arke propose une gestion optimisée des données avec une réactivité accrue.",
-  "resume": "Arke se présente comme un gestionnaire de fichiers alternatif pour Windows 11, conçu pour remplacer l'outil natif de Microsoft. Il se distingue par une vitesse d'exécution supérieure, notamment lors de la manipulation de grands volumes de données.",
-  "corps": [
-   "L'Explorateur de fichiers de Windows, pilier du système d'exploitation depuis Windows 95, fait régulièrement l'objet de critiques concernant sa lenteur ou son manque de fonctionnalités avancées. L'application Arke tente de résoudre ces problématiques en se substituant totalement à l'outil par défaut. Une fois configurée, elle s'ouvre nativement via le raccourci clavier habituel [Windows] + [E], offrant une interface repensée pour la productivité.",
-   "Au-delà de son intégration, Arke mise sur l'optimisation logicielle. Le développeur annonce des performances nettement supérieures à celles de Microsoft, citant par exemple une suppression quasi instantanée de 20 000 fichiers, contre plusieurs dizaines de secondes pour l'Explorateur classique. Le logiciel intègre également des fonctionnalités de gestion par onglets et des espaces de travail personnalisables pour organiser ses répertoires professionnels et personnels."
-  ],
-  "lexique": [
-   {
-    "terme": "Explorateur de fichiers",
-    "definition": "Le composant logiciel du système d'exploitation Windows qui permet aux utilisateurs de naviguer, visualiser et gérer les fichiers et dossiers stockés sur leur ordinateur."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://img.phonandroid.com/2020/03/Comment-installer-Explorateur-Fichiers-moderne-Windows-10-00.jpg",
-   "credit": "Photo : phonandroid.com",
-   "lien": "https://www.phonandroid.com/windows-10-comment-installer-nouvel-explorateur-de-fichiers-moderne.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Arke fonctionne comme un gestionnaire de fichiers autonome qui s'interface avec le système de fichiers de Windows. Il remplace l'appel par défaut de l'Explorateur de fichiers (via le raccourci Windows+E) en modifiant les paramètres de lancement du système, tout en utilisant des algorithmes optimisés pour l'indexation et la manipulation des données sur le disque dur.",
-   "applications": "Gestion de fichiers locale, organisation de répertoires complexes, archivage rapide et gestion de flux de travail multitâches sur Windows 11."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Explorateur de fichiers",
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T15:36:07.530Z",
-  "dateOriginale": "2026-12-15T15:25:51.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/windows-11-arke-meilleure-alternative-explorateur-de-fichiers.html",
-    "titre": "Windows 11 : j’ai remplacé l’Explorateur par cette application gratuite, je ne peux plus m’en passer",
-    "date": "2026-12-15T15:25:51.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/v1/images/2170849/raw?fit=max&width=1200&hash=b19043128e0e126adf48e63ce5410998cb8360cd",
-    "credit": "Photo : clubic.com",
-    "lien": "https://www.clubic.com/guide-511348-comment-maitriser-de-a-a-z-l-explorateur-de-fichiers-de-windows-11.html",
-    "ia": false
-   },
-   {
-    "url": "https://img.generation-nt.com/w11-build-22572-explorateur-fichiers-onglets_04b0032001680382.jpg",
-    "credit": "Photo : generation-nt.com",
-    "lien": "https://www.generation-nt.com/actualites/windows-11-publicite-microsoft-explorateur-fichiers-1998934",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/BSZeYtgtNx9Ls3tyLTMFpG.png",
-    "credit": "Photo : global.techradar.com",
-    "lien": "https://global.techradar.com/fr-fr/news/lexplorateur-de-fichiers-de-windows-11-apparait-de-facon-intempestive-et-pas-seulement-chez-vous",
-    "ia": false
-   }
-  ],
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  }
- },
- {
-  "id": "6be12be54d",
-  "titre": "Crise du lancement spatial : le défi de la capacité orbitale",
-  "titreOriginal": "The satellite launch market is broken—how might we fix it?",
-  "chapo": "Le marché du lancement spatial traverse une période de tension inédite, marquée par une saturation de la demande que les acteurs actuels peinent à absorber.",
-  "resume": "La domination de SpaceX sur le marché des lancements crée une dépendance critique, alors que l'entreprise limite l'accès à ses fusées Falcon 9 pour les clients commerciaux après 2028. Cette situation soulève des questions sur la pérennité de l'accès à l'espace pour les opérateurs de satellites.",
-  "corps": [
-   "Le secteur spatial occidental fait face à un goulot d'étranglement majeur. Pendant une décennie, SpaceX a assuré la quasi-totalité des mises en orbite, mais l'entreprise semble désormais privilégier ses propres projets au détriment des clients tiers. Avec l'arrêt progressif des ventes de lancements Falcon 9 après 2028 et le déploiement encore incertain de Starship pour le marché commercial, les opérateurs de satellites se retrouvent avec un carnet de commandes en attente sans alternative immédiate.",
-   "Pour pallier cette pénurie, plusieurs pistes sont évoquées par les experts, allant de la prolongation de la flotte actuelle de Falcon 9 à la création de nouvelles structures d'exploitation. L'idée de céder l'exploitation des étages de fusées déjà produits à des tiers spécialisés est avancée, bien que la complexité opérationnelle et la volonté de SpaceX restent des obstacles majeurs. Le marché pourrait ne pas retrouver un équilibre avant le milieu des années 2030, selon les projections actuelles."
-  ],
-  "lexique": [
-   {
-    "terme": "Charge utile",
-    "definition": "Équipement ou satellite transporté par un lanceur spatial pour accomplir une mission spécifique une fois en orbite."
-   },
-   {
-    "terme": "Premier étage",
-    "definition": "Partie inférieure d'une fusée qui fournit la poussée initiale pour quitter l'atmosphère terrestre avant de se détacher."
-   }
-  ],
-  "videos": [
-   "j0GmYbc2Ol8"
-  ],
-  "image": {
-   "url": "https://www.lalibre.be/resizer/v2/GNMLRYO5FZDVHJ4MDVESXKZ3NM.jpg?auth=5e6fca1f34c98a09343b425a840ecda806136d4a1057e935cd8b9400c0121ae8&width=1200&height=800&quality=85&focal=256%2C170",
-   "credit": "Photo : lalibre.be",
-   "lien": "https://www.lalibre.be/economie/placements/2026/12/14/derriere-spacex-cest-tout-le-secteur-spatial-qui-est-en-ebullition-LY52B5Q4BFANBAKHCQPC55PFVQ/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le lancement spatial repose sur des fusées réutilisables (comme Falcon 9) capables de transporter des charges utiles en orbite basse. La crise actuelle est liée à la saturation de la cadence de tir et à la stratégie commerciale de l'opérateur dominant.",
-   "applications": "Déploiement de constellations de satellites de télécommunications, missions d'observation de la Terre, ravitaillement de stations spatiales et recherche scientifique."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "SpaceX",
-  "lieu": {
-   "nom": "Hawthorne, États-Unis",
-   "lat": 33.921,
-   "lon": -118.329
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 56,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T15:12:17.239Z",
-  "dateOriginale": "2026-12-15T14:55:42.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Ars Technica - Space",
-    "url": "https://arstechnica.com/space/2026/12/so-many-satellites-so-few-rockets-6-ideas-to-fix-the-launch-crisis/",
-    "titre": "The satellite launch market is broken—how might we fix it?",
-    "date": "2026-12-15T14:55:42.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://images.jkn.co.kr/data/images/full/103/03/1030388.jpg?width=1200",
-    "credit": "Photo : news.jkn.co.kr",
-    "lien": "https://news.jkn.co.kr/editions/english/post/1139274",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/SpaceX_Crew_Dragon_(More_cropped).jpg/1280px-SpaceX_Crew_Dragon_(More_cropped).jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "credit": "Photo : infopedia.cz",
-    "lien": "https://infopedia.cz/wiki/SpaceX",
-    "ia": false
-   },
-   {
-    "url": "https://media.vietnamplus.vn/images/wU9keeg-MVtM86KQbMalHgfqWE8bxCfd2sXZ0YD6jIsZzK3Mjkga9E8uQznhu_xeWKgiq-68TEjMlPwTn3nbVw/ttxvn_spacex-2611.jpg.webp",
-    "credit": "Photo : vietnamplus.vn",
-    "lien": "https://www.vietnamplus.vn/spacex-va-tesla-cham-dut-dam-phan-sap-nhap-post1153037.vnp",
-    "ia": false
-   },
-   {
-    "url": "https://www.gannett-cdn.com/presto/2020/12/08/PBRE/30555865-12c4-4be5-876b-1b8805c2992f-SN8_20201110.jpg?crop=3839,2159,x1,y227&width=3200&height=1800&format=pjpg&auto=webp",
-    "credit": "Photo : win.lecercleturgot.com",
-    "lien": "https://win.lecercleturgot.com/site-da-spacex-spacex-brasil/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "b2361a3df3",
-  "titre": "IA et cryptographie : Anthropic et OpenAI restreignent la recherche",
-  "titreOriginal": "Face à Anthropic et OpenAI, des cryptologues français haussent le ton",
-  "chapo": "Face aux risques de sécurité, les géants de l'IA limitent l'usage de leurs modèles pour la cryptanalyse, suscitant l'inquiétude des chercheurs.",
-  "resume": "Anthropic et OpenAI ont renforcé les restrictions d'utilisation de leurs modèles d'IA pour empêcher le développement d'attaques contre les systèmes cryptographiques. Cette décision menace la recherche académique indépendante qui dépend de ces outils puissants.",
-  "corps": [
-   "Les laboratoires d'intelligence artificielle Anthropic et OpenAI ont récemment durci leurs politiques d'utilisation. Depuis début décembre, il est interdit d'utiliser leurs modèles pour concevoir des méthodes visant à compromettre les systèmes cryptographiques standards ou à résoudre les problèmes mathématiques complexes sur lesquels repose la sécurité numérique. Cette mesure fait suite à des avancées dans l'utilisation de l'IA pour accélérer le craquage de protocoles comme ML-KEM et ML-DSA, sous la pression apparente de la NSA américaine.",
-   "Cette restriction inquiète la communauté scientifique mondiale, dont des cryptologues français. Des chercheurs, comme Paul Grubbs de l'université du Michigan, craignent que ce contrôle privé et gouvernemental n'asphyxie la recherche publique. Privés de ces outils de calcul avancés, les universitaires pourraient perdre en compétitivité, limiter leurs publications et peiner à attirer de nouveaux talents, laissant le champ libre aux seules grandes entreprises technologiques."
-  ],
-  "lexique": [
-   {
-    "terme": "Cryptanalyse",
-    "definition": "Discipline consistant à étudier les systèmes de chiffrement pour en découvrir les faiblesses ou les clés."
-   },
-   {
-    "terme": "ML-KEM / ML-DSA",
-    "definition": "Algorithmes de cryptographie post-quantique, conçus pour résister aux futures capacités de calcul des ordinateurs quantiques."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Lorenz-SZ42-2.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "credit": "Auteur inconnu — Public domain, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Lorenz-SZ42-2.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les modèles d'IA sont bridés par des garde-fous logiciels empêchant spécifiquement les requêtes liées à la cryptanalyse et à la théorie des nombres appliquée à la sécurité.",
-   "applications": "Sécurisation des modèles d'IA contre le développement d'outils de piratage, au détriment de la recherche académique en cryptographie."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Cryptographie",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 54,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T15:12:17.239Z",
-  "dateOriginale": "2026-12-15T15:02:29.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/cybersecurite-1371/cryptologues-francais-anthropic-openai-231152",
-    "titre": "Face à Anthropic et OpenAI, des cryptologues français haussent le ton",
-    "date": "2026-12-15T15:02:29.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/cryptographie_ia_informatique_classique_quantique_17a3e6af34.jpg",
-    "credit": "Photo : lemondeinformatique.fr",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/anthropic-et-openai-le-new-york-times-revele-des-faiblesses-mathematiques-dans-la-cryptographie-ecc",
-    "ia": false
-   },
-   {
-    "url": "https://media.licdn.com/dms/image/v2/D4D12AQG_WI4kKjNT0g/article-cover_image-shrink_720_1280/B4DaJTeYRcJIAQ-/0/1796696803758?e=2147483647&v=beta&t=J4P9rIQmo-3Bkcndd0KU3MZXWA82ZO65KFh4ltRxE9U",
-    "credit": "Photo : fr.linkedin.com",
-    "lien": "https://fr.linkedin.com/pulse/cryptography-more-than-encryption-how-digital-trust-m-abdelhamid-e8opf?tl=fr",
-    "ia": false
-   },
-   {
-    "url": "https://images.ctfassets.net/ao073xfdpkqn/WztRBCA3KrEoGs5eJB3Jm/5187a1ed19dc1b71487cab1774326e3c/motherboard-up-close-2400x1600.jpg?w=1200&h=800",
-    "credit": "Photo : xerox.com",
-    "lien": "https://www.xerox.com/fr-lb/qui-sommes-nous/solutions-de-securite/cryptographie-post-quantique-securite",
-    "ia": false
-   },
-   {
-    "url": "https://images.ctfassets.net/ao073xfdpkqn/3rt0VL9VYC5z2z744q3sXG/2425599b5f8e6b3705986dd86d7880c8/shutterstock_2618522395_800x400.jpg",
-    "credit": "Photo : xerox.com",
-    "lien": "https://www.xerox.com/fr-tg/qui-sommes-nous/solutions-de-securite/cryptographie-post-quantique-securite",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]
