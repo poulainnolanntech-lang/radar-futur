@@ -83564,5 +83564,93 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "0a200ec70e",
+  "titre": "Apple Safari 27 bloque les identifiants publicitaires",
+  "titreOriginal": "Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers",
+  "chapo": "La dernière version du navigateur d'Apple renforce la protection de la vie privée en bloquant plusieurs solutions d'identifiants publicitaires alternatifs.",
+  "resume": "Apple déploie Safari 27 avec de nouvelles restrictions qui bloquent des identifiants publicitaires majeurs comme ID5, UID2 et LiveRamp dès la navigation standard. Cette évolution complique la monétisation des éditeurs de presse et pousse l'écosystème publicitaire à explorer des architectures server-side encadrées par le RGPD.",
+  "corps": [
+   "La nouvelle version du navigateur d'Apple, Safari 27, introduit des mesures strictes visant à bloquer les identifiants publicitaires alternatifs aux cookies tiers. Des tests menés en novembre 2026 auprès d'éditeurs de presse en ligne français par la société Didomi révèlent ainsi que des solutions reconnues telles que ID5, UID2 et LiveRamp sont désormais interceptées dès la navigation standard.",
+   "Pour les acteurs de l'AdTech et les éditeurs de sites web, cette mise à jour fragilise la valorisation des inventaires publicitaires, tant sur les appareils mobiles que sur les ordinateurs de bureau. L'architecture de WebKit laisse par ailleurs présager une incertitude quant à la pérennité des rares identifiants qui échappent encore à ce blocage, comme First ID et EUID, susceptibles d'être ciblés lors de futures mises à jour des listes de filtrage d'Apple.",
+   "Face à cette restriction opérée directement au niveau du terminal, certains fournisseurs d'identité tentent de s'adapter en documentant des architectures dites server-side. Cette méthode consiste à générer et à transmettre l'identifiant publicitaire depuis les serveurs de l'éditeur et non plus depuis le navigateur de l'internaute, contournant ainsi le blocage initial.",
+   "Cependant, cette transition technique soulève d'importantes questions juridiques en Europe. Selon la doctrine de la CNIL et les exigences du RGPD, un identifiant créé à partir d'une adresse électronique hachée demeure une donnée à caractère personnel pseudonymisée, ce qui oblige les entreprises à maintenir un recueil strict du consentement préalable des utilisateurs, indépendamment du traitement réalisé côté serveur."
+  ],
+  "lexique": [
+   {
+    "terme": "Cookie tiers",
+    "definition": "Traceur déposé sur un site par un domaine tiers, souvent utilisé pour le suivi publicitaire à travers différents sites web."
+   },
+   {
+    "terme": "Server-side",
+    "definition": "Architecture informatique où les traitements de données et les requêtes sont effectués sur un serveur distant plutôt que sur l'appareil de l'utilisateur."
+   },
+   {
+    "terme": "RGPD",
+    "definition": "Règlement général sur la protection des données encadrant le traitement des données personnelles sur le territoire de l'Union européenne."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.tpISRnMjoAWCg41vbKYXCw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/apple-safari-27-bloque-les-identifiants-publicitaires-alternatifs-aux-cookies-tiers/ar-AA2jzL0R",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Safari 27 analyse et bloque les requêtes et scripts associés aux solutions d'identifiants publicitaires alternatifs lors de la navigation sur le web.",
+   "innovation": "Le blocage étendu des identifiants publicitaires alternatifs au niveau du navigateur pour renforcer la protection des données.",
+   "applications": [
+    "Navigation web sur iOS et macOS",
+    "Gestion de la publicité ciblée et de la conformité RGPD pour les éditeurs"
+   ],
+   "limites": [
+    "Impact négatif sur la monétisation publicitaire des éditeurs de contenus",
+    "Nécessité de trouver des alternatives conformes comme le traitement server-side"
+   ]
+  },
+  "format": "complet",
+  "sujetWikipedia": "Safari (navigateur web)",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.332,
+   "lon": -122.031
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-15T09:18:37.592Z",
+  "dateOriginale": "2026-12-15T08:57:08.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/apple-safari-27-bloque-les-identifiants-publicitaires-alternatifs-aux-cookies-tiers-510136.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers",
+    "date": "2026-12-15T08:57:08.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdXVzakt3VzBWaG1VWWJaNnJTeG04MHZUYzZyZWQwYXlNaXZEVzQySHNGX2hVRkFBX2Q0VnVZTlNQUURfaGM0SUVSaVdNeUVOMUN5VHIzbi1kMHB4djVaWFRkbDVPMTh2RC05b0VBYjZxX1JfSW83dmJzMGJzRmU3SS1UV3FYbVNIYlRLYUJJWkFUWU54WERFRkVyeEt2Mmd0b1VmdnRxQ0VMbWJkdG5tZnZmbE9vVi1YNnl1VkozcXVqaTJm?oc=5",
+    "titre": "Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers",
+    "date": "2026-12-15T08:57:08.000Z",
+    "langue": "fr",
+    "extrait": "Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers. Apple Safari 27 bloque les identifiants publicitaires alternatifs aux cookies tiers ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
  }
 ]
