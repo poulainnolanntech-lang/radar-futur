@@ -94453,5 +94453,296 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "53536af5f3",
+  "titre": "Arke : un gestionnaire de fichiers ultra-rapide pour Windows",
+  "titreOriginal": "Un développeur seul fait mieux que Microsoft : son appli gratuite enterre l'Explorateur de fichiers",
+  "chapo": "Face aux lenteurs de l'Explorateur de fichiers natif de Windows, le logiciel open source Arke propose une alternative optimisée, développée en Rust et tirant parti de la puissance du GPU.",
+  "resume": "Arke est un nouveau gestionnaire de fichiers conçu pour maintenir une fluidité totale, même dans des répertoires contenant des dizaines de milliers d'éléments. Grâce à une architecture optimisée, il surpasse l'outil système de Microsoft en termes de vitesse de navigation et de recherche.",
+  "corps": [
+   "La gestion de gros volumes de données peut rapidement saturer l'Explorateur de fichiers classique de Windows. Pour pallier ces ralentissements, Arke déporte les opérations lourdes — comme le tri, la lecture et la génération de miniatures — hors du processus principal de l'interface. Développé en langage Rust et exploitant l'accélération matérielle du GPU, le logiciel promet une réactivité exemplaire : l'ouverture d'un dossier de 100 000 fichiers s'effectuerait en moins d'une seconde.",
+   "Au-delà de la performance brute, Arke intègre des fonctionnalités avancées pour la gestion de fichiers, telles qu'une recherche globale indexée en temps réel. En option, un service d'arrière-plan peut interroger directement la table de fichiers NTFS pour accélérer l'indexation. L'interface, pensée pour la productivité, propose une navigation par onglets dans une barre latérale et des outils de filtrage par type, taille ou date."
+  ],
+  "lexique": [
+   {
+    "terme": "Rust",
+    "definition": "Langage de programmation système axé sur la sécurité, la performance et la gestion efficace de la mémoire, souvent utilisé pour créer des logiciels rapides et robustes."
+   },
+   {
+    "terme": "NTFS",
+    "definition": "New Technology File System : système de fichiers standard utilisé par le système d'exploitation Windows pour stocker et organiser les données sur les disques durs."
+   }
+  ],
+  "videos": [
+   "GTTCV7Tt2JM"
+  ],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2485363/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-643360-grace-a-une-appli-gratuite-oubliez-l-explorateur-de-fichiers-de-windows-meme-avec-des-milliers-de-fichiers.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Arke utilise le langage de programmation Rust pour la gestion mémoire et délègue le rendu de l'interface au processeur graphique (GPU). Il sépare les tâches de traitement de fichiers (lecture, tri) du thread principal de l'interface utilisateur, évitant ainsi les blocages, et peut indexer directement la table NTFS du système de fichiers pour une recherche instantanée.",
+   "applications": "Gestion de grandes bibliothèques de fichiers, archivage, tri de données volumineuses, recherche rapide sur disques locaux."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T18:02:13.814Z",
+  "dateOriginale": "2026-12-15T18:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-643360-grace-a-une-appli-gratuite-oubliez-l-explorateur-de-fichiers-de-windows-meme-avec-des-milliers-de-fichiers.html",
+    "titre": "Un développeur seul fait mieux que Microsoft : son appli gratuite enterre l'Explorateur de fichiers",
+    "date": "2026-12-15T18:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/b20743852487409/1600x900/smart/un-de-veloppeur-seul-fait-mieux-que-microsoft-son-appli-gratuite-enterre-l-explorateur-de-fichiers.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-643360-grace-a-une-appli-gratuite-oubliez-l-explorateur-de-fichiers-de-windows-meme-avec-des-milliers-de-fichiers.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true,
+  "lieuEssai": 1
+ },
+ {
+  "id": "e64d8ebbaa",
+  "titre": "Solaire résidentiel : le stockage par batterie s'impose en France",
+  "titreOriginal": "Panneaux solaires : batteries et pilotage HEMS, comment consommer enfin toute votre électricité",
+  "chapo": "Face à la réduction des aides publiques et à la baisse de rentabilité de la revente d'électricité, les particuliers français s'équipent massivement en batteries domestiques pour optimiser leur autoconsommation solaire.",
+  "resume": "L'intégration de batteries dans les projets photovoltaïques résidentiels a bondi en 2026, passant de 21,8 % à 30,8 % des installations. Cette tendance est portée par la chute des tarifs de rachat de l'électricité excédentaire et l'évolution des technologies de stockage.",
+  "corps": [
+   "Le paysage du solaire résidentiel en France se transforme. Selon le baromètre de la start-up Revolt.eco, la stratégie des ménages bascule : plutôt que d'injecter leur surplus d'énergie sur le réseau national, ils privilégient désormais le stockage local. Ce changement de comportement est directement lié à la suppression de la prime à l'investissement et à l'effondrement du tarif de rachat de l'électricité excédentaire, tombé à 1,1 centime par kilowattheure en juin 2026, contre environ 20 centimes pour le prix d'achat au réseau.",
+   "Pour maximiser leur autonomie, les particuliers se tournent vers des solutions de stockage physique, principalement basées sur la technologie lithium-fer-phosphate (LFP). Si la baisse des coûts de production, portée par les capacités industrielles chinoises, a longtemps favorisé cette adoption, le marché a connu un retournement en 2026. Selon BloombergNEF, le prix moyen des batteries stationnaires a enregistré une hausse de 23 % sur l'année, atteignant 89 dollars par kilowattheure."
+  ],
+  "lexique": [
+   {
+    "terme": "LFP (Lithium-Fer-Phosphate)",
+    "definition": "Type de batterie lithium-ion utilisant du phosphate de fer comme matériau de cathode, apprécié pour sa sécurité, sa durée de vie élevée et son coût compétitif."
+   },
+   {
+    "terme": "Autoconsommation",
+    "definition": "Pratique consistant à consommer soi-même l'énergie que l'on produit, notamment via des installations solaires, plutôt que de la revendre au réseau électrique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://generateur-electrique.fr/img/cms/Blog/pricipe de fonctionnement panneau-photo (1).png",
+   "credit": "Photo : pro-marin.de",
+   "lien": "https://pro-marin.de/autoconsommation-guide-complet/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les batteries domestiques stockent l'énergie produite par les panneaux photovoltaïques durant la journée pour permettre son utilisation le soir ou lors des pics de demande, évitant ainsi de revendre le surplus à bas prix ou d'acheter de l'électricité sur le réseau.",
+   "applications": "Autoconsommation résidentielle, optimisation de la gestion énergétique domestique, stockage stationnaire d'énergie renouvelable."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Autoconsommation photovoltaïque",
+  "lieu": {
+   "nom": "France",
+   "lat": 46.228,
+   "lon": 2.214
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "emergentes",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T18:02:13.814Z",
+  "dateOriginale": "2026-12-15T17:57:21.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/survoltes/energie/batteries-et-panneaux-solaires/3365555_panneaux-solaires-batteries-et-pilotage-hems-comment-consommer-enfin-toute-votre-electricite",
+    "titre": "Panneaux solaires : batteries et pilotage HEMS, comment consommer enfin toute votre électricité",
+    "date": "2026-12-15T17:57:21.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://media.licdn.com/dms/image/v2/C4D12AQFQB1H5EOZR7g/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1520081176063?e=2147483647&v=beta&t=7LSVXTH1-_Kez6oe5GmnEYfunHnyWGXLtiIE0_qEKMY",
+    "credit": "Photo : fr.linkedin.com",
+    "lien": "https://fr.linkedin.com/pulse/autoconsommation-photovoltaïque-optimisée-avec-véo-olivier-nunez",
+    "ia": false
+   },
+   {
+    "url": "https://static.wixstatic.com/media/d86b35_ead43e638d2540669787b0aa3f730743~mv2.png/v1/fill/w_700,h_550,al_c,q_90,enc_auto/d86b35_ead43e638d2540669787b0aa3f730743~mv2.png",
+    "credit": "Photo : photeos.fr",
+    "lien": "https://www.photeos.fr/post/guide-autoconsommation-photovoltaïque",
+    "ia": false
+   },
+   {
+    "url": "https://www.aneo-energie.fr/medias/287-aneo-panneaux-solaires-photovoltaiques-autoconsommation-autoproduction-gard-herault-30-34-640x640.jpg",
+    "credit": "Photo : aneo-energie.fr",
+    "lien": "https://www.aneo-energie.fr/aneo-vous-dit-tout-sur-l-autoproduction-et-l-autoconsommation-photovoltaique-b5.php",
+    "ia": false
+   },
+   {
+    "url": "https://triangle-energie.com/files/Images/page_corporate/Schéma autoconsommation Triangle Energie.webp",
+    "credit": "Photo : triangle-energie.com",
+    "lien": "https://triangle-energie.com/autoconsommation-photovoltaique",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "7719fb957f",
+  "titre": "Cyberattaque chez BTEE : les données de 62 aéroports, dont Roissy et Orly, visées",
+  "titreOriginal": "« Une vague de cyberattaques sans précédent » : le prestataire de CDG, Orly et 60 autres aéroports confirme avoir été touché",
+  "chapo": "Le prestataire suisse BTEE, spécialisé dans la gestion des risques animaliers aéroportuaires, a confirmé une intrusion informatique majeure. Le gang « Ven0m » affirme avoir exfiltré des données sensibles concernant plus de 60 plateformes aériennes.",
+  "resume": "L'entreprise BTEE a été victime d'une cyberattaque ayant entraîné le vol de données concernant plus de 60 aéroports internationaux. Les pirates revendiquent l'accès à des rapports de sécurité et des informations bancaires.",
+  "corps": [
+   "L'entreprise suisse BTEE, qui fournit aux aéroports le logiciel « Airport Wildlife Hazard Management » (AWHM), est au cœur d'une cyberattaque d'envergure. Ce logiciel est utilisé pour sécuriser les pistes en recensant la faune locale et en documentant les collisions entre les aéronefs et les animaux. Le gang de cybercriminels « Ven0m » a revendiqué l'intrusion, affirmant avoir infiltré les serveurs de la société dès le 1er décembre 2026.",
+   "Selon les assaillants, 1,5 téraoctet de données auraient été exfiltrés, incluant des rapports de collisions, des documents de surveillance et des registres d'armes. Plus inquiétant, les pirates prétendent détenir près de 945 000 enregistrements issus d'une plateforme de paiement, dont des IBAN. Si les attaquants assurent avoir épargné les infrastructures de contrôle les plus critiques, l'incident met en lumière la vulnérabilité des chaînes logistiques numériques qui soutiennent le transport aérien."
+  ],
+  "lexique": [
+   {
+    "terme": "Exfiltration de données",
+    "definition": "Action de voler ou de transférer des données confidentielles depuis un système informatique vers un serveur extérieur contrôlé par des pirates."
+   },
+   {
+    "terme": "Infrastructure critique",
+    "definition": "Système ou actif dont l'interruption ou la destruction aurait un impact majeur sur la sécurité, l'économie ou la santé publique."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le logiciel AWHM centralise les données de surveillance de la faune autour des pistes aéroportuaires pour prévenir les risques de collision avec les avions et gérer les protocoles de sécurité associés.",
+   "applications": "Gestion de la sécurité aéroportuaire et prévention des risques animaliers pour l'aviation civile."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Bienne, Suisse",
+   "lat": 47.139,
+   "lon": 7.246
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T17:42:43.116Z",
+  "dateOriginale": "2026-12-15T17:33:14.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/une-vague-de-cyberattaques-sans-precedent-le-prestataire-de-cdg-orly-et-60-autres-aeroports-confirme-avoir-ete-touche.html",
+    "titre": "« Une vague de cyberattaques sans précédent » : le prestataire de CDG, Orly et 60 autres aéroports confirme avoir été touché",
+    "date": "2026-12-15T17:33:14.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2
+ },
+ {
+  "id": "d036f290ae",
+  "titre": "Microverdi : le micro-SUV électrique modulaire arrive en 2027",
+  "titreOriginal": "Micro dévoile la Microverdi : un micro-SUV électrique en quatre configurations",
+  "chapo": "L'entreprise suisse Micro, créatrice de la Microlino, dévoile la Microverdi, un micro-SUV électrique personnalisable et polyvalent.",
+  "resume": "La Microverdi est un nouveau véhicule électrique modulaire conçu pour allier l'agilité d'une micro-citadine aux capacités d'un tout-terrain. Prévue pour une production fin 2027, cette voiture se décline en plusieurs configurations et motorisations pour répondre aux besoins urbains et ruraux.",
+  "corps": [
+   "Après le succès de la Microlino, l'entreprise familiale suisse Micro s'apprête à élargir sa gamme avec la Microverdi. Ce véhicule, présenté comme le premier « micro-SUV » du marché, repose sur une plateforme technique commune composée d'un soubassement, d'un cadre de pare-brise et d'un arceau structurel. Cette architecture permet d'interchanger les configurations selon les besoins de l'utilisateur.",
+   "La Microverdi sera déclinée en deux versions principales : une version deux places de moins de trois mètres et une version 2+2 à empattement allongé. Côté motorisation, le constructeur prévoit deux types d'homologation : une version L6e (quadricycle léger) limitée à 45 km/h et une version L7e (quadricycle lourd) capable d'atteindre 90 km/h. La propulsion arrière est standard, avec une transmission intégrale envisagée pour le modèle le plus puissant.",
+   "Pour alimenter ces moteurs, deux capacités de batterie LFP (lithium-fer-phosphate) seront proposées : 8 kWh pour une autonomie dépassant 100 km, et 15 kWh pour viser plus de 200 km. Le châssis en acier et la carrosserie en composite ont été pensés pour résister aux contraintes du tout-chemin, marquant une volonté de proposer un véhicule robuste malgré son format compact.",
+   "La production est prévue pour fin 2027 dans l'usine AMFI à Turin, en Italie, avec des livraisons attendues début 2028. Micro affiche un objectif de prix de départ sous la barre des 15 000 € TTC, hors aides. Ce modèle rend hommage au constructeur suisse Monteverdi, et plus particulièrement à son modèle Safari de 1976, dont il reprend l'esprit tout-terrain dans un gabarit réduit."
+  ],
+  "lexique": [
+   {
+    "terme": "Batterie LFP",
+    "definition": "Batterie Lithium-Fer-Phosphate, une technologie réputée pour sa sécurité, sa durée de vie élevée et son coût réduit, bien que moins dense énergétiquement que les batteries lithium-ion classiques."
+   },
+   {
+    "terme": "Quadricycle (L6e/L7e)",
+    "definition": "Catégorie européenne de véhicules motorisés à quatre roues. La catégorie L6e correspond aux véhicules légers (souvent sans permis), tandis que la L7e correspond aux véhicules lourds plus puissants."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.uHx4pElRO0iHqTDGH0ZxQQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Caradisiac",
+   "lien": "https://www.caradisiac.com/micro-devoile-la-microverdi-un-micro-suv-electrique-en-quatre-configurations-225585.htm",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La Microverdi utilise une structure modulaire commune (châssis, cadre de pare-brise, arceau) sur laquelle viennent se greffer différentes configurations de carrosserie. Elle est propulsée par des batteries LFP de 8 ou 15 kWh.",
+   "innovation": "Le concept de micro-SUV modulaire, associant un encombrement réduit de microvoiture à une robustesse et une polyvalence typiques des tout-terrains, avec des panneaux de carrosserie en composite résistants.",
+   "applications": "Mobilité urbaine, trajets périurbains, conduite tout-chemin légère, transport de personnes (version 2+2).",
+   "limites": "Les performances (vitesse maximale de 90 km/h) et l'autonomie (jusqu'à 200 km) limitent le véhicule à un usage principalement urbain et régional. Les caractéristiques techniques sont encore au stade d'objectifs de développement."
+  },
+  "format": "complet",
+  "lieu": {
+   "nom": "Turin, Italie",
+   "lat": 45.07,
+   "lon": 7.687
+  },
+  "produitsCites": [
+   {
+    "nom": "Microverdi"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-15T17:26:58.667Z",
+  "dateOriginale": "2026-12-15T17:14:20.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Caradisiac",
+    "url": "https://www.caradisiac.com/micro-devoile-la-microverdi-un-micro-suv-electrique-en-quatre-configurations-225585.htm#xtor=RSS-40",
+    "titre": "Micro dévoile la Microverdi : un micro-SUV électrique en quatre configurations",
+    "date": "2026-12-15T17:14:20.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
  }
 ]
