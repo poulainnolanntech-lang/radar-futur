@@ -95343,5 +95343,95 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "f65b7fb4dc",
+  "titre": "Cloudflare Everywhere : le serverless s'invite dans vos serveurs privés",
+  "titreOriginal": "Cloudflare lets enterprises run Workers on their own servers",
+  "chapo": "Cloudflare lance une solution permettant aux entreprises d'exécuter sa plateforme \"Workers\" directement au sein de leurs propres centres de données, une première pour l'entreprise.",
+  "resume": "Cloudflare Everywhere permet aux organisations de déployer des agents IA sur leur infrastructure privée sans la lourdeur des machines virtuelles classiques. Cette technologie repose sur des \"isolates\", des environnements d'exécution ultra-légers et sécurisés.",
+  "corps": [
+   "Jusqu'à présent, la plateforme de calcul sans serveur (serverless) de Cloudflare, baptisée Workers, fonctionnait exclusivement sur le réseau mondial de l'entreprise. Avec \"Cloudflare Everywhere\", la firme change de stratégie en proposant aux grandes organisations et aux entités souveraines d'héberger ces services directement dans leurs propres murs. L'objectif est de répondre aux besoins de confidentialité des données, notamment dans les secteurs de la santé ou de la finance, où certaines informations ne peuvent quitter les locaux.",
+   "Cette solution mise sur les \"isolates\", des bacs à sable (sandboxes) extrêmement légers qui permettent de faire tourner des agents d'intelligence artificielle sans avoir à provisionner une machine virtuelle ou un conteneur dédié pour chaque instance. Selon Cloudflare, cette approche est bien plus efficace pour gérer les millions d'agents IA nécessaires aux entreprises modernes, car elle évite la saturation des ressources CPU. Pour l'heure, cette offre est réservée à un cercle restreint de clients et aucun détail tarifaire ou technique n'a été communiqué."
+  ],
+  "lexique": [
+   {
+    "terme": "Serverless (sans serveur)",
+    "definition": "Modèle de cloud computing où le fournisseur gère l'infrastructure, permettant aux développeurs de se concentrer uniquement sur le code."
+   },
+   {
+    "terme": "Isolates",
+    "definition": "Technologie de bac à sable (sandbox) ultra-légère permettant d'exécuter du code de manière isolée et sécurisée, plus légère qu'une machine virtuelle ou un conteneur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://static.sugggest.com/assets/webshots/m/cloudflare-jflh8ffg.png",
+   "credit": "Photo : sugggest.com",
+   "lien": "https://sugggest.com/software/cloudflare",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Utilisation d'isolates, des environnements d'exécution légers qui partagent un moteur sous-jacent tout en isolant chaque programme, permettant de faire tourner du code serverless sur des serveurs privés plutôt que dans le cloud public.",
+   "applications": "Déploiement d'agents d'intelligence artificielle en entreprise, traitement de données sensibles devant rester sur site (hôpitaux, trading, usines), optimisation des ressources CPU."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cloudflare",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 56,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-15T20:10:39.709Z",
+  "dateOriginale": "2026-12-15T20:04:27.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4261250/cloudflare-lets-enterprises-run-workers-on-their-own-servers.html",
+    "titre": "Cloudflare lets enterprises run Workers on their own servers",
+    "date": "2026-12-15T20:04:27.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://mangohost.net/img/dedicated/cloudflare_mangohost_2.jpg",
+    "credit": "Photo : mangohost.net",
+    "lien": "https://mangohost.net/dedicated/cloudflare-server",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/7VGZBKiZBYouSuv2kGt5vf.jpg",
+    "credit": "Photo : tomshardware.com",
+    "lien": "https://www.tomshardware.com/news/cloudflare-access-beyondcorp-network-security,36353.html",
+    "ia": false
+   },
+   {
+    "url": "https://i.pinimg.com/originals/f9/2c/84/f92c8461d123a215d5e5f0b5b17dc9e0.png",
+    "credit": "Photo : savannatarogonzalez.blogspot.com",
+    "lien": "https://savannatarogonzalez.blogspot.com/2022/06/cloudflare.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.ubitools.com/img/cloudflare-wrangler-guide.webp",
+    "credit": "Photo : ubitools.com",
+    "lien": "https://www.ubitools.com/cloudflare-zero-trust-ssh-guide/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
