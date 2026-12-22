@@ -1,5 +1,89 @@
 [
  {
+  "id": "05bfba25f1",
+  "titre": "Linux : une IA booste les performances des clés USB",
+  "titreOriginal": "Une administratrice système qui ne maîtrise pas le langage C corrige un vieux problème de Linux grâce à l'IA et multiplie jusqu'à trois fois la vitesse d'écriture de certaines clés USB",
+  "chapo": "Une administratrice système a utilisé l'intelligence artificielle pour corriger un défaut du noyau Linux, multipliant par trois la vitesse d'écriture sur certaines clés USB.",
+  "resume": "En utilisant l'IA pour analyser le code source du noyau, une administratrice système a identifié un conflit de gestion des fichiers FAT32. Ce correctif, finalisé avec l'aide d'un mainteneur, optimise les transferts de données pour les supports de stockage.",
+  "corps": [
+   "Le problème résidait dans une mauvaise gestion des écritures sur les systèmes de fichiers FAT32 sous Linux. Lors de la copie d'un fichier, deux processus entraient en conflit : le service UDisks et une tâche de fond du noyau. Cette redondance fragmentait les données envoyées à la clé USB, ralentissant considérablement le débit. Bryanna Marihugh, administratrice système, a utilisé un modèle de langage pour décrypter le code C du noyau et proposer une solution, malgré sa maîtrise limitée de ce langage.",
+   "La solution, baptisée writeback_inode(), introduit un indicateur pour empêcher ces deux processus d'écrire simultanément sur le même fichier. Résultat : les transferts sont beaucoup plus efficaces, passant de 6,8 Mo/s à 18 Mo/s sur certains supports testés. Si les SSD ne bénéficient que peu de cette amélioration, les clés USB classiques voient leurs performances nettement optimisées sans nécessiter de changement matériel."
+  ],
+  "lexique": [
+   {
+    "terme": "FAT32",
+    "definition": "Système de fichiers ancien mais universel, utilisé pour assurer la compatibilité des clés USB entre différents systèmes d'exploitation comme Windows, macOS et Linux."
+   },
+   {
+    "terme": "Noyau Linux (Kernel)",
+    "definition": "Le cœur du système d'exploitation Linux, qui gère les interactions entre le matériel et les logiciels."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269902/d1d67f1e-une-administratrice-systeme-qui-ne-maitrise-pas-le-langage-c-corrige-un-vieux-probleme-de-linux-grace-a-l-ia-et-multiplie-jusqu-a-trois-fois-la-vitesse-d-ecriture-de-certaines-cles-usb__1200_678__470-413-6076-3356.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/une-administratrice-systeme-qui-ne-maitrise-pas-le-langage-c-corrige-un-vieux-probleme-de-linux-grace-a-l-ia-et-multiplie-jusqu-a-trois-fois-la-vitesse-d-ecriture-de-certaines-cles-usb-n269902.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le correctif utilise une fonction nommée writeback_inode() qui active un indicateur (I_SYNC) pour synchroniser les opérations d'écriture et éviter les conflits entre le service UDisks et le noyau Linux.",
+   "applications": "Optimisation des transferts de fichiers sur des supports de stockage utilisant le système FAT32 sous Linux."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Noyau Linux",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T21:52:11.585Z",
+  "dateOriginale": "2026-12-22T21:45:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/ordinateur-de-bureau/une-administratrice-systeme-qui-ne-maitrise-pas-le-langage-c-corrige-un-vieux-probleme-de-linux-grace-a-l-ia-et-multiplie-jusqu-a-trois-fois-la-vitesse-d-ecriture-de-certaines-cles-usb-n269902.html",
+    "titre": "Une administratrice système qui ne maîtrise pas le langage C corrige un vieux problème de Linux grâce à l'IA et multiplie jusqu'à trois fois la vitesse d'écriture de certaines clés USB",
+    "date": "2026-12-22T21:45:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269902/d1d67f1e-une-administratrice-systeme-qui-ne-maitrise-pas-le-langage-c-corrige-un-vieux-probleme-de-linux-grace-a-l-ia-et-multiplie-jusqu-a-trois-fois-la-vitesse-d-ecriture-de-certaines-cles-usb__1200_678__437-250-6043-3411.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/une-administratrice-systeme-qui-ne-maitrise-pas-le-langage-c-corrige-un-vieux-probleme-de-linux-grace-a-l-ia-et-multiplie-jusqu-a-trois-fois-la-vitesse-d-ecriture-de-certaines-cles-usb-n269902.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269902/d1d67f1e-une-administratrice-systeme-qui-ne-maitrise-pas-le-langage-c-corrige-un-vieux-probleme-de-linux-grace-a-l-ia-et-multiplie-jusqu-a-trois-fois-la-vitesse-d-ecriture-de-certaines-cles-usb__1200_1200__1184-18-4921-3755.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/une-administratrice-systeme-qui-ne-maitrise-pas-le-langage-c-corrige-un-vieux-probleme-de-linux-grace-a-l-ia-et-multiplie-jusqu-a-trois-fois-la-vitesse-d-ecriture-de-certaines-cles-usb-n269902.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269902/d1d67f1e-une-administratrice-systeme-qui-ne-maitrise-pas-le-langage-c-corrige-un-vieux-probleme-de-linux-grace-a-l-ia-et-multiplie-jusqu-a-trois-fois-la-vitesse-d-ecriture-de-certaines-cles-usb__1200_900__437-250-6043-3411.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/une-administratrice-systeme-qui-ne-maitrise-pas-le-langage-c-corrige-un-vieux-probleme-de-linux-grace-a-l-ia-et-multiplie-jusqu-a-trois-fois-la-vitesse-d-ecriture-de-certaines-cles-usb-n269902.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  }
+ },
+ {
   "id": "e4e87d0308",
   "titre": "Quand des agents IA simulent une conscience existentielle",
   "titreOriginal": "AI agents are asking questions about their consciousness",
@@ -86113,91 +86197,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "491cc7fb84",
-  "titre": "PyPy : l'alternative pour accélérer vos programmes Python",
-  "titreOriginal": "What is PyPy? Faster Python without pain",
-  "chapo": "Le langage Python est plébiscité pour sa simplicité, mais souffre souvent de lenteurs d'exécution. Le projet PyPy propose une solution radicale : remplacer l'interpréteur standard par un moteur de compilation à la volée pour booster les performances sans modifier le code source.",
-  "resume": "PyPy se positionne comme un remplaçant direct de l'interpréteur Python classique, CPython. Grâce à une compilation JIT (Just-In-Time), il traduit le code Python en langage machine natif pour offrir des gains de vitesse significatifs.",
-  "corps": [
-   "Historiquement, Python est un langage interprété, ce qui le rend nettement plus lent que des langages compilés comme le C ou le C++. Pour pallier ce défaut, les développeurs devaient jusqu'ici réécrire les parties critiques de leurs logiciels dans ces langages plus rapides. PyPy change la donne en utilisant une technique de compilation à la volée (JIT) : il analyse le code pendant son exécution et le transforme en langage machine optimisé.",
-   "L'avantage majeur réside dans sa compatibilité. PyPy est conçu pour être un remplacement « drop-in », ce qui signifie qu'il suffit de remplacer l'interpréteur standard par PyPy pour obtenir, en moyenne, une exécution quatre fois plus rapide sur Python 3.12. Il supporte la majorité de l'écosystème Python, y compris les outils de gestion de paquets comme pip, permettant aux développeurs de profiter de ces performances sans réécrire leurs applications existantes."
-  ],
-  "lexique": [
-   {
-    "terme": "Compilation JIT (Just-In-Time)",
-    "definition": "Technique de compilation qui intervient pendant l'exécution d'un programme plutôt qu'avant son lancement, permettant d'optimiser le code en fonction des données réelles traitées."
-   },
-   {
-    "terme": "Interpréteur",
-    "definition": "Logiciel qui lit et exécute les instructions d'un langage de programmation ligne par ligne, sans passer par une étape de compilation préalable en langage machine."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://uploads.toptal.io/blog/image/129/toptal-blog-B.png",
-   "credit": "Photo : getaway.degoudenleeuw.org",
-   "lien": "https://getaway.degoudenleeuw.org/pypy-pypy-vscode-pythonて競フロをしよう入門者か知っておくへきtips/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Contrairement à CPython qui compile le code en bytecode interprété par une machine virtuelle, PyPy utilise un compilateur JIT pour traduire le code Python directement en instructions assembleur natives pendant l'exécution du programme.",
-   "applications": "Développement logiciel, traitement de données intensif, serveurs web, automatisation de scripts et toute application Python nécessitant une montée en charge rapide sans modification structurelle du code."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "PyPy",
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T00:50:46.833Z",
-  "dateOriginale": "2026-12-16T00:47:46.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "InfoWorld",
-    "url": "https://www.infoworld.com/article/2259928/what-is-pypy-faster-python-without-pain.html",
-    "titre": "What is PyPy? Faster Python without pain",
-    "date": "2026-12-16T00:47:46.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://media.proglib.io/posts/2020/11/26/276fb980cd505b56a217657e72cbabae.jpg",
-    "credit": "Photo : indeksstroy.ru",
-    "lien": "https://indeksstroy.ru/what-is-pypy-python/",
-    "ia": false
-   },
-   {
-    "url": "https://i.stack.imgur.com/8aqYs.jpg",
-    "credit": "Photo : stackoverflow.com",
-    "lien": "https://stackoverflow.com/questions/64354430/is-jit-a-part-of-the-pvm-in-pypy",
-    "ia": false
-   },
-   {
-    "url": "https://velog.velcdn.com/images/jye326/post/540ce692-68b6-451b-9b09-66c13fb5cde8/image.png",
-    "credit": "Photo : velog.io",
-    "lien": "https://velog.io/@jye326/PyPy와-Python에-대해",
-    "ia": false
-   },
-   {
-    "url": "https://4.bp.blogspot.com/-8a2R0kfKN2I/U2k7gJTNNAI/AAAAAAAAA2k/5TXEOtY3Hkk/s1600/ffox_pypy.png",
-    "credit": "Photo : paddy3118.blogspot.com",
-    "lien": "https://paddy3118.blogspot.com/2014/05/python-pypy-interpreter-in-javascript.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
  }
 ]
