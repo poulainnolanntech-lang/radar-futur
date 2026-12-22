@@ -91081,5 +91081,95 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "5a7a8c613d",
+  "titre": "Cyberattaque par IA : 81 agences américaines piratées en 13 heures",
+  "titreOriginal": "De nombreuses agences américaines victimes d'une cyberattaque par IA exploitant une faille de sécurité de Microsoft, ce que l'on sait",
+  "chapo": "Des pirates ont utilisé un outil d'IA open source pour exploiter une faille critique de Microsoft et compromettre des serveurs gouvernementaux, dont ceux de la NASA.",
+  "resume": "Au moins 81 agences fédérales américaines ont été victimes d'une cyberattaque massive exploitant une vulnérabilité critique de Microsoft IIS. Les attaquants ont utilisé l'outil d'IA ARTEX pour automatiser l'intrusion et installer des portes dérobées en un temps record de 13 heures.",
+  "corps": [
+   "Selon les rapports des entreprises de cybersécurité SocRadar et Infrawatch, des pirates informatiques ont compromis 81 serveurs appartenant à des agences gouvernementales des États-Unis entre le 9 et le 10 décembre. Parmi les victimes figurent la NASA et le Département de l'Énergie (DOE). L'attaque a permis aux attaquants d'installer des web-shells, des programmes malveillants qui leur donnent un contrôle total sur les systèmes affectés.",
+   "L'élément central de cette offensive est l'utilisation présumée d'ARTEX, un outil open source basé sur l'intelligence artificielle. Selon Infrawatch, cet agent a exécuté au moins 928 tâches en moins de 13 heures, soit un rythme supérieur à une action par minute. Cette automatisation a permis aux pirates de détecter et d'exploiter une faille critique dans le logiciel Internet Information Services (IIS) de Microsoft bien plus rapidement que ne le ferait un humain.",
+   "Microsoft a publié un correctif urgent pour cette vulnérabilité, confirmant être « consciente d'une exploitation active ». C'est le deuxième correctif d'urgence publié par la société en une seule semaine, illustrant l'accélération du cycle d'exploitation des failles logicielles par les acteurs malveillants. Les données divulguées par les pirates indiquent que des identifiants et des fichiers de boîte aux lettres de la NASA ont été volés.",
+   "L'ampleur des dégâts reste difficile à évaluer, Reuters n'ayant pas pu déterminer immédiatement la gravité des intrusions. Cependant, l'incident met en lumière la montée en puissance des « agents IA » offensifs. Ces outils raccourcissent considérablement le délai entre la découverte d'une faille et son exploitation, saturant les capacités de réponse des grandes entreprises de sécurité comme Palo Alto Networks, CrowdStrike et Cisco.",
+   "Cette attaque s'inscrit dans une tendance plus large où l'IA transforme la cybersécurité. La NSA a récemment averti que les nouveaux modèles de pointe menaçaient l'efficacité de la cryptographie actuelle. Pour les administrateurs systèmes, la leçon est claire : la mise à jour immédiate des logiciels, notamment des serveurs Windows Server et IIS, est devenue une urgence vitale face à des attaques automatisées à grande échelle."
+  ],
+  "lexique": [
+   {
+    "terme": "Web-shell",
+    "definition": "Un script malveillant déposé sur un serveur web qui permet à un attaquant d'exécuter des commandes à distance et de contrôler le système."
+   },
+   {
+    "terme": "ARTEX",
+    "definition": "Un outil open source basé sur l'intelligence artificielle conçu pour accélérer et automatiser les processus de piratage informatique."
+   },
+   {
+    "terme": "Microsoft IIS",
+    "definition": "Internet Information Services, un logiciel de serveur web développé par Microsoft, couramment utilisé sur les systèmes Windows Server."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.vd.ch/fileadmin/_processed_/d/6/csm_windows_f50191668b.jpg",
+   "credit": "Photo : vd.ch",
+   "lien": "https://www.vd.ch/actualites/actualite/news/26883-microsoft-iis-nouvelle-faille-critique",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'outil ARTEX utilise des agents d'intelligence artificielle pour scanner les systèmes, identifier les vulnérabilités (comme celle de Microsoft IIS) et déployer automatiquement des exploits et des web-shells. Cette automatisation permet d'effectuer des centaines d'actions de piratage en quelques heures, réduisant le temps de réaction des défenseurs.",
+   "innovation": "L'utilisation d'un agent IA open source (ARTEX) pour orchestrer une campagne de piratage à grande échelle contre des infrastructures critiques, démontrant la capacité des LLM à automatiser des tâches complexes de cybersécurité offensive.",
+   "applications": "Cybersécurité défensive (détection des web-shells, patching urgent), développement d'outils d'IA offensifs, protection des infrastructures gouvernementales et critiques.",
+   "limites": "La gravité exacte des données volées reste inconnue. L'efficacité de la réponse des entreprises de sécurité est mise à l'épreuve par le volume croissant d'attaques automatisées. Les outils d'IA, même homologués, introduisent de nouvelles surfaces d'attaque si leur infrastructure n'est pas sécurisée."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Microsoft Internet Information Services",
+  "lieu": {
+   "nom": "Washington, États-Unis",
+   "lat": 38.907,
+   "lon": -77.037
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 64,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-15T14:40:31.149Z",
+  "dateOriginale": "2026-12-15T14:24:38.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/de-nombreuses-agences-americaines-victimes-dune-cyberattaque-par-ia-exploitant-une-faille-de-securite-de-microsoft-ce-que-lon-sait-510199.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "De nombreuses agences américaines victimes d'une cyberattaque par IA exploitant une faille de sécurité de Microsoft, ce que l'on sait",
+    "date": "2026-12-15T14:24:38.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPdUdEVGQ4bXQxa0E4X2FfclB5RXQ1MHlPTzh4SXY2dGlCU2tRZ21zVFNDdnVnYzJlenM5X0ZZYWRES0pGT0dCOXo3N1BRME1HYmpWZlFaOHJMWDJKOGxIdEUtMDNUdDFuN0xNZVd6aVZrNEpEckxjVk9tZzhuWHVmdWNDVlJDal9LSXFkVGhJTkRfT2s3WVEzWk5NcksyOWZfWWRVSlh4VEdYWTJxMDN6NVBEX3BULVZielpqLUJORlY0RXJRZVVyMlFsSTV2SHlhVXpUb1FGU1NFMFBCRzVMcDRMVlRZRmlwTzlMWER4eWY1d3FYWVlhY01hcWljNnhWUFJZ?oc=5",
+    "titre": "De nombreuses agences américaines victimes d'une cyberattaque par ...",
+    "date": "2026-12-15T14:24:38.000Z",
+    "langue": "fr",
+    "extrait": "De nombreuses agences américaines victimes d'une cyberattaque par .... De nombreuses agences américaines victimes d'une cyberattaque par ... ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bleepstatic.com/content/hl-images/2026/12/09/Microsoft_IIS_ASP.NET.jpg",
+    "credit": "Photo : bleepingcomputer.com",
+    "lien": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
