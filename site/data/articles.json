@@ -1,5 +1,325 @@
 [
  {
+  "id": "2189fdc82d",
+  "titre": "OpenAI lance GPT-6.2 Cyber, une IA dédiée à la cybersécurité",
+  "titreOriginal": "OpenAI lance GPT-6.2 Cyber",
+  "chapo": "Le laboratoire américain dévoile un modèle réservé aux chercheurs pour repérer des failles complexes et concevoir des correctifs.",
+  "resume": "Présenté le 21 décembre, GPT-6.2 Cyber est capable d'analyser des logiciels compilés et des firmwares sans disposer de leur code source afin de trouver des vulnérabilités. Sur le benchmark ExploitBench Plus, OpenAI annonce un taux de réussite de 82,7 %, positionnant son outil face à Gemini Titanium de Google. L'accès à ce modèle reste toutefois très encadré et limité à certains partenaires du programme Daybreak Red.",
+  "corps": [
+   "OpenAI renforce sa présence dans le domaine de la cybersécurité avec la présentation, le 21 décembre, de GPT-6.2 Cyber. L'entreprise présente ce nouveau modèle comme son outil le plus performant pour accompagner les chercheurs en sécurité dans la découverte de failles complexes, l'analyse de logiciels et la création de correctifs.",
+   "Concrètement, GPT-6.2 Cyber sait analyser des logiciels déjà compilés ainsi que des firmwares, même lorsqu'il ne dispose pas de leur code source. Il peut détecter des vulnérabilités dans des systèmes d'exploitation, des équipements réseau ou des dispositifs matériels, proposer des correctifs, puis vérifier leur efficacité dans des environnements de test. Selon OpenAI, le modèle parvient même à identifier des chaînes de vulnérabilités à partir d'instructions générales, avec une intervention humaine limitée.",
+   "Pour appuyer ces capacités, OpenAI met en avant un score de 82,7 % de réussite sur ExploitBench Plus, une évaluation mesurant la capacité à exploiter des failles pour exécuter du code dans le navigateur Chrome. L'éditeur affirme aussi que son modèle consomme plus de cinq fois moins de tokens en sortie que Gemini Titanium, son rival conçu par Google, lors de ce test.",
+   "Avec cette annonce, OpenAI vient directement concurrencer Google sur le créneau des IA spécialisées en sécurité informatique. Le groupe de Mountain View a récemment dévoilé Gemini Titanium, un modèle dédié à la recherche de vulnérabilités, aux tests de sécurité et à l'analyse de logiciels malveillants, pour lequel Google revendique 92,2 % de réussite sur l'évaluation SEC-bench Pro.",
+   "Face aux risques liés à ces outils, OpenAI ne prévoit pas de diffusion grand public. GPT-6.2 Cyber est réservé à certains clients du programme Daybreak Red, notamment via Amazon Bedrock, et son usage demande une approbation supplémentaire. Cette approche restrictive s'inscrit dans la stratégie déjà appliquée par OpenAI à son modèle GPT-Ada, tout en s'accompagnant d'un accès élargi à d'autres modèles comme GPT-6.3 Astra dans un cadre contrôlé."
+  ],
+  "lexique": [
+   {
+    "terme": "Firmware",
+    "definition": "Programme informatique intégré directement dans un composant matériel (comme un routeur ou une puce) pour assurer son fonctionnement de base."
+   },
+   {
+    "terme": "Code source",
+    "definition": "Texte lisible écrit par des développeurs avant d'être compilé, c'est-à-dire traduit en instructions compréhensibles par la machine."
+   },
+   {
+    "terme": "Benchmark",
+    "definition": "Test standardisé utilisé pour mesurer et comparer les performances de différents modèles ou systèmes informatiques sur une tâche précise."
+   },
+   {
+    "terme": "Token",
+    "definition": "Unité de texte (un mot, une partie de mot ou un signe) traitée ou générée par un modèle d'intelligence artificielle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_22_a_11_29_03_eb61bf61d1.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle analyse des logiciels compilés et des firmwares sans accès à leur code source. À partir d'instructions générales et avec une intervention humaine limitée, il identifie des vulnérabilités ou des chaînes de failles, propose des correctifs adaptés et vérifie leur efficacité dans des environnements de test.",
+   "innovation": "OpenAI met en avant la capacité d'analyser du code compilé sans code source, d'enchaîner la détection de vulnérabilités avec peu d'aide humaine, et d'atteindre 82,7 % de réussite sur ExploitBench Plus en utilisant plus de cinq fois moins de tokens en sortie que Gemini Titanium.",
+   "applications": "Assistance aux chercheurs en cybersécurité pour l'audit, la recherche de failles et le développement de correctifs sur des systèmes d'exploitation, des équipements réseau et des dispositifs matériels.",
+   "limites": "Le modèle n'est pas distribué largement. Son accès est limité à certains clients du programme Daybreak Red et nécessite une approbation supplémentaire."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-4-helium",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 75,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-22T10:42:23.527Z",
+  "dateOriginale": "2026-12-22T10:30:30.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber",
+    "titre": "OpenAI lance GPT-6.2 Cyber",
+    "date": "2026-12-22T10:30:30.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "KultureGeek",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdTBBSlFsclNGOHZXN3ZNLThzRC05YU9idGhORllPOUxTbGIzVWJzejdMTWNSeWVIN1F4UHN4d3NNdU5PUEZKS3drRGE4cjRrd0dEUS1nV1UxSkRzelcyOE5wT1ZXdnFsRWRMOVIxbTMzNXloMGNFZUFLU2pyNWdxR1F6TkNwQUNmV3V2RFB5dC04OGRT?oc=5",
+    "titre": "OpenAI lance GPT-6.2 Cyber, son IA spécialisée en cybersécurité",
+    "date": "2026-12-22T07:44:00.000Z",
+    "langue": "fr",
+    "extrait": "OpenAI lance GPT-6.2 Cyber, son IA spécialisée en cybersécurité. OpenAI lance GPT-6.2 Cyber, son IA spécialisée en cybersécurité KultureGeek",
+    "verification": true
+   },
+   {
+    "nom": "ITdaily.",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5sRW1SZHJVcTVFWUZ6V0RBRHZqSmdpV2dCTm1la24zRmt5RTBXUnZuVzE2Si15NkFTM09PNlNlMmN3bXMzNTdhZ1Y2SVRFOE03XzBOWFlweVR0MUJFU1g5a1ZnSWU3NS12Y1ZkRlBlYkRTaUJtSWFuUUhn?oc=5",
+    "titre": "OpenAI lance GPT-6.2 Cyber, qui trouve des exploits et corrige lui-même les failles",
+    "date": "2026-12-22T06:41:17.000Z",
+    "langue": "fr",
+    "extrait": "OpenAI lance GPT-6.2 Cyber, qui trouve des exploits et corrige lui-même les failles. OpenAI lance GPT-6.2 Cyber, qui trouve des exploits et corrige lui-même les failles ITdaily.",
+    "verification": true
+   },
+   {
+    "nom": "Unite.AI",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdUhZMHZncWxVVDhCQjNVVVhWejJTUndWcE1oZEUwN3hRMk4tUG1QY3l4Z0dmSmFFdEFDVmlDSW5VRFEyNTRtZEs2cHY4OHZfY3lpeWxqZ0hDYWlmcU4yWTZFV3g0ZFVDQ2FSNndzRjRZNFhicnMzZWxqODdxVG1FLVNWdm1tQ3c?oc=5",
+    "titre": "OpenAI lance GPT-6.2 Cyber pour les équipes de sécurité agréées",
+    "date": "2026-12-21T21:01:03.000Z",
+    "langue": "fr",
+    "extrait": "OpenAI lance GPT-6.2 Cyber pour les équipes de sécurité agréées. OpenAI lance GPT-6.2 Cyber pour les équipes de sécurité agréées Unite.AI",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/gpt-6-2-cyber_04B002A301736065.webp",
+    "credit": "Photo : Génération NT",
+    "lien": "https://www.generation-nt.com/actualites/openai-gpt-6-2-cyber-correctif-binaire-2086543",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.ZEjXJwMwToTLCZtEuwL5bg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : s2pmag",
+    "lien": "https://s2pmag.ch/actualite-high-tech-du-22-decembre-2026-openai-devoile-gpt-6-2-cyber-anthropic-lance-claude-5-6-et-linux-ameliore-son-potentiel-gaming/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.Nf7i3SiYbBGlhw8OIygVZA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Unite.AI",
+    "lien": "https://www.unite.ai/fr/openai-releases-gpt-6-2-cyber-for-vetted-security-teams/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/mistral_ai_voxtral_3_1_agent_vocal_9728fb36df.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/claude_opus_5_6_sonnet_5_6_anthropic_649cc34579.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "4e309d8ee8",
+  "titre": "One UI 9 Watch : Samsung déploie la mise à jour sur les Galaxy Watch 6 et 7",
+  "titreOriginal": "Galaxy Watch : ces anciennes montres Samsung reçoivent déjà la mise à jour One UI 9 Watch",
+  "chapo": "Les Galaxy Watch 6, 7 et Ultra reçoivent progressivement la nouvelle interface basée sur Wear OS 7, apportant des fonctionnalités de santé avancées.",
+  "resume": "Samsung lance le déploiement de One UI 9 Watch sur ses montres connectées de 2023 et 2024. Cette mise à jour introduit de nouveaux capteurs logiciels pour le suivi cardiaque et le sommeil. Le déploiement est actuellement limité à la Corée du Sud et à l'Inde, avec une arrivée en France attendue dans les prochaines semaines.",
+  "corps": [
+   "Après son introduction sur les modèles récents Galaxy Watch 9 et Watch Ultra 2, l'interface One UI 9 Watch, construite sur Wear OS 7, s'étend désormais aux générations précédentes. Samsung a confirmé le déploiement de la version stable sur les Galaxy Watch 6, Galaxy Watch 7 et Galaxy Watch Ultra. Cette annonce met fin aux rumeurs selon lesquelles le constructeur aurait pu limiter les mises à jour majeures à ses seuls produits récents, garantissant ainsi une longévité logicielle accrue pour les utilisateurs des modèles 2023 et 2024.",
+   "L'innovation principale de cette mise à jour réside dans l'intégration de nouvelles métriques de santé. On y trouve la « charge cardio », qui évalue l'effort cumulé lors des entraînements, ainsi qu'un suivi plus précis des signes vitaux pendant le sommeil. Un score quotidien de santé cardiaque est également ajouté, permettant aux utilisateurs de mieux comprendre l'état de leur cœur au fil de la journée. Ces fonctionnalités s'appuient sur les capteurs existants des montres, optimisés par le nouveau logiciel.",
+   "Le déploiement, toutefois, reste encore très partiel et géographique. Pour l'instant, la Galaxy Watch 6 en version Bluetooth ne reçoit la mise à jour qu'en Corée du Sud, et uniquement pour les inscrits au programme bêta. Les versions LTE de la Watch 7 et de la Watch Ultra sont disponibles en Corée du Sud et en Inde. Le paquet de mise à jour complet pèse environ 1,9 Go, tandis que la version bêta est plus légère, autour de 145 Mo, incluant le correctif de sécurité d'octobre 2026.",
+   "Pour les utilisateurs français, l'arrivée de la mise à jour n'est pas encore datée officiellement par Samsung. Cependant, le déploiement mondial a démarré par l'Inde, et les observateurs comme SamMobile s'attendent à voir d'autres pays, dont la France, suivre dans les prochains jours. Le précédent de la Galaxy Watch 8, qui avait mis environ deux semaines à passer de la Corée à la France, suggère que les possesseurs de Watch 7 et Ultra n'auront pas à attendre bien longtemps.",
+   "Les modèles plus anciens, comme la Galaxy Watch 6 Classic, sont toujours en phase de bêta en Corée. Les Galaxy Watch 5 et 5 Pro sont éligibles mais pourraient ne recevoir la mise à jour qu'en 2027 selon les régions. En revanche, les Galaxy Watch 4 et 4 Classic, sorties en 2021, ne recevront pas One UI 9 Watch, marquant la fin de leur cycle de mises à jour majeures. Les utilisateurs peuvent vérifier la disponibilité de la mise à jour via l'application Galaxy Wearable sur leur smartphone.",
+   "Cette stratégie de maintenance logicielle est importante pour la fidélité des clients Samsung, qui investissent dans des appareils portables qu'ils espèrent utiliser plusieurs années. En étendant les fonctionnalités de santé avancées à une large base d'utilisateurs, Samsung renforce la valeur de ses montres connectées face à la concurrence, tout en optimisant l'efficacité de ses capteurs grâce à de nouveaux algorithmes."
+  ],
+  "lexique": [
+   {
+    "terme": "Wear OS",
+    "definition": "Système d'exploitation développé par Google pour les montres connectées, servant de base à l'interface One UI de Samsung."
+   },
+   {
+    "terme": "Charge cardio",
+    "definition": "Indicateur de santé qui mesure l'effort physique cumulé sur une période donnée, évaluant la sollicitation du système cardiovasculaire."
+   },
+   {
+    "terme": "One UI Watch",
+    "definition": "Interface utilisateur propriétaire de Samsung, adaptée aux écrans ronds ou carrés des montres connectées, se superposant à Wear OS."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.agdCfXPjUhBPAdtLwAODWQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Android-MT",
+   "lien": "https://android-mt.ouest-france.fr/news/galaxy-watch-7-que-contient-la-mise-a-jour-de-one-ui-9-watch/235833/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "One UI 9 Watch est une interface logicielle basée sur Wear OS 7. Elle traite les données des capteurs optiques et de fréquence cardiaque pour générer de nouvelles métriques comme la charge cardio et le score de santé cardiaque quotidien.",
+   "innovation": "L'ajout de la « charge cardio » pour quantifier l'effort cumulé et le score quotidien de santé cardiaque, ainsi que l'optimisation du suivi des signes vitaux pendant le sommeil sur les modèles précédents.",
+   "applications": "Suivi de la santé au quotidien, optimisation des entraînements sportifs, surveillance du sommeil et prévention des problèmes cardiaques via des indicateurs plus précis.",
+   "limites": "Déploiement géographique progressif et inégal (Corée, Inde d'abord). Absence de date précise pour la France. Non-éligibilité des modèles Galaxy Watch 4 et 4 Classic. Poids important de la mise à jour (1,9 Go)."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Samsung Galaxy Watch",
+  "lieu": {
+   "nom": "Suwon, Corée du Sud",
+   "lat": 37.264,
+   "lon": 127.029
+  },
+  "produitsCites": [
+   {
+    "nom": "Galaxy Watch 6"
+   },
+   {
+    "nom": "Galaxy Watch 7"
+   }
+  ],
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-22T10:42:23.527Z",
+  "dateOriginale": "2026-12-22T10:36:24.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/samsung/3373861_galaxy-watch-ces-anciennes-montres-samsung-recoivent-deja-la-mise-a-jour-one-ui-9-watch",
+    "titre": "Galaxy Watch : ces anciennes montres Samsung reçoivent déjà la mise à jour One UI 9 Watch",
+    "date": "2026-12-22T10:36:24.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNR01jSlhZb09LUGxEM1pERHJEMzRRYzlxeWFLTzk5Tnk0ZDVlTXZ6VjN3Q2VDZXdKQW5CeFpQUWp2bDdULThDY3ljXzFyQTZ3V2FQMWJaYlRsTmhHVURHc2p2NHIwb2NDZlRIUlkwVDhTQWRaY1loZjVUbHJwNjNTU1EtRWczRHVrSVhiWERjVE82dnlEWk05MzlvZFgtTmc5ajY2TFZxR1hOeGxCdDZSZUFtbks0TU5TczRKVDNmVQ?oc=5",
+    "titre": "Samsung Galaxy Watch6 sous One UI 9 Watch et Wear OS 7 : début du déploiement de la mise à jour stable",
+    "date": "2026-12-22T09:20:38.000Z",
+    "langue": "fr",
+    "extrait": "Samsung Galaxy Watch6 sous One UI 9 Watch et Wear OS 7 : début du déploiement de la mise à jour stable. Samsung Galaxy Watch6 sous One UI 9 Watch et Wear OS 7 : début du déploiement de la mise à jour stable KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Samsung_Galaxy_Watch_6.jpg/1280px-Samsung_Galaxy_Watch_6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Ganesh Mohan T — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Watch_6.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/SAMSUNG_Galaxy_Watch.jpg/1280px-SAMSUNG_Galaxy_Watch.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Ka Kit Pang — Public domain, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_Watch.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "fb4247dfeb",
+  "titre": "Voitures électriques : la course à la recharge ultra-rapide",
+  "titreOriginal": "Les voitures électriques rechargent-elles trop vite ?",
+  "chapo": "Les constructeurs rivalisent pour proposer des recharges de plus en plus rapides, mais cette surenchère est-elle vraiment utile pour les automobilistes ?",
+  "resume": "Les fabricants automobiles développent des technologies de recharge ultra-rapide atteignant des puissances de 400 à 600 kW, permettant de faire le plein d'énergie en moins de dix minutes. Cependant, cette évolution technique interroge sur sa réelle utilité pratique lors des longs trajets, le temps humain des pauses s'avérant souvent supérieur à celui nécessaire pour regagner de l'autonomie.",
+  "corps": [
+   "La technologie des batteries pour véhicules électriques évolue à un rythme soutenu, portée par des constructeurs notamment chinois et allemands. Des puissances de recharge phénoménales, s'élevant à 400 ou 600 kW, font leur apparition sur le marché. Des marques comme BYD déploient ainsi progressivement leur système de recharge rapide à l'ensemble de leur gamme, promettant de récupérer une grande partie de l'autonomie en dix minutes seulement.",
+   "Pourtant, cette course à l'armement technologique soulève des questions sur les besoins réels des conducteurs. En pratique, lors d'un trajet sur autoroute, le temps de pause ne se résume pas au strict branchement du véhicule. Entre la marche jusqu'à la station-service, l'attente aux toilettes ou au comptoir pour commander un café, et la gestion d'éventuels passagers, il est fréquent qu'un quart d'heure se soit déjà écoulé avant même de songer à repartir.",
+   "De plus, les contraintes logistiques s'accumulent pour les usagers. Il faut surveiller le niveau de la batterie pour éviter des frais de congestion appliqués par certains opérateurs dès que le seuil des 80 % est dépassé ou en cas d'occupation prolongée de la borne. Avec des temps de charge réduits à dix minutes, le risque de dépasser le délai et de devoir déplacer en urgence son véhicule devient une source de stress supplémentaire pour l'automobiliste.",
+   "Sur un long voyage de plusieurs centaines de kilomètres, la différence d'horaire d'arrivée finale entre une pause de 25 minutes et une autre de 5 minutes s'avère minime. Pour une grande partie des utilisateurs, un compromis satisfaisant entre autonomie et vitesse de recharge semble donc déjà atteint. Certains estiment que les investissements des opérateurs devraient plutôt se concentrer sur d'autres priorités, comme le développement de la recharge en milieu urbain.",
+   "Ces innovations soulignent la vitesse à laquelle l'industrie automobile progresse, tout en mettant en lumière le décalage entre la performance brute de la machine et les limites physiologiques et temporelles des êtres humains. Si personne ne refuse par principe de gagner des kilomètres d'autonomie en un temps record, la pertinence de descendre sous la barre des dix minutes reste un débat ouvert pour l'avenir de la mobilité électrique."
+  ],
+  "lexique": [
+   {
+    "terme": "kW (Kilowatt)",
+    "definition": "Unité de mesure de la puissance électrique, utilisée ici pour indiquer la quantité d'énergie transmise par la borne à la batterie par unité de temps."
+   },
+   {
+    "terme": "Frais de congestion",
+    "definition": "Pénalité financière facturée par certains opérateurs de recharge aux automobilistes qui laissent leur véhicule branché sur une borne après la fin de la charge ou au-delà d'un certain pourcentage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bevolt.com/media/2026/12/crossover-electrique-argente-en-charge-express.png",
+   "credit": "Photo : Automobile Propre",
+   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/billets-d-humeur/357828-les-voitures-electriques-rechargent-elles-trop-vite/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les stations de recharge ultra-rapide délivrent des puissances électriques très élevées (de 400 à 600 kW) gérées par des architectures de batteries haute tension capables d'encaisser un flux d'énergie massif sans surchauffe excessive.",
+   "innovation": "Le développement de systèmes de recharge d'une rapidité extrême (comme le Flash Charging) permettant de recharger une voiture électrique en moins de dix minutes.",
+   "applications": "Recharge des véhicules électriques sur les grands axes routiers et autoroutiers pour réduire le temps d'attente lors des longs trajets.",
+   "limites": "Le temps humain nécessaire pour effectuer une pause (marche, attente, restauration) dépasse souvent le temps de charge technique, et les automobilistes s'exposent à des frais de congestion en cas de dépassement sur les bornes."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Voiture électrique",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": true,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-22T10:42:23.527Z",
+  "dateOriginale": "2026-12-22T10:32:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/billets-d-humeur/357828-les-voitures-electriques-rechargent-elles-trop-vite/",
+    "titre": "Les voitures électriques rechargent-elles trop vite ?",
+    "date": "2026-12-22T10:32:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "www.bevolt.com",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNUQ4VUVOWUJqMkR5SzJNdHpoMDdmYnBIMF9lRkNPZlZ3QTZpVE5hMHpFRHljQWQycjk5NnZDdnRsZXpZeWN4NURFbmZrRVRTZHExWW9GRkVZaVZfYUFjUjhxNVpkN3FoY1ZUZzlmd1NvU1ROV1JRaGFpZkVRR3dqMi1BOWNBVlNfajJNek5JTU5rUC05SVpUb2paeHdyOFprSDdOdFRnNlNFU2FkNHdla1Rtc2hzS2JrbU1ybEFpaEFMajZWOEE?oc=5",
+    "titre": "Les voitures électriques rechargent-elles trop vite ?",
+    "date": "2026-12-22T10:32:00.000Z",
+    "langue": "fr",
+    "extrait": "Les voitures électriques rechargent-elles trop vite ?. Les voitures électriques rechargent-elles trop vite ? www.bevolt.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "936530825d",
   "titre": "Urania : l'algorithme qui optimise les détecteurs d'ondes gravitationnelles",
   "titreOriginal": "AI in science: 5 existential questions, answered",
@@ -172,7 +492,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://i.sooftcdn.com/screen/en/android/google-play-services-2.png",
+   "credit": "Photo : google-play-services.sooftware.com",
+   "lien": "https://google-play-services.sooftware.com/android",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "La technologie des passkeys utilise l'authentification cryptographique stockée sur un appareil de confiance, comme un smartphone, pour remplacer les mots de passe traditionnels via une validation biométrique.",
    "applications": "Connexion sécurisée et simplifiée aux services Google sur les écrans tactiles intégrés des véhicules automobiles."
@@ -203,12 +528,38 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1,
+  "photosOK": 2,
   "lieu": {
    "nom": "Mountain View, États-Unis",
    "lat": 37.386,
    "lon": -122.084
-  }
+  },
+  "galerie": [
+   {
+    "url": "https://www.zonamovilidad.es/fotos/2/google-play-services_1.jpg",
+    "credit": "Photo : zonamovilidad.es",
+    "lien": "https://www.zonamovilidad.es/google-play-services-primera-app-play-store-5-mil-millones-descargas.html",
+    "ia": false
+   },
+   {
+    "url": "https://miro.medium.com/max/2900/1*m_ZXQzCefw-52VzwDgRbjg.png",
+    "credit": "Photo : htev.org",
+    "lien": "https://htev.org/google-play-services-9083-apk/",
+    "ia": false
+   },
+   {
+    "url": "https://imag.malavida.com/qa-fs/installing-google-play-services-on-android-1609.jpg",
+    "credit": "Photo : fr.malavida.com",
+    "lien": "https://fr.malavida.com/faq/comment-installer-les-services-google-play",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/DvCbPdfBikXcLMnJXStUPc.jpg",
+    "credit": "Photo : androidcentral.com",
+    "lien": "https://www.androidcentral.com/google-play-services-new-android-platform",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "4eec4d7d31",
@@ -85743,283 +86094,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "9eb48f9693",
-  "titre": "Claude permet désormais de générer des widgets sur mesure sur iOS et Android",
-  "titreOriginal": "Claude now lets you create widgets on iOS and Android",
-  "chapo": "L'assistant d'Anthropic s'enrichit d'un outil capable d'engendrer des mini-applications pour l'écran d'accueil de votre smartphone à partir d'une simple description.",
-  "resume": "Anthropic déploie une fonction permettant d'éditer des widgets personnalisés pour smartphones sous iOS et Android via son IA Claude. Il suffit de décrire le composant souhaité pour le voir apparaître sur son écran d'accueil sans passer par les magasins d'applications traditionnels. Cette nouveauté s'inscrit dans la tendance des interfaces mobiles dynamiques générées à la volée par l'intelligence artificielle.",
-  "corps": [
-   "Anthropic a déployé une nouvelle fonctionnalité pour son assistant d'intelligence artificielle Claude, permettant aux utilisateurs d'appareils iOS et Android de concevoir leurs propres widgets personnalisés. Ces derniers fonctionnent comme de véritables mini-applications hébergées directement sur l'écran d'accueil du smartphone, sans nécessiter la publication d'une application dédiée sur l'App Store d'Apple ou le Play Store de Google.",
-   "La création s'effectue de manière intuitive en langage naturel. Il suffit de décrire l'outil souhaité dans la fenêtre de discussion avec Claude pour que l'IA génère le composant graphique correspondant. Une fois généré, le widget devient immédiatement disponible et peut être ajouté à l'écran d'accueil soit directement depuis le chat, soit via le menu classique d'ajout de widgets du système d'exploitation.",
-   "Selon Anthropic, ces widgets générés par l'IA peuvent s'appuyer sur des services, applications ou sites web connectés à l'écosystème Claude afin de s'alimenter en données fraîches, tout en tirant parti du modèle de langage principal. Cela permet de centraliser et d'afficher en temps réel des informations spécifiques tirées de multiples sources sans ouvrir une application complète.",
-   "Cette initiative s'inscrit dans une course aux interfaces dynamiques générées à la volée. Bien que les magasins d'applications n'adoptent pas encore massivement ce format pour le grand public, plusieurs constructeurs explorent cette voie : le fabricant Nothing a lancé un outil de création de widgets l'année dernière, Google a intégré une fonction analogue avec Gemini sur Android en début d'année, et Samsung préparerait une mise à jour similaire pour sa propre interface."
-  ],
-  "lexique": [
-   {
-    "terme": "Widget",
-    "definition": "Petit composant logiciel interactif intégré directement à l'interface d'un système d'exploitation, permettant de visualiser des informations ou d'effectuer des actions rapides sans ouvrir une application complète."
-   },
-   {
-    "terme": "Interface dynamique",
-    "definition": "Interface utilisateur capable de s'adapter, de se modifier ou de se régénérer en temps réel selon les besoins ou les requêtes de l'utilisateur."
-   },
-   {
-    "terme": "Base de connaissances",
-    "definition": "Ensemble structuré de données et de sources d'information auquel une IA se réfère pour fournir des réponses précises et contextualisées."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/15/thumb/fitandfill/1200X628/1797314878-258.jpg",
-   "credit": "Photo : Business Standard",
-   "lien": "https://www.business-standard.com/technology/tech-news/now-claude-lets-you-create-custom-widgets-on-android-and-ios-check-how-to-126121500407_1.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'utilisateur saisit une description textuelle de ce qu'il souhaite obtenir. L'assistant Claude traite le prompt, génère le code et l'interface visuelle d'un widget personnalisé, puis propose de l'ancrer sur l'écran d'accueil mobile tout en le liant aux sources de données autorisées.",
-   "innovation": "Création instantanée d'éléments d'interface mobile personnalisés (widgets) sans écrire de code ni publier d'application sur un magasin officiel, directement depuis un assistant conversationnel.",
-   "applications": "Affichage personnalisé de données en temps réel, création d'outils de suivi spécifiques sur l'écran d'accueil du téléphone, agrégation d'informations issues de sites ou services connectés à l'IA.",
-   "limites": "La dépendance au modèle d'IA de Claude et aux connecteurs disponibles pour alimenter le widget en données."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Claude (intelligence artificielle)",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.6-flash",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 70,
-  "niveau": "exceptionnel",
-  "meconnue": false,
-  "nbSources": 4,
-  "date": "2026-12-15T12:29:03.945Z",
-  "dateOriginale": "2026-12-15T12:24:20.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "TechCrunch - AI",
-    "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
-    "titre": "Claude now lets you create widgets on iOS and Android",
-    "date": "2026-12-15T12:24:20.000Z",
-    "langue": "en"
-   },
-   {
-    "nom": "TechCrunch",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMzRxaTJ0UW03SnIza0V3VGtVOFhNdWNOa2FmUmdtY1Q2R01nTHBpYzVaUm9GZ0dvbEsyRG5rcm1kQ2RwUEpEVDRPT0x5Ykc3NDZnNGM3OXloRWFsd19QbHFyMFM4X3ZvREpvOW9nNGdwUEVLbnJkUTlVeTVNTFdQSVpfdVhiWFBMaHNZMm5ZNWVnQQ?oc=5",
-    "titre": "Claude now lets you create widgets on iOS and Android",
-    "date": "2026-12-15T12:24:20.000Z",
-    "langue": "en",
-    "extrait": "Claude now lets you create widgets on iOS and Android. Claude now lets you create widgets on iOS and Android TechCrunch",
-    "verification": true
-   },
-   {
-    "nom": "The Verge",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMkNNalpPcktHbF94WWZEYk8yMWx5OHRLZVR3VkxPUTlqM214TGxENnVUdXhtMy1Kd2d0aGRaWDRjZUJ5NzhoM3pZZmdnTEpyZHdfTkZmY0NxakZYZHhMczBIZEhFTTMwSVUzM2cwMlR4eWFLREdOZkZvekstQjdfSk1hclZRc1dGWnU4YW45R29KdEY4M0hGZ1hQWDB4X2Y5bmM0akU1U1FnampjeDlOMA?oc=5",
-    "titre": "Claude now lets you make iOS and Android widgets using AI.",
-    "date": "2026-12-14T19:45:44.000Z",
-    "langue": "en",
-    "extrait": "Claude now lets you make iOS and Android widgets using AI.. Claude now lets you make iOS and Android widgets using AI. The Verge",
-    "verification": true
-   },
-   {
-    "nom": "Business Standard",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQNnppT1VsRGVzaWJoMnRGMGRQMERaV2pkekZiSXQ2b3Q1dnRZSjFzS0tjTEhKczIzYnBCMWxETWdZUkJvTzU2MzVmYW15a3BHZTNtZnQwODVmTWZyb2NjVlY5bjNzOHhTdU14LXcyWXU3WTFKX2NlQi13ckFqZ0lzOU5lMnQ5MWJpaUl4V21kejQ2WEt2S2tLeVluVVhmaW00dUFFSDllbFMxNk5IYWMwUGhJbVc5U2lldkt4QlhoZ1o3WUdIeVljUFd2ZUFoMXV5Nl81d1RyRmhnVFRoVFBqQV9n0gHnAUFVX3lxTFBmbS1MMmROOGtrQ3pMWXEyLS0yX0wtU0Nfal9xQXNQYW1hM1VrYnNxU2t6ZzRrME50bXljZnR1eGV0T2Frc0pWUGdjSk9VR2V6OUt5QTJXeERocWlqdXdDQjF4N3lnSXJMQV9JOFFoZFBiRk5SRHNrNGNhMDhQRkdBeVJwZzRsazRPT0c5ZF9DZzZJeXZZSkZNa2tyeWpicGUzbE1BX3BuS2RCRm8tTEd6X21ZTHg0eTJ2OE5RbTgwRF8xUlVyVFZuMER6aVlDZjlmalVZQndsaFRkV2hVZ2JhcE9ua3VNdw?oc=5",
-    "titre": "Now, Claude lets you create custom widgets on Android and iOS: Check how to",
-    "date": "2026-12-15T06:08:16.000Z",
-    "langue": "en",
-    "extrait": "Now, Claude lets you create custom widgets on Android and iOS: Check how to. Now, Claude lets you create custom widgets on Android and iOS: Check how to Business Standard",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 4,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.0AoWEcnTJjzej3ZAmxroiA&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Engadget on MSN",
-    "lien": "https://www.msn.com/en-us/news/other/claude-can-build-widgets-for-ios-and-android-devices/ar-AA2jxKAS",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "562b1eb699",
-  "titre": "Cyberattaques sur 700 supermarchés : l'UE sanctionne l'unité iranienne Shahid Kaveh",
-  "titreOriginal": "Cyberattaques contre 700 supermarchés : l'UE sanctionne une unité iranienne",
-  "chapo": "L'Union européenne a officiellement désigné et sanctionné une unité cyber-offensive iranienne responsable du sabotage des systèmes frigorifiques de centaines de magasins en France et en Europe.",
-  "resume": "Le Conseil de l'UE a imposé des sanctions contre l'unité Shahid Kaveh et trois responsables iraniens pour leur rôle dans des cyberattaques ciblées. Ces opérations ont perturbé les équipements de contrôle industriels de 700 supermarchés français, provoquant des pertes de marchandises et des incendies.",
-  "corps": [
-   "Deux mois après les perturbations massives affectant la grande distribution française, l'Union européenne a frappé fort. Le 14 décembre 2026, le Conseil de l'UE a désigné Shahid Kaveh, une unité cyber-offensive rattachée aux Gardiens de la révolution islamique (IRGC), comme responsable de ces actes de sabotage. Les sanctions visent également trois cadres iraniens, dont Hamid Reza Lashgarian, responsable du centre cybernétique de l'IRGC. Ces mesures incluent le gel de leurs avoirs, l'interdiction de transiter sur le territoire européen et l'interdiction pour les entreprises de l'UE de leur fournir des ressources économiques.",
-   "Les attaques, menées dans la nuit du 11 au 12 octobre, ont ciblé spécifiquement les systèmes de régulation frigorifique du fabricant danois Danfoss. Contrairement aux rançongiciels classiques qui visent l'extorsion financière, ces opérations ont directement compromis le fonctionnement physique des équipements. Le bilan est lourd : 700 supermarchés français (dont Intermarché, Netto et Coopérative U) ont vu leurs installations frigorifiques perturbées, entraînant des pertes de marchandises estimées à plusieurs dizaines de millions d'euros par le ministère français des Affaires étrangères. Au moins 15 incendies et des attaques contre de petites installations hydroélectriques ont également été recensés dans le cadre de ces campagnes.",
-   "Cette décision européenne fait suite à l'attribution officielle des attaques à l'Iran par les autorités françaises le 9 novembre dernier. Le ministre de l'Europe et des Affaires étrangères, Jean-Noël Barrot, avait présenté les éléments de preuve à ses homologues européens le 16 novembre pour coordonner une réponse diplomatique commune. Ces événements soulignent la vulnérabilité croissante des systèmes de contrôle industriels (SCADA) face à des acteurs étatiques cherchant à perturber la continuité de l'activité économique et la sécurité des installations."
-  ],
-  "lexique": [
-   {
-    "terme": "Systèmes de contrôle industriels (SCADA)",
-    "definition": "Systèmes informatiques utilisés pour surveiller et contrôler des processus industriels en temps réel, tels que la température, la pression ou le débit, souvent connectés à des capteurs et actionneurs physiques."
-   },
-   {
-    "terme": "Sabotage cyber",
-    "definition": "Action visant à perturber, endommager ou détruire le fonctionnement d'un système ou d'une infrastructure physique via une intrusion informatique, sans but d'extorsion financière directe."
-   }
-  ],
-  "videos": [
-   "ExDNQcG-GWg"
-  ],
-  "image": {
-   "url": "https://cdn.overlord.media/quantum_act_commission_europeenne_strasbourg_f5e2f6405e.jpg",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-700-supermarches-l-ue-sanctionne-une-unite-iranienne",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les attaquants ont compromis les systèmes de contrôle industriels (SCADA) gérant la régulation frigorifique. En détournant ces logiciels de supervision, ils ont pu modifier les paramètres des équipements physiques, provoquant des pannes, des surchauffes ou des incendies, sans nécessairement chiffrer les données comme le ferait un rançongiciel.",
-   "applications": "Cette affaire met en lumière la nécessité de sécuriser les systèmes OT (Opérations Techniques) dans la grande distribution et l'industrie. Elle illustre les risques de sabotage physique via des vecteurs cyber, impactant la chaîne du froid et la continuité de service des infrastructures critiques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Shahid Kaveh",
-  "lieu": {
-   "nom": "Bruxelles, Belgique",
-   "lat": 50.85,
-   "lon": 4.35
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T12:14:23.137Z",
-  "dateOriginale": "2026-12-15T12:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-700-supermarches-l-ue-sanctionne-une-unite-iranienne",
-    "titre": "Cyberattaques contre 700 supermarchés : l'UE sanctionne une unité iranienne",
-    "date": "2026-12-15T12:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.jQs-2NZ9a_MmzccLmK3v-Q&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : L'Usine Digitale",
-    "lien": "https://www.usine-digitale.fr/cybersecurite/700-supermarches-touches-au-moins-15-incendies-leurope-sanctionne-les-responsables-iraniens-des-cyberattaques-contre-la-france.A5UWAY5XMRAONNST3CZGFMABBU.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.JderfVbwUcGO9inGS8NEiw&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Armees.com",
-    "lien": "https://armees.com/cyberattaques-supermarches-sanctions-ue-iran-2026-2748/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/1784620871075_246b445089.jpeg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-700-supermarches-l-ue-sanctionne-une-unite-iranienne",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/ilovepdf_53bade8ed7.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-700-supermarches-l-ue-sanctionne-une-unite-iranienne",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/afnic_etude_reussir_avec_le_web_2026_tpe_pme_fr_fond_bleu_jpg_52f51dcb78.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-700-supermarches-l-ue-sanctionne-une-unite-iranienne",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/code_a7a24eb509.webp",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-contre-700-supermarches-l-ue-sanctionne-une-unite-iranienne",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "fbbcf90745",
-  "titre": "OpenAI affirme avoir démontré la conjecture de Beal grâce à son IA",
-  "titreOriginal": "Un milliardaire texan a promis un million de dollars à qui résoudrait son problème de maths : devinez qui y est parvenu",
-  "chapo": "L'entreprise de San Francisco annonce que l'un de ses modèles internes a résolu un problème mathématique vieux de trente ans, promettant un million de dollars à son initiateur.",
-  "resume": "OpenAI a publié sur GitHub des manuscrits affirmant que son IA a démontré la conjecture de Beal. Cette prouesse, si elle est validée, récompenserait le banquier Andy Beal qui offrait un million de dollars pour la résolution de ce problème.",
-  "corps": [
-   "Le 15 décembre, OpenAI a mis en ligne quatre manuscrits sur GitHub, dont un consacré à la démonstration de la conjecture de Beal. L'entreprise attribue ce résultat à un modèle d'intelligence artificielle interne, dont le nom n'a pas été précisé. Cette annonce survient trente-trois ans après que le banquier texan Andy Beal a commencé à tester cette intuition mathématique avec des ordinateurs, sans jamais trouver de contre-exemple.",
-   "La conjecture de Beal stipule que si la somme de deux puissances entières (supérieures à 2) égale une troisième puissance, les trois bases doivent partager un facteur premier commun. Bien que la démonstration implique aussi une nouvelle preuve du dernier théorème de Fermat, les preuves fournies par OpenAI n'ont pas encore été vérifiées indépendamment. Le versement du million de dollars promis par Beal ne sera effectué qu'après publication dans une revue reconnue et examen par un comité scientifique."
-  ],
-  "lexique": [
-   {
-    "terme": "Conjecture de Beal",
-    "definition": "Une hypothèse mathématique affirmant que dans l'équation A^x + B^y = C^z (avec x, y, z > 2), les nombres A, B et C doivent avoir un diviseur commun supérieur à 1."
-   },
-   {
-    "terme": "Dernier théorème de Fermat",
-    "definition": "Un théorème prouvant qu'il n'existe pas de solution entière positive à l'équation x^n + y^n = z^n pour n supérieur à 2."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.9hOpSuUvYxCpR05c2TRTCw&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Numerama via MSN",
-   "lien": "https://www.msn.com/fr-fr/finance/g%C3%A9n%C3%A9ral/un-milliardaire-texan-a-promis-un-million-de-dollars-%C3%A0-qui-r%C3%A9soudrait-son-probl%C3%A8me-de-maths-devinez-qui-y-est-parvenu/ar-AA2jASjB",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le modèle d'IA interne d'OpenAI a généré des manuscrits mathématiques démontrant la validité de la conjecture de Beal, un processus similaire à celui utilisé récemment pour l'hypothèse de Riemann.",
-   "applications": "Validation de théorèmes mathématiques complexes, assistance à la recherche fondamentale en théorie des nombres, et potentiellement d'autres domaines scientifiques nécessitant des preuves formelles."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "OpenAI",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 52,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T12:03:13.990Z",
-  "dateOriginale": "2026-12-15T12:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/tech/2401977-un-milliardaire-texan-a-promis-un-million-de-dollars-a-qui-resoudrait-son-probleme-de-maths-devinez-qui-y-est-parvenu.html",
-    "titre": "Un milliardaire texan a promis un million de dollars à qui résoudrait son problème de maths : devinez qui y est parvenu",
-    "date": "2026-12-15T12:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": []
  }
 ]
