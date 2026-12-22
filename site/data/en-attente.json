@@ -8946,5 +8946,66 @@
    "Formulation forte à vérifier (record) avec une seule source"
   ],
   "recuLe": "2026-12-22T09:19:59.543Z"
+ },
+ {
+  "id": "a7f989b127",
+  "titre": "Comment une IA a aidé à débloquer un PC verrouillé par BitLocker",
+  "titreOriginal": "PC bloqué par BitLocker et clé perdue ? GPT-6.3 Astra aurait réussi à débloquer la situation",
+  "chapo": "Un développeur affirme avoir contourné le blocage de BitLocker sur un PC portable grâce au modèle GPT-6.3 Astra, en reconstituant une configuration de démarrage perdue.",
+  "resume": "Face à un PC bloqué par le chiffrement BitLocker sans clé de récupération, un développeur a utilisé l'intelligence artificielle pour identifier des certificats manquants. L'IA a permis de simuler l'historique des mises à jour pour rétablir l'état initial du système de démarrage sécurisé.",
+  "corps": [
+   "L'incident est survenu sur un ordinateur portable ASUS dont le BIOS avait été réinitialisé aux réglages d'usine, provoquant le verrouillage du disque par le module de sécurité TPM. Ne disposant plus de la clé de récupération, le développeur Anjula Hettige a soumis les paramètres de la machine à GPT-6.3 Astra, un modèle d'intelligence artificielle développé par OpenAI.",
+   "L'outil a analysé les certificats manquants et épluché les archives des mises à jour de Windows pour déterminer l'ordre des éléments nécessaires à la restauration du Secure Boot. Après une installation manuelle des fichiers identifiés depuis une carte SD, le système de sécurité a reconnu la configuration d'origine et déverrouillé l'accès aux données sans forcer le chiffrement."
+  ],
+  "lexique": [
+   {
+    "terme": "BitLocker",
+    "definition": "Fonctionnalité de chiffrement intégrée à Windows qui protège les données présentes sur les disques durs."
+   },
+   {
+    "terme": "TPM",
+    "definition": "Puce matérielle de sécurité présente sur la carte mère, chargée de stocker les clés de chiffrement de l'appareil."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'intelligence artificielle a analysé les paramètres du BIOS et l'historique des mises à jour de Windows pour identifier les certificats de démarrage manquant au module de sécurité TPM, permettant de recréer la configuration logicielle d'origine.",
+   "applications": "Résolution de pannes de démarrage et de verrouillage par chiffrement sur des ordinateurs dont les réglages du BIOS ont été modifiés par erreur."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "BitLocker",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T10:30:50.438Z",
+  "dateOriginale": "2026-12-22T10:25:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645502-pc-bloque-par-bitlocker-et-cle-perdue-gpt-6-3-astra-aurait-reussi-a-debloquer-la-situation.html",
+    "titre": "PC bloqué par BitLocker et clé perdue ? GPT-6.3 Astra aurait réussi à débloquer la situation",
+    "date": "2026-12-22T10:25:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Doute signalé par l'IA : L'opération repose uniquement sur le témoignage d'un développeur sans vérification indépendante de la part des sources."
+  ],
+  "recuLe": "2026-12-22T10:30:50.438Z"
  }
 ]

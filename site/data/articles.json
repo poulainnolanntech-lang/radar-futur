@@ -1,5 +1,216 @@
 [
  {
+  "id": "936530825d",
+  "titre": "Urania : l'algorithme qui optimise les détecteurs d'ondes gravitationnelles",
+  "titreOriginal": "AI in science: 5 existential questions, answered",
+  "chapo": "Des chercheurs utilisent l'intelligence artificielle pour concevoir des configurations inédites pour le détecteur LIGO, augmentant considérablement sa portée d'observation.",
+  "resume": "L'algorithme Urania a réussi à optimiser les paramètres du détecteur d'ondes gravitationnelles LIGO, surpassant les capacités humaines. Cette avancée permet d'étendre le volume de l'univers observable par l'instrument, bien que le fonctionnement précis des solutions trouvées reste encore mystérieux pour les physiciens.",
+  "corps": [
+   "Le physicien quantique Mario Krenn, de l'Université de Tübingen, a développé un algorithme baptisé Urania pour explorer des configurations complexes dans des espaces virtuels. En 2021, cette technologie a été sollicitée pour améliorer LIGO (Laser Interferometer Gravitational-Wave Observatory), un instrument massif conçu pour détecter les ondes gravitationnelles issues d'événements stellaires violents, comme la collision de trous noirs. Le défi consistait à optimiser les réglages de ses miroirs et tubes à vide, dont les combinaisons sont quasi infinies.",
+   "Après environ 1,5 million d'heures de calcul, Urania a généré des configurations capables de multiplier par 50 le volume de l'univers que LIGO peut observer. Si la validité mathématique des résultats est démontrée, les chercheurs peinent encore à expliquer physiquement pourquoi ces paramètres fonctionnent, illustrant une nouvelle ère où l'IA propose des solutions que l'esprit humain ne peut pas encore pleinement conceptualiser."
+  ],
+  "lexique": [
+   {
+    "terme": "Ondes gravitationnelles",
+    "definition": "Des ondulations dans le tissu de l'espace-temps, provoquées par des événements cosmiques extrêmement violents, comme la fusion de trous noirs."
+   },
+   {
+    "terme": "LIGO",
+    "definition": "Laser Interferometer Gravitational-Wave Observatory : un instrument de recherche utilisant des lasers et des miroirs dans des tubes sous vide pour détecter les infimes variations de l'espace-temps."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://images.theconversation.com/files/775318/original/file-20261201-62-25c27o.jpg?ixlib=rb-4.1.1&rect=865%2C0%2C5345%2C2672&q=45&auto=format&w=1356&h=668&fit=crop",
+   "credit": "Photo : The Conversation",
+   "lien": "https://theconversation.com/ai-breakthroughs-in-maths-and-science-are-posing-existential-questions-for-scientists-298030",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'algorithme Urania explore des millions de configurations possibles pour les paramètres physiques d'un instrument de mesure complexe. Il utilise la puissance de calcul pour tester des hypothèses et des agencements qu'un humain ne pourrait pas envisager manuellement, en se basant sur des modèles prédictifs pour identifier des phénomènes émergents.",
+   "applications": "Optimisation d'instruments scientifiques de haute précision, recherche fondamentale en physique, amélioration de la sensibilité des détecteurs d'ondes gravitationnelles."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "LIGO",
+  "lieu": {
+   "nom": "Tübingen, Allemagne",
+   "lat": 48.52,
+   "lon": 9.05
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T10:30:50.438Z",
+  "dateOriginale": "2026-12-22T10:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+    "titre": "AI in science: 5 existential questions, answered",
+    "date": "2026-12-22T10:00:00.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Northern_leg_of_LIGO_interferometer_on_Hanford_Reservation.JPG/1280px-Northern_leg_of_LIGO_interferometer_on_Hanford_Reservation.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Umptanum — CC BY-SA 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Northern_leg_of_LIGO_interferometer_on_Hanford_Reservation.JPG",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "994a99dd22",
+  "titre": "iOS 27.3.1 : Apple colmate une faille critique exploitée, les flottes MDM en alerte",
+  "titreOriginal": "Apple publie iOS 27.3.1 contre une faille exploitée, les flottes MDM en alerte",
+  "chapo": "Apple a déployé en urgence une mise à jour pour corriger une vulnérabilité dans MobileBackup déjà exploitée dans une attaque ciblée, laissant dans l'incertitude les utilisateurs des versions antérieures.",
+  "resume": "La version iOS 27.3.1 corrige la faille CVE-2026-145459, qui permettait l'exécution de code arbitraire. Apple confirme que cette vulnérabilité a été exploitée dans une attaque hautement ciblée. Les mises à jour pour les anciennes versions d'iOS et iPadOS ne mentionnent pas ce correctif, créant un risque pour les entreprises.",
+  "corps": [
+   "Apple a publié hier les mises à jour iOS 27.3.1 et iPadOS 27.3.1 pour remédier à la vulnérabilité CVE-2026-145459 située dans le composant MobileBackup. Cette faille critique ouvrait la porte à l'exécution de code arbitraire sur les appareils compromis. Le constructeur californien a confirmé dans son avis de sécurité que cette vulnérabilité a effectivement été exploitée dans une attaque hautement ciblée.",
+   "Le déploiement intervient dans un contexte de tension sécuritaire, notamment en raison d'une autre faille d'évasion de sandbox nommée « hotd0g », qui reste non corrigée par cette mise à jour. Parallèlement, Apple a diffusé des correctifs pour les générations antérieures (iOS 18.7.13, iPadOS 26.7.5, iPadOS 17.7.12) traitant notamment la faille CVE-2026-114015 dans la bibliothèque BoringSSL, mais ces bulletins omettent de mentionner la vulnérabilité de MobileBackup.",
+   "Cette omission crée un angle mort majeur pour les administrateurs d'entreprises. Beaucoup de DSI maintiennent leurs flottes sur des versions antérieures pour préserver la compatibilité de leurs applications métiers. L'absence de confirmation officielle laisse planer le doute sur la sécurité des terminaux sous iOS 18 ou iPadOS 26, qui pourraient rester exposés à la faille critique.",
+   "La situation met à l'épreuve les cycles de maintenance des entreprises, dans un contexte où les réglementations européennes comme NIS 2 et DORA renforcent les exigences de résilience. Les administrateurs MDM doivent arbitrer entre la nécessité de déployer rapidement les correctifs sur les appareils sensibles et la validation de la stabilité des outils internes, particulièrement en période de congés de fin d'année.",
+   "Face à cette incertitude, les organisations sont encouragées à forcer la mise à jour vers iOS 27.3.1 via leurs solutions de gestion mobile dès que possible. En attendant que Apple clarifie l'exposition des anciennes versions, il est recommandé d'isoler par précaution les terminaux qui ne peuvent pas être mis à jour immédiatement.",
+   "Cette succession de correctifs critiques, qui suit une vague de 346 vulnérabilités corrigées le 15 décembre dernier, souligne l'importance d'une veille permanente. Les équipes de sécurité doivent vérifier l'état de leurs terminaux, notamment au regard de la faille « hotd0g » toujours présente, pour garantir la protection des données sensibles."
+  ],
+  "lexique": [
+   {
+    "terme": "CVE-2026-145459",
+    "definition": "Identifiant unique d'une vulnérabilité de sécurité dans le composant MobileBackup d'iOS/iPadOS, permettant l'exécution de code arbitraire."
+   },
+   {
+    "terme": "MDM (Mobile Device Management)",
+    "definition": "Solution logicielle permettant aux entreprises de gérer, sécuriser et surveiller les appareils mobiles (iPhone, iPad) de leurs employés."
+   },
+   {
+    "terme": "Exécution de code arbitraire",
+    "definition": "Capacité d'un attaquant à faire exécuter sur un système des instructions de son choix, souvent pour prendre le contrôle de l'appareil ou accéder aux données."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.Tdw1KWBYG5iy-1LG_BjpaQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Le Mac enligne",
+   "lien": "https://lemacenligne.com/actualites-apple/ios-27-3-1-apple-corrige-une-faille-des-sauvegardes-peut-etre-deja-exploitee/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La vulnérabilité CVE-2026-145459 affecte le composant MobileBackup et permet l'exécution de code arbitraire. La mise à jour iOS 27.3.1 corrige spécifiquement cette faille. Les mises à jour pour les versions antérieures (iOS 18, iPadOS 26) corrigent d'autres failles comme CVE-2026-114015 mais ne mentionnent pas CVE-2026-145459.",
+   "innovation": "Aucune innovation technologique majeure, il s'agit d'un correctif de sécurité critique.",
+   "applications": "Sécurité des terminaux mobiles en entreprise, gestion des flottes MDM, protection contre les attaques ciblées.",
+   "limites": "Les versions antérieures à iOS 27 (iOS 18, iPadOS 26) ne sont pas confirmées comme corrigées contre CVE-2026-145459. La faille « hotd0g » d'évasion de sandbox reste non corrigée."
+  },
+  "format": "complet",
+  "sujetWikipedia": "iOS",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.338,
+   "lon": -122.031
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-22T10:30:50.438Z",
+  "dateOriginale": "2026-12-22T10:17:07.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/apple-publie-ios-27-3-1-contre-une-faille-exploitee-les-flottes-mdm-en-alerte-510735.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Apple publie iOS 27.3.1 contre une faille exploitée, les flottes MDM en alerte",
+    "date": "2026-12-22T10:17:07.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPT2RiSVdIOVd3aVlaeUdFakhsalo0RHFkMmRnc1RHN3R6VkpKUTFSZUxmUHJEbGp0YXBSVHhMOVV6dVlnY0xLeWNkTDNyM2lKZGlyWm42V1hic3JWT1Y1SlQ1NTBWQW03LVBCUThrSVBWWWh6UWdxQ0RtcE93Y05HRmxIUUtnS3g4dWpwaTVZLU8xSUJLbG5qemgzYUVicmkxay1DbVRNTjZ3c193c0N3U29ib0NSZ3plZXJ3MA?oc=5",
+    "titre": "Apple publie iOS 27.3.1 contre une faille exploitée, les flottes MDM en alerte",
+    "date": "2026-12-22T10:17:07.000Z",
+    "langue": "fr",
+    "extrait": "Apple publie iOS 27.3.1 contre une faille exploitée, les flottes MDM en alerte. Apple publie iOS 27.3.1 contre une faille exploitée, les flottes MDM en alerte ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "145e11c533",
+  "titre": "Les passkeys débarquent dans les voitures avec Google intégré",
+  "titreOriginal": "Google active enfin les passkeys sur les voitures équipées de ses services, fini les mots de passe",
+  "chapo": "La dernière mise à jour des Google Play Services intègre les passkeys pour simplifier la connexion à votre compte Google directement depuis votre véhicule.",
+  "resume": "Google active les passkeys sur les voitures équipées nativement de ses services. Cette nouveauté évite de saisir un mot de passe sur l'écran du véhicule en utilisant une simple validation par smartphone.",
+  "corps": [
+   "La dernière mise à jour des Google Play Services apporte une simplification majeure pour les automobilistes utilisant des véhicules dotés nativement des services Google. Jusqu'à présent, se connecter à son compte Google depuis l'écran de la voiture nécessitait de saisir manuellement son identifiant et son mot de passe, une opération peu ergonomique.",
+   "Grâce à l'arrivée des passkeys, cette contrainte disparaît. Il suffit désormais d'utiliser son smartphone et une vérification biométrique pour valider la connexion, même avec la protection avancée de Google activée. Cette fonctionnalité est en cours de déploiement via le Google Play Store."
+  ],
+  "lexique": [
+   {
+    "terme": "Passkey",
+    "definition": "Clé d'accès numérique de remplacement du mot de passe basée sur la cryptographie et validée par biométrie sur un appareil de confiance."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La technologie des passkeys utilise l'authentification cryptographique stockée sur un appareil de confiance, comme un smartphone, pour remplacer les mots de passe traditionnels via une validation biométrique.",
+   "applications": "Connexion sécurisée et simplifiée aux services Google sur les écrans tactiles intégrés des véhicules automobiles."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google Play Services",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T10:30:50.438Z",
+  "dateOriginale": "2026-12-22T10:25:36.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/google-active-enfin-les-passkeys-sur-les-voitures-equipees-de-ses-services-fini-les-mots-de-passe.html",
+    "titre": "Google active enfin les passkeys sur les voitures équipées de ses services, fini les mots de passe",
+    "date": "2026-12-22T10:25:36.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  }
+ },
+ {
   "id": "4eec4d7d31",
   "titre": "Jaguar I-Pace : autonomie réduite de force par mise à jour",
   "titreOriginal": "Voiture électrique : un constructeur réduit définitivement l’autonomie de milliers de véhicules par mise à jour, voici pourquoi",
@@ -10694,24 +10905,24 @@
  },
  {
   "id": "9c414262c5",
-  "titre": "Fuite de données chez E.Leclerc : les cartes de fidélité compromises",
+  "titre": "Cyberattaque chez E.Leclerc : fuite massive de données de fidélité",
   "titreOriginal": "E.Leclerc a été piraté : les données de votre carte de fidélité ont été compromises",
-  "chapo": "L'enseigne française E.Leclerc a subi un accès non autorisé à une base de données, exposant les informations personnelles de nombreux clients.",
-  "resume": "Un incident de cybersécurité a touché le programme de fidélité d'E.Leclerc en décembre. Si les données bancaires sont épargnées, les identités et coordonnées des clients sont exposées, faisant craindre des tentatives de phishing.",
+  "chapo": "L'enseigne française E.Leclerc a subi un accès non autorisé à sa base de données, exposant les informations personnelles de millions de détenteurs de cartes de fidélité.",
+  "resume": "Une cyberattaque a ciblé les bases de données du programme de fidélité d'E.Leclerc mi-décembre. Si les mots de passe et données bancaires sont épargnés, les noms, adresses et numéros de clients ont été compromis, faisant redouter des campagnes de phishing.",
   "corps": [
-   "L'enseigne de grande distribution E.Leclerc a été la cible d'un piratage informatique en cette fin décembre. Un accès non autorisé a été détecté le 18 décembre sur une base de données regroupant les informations personnelles des détenteurs de la carte de fidélité. L'entreprise a rapidement réagi en prévenant les clients concernés par e-mail.",
-   "Les éléments compromis incluent les noms, prénoms, dates de naissance, adresses postales, adresses e-mail, numéros de téléphone ainsi que les numéros de cartes de fidélité. L'enseigne se veut toutefois rassurante en affirmant que les codes secrets, les données bancaires et les mots de passe des comptes clients n'ont pas été touchés par cette intrusion.",
-   "Dès la découverte de l'anomalie, les accès frauduleux ont été bloqués et la situation a été maîtrisée selon l'entreprise. E.Leclerc a également notifié la Commission nationale de l'informatique et des libertés (CNIL). L'ampleur exacte de la fuite reste pour l'instant un mystère, le nombre précis de personnes touchées n'ayant pas été communiqué, sachant que le programme compte environ 18 millions de cartes distribuées.",
-   "Cette fuite d'informations fait craindre de nouvelles vagues d'arnaques ciblées. En regroupant ces données, les pirates disposent d'éléments crédibles pour mener des attaques de phishing, en envoyant par exemple de faux bons d'achat ou en se faisant passer pour le service client de l'enseigne."
+   "En cette fin décembre, l'enseigne de grande distribution E.Leclerc a fait l'objet d'un piratage informatique. Un tiers non autorisé est parvenu à s'introduire dans une base de données regroupant les informations personnelles associées aux cartes de fidélité des clients. L'incident a été identifié le 18 décembre par les équipes de sécurité du groupe, qui ont immédiatement procédé au blocage des accès pour maîtriser la situation.",
+   "Parmi les informations exposées figurent l'état civil des clients (noms, prénoms, dates de naissance), leurs coordonnées postales et électroniques, leurs numéros de téléphone ainsi que les numéros de leurs cartes de fidélité. Toutefois, E.Leclerc se veut rassurant sur un point crucial : ni les mots de passe des comptes clients, ni les données bancaires, ni les codes secrets des cartes ne se trouvent dans les éléments compromis.",
+   "L'ampleur exacte de cette fuite reste pour l'instant indéterminée, l'entreprise n'ayant pas communiqué le nombre précis de foyers touchés. Le programme de fidélité de la marque comptabilise tout de même environ 18 millions de cartes en circulation, ce qui laisse présager un impact potentiellement massif. Une notification officielle a d'ores et déjà été transmise à la CNIL, conformément aux obligations légales en vigueur.",
+   "Ce type d'incident fait peser un risque direct sur les consommateurs. En combinant l'identité, l'adresse et le numéro de téléphone, les cybercriminels disposent d'éléments suffisants pour concevoir des campagnes d'hameçonnage (phishing) extrêmement ciblées. De faux messages proposant des bons d'achat ou se faisant passer pour le service client risquent de se multiplier dans les prochaines semaines, appelant à la plus grande vigilance."
   ],
   "lexique": [
    {
     "terme": "Phishing",
-    "definition": "Technique de fraude en ligne consistant à duper un utilisateur en se faisant passer pour un tiers de confiance pour récupérer ses informations personnelles."
+    "definition": "Technique de fraude sur Internet consistant à se faire passer pour un organisme officiel ou une entreprise connue afin de dérober des informations personnelles."
    },
    {
     "terme": "CNIL",
-    "definition": "Commission nationale de l'informatique et des libertés, l'autorité administrative indépendante garante de la protection des données personnelles en France."
+    "definition": "Commission Nationale de l'Informatique et des Libertés, l'autorité administrative française chargée de veiller à la protection des données personnelles."
    }
   ],
   "videos": [
@@ -10724,10 +10935,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Un tiers non autorisé s'est introduit dans une base de données contenant les informations des clients inscrits au programme de fidélité.",
+   "fonctionnement": "Un accès non autorisé à une base de données permet à des pirates informatiques de consulter et d'exfiltrer des informations stockées par une entreprise sans y être habilités.",
    "innovation": "non précisé",
-   "applications": "non précisé",
-   "limites": "non précisé"
+   "applications": "Sécurisation des bases de données clients et renforcement des protocoles de détection des intrusions pour les entreprises de la grande distribution.",
+   "limites": "Difficulté pour les entreprises de chiffrer l'ensemble des données personnelles exploitables tout en permettant leur traitement rapide par les services marketing et de fidélisation."
   },
   "format": "complet",
   "sujetWikipedia": "E.Leclerc",
@@ -10745,10 +10956,10 @@
   "score": 67,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 6,
+  "nbSources": 7,
   "date": "2026-12-21T14:08:34.264Z",
   "dateOriginale": "2026-12-21T14:01:24.000Z",
-  "majLe": "2026-12-22T08:58:28.004Z",
+  "majLe": "2026-12-22T10:30:50.438Z",
   "sources": [
    {
     "nom": "01net",
@@ -10797,9 +11008,16 @@
     "titre": "Sumeria victime d’une cyberattaque : les données personnelles de 300 clients ont été dérobées",
     "date": "2026-12-22T08:50:17.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/societe-numerique/cyberattaque-contre-fnac-darty-un-serveur-a-ete-hacke-des-donnees-personnelles-a-nouveau-dans-la-nature-n269916.html",
+    "titre": "Cyberattaque contre Fnac Darty : un serveur a été hacké, des données personnelles à nouveau dans la nature",
+    "date": "2026-12-22T10:28:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 6,
+  "sourcesRedigees": 7,
   "themeOK": true,
   "galerie": [
    {
@@ -85803,213 +86021,5 @@
   "themeOK": true,
   "photosOK": 2,
   "galerie": []
- },
- {
-  "id": "f2d3ef2ff1",
-  "titre": "Voitures électriques : Hyundai et Kia imaginent une fuite autonome face au feu",
-  "titreOriginal": "Hyundai et Kia préparent leurs voitures électriques à fuir un incendie dans un parking, un brevet détaille la manœuvre",
-  "chapo": "Un brevet déposé par les constructeurs décrit un système permettant à une voiture stationnée de s'éloigner seule d'un incendie dans un parking.",
-  "resume": "Hyundai et Kia ont imaginé un système de conduite autonome permettant à leurs voitures électriques garées de fuir un incendie de parking. Le véhicule évalue les risques thermiques avant de se déplacer vers une zone sûre.",
-  "corps": [
-   "Face au risque de propagation des incendies dans les parkings, Hyundai et Kia développent une solution technologique originale. Un brevet récemment publié détaille un dispositif de surveillance active, combinant des caméras classiques et thermiques, des détecteurs de fumée et des capteurs de température, capable de repérer un départ de feu à proximité.",
-   "Si le danger est détecté, la voiture analyse sa propre exposition à la chaleur. Si les températures de surface dépassent 150 °C ou si le rayonnement est trop fort, elle reste immobilisée pour éviter d'aggraver la situation. Dans le cas contraire, et après accord du propriétaire, elle utilise ses fonctions de stationnement automatisé pour rejoindre un emplacement sécurisé tout en préservant les accès pour les secours."
-  ],
-  "lexique": [
-   {
-    "terme": "Mode Sentinelle",
-    "definition": "Système de surveillance électronique qui garde un œil sur l'environnement extérieur d'un véhicule à l'arrêt grâce à ses caméras embarquées."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/news/26/269655/d833efeb-hyundai-et-kia-preparent-leurs-voitures-electriques-a-fuir-un-incendie-dans-un-parking-un-brevet-detaille-la-manoeuvre__1200_678__0-300-1920-1308.webp",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/voiture-electrique/hyundai-et-kia-preparent-leurs-voitures-electriques-a-fuir-un-incendie-dans-un-parking-un-brevet-detaille-la-manoeuvre-n269655.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La voiture utilise des caméras thermiques, des détecteurs de fumée et des capteurs de température pour surveiller son environnement à l'arrêt. Après avoir vérifié que sa propre température ne présente pas un danger critique, elle s'appuie sur un système de stationnement automatisé pour se garer plus loin.",
-   "applications": "Sécurité des véhicules dans les parkings fermés et prévention de la propagation des incendies de voitures électriques."
-  },
-  "format": "moyen",
-  "lieu": {
-   "nom": "Séoul, Corée du Sud",
-   "lat": 37.566,
-   "lon": 126.978
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "concept",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 50,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T12:03:13.990Z",
-  "dateOriginale": "2026-12-15T11:59:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/voiture-electrique/hyundai-et-kia-preparent-leurs-voitures-electriques-a-fuir-un-incendie-dans-un-parking-un-brevet-detaille-la-manoeuvre-n269655.html",
-    "titre": "Hyundai et Kia préparent leurs voitures électriques à fuir un incendie dans un parking, un brevet détaille la manœuvre",
-    "date": "2026-12-15T11:59:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269655/d833efeb-hyundai-et-kia-preparent-leurs-voitures-electriques-a-fuir-un-incendie-dans-un-parking-un-brevet-detaille-la-manoeuvre__1200_678__0-239-1920-1321.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/voiture-electrique/hyundai-et-kia-preparent-leurs-voitures-electriques-a-fuir-un-incendie-dans-un-parking-un-brevet-detaille-la-manoeuvre-n269655.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269655/d833efeb-hyundai-et-kia-preparent-leurs-voitures-electriques-a-fuir-un-incendie-dans-un-parking-un-brevet-detaille-la-manoeuvre__1200_1200__250-0-1690-1440.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/voiture-electrique/hyundai-et-kia-preparent-leurs-voitures-electriques-a-fuir-un-incendie-dans-un-parking-un-brevet-detaille-la-manoeuvre-n269655.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269655/d833efeb-hyundai-et-kia-preparent-leurs-voitures-electriques-a-fuir-un-incendie-dans-un-parking-un-brevet-detaille-la-manoeuvre__1200_900__0-239-1920-1321.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/voiture-electrique/hyundai-et-kia-preparent-leurs-voitures-electriques-a-fuir-un-incendie-dans-un-parking-un-brevet-detaille-la-manoeuvre-n269655.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "ecf186c8be",
-  "titre": "Des camions autonomes livrent déjà des produits Ikea au Texas",
-  "titreOriginal": "Sans chauffeur au volant, ce camion transporte déjà des produits Ikea sur l’autoroute",
-  "chapo": "La société Kodiak AI a lancé des liaisons régulières en semi-remorque entièrement autonome pour Ikea sur une autoroute texane.",
-  "resume": "Un camion sans conducteur de l'entreprise Kodiak AI transporte désormais quotidiennement des marchandises pour l'enseigne Ikea entre Dallas et Houston. Cette étape franchie fait suite à quatre années de tests avec un conducteur de sécurité.",
-  "corps": [
-   "Depuis le 5 décembre, un poids lourd de Kodiak AI roule sans aucun opérateur humain à bord sur une autoroute du Texas pour acheminer des produits Ikea. Cette mise en service commerciale concrétise quatre années d'essais durant lesquelles les véhicules de la flotte ont parcouru plus de 1,2 million de kilomètres avec un chauffeur de sécurité.",
-   "Pour l'instant, un seul camion assure cette liaison spécifique entre Dallas et Houston. L'entreprise fondée par Don Burnette prévoit d'élargir sa flotte sans conducteur à cinq véhicules d'ici la fin 2026, tout en développant ses partenariats avec d'autres acteurs du secteur industriel et de la logistique."
-  ],
-  "lexique": [
-   {
-    "terme": "Camionnage en tant que service",
-    "definition": "Modèle économique où un prestataire possède, exploite et gère sa propre flotte de véhicules autonomes pour le compte de clients."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Waymo_Chrysler_Pacifica_in_Los_Altos%2C_2017.jpg/1280px-Waymo_Chrysler_Pacifica_in_Los_Altos%2C_2017.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Dllu — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Waymo_Chrysler_Pacifica_in_Los_Altos,_2017.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système repose sur une technologie de conduite autonome intégrée à des semi-remorques, permettant d'assurer des trajets autoroutiers sans intervention humaine dans la cabine.",
-   "applications": "Transport de marchandises sur de longues distances et logistique pour les entreprises de distribution et industrielles."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Kodiak Robotics",
-  "lieu": {
-   "nom": "Dallas, États-Unis",
-   "lat": 32.777,
-   "lon": -96.797
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T12:03:13.990Z",
-  "dateOriginale": "2026-12-15T11:51:34.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/sans-chauffeur-au-volant-camion-transporte-deja-des-produits-ikea-sur-autoroute.html",
-    "titre": "Sans chauffeur au volant, ce camion transporte déjà des produits Ikea sur l’autoroute",
-    "date": "2026-12-15T11:51:34.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "6ee8ee1ddb",
-  "titre": "Tesla FSD : l'Union européenne autorise enfin la conduite assistée",
-  "titreOriginal": "Bruxelles tranche en faveur de la conduite autonome : Tesla autorisé à déployer son FSD dans l'Union européenne",
-  "chapo": "Après des mois de négociations, les États membres de l'UE ont voté en faveur du déploiement du système Full Self-Driving de Tesla. Une victoire conditionnée à des restrictions strictes sur la supervision du conducteur.",
-  "resume": "Le 15 décembre 2026, la commission des États membres de l'Union européenne a approuvé à la majorité qualifiée le déploiement du système FSD de Tesla. Cette autorisation, attendue depuis le printemps, impose toutefois au constructeur américain de maintenir une supervision active du conducteur, notamment au-delà de 130 km/h.",
-  "corps": [
-   "Le feuilleton réglementaire qui opposait Tesla aux autorités européennes vient de trouver une issue favorable. Réunie le mardi 15 décembre 2026, la commission des États membres a voté l'approbation du système Full Self-Driving (FSD) pour l'ensemble du territoire de l'Union européenne. Ce vote, qui requérait une majorité qualifiée de 15 pays représentant 65 % de la population, a été rendu possible grâce à l'approbation tardive de la France, intervenue le 4 décembre. Les Pays-Bas avaient déjà ouvert la voie en avril dernier, suivis par onze autres pays, dont la Belgique et l'Italie.",
-   "Cependant, cette autorisation ne signifie pas l'arrivée d'une conduite totalement autonome. Pour obtenir ce feu vert, Tesla a dû adapter son logiciel aux exigences européennes. Le système est désormais qualifié de « conduite assistée » : les conducteurs doivent impérativement garder les mains sur le volant, une obligation renforcée au-delà de 130 km/h. De plus, les alertes d'inattention du conducteur se déclencheront plus rapidement et la tolérance de dépassement des limitations de vitesse a été réduite, passant d'un écart de +50 % à une valeur non précisée dans les sources, mais strictement encadrée. La publication officielle de l'approbation devrait intervenir dans les prochaines semaines."
-  ],
-  "lexique": [
-   {
-    "terme": "Majorité qualifiée",
-    "definition": "Règle de vote dans l'UE exigeant que les États membres votant pour représentent au moins 65 % de la population totale et qu'ils soient au moins 15 sur 27."
-   },
-   {
-    "terme": "Conduite assistée",
-    "definition": "Niveau d'automatisation où le système gère la direction, l'accélération et le freinage, mais le conducteur reste responsable et doit surveiller la route en permanence."
-   }
-  ],
-  "videos": [
-   "h5u22OvR1nU"
-  ],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tesla_Autopilot_Engaged_in_Model_X.jpg/1280px-Tesla_Autopilot_Engaged_in_Model_X.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Ian Maddox — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Tesla_Autopilot_Engaged_in_Model_X.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système FSD utilise une architecture de caméras et de calcul embarqué pour percevoir l'environnement routier et piloter le véhicule. En version européenne, il intègre des garde-fous logiciels qui forcent le conducteur à rester engagé dans la conduite, avec des alertes de vigilance accrues et des limites de vitesse plus strictes.",
-   "applications": "Ce système est destiné aux véhicules Tesla vendus en Europe, permettant une conduite assistée de niveau 2+ (supervisée) sur les routes publiques de l'Union européenne."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Tesla Autopilot",
-  "lieu": {
-   "nom": "Bruxelles, Belgique",
-   "lat": 50.85,
-   "lon": 4.352
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 54,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T11:51:36.580Z",
-  "dateOriginale": "2026-12-15T11:42:50.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/environnement/bruxelles-tranche-en-faveur-de-la-conduite-autonome-tesla-autorise-a-deployer-son-fsd-dans-lunion-europeenne-1481433.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Bruxelles tranche en faveur de la conduite autonome : Tesla autorisé à déployer son FSD dans l'Union européenne",
-    "date": "2026-12-15T11:42:50.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "videoFr": true
  }
 ]
