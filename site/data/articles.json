@@ -1,5 +1,99 @@
 [
  {
+  "id": "c75bf6bc11",
+  "titre": "Claude 5.6 : Anthropic redirige les requêtes sensibles vers d'anciens modèles",
+  "titreOriginal": "Anthropic’s Claude 5.6 models may quietly switch to older versions",
+  "chapo": "Les nouveaux modèles d'intelligence artificielle Claude Opus 5.6 et Sonnet 5.6 intègrent des garde-fous capables de rétrograder automatiquement certaines demandes jugées à risque.",
+  "resume": "Anthropic a lancé Claude Opus 5.6 et Claude Sonnet 5.6 sur sa plateforme et les principaux clouds publics. Pour limiter les abus en cybersécurité, biologie ou cryptographie, l'entreprise utilise des filtres automatisés qui bloquent certaines requêtes ou les renvoient vers d'anciennes versions moins performantes. Ce mécanisme suscite déjà des interrogations chez les analystes quant à la gouvernance et au suivi des coûts en entreprise.",
+  "corps": [
+   "Anthropic a officialisé le lancement de deux nouveaux modèles d'intelligence artificielle, Claude Opus 5.6 et Claude Sonnet 5.6. Disponibles via l'interface d'Anthropic ainsi que sur Amazon Web Services, Google Cloud et Microsoft Foundry, ils conservent les mêmes tarifs par jeton que la génération précédente : 4 dollars en entrée et 20 dollars en sortie par million de jetons pour Opus 5.6, contre 2 et 10 dollars pour Sonnet 5.6. Sur le plan des performances, Opus 5.6 atteint 57,6 % sur le test de programmation FrontierCode 2.0, devançant Gemini 4 Neon (46,2 %) et GPT-6.3 Astra (44,1 %) selon les chiffres d'Anthropic, tout en restant derrière Gemini 4 Neon sur les tâches d'automatisation professionnelle AutomationBench (63 % contre 71 %).",
+   "La principale particularité de cette sortie réside dans l'ajout de garde-fous stricts. Lorsqu'un utilisateur soumet une demande sensible liée à la cybersécurité, à la biologie, à la cryptographie ou, sur Opus 5.6, à la recherche sur le pré-entraînement des grands modèles de langage, le système peut la refuser ou la transférer discrètement vers un modèle antérieur moins capable. Ainsi, les requêtes bloquées en biologie basculent vers Opus 5 ou Sonnet 5.5, tandis que les travaux sur les algorithmes quantiques ou la théorie des nombres sont renvoyés vers les versions 5.5.",
+   "Anthropic assume cette approche prudente, préférant démarrer avec des filtres sévères quitte à les assouplir ensuite pour réduire les faux positifs. D'après les tests internes de l'entreprise sur Claude et Claude Code, ces restrictions se déclenchent dans moins de 0,5 % des sessions pour la cybersécurité et la biologie, et dans moins de 0,1 % pour la cryptanalyse et le pré-entraînement. L'éditeur précise que le développement logiciel sécurisé et l'ingénierie cryptographique courante ne devraient pas être affectés, contrairement à l'analyse de logiciels malveillants ou aux tests d'intrusion.",
+   "Pour les entreprises et les développeurs utilisant l'API, cette substitution pose toutefois des défis techniques et organisationnels. Si le basculement est automatique et signalé dans les applications grand public d'Anthropic, les développeurs doivent l'activer manuellement via l'API. À défaut, une requête refusée renvoie un marqueur de refus accompagné d'un code de statut HTTP 200 normal, ce qui empêche les gestionnaires d'erreurs et les relances automatiques de détecter l'anomalie. De plus, les deux modèles renvoient une erreur si l'application tente de désactiver la fonction de réflexion (« thinking »).",
+   "Des analystes soulignent que même un faible taux de déclenchement peut peser sur les activités critiques. Charlie Dai, chez Forrester, estime que la substitution de modèle crée des risques de gouvernance dans les systèmes régulés ou les agents autonomes, et recommande de mesurer le coût réel par tâche réussie plutôt que le seul prix des jetons. De son côté, Sanchit Vir Gogia, de Greyhound Research, rappelle que la moyenne masque l'impact sur les équipes de cybersécurité les plus touchées, appelant les entreprises à exiger davantage de transparence contractuelle et un suivi précis du modèle ayant réellement généré chaque réponse."
+  ],
+  "lexique": [
+   {
+    "terme": "Classifieur",
+    "definition": "Système de filtrage automatisé qui analyse une requête pour déterminer si elle appartient à une catégorie sensible ou risquée."
+   },
+   {
+    "terme": "Jeton (token)",
+    "definition": "Unité de texte (mot ou fragment de mot) utilisée par les modèles d'intelligence artificielle pour calculer la longueur des échanges et facturer l'utilisation."
+   },
+   {
+    "terme": "API",
+    "definition": "Interface de programmation permettant à des logiciels externes de communiquer automatiquement avec un service d'intelligence artificielle."
+   },
+   {
+    "terme": "Red teaming",
+    "definition": "Pratique consistant à simuler des cyberattaques contre un système informatique afin d'identifier ses failles avant qu'elles ne soient exploitées."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://images.macrumors.com/t/6DC22ecb_w5JzKN0gWgXXHZuCe0=/2000x/article-new/2026/12/claude-opus-5-6-model.jpg",
+   "credit": "Photo : MacRumors",
+   "lien": "https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Des systèmes de filtrage automatisés, appelés classifieurs, analysent les requêtes des utilisateurs en temps réel. Si une demande touche un domaine jugé sensible (cybersécurité offensive, biologie, recherche en cryptographie ou pré-entraînement), elle est soit bloquée, soit redirigée vers une version plus ancienne et moins performante de Claude (5 ou 5.5). Dans les applications d'Anthropic, l'utilisateur est averti du changement, mais via l'API, les développeurs doivent configurer explicitement ce mécanisme de repli et journaliser les marqueurs de refus renvoyés avec un statut HTTP 200.",
+   "innovation": "Les modèles Claude Opus 5.6 et Sonnet 5.6 améliorent nettement les scores en programmation informatique sur le benchmark FrontierCode 2.0 par rapport à la génération 5.5, tout en introduisant un routage dynamique de sécurité capable de rétrograder automatiquement la puissance du modèle selon la nature de la requête.",
+   "applications": "Développement logiciel sécurisé, automatisation de flux de travail en entreprise, assistance au codage via Claude Code et intégration dans des applications tierces via le cloud (AWS, Google Cloud, Microsoft Foundry).",
+   "limites": "Les filtres génèrent des faux positifs qui pénalisent les professionnels légitimes de la cybersécurité et de la recherche en cryptographie. Sur le plan technique, l'absence de code d'erreur HTTP standard lors d'un refus via l'API complique la détection automatique des blocages, et l'impossibilité de désactiver le mode réflexion impose des adaptations logicielles. Enfin, le coût par tâche peut augmenter sur Sonnet 5.6 malgré des tarifs par jeton inchangés."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-4-hydrogen",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 74,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-22T12:48:38.045Z",
+  "dateOriginale": "2026-12-22T12:37:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4264397/anthropics-claude-5-6-models-may-quietly-switch-to-older-versions-2.html",
+    "titre": "Anthropic’s Claude 5.6 models may quietly switch to older versions",
+    "date": "2026-12-22T12:37:28.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "Computerworld",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTVhyOW1BaVgxZURWakwyTEZvZkFtWEx2ck1reDI2aTdwNzZPSjZYSVFXOFZuU2pGcHRCRS0zdFNXNktiNE1ncmFXM2NGTmNiUndZVFRJbWhlTnlQWmpWY19KLWQ3dWd0MVdBQVhscUctNC1YdGNFVjdhdEFWSjh5dnR3Y3pyc1lSWWVKak9SOE5nRjRsdUFDOFNwWUMwS20yMVI4cEFQOER0TWJNT0prZW9CTVhfNFU?oc=5",
+    "titre": "Anthropic’s Claude 5.6 models may quietly switch to older versions",
+    "date": "2026-12-22T12:34:47.000Z",
+    "langue": "en",
+    "extrait": "Anthropic’s Claude 5.6 models may quietly switch to older versions. Anthropic’s Claude 5.6 models may quietly switch to older versions Computerworld",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.8eLtxZ8Ufq8vxyAnW5oLuA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Computerworld",
+    "lien": "https://www.computerworld.com/article/4264391/anthropics-claude-5-6-models-may-quietly-switch-to-older-versions.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "0f574d0bbb",
   "titre": "Apple menacé de fuite par le groupe cybercriminel SafePay",
   "titreOriginal": "SafePay revendique le vol de schémas techniques et de rapports de bugs d'Apple",
@@ -85851,96 +85945,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "8865aa6024",
-  "titre": "Passkeys : la cryptographie asymétrique pour sécuriser nos comptes",
-  "titreOriginal": "Comment configurer une clé d’accès (passkey) sur votre compte Google pour en finir avec les mots de passe",
-  "chapo": "Les clés d'accès, ou passkeys, s'imposent progressivement comme l'alternative technologique aux mots de passe traditionnels, s'appuyant sur la cryptographie asymétrique pour renforcer la cybersécurité.",
-  "resume": "Google généralise l'usage des passkeys pour remplacer les mots de passe, une méthode qui utilise des paires de clés cryptographiques pour authentifier l'utilisateur. Cette technologie réduit drastiquement les risques de piratage liés au phishing et aux fuites de données.",
-  "corps": [
-   "La technologie des passkeys repose sur un mécanisme de cryptographie asymétrique, un standard robuste de la sécurité informatique. Contrairement au mot de passe classique, qui est une chaîne de caractères mémorisée et transmise au serveur, la passkey génère une paire de clés distinctes : une clé privée, stockée localement et sécurisée sur l'appareil de l'utilisateur, et une clé publique, enregistrée sur le serveur du service. Lors de la connexion, l'appareil prouve sa possession de la clé privée sans jamais la transmettre, rendant l'interception impossible.",
-   "L'adoption de ce standard apporte une protection native contre l'hameçonnage (phishing), car la clé est intrinsèquement liée au domaine ou à l'application spécifique pour laquelle elle a été créée. Si un utilisateur tente de se connecter sur un site frauduleux, la passkey ne fonctionnera pas, car elle ne correspond pas à l'origine légitime. Bien que Google ait généralisé cette option pour ses comptes personnels, l'usage global reste encore minoritaire, avec environ 28 % des connexions utilisant cette méthode selon les données récentes de Dashlane."
-  ],
-  "lexique": [
-   {
-    "terme": "Cryptographie asymétrique",
-    "definition": "Système de chiffrement utilisant deux clés mathématiquement liées : une clé publique pour chiffrer ou vérifier une signature, et une clé privée pour déchiffrer ou signer, garantissant que seul le détenteur de la clé privée peut valider l'opération."
-   },
-   {
-    "terme": "Phishing (Hameçonnage)",
-    "definition": "Technique frauduleuse visant à tromper un utilisateur pour qu'il divulgue des informations confidentielles (mots de passe, numéros de carte bancaire) en se faisant passer pour une entité de confiance."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.france-cadenas.fr/abloy-protec-2-cliq/images/filters/cles/clef-abloy-protec2-cliq-standard-800x350.jpg",
-   "credit": "Photo : france-cadenas.fr",
-   "lien": "https://www.france-cadenas.fr/abloy-protec-2-cliq/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système utilise deux clés : une clé privée conservée sur l'appareil de l'utilisateur (déverrouillée via biométrie ou code PIN) et une clé publique partagée avec le service. Lors de l'authentification, le serveur envoie un défi cryptographique que seule la clé privée peut signer pour valider l'accès.",
-   "applications": "Authentification sécurisée sur les sites web, les applications mobiles et les services cloud, remplaçant les mots de passe et les systèmes de double authentification (2FA) classiques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Clé d'accès",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T14:40:31.149Z",
-  "dateOriginale": "2026-12-15T14:30:46.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/google/1685025_comment-configurer-une-cle-dacces-passkey-sur-votre-compte-google-pour-en-finir-avec-les-mots-de-passe",
-    "titre": "Comment configurer une clé d’accès (passkey) sur votre compte Google pour en finir avec les mots de passe",
-    "date": "2026-12-15T14:30:46.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.france-cadenas.fr/abloy-protec-2-cliq/images/filters/cles/clef-abloy-protec2-cliq-bluetooth-800x350.jpg",
-    "credit": "Photo : france-cadenas.fr",
-    "lien": "https://www.france-cadenas.fr/abloy-protec-2-cliq/",
-    "ia": false
-   },
-   {
-    "url": "https://help.apple.com/assets/6633DB1C79444B6B900807F2/6633DB21F5976AEFF00E8898/fr_FR/38e36e591063053890f96ef4fde3e088.png",
-    "credit": "Photo : support.apple.com",
-    "lien": "https://support.apple.com/fr-fr/guide/iphone/iphf538ea8d0/ios",
-    "ia": false
-   },
-   {
-    "url": "https://learn.microsoft.com/fr-fr/entra/identity/authentication/media/howto-authenticate-passwordless-passkey-ios/passkey-create-passkey.png",
-    "credit": "Photo : learn.microsoft.com",
-    "lien": "https://learn.microsoft.com/fr-fr/entra/identity/authentication/how-to-register-passkey-authenticator",
-    "ia": false
-   },
-   {
-    "url": "https://img.archiexpo.fr/images_ae/photo-g/96892-18516687.jpg",
-    "credit": "Photo : archiexpo.fr",
-    "lien": "https://www.archiexpo.fr/prod/glutz/product-96892-2113869.html",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]

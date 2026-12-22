@@ -90766,5 +90766,95 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "8865aa6024",
+  "titre": "Passkeys : la cryptographie asymétrique pour sécuriser nos comptes",
+  "titreOriginal": "Comment configurer une clé d’accès (passkey) sur votre compte Google pour en finir avec les mots de passe",
+  "chapo": "Les clés d'accès, ou passkeys, s'imposent progressivement comme l'alternative technologique aux mots de passe traditionnels, s'appuyant sur la cryptographie asymétrique pour renforcer la cybersécurité.",
+  "resume": "Google généralise l'usage des passkeys pour remplacer les mots de passe, une méthode qui utilise des paires de clés cryptographiques pour authentifier l'utilisateur. Cette technologie réduit drastiquement les risques de piratage liés au phishing et aux fuites de données.",
+  "corps": [
+   "La technologie des passkeys repose sur un mécanisme de cryptographie asymétrique, un standard robuste de la sécurité informatique. Contrairement au mot de passe classique, qui est une chaîne de caractères mémorisée et transmise au serveur, la passkey génère une paire de clés distinctes : une clé privée, stockée localement et sécurisée sur l'appareil de l'utilisateur, et une clé publique, enregistrée sur le serveur du service. Lors de la connexion, l'appareil prouve sa possession de la clé privée sans jamais la transmettre, rendant l'interception impossible.",
+   "L'adoption de ce standard apporte une protection native contre l'hameçonnage (phishing), car la clé est intrinsèquement liée au domaine ou à l'application spécifique pour laquelle elle a été créée. Si un utilisateur tente de se connecter sur un site frauduleux, la passkey ne fonctionnera pas, car elle ne correspond pas à l'origine légitime. Bien que Google ait généralisé cette option pour ses comptes personnels, l'usage global reste encore minoritaire, avec environ 28 % des connexions utilisant cette méthode selon les données récentes de Dashlane."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptographie asymétrique",
+    "definition": "Système de chiffrement utilisant deux clés mathématiquement liées : une clé publique pour chiffrer ou vérifier une signature, et une clé privée pour déchiffrer ou signer, garantissant que seul le détenteur de la clé privée peut valider l'opération."
+   },
+   {
+    "terme": "Phishing (Hameçonnage)",
+    "definition": "Technique frauduleuse visant à tromper un utilisateur pour qu'il divulgue des informations confidentielles (mots de passe, numéros de carte bancaire) en se faisant passer pour une entité de confiance."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.france-cadenas.fr/abloy-protec-2-cliq/images/filters/cles/clef-abloy-protec2-cliq-standard-800x350.jpg",
+   "credit": "Photo : france-cadenas.fr",
+   "lien": "https://www.france-cadenas.fr/abloy-protec-2-cliq/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système utilise deux clés : une clé privée conservée sur l'appareil de l'utilisateur (déverrouillée via biométrie ou code PIN) et une clé publique partagée avec le service. Lors de l'authentification, le serveur envoie un défi cryptographique que seule la clé privée peut signer pour valider l'accès.",
+   "applications": "Authentification sécurisée sur les sites web, les applications mobiles et les services cloud, remplaçant les mots de passe et les systèmes de double authentification (2FA) classiques."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Clé d'accès",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T14:40:31.149Z",
+  "dateOriginale": "2026-12-15T14:30:46.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/google/1685025_comment-configurer-une-cle-dacces-passkey-sur-votre-compte-google-pour-en-finir-avec-les-mots-de-passe",
+    "titre": "Comment configurer une clé d’accès (passkey) sur votre compte Google pour en finir avec les mots de passe",
+    "date": "2026-12-15T14:30:46.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.france-cadenas.fr/abloy-protec-2-cliq/images/filters/cles/clef-abloy-protec2-cliq-bluetooth-800x350.jpg",
+    "credit": "Photo : france-cadenas.fr",
+    "lien": "https://www.france-cadenas.fr/abloy-protec-2-cliq/",
+    "ia": false
+   },
+   {
+    "url": "https://help.apple.com/assets/6633DB1C79444B6B900807F2/6633DB21F5976AEFF00E8898/fr_FR/38e36e591063053890f96ef4fde3e088.png",
+    "credit": "Photo : support.apple.com",
+    "lien": "https://support.apple.com/fr-fr/guide/iphone/iphf538ea8d0/ios",
+    "ia": false
+   },
+   {
+    "url": "https://learn.microsoft.com/fr-fr/entra/identity/authentication/media/howto-authenticate-passwordless-passkey-ios/passkey-create-passkey.png",
+    "credit": "Photo : learn.microsoft.com",
+    "lien": "https://learn.microsoft.com/fr-fr/entra/identity/authentication/how-to-register-passkey-authenticator",
+    "ia": false
+   },
+   {
+    "url": "https://img.archiexpo.fr/images_ae/photo-g/96892-18516687.jpg",
+    "credit": "Photo : archiexpo.fr",
+    "lien": "https://www.archiexpo.fr/prod/glutz/product-96892-2113869.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
