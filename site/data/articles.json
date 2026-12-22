@@ -1,5 +1,181 @@
 [
  {
+  "id": "d2fd3bc463",
+  "titre": "Intel séduit la Chine avec ses GPU Crescent Island face au blocage de NVIDIA",
+  "titreOriginal": "Lâchés par NVIDIA, les géants chinois de l'IA promettent jusqu'à 22 milliards de dollars à Intel pour 2 millions de puces",
+  "chapo": "Privés des cartes NVIDIA par les restrictions d'exportation, les géants chinois de l'IA se tournent vers Intel. Ils s'engagent à acheter plus de 2 millions de puces Crescent Island, une opportunité majeure pour le fondeur américain.",
+  "resume": "ByteDance, Alibaba et Tencent ont signé des engagements pour l'achat de plus de 2 millions de GPU Intel Crescent Island, représentant une valeur de 16 à 22 milliards de dollars. Cette bascule s'explique par l'annulation des livraisons de NVIDIA en Chine et par la capacité mémoire supérieure des cartes Intel, adaptées à l'inférence de grands modèles.",
+  "corps": [
+   "Sur le marché des semi-conducteurs pour l'intelligence artificielle, Intel a trouvé une brèche inattendue en Chine. Alors que NVIDIA a annulé l'envoi d'un premier lot de cartes RTX PRO 5500 commandé par les groupes chinois, malgré l'autorisation théorique de Washington, Intel a su capter cette demande orpheline. Selon Reuters, ByteDance, Alibaba et Tencent se sont engagés à acquérir plus de 2 millions de puces Crescent Island, les nouveaux GPU d'Intel dédiés à l'IA. Au prix unitaire estimé entre 8 000 et 11 000 dollars, cette commande représente une manne financière de 16 à 22 milliards de dollars pour le fondeur américain, qui n'était plus vraiment attendu sur ce segment stratégique.",
+   "L'attrait des Crescent Island ne repose pas uniquement sur un prix légèrement inférieur à celui de la rivale NVIDIA (environ 11 400 dollars). L'argument technique décisif est la capacité mémoire. La puce D270, première de la famille Crescent Island, peut accueillir jusqu'à 480 Go de mémoire LPDDR5X, contre seulement 84 Go de GDDR7 pour la RTX PRO 5500. Cette différence est cruciale pour l'inférence, l'étape où un modèle entraîné répond aux utilisateurs. Par exemple, le modèle Qwen3 d'Alibaba, quantifié en FP8, pèse environ 239 Go. Il nécessite au moins trois cartes NVIDIA pour être hébergé intégralement en mémoire, tandis qu'une seule carte Intel D270 (version intégrateur) suffit, offrant ainsi une meilleure efficacité et moins de transferts de données.",
+   "Il est important de noter que la version commercialisée directement par Intel est annoncée avec 160 Go de mémoire, ce qui nécessiterait au moins deux cartes pour héberger un modèle de cette envergure. Les restrictions d'exportation américaines jouent un rôle clé dans cette nouvelle donne : Washington surveille la puissance de calcul par millimètre carré de silicium. Le projet de NVIDIA de créer une baie de serveurs avec 256 cartes RTX PRO 5500 a été abandonné car sa puissance cumulée aurait dépassé les plafonds autorisés, poussant les acheteurs chinois vers des alternatives individuelles comme celles d'Intel."
+  ],
+  "lexique": [
+   {
+    "terme": "Inférence",
+    "definition": "Étape d'utilisation d'un modèle d'IA déjà entraîné pour générer des réponses ou des prédictions à partir de nouvelles données, contrairement à l'entraînement qui consiste à apprendre le modèle."
+   },
+   {
+    "terme": "LPDDR5X",
+    "definition": "Type de mémoire vive basse consommation (Low Power Double Data Rate) de dernière génération, offrant une grande capacité et une bande passante élevée, souvent utilisée dans les appareils mobiles et de plus en plus dans les serveurs d'IA."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2488924/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645484-laches-par-nvidia-les-geants-chinois-de-l-ia-tendent-une-bouee-de-22-milliards-de-dollars-a-intel-pour-2-millions-de-puces.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les GPU Crescent Island sont optimisés pour l'inférence en conservant les paramètres du modèle dans la mémoire haute capacité (LPDDR5X), réduisant ainsi les latences liées aux transferts de données par rapport aux architectures précédentes.",
+   "applications": "Inférence de grands modèles de langage (LLM) dans les centres de données, notamment pour les services de chatbots et d'assistance IA des grands groupes technologiques chinois."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Intel",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "produitsCites": [
+   {
+    "nom": "Crescent Island (D270)"
+   }
+  ],
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T08:58:28.004Z",
+  "dateOriginale": "2026-12-22T08:57:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645484-laches-par-nvidia-les-geants-chinois-de-l-ia-tendent-une-bouee-de-22-milliards-de-dollars-a-intel-pour-2-millions-de-puces.html",
+    "titre": "Lâchés par NVIDIA, les géants chinois de l'IA promettent jusqu'à 22 milliards de dollars à Intel pour 2 millions de puces",
+    "date": "2026-12-22T08:57:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/nvidia_04B002A301722819.webp",
+    "credit": "Photo : GNT",
+    "lien": "https://www.generation-nt.com/actualites/nvidia-chine-puces-ia-bytedance-alibaba-tencent-2083119",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2200_Mission_College_Boulevard.jpg/1280px-2200_Mission_College_Boulevard.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Coolcaesar — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:2200_Mission_College_Boulevard.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/28bad92f2488924/1600x900/smart/intel-nvidia.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645484-laches-par-nvidia-les-geants-chinois-de-l-ia-tendent-une-bouee-de-22-milliards-de-dollars-a-intel-pour-2-millions-de-puces.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/306aed6f2335453/2370x1702/smart/selfie-intel-x-nvidia.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645484-laches-par-nvidia-les-geants-chinois-de-l-ia-tendent-une-bouee-de-22-milliards-de-dollars-a-intel-pour-2-millions-de-puces.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "8c53609cd8",
+  "titre": "Google Messages s'apprête à supprimer l'option SMS",
+  "titreOriginal": "Google Messages va bientôt imposer le RCS à tout le monde, faites vos adieux aux SMS",
+  "chapo": "Google prépare la fin des vénérables SMS sur son application Messages au profit du protocole RCS.",
+  "resume": "Google annonce la suppression prochaine de l'option permettant de forcer l'envoi de SMS et MMS sur son application Messages. L'entreprise pousse ainsi l'ensemble de ses utilisateurs à adopter définitivement le protocole RCS.",
+  "corps": [
+   "L'application Google Messages s'apprête à tourner définitivement la page des SMS traditionnels. Bien que le protocole RCS soit devenu le choix par défaut depuis 2023 pour offrir des fonctionnalités de messagerie moderne plus riches, il était encore possible de restreindre manuellement une conversation aux seuls SMS et MMS dans les réglages.",
+   "Cette possibilité de contournement va prochainement disparaître, comme en témoignent les alertes actuellement affichées par l'application auprès de certains utilisateurs. Google incite ces derniers à basculer dès à présent vers le RCS ou à laisser la mise à jour automatique s'appliquer, signant ainsi la fin de la transition pour ce format historique."
+  ],
+  "lexique": [
+   {
+    "terme": "RCS",
+    "definition": "Protocole de téléphonie mobile destiné à remplacer le SMS en apportant les fonctionnalités des applications de messagerie instantanée modernes."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.lifewire.com/thmb/C2zk8RRTFyLoz4RpUs9Jqe8tpk0=/1482x0/filters:no_upscale():max_bytes(150000):strip_icc()/001-use-android-messages-app-4177697-1b0720b924d247fab212edddc1b07feb.jpg",
+   "credit": "Photo : lifewire.com",
+   "lien": "https://www.lifewire.com/use-android-messages-app-4177697",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le protocole RCS (Rich Communication Services) remplace les SMS en s'appuyant sur Internet (données mobiles ou Wi-Fi) pour offrir des fonctionnalités avancées comme les indicateurs de frappe, les confirmations de lecture et le partage de fichiers lourds.",
+   "applications": "Utilisation quotidienne pour la messagerie instantanée sur les smartphones Android via l'application Google Messages."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google Messages",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T08:58:28.004Z",
+  "dateOriginale": "2026-12-22T08:52:24.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/google-messages-va-bientot-imposer-le-rcs-a-tout-le-monde-faites-vos-adieux-aux-sms.html",
+    "titre": "Google Messages va bientôt imposer le RCS à tout le monde, faites vos adieux aux SMS",
+    "date": "2026-12-22T08:52:24.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/ayM9Np2DkGsCrQ64CFAKLA.jpg",
+    "credit": "Photo : inkl.com",
+    "lien": "https://www.inkl.com/news/google-messages-new-update-makes-it-look-a-bit-like-the-iphone-s-messages-app",
+    "ia": false
+   },
+   {
+    "url": "https://f.hellowork.com/blogdumoderateur/2024/10/Archive-Google-Messages-768x551.jpg",
+    "credit": "Photo : blogdumoderateur.com",
+    "lien": "https://www.blogdumoderateur.com/google-messages-astuces/",
+    "ia": false
+   },
+   {
+    "url": "https://www.lifewire.com/thmb/82xQroymsQFqMcpO2xoe2bFjHnM=/2170x1280/filters:no_upscale():max_bytes(150000):strip_icc()/004-use-android-messages-app-4177697-9545eb32dde04c4da09a283565318944.jpg",
+    "credit": "Photo : lifewire.com",
+    "lien": "https://www.lifewire.com/use-android-messages-app-4177697",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "3760715543",
   "titre": "Voxtral 3.1 : Mistral AI rattrape Microsoft dans la transcription vocale",
   "titreOriginal": "Avec Voxtral 3.1, Mistral AI talonne Microsoft dans la transcription en français",
@@ -90,7 +266,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://cdn.ipadizate.com/2023/05/nueva-interfaz-whatsapp.jpg",
+   "credit": "Photo : elnacional.cat",
+   "lien": "https://www.elnacional.cat/es/tecnologia/whatsapp-va-a-cambiar-su-interfaz-en-android-para-parecerse-al-iphone_1573877_102.html",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "L'application envoie un e-mail de rappel lorsqu'un smartphone est hors ligne et que des messages ou appels sont en attente sur les serveurs.",
    "applications": "Rester informé des activités manquées sur sa messagerie instantanée en l'absence de connexion internet sur le téléphone."
@@ -126,7 +307,33 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://media-production-opera-website.operacdn.com/media/images/fp-whatsapp-desktop-hero.width-1180.format-png.png",
+    "credit": "Photo : opera.com",
+    "lien": "https://www.opera.com/tr/features/whatsapp",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/T3vmoaZPaRmHcxFAWtMzzB.jpg",
+    "credit": "Photo : techradar.com",
+    "lien": "https://www.techradar.com/how-to/whatsapp-web-and-desktop",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.shopify.com/s/files/1/0840/8370/3830/files/1603896145-whatsapp-business-pc.png",
+    "credit": "Photo : oberlo.com",
+    "lien": "https://www.oberlo.com/br/blog/whatsapp-business",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/jjdAAUU2q6m8g6wz4HW6UX-1920-80.jpg",
+    "credit": "Photo : global.techradar.com",
+    "lien": "https://global.techradar.com/es-mx/computing/software/como-usar-whatsapp-en-el-escritorio-pc",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "1c3e64ed4d",
@@ -274,29 +481,24 @@
  },
  {
   "id": "9be95f59b6",
-  "titre": "Google admet par erreur que l'IA réduit le trafic web avant de démentir",
+  "titre": "Google Cloud confirme l'impact des aperçus IA sur le trafic web",
   "titreOriginal": "Google contredit Google sur les conséquences des aperçus IA pour le trafic web",
-  "chapo": "Un billet de blog interne de Google Cloud, rapidement supprimé, confirmait que les utilisateurs consultent moins les sites web grâce aux réponses directes de l'IA, contredisant les déclarations officielles de l'entreprise.",
-  "resume": "Google a brièvement reconnu dans un billet de blog que ses aperçus IA réduisent le nombre de clics vers les sites web, avant de retirer le texte pour une supposée erreur éditoriale. Cette contradiction met en lumière l'impact économique de l'IA sur le référencement naturel et les revenus publicitaires de la recherche.",
+  "chapo": "Un article de blog publié par erreur par Google Cloud admet que les assistants IA réduisent les clics vers les sites sources.",
+  "resume": "Dans un billet de blog rapidement supprimé, des employés de Google Cloud ont reconnu que les moteurs de réponse par intelligence artificielle absorbent les contenus et diminuent le trafic des sites web. Cette sortie contredit la communication officielle de la division Search de l'entreprise, qui minimise l'impact des aperçus IA sur les visites des éditeurs.",
   "corps": [
-   "En octobre 2026, un billet publié sur le blog Google Cloud a fait polémique en affirmant que les moteurs de réponse IA absorbent le contenu des pages et fournissent des réponses uniques, ce qui entraîne une baisse significative des clics vers les sources originales. Ce texte, destiné aux clients ayant des besoins spécifiques en matière d'exploration web par des agents IA, a été retiré rapidement après sa publication, Google invoquant une « erreur éditoriale » et précisant que le propos ne reflétait pas les recommandations officielles de Google Search.",
-   "Cette péripétie contredit directement les déclarations de Liz Reid, patronne de Google Search, qui affirmait en août 2025 que le volume total de clics naturels restait stable d'une année sur l'autre. Or, les études indépendantes et les données des éditeurs indiquent une chute du trafic, notamment une baisse de près de 25 % de la consultation des principaux sites d'information en un an. Le texte supprimé est resté accessible via l'archive Wayback Machine, confirmant la teneur des propos initiaux.",
-   "La situation est d'autant plus contradictoire que Google a admis lors de la présentation de ses résultats trimestriels que la croissance des revenus publicitaires de la recherche ralentissait. Philipp Schindler, directeur commercial, a reconnu que le mode IA, bien que générant une forte croissance des requêtes, offre une moindre monétisation que la recherche traditionnelle. Cela pousse l'entreprise à étendre l'affichage publicitaire directement au sein des aperçus IA pour compenser la baisse du trafic vers les sites tiers.",
-   "Cette affaire illustre la tension entre le modèle économique de la publicité par clics, qui dépend du trafic web, et l'émergence de réponses générées par IA qui réduisent ce besoin de navigation. Si les revenus publicitaires de Search ont progressé de 12 % pour atteindre 63 milliards de dollars au dernier trimestre, la structure de ces revenus évolue vers une intégration plus directe de la publicité dans les réponses IA, au détriment du référencement naturel des éditeurs.",
-   "Pour les propriétaires de sites web, cette situation impose une adaptation stratégique. L'optimisation des contenus pour les robots IA devient cruciale, non plus uniquement pour le référencement classique, mais pour être correctement interprété et cité par les modèles de langage qui constituent les réponses des assistants virtuels. La transparence de Google sur l'impact réel de ses technologies IA sur l'écosystème web reste donc un enjeu majeur de confiance."
+   "Un article publié par des ingénieurs de Google Cloud a involontairement contredit la position officielle de Google Search concernant les aperçus générés par intelligence artificielle. Intitulé « Votre site web est-il prêt pour les robots d'IA ? », le texte expliquait que les assistants conversationnels et les moteurs de recherche basés sur des grands modèles de langage absorbent directement le contenu des pages pour fournir une réponse unique, entraînant une baisse notable des clics vers les sources originales.",
+   "Face aux réactions suscitées par cette publication, l'entreprise a rapidement retiré le billet de son site, invoquant une erreur éditoriale. Un porte-parole a précisé que les propos tenus étaient trop généraux et ne reflétaient pas les recommandations officielles de Google Search. La direction du moteur de recherche soutient de son côté que le volume global de clics naturels vers les sites web demeure relativement stable d'une année sur l'autre.",
+   "Cette contradiction met en lumière les tensions économiques générées par l'intégration de l'intelligence artificielle dans la recherche en ligne. Alors que les internautes se contentent de plus en plus des résumés fournis directement sur la page de résultats, la monétisation publicitaire se trouve modifiée, poussant Google à introduire de nouvelles formes d'annonces au sein même du mode IA.",
+   "L'incident relance le débat sur l'avenir de l'écosystème web et la rémunération des créateurs de contenus qui alimentent ces modèles. Tandis que les éditeurs s'inquiètent de la baisse de leur visibilité, les géants de la tech cherchent à concilier l'essor des assistants conversationnels et la préservation d'un trafic indispensable à l'ensemble du secteur."
   ],
   "lexique": [
    {
-    "terme": "AI Overviews",
-    "definition": "Fonctionnalité de Google Search qui affiche un résumé généré par IA au-dessus des résultats de recherche traditionnels."
+    "terme": "Grand modèle de langage (LLM)",
+    "definition": "Un type de modèle d'intelligence artificielle entraîné sur un vastes corpus de texte pour comprendre et générer du langage naturel."
    },
    {
-    "terme": "LLM",
-    "definition": "Large Language Model (Grand Modèle de Langage), type d'IA capable de comprendre et de générer du texte naturel."
-   },
-   {
-    "terme": "Wayback Machine",
-    "definition": "Archive web qui conserve des copies de pages web au fil du temps, permettant de retrouver des contenus supprimés."
+    "terme": "Aperçu IA",
+    "definition": "Fonctionnalité affichant une synthèse générée par intelligence artificielle en haut des résultats d'une recherche en ligne."
    }
   ],
   "videos": [],
@@ -307,10 +509,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Les moteurs de réponse IA analysent directement le contenu des pages web pour générer des réponses synthétiques, réduisant le besoin pour l'utilisateur de cliquer sur les liens de résultats traditionnels.",
-   "innovation": "L'intégration de réponses générées par IA directement dans les résultats de recherche, modifiant le comportement de navigation des utilisateurs et le modèle de monétisation publicitaire.",
-   "applications": "Optimisation des contenus web pour les agents IA, adaptation des stratégies de référencement naturel, intégration de la publicité dans les réponses générées par IA.",
-   "limites": "Baisse du trafic organique vers les sites d'origine, dépendance accrue à la plateforme Google, complexité de la monétisation du contenu éditorial face à la réponse directe IA."
+   "fonctionnement": "Les assistants de recherche par intelligence artificielle parcourent le web, synthétisent les informations textuelles et affichent une réponse consolidée directement sur la page de résultats.",
+   "innovation": "L'intégration de moteurs de réponse génératifs et d'aperçus textuels automatisés directement au sein d'un moteur de recherche grand public.",
+   "applications": "Recherche d'informations en ligne, synthèse automatisée de documents et consultation rapide de données web sans navigation intermédiaire.",
+   "limites": "La diminution de la consultation des sources originales pose des risques économiques pour les éditeurs de sites web et les créateurs de contenus."
   },
   "format": "complet",
   "sujetWikipedia": "Google Search",
@@ -319,7 +521,7 @@
    "lat": 37.386,
    "lon": -122.084
   },
-  "modeleIA": "qwen/qwen3.8-27b",
+  "modeleIA": "gemini-3.5-flash-lite",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -328,10 +530,10 @@
   "score": 61,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 3,
   "date": "2026-12-22T08:18:11.484Z",
   "dateOriginale": "2026-12-22T08:09:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-22T08:58:28.004Z",
   "sources": [
    {
     "nom": "Next",
@@ -348,9 +550,16 @@
     "langue": "fr",
     "extrait": "Google contredit Google sur les conséquences des aperçus IA pour le trafic web. Google contredit Google sur les conséquences des aperçus IA pour le trafic web Next.ink",
     "verification": true
+   },
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/editoid/3373719_beaucoup-moins-de-gens-cliquent-google-publie-un-article-embarrassant-sur-les-degats-de-lia-puis-le-supprime",
+    "titre": "« Beaucoup moins de gens cliquent » : Google publie un article embarrassant sur les dégâts de l’IA, puis le supprime",
+    "date": "2026-12-22T08:51:13.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2,
+  "sourcesRedigees": 3,
   "themeOK": true,
   "galerie": [
    {
@@ -8799,24 +9008,24 @@
  },
  {
   "id": "9c414262c5",
-  "titre": "Fuite de données chez E.Leclerc : les cartes de fidélité ciblées",
+  "titre": "Fuite de données chez E.Leclerc : les cartes de fidélité compromises",
   "titreOriginal": "E.Leclerc a été piraté : les données de votre carte de fidélité ont été compromises",
-  "chapo": "Une faille de sécurité a entraîné l'accès non autorisé à une base de données contenant les informations personnelles de clients de l'enseigne E.Leclerc.",
-  "resume": "L'enseigne française E.Leclerc a subi un piratage informatique touchant sa base de données liée aux cartes de fidélité. Des informations personnelles ont été exposées, bien que les mots de passe et données bancaires soient épargnés. L'entreprise a bloqué les accès et prévenu la CNIL.",
+  "chapo": "L'enseigne française E.Leclerc a subi un accès non autorisé à une base de données, exposant les informations personnelles de nombreux clients.",
+  "resume": "Un incident de cybersécurité a touché le programme de fidélité d'E.Leclerc en décembre. Si les données bancaires sont épargnées, les identités et coordonnées des clients sont exposées, faisant craindre des tentatives de phishing.",
   "corps": [
-   "L'enseigne de grande distribution E.Leclerc a fait l'objet d'un piratage informatique en cette fin décembre. Un accès non autorisé à une base de données a été identifié le 18 décembre, exposant les informations personnelles de nombreux détenteurs de cartes de fidélité. Parmi les éléments compromis figurent les noms, prénoms, dates de naissance, adresses postales, e-mails, numéros de téléphone ainsi que les numéros de cartes de fidélité.",
-   "Dès la découverte de cette intrusion, l'entreprise a immédiatement bloqué les accès concernés pour maîtriser l'incident. Elle a également entrepris les démarches nécessaires auprès de la Commission nationale de l'informatique et des libertés (CNIL), qui a confirmé avoir été notifiée. L'enseigne se veut toutefois rassurante sur certains points : ni les codes secrets, ni les données bancaires, ni les mots de passe des comptes clients n'ont été compromis lors de cette attaque.",
-   "L'ampleur exacte de cette fuite reste pour l'instant indéterminée, l'entreprise n'ayant pas communiqué le nombre précis de personnes touchées. Pour rappel, le programme de fidélité de la marque compte environ 18 millions de cartes distribuées. Ce volume de données personnelles représente une mine d'or pour les cybercriminels, qui peuvent exploiter ces informations pour concevoir des campagnes d'hameçonnage (phishing) ciblées et particulièrement crédibles, simulant de faux services clients ou de faux bons d'achat.",
-   "Ce nouvel incident s'inscrit dans une série de difficultés pour l'enseigne, qui avait déjà connu une fuite similaire fin août via un prestataire logistique gérant le service client. Face à la recrudescence de ces attaques ciblant les grandes entreprises et leurs prestataires, la vigilance reste de mise pour les consommateurs face aux tentatives d'escroquerie exploitant ces données volées."
+   "L'enseigne de grande distribution E.Leclerc a été la cible d'un piratage informatique en cette fin décembre. Un accès non autorisé a été détecté le 18 décembre sur une base de données regroupant les informations personnelles des détenteurs de la carte de fidélité. L'entreprise a rapidement réagi en prévenant les clients concernés par e-mail.",
+   "Les éléments compromis incluent les noms, prénoms, dates de naissance, adresses postales, adresses e-mail, numéros de téléphone ainsi que les numéros de cartes de fidélité. L'enseigne se veut toutefois rassurante en affirmant que les codes secrets, les données bancaires et les mots de passe des comptes clients n'ont pas été touchés par cette intrusion.",
+   "Dès la découverte de l'anomalie, les accès frauduleux ont été bloqués et la situation a été maîtrisée selon l'entreprise. E.Leclerc a également notifié la Commission nationale de l'informatique et des libertés (CNIL). L'ampleur exacte de la fuite reste pour l'instant un mystère, le nombre précis de personnes touchées n'ayant pas été communiqué, sachant que le programme compte environ 18 millions de cartes distribuées.",
+   "Cette fuite d'informations fait craindre de nouvelles vagues d'arnaques ciblées. En regroupant ces données, les pirates disposent d'éléments crédibles pour mener des attaques de phishing, en envoyant par exemple de faux bons d'achat ou en se faisant passer pour le service client de l'enseigne."
   ],
   "lexique": [
    {
     "terme": "Phishing",
-    "definition": "Technique de manipulation frauduleuse envoyée par e-mail ou SMS pour inciter un utilisateur à communiquer des informations sensibles."
+    "definition": "Technique de fraude en ligne consistant à duper un utilisateur en se faisant passer pour un tiers de confiance pour récupérer ses informations personnelles."
    },
    {
     "terme": "CNIL",
-    "definition": "Commission nationale de l'informatique et des libertés, l'autorité administrative indépendante française chargée de veiller à la protection des données personnelles."
+    "definition": "Commission nationale de l'informatique et des libertés, l'autorité administrative indépendante garante de la protection des données personnelles en France."
    }
   ],
   "videos": [
@@ -8829,7 +9038,7 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Une base de données contenant des informations personnelles de clients a été consultée sans autorisation par des acteurs malveillants à la suite d'une faille de sécurité.",
+   "fonctionnement": "Un tiers non autorisé s'est introduit dans une base de données contenant les informations des clients inscrits au programme de fidélité.",
    "innovation": "non précisé",
    "applications": "non précisé",
    "limites": "non précisé"
@@ -8850,10 +9059,10 @@
   "score": 67,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 5,
+  "nbSources": 6,
   "date": "2026-12-21T14:08:34.264Z",
   "dateOriginale": "2026-12-21T14:01:24.000Z",
-  "majLe": "2026-12-21T15:47:09.040Z",
+  "majLe": "2026-12-22T08:58:28.004Z",
   "sources": [
    {
     "nom": "01net",
@@ -8895,9 +9104,16 @@
     "titre": "Fnac Darty victime d'une cyberattaque : les données personnelles de clients dérobées",
     "date": "2026-12-21T15:31:28.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/services/banque-en-ligne/3373707_sumeria-victime-dune-cyberattaque-les-donnees-personnelles-de-300-clients-ont-ete-derobees",
+    "titre": "Sumeria victime d’une cyberattaque : les données personnelles de 300 clients ont été dérobées",
+    "date": "2026-12-22T08:50:17.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 5,
+  "sourcesRedigees": 6,
   "themeOK": true,
   "galerie": [
    {
@@ -85936,181 +86152,5 @@
   ],
   "photosOK": 2,
   "videoFr": true
- },
- {
-  "id": "67711933a9",
-  "titre": "PureDarwin : le socle de macOS s'invite sur PC",
-  "titreOriginal": "Pas les moyens de vous offrir un Mac ? Ce logiciel gratuit en glisse déjà un morceau dans votre PC",
-  "chapo": "Le projet open-source PureDarwin permet désormais de faire tourner les fondations du système d'Apple sur du matériel PC classique, ouvrant la voie à une alternative libre.",
-  "resume": "PureDarwin exploite le code source ouvert de Darwin pour créer un environnement de bureau fonctionnel sur PC. Bien que limité, le projet progresse vers une compatibilité matérielle accrue.",
-  "corps": [
-   "Alors qu'Apple verrouille strictement son écosystème macOS, le projet indépendant PureDarwin propose une approche différente. En s'appuyant sur Darwin, le noyau open-source qui constitue le socle technique des systèmes d'Apple, les développeurs ont réussi à créer une version fonctionnelle capable de démarrer sur des PC standards. Cette nouvelle itération, basée sur les fondations de macOS 26.5, permet d'afficher un bureau nommé Argon et d'utiliser un gestionnaire de fichiers, le tout compilable directement depuis un environnement Linux.",
-   "Si l'exploit technique est réel, notamment avec la prise en charge de l'accélération graphique pour certaines cartes AMD, Intel et NVIDIA, l'expérience reste très limitée. Des fonctionnalités essentielles comme le Bluetooth, la gestion de l'énergie ou le son sont absentes sur de nombreuses machines, et la compatibilité avec les applications natives macOS est quasi inexistante. L'équipe de développement vise désormais l'année 2027 pour améliorer la stabilité et intégrer des navigateurs web, tout en explorant des pistes de portage sur des appareils mobiles comme le Google Pixel 3a."
-  ],
-  "lexique": [
-   {
-    "terme": "Darwin",
-    "definition": "Système d'exploitation open-source développé par Apple, qui sert de base technique (noyau) à macOS, iOS et iPadOS."
-   },
-   {
-    "terme": "Open-source",
-    "definition": "Logiciel dont le code source est mis à disposition du public, permettant à quiconque de l'étudier, de le modifier et de le redistribuer."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://imgv2-2-f.scribdassets.com/img/document/888009195/original/f580fad29a/1?v=1",
-   "credit": "Photo : fr.scribd.com",
-   "lien": "https://fr.scribd.com/presentation/888009195/Le-Systeme-DExploitation-La-Cle-de-Votre-Experience-Numerique-1",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "PureDarwin utilise le code source de Darwin (le noyau open-source de macOS) pour créer un système d'exploitation autonome. Il intègre son propre environnement de bureau, Argon, et utilise des pilotes open-source tiers pour gérer le matériel PC (Wi-Fi, cartes graphiques).",
-   "applications": "Expérimentation technique, développement de systèmes d'exploitation alternatifs, recherche sur l'interopérabilité des architectures logicielles."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Darwin (système d'exploitation)",
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.323,
-   "lon": -122.032
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 46,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T10:55:22.222Z",
-  "dateOriginale": "2026-12-15T10:36:05.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/pas-les-moyens-de-vous-offrir-un-mac-ce-logiciel-gratuit-en-glisse-deja-un-morceau-dans-votre-pc.html",
-    "titre": "Pas les moyens de vous offrir un Mac ? Ce logiciel gratuit en glisse déjà un morceau dans votre PC",
-    "date": "2026-12-15T10:36:05.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://www.visiter-bordeaux.com/sites/default/files/media/image/03 Darwin ©N.Duffaure.jpg",
-    "credit": "Photo : visiter-bordeaux.com",
-    "lien": "https://www.visiter-bordeaux.com/fr/decouvrir-bordeaux/visite-de-leco-systeme-darwin.html",
-    "ia": false
-   },
-   {
-    "url": "https://france3-regions.franceinfo.fr/image/peIVnnUPbwd_qsO9JupeyNTwwvk/1920x1080/regions/2023/01/20/63ca59ece8292_darwin-illustr.jpg",
-    "credit": "Photo : france3-regions.franceinfo.fr",
-    "lien": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/video-a-bordeaux-darwin-eco-systeme-fait-de-l-emploi-autrement-plus-ecologique-et-plus-solidaire-2697606.html",
-    "ia": false
-   },
-   {
-    "url": "https://go.lightnode.com/images/how-to-check-os-version-on-linux-and-windows.png",
-    "credit": "Photo : go.lightnode.com",
-    "lien": "https://go.lightnode.com/fr/tech/how-to-check-os-version-on-linux-and-windows",
-    "ia": false
-   },
-   {
-    "url": "https://storage.googleapis.com/learnyzeduc/images/2993-1744734563283-426392.png",
-    "credit": "Photo : app.studyraid.com",
-    "lien": "https://app.studyraid.com/fr/read/17474/622871/verifier-la-version-du-systeme-dexploitation",
-    "ia": false
-   }
-  ]
- },
- {
-  "id": "6aa9eb05f4",
-  "titre": "Cyberattaque à Bercy : plusieurs ministères visés",
-  "titreOriginal": "Bercy piraté via une faille Microsoft : trois ministères touchés en une semaine",
-  "chapo": "Le ministère de l'Économie et des Finances ainsi que les ministères du Travail et de la Santé ont été la cible de cyberattaques exploitant des vulnérabilités informatiques.",
-  "resume": "Plusieurs administrations françaises, dont Bercy et les ministères de la Santé et du Travail, ont subi des cyberattaques début décembre. Une faille liée à un applicatif Microsoft a notamment permis à un acteur malveillant de s'introduire dans le système de la direction générale du Trésor.",
-  "corps": [
-   "Dans la nuit du 9 au 10 décembre, un acteur malveillant a exploité une faille critique liée à un applicatif Microsoft pour s'introduire dans le système d'information de la direction générale du Trésor, rattachée au ministère de l'Économie. Par précaution, des services informatiques ont été temporairement suspendus pendant que les équipes spécialisées mènent l'enquête, sans qu'aucun détail précis sur les données compromises n'ait encore été communiqué.",
-   "Parallèlement, les ministères du Travail et de la Santé ont fait face à une autre intrusion détectée le 6 décembre, touchant une plateforme d'hébergement commune à plusieurs applications. Ces incidents surviennent alors que la CNIL a récemment mis en demeure le ministère de l'Action et des Comptes publics suite au piratage estival de la DGFiP, pointant du doigt des manquements en matière de sécurité, comme l'absence de double authentification."
-  ],
-  "lexique": [
-   {
-    "terme": "Cyberattaque",
-    "definition": "Action malveillante menée via un réseau informatique dans le but de compromettre la sécurité d'un système d'information."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://c8.alamy.com/compfr/2c5t9hc/vue-de-face-du-batiment-de-reception-du-ministere-de-l-economie-et-des-finances-dans-le-quartier-bercy-a-paris-france-2c5t9hc.jpg",
-   "credit": "Photo : alamyimages.fr",
-   "lien": "https://www.alamyimages.fr/photos-images/bâtiment-du-ministère-de-l'économie.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Un pirate informatique exploite une faille de sécurité critique dans un logiciel ou un applicatif Microsoft pour s'introduire au sein d'un réseau informatique et accéder à des serveurs ou des plateformes d'hébergement.",
-   "applications": "Sécurisation des infrastructures informatiques publiques, correctifs de failles logistiques et mise en place d'authentifications renforcées pour les administrations d'État."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Ministère de l'Économie et des Finances (France)",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T10:55:22.222Z",
-  "dateOriginale": "2026-12-15T10:43:59.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/3365491_bercy-pirate-via-une-faille-microsoft-trois-ministeres-touches-en-une-semaine",
-    "titre": "Bercy piraté via une faille Microsoft : trois ministères touchés en une semaine",
-    "date": "2026-12-15T10:43:59.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://c8.alamy.com/compfr/m90rdx/ministere-francais-de-l-economie-et-des-finances-paris-france-m90rdx.jpg",
-    "credit": "Photo : alamyimages.fr",
-    "lien": "https://www.alamyimages.fr/photos-images/finance-et-economie-france.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.abf.asso.fr/fichiers_site/images/Regions/Ile-de-France/Visite 25-03 CEDEF/20240325_135114.jpg",
-    "credit": "Photo : abf.asso.fr",
-    "lien": "https://www.abf.asso.fr/11/919/3237/ABF-Region/le-centre-de-documentation-du-ministere-de-l-economie-et-des-finances",
-    "ia": false
-   },
-   {
-    "url": "https://thumbs.dreamstime.com/b/bâtiment-d-accueil-du-ministère-de-l-économie-et-des-finances-paris-france-le-juin-la-vue-générale-financent-un-ancien-189408819.jpg",
-    "credit": "Photo : fr.dreamstime.com",
-    "lien": "https://fr.dreamstime.com/bâtiment-d-accueil-du-ministère-l-économie-des-finances-paris-france-juin-vue-générale-financent-ancien-image189408819",
-    "ia": false
-   },
-   {
-    "url": "https://media.lesechos.com/api/v1/images/view/6047508dd286c211114805c6/1280x720/061608076300-web-tete.jpg",
-    "credit": "Photo : lesechos.fr",
-    "lien": "https://www.lesechos.fr/idees-debats/cercle/opinion-bienvenue-dans-leconomie-de-la-deraison-1296609",
-    "ia": false
-   }
-  ]
  }
 ]
