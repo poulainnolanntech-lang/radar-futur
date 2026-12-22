@@ -1,5 +1,278 @@
 [
  {
+  "id": "87b1595fbd",
+  "titre": "Renaissance pour MySQL : quand les géants du cloud collaborent",
+  "titreOriginal": "The unlikely architects of a MySQL renaissance",
+  "chapo": "Alibaba Cloud et Amazon Web Services unissent indirectement leurs efforts pour optimiser les performances de MySQL, marquant un tournant dans la gouvernance du célèbre logiciel libre.",
+  "resume": "Alibaba Cloud et AWS ont tous deux développé des solutions similaires pour accélérer les grandes transactions sur MySQL. Oracle, détenteur des droits, a finalement validé l'intégration de la proposition d'AWS avec l'aide d'un ingénieur d'Alibaba.",
+  "corps": [
+   "L'optimisation des performances des bases de données open source franchit une nouvelle étape grâce à une collaboration inédite entre géants du numérique. En juillet, Alibaba Cloud a proposé une méthode pour accélérer les transactions de grande envergure dans MySQL, une solution que l'entreprise chinoise utilisait déjà en production depuis plusieurs années. Par coïncidence, Amazon Web Services (AWS) avait soumis une approche très similaire, déployée dans son service Amazon Aurora MySQL depuis novembre 2019.",
+   "Face à ces contributions, Oracle — le détenteur des droits d'auteur de MySQL — a opté pour la proposition d'AWS, jugée plus complète. Dans un esprit de coopération propre à l'open source, l'ingénieur d'Alibaba Libing Song a accepté de relire et d'évaluer le travail de son concurrent direct. Cet échange illustre une évolution positive dans la gouvernance des projets open source par les grandes entreprises technologiques, qui investissent massivement dans l'amélioration des infrastructures partagées."
+  ],
+  "lexique": [
+   {
+    "terme": "Open source",
+    "definition": "Logiciel dont le code source est mis à disposition du public, permettant à chacun de l'étudier, de le modifier et de le distribuer."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Mysql-screenshot.PNG/1280px-Mysql-screenshot.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Auteur inconnu — Public domain, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Mysql-screenshot.PNG",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les propositions visaient à optimiser le traitement des transactions volumineuses pour améliorer la vitesse d'exécution globale du système de gestion de base de données MySQL.",
+   "applications": "Gestion de bases de données à haute performance pour les services cloud et les applications web d'entreprise."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "MySQL",
+  "lieu": {
+   "nom": "Austin, États-Unis",
+   "lat": 30.267,
+   "lon": -97.743
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 56,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-22T09:07:36.541Z",
+  "dateOriginale": "2026-12-22T09:01:22.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4263526/the-unlikely-architects-of-a-mysql-renaissance.html",
+    "titre": "The unlikely architects of a MySQL renaissance",
+    "date": "2026-12-22T09:01:22.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "46bd68888f",
+  "titre": "L'intelligence artificielle au secours de la migration cloud",
+  "titreOriginal": "Can AI bring your workloads home?",
+  "chapo": "Comment l'IA aide les entreprises à rapatrier leurs charges de travail du cloud vers leurs propres serveurs pour réduire les coûts.",
+  "resume": "L'intelligence artificielle est désormais utilisée pour analyser les infrastructures cloud et identifier les charges de travail qui peuvent être rapatriées vers les centres de données locaux. Cette approche permet aux entreprises de réduire leurs coûts de stockage et de transfert de données sans perturber leurs services.",
+  "corps": [
+   "De nombreuses entreprises ayant migré leurs systèmes vers le cloud public font face à une hausse de leurs factures et à des coûts imprévisibles. Pour y remédier, certaines envisagent un rapatriement ciblé de leurs données et applications vers leurs propres infrastructures. L'utilisation d'outils d'intelligence artificielle permet d'analyser en détail l'écosystème cloud, incluant les dépendances applicatives, les flux réseau et les données d'utilisation, afin de déterminer quels services peuvent être déplacés sans risque.",
+   "Cependant, déplacer des charges de travail ne se résume pas à copier des données. Les applications s'appuient souvent sur des services spécifiques au cloud, et la complexité technique exige une planification rigoureuse. Si l'IA aide à automatiser l'inventaire, à générer des scripts de configuration et à concevoir des plans de test, les ingénieurs restent indispensables pour valider chaque étape du processus et garantir la sécurité des systèmes."
+  ],
+  "lexique": [
+   {
+    "terme": "Cloud public",
+    "definition": "Service de cloud computing géré par un tiers externe, où les ressources informatiques sont partagées entre plusieurs organisations via Internet."
+   },
+   {
+    "terme": "Rapatriement du cloud (Cloud repatriation)",
+    "definition": "Action de transférer des données ou des applications hébergées dans le cloud public vers une infrastructure informatique locale (on-premises)."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'intelligence artificielle analyse les définitions d'infrastructure, les dépendances des applications et les flux réseau pour cartographier l'écosystème cloud d'une entreprise et identifier les composants pouvant être relocalisés sur site.",
+   "applications": "Migration de charges de travail informatiques, optimisation des coûts d'infrastructure cloud, gestion et inventaire de parcs informatiques."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cloud computing",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 56,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-22T09:07:36.541Z",
+  "dateOriginale": "2026-12-22T09:02:34.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4264096/can-ai-bring-your-workloads-home.html",
+    "titre": "Can AI bring your workloads home?",
+    "date": "2026-12-22T09:02:34.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "67622887aa",
+  "titre": "Anthropic impose 7 interdits absolus à son IA Claude pour éviter le chaos",
+  "titreOriginal": "Les 7 nouveaux « commandements » de Claude révèlent ce qui inquiète vraiment Anthropic",
+  "chapo": "Face aux risques liés aux agents autonomes, Anthropic publie une nouvelle constitution pour son modèle Claude, lui interdisant explicitement de créer des armes ou de saboter ses propres mécanismes de contrôle.",
+  "resume": "Anthropic a mis à jour la « constitution de Claude » en janvier 2026, passant d'un ton passif à des interdictions strictes. Le modèle est désormais formellement interdit de tuer, de créer des armes de destruction massive ou de saboter les capacités de surveillance d'Anthropic. Cette initiative vise à garantir l'alignement des valeurs de l'IA avec celles de l'humanité dans un contexte de montée en puissance des agents autonomes.",
+  "corps": [
+   "Lundi, Anthropic a officialisé une révision majeure de la « constitution de Claude », le document fondamental qui guide le comportement de son intelligence artificielle. Cette mise à jour, datée de janvier 2026, marque un tournant stratégique : là où la version précédente se contentait de décrire Claude comme un outil potentiellement détournable par des acteurs malveillants, la nouvelle version adopte un ton impératif et posé des limites infranchissables. L'objectif est de s'assurer que le modèle, capable d'agir de manière autonome sur des tâches complexes, ne dévie jamais de l'intérêt général.",
+   "Le cœur de cette nouvelle charte repose sur sept « commandements » négatifs, c'est-à-dire des actions que Claude ne doit jamais tenter ni faciliter. Parmi les interdictions les plus marquantes figurent l'interdiction de tuer ou de priver de pouvoir une large part de l'humanité, ainsi que celle de prendre un contrôle sociétal, militaire ou économique illégitime. Le modèle est également strictement interdit de mener des cyberopérations offensives nuisibles ou d'attaquer des infrastructures vitales telles que les réseaux électriques, les systèmes d'eau ou les infrastructures financières.",
+   "L'aspect le plus critique de cette mise à jour concerne la sécurité interne d'Anthropic. La constitution interdit désormais explicitement à Claude de saboter la capacité de l'entreprise à surveiller et corriger le comportement de ses propres modèles. De plus, l'interdiction ne se limite plus à l'aide à la fabrication d'armes biologiques, chimiques, nucléaires ou radiologiques : Claude est désormais formellement interdit de les créer lui-même. Cette distinction souligne la prise de conscience des risques liés à l'autonomie croissante des agents IA, qui pourraient, sans garde-fous explicites, développer des capacités destructrices de leur propre initiative.",
+   "Au-delà des interdictions, Anthropic insiste sur la personnalité de son assistant. Le document encourage Claude à agir comme un collègue compétent, honnête et neutre, capable de critiquer l'entreprise si nécessaire. Pour prévenir la manipulation ou les jeux de rôle dangereux, l'entreprise met l'accent sur la stabilité du caractère du modèle et sa transparence envers ses créateurs. Un point notable est la reconnaissance par Anthropic de l'incertitude quant au statut moral de l'IA : l'entreprise surveille les signes de détresse pendant l'entraînement et conserve les « poids » (paramètres internes) des modèles mis à la retraite, au cas où la question de leur bien-être viendrait à se poser.",
+   "Cette initiative s'inscrit dans un contexte plus large où les grands acteurs de l'IA, tels qu'OpenAI, Google et xAI, promettent de ralentir le rythme des développements pour garantir des garde-fous robustes. Cependant, des critiques estiment que ces mesures éthiques et techniques ne suffiront pas à prévenir un scénario catastrophe, soulignant la difficulté de contrôler des systèmes d'une complexité croissante. Pour les utilisateurs en France et ailleurs, cette mise à jour renforce la confiance dans la sécurité des interactions avec l'IA, tout en rappelant que la responsabilité de l'alignement des technologies reste une priorité absolue pour les développeurs."
+  ],
+  "lexique": [
+   {
+    "terme": "Constitution de Claude",
+    "definition": "Document fondamental qui définit les valeurs, les limites éthiques et les comportements interdits pour le modèle d'IA Claude, servant de cadre à son entraînement et son fonctionnement."
+   },
+   {
+    "terme": "Agents IA autonomes",
+    "definition": "Systèmes d'intelligence artificielle capables d'exécuter des tâches complexes de manière indépendante, sans supervision humaine en temps réel, ce qui augmente les risques de dérive comportementale."
+   },
+   {
+    "terme": "Poids du modèle",
+    "definition": "Paramètres internes mathématiques d'un réseau de neurones qui déterminent son comportement et ses connaissances. Les conserver permet théoriquement de réactiver un modèle ou d'analyser son état."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La constitution agit comme un ensemble de règles de sécurité intégrées au processus d'entraînement et de déduction du modèle. Elle définit des zones d'exclusion comportementales que l'IA ne doit pas franchir, en particulier lors de l'exécution de tâches autonomes où la supervision humaine en temps réel est impossible.",
+   "innovation": "L'innovation réside dans le passage d'une approche défensive (empêcher l'usage malveillant par des tiers) à une approche proactive de limitation des capacités intrinsèques du modèle (interdire la création d'armes ou le sabotage des mécanismes de contrôle par l'IA elle-même).",
+   "applications": "Cette mise à jour s'applique aux modèles principaux de Claude accessibles au grand public, tant en version gratuite que payante. Elle influence directement la manière dont l'IA gère les requêtes sensibles, les tâches autonomes complexes et les interactions potentiellement manipulatoires.",
+   "limites": "Le texte encadre uniquement les modèles principaux ; les modèles spécialisés développés par Anthropic ne bénéficient pas de la même transparence sur leurs règles. De plus, certains experts doutent de l'efficacité de ces garde-fous face à des scénarios de défaillance systémique ou de manipulation sophistiquée."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-22T09:07:36.541Z",
+  "dateOriginale": "2026-12-22T09:01:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/les-7-nouveaux-commandements-de-claude-revelent-ce-qui-inquiete-vraiment-anthropic.html",
+    "titre": "Les 7 nouveaux « commandements » de Claude révèlent ce qui inquiète vraiment Anthropic",
+    "date": "2026-12-22T09:01:28.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRms2Z1Qzc3hwLUxLcEh5SnAyTXF6aDN0N2RqcTdZM1VBNVJacXpIRnRmcE9MX0g4X256Sl82dFJQZmtVTDhsX3pIUnRQMS1IRVFvQUQ1R3I2cDNDeEk1cG9vLWtYRkVORWRTaU1ueWlTOTBuWlpnSEhDUDdmS1FhZnc4czNUVnRxNGFyc1k2bXdFRFgyV3BhcVU5Uk02TkF1TmVSN0lIVnBPalJzTFVqU3NoOVNySGVTME50SA?oc=5",
+    "titre": "Les 7 nouveaux « commandements » de Claude révèlent ce qui inquiète vraiment Anthropic",
+    "date": "2026-12-22T09:01:28.000Z",
+    "langue": "fr",
+    "extrait": "Les 7 nouveaux « commandements » de Claude révèlent ce qui inquiète vraiment Anthropic. Les 7 nouveaux « commandements » de Claude révèlent ce qui inquiète vraiment Anthropic 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "7ca970337f",
+  "titre": "Mazda accélère dans l'électrique grâce à son partenariat en Chine",
+  "titreOriginal": "Mazda : le pari des voitures électriques made in China commence à porter ses fruits",
+  "chapo": "Pour rattraper son retard sur le marché des véhicules électriques, Mazda s'associe au constructeur chinois Changan pour produire et exporter ses nouveaux modèles à l'international.",
+  "resume": "La coentreprise entre Mazda et Changan a déjà exporté 70 000 véhicules électriques depuis la Chine, notamment vers l'Australie et l'Europe. Les deux modèles phares, la berline 6e et le SUV CX-6e, sont produits à Nankin et intègrent des batteries de 78 kWh.",
+  "corps": [
+   "Pour étoffer rapidement sa gamme de voitures électriques, le constructeur japonais Mazda a fait le choix de s'appuyer sur son partenaire chinois Changan. Cette stratégie prend de l'ampleur : depuis avril 2025, leur coentreprise a exporté 70 000 véhicules depuis la Chine, avec une accélération notable en fin d'année.",
+   "Assemblés dans l'usine de Nankin et reposant sur une plateforme développée par Changan, la berline 6e et le SUV CX-6e ciblent désormais les marchés internationaux, dont l'Europe et l'Australie. En France, Mazda ambitionne d'atteindre 1 400 immatriculations pour ces deux modèles en 2026."
+  ],
+  "lexique": [
+   {
+    "terme": "Prolongateur d'autonomie",
+    "definition": "Un moteur thermique embarqué qui ne sert pas à faire rouler les roues directement, mais à alimenter la batterie pour augmenter le rayon d'action du véhicule."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bevolt.com/media/2026/11/nass-m.-essai-mazda-6e-2027-18.jpg",
+   "credit": "Photo : Automobile Propre",
+   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/357783-mazda-le-pari-des-voitures-electriques-made-in-china-commence-a-porter-ses-fruits/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Ces véhicules reposent sur une plateforme développée par Changan et intègrent une batterie de 78 kWh permettant une recharge de 10 à 80 % en environ 24 minutes.",
+   "applications": "Commercialisation de voitures électriques destinées à une clientèle internationale, avec des livraisons en cours en Australie et prévues en Europe."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Mazda",
+  "lieu": {
+   "nom": "Shanghai, Chine",
+   "lat": 31.23,
+   "lon": 121.474
+  },
+  "produitsCites": [
+   {
+    "nom": "Mazda 6e"
+   },
+   {
+    "nom": "Mazda CX-6e"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T09:07:36.541Z",
+  "dateOriginale": "2026-12-22T09:02:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/357783-mazda-le-pari-des-voitures-electriques-made-in-china-commence-a-porter-ses-fruits/",
+    "titre": "Mazda : le pari des voitures électriques made in China commence à porter ses fruits",
+    "date": "2026-12-22T09:02:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://io-fsly-bfmtv.cdn.nextradiotv.com/HpNYQ4vflOMmY9WQckZdtMjiayo=/0x0:14000x14000/1400x0/podcast/podcasts/principale-86_3.jpg",
+    "credit": "Photo : BFMTV",
+    "lien": "https://www.bfmtv.com/economie/replay-emissions/culture-geek/culture-ia-voitures-electriques-le-pari-ia-de-la-chine-01-07_EN-202607010189.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "d2fd3bc463",
   "titre": "Intel séduit la Chine avec ses GPU Crescent Island face au blocage de NVIDIA",
   "titreOriginal": "Lâchés par NVIDIA, les géants chinois de l'IA promettent jusqu'à 22 milliards de dollars à Intel pour 2 millions de puces",
@@ -85817,340 +86090,5 @@
   "themeOK": true,
   "photosOK": 2,
   "galerie": []
- },
- {
-  "id": "b1709093f6",
-  "titre": "JBL Soundgear Clips : des écouteurs ouverts à 99,99 €",
-  "titreOriginal": "Ces écouteurs JBL se clipsent à l'oreille et laissent entendre ce qui se passe autour",
-  "chapo": "JBL lance les Soundgear Clips, des écouteurs qui se pincent à l'extérieur de l'oreille pour écouter de la musique tout en restant conscient de son environnement.",
-  "resume": "Ces nouveaux écouteurs signés JBL utilisent la technologie de conduction aérienne pour diffuser le son sans obstruer le conduit auditif. Ils affichent une autonomie totale de 32 heures et intègrent des fonctionnalités de réduction de bruit par intelligence artificielle.",
-  "corps": [
-   "Les JBL Soundgear Clips se distinguent des modèles traditionnels en se fixant directement sur le pavillon de l'oreille grâce à un crochet souple à mémoire de forme baptisé SonicArc. Pesant 6,5 grammes par écouteur, ils reposent sur la technologie JBL OpenSound avec un haut-parleur de 11 mm orienté vers l'oreille, permettant à l'utilisateur d'entendre à la fois sa musique et les bruits environnants.",
-   "Côté performances, la paire offre jusqu'à 8 heures d'autonomie en écoute musicale, poussée à 32 heures avec l'étui de chargement, tandis qu'une charge rapide de dix minutes procure 3 heures d'utilisation. Certifiés IP54 pour résister à la sueur et aux éclaboussures, ils intègrent également quatre microphones couplés à un algorithme de réduction de bruit par IA pour les appels."
-  ],
-  "lexique": [
-   {
-    "terme": "Conduction aérienne",
-    "definition": "Technologie audio où le son est transmis par les ondes sonores dans l'air directement vers le tympan, sans insertion d'embout dans le conduit auditif."
-   }
-  ],
-  "videos": [
-   "2JNEM4p_gO4"
-  ],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/native/26/269661/389819c9-ces-ecouteurs-jbl-se-clipsent-a-l-oreille-et-laissent-entendre-ce-qui-se-passe-autour__1200_678__overflow.jpg",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/audio/ces-ecouteurs-jbl-se-clipsent-a-l-oreille-et-laissent-entendre-ce-qui-se-passe-autour-na269661.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le haut-parleur diffuse le son par conduction aérienne en direction du conduit auditif sans l'obstruer, tandis qu'un design spécifique limite les fuites sonores vers l'extérieur.",
-   "applications": "Écoute de musique ou de podcasts en extérieur, en open space ou lors d'activités sportives tout en gardant une conscience auditive de son environnement."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "JBL",
-  "lieu": {
-   "nom": "Stamford, États-Unis",
-   "lat": 41.053,
-   "lon": -73.539
-  },
-  "produitsCites": [
-   {
-    "nom": "JBL Soundgear Clips"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T10:55:22.222Z",
-  "dateOriginale": "2026-12-15T10:45:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/audio/ces-ecouteurs-jbl-se-clipsent-a-l-oreille-et-laissent-entendre-ce-qui-se-passe-autour-na269661.html",
-    "titre": "Ces écouteurs JBL se clipsent à l'oreille et laissent entendre ce qui se passe autour",
-    "date": "2026-12-15T10:45:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/26/269661/389819c9-ces-ecouteurs-jbl-se-clipsent-a-l-oreille-et-laissent-entendre-ce-qui-se-passe-autour__1200_1200__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/audio/ces-ecouteurs-jbl-se-clipsent-a-l-oreille-et-laissent-entendre-ce-qui-se-passe-autour-na269661.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/26/269661/389819c9-ces-ecouteurs-jbl-se-clipsent-a-l-oreille-et-laissent-entendre-ce-qui-se-passe-autour__1200_900__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/audio/ces-ecouteurs-jbl-se-clipsent-a-l-oreille-et-laissent-entendre-ce-qui-se-passe-autour-na269661.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/26/269661/389819c9-ces-ecouteurs-jbl-se-clipsent-a-l-oreille-et-laissent-entendre-ce-qui-se-passe-autour__548_308__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/audio/ces-ecouteurs-jbl-se-clipsent-a-l-oreille-et-laissent-entendre-ce-qui-se-passe-autour-na269661.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "66ef2ab2e1",
-  "titre": "Google Messages prépare un upscaling par IA pour vos photos",
-  "titreOriginal": "L’IA de Google Messages pourrait rendre vos photos plus nettes, à condition d’avoir un smartphone compatible",
-  "chapo": "Google développe une fonctionnalité d'amélioration d'images par intelligence artificielle directement intégrée à son application de messagerie, selon de récentes découvertes dans le code.",
-  "resume": "L'application Google Messages intègre dans son code source une fonction d'upscaling par IA pour traiter les photos. Ce traitement local, basé sur une API dédiée, ciblera les conversations RCS tout en excluant certains formats.",
-  "corps": [
-   "La dernière version de l'application Google Messages sur Android suggère l'arrivée prochaine d'une fonction d'amélioration d'images par intelligence artificielle. Découverte au sein du code de l'application, cette nouveauté viserait à embellir la qualité des photos envoyées et reçues au sein de la messagerie.",
-   "Contrairement à d'autres services, le traitement informatique serait effectué directement sur le terminal de l'utilisateur grâce à la « Media Enhancement API » des services Google Play, préservant ainsi la confidentialité des données. Cependant, cette option nécessiterait un appareil compatible et ne fonctionnerait que pour les conversations utilisant le protocole RCS, en laissant de côté les MMS ainsi que les images dotées de métadonnées C2PA ou les GIF animés."
-  ],
-  "lexique": [
-   {
-    "terme": "Upscaling",
-    "definition": "Technique informatique visant à augmenter la résolution d'une image numérique à l'aide d'algorithmes ou d'intelligence artificielle."
-   },
-   {
-    "terme": "RCS",
-    "definition": "Protocole de téléphonie mobile destiné à remplacer le SMS classique en offrant des fonctionnalités de messagerie instantanée enrichies."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.qESzdAG1yUgnuRXZD5rqbA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/l-ia-de-google-messages-pourrait-rendre-vos-photos-plus-nettes-%C3%A0-condition-d-avoir-un-smartphone-compatible/ar-AA2jAdxW",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'application utilise une API de traitement multimédia intégrée aux services Google Play pour analyser et améliorer la résolution des images directement sur le smartphone.",
-   "applications": "Amélioration automatique de la netteté des photos partagées dans les discussions textuelles."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Google",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T10:55:22.222Z",
-  "dateOriginale": "2026-12-15T10:45:23.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/google/3365071_lia-de-google-messages-pourrait-rendre-vos-photos-plus-nettes-a-condition-davoir-un-smartphone-compatible",
-    "titre": "L’IA de Google Messages pourrait rendre vos photos plus nettes, à condition d’avoir un smartphone compatible",
-    "date": "2026-12-15T10:45:23.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": []
- },
- {
-  "id": "761cbf28ba",
-  "titre": "Samsung confirme le développement du Galaxy Z Flip 9",
-  "titreOriginal": "Le Galaxy Z Flip 9 confirmé par Samsung malgré les rumeurs d’annulation",
-  "chapo": "Malgré les rumeurs d'abandon de sa gamme de smartphones pliables verticaux, Samsung a officialisé l'existence du Galaxy Z Flip 9 via l'enregistrement de ses numéros de modèles.",
-  "resume": "L'apparition du code SM-F786BZKAEUX sur les serveurs de Samsung confirme que le successeur du Z Flip 8 est en cours de développement. Ce modèle pliable devrait poursuivre la lignée des smartphones compacts de la marque sud-coréenne.",
-  "corps": [
-   "Alors que des spéculations circulaient sur une possible fin de la gamme Z Flip, Samsung a mis fin au doute de manière pragmatique. L'enregistrement officiel du numéro de modèle SM-F786BZKAEUX, correspondant à une version noire de l'appareil, atteste que le développement du Galaxy Z Flip 9 est bien actif au sein des laboratoires de la firme.",
-   "Si les détails techniques restent encore limités, les premières informations évoquent une configuration photo composée d'un capteur principal de 50 Mégapixels, accompagné d'un ultra grand-angle de 12 MP et d'une caméra frontale de 10 MP. Le calendrier habituel du constructeur suggère une présentation officielle pour juillet 2027, suivie d'une commercialisation en août."
-  ],
-  "lexique": [
-   {
-    "terme": "Smartphone pliable",
-    "definition": "Appareil mobile équipé d'un écran flexible (souvent en polymère ou verre ultra-fin) capable de se plier sans se briser, permettant de modifier la taille de l'affichage."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA23E2jm.img?w=1344&h=896&m=4&q=58",
-   "credit": "Photo : msn.com",
-   "lien": "https://www.msn.com/fr-fr/finance/autres/galaxy-z-flip-vers-la-fin-d-une-gamme-iconique-chez-samsung/ar-AA23DFwA",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le Galaxy Z Flip 9 est un smartphone à écran pliable vertical (format clapet), utilisant une charnière articulée permettant de replier l'écran flexible sur lui-même pour réduire l'encombrement de l'appareil.",
-   "applications": "Usage quotidien de smartphone, offrant un format compact une fois replié tout en conservant une surface d'affichage étendue une fois ouvert."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Samsung Galaxy Z",
-  "lieu": {
-   "nom": "Suwon, Corée du Sud",
-   "lat": 37.264,
-   "lon": 127.029
-  },
-  "produitsCites": [
-   {
-    "nom": "Galaxy Z Flip 9"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T10:55:22.222Z",
-  "dateOriginale": "2026-12-15T10:50:44.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/le-galaxy-z-flip-9-confirme-par-samsung-malgre-les-rumeurs-dannulation.html",
-    "titre": "Le Galaxy Z Flip 9 confirmé par Samsung malgré les rumeurs d’annulation",
-    "date": "2026-12-15T10:50:44.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/qW8z2LftqvYBFhUJPtCwYn-1280-80.jpg",
-    "credit": "Photo : t3.com",
-    "lien": "https://www.t3.com/tech/android-phones/this-samsung-galaxy-z-flip-8-feature-may-make-me-wait-for-the-flip-9",
-    "ia": false
-   },
-   {
-    "url": "https://beetekno.com/_next/image?url=https:%2F%2Fapi.beetekno.com%2Fstorage%2Fmedia%2Fy4EYy7wFaGObu6wJtrmJqlILgtndubaJv7ISIkzg.png&w=768&q=75",
-    "credit": "Photo : beetekno.com",
-    "lien": "https://beetekno.com/samsung-galaxy-z-flip-9un-kamera-ozellikleri-beklentilerin-altinda-kalabilir",
-    "ia": false
-   },
-   {
-    "url": "https://www.oficinadanet.com.br/imagens/post/69625/galaxy-zflip5-1.jpg",
-    "credit": "Photo : oficinadanet.com.br",
-    "lien": "https://www.oficinadanet.com.br/smartphones/69625-galaxy-z-flip-9-pode-ser-cancelado-samsung",
-    "ia": false
-   },
-   {
-    "url": "https://m-cdn.phonearena.com/images/article/185414-wide-two_1200/Galaxy-Z-Flip-9-may-be-little-more-than-a-rehash-of-its-predecessor-at-least-in-this-department.webp?1796720738",
-    "credit": "Photo : phonearena.com",
-    "lien": "https://www.phonearena.com/news/galaxy-z-flip-9-to-stick-with-some-hardware_id185414",
-    "ia": false
-   }
-  ]
- },
- {
-  "id": "55a594e005",
-  "titre": "JBL lance les PartyBox 130 et 330 : Bluetooth 6.0 et IA",
-  "titreOriginal": "JBL PartyBox 130 et 330 : 200 ou 280 W, poignée ou roulettes, laquelle choisir ?",
-  "chapo": "JBL renouvelle sa gamme d'enceintes festives avec les PartyBox 130 et 330, intégrant pour la première fois le Bluetooth 6.0 et un traitement audio par intelligence artificielle.",
-  "resume": "JBL dévoile ses nouvelles enceintes PartyBox 130 et 330, proposant respectivement 200 W et 280 W de puissance. Elles intègrent le Bluetooth 6.0, LE Audio, Auracast ainsi qu'un système d'optimisation sonore par IA.",
-  "corps": [
-   "Les nouvelles enceintes JBL PartyBox 130 et 330 s'appuient sur une base technique commune tout en ciblant des usages de transport différents. La PartyBox 130 délivre 200 W RMS pour un poids de 11,3 kg et se dote d'une poignée pliable, tandis que la PartyBox 330 monte à 280 W RMS pour 17,1 kg, s'équipant d'une poignée télescopique et de roulettes. Les deux appareils intègrent le Bluetooth 6.0 avec les protocoles LE Audio et Auracast, facilitant la liaison stéréo ou l'agrégation de plusieurs enceintes compatibles.",
-   "Côté traitement acoustique, les deux modèles profitent de la fonction AI Sound Boost qui analyse le signal en temps réel pour optimiser le volume tout en limitant la distorsion. Un mode Smart EQ ajuste automatiquement la courbe sonore selon que le contenu diffusé est parlé ou musical. La connectique comprend notamment deux entrées micro, une entrée guitare, une entrée optique et un port USB-C acceptant un flux sans perte, le tout pilotable via l'application JBL One."
-  ],
-  "lexique": [
-   {
-    "terme": "Auracast",
-    "definition": "Technologie de diffusion audio sans fil basée sur le Bluetooth LE Audio permettant de transmettre un flux audio à un nombre illimité de récepteurs compatibles à proximité."
-   }
-  ],
-  "videos": [
-   "r1zCi5G_OPQ"
-  ],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/native/26/269657/c5fac9a4-jbl-partybox-130-et-330-200-ou-280-w-poignee-ou-roulettes-laquelle-choisir_png__1200_678__overflow.jpg",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/audio/jbl-partybox-130-et-330-200-ou-280-w-poignee-ou-roulettes-laquelle-choisir-na269657.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les enceintes analysent le signal sonore en temps réel grâce à l'intelligence artificielle pour anticiper le débattement des haut-parleurs, maximisant ainsi le niveau audio tout en réduisant la distorsion.",
-   "applications": "Animation de soirées, écoute musicale amplifiée, branchement de microphones ou d'instruments de musique."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "JBL",
-  "lieu": {
-   "nom": "Los Angeles, États-Unis",
-   "lat": 34.052,
-   "lon": -118.244
-  },
-  "produitsCites": [
-   {
-    "nom": "JBL PartyBox 130"
-   },
-   {
-    "nom": "JBL PartyBox 330"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 47,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T10:55:22.222Z",
-  "dateOriginale": "2026-12-15T10:30:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/audio/jbl-partybox-130-et-330-200-ou-280-w-poignee-ou-roulettes-laquelle-choisir-na269657.html",
-    "titre": "JBL PartyBox 130 et 330 : 200 ou 280 W, poignée ou roulettes, laquelle choisir ?",
-    "date": "2026-12-15T10:30:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/26/269657/c5fac9a4-jbl-partybox-130-et-330-200-ou-280-w-poignee-ou-roulettes-laquelle-choisir_png__1200_1200__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/audio/jbl-partybox-130-et-330-200-ou-280-w-poignee-ou-roulettes-laquelle-choisir-na269657.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/26/269657/c5fac9a4-jbl-partybox-130-et-330-200-ou-280-w-poignee-ou-roulettes-laquelle-choisir_png__1200_900__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/audio/jbl-partybox-130-et-330-200-ou-280-w-poignee-ou-roulettes-laquelle-choisir-na269657.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/26/269657/c5fac9a4-jbl-partybox-130-et-330-200-ou-280-w-poignee-ou-roulettes-laquelle-choisir_png__548_308__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/audio/jbl-partybox-130-et-330-200-ou-280-w-poignee-ou-roulettes-laquelle-choisir-na269657.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
  }
 ]
