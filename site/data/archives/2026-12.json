@@ -87336,5 +87336,446 @@
   ],
   "photosOK": 2,
   "videoFr": true
+ },
+ {
+  "id": "fd15e0404e",
+  "titre": "Mailbird : une mise à jour infectée par un malware",
+  "titreOriginal": "Windows : le client mail Mailbird est infecté par un malware, voici quoi faire",
+  "chapo": "Le client de messagerie Mailbird a diffusé une mise à jour vérolée sur Windows, exposant les données personnelles des utilisateurs.",
+  "resume": "Une mise à jour officielle du logiciel Mailbird pour Windows a involontairement intégré un logiciel malveillant. Les utilisateurs concernés doivent installer un nouveau correctif pour nettoyer leur système et sécuriser leurs comptes.",
+  "corps": [
+   "Le logiciel de gestion des e-mails Mailbird a fait l'objet d'une compromission de sa chaîne de mise à jour. Alors que l'éditeur venait de lancer une version unifiée nommée Mailbird Next, la mise à jour 4.38.2 déployée le 19 novembre s'est révélée infectée par un malware, à l'insu des développeurs. Seuls les utilisateurs sous Windows sont touchés par cet incident de cybersécurité.",
+   "Le programme malveillant cherchait à obtenir un accès étendu aux données personnelles présentes sur la machine compromise. Pour remédier à la situation, l'entreprise a publié le correctif 4.39.1, qui intègre un outil de détection et de suppression automatique du malware. Il est vivement conseillé de modifier ses mots de passe depuis un autre appareil et de mettre à jour son antivirus."
+  ],
+  "lexique": [
+   {
+    "terme": "Malware",
+    "definition": "Logiciel malveillant conçu pour s'introduire dans un système informatique à l'insu de l'utilisateur afin d'y commettre des actions nuisibles."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Wikipedia_inbox_screen_shot.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "PNHTHINH — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Wikipedia_inbox_screen_shot.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La mise à jour légitime du logiciel a servi de vecteur pour propager un malware capable de dérober des informations personnelles et de chercher un accès étendu aux données stockées sur l'ordinateur.",
+   "applications": "Gestion des e-mails sur ordinateurs."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Mailbird",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T11:39:40.053Z",
+  "dateOriginale": "2026-12-15T11:27:10.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/windows-le-client-mail-mailbird-est-infecte-par-un-malware-voici-quoi-faire.html",
+    "titre": "Windows : le client mail Mailbird est infecté par un malware, voici quoi faire",
+    "date": "2026-12-15T11:27:10.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://clean.email/user/pages/blog/email-clients/mailbird-review/mailbird.jpg",
+    "credit": "Photo : clean.email",
+    "lien": "https://clean.email/blog/email-clients/mailbird-review",
+    "ia": false
+   },
+   {
+    "url": "https://www.getmailbird.com/assets/components/phpthumbof/cache/Unified-inbox-layout.e58c5a8c012a3c149217bf021b0b7ca2.webp",
+    "credit": "Photo : getmailbird.com",
+    "lien": "https://www.getmailbird.com/pl/konfiguracja-jednolitej-skrzynki-outlook/",
+    "ia": false
+   },
+   {
+    "url": "https://news-cdn.softpedia.com/images/fitted/620x/Mailbird-Review-456770-2.jpg",
+    "credit": "Photo : softpedia.com",
+    "lien": "https://www.softpedia.com/reviews/windows/Mailbird-Review-456770.shtml",
+    "ia": false
+   },
+   {
+    "url": "https://www.getmailbird.com/assets/components/phpthumbof/cache/mailbird-for-mac.c865fe14163261ab7cfc87ce6ee90a7a.webp",
+    "credit": "Photo : getmailbird.com",
+    "lien": "https://www.getmailbird.com/mailbird-for-mac-users/",
+    "ia": false
+   },
+   {
+    "url": "https://www.getmailbird.com/assets/components/phpthumbof/cache/New-Mailbird-updates.4f79536753719cdfbe38cd29a6116285.webp",
+    "credit": "Photo : getmailbird.com",
+    "lien": "https://www.getmailbird.com/talktalk-webmail-login/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Palo Alto, États-Unis",
+   "lat": 37.442,
+   "lon": -122.143
+  }
+ },
+ {
+  "id": "4d463b10d5",
+  "titre": "Des bugs de compteurs invisibles ralentissent des SSD après des années",
+  "titreOriginal": "Compteurs saturés : pourquoi les bugs des SSD ne se dévoilent qu’après des années",
+  "chapo": "Un problème de micrologiciel lié à un compteur interne provoque de graves chutes de performances sur certains SSD professionnels après plusieurs années d'utilisation.",
+  "resume": "Des administrateurs système ont découvert que certains SSD de marque Micron voient leurs performances s'effondrer après 65 535 heures d'utilisation continue. Ce problème, lié à la saturation d'un compteur interne sur 16 bits, touche d'autres fabricants et nécessite une mise à jour du micrologiciel.",
+  "corps": [
+   "Sur des serveurs ou des installations professionnelles, certains disques SSD peuvent accuser des baisses de débits drastiques après une longue période de fonctionnement. Un administrateur système a ainsi mis en évidence qu'un modèle Micron 5200 ralentit fortement une fois passées 65 535 heures sous tension, soit environ sept ans et demi d'utilisation continue. Ce seuil correspond à la limite maximale d'un compteur interne géré sur 16 bits par le micrologiciel, le logiciel embarqué du composant.",
+   "Lorsque ce chiffre est atteint, le contrôleur du disque est saturé par des messages de débogage générés en boucle, faisant chuter les débits de 50 % à plus de 90 %. Ce phénomène n'est pas isolé et s'est déjà produit par le passé sur d'autres gammes de SSD de marques différentes, allant de simples plantages à la perte définitive de données. Le principal écueil réside dans la difficulté d'obtenir les correctifs pour ces anciens modèles, les fabricants ayant parfois retiré les liens de téléchargement de leurs sites."
+  ],
+  "lexique": [
+   {
+    "terme": "Micrologiciel",
+    "definition": "Logiciel intégré directement dans un composant matériel pour en piloter le fonctionnement de base."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.sCOlqL-NFq37b8mcPax0TA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/technologie/cloud-computing/compteurs-satur%C3%A9s-pourquoi-les-bugs-des-ssd-ne-se-d%C3%A9voilent-qu-apr%C3%A8s-des-ann%C3%A9es/ar-AA2jAtbp",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Un compteur interne sur 16 bits dans le micrologiciel du SSD enregistre le nombre d'heures sous tension. Une fois la valeur maximale atteinte, le système génère des messages en continu qui saturent le contrôleur du disque.",
+   "applications": "Stockage informatique professionnel et datacenter."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Solid-state drive",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T11:39:40.053Z",
+  "dateOriginale": "2026-12-15T11:32:20.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/produits-android/hardware/stockage/3365531_compteurs-satures-pourquoi-les-bugs-des-ssd-ne-se-devoilent-quapres-des-annees",
+    "titre": "Compteurs saturés : pourquoi les bugs des SSD ne se dévoilent qu’après des années",
+    "date": "2026-12-15T11:32:20.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Boise, États-Unis",
+   "lat": 43.615,
+   "lon": -116.202
+  }
+ },
+ {
+  "id": "e1332e102d",
+  "titre": "Renault Clio : 17 millions d'exemplaires et une ère hybride",
+  "titreOriginal": "La Renault Clio franchit le cap des 17 millions d'exemplaires à travers le monde",
+  "chapo": "La citadine polyvalente de Renault franchit le cap historique des 17 millions d'unités vendues à travers le monde après 35 ans de carrière.",
+  "resume": "La Renault Clio vient d'atteindre 17 millions d'exemplaires vendus dans 120 pays depuis son lancement en 1990. Portée par six générations successives, elle s'offre une mise à jour technologique majeure avec la version Clio VI, qui intègre notamment une motorisation full hybrid E-Tech de 160 ch.",
+  "corps": [
+   "C'est un jalon symbolique majeur pour l'industrie automobile française. Le 15 décembre 2026, Renault a officialisé le franchissement des 17 millions d'exemplaires vendus pour sa célèbre citadine à travers le monde. Commercialisée dans 120 pays, la voiture s'est écoulée à plus de 6 millions d'exemplaires rien qu'en France, où elle a longtemps dominé les classements d'immatriculation.",
+   "Née en 1990 pour succéder à la Supercinq sous le nom de code projet X57, la Clio s'est rapidement imposée grâce à un niveau de confort et d'équipement inédit pour son segment. Au fil des décennies et de ses six générations, la petite française a su évoluer, s'adaptant aux exigences de polyvalence et intégrant progressivement des motorisations plus respectueuses de l'environnement.",
+   "La toute dernière génération, la Clio VI, matérialise un net virage technologique et une montée en gamme affirmée. Elle abandonne les compteurs traditionnels au profit d'un double écran OpenR en V et embarque le système multimédia OpenR Link avec Google intégré, en plus de proposer jusqu'à 29 systèmes avancés d'aide à la conduite.",
+   "Côté motorisations, la citadine mise massivement sur l'hybridation. Le bloc full hybrid E-Tech de 160 ch revendique une consommation de 3,9 l/100 km et des émissions de 90 g/km de CO₂, permettant de rouler jusqu'à 80 % du temps en mode électrique en milieu urbain. Une version ECO-G bi-carburation essence et GPL de 120 ch complète l'offre pour préserver le pouvoir d'achat des automobilistes."
+  ],
+  "lexique": [
+   {
+    "terme": "Full hybrid E-Tech",
+    "definition": "Technologie hybride non rechargeable permettant de rouler en partie en mode 100 % électrique grâce à la récupération d'énergie lors des phases de décélération et de freinage."
+   },
+   {
+    "terme": "ECO-G",
+    "definition": "Motorisation bicarburation capable de fonctionner à l'essence et au GPL (Gaz de Pétrole Liquéfié), offrant des émissions polluantes réduites."
+   }
+  ],
+  "videos": [
+   "OJUnfDL-2ck"
+  ],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Renault_Clio_VI_IMG_4563.jpg/1280px-Renault_Clio_VI_IMG_4563.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Alexander Migl — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Renault_Clio_VI_IMG_4563.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La motorisation full hybrid E-Tech combine un moteur thermique, un moteur électrique et une boîte de vitesses spécifique gérée par un système intelligent pour optimiser les basculements entre énergie électrique et essence.",
+   "innovation": "L'intégration de technologies issues des segments supérieurs sur une citadine, combinée à une motorisation hybride haut rendement affichant une forte autonomie électrique en ville.",
+   "applications": "Déplacement quotidien des automobilistes en milieu urbain, périurbain et rural.",
+   "limites": "Dépendance aux infrastructures de recharge et aux réseaux de distribution de carburant et de GPL."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Renault Clio",
+  "lieu": {
+   "nom": "Boulogne-Billancourt, France",
+   "lat": 48.84,
+   "lon": 2.241
+  },
+  "produitsCites": [
+   {
+    "nom": "Renault Clio VI"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": true,
+  "score": 69,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-15T11:19:13.798Z",
+  "dateOriginale": "2026-12-15T11:15:02.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/magazines/les-nouveautes-de-la-semaine/renault/la-renault-clio-franchit-le-cap-des-17-millions-dexemplaires-a-travers-le-monde-1481366.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "La Renault Clio franchit le cap des 17 millions d'exemplaires à travers le monde",
+    "date": "2026-12-15T11:15:02.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Renault Group",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQS0hxelJfcDZvd1BlaFY2NFhvVXB6bXBzZjE5QzFpOUpmV2lzZ19DRUVublAyYUtLUkNhUVRscll1OVNJdkhUV2gxVFFpLWptNllTS3NjcUZERUNDaDVEWjRwWHR5NlFuWW9jYmlPNS1ERHhKNVduTEgwZzh1eG93Y0c2RkdINmRwOEgzRFVzOG5tYmtxbjVkMUtSQmF5bDRfNWdCeHZacExNQQ?oc=5",
+    "titre": "Clio franchit le cap des 17 millions d'exemplaires vendus dans le monde",
+    "date": "2026-12-15T08:16:22.000Z",
+    "langue": "fr",
+    "extrait": "Clio franchit le cap des 17 millions d'exemplaires vendus dans le monde. Clio franchit le cap des 17 millions d'exemplaires vendus dans le monde Renault Group",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Renault_Clio_timeline.jpg/1280px-Renault_Clio_timeline.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Kev22 — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Renault_Clio_timeline.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://www.auto-data.net/images/f87/Renault-Clio-V-Phase-II-2023.jpg",
+    "credit": "Photo : auto-data.net",
+    "lien": "https://www.auto-data.net/en/renault-clio-v-phase-ii-2023-1.0-tce-91-101hp-lpg-49073",
+    "ia": false
+   },
+   {
+    "url": "https://f.magazynauto.pl/magazynauto_prod_2025_09/1757329500130961-renault-clio-vi-2025-przod-1.jpg",
+    "credit": "Photo : magazynauto.pl",
+    "lien": "https://magazynauto.pl/wiadomosci/nowe-renault-clio-w-wersji-na-lpg-zasieg-jak-w-chinskich-hybrydach-plug-in,aid,5634",
+    "ia": false
+   },
+   {
+    "url": "https://i.postimg.cc/fy8Kz2NR/renault-clio-illustration-2025-blanc-avg-wm-mk-bd-1.jpg",
+    "credit": "Photo : worldscoop.forumpro.fr",
+    "lien": "http://worldscoop.forumpro.fr/t13559p550-2025-renault-clio-vi",
+    "ia": false
+   },
+   {
+    "url": "https://images.atlas-automobiles.com/renault-clio-v-tce-90-gsr2-techno-phase-2--berline-10km-essence-voiture-neuve-seine-et-marne-0845-0003275-05b62b-stylized.webp",
+    "credit": "Photo : atlas-automobiles.com",
+    "lien": "https://atlas-automobiles.com/vehicule/renault-clio-2025-collegien-77-0845-0003275",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "84563ed095",
+  "titre": "Faraday Future jette l'éponge dans la voiture électrique",
+  "titreOriginal": "4,5 milliards d'euros dépensés, moins de 20 voitures livrées : la fin de ce constructeur qui voulait concurrencer Tesla",
+  "chapo": "Après plus de dix ans d'existence et des milliards investis, la start-up américaine Faraday Future jette l'éponge sur le marché automobile pour se consacrer à la robotique et à l'intelligence artificielle.",
+  "resume": "La start-up Faraday Future met fin à son activité de construction automobile après avoir livré moins de vingt voitures en plus de dix ans. L'entreprise souhaite désormais recentrer ses activités sur la robotique et l'intelligence artificielle.",
+  "corps": [
+   "Fondée avec l'ambition de concurrencer Tesla, la marque américaine Faraday Future aura dépensé environ 4,5 milliards d'euros pour un résultat commercial très limité. Présentée en 2017 lors du CES de Las Vegas, la berline électrique de luxe FF 91 n'a été livrée qu'à une vingtaine de clients particuliers depuis ses débuts. Même l'arrivée récente du monospace FX Super One n'aura pas permis d'inverser la tendance financière critique de l'entreprise.",
+   "Face à une trésorerie très basse et l'arrêt de l'assemblage dans son usine de Hanford en Californie, l'entreprise a annoncé vouloir vendre son activité automobile et ses actifs. Faraday Future prévoit de réorienter ses ressources vers l'intelligence artificielle appliquée à la robotique, un secteur où sa filiale affiche des volumes de vente supérieurs à son bilan automobile."
+  ],
+  "lexique": [],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2011-03-04_Autosalon_Genf_1370.JPG/1280px-2011-03-04_Autosalon_Genf_1370.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Norbert Aepli, Switzerland ( User:Noebu ) — CC BY 3.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:2011-03-04_Autosalon_Genf_1370.JPG",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La transition s'effectue par la vente des actifs automobiles et de la propriété intellectuelle de l'entreprise, pour recentrer les efforts sur le développement de logiciels d'intelligence artificielle destinés à la robotique.",
+   "applications": "Conception de systèmes d'intelligence artificielle appliqués à la chaîne de valeur de la robotique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Faraday Future",
+  "lieu": {
+   "nom": "Los Angeles, États-Unis",
+   "lat": 34.052,
+   "lon": -118.244
+  },
+  "produitsCites": [
+   {
+    "nom": "FF 91"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-15T11:19:13.798Z",
+  "dateOriginale": "2026-12-15T11:17:27.000Z",
+  "majLe": "2026-12-15T12:03:13.990Z",
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/45-milliards-deuros-depenses-moins-de-20-voitures-livrees-la-fin-de-ce-constructeur-qui-voulait-concurrencer-tesla-1481405.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "4,5 milliards d'euros dépensés, moins de 20 voitures livrées : la fin de ce constructeur qui voulait concurrencer Tesla",
+    "date": "2026-12-15T11:17:27.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/356962-des-milliards-investis-moins-de-20-voitures-livrees-laventure-de-ce-constructeur-electrique-tourne-au-fiasco/",
+    "titre": "Des milliards investis, moins de 20 voitures livrées : l'aventure de ce constructeur électrique tourne au fiasco",
+    "date": "2026-12-15T12:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://a.zdmimg.com/202612/15/6b202208807b09291.png_e1080.jpg",
+    "credit": "Photo : post.smzdm.com",
+    "lien": "https://post.smzdm.com/p/a3mrrw77/",
+    "ia": false
+   },
+   {
+    "url": "https://www2.autoimg.cn/chejiahaodfs/g34/M02/0C/46/autohomecar__ChxpV2sfdeuAAa2GAAYnhc_wdZY831.png",
+    "credit": "Photo : chejiahao.autohome.com.cn",
+    "lien": "https://chejiahao.autohome.com.cn/info/27104659",
+    "ia": false
+   },
+   {
+    "url": "https://www2.autoimg.cn/chejiahaodfs/g34/M0B/07/EA/autohomecar__ChtpWGsfdeqAF4D0AALAsq08iX8271.png",
+    "credit": "Photo : chejiahao.autohome.com.cn",
+    "lien": "https://chejiahao.autohome.com.cn/info/27104659",
+    "ia": false
+   },
+   {
+    "url": "https://www.motorlegend.com/modules/breve/photos/high/la-faraday-future-ff91-devoilee--15251-1-P.jpg",
+    "credit": "Photo : motorlegend.com",
+    "lien": "https://www.motorlegend.com/actualite-automobile/ces-faraday-future-ff-91/15251.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "a2551f1e81",
+  "titre": "Dell Pro : des PC sécurisés pour les PME sans équipe IT",
+  "titreOriginal": "Dell Pro : des PC qui protègent votre PME même sans équipe IT",
+  "chapo": "Dell lance sa gamme Dell Pro pour répondre aux défis de cybersécurité des TPE et PME dépourvues de service informatique dédié.",
+  "resume": "Face à la recrudescence des cybermenaces visant les petites entreprises qui n'ont pas d'équipe IT, Dell propose une gamme de PC professionnels baptisée Dell Pro. Intégrant des protections matérielles comme une puce TPM 2.0 et des services de gestion à distance, ces ordinateurs visent à automatiser une partie de la sécurité et de la maintenance.",
+  "corps": [
+   "Près de 4 TPE-PME sur 10 ont subi un incident de cybersécurité au cours des douze derniers mois, selon le baromètre France Num 2026. Pourtant, d'après les chiffres de Cybermalveillance.gouv.fr, deux entreprises de moins de 250 salariés sur trois ne disposent d'aucun personnel informatique dédié. Dans la majorité des cas, c'est le chef d'entreprise qui doit lui-même assumer cette charge en plus de ses missions habituelles.",
+   "Pour pallier ce manque de ressources, la gamme Dell Pro se décline en trois niveaux, du Dell Pro Essential au Dell Pro 5 en passant par le Dell Pro 3, afin d'accompagner les structures de l'équipement d'un premier poste jusqu'à la gestion d'un parc complet. Ces ordinateurs intègrent des solutions matérielles pour contrer les incidents les plus fréquents, comme le piratage de comptes ou la perte de matériel.",
+   "Parmi les dispositifs intégrés, un lecteur d'empreintes digitales optionnel permet de se passer de mots de passe traditionnels, souvent cibles faciles des piratages. De plus, une puce TPM 2.0 isole les clés de chiffrement du système d'exploitation, rendant le disque illisible en cas de vol ou de perte de l'ordinateur portable.",
+   "La proposition de Dell ne se limite pas au matériel et inclut des services d'assistance et de déploiement. Le service ProDeploy prépare les machines avant leur livraison, tandis que la console en ligne Dell Management Portal permet de vérifier l'état du parc et de pousser des correctifs de sécurité à distance. Enfin, l'offre ProSupport garantit un accès technique à toute heure pour dépanner les salariés."
+  ],
+  "lexique": [
+   {
+    "terme": "TPM 2.0",
+    "definition": "Trusted Platform Module : une puce sécurisée présente sur la carte mère qui stocke des informations sensibles telles que les clés de chiffrement de manière isolée du reste du système."
+   },
+   {
+    "terme": "Chiffrement",
+    "definition": "Procédé cryptographique qui rend les données illisibles pour toute personne ne possédant pas la clé de déchiffrement adéquate."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.OYTC58Yabq-uwK3_zVVjww&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet",
+   "lien": "https://www.zdnet.fr/publicite/dell-pro-des-pc-qui-protegent-votre-pme-meme-sans-equipe-it-510169.htm",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les PC Dell Pro combinent des composants de sécurité matériels, comme la puce TPM 2.0 pour le chiffrement des données et des lecteurs biométriques, avec des services logiciels de gestion à distance et de support technique accessibles via des portails en ligne.",
+   "innovation": "L'automatisation de la sécurité et de la gestion informatique intégrée au niveau matériel et logiciel pour les structures dépourvues de service informatique interne.",
+   "applications": "Sécurisation des postes de travail, protection des données d'entreprise contre le vol ou le piratage, et administration à distance de parcs informatiques pour les TPE et PME.",
+   "limites": "Ces solutions ne dispensent pas l'entreprise d'effectuer des sauvegardes régulières ni de mettre en place une double authentification. De plus, les services associés et certaines fonctions avancées représentent un coût et peuvent nécessiter des options payantes."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Dell",
+  "lieu": {
+   "nom": "Round Rock, États-Unis",
+   "lat": 30.508,
+   "lon": -97.679
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-15T11:19:13.798Z",
+  "dateOriginale": "2026-12-15T11:02:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/publicite/dell-pro-des-pc-qui-protegent-votre-pme-meme-sans-equipe-it-510169.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Dell Pro : des PC qui protègent votre PME même sans équipe IT",
+    "date": "2026-12-15T11:02:28.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObU1ZSnhqUFNVY1NLc1l5T0R6VV92Szhvc3phZUtaSGMxTWp6SHliSjBOSnZibFNzMnk0dk5WMjQxMmFrV2lNamVDa0hYTmxEMXkyaUMzaC1wWm85MkZUSDVjc3BmR2R5N1U1T19vamxVSHJDeUlxbXplakFUUWxGU1Q0Z1hJT2J3Zm5RVGJ4WVR6SUhDNkVNZ0J0S1E4ZXZLbGsw?oc=5",
+    "titre": "Dell Pro : des PC qui protègent votre PME même sans équipe IT",
+    "date": "2026-12-15T11:02:28.000Z",
+    "langue": "fr",
+    "extrait": "Dell Pro : des PC qui protègent votre PME même sans équipe IT. Dell Pro : des PC qui protègent votre PME même sans équipe IT ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
  }
 ]
