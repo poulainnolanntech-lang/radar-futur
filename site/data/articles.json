@@ -1,5 +1,101 @@
 [
  {
+  "id": "fd5e7d6c3c",
+  "titre": "Apple déploie iOS 27.3.1 : correctifs majeurs contre des failles réapparues",
+  "titreOriginal": "☕️ Apple corrige une faille de sécurité déjà corrigée en août",
+  "chapo": "Apple a publié la mise à jour 27.3.1 pour l’ensemble de ses systèmes d’exploitation, réparant notamment une faille iCloud+ ré‑apparue et une vulnérabilité zero‑day dans MobileBackup.",
+  "resume": "La version 27.3.1 corrige plusieurs CVE critiques, dont une fuite d’adresse IP via le relais privé d’iCloud+ et une exécution de code arbitraire via SQLite. Une faille zero‑day découverte par un chercheur reste toutefois non corrigée.",
+  "corps": [
+   "Apple a mis à disposition les correctifs 27.3.1 pour iOS, iPadOS, macOS (Golden Gate), tvOS, watchOS, visionOS ainsi que les logiciels HomePod et HomeView. Cette mise à jour intervient après la découverte que la vulnérabilité CVE‑2026‑145443, corrigée en août avec iOS 26.6.1, était revenue dans les versions 27.3, exposant l’adresse IP des utilisateurs via le relais privé d’iCloud+. Le correctif rétablit la protection du relais et empêche la fuite d’informations réseau.",
+   "Par ailleurs, iOS 27.3.1 et iPadOS 27.3.1 corrigent une faille zero‑day (CVE‑2026‑145459) exploitée dans MobileBackup, permettant l’exécution de code arbitraire grâce à une base de données SQLite malveillante. Apple a limité les répertoires accessibles lors du traitement des sauvegardes. Un autre correctif (CVE‑2026‑114015) renforce la validation des certificats pour bloquer les interceptions de trafic. La mise à jour ne résout pas la faille « hotd0 g », signalée par le chercheur Simon Münch, qui reste exploitable sur iOS 15 à iOS 27.3."
+  ],
+  "lexique": [
+   {
+    "terme": "Zero‑day",
+    "definition": "Vulnérabilité inconnue du fabricant et déjà exploitée par des attaquants avant d’être corrigée."
+   },
+   {
+    "terme": "Sandbox",
+    "definition": "Mécanisme d’isolation qui empêche une application d’accéder aux ressources système ou aux données d’autres applications."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Aerial_view_of_Apple_Park_dllu.jpg/1280px-Aerial_view_of_Apple_Park_dllu.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Daniel L. Lu (user:dllu) — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park_dllu.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les correctifs agissent au niveau du système d’exploitation : le relais privé d’iCloud+ voit son mécanisme de masquage d’adresse IP renforcé, tandis que le processus MobileBackup est limité aux dossiers autorisés, empêchant l’exécution de code via des bases SQLite corrompues. La validation des certificats a été durcie pour éviter les attaques de type man‑in‑the‑middle.",
+   "applications": "Ces mises à jour protègent les iPhone, iPad, Mac, Apple Watch, Apple TV et les appareils visionOS contre la fuite d’informations réseau, les compromissions via sauvegarde et les interceptions de trafic, renforçant la confidentialité des utilisateurs et la résilience des services cloud d’Apple."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Apple Inc.",
+  "lieu": {
+   "nom": "Cupertino, États‑Unis",
+   "lat": 37.323,
+   "lon": -122.032
+  },
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T07:02:14.592Z",
+  "dateOriginale": "2026-12-22T06:46:36.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/brief-article/apple-corrige-une-faille-de-securite-deja-corrigee-en-aout/",
+    "titre": "☕️ Apple corrige une faille de sécurité déjà corrigée en août",
+    "date": "2026-12-22T06:46:36.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/6HLF8LHbtEAjNiQcVzBtsR-2000-80.jpg",
+    "credit": "Photo : global.techradar.com",
+    "lien": "https://global.techradar.com/fr-fr/phones/iphone/apple-intelligence-les-acheteurs-americains-diphone-nont-plus-que-quelques-jours-pour-reclamer-leur-part-des-250-millions-de-dollars",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/c82f3c842476282/1600x900/smart/apple.jpg",
+    "credit": "Photo : clubic.com",
+    "lien": "https://www.clubic.com/actualite-644383-apple-prepare-quatre-nouveaux-produits-ia-pour-2027.html",
+    "ia": false
+   },
+   {
+    "url": "https://files.tradersunion.com/images/analytics-news/apple/small/apple_12_768.jpg",
+    "credit": "Photo : tradersunion.com",
+    "lien": "https://tradersunion.com/fr/news/stocks/show/4773206-apple-gains-0-36percent-today-to/",
+    "ia": false
+   },
+   {
+    "url": "https://img.generation-nt.com/apple-homeview_0298000001731563.jpg",
+    "credit": "Photo : generation-nt.com",
+    "lien": "https://www.generation-nt.com/actualites/apple-nouveaux-appareils-intelligence-artificielle-gamme-iphone-20-2086066",
+    "ia": false
+   },
+   {
+    "url": "https://img.generation-nt.com/apple_04B002A301715275.webp",
+    "credit": "Photo : generation-nt.com",
+    "lien": "https://www.generation-nt.com/actualites/apple-micron-memoire-lpddr5x-modem-2086306",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "2bf7e60daf",
   "titre": "Les voitures électriques franchissent le cap des 30 % du marché européen en novembre 2026",
   "titreOriginal": "Marché européen : en novembre 2026, près d'un tiers des voitures neuves vendues étaient électriques",
@@ -85910,71 +86006,6 @@
    }
   ],
   "sourcesRedigees": 3,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": []
- },
- {
-  "id": "83dacbf993",
-  "titre": "Claude permet de créer des widgets sur mesure par IA",
-  "titreOriginal": "« Fais-moi un widget » : Anthropic fait encore évoluer Claude et vous permet de créer vos propres mini-outils sur iOS et Android",
-  "chapo": "L'assistant intelligent d'Anthropic s'enrichit d'une nouvelle fonction permettant de générer des widgets pour smartphone par simple description textuelle.",
-  "resume": "Anthropic introduit une version bêta permettant aux utilisateurs de Claude de concevoir des widgets personnalisés pour iOS et Android via une simple conversation. Ces mini-outils peuvent se connecter à des applications ou des sites web pour actualiser leurs données régulièrement.",
-  "corps": [
-   "La firme américaine Anthropic continue d'élargir les capacités de son assistant conversationnel Claude en permettant désormais de concevoir et d'ajuster des widgets pour l'écran d'accueil des smartphones. En décrivant simplement le rendu souhaité au chatbot, les utilisateurs peuvent générer des outils adaptés à leurs besoins, comme un résumé de réunion ou un tableau de scores. Si le résultat nécessite des ajustements, il suffit de demander les modifications directement dans la discussion.",
-   "Pour fonctionner, ces modules peuvent se connecter à des applications ou des sites web autorisés grâce aux connecteurs reposant sur le protocole MCP, permettant des actualisations régulières toutes les 15 à 60 minutes. La version destinée aux appareils Android offre en outre des fonctionnalités interactives supplémentaires, telles que la consultation de listes déroulantes ou la saisie directe de texte. Cette phase de test est actuellement accessible aux abonnés des formules Pro, Max et Ultra sur iOS et Android."
-  ],
-  "lexique": [
-   {
-    "terme": "Widget",
-    "definition": "Un petit module interactif affichant des informations en temps réel directement sur l'écran d'accueil d'un appareil."
-   },
-   {
-    "terme": "Protocole MCP",
-    "definition": "Un protocole de connexion permettant de relier un assistant conversationnel à des sources de données externes et des applications."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.YTAZvbn_dpbC5cGugd2-IA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Numerama via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/fais-moi-un-widget-anthropic-fait-encore-%C3%A9voluer-claude-et-vous-permet-de-cr%C3%A9er-vos-propres-mini-outils-sur-ios-et-android/ar-AA2jAhFy",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'utilisateur décrit le widget souhaité dans une conversation avec Claude. L'assistant génère le mini-outil, qui peut ensuite se connecter à des applications ou des sites via des connecteurs pour actualiser ses données de manière autonome.",
-   "applications": "Création de mémos pour des réunions, tableaux de scores, comptes à rebours ou gestion de commandes professionnelles directement depuis l'écran d'accueil du téléphone."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Anthropic",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 54,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T09:43:15.017Z",
-  "dateOriginale": "2026-12-15T09:35:35.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/tech/2401781-fais-moi-un-widget-anthropic-fait-encore-evoluer-claude-et-vous-permet-de-creer-vos-propres-mini-outils-sur-ios-et-android.html",
-    "titre": "« Fais-moi un widget » : Anthropic fait encore évoluer Claude et vous permet de créer vos propres mini-outils sur iOS et Android",
-    "date": "2026-12-15T09:35:35.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
   "themeOK": true,
   "photosOK": 2,
   "galerie": []
