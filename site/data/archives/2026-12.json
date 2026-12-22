@@ -92097,5 +92097,70 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "5045f5a1cd",
+  "titre": "Windows 11 : un bug de sécurité impacte les PC sans puce TPM 2.0",
+  "titreOriginal": "Microsoft punit les machines Windows 11 sans TPM 2.0, mais ce n’est pas voulu",
+  "chapo": "Microsoft confirme qu'une récente mise à jour de sécurité provoque des ralentissements critiques sur les machines Windows 11 dépourvues de puce TPM 2.0, notamment dans les environnements virtualisés.",
+  "resume": "Des utilisateurs ayant contourné les exigences matérielles de Windows 11 font face à des problèmes de performance majeurs suite aux mises à jour de novembre. Microsoft recommande l'activation du TPM 2.0 ou l'utilisation d'un mécanisme de retour arrière pour stabiliser les systèmes.",
+  "corps": [
+   "Le problème, identifié par Microsoft, touche principalement les bureaux virtuels et les configurations où le module de plateforme sécurisée (TPM) est absent ou émulé par des solutions tierces. Sur ces machines, le processus système 'svchost.exe' sature le processeur, entraînant des lenteurs extrêmes lors du démarrage, de l'ouverture de session et de l'utilisation courante des applications.",
+   "L'éditeur rappelle que le TPM 2.0 est une exigence fondamentale de Windows 11 pour garantir la sécurité des clés de chiffrement. En attendant un correctif définitif, Microsoft suggère aux administrateurs réseau d'utiliser le 'Known Issue Rollback' pour annuler la mise à jour problématique ou d'activer le TPM 2.0. Parallèlement, l'entreprise enquête sur des échecs d'installation liés aux correctifs de décembre, qui touchent également la connectivité Bluetooth."
+  ],
+  "lexique": [
+   {
+    "terme": "TPM 2.0",
+    "definition": "Trusted Platform Module, version 2.0. Il s'agit d'une puce de sécurité matérielle (ou d'une implémentation logicielle sécurisée) intégrée à la carte mère, indispensable pour les fonctionnalités de chiffrement avancées de Windows 11."
+   },
+   {
+    "terme": "Known Issue Rollback",
+    "definition": "Mécanisme de Windows permettant aux administrateurs de désactiver spécifiquement une modification introduite par une mise à jour logicielle sans avoir à désinstaller l'intégralité du correctif."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.gvab4HIUcV3dH0YYkhui4w&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/microsoft-punit-les-machines-windows-11-sans-tpm-20-mais-ce-n-est-pas-voulu/ar-AA2jBjkS",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le TPM (Trusted Platform Module) est une puce matérielle dédiée à la sécurité qui stocke des clés cryptographiques, des certificats et des données d'authentification, isolant ces éléments sensibles du reste du système d'exploitation pour prévenir les attaques logicielles.",
+   "applications": "Sécurisation du démarrage (Secure Boot), chiffrement de disque (BitLocker), authentification biométrique (Windows Hello) et protection de l'intégrité des logiciels."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Trusted Platform Module",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T15:36:07.530Z",
+  "dateOriginale": "2026-12-15T15:14:54.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/microsoft/3365791_microsoft-punit-les-machines-windows-11-sans-tpm-2-0-mais-ce-nest-pas-voulu",
+    "titre": "Microsoft punit les machines Windows 11 sans TPM 2.0, mais ce n’est pas voulu",
+    "date": "2026-12-15T15:14:54.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
  }
 ]
