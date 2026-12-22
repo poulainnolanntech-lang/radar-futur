@@ -85979,5 +85979,162 @@
   ],
   "photosOK": 2,
   "videoFr": true
+ },
+ {
+  "id": "8a6024cf21",
+  "titre": "Quand la modération automatisée punit les joueurs sur Xbox",
+  "titreOriginal": "GTA 6 : des comptes suspendus pour le simple déblocage d’un succès",
+  "chapo": "Une faille dans le système de partage automatique des succès Xbox a entraîné des suspensions injustifiées, mettant en lumière les limites de la modération par algorithme.",
+  "resume": "Des joueurs Xbox ont été suspendus après avoir débloqué un succès dans GTA 6 dont le titre a été jugé inapproprié par les outils de modération automatique. Microsoft a reconnu l'erreur et déployé un correctif pour corriger ce dysfonctionnement technique.",
+  "corps": [
+   "L'incident souligne une problématique croissante dans la gestion des réseaux sociaux intégrés aux consoles : l'automatisation de la modération. Sur Xbox, le système publie nativement les succès débloqués dans le fil d'activité de l'utilisateur. Dans le cas de GTA 6, le titre d'un succès spécifique, jugé offensant par les filtres de contenu, a déclenché des sanctions automatiques contre les joueurs, alors même que le texte incriminé était généré par le jeu lui-même et non par l'utilisateur.",
+   "Si Microsoft a rapidement réagi en levant les suspensions et en déployant un correctif, l'événement interroge sur la fiabilité des systèmes de surveillance automatisés. Ces outils, conçus pour protéger les plateformes contre les contenus inappropriés, peuvent parfois manquer de discernement contextuel, punissant des utilisateurs pour des actions légitimes. En attendant une meilleure précision des algorithmes, la désactivation du partage automatique des succès reste la solution technique la plus efficace pour éviter ces faux positifs."
+  ],
+  "lexique": [
+   {
+    "terme": "Faux positif",
+    "definition": "Erreur de classification où un système identifie à tort un élément sain ou légitime comme étant dangereux ou non conforme."
+   },
+   {
+    "terme": "Modération automatisée",
+    "definition": "Utilisation d'algorithmes et d'intelligence artificielle pour détecter et supprimer automatiquement des contenus enfreignant les règles d'une plateforme."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.ZNYM_RZsFztGD-Qv27qiIQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : PhonAndroid",
+   "lien": "https://www.phonandroid.com/des-comptes-xbox-suspendus-a-cause-dun-succes-de-gta-6.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système de modération automatique scanne les contenus publiés (textes, captures d'écran) par les utilisateurs sur le réseau Xbox. Lorsqu'un contenu est jugé non conforme aux règles de la communauté, l'algorithme applique une sanction (suspension) sans intervention humaine systématique.",
+   "applications": "Modération de contenu sur les réseaux sociaux, filtrage automatique de données, systèmes de sécurité pour plateformes communautaires."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Xbox",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "produitsCites": [
+   {
+    "nom": "Xbox Series X"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T10:55:22.222Z",
+  "dateOriginale": "2026-12-15T10:39:49.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/15/gta-6-des-comptes-suspendus-pour-le-simple-deblocage-dun-succes/",
+    "titre": "GTA 6 : des comptes suspendus pour le simple déblocage d’un succès",
+    "date": "2026-12-15T10:39:49.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "0fc4005a70",
+  "titre": "SoftSeal : une faille Microsoft 365 exploitée pour le phishing",
+  "titreOriginal": "Microsoft 365 : une faille a permis d'usurper plus de 100 marques dans des mails de phishing sans alerte",
+  "chapo": "Une vulnérabilité critique dans Microsoft 365 a permis à des attaquants d'usurper l'identité de plus de 100 grandes entreprises pour diffuser des e-mails frauduleux indétectables.",
+  "resume": "Des cybercriminels ont exploité la faille SoftSeal pour contourner les protocoles de sécurité des e-mails et envoyer des messages de phishing crédibles. Microsoft a déployé un correctif mondial pour bloquer cette méthode d'usurpation.",
+  "corps": [
+   "La vulnérabilité, baptisée SoftSeal, permettait aux attaquants de détourner les mécanismes d'authentification des e-mails au sein de l'écosystème Microsoft 365. En configurant un espace client malveillant, les pirates identifiaient les serveurs autorisés d'une entreprise cible via son enregistrement SPF. Ils inséraient ensuite l'adresse IP de ces serveurs dans les en-têtes de leurs propres messages. La fonction « Enhanced Filtering » d'Exchange, trompée par cette manipulation, validait alors l'e-mail comme légitime, permettant aux serveurs de Microsoft de relayer le courrier frauduleux avec succès.",
+   "Cette technique a permis de contourner les contrôles de sécurité habituels, tels que SPF et DMARC, rendant les e-mails de phishing indétectables par les filtres classiques, y compris ceux de Gmail. Selon les chercheurs de Guardio, environ 10 millions d'e-mails auraient été diffusés lors de cette campagne visant des entreprises comme GitHub, Cisco ou American Airlines. Microsoft a déployé un correctif le 6 décembre dernier via Defender for Office 365, rendant ces messages frauduleux désormais identifiables et bloquables sans action requise de la part des entreprises clientes."
+  ],
+  "lexique": [
+   {
+    "terme": "SPF (Sender Policy Framework)",
+    "definition": "Un protocole de sécurité qui permet à un nom de domaine de déclarer quels serveurs sont autorisés à envoyer des e-mails en son nom."
+   },
+   {
+    "terme": "DMARC",
+    "definition": "Un protocole qui utilise SPF et DKIM pour vérifier l'identité de l'expéditeur d'un e-mail et définir les actions à prendre si l'authentification échoue."
+   }
+  ],
+  "videos": [
+   "LI0qLjO3AKs"
+  ],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2480413/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644344-microsoft-365-une-faille-a-permis-d-usurper-plus-de-100-marques-dans-des-mails-de-phishing-sans-alerte.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les attaquants copiaient l'adresse IP des serveurs autorisés d'une cible dans les en-têtes de leurs e-mails. Microsoft 365, via sa fonction de filtrage, validait ces informations falsifiées et relayait les messages, qui passaient alors les contrôles d'authentification standards (SPF/DMARC) chez les destinataires.",
+   "applications": "Cybersécurité, protection des communications par e-mail, authentification de domaine."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft 365",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-15T10:55:22.222Z",
+  "dateOriginale": "2026-12-15T10:43:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644344-microsoft-365-une-faille-a-permis-d-usurper-plus-de-100-marques-dans-des-mails-de-phishing-sans-alerte.html",
+    "titre": "Microsoft 365 : une faille a permis d'usurper plus de 100 marques dans des mails de phishing sans alerte",
+    "date": "2026-12-15T10:43:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/89c025c12473924/2500x1406/smart/phishing.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644344-microsoft-365-une-faille-a-permis-d-usurper-plus-de-100-marques-dans-des-mails-de-phishing-sans-alerte.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2482279/raw.webp?fit=smartCrop&width=720&height=300&hash=453d13c20efa0c546384575480926683f70c8fa4",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644344-microsoft-365-une-faille-a-permis-d-usurper-plus-de-100-marques-dans-des-mails-de-phishing-sans-alerte.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487079/raw.webp?fit=smartCrop&width=720&height=300&hash=7817f2515bad1fd42d33c9c5a28842ca4bb7a721",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644344-microsoft-365-une-faille-a-permis-d-usurper-plus-de-100-marques-dans-des-mails-de-phishing-sans-alerte.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
  }
 ]
