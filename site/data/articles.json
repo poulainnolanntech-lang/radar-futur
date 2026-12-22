@@ -1,5 +1,167 @@
 [
  {
+  "id": "16182e49a3",
+  "titre": "GitHub : des pull requests malveillantes volent des secrets sans fusionner le code",
+  "titreOriginal": "Malicious GitHub pull requests expose secrets without a single code merge",
+  "chapo": "Une campagne d'attaques a détourné les systèmes de compilation automatique de neuf projets open source pour exécuter du code pirate sans aucune validation humaine.",
+  "resume": "Des chercheurs de SafeDep ont révélé qu'un attaquant a utilisé un compte GitHub unique pour soumettre des contributions piégées à neuf projets open source, dont Google Gemini CLI et Supabase. Sans jamais être fusionnées, ces requêtes ont déclenché l'exécution automatique de code malveillant dans les environnements de test et de prévisualisation, permettant notamment le vol d'une clé API chez Google.",
+  "corps": [
+   "Ouvrir une « pull request » (demande de fusion de code) est la première étape habituelle pour contribuer à un projet open source. Pourtant, des chercheurs en cybersécurité de SafeDep ont découvert qu'un attaquant a réussi à détourner ce mécanisme les 18 et 19 décembre pour exécuter du code malveillant à l'intérieur des systèmes automatisés de neuf projets majeurs, sans qu'une seule ligne de code ne soit approuvée ni intégrée.",
+   "L'opération a été attribuée à un compte GitHub nommé massimotest2028. Pour passer inaperçu, celui-ci ouvrait des demandes de fusion accompagnées de descriptions banales, puis les refermait rapidement après l'exécution de sa charge utile. Les projets visés comprennent Google Gemini CLI, Genesis, Supabase, Excalidraw, tRPC, Material UI, Chakra UI, le site nodejs.org ainsi que le dépôt de documentation de Strapi.",
+   "Le cas le plus sérieux concerne Gemini CLI. L'attaquant a exploité un enchaînement de tâches automatisées dans GitHub Actions : si la première étape déclenchée par une contribution externe n'avait pas accès aux secrets, la seconde s'exécutait dans le contexte du dépôt principal avec la clé d'API Gemini disponible. Le script malveillant a chiffré cette clé de 39 caractères à l'aide d'une clé publique RSA contrôlée par le pirate, avant de l'enregistrer comme un fichier public téléchargeable jusqu'au 25 décembre.",
+   "Un procédé similaire a touché le projet Genesis, où un outil de compilation Python piégé s'est lancé durant l'installation de paquets et a collecté des informations sur un dépôt privé ainsi que les noms et longueurs de variables sensibles. Pour les sept autres projets, l'attaque s'est étendue aux déploiements de prévisualisation hébergés sur Vercel (et Netlify pour Material UI). Sur Supabase, cinq requêtes ont été envoyées en moins d'une heure pour modifier les commandes de compilation et transmettre des données chiffrées vers le service de messagerie ntfy.sh.",
+   "Les versions ultérieures du script ont également tenté de récupérer des identifiants cloud temporaires en interrogeant les services de métadonnées, sans que SafeDep puisse confirmer le succès de ces tentatives. De son côté, nodejs.org a assuré que son environnement de prévisualisation ne contenait aucune donnée secrète. En revanche, le contenu exact des fichiers chiffrés exfiltrés depuis les autres projets n'a pas pu être vérifié de manière indépendante. Google et Vercel n'avaient pas immédiatement répondu aux sollicitations de CSO Online.",
+   "Face à cette menace, SafeDep appelle les responsables de projets open source à la plus grande prudence : ils doivent éviter d'exécuter automatiquement du code provenant de dépôts externes (« forks ») dans des environnements disposant d'un accès aux clés d'API et aux identifiants sensibles."
+  ],
+  "lexique": [
+   {
+    "terme": "Pull request",
+    "definition": "Demande soumise par un développeur pour proposer la fusion de ses modifications dans le code principal d'un projet."
+   },
+   {
+    "terme": "Pipeline CI (intégration continue)",
+    "definition": "Suite de tâches automatisées qui compile, teste et vérifie un logiciel à chaque nouvelle modification du code."
+   },
+   {
+    "terme": "Fork",
+    "definition": "Copie indépendante d'un dépôt de code sur laquelle un contributeur externe peut travailler avant de proposer ses changements."
+   },
+   {
+    "terme": "Clé API",
+    "definition": "Code secret permettant à un programme de s'authentifier auprès d'un service informatique distant et d'utiliser ses ressources."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.33rLMnsU3QZ_zeLxW_tiDA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : CSO Online",
+   "lien": "https://www.csoonline.com/article/4264380/malicious-github-pull-requests-expose-secrets-without-a-single-code-merge.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'attaquant créait des contributions depuis des forks externes en modifiant les commandes automatiquement lancées par les outils de compilation (scripts npm de build et de test, ou routines d'installation Python). Lorsqu'une pull request était ouverte, les pipelines d'intégration continue et de prévisualisation (GitHub Actions, Vercel, Netlify) exécutaient ce code en quelques secondes. Les données collectées étaient ensuite chiffrées puis publiées dans un artefact public GitHub Actions ou envoyées vers des canaux contrôlés par l'attaquant sur ntfy.sh.",
+   "innovation": "L'attaque contourne l'étape de revue humaine du code en ciblant directement l'automatisation des dépôts open source : aucune fusion de code n'est nécessaire pour dérober des secrets. L'enchaînement de workflows GitHub Actions et le chiffrement asymétrique (RSA) des données exfiltrées empêchent aussi les observateurs extérieurs de lire ce qui a été volé.",
+   "applications": "non précisé",
+   "limites": "SafeDep n'a pas pu déterminer si les données chiffrées exfiltrées depuis les environnements de prévisualisation contenaient réellement des secrets (à l'exception de nodejs.org, qui a confirmé l'absence d'exposition). L'efficacité des tentatives de vol d'identifiants cloud temporaires reste également non confirmée, et ni Google ni Vercel n'avaient répondu immédiatement aux demandes de commentaires."
+  },
+  "format": "complet",
+  "sujetWikipedia": "GitHub",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-4-helium",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 74,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-22T12:28:29.806Z",
+  "dateOriginale": "2026-12-22T12:18:11.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4264387/malicious-github-pull-requests-expose-secrets-without-a-single-code-merge-2.html",
+    "titre": "Malicious GitHub pull requests expose secrets without a single code merge",
+    "date": "2026-12-22T12:18:11.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "CSO Online",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRGtLLTBzNUZkaW1BNlZ2eWZCZExNeENCdkdvUVFkUnpPQnEtWVpLY01Sek11OGMwVl9tYXFRaUNsMkF0SDZuRFJKZkZVNjN2YnZBWEpQcS0yWUFsS2JxNmFZc0VOd0VoMUViQ2kzRVc4cXZRNDA3aTU1ZnZjd0Q2Vm9XX0ZKOHlYOU9Jb242cWJpZi1FVjdHQ2VKRU5oOHRJYkZwa2g0RFdiaGZYNmJRN1BRaXJORlBUTEVWbQ?oc=5",
+    "titre": "Malicious GitHub pull requests expose secrets without a single code merge",
+    "date": "2026-12-22T12:13:48.000Z",
+    "langue": "en",
+    "extrait": "Malicious GitHub pull requests expose secrets without a single code merge. Malicious GitHub pull requests expose secrets without a single code merge CSO Online",
+    "verification": true
+   },
+   {
+    "nom": "NeoTeo",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOMUtBMlBqOUNhWVJMNnQ1WVBqMlk1Z1VaQnFYbjViSDR1c2tmbmZoejYwUEdpWDNPUGQ1c0JjcE9DbGlxOHZhQ1l3NXlzc1R6WV95d0NHQUhGNXBOY3VCNGRRR1NKaVdIRUdSVVBGV0p3dFVjVUhVYjBMZUt3cThSZzhtQ0gzLTZvVGpnUnVQcWJFbjRRLVE?oc=5",
+    "titre": "Two waves of malicious GitHub pull requests ran code before merge",
+    "date": "2026-12-21T21:13:32.000Z",
+    "langue": "en",
+    "extrait": "Two waves of malicious GitHub pull requests ran code before merge. Two waves of malicious GitHub pull requests ran code before merge NeoTeo",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "140d214a4e",
+  "titre": "L'IA agentique accélère les cyberattaques",
+  "titreOriginal": "Pourquoi les cyberattaques se multiplient-elles ? Voici la réponse de la DGSI, de la DGSE, de la DGA, du COMCYBER et de l’ANSSI",
+  "chapo": "Les services français de sécurité et de renseignement alertent sur la multiplication des cyberattaques facilitées par des outils d'intelligence artificielle automatisés.",
+  "resume": "Plusieurs services de l'État français, regroupés au sein du C4, mettent en garde contre l'utilisation croissante d'outils d'intelligence artificielle par les cybercriminels. Ces technologies automatisent les attaques et réduisent drastiquement le délai d'exploitation des failles de sécurité.",
+  "corps": [
+   "Dans un communiqué publié le 22 décembre, la DGSI, la DGSE, la DGA, le COMCYBER et l'ANSSI ont souligné une augmentation des compromissions de masse. Cette tendance est favorisée par l'utilisation de plateformes de tests d'intrusion automatisée et d'environnements agentiques offensifs, tels qu'Artex, Cairn, PentAGI ou Cyberstrike. À l'origine conçus pour des usages légitimes par des chercheurs, ces logiciels ont été détournés pour abaisser le niveau technique requis pour mener des opérations malveillantes d'envergure.",
+   "L'utilisation de ces systèmes d'IA accélère considérablement le rythme des attaques. Le délai entre la publication d'un correctif de sécurité et les premières tentatives d'exploitation se compte désormais en heures, comme l'illustre le cas de la faille NemesIIS exploitée quelques heures seulement après son patch. Cette rapidité d'exécution menace de saturer les outils traditionnels de détection et touche l'ensemble des secteurs d'activité sans distinction, incitant les autorités à recommander des mesures d'isolement rapide des réseaux connectés."
+  ],
+  "lexique": [
+   {
+    "terme": "IA agentique",
+    "definition": "Système d'intelligence artificielle capable de planifier, d'agir et de prendre des décisions de manière autonome pour accomplir des tâches complexes."
+   },
+   {
+    "terme": "Environnement agentique offensif",
+    "definition": "Cadre logiciel utilisant l'intelligence artificielle pour automatiser des opérations de piratage informatique et de recherche de vulnérabilités."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.lemde.fr/2016/01/27/0/0/3456/3456/664/0/75/0/b98e732_15764-ql11ip.jpg",
+   "credit": "Photo : lemonde.fr",
+   "lien": "https://www.lemonde.fr/pixels/article/2016/12/21/des-attaques-informatiques-a-visee-politique-envisageables-en-france_5052650_4408996.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Des plateformes logicielles s'appuyant sur l'intelligence artificielle automatisent les différentes étapes d'une cyberattaque, de la recherche de vulnérabilités à leur exploitation, réduisant l'intervention humaine nécessaire.",
+   "applications": "Tests d'intrusion automatisés pour la sécurité informatique, ou détournement par des acteurs malveillants pour mener des cyberattaques à grande échelle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Agence nationale de la sécurité des systèmes d'information",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T12:28:29.806Z",
+  "dateOriginale": "2026-12-22T12:15:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/22/pourquoi-les-cyberattaques-se-multiplient-elles-voici-la-reponse-de-la-dgsi-de-la-dgse-de-la-dga-du-comcyber-et-de-lanssi/",
+    "titre": "Pourquoi les cyberattaques se multiplient-elles ? Voici la réponse de la DGSI, de la DGSE, de la DGA, du COMCYBER et de l’ANSSI",
+    "date": "2026-12-22T12:15:26.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "67b7034e6a",
   "titre": "Porsche 718 Boxster électrique : présentation le 23 février 2027",
   "titreOriginal": "Porsche dévoile une image riche en informations sur son nouveau cabriolet électrique, appelé « 718 GTS »",
@@ -85817,223 +85979,6 @@
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tesla_Autopilot_Engaged_in_Model_X.jpg/1280px-Tesla_Autopilot_Engaged_in_Model_X.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "credit": "Ian Maddox — CC BY-SA 4.0, via Wikimedia Commons",
     "lien": "https://commons.wikimedia.org/wiki/File:Tesla_Autopilot_Engaged_in_Model_X.jpg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "4b161ca2c2",
-  "titre": "Mercedes-AMG GLC 53 : un SUV électrique de 680 ch",
-  "titreOriginal": "Le Mercedes GLC électrique passe entre les mains d'AMG : 680 ch et une facture salée",
-  "chapo": "Mercedes-AMG dévoile le GLC 53 électrique, un SUV sportif survolté affichant 680 chevaux et plus de 600 kilomètres d'autonomie.",
-  "resume": "Mercedes-AMG complète sa gamme électrique avec le nouveau GLC 53 4MATIC. Doté de deux moteurs développant 680 ch, il associe des performances de supercar à une autonomie confortable et des technologies de recharge rapide.",
-  "corps": [
-   "La division sportive de Mercedes, AMG, applique sa recette musclée à son SUV familial avec la présentation du nouveau GLC 53 4MATIC électrique. Animé par deux moteurs répartis sur les essieux, ce modèle développe une puissance cumulée de 500 kW, soit 680 chevaux, et un couple impressionnant de 1 080 Nm. Il permet ainsi d'abattre le 0 à 100 km/h en seulement 3,3 secondes.",
-   "Pour concilier performances et efficience, le véhicule intègre une boîte de vitesses à deux rapports sur l'essieu arrière. Sa batterie lithium-ion d'une capacité de 94 kWh, fonctionnant sous une architecture de 800 V, procure une autonomie pouvant atteindre 621 kilomètres selon le cycle WLTP. Côté recharge, le SUV encaisse jusqu'à 330 kW, permettant de retrouver 70 % de charge en 22 minutes.",
-   "Afin de séduire les inconditionnels des moteurs thermiques, le constructeur a développé le mode de conduite AMGFORCE Sport+. Celui-ci simule la sonorité d'un moteur à six cylindres et reproduit des micro-coupures de couple pour imiter de faux passages de rapports. Les conducteurs peuvent également compter sur une vitesse maximale fixée à 230 km/h, extensible à 250 km/h via un pack optionnel.",
-   "Affiché à partir de 97 950 euros en France, ce SUV sportif se positionne sur le segment haut de gamme et vient se mesurer aux futures références européennes du secteur. Il démontre la volonté de la marque d'insuffler les sensations des sportives historiques dans l'ère de la mobilité électrique."
-  ],
-  "lexique": [
-   {
-    "terme": "Architecture 800V",
-    "definition": "Technologie de tension électrique embarquée permettant d'augmenter la vitesse de recharge tout en réduisant le poids des câbles."
-   },
-   {
-    "terme": "Cycle WLTP",
-    "definition": "Protocole international harmonisé pour la mesure des consommations et de l'autonomie des véhicules légers."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/12/26c0367_010-scaled.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/357030-le-mercedes-glc-electrique-passe-entre-les-mains-damg-680-ch-et-une-facture-salee/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le véhicule utilise deux moteurs électriques synchrones positionnés sur chaque essieu pour assurer une transmission intégrale permanente. Une boîte à deux rapports sur l'essieu arrière gère l'équilibre entre motricité au démarrage et efficience à allure soutenue.",
-   "innovation": "L'intégration d'un simulateur sonore et de changements de rapports virtuels pour imiter un moteur thermique à six cylindres dans un véhicule 100 % électrique.",
-   "applications": "Utilisation routière et familiale sportive, transport de passagers, trajets longue distance grâce à la recharge ultra-rapide.",
-   "limites": "Un poids élevé sur la balance frôlant les 2,6 tonnes et un tarif d'accès avoisinant les 100 000 euros."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Mercedes-Benz GLC",
-  "lieu": {
-   "nom": "Stuttgart, Allemagne",
-   "lat": 48.776,
-   "lon": 9.183
-  },
-  "produitsCites": [
-   {
-    "nom": "Mercedes-AMG GLC 53 4MATIC"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": true,
-  "score": 67,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-15T14:11:15.995Z",
-  "dateOriginale": "2026-12-15T14:03:13.000Z",
-  "majLe": "2026-12-17T07:07:34.085Z",
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/357030-le-mercedes-glc-electrique-passe-entre-les-mains-damg-680-ch-et-une-facture-salee/",
-    "titre": "Le Mercedes GLC électrique passe entre les mains d'AMG : 680 ch et une facture salée",
-    "date": "2026-12-15T14:03:13.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "VROOM.be",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb3JiTHNMX21IZHFndDYxNGItdHFpNWJ6OGd6X1lCN0FQZjB6SVU2N1Znb1RUa21od1JkUlJTVTdfamlqcEVqbnEydTJZNWhmMFZPV05pQ2VDSFZvcEVzX3haWVpPaGU4NXZhckFDSXVrWHRzQTRDSDVxRm5OSzI5OFA1QXI0M09vN2JVUFVSMWlldlQ2SF83eGNQZnF1dGM?oc=5",
-    "titre": "Mercedes-AMG GLC 53 électrique : 680 ch et 600 km d'autonomie",
-    "date": "2026-12-15T13:01:01.000Z",
-    "langue": "fr",
-    "extrait": "Mercedes-AMG GLC 53 électrique : 680 ch et 600 km d'autonomie. Mercedes-AMG GLC 53 électrique : 680 ch et 600 km d'autonomie VROOM.be",
-    "verification": true
-   },
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/environnement/voiture-electrique/le-mercedes-amg-glc-53-electrique-imite-le-bruit-dun-v6-1481550.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Le Mercedes-AMG GLC 53 électrique imite le bruit d'un V6 !",
-    "date": "2026-12-17T07:00:06.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Mercedes-AMG_GT_53_Genf_2018.jpg/1280px-Mercedes-AMG_GT_53_Genf_2018.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Alexander Migl — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_53_Genf_2018.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/2018_Mercedes-Benz_GLC_250d_4MATIC_AMG_Line_Premium_Automatic_2.1_Front.jpg/1280px-2018_Mercedes-Benz_GLC_250d_4MATIC_AMG_Line_Premium_Automatic_2.1_Front.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Vauxford — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_GLC_250d_4MATIC_AMG_Line_Premium_Automatic_2.1_Front.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F26c0367_001-scaled.jpg&w=1300&h=975&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/357030-le-mercedes-glc-electrique-passe-entre-les-mains-damg-680-ch-et-une-facture-salee/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F26c0367_010-scaled.jpg&w=768&h=576&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/357030-le-mercedes-glc-electrique-passe-entre-les-mains-damg-680-ch-et-une-facture-salee/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F26c0367_002-scaled.jpg&w=768&h=576&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/357030-le-mercedes-glc-electrique-passe-entre-les-mains-damg-680-ch-et-une-facture-salee/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F26c0367_012-scaled.jpg&w=1300&h=975&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/357030-le-mercedes-glc-electrique-passe-entre-les-mains-damg-680-ch-et-une-facture-salee/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "7af0f96594",
-  "titre": "IA agentique : le défi technique du contrôle des coûts",
-  "titreOriginal": "77 % des DAF surpris par le coût des agents IA",
-  "chapo": "Les entreprises peinent à maîtriser les dépenses liées aux agents IA, faute d'outils de surveillance automatisés adaptés à leur autonomie.",
-  "resume": "Une étude révèle que la majorité des directions financières sont surprises par les coûts imprévus des agents IA. Le manque de garde-fous techniques limite la capacité des entreprises à piloter ces déploiements.",
-  "corps": [
-   "L'adoption des agents IA, capables d'exécuter des tâches autonomes, pose un problème inédit aux entreprises : la gestion financière en temps réel. Selon une étude de Bain & Company, 77 % des responsables financiers ont déjà été confrontés à des factures imprévues. Le problème réside dans la nature même de ces systèmes, qui peuvent consommer des ressources de calcul cloud de manière exponentielle si aucune limite n'est fixée, comme l'illustre le cas d'un agent ayant généré plus de 6 500 $ de frais en une seule journée.",
-   "Actuellement, la supervision repose majoritairement sur une validation humaine, une méthode difficilement scalable face à la multiplication des agents. Seules 17 % des organisations disposent de mécanismes capables d'interrompre automatiquement un agent ayant atteint un plafond de dépenses. Ce manque d'automatisation des garde-fous techniques devient un frein majeur à l'industrialisation de ces technologies, obligeant les entreprises à repenser l'architecture de contrôle de leurs systèmes autonomes."
-  ],
-  "lexique": [
-   {
-    "terme": "IA agentique",
-    "definition": "Système d'intelligence artificielle capable d'exécuter des tâches de manière autonome pour atteindre un objectif donné, sans intervention humaine constante."
-   },
-   {
-    "terme": "Garde-fous",
-    "definition": "Mécanismes de sécurité et de contrôle intégrés au logiciel pour limiter les actions ou la consommation de ressources d'un système."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://image4.slideserve.com/9162255/structure-of-intelligent-agents-l.jpg",
-   "credit": "Photo : slideserve.com",
-   "lien": "https://www.slideserve.com/willieestrada/introduction-to-artificial-intelligence-236501-powerpoint-ppt-presentation",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les agents IA utilisent des ressources de calcul cloud (API, serveurs) pour traiter des requêtes. Sans limites programmées, une boucle d'exécution ou une erreur peut entraîner une consommation massive et coûteuse de ressources en un temps très court.",
-   "applications": "Automatisation des workflows d'entreprise, analyse de données, gestion de réseaux informatiques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Agent intelligent",
-  "lieu": {
-   "nom": "Boston, États-Unis",
-   "lat": 42.36,
-   "lon": -71.059
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 53,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-15T14:11:15.995Z",
-  "dateOriginale": "2026-12-15T14:06:15.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/business-1367/bain-company-77-des-daf-surpris-par-le-cout-des-agents-ia-231161",
-    "titre": "77 % des DAF surpris par le coût des agents IA",
-    "date": "2026-12-15T14:06:15.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://image4.slideserve.com/487316/intelligent-agents-l.jpg",
-    "credit": "Photo : slideserve.com",
-    "lien": "https://www.slideserve.com/nadine/intelligent-agents-properties-of-intelligent-agents",
-    "ia": false
-   },
-   {
-    "url": "https://www.olvani.com/docs-media/s/sv-12-olvani-site-vitrine/articles/Images/orig/art-454-202502040221554792.png",
-    "credit": "Photo : olvani.com",
-    "lien": "https://www.olvani.com/magazine/actualites-digitales/intelligence-artificielle-comprendre-les-agents-intelligents-agent-ai-article",
-    "ia": false
-   },
-   {
-    "url": "https://naileru.com/media/image/ia/langchain/agents.jpg",
-    "credit": "Photo : naileru.com",
-    "lien": "https://naileru.com/ia/locale/langchain/agents/",
-    "ia": false
-   },
-   {
-    "url": "https://www.simplilearn.com.cach3.com/ice9/free_resources_article_thumb/Exploring_Intelligent_Agents_in_Artificial_Intelligence.jpg",
-    "credit": "Photo : simplilearn.com.cach3.com",
-    "lien": "https://www.simplilearn.com.cach3.com/what-is-intelligent-agent-in-ai-types-function-article.html",
     "ia": false
    }
   ],
