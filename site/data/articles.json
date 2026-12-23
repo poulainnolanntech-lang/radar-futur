@@ -1,5 +1,191 @@
 [
  {
+  "id": "06bf83a995",
+  "titre": "Bionic : pilotez vos agents IA locaux depuis votre iPhone",
+  "titreOriginal": "LM Studio lance Bionic, une application gratuite pour piloter des agents IA sur un Mac",
+  "chapo": "LM Studio étend son application Bionic à iOS, permettant de contrôler des agents d'intelligence artificielle tournant sur un ordinateur de bureau via le smartphone, sans passer par le cloud.",
+  "resume": "Lancée le 22 décembre, l'application Bionic pour iPhone et iPad transforme le mobile en télécommande pour des agents IA exécutés localement sur un Mac ou PC. La connexion est chiffrée de bout en bout via LM Link, garantissant la confidentialité des données. L'offre est gratuite pour les modèles locaux, avec des abonnements payants pour les modèles cloud.",
+  "corps": [
+   "La startup new-yorkaise LM Studio, qui a racheté l'application française Locally AI en avril 2026, a dévoilé le 22 décembre la version iOS de son outil Bionic. Déjà disponible sur Mac et Windows depuis juillet, cette application permet d'installer des agents capables de lire des fichiers, d'écrire du code ou de générer des documents. La nouveauté réside dans la possibilité de piloter ces agents à distance depuis un iPhone ou une iPad, tout en gardant les données sur la machine locale.",
+   "Le fonctionnement repose sur un concept de « télécommande » : l'ordinateur doit rester allumé et connecté à Internet pour exécuter les tâches, tandis que le smartphone sert d'interface de contrôle. L'utilisateur peut lancer une mission depuis n'importe où, suivre sa progression, relire les modifications apportées aux fichiers et recevoir des notifications lorsque l'agent a terminé ou demande une autorisation. Cette approche contraste avec les services cloud comme ChatGPT ou Claude, en privilégiant la souveraineté des données grâce à l'utilisation de modèles locaux.",
+   "La sécurité de la communication entre le mobile et l'ordinateur est assurée par LM Link, un système de liaison chiffrée de bout en bout développé en collaboration avec Tailscale. Pour exploiter pleinement le potentiel de Bionic, un matériel performant est indispensable. Lors de tests effectués sur un MacBook Pro M5 Pro, le modèle Gemma 4 26B consommait à lui seul plus de 16 Go de mémoire vive. Il est important de noter que les performances de ces modèles locaux restent inférieures à celles des grands modèles propriétaires comme Claude Opus 5.6, limitant ainsi certains usages complexes.",
+   "Sans un ordinateur hôte connecté, Bionic se réduit à un simple chatbot capable d'exécuter de petits modèles directement sur l'iPhone, y compris hors connexion, notamment via le modèle d'Apple. L'application nécessite iOS 18.5 au minimum et se télécharge gratuitement. La formule gratuite inclut l'accès à l'IA locale, l'agent et la liaison entre cinq appareils. Pour les utilisateurs souhaitant accéder à de plus gros modèles hébergés dans le cloud, un abonnement Bionic+ est disponible à 22,99 euros, tandis que la formule Pro, intégrant GPT et Claude, coûte 99,99 euros.",
+   "Cette évolution s'inscrit dans la stratégie de LM Studio pour simplifier l'accès à l'IA locale. Bien que l'application Locally AI reste disponible sur l'App Store, la direction de la startup n'a pas précisé si les deux offres fusionneront à terme. L'arrivée de Bionic sur mobile marque une étape clé dans la démocratisation des agents IA autonomes, offrant une alternative plus privée et contrôlable aux solutions cloud dominantes."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Un logiciel d'intelligence artificielle capable d'exécuter des tâches autonomes ou semi-autonomes, comme lire des fichiers, écrire du code ou naviguer sur le web, en suivant des instructions."
+   },
+   {
+    "terme": "Chiffrement de bout en bout",
+    "definition": "Une méthode de sécurité où les données ne sont lisibles que par l'émetteur et le destinataire, même si elles transitent par des serveurs intermédiaires, garantissant la confidentialité de la communication."
+   },
+   {
+    "terme": "Modèle local",
+    "definition": "Un modèle d'intelligence artificielle installé et exécuté sur le matériel de l'utilisateur (ordinateur ou smartphone) plutôt que sur des serveurs distants, ce qui améliore la confidentialité et réduit la dépendance à Internet."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.lfQnewZBqWKVpgYr0PIFxg&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Numerama via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/lm-studio-lance-bionic-une-application-gratuite-pour-piloter-des-agents-ia-sur-un-mac/ar-AA2kc9ST",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'application Bionic sur iOS communique avec un agent IA installé sur un ordinateur (Mac ou Windows) via LM Link, un tunnel chiffré de bout en bout basé sur Tailscale. L'ordinateur exécute les tâches (lecture de fichiers, écriture de code) en utilisant des modèles d'IA locaux stockés sur la machine. Le smartphone sert d'interface pour envoyer les instructions, surveiller l'avancement et recevoir des notifications, sans que les données ne quittent le réseau local ou le cloud de l'utilisateur.",
+   "innovation": "L'innovation principale réside dans la découplage de l'exécution (sur PC/Mac local) et du contrôle (sur mobile), permettant une supervision à distance des agents IA locaux avec une sécurité renforcée par le chiffrement de bout en bout, contrairement aux agents cloud qui envoient systématiquement les données sur des serveurs distants.",
+   "applications": "Automatisation de tâches bureautiques (création de documents, présentations), développement logiciel (écriture et correction de code), gestion de fichiers locaux, et surveillance à distance de processus informatiques longs.",
+   "limites": "Nécessite un ordinateur allumé et connecté en permanence. Les modèles locaux ont des performances inférieures aux grands modèles cloud propriétaires. Consommation mémoire élevée pour les modèles de taille moyenne (ex. 16 Go pour Gemma 4 26B). L'accès aux modèles cloud performants est payant."
+  },
+  "format": "complet",
+  "sujetWikipedia": "LM Studio",
+  "lieu": {
+   "nom": "New York, États-Unis",
+   "lat": 40.713,
+   "lon": -74.006
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 66,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-23T09:53:19.960Z",
+  "dateOriginale": "2026-12-23T09:46:49.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2407051-lm-studio-lance-bionic-une-application-gratuite-pour-piloter-des-agents-ia-sur-un-mac.html",
+    "titre": "LM Studio lance Bionic, une application gratuite pour piloter des agents IA sur un Mac",
+    "date": "2026-12-23T09:46:49.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "iPhoneAddict.fr",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZzR1dnA3MGV0MHMzQVhtOHVzbHZybkF2c29ZOWhRV2kzU3RIVE9mN0FVNWhuUGJ6SUtmWFhucVd0Sl9nYmpsR21SNmdkZ2RiLWNRTlpsUkxDTURoZ2lUZUNSaGdLVHNaZzlLelFfTXA4azZRZWFseDJHTWp3SU5LZ2VhbEZCdEFXNmdPVW1BRjBOVVE1cTI3YVlLelBHQjg2ckVpeTFjNHFHMl95eWlqNDZma1UyZzcycHc?oc=5",
+    "titre": "LM Studio lance Bionic sur iPhone et iPad : des agents IA capables de travailler sur votre Mac à distance",
+    "date": "2026-12-23T09:25:42.000Z",
+    "langue": "fr",
+    "extrait": "LM Studio lance Bionic sur iPhone et iPad : des agents IA capables de travailler sur votre Mac à distance. LM Studio lance Bionic sur iPhone et iPad : des agents IA capables de travailler sur votre Mac à distance iPhoneAddict.fr",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Gemma_icon.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Google DeepMind — Apache License 2.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Gemma_icon.png",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "8ff53ce51d",
+  "titre": "Gigabyte Aero Aion : un premier PC portable RTX Spark en fuite",
+  "titreOriginal": "PC portable RTX Spark : Gigabyte serait sur le point de rejoindre ASUS et MSI avec l’Aero Aion",
+  "chapo": "Le fabricant taïwanais Gigabyte s'apprêterait à lancer l'Aero Aion, un ordinateur portable propulsé par une puce Nvidia RTX Spark.",
+  "resume": "Des photos volées publiées sur les réseaux sociaux révèlent l'existence du Gigabyte Aero Aion, un futur ordinateur portable orienté vers la création de contenu et l'intelligence artificielle. Équipé d'une puce Nvidia RTX Spark, cet appareil pourrait être officialisé lors du salon CES 2027 à Las Vegas.",
+  "corps": [
+   "Alors que les principaux acteurs taïwanais de l'informatique ont déjà pris position sur le marché des ordinateurs portables équipés de puces Nvidia RTX Spark, Gigabyte se préparerait enfin à dévoiler sa propre machine. Des clichés partagés par un informateur sur la plateforme X, puis relayés par les médias spécialisés, dévoilent les contours d'un modèle inédit baptisé Aero Aion.",
+   "Fidèle à la lignée des ordinateurs portables Aero, historiquement ta Més pour les créateurs plutôt que pour les joueurs, cet appareil mise sur un design sobre combinant des matériaux plastiques et de l'aluminium. Les images des tranches latérales laissent entrevoir une connectique variée comprenant des ports USB-A et USB-C, une sortie HDMI, une prise casque ainsi qu'un lecteur de cartes SD, un équipement particulièrement apprécié par les photographes et les vidéastes.",
+   "Sous le capot, l'appareil devrait s'appuyer sur l'architecture des puces Nvidia RTX Spark, bien que les spécificités exactes n'aient pas encore fuité. Ces composants intègrent à la fois le processeur et la partie graphique, permettant notamment d'embarquer une quantité importante de mémoire unifiée pour exécuter localement des modèles d'intelligence artificielle.",
+   "Pour l'instant, Gigabyte n'a officialisé ni l'existence de cet Aero Aion, ni son prix ou sa date de sortie. Les observateurs retiennent toutefois la date du salon CES 2027, qui se tiendra au début du mois de janvier à Las Vegas, comme le moment propice pour une éventuelle présentation de la part du fabricant."
+  ],
+  "lexique": [
+   {
+    "terme": "Mémoire unifiée",
+    "definition": "Architecture où la mémoire vive est partagée directement entre le processeur central et le processeur graphique pour accélérer les traitements."
+   },
+   {
+    "terme": "Modèle de langage",
+    "definition": "Programme informatique entraîné sur de vastes volumes de textes pour comprendre et générer du langage naturel."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.2oSB9z-5NQl-KTNc1qUjKA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/pc-portable-rtx-spark-gigabyte-serait-sur-le-point-de-rejoindre-asus-et-msi-avec-l-aero-aion/ar-AA2kbmgd",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'ordinateur utilise une puce unifiée Nvidia RTX Spark regroupant le processeur central et les unités de calcul graphique, permettant de traiter localement des tâches d'intelligence artificielle et des applications de création.",
+   "innovation": "L'intégration d'une architecture de puce unifiée Nvidia RTX Spark dans un châssis d'ordinateur portable fin et léger orienté vers la création de contenu.",
+   "applications": "Création de contenu multimédia, montage vidéo, traitement d'images et exécution locale de modèles de langage et d'intelligence artificielle.",
+   "limites": "Informations encore au stade de la rumeur, caractéristiques techniques exactes, prix et date de commercialisation non précisés."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Gigabyte Technology",
+  "lieu": {
+   "nom": "New Taipei, Taïwan",
+   "lat": 25.012,
+   "lon": 121.456
+  },
+  "produitsCites": [
+   {
+    "nom": "Gigabyte Aero Aion"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-23T09:53:19.960Z",
+  "dateOriginale": "2026-12-23T09:46:25.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/gigabyte/3375387_pc-portable-rtx-spark-gigabyte-serait-sur-le-point-de-rejoindre-asus-et-msi-avec-laero-aion",
+    "titre": "PC portable RTX Spark : Gigabyte serait sur le point de rejoindre ASUS et MSI avec l’Aero Aion",
+    "date": "2026-12-23T09:46:25.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "HardwareCooking",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdzk4VGRZb3VhYmpkWkxEd1FsLV85Mm10aFBqNEdsTmQ2aFJoOHNiTVRUZGtJRjE1RWNydjg5NUVSNVNJeFBCQXhBV0pjdDlmRzlST1J6OC1EUkR3WDdteWlNWk9ocmV2WGNTQlBmbEN2R0RrckFBSDczT3B3d3lNUjNyU2U?oc=5",
+    "titre": "GIGABYTE AERO AION : un portable RTX Spark en préparation ? Les photos fuitent avant le CES 2027",
+    "date": "2026-12-22T17:24:55.000Z",
+    "langue": "fr",
+    "extrait": "GIGABYTE AERO AION : un portable RTX Spark en préparation ? Les photos fuitent avant le CES 2027. GIGABYTE AERO AION : un portable RTX Spark en préparation ? Les photos fuitent avant le CES 2027 HardwareCooking",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.pNU-N7Rc_q0MwCUjXhnzPA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : HardwareCooking",
+    "lien": "https://www.hardwarecooking.fr/gigabyte-aero-aion-rtx-spark-portable-ces-2027/",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/%E6%8A%80%E5%98%89%E7%A7%91%E6%8A%80%E7%B8%BD%E9%83%A8_20160512.jpg/1280px-%E6%8A%80%E5%98%89%E7%A7%91%E6%8A%80%E7%B8%BD%E9%83%A8_20160512.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Padai — CC BY-SA 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:%E6%8A%80%E5%98%89%E7%A7%91%E6%8A%80%E7%B8%BD%E9%83%A8_20160512.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "7416dcb659",
   "titre": "EUDI Wallet : l'identité numérique européenne arrive en France en 2027",
   "titreOriginal": "Identité numérique européenne : le portefeuille EUDI attendu en France courant 2027",
@@ -156,7 +342,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "3457a180af",
@@ -85806,176 +85992,6 @@
     "url": "https://pic.clubic.com/v1/images/2481697/raw.webp?fit=smartCrop&width=720&height=300&hash=062b5a7e35104ab0b9ed915d03863256d3dec4f4",
     "credit": "Photo : Clubic",
     "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "a60cea8422",
-  "titre": "Tesla obtient une dérogation européenne pour sa conduite autonome",
-  "titreOriginal": "Tesla seul autorisé à lâcher le volant hors autoroute en Europe : où en sont BMW, Mercedes et Ford ?",
-  "chapo": "Les États membres de l'Union européenne ont validé le déploiement du système de conduite automatisée de Tesla, lui accordant une avance notable sur ses concurrents.",
-  "resume": "Tesla a reçu une autorisation exceptionnelle de l'Union européenne pour commercialiser son système Tesla Assisted Driving. Contrairement à ses concurrents limités aux autoroutes, cette technologie permet une conduite automatisée en ville et sur route.",
-  "corps": [
-   "Une majorité qualifiée d'États membres a voté le 15 décembre pour étendre l'utilisation de Tesla Assisted Driving, anciennement connu sous le nom de FSD Supervised, à l'ensemble de l'Union européenne. Cette décision s'appuie sur une dérogation accordée via l'autorité néerlandaise, le RDW, qui permet à Tesla de commercialiser son logiciel en attendant qu'une nouvelle réglementation européenne ne s'applique à l'ensemble des constructeurs automobiles.",
-   "Alors que des marques comme BMW, Mercedes ou Ford proposent des systèmes de conduite mains libres strictement limités aux autoroutes ou à des portions de route pré-cartographiées, la technologie de Tesla gère également la circulation en milieu urbain, incluant les carrefours, les ronds-points et les feux tricolores. Seules les véhicules de la marque équipés du calculateur AI4 sont concernés par ce déploiement immédiat dès sa publication officielle."
-  ],
-  "lexique": [
-   {
-    "terme": "Tesla Assisted Driving",
-    "definition": "Nouveau nom du système de conduite entièrement autonome supervisé de Tesla, permettant des trajets automatisés en ville et sur route."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/12/pv6jceddbtza2f2n.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système Tesla Assisted Driving gère la conduite en ville, sur route et sur autoroute en analysant l'environnement pour franchir les carrefours, les ronds-points, les feux rouges et effectuer des changements de voie de manière autonome.",
-   "applications": "Conduite automatisée des véhicules particuliers sur tous types de réseaux routiers, urbains comme autoroutiers, sans nécessiter de cartographie haute définition préalable."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Tesla Full Self-Driving",
-  "lieu": {
-   "nom": "Bruxelles, Belgique",
-   "lat": 50.85,
-   "lon": 4.352
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 47,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T09:03:23.419Z",
-  "dateOriginale": "2026-12-16T09:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
-    "titre": "Tesla seul autorisé à lâcher le volant hors autoroute en Europe : où en sont BMW, Mercedes et Ford ?",
-    "date": "2026-12-16T09:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fegdaufc5pjwfbwtj.jpg&w=1200&h=675&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F1920_p90623284_highres_automated-driving-wi.jpg&w=1548&h=1097&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fbevolt-infographie-rb-1.jpg&w=1200&h=675&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F1920-11.jpg&w=1548&h=1032&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2F1920-12.jpg&w=1548&h=1032&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fbevolt-infographie-mb-1.jpg&w=1200&h=675&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/357080-tesla-seul-autorise-a-lacher-le-volant-hors-autoroute-en-europe-ou-en-sont-bmw-mercedes-et-ford/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "990236891f",
-  "titre": "Windows 11 dit adieu au BIOS hérité dès 2027",
-  "titreOriginal": "Windows 11 va définitivement tirer un trait sur le BIOS hérité",
-  "chapo": "Microsoft s'apprête à tourner définitivement la page du BIOS hérité pour renforcer la sécurité de son système d'exploitation.",
-  "resume": "Microsoft va supprimer les composants permettant à Windows 11 de démarrer en mode BIOS hérité à partir de janvier 2027. Cette décision vise à imposer l'utilisation exclusive de l'UEFI pour garantir de meilleurs niveaux de sécurité au démarrage.",
-  "corps": [
-   "Depuis le lancement de Windows 11 en octobre 2021, Microsoft exigeait déjà officiellement un firmware UEFI compatible avec le démarrage sécurisé, tout en conservant les composants nécessaires au mode BIOS hérité pour les machines contournant ces exigences. Un bulletin publié par l'entreprise annonce désormais la fin de cette compatibilité pour les futures versions de Windows 11 et de Windows Server.",
-   "À compter de janvier 2027, les ordinateurs et les machines virtuelles démarrant en mode BIOS hérité ne pourront plus installer ni mettre à niveau ces systèmes. Microsoft justifie ce choix par la nécessité de s'appuyer sur l'UEFI, indispensable pour faire fonctionner des protections modernes comme Secure Boot et Measured Boot."
-  ],
-  "lexique": [
-   {
-    "terme": "UEFI",
-    "definition": "Interface micrologicielle standard remplaçant le BIOS traditionnel pour le démarrage des ordinateurs."
-   },
-   {
-    "terme": "Secure Boot",
-    "definition": "Fonctionnalité de sécurité de l'UEFI qui empêche le chargement de logiciels non signés lors du démarrage."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2452894/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644707-windows-11-va-definitivement-tirer-un-trait-sur-le-bios-herite.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'UEFI remplace l'ancien BIOS pour initialiser le matériel informatique avant le lancement du système d'exploitation, permettant d'activer des fonctions de sécurité avancées comme le démarrage sécurisé.",
-   "applications": "Sécurisation de la chaîne de démarrage des ordinateurs personnels et professionnels sous Windows."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "UEFI",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T09:03:23.419Z",
-  "dateOriginale": "2026-12-16T08:56:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644707-windows-11-va-definitivement-tirer-un-trait-sur-le-bios-herite.html",
-    "titre": "Windows 11 va définitivement tirer un trait sur le BIOS hérité",
-    "date": "2026-12-16T08:56:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/45f95bff2452894/2500x1407/smart/windows-11.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644707-windows-11-va-definitivement-tirer-un-trait-sur-le-bios-herite.html",
     "ia": false
    }
   ],
