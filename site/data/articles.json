@@ -1,5 +1,86 @@
 [
  {
+  "id": "ce3b8845a6",
+  "titre": "Claude intègre un gestionnaire de mots de passe",
+  "titreOriginal": "Claude peut désormais enregistrer vos mots de passe, mais méfiez-vous avant de le laisser faire",
+  "chapo": "L'assistant intelligent d'Anthropic peut désormais enregistrer et utiliser des identifiants de connexion, offrant plus d'autonomie mais soulevant des questions de sécurité.",
+  "resume": "Claude peut désormais sauvegarder des mots de passe pour se connecter automatiquement aux sites web. Cette nouvelle fonctionnalité comporte toutefois des risques en matière de sécurité, notamment face aux attaques par injection de prompt.",
+  "corps": [
+   "L'entreprise Anthropic déploie une nouvelle fonctionnalité permettant à son assistant Claude d'enregistrer des identifiants de connexion. Les utilisateurs peuvent opter pour un réglage par défaut nécessitant une validation à chaque connexion via une clé d'accès, ou choisir d'autoriser l'assistant à se connecter de manière autonome pour accomplir des tâches planifiées en leur absence.",
+   "Bien qu'Anthropic indique que les mots de passe sont chiffrés et ne servent pas à l'entraînement des modèles, des zones d'ombre subsistent. La conservation des sessions ouvertes et la menace des injections de prompt, où des instructions malveillantes dissimulées sur une page web pourraient manipuler l'agent, incitent à la prudence, particulièrement pour les comptes sensibles comme les services bancaires.",
+   "Cette option est actuellement en cours de déploiement progressif pour les abonnés américains disposant des offres Pro, Max et Ultra. Elle fonctionne sur le web, Mac et iOS, ainsi que via Claude Duet, tandis que les applications pour Android et Windows ne sont pas encore compatibles."
+  ],
+  "lexique": [
+   {
+    "terme": "Injection de prompt",
+    "definition": "Technique malveillante consistant à insérer des instructions cachées dans des contenus textuels afin de détourner le comportement d'une intelligence artificielle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2484220/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645643-claude-ajoute-une-fonction-ultra-pratique-pour-retrouver-tous-vos-identifiants-enregistres.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'utilisateur peut stocker ses identifiants lors de la connexion à un site. L'assistant peut ensuite soit demander une validation à chaque utilisation, soit se connecter automatiquement grâce au mode \"Toujours autoriser\".",
+   "applications": "Automatisation des connexions aux sites web et exécution de tâches planifiées en l'absence de l'utilisateur."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-23T11:53:46.132Z",
+  "dateOriginale": "2026-12-23T11:52:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645643-claude-ajoute-une-fonction-ultra-pratique-pour-retrouver-tous-vos-identifiants-enregistres.html",
+    "titre": "Claude peut désormais enregistrer vos mots de passe, mais méfiez-vous avant de le laisser faire",
+    "date": "2026-12-23T11:52:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://iphonesoft.fr/images/2026/12/claude-password.webp",
+    "credit": "Photo : iPhoneSoft",
+    "lien": "https://iphonesoft.fr/2026/12/23/claude-memoriser-mots-pourquoi-vaut-mieux-rester-prudent",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/c42bbfb62484220/1600x900/smart/claude.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645643-claude-ajoute-une-fonction-ultra-pratique-pour-retrouver-tous-vos-identifiants-enregistres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2488576/raw.webp?fit=smartCrop&width=720&height=300&hash=d896faf3e7ccf6691ba4455d440b99aa57b7981e",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645643-claude-ajoute-une-fonction-ultra-pratique-pour-retrouver-tous-vos-identifiants-enregistres.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "1d0a01f01d",
   "titre": "MSI Cyborg 15 : le PC gaming sans GPU dédié grâce à l'Intel Panther Lake",
   "titreOriginal": "Adieu la puce graphique dédiée : MSI lance un nouveau Cyborg 15 limité à un simple iGPU Intel Xe3",
@@ -86017,87 +86098,5 @@
   "galerie": [],
   "photosOK": 2,
   "videoFr": true
- },
- {
-  "id": "70184fcf11",
-  "titre": "SpaceX obtient le feu vert de la FAA pour le seizième vol d'essai du Starship",
-  "titreOriginal": "Starship vol 16 : la FAA donne son feu vert pour un lancement ce dimanche",
-  "chapo": "L'autorité fédérale américaine de l'aviation a accordé son autorisation à SpaceX pour lancer le vol 16 de sa fusée géante ce dimanche.",
-  "resume": "La FAA a validé la modification de licence permettant à SpaceX d'effectuer le seizième tir d'essai du Starship le dimanche 20 décembre. L'entreprise spatiale visera une double capture inédite en tentant de récupérer simultanément ses deux étages avec les bras de la tour de lancement.",
-  "corps": [
-   "Le régulateur aérien américain a délivré dans la nuit du 14 au 15 décembre la révision indispensable pour le seizième tir d'essai du Starship. Contrairement à l'essai précédent de mi-novembre, où le document n'avait été officialisé que le jour même du décollage, SpaceX bénéficie cette fois d'un délai d'anticipation confortable. La fenêtre de tir officielle s'ouvrira le dimanche 20 décembre à 22 heures, heure de Paris (15 heures au Texas), pour une durée de 75 minutes.",
-   "Cette mise à jour correspond à la onzième révision de la licence VOL 23-129, initialement accordée à l'entreprise d'Elon Musk en avril 2023. Les clauses fixées par la FAA encadrent strictement cette unique tentative de décollage du tandem Starship et Super Heavy. Une nouvelle autorisation réglementaire devra par conséquent être sollicitée avant de pouvoir envisager le vol 17.",
-   "L'enjeu technique de cette mission sera particulièrement élevé : pour la première fois, SpaceX cherchera à réceptionner les deux étages de son lanceur directement sur le pas de tir de Boca Chica. Lors du quinzième essai, la structure avait réussi à intercepter le vaisseau Ship, mais le premier étage Super Heavy avait dû être dévié de sa trajectoire avant d'atteindre les pinces géantes de la tour.",
-   "Sur le plan technique, les préparatifs matériels sont déjà finalisés sur la base texane. Le vaisseau Ship 43 a validé la mise à feu statique de ses six moteurs au début du mois de décembre. En prévision d'éventuels retards météorologiques ou techniques, la société a d'ores et déjà réservé des créneaux de repli les 21 et 22 décembre, avec une possibilité de reprise fixée au 4 janvier 2027."
-  ],
-  "lexique": [
-   {
-    "terme": "FAA",
-    "definition": "Federal Aviation Administration, l'organisme gouvernemental américain chargé de réguler l'aviation civile et les lancements spatiaux commerciaux."
-   },
-   {
-    "terme": "Tir statique",
-    "definition": "Essai au sol au cours duquel les moteurs d'une fusée sont allumés à pleine puissance pendant quelques secondes sans que l'engin ne décolle."
-   },
-   {
-    "terme": "Super Heavy",
-    "definition": "Le premier étage gigantesque de la fusée de SpaceX, chargé de propulser le vaisseau supérieur avant de revenir sur Terre."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.nrnWFLKgc_bnbA43PdKUBA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Numerama via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/exploration-spatiale/starship-vol-16-la-faa-donne-son-feu-vert-pour-un-lancement-ce-dimanche/ar-AA2jG6sr",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La fusée Starship-Super Heavy décolle depuis sa table de tir puis, après la séparation en vol, les deux étages reviennent vers le complexe de Boca Chica pour être rattrapés en l'air par les bras mécaniques de la tour de lancement.",
-   "innovation": "La tentative de récupération consécutive et complète des deux étages (le booster Super Heavy et le vaisseau Starship) à l'aide des bras mécaniques de la tour de lancement constitue une première.",
-   "applications": "Le lanceur lourd et entièrement réutilisable est conçu pour le déploiement de charges utiles en orbite, l'envoi de constellations satellitaires et les futures missions spatiales lointaines.",
-   "limites": "La manœuvre de capture demeure extrêmement risquée et chaque vol nécessite une révision réglementaire au cas par cas auprès de la FAA."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Starship",
-  "lieu": {
-   "nom": "Boca Chica, États-Unis",
-   "lat": 25.997,
-   "lon": -97.156
-  },
-  "modeleIA": "gemini-3.7-flash",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": true,
-  "score": 71,
-  "niveau": "exceptionnel",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-16T09:57:28.664Z",
-  "dateOriginale": "2026-12-16T09:43:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/sciences/2402651-starship-vol-16-la-faa-donne-son-feu-vert-pour-un-lancement-ce-dimanche.html",
-    "titre": "Starship vol 16 : la FAA donne son feu vert pour un lancement ce dimanche",
-    "date": "2026-12-16T09:43:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "SpaceX France",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE80Tk1veS1lVkVNZVNUTkJOaUc5NTlSTTlrWnRlZnAxODJQM0dPMVdTLWU4STJ6Q1Qyb0NEdXdDOEFhUWFlazUzV0JZcVFUS25QcWFoRFdnOUIzbFIyR2VVWUNCUHp1Y1VwbTBCaE9XYw?oc=5",
-    "titre": "Feu vert de la FAA : plus rien ne bloque le vol 16 de Starship, dimanche 20 décembre à 22h00",
-    "date": "2026-12-15T18:55:12.000Z",
-    "langue": "fr",
-    "extrait": "Feu vert de la FAA : plus rien ne bloque le vol 16 de Starship, dimanche 20 décembre à 22h00. Feu vert de la FAA : plus rien ne bloque le vol 16 de Starship, dimanche 20 décembre à 22h00 SpaceX France",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
  }
 ]
