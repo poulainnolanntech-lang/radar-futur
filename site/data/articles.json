@@ -1,5 +1,121 @@
 [
  {
+  "id": "7059365f12",
+  "titre": "Anthropic publie 222 notes IA sur la cryptographie et l'ère post-quantique",
+  "titreOriginal": "« Époque formidable » ou « slop » : Anthropic publie d’un seul coup 222 notes de Claude sur la cryptographie et laisse les experts démêler le vrai du flou",
+  "chapo": "Le géant de l'IA a déposé en ligne un volume massif d'analyses générées par son modèle Claude, explorant notamment la sécurité de Bitcoin face aux menaces quantiques. Une initiative qui soulève des questions sur la capacité humaine à valider de tels travaux.",
+  "resume": "Anthropic a publié 222 notes de recherche en cryptographie générées par son modèle Claude, quelques semaines après un avertissement de la NSA sur le risque quantique. Ces documents, dont un analyse la protection de Bitcoin, illustrent la tension entre la vitesse de production IA et la lenteur de la validation humaine.",
+  "corps": [
+   "Le 22 décembre, Anthropic a mis en ligne, en un seul commit signé « Claude », 222 notes consacrées à la cryptographie et à l'informatique théorique. Ce dépôt intervient dans un contexte de forte anxiété technique, déclenché par un avertissement de la NSA le 2 décembre concernant la vulnérabilité des systèmes actuels face aux futurs ordinateurs quantiques. Si Charles Guillemet, CTO de Ledger, qualifie cette période d'« époque formidable », il souligne un paradoxe majeur : le progrès scientifique accéléré par l'IA fait de la validation humaine le principal goulot d'étranglement, rendant difficile la distinction entre les avancées réelles et le bruit.",
+   "Parmi les documents, la note 11 attire l'attention en analysant une proposition visant à protéger Bitcoin contre les attaques quantiques. Le concept repose sur un système à double clé : une clé classique pour les transactions quotidiennes et une clé de secours post-quantique, basée sur le système de signature SHRINCS. Claude identifie des failles potentielles, notamment dans les canaux de paiement (Lightning Network), où la désactivation de la clé classique pourrait bloquer les fonds si la sortie de secours n'est pas correctement préparée. Un autre point critique émerge : la volumétrie. Avec la protection post-quantique la plus lourde, un bloc Bitcoin ne pourrait contenir que 300 transactions contre 4 700 actuellement, ce qui poserait un problème d'évolutivité majeur pour le réseau."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptographie post-quantique",
+    "definition": "Ensemble d'algorithmes de chiffrement conçus pour résister aux attaques des futurs ordinateurs quantiques, qui pourraient casser les systèmes de sécurité actuels."
+   },
+   {
+    "terme": "SHRINCS",
+    "definition": "Système de signature numérique conçu pour être résistant aux attaques quantiques, mais caractérisé par une taille de signature très importante."
+   }
+  ],
+  "videos": [
+   "oLEOUNYgEts"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le modèle Claude analyse des propositions cryptographiques existantes, identifie les vulnérabilités (comme la gestion des clés de secours ou la taille des transactions) et propose des règles de correction. Il simule les impacts techniques, notamment sur la capacité des blocs, pour évaluer la faisabilité des solutions post-quantiques.",
+   "applications": "Sécurisation des actifs numériques (Bitcoin) contre les futures menaces quantiques, amélioration des protocoles de signature électronique, et aide à la revue de code pour les systèmes financiers décentralisés."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-23T10:05:26.021Z",
+  "dateOriginale": "2026-12-23T09:56:42.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2406947-epoque-formidable-ou-slop-anthropic-publie-dun-seul-coup-222-notes-de-claude-sur-la-cryptographie-et-laisse-les-experts-demeler-le-vrai-du-flou.html",
+    "titre": "« Époque formidable » ou « slop » : Anthropic publie d’un seul coup 222 notes de Claude sur la cryptographie et laisse les experts démêler le vrai du flou",
+    "date": "2026-12-23T09:56:42.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "videoFr": true
+ },
+ {
+  "id": "dbd6ee5f70",
+  "titre": "Timekettle : une mémoire IA pour les traducteurs instantanés",
+  "titreOriginal": "Google Traduction est gratuit, alors pourquoi acheter des écouteurs dédiés ? Timekettle a trouvé la réponse",
+  "chapo": "Lors du CES 2027, Timekettle dévoile AI Memory+, une fonctionnalité logicielle conçue pour améliorer la précision des traductions instantanées en mémorisant le jargon technique et les acronymes spécifiques au fil des conversations.",
+  "resume": "Timekettle lance AI Memory+, une fonction d'IA qui permet aux écouteurs de traduction de retenir le vocabulaire métier et les noms de projets. Ce système corrige les erreurs de transcription en temps réel grâce à une analyse contextuelle en arrière-plan.",
+  "corps": [
+   "Les traducteurs instantanés peinent souvent avec le jargon technique ou les acronymes, car ils manquent de contexte pour corriger les erreurs de transcription en temps réel. Pour pallier ce problème, Timekettle a conçu AI Memory+. Inspiré du fonctionnement des interprètes de l'ONU, le système utilise deux processus simultanés : le premier assure la traduction en direct, tandis que le second analyse les échanges en arrière-plan pour identifier et mémoriser les termes spécifiques à l'utilisateur.",
+   "Cette fonctionnalité permet à l'IA d'apprendre au fil de la discussion, en ajustant ses traductions lors des mentions ultérieures d'un même terme. Si l'outil nécessite une connexion Internet pour fonctionner, la marque assure que les données mémorisées sont chiffrées et isolées. L'utilisateur garde le contrôle total : il peut corriger les suggestions, supprimer des entrées ou désactiver complètement l'apprentissage pour préserver la confidentialité de ses échanges."
+  ],
+  "lexique": [
+   {
+    "terme": "Traducteur instantané",
+    "definition": "Appareil ou logiciel capable de traduire une langue parlée vers une autre en temps réel, souvent utilisé pour faciliter les échanges entre personnes ne parlant pas la même langue."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système utilise une architecture à double processus : un moteur traduit en temps réel, tandis qu'un second module analyse le contexte pour corriger les erreurs de jargon et mémoriser les termes techniques pour les conversations futures.",
+   "applications": "Réunions professionnelles internationales, conférences techniques, échanges nécessitant un vocabulaire métier spécifique ou des noms de projets confidentiels."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Las Vegas, États-Unis",
+   "lat": 36.17,
+   "lon": -115.14
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-23T10:05:26.021Z",
+  "dateOriginale": "2026-12-23T09:56:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3375435_google-traduction-est-gratuit-alors-pourquoi-acheter-des-ecouteurs-dedies-timekettle-a-trouve-la-reponse",
+    "titre": "Google Traduction est gratuit, alors pourquoi acheter des écouteurs dédiés ? Timekettle a trouvé la réponse",
+    "date": "2026-12-23T09:56:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "06bf83a995",
   "titre": "Bionic : pilotez vos agents IA locaux depuis votre iPhone",
   "titreOriginal": "LM Studio lance Bionic, une application gratuite pour piloter des agents IA sur un Mac",
@@ -23699,27 +23815,27 @@
   "id": "d08be26cd2",
   "titre": "Puces IA : le Sénat américain durcit les contrôles à l'export face à la Chine",
   "titreOriginal": "Puces IA : le Sénat américain renforce les contrôles à l'export après l'affaire Nvidia",
-  "chapo": "Le Sénat des États-Unis a adopté à l'unanimité un projet de loi renforçant le suivi et les restrictions d'exportation des puces d'intelligence artificielle vers la Chine.",
-  "resume": "Réunis autour de l'Export Controls Modernization Act of 2026 (S. 6088), les sénateurs américains veulent bloquer la contrebande de semi-conducteurs avancés. Le texte regroupe trois dispositifs imposant un contrôle parlementaire accru, la traçabilité des puces exportées et une pression renforcée sur les fabricants européens et japonais d'équipements industriels.",
+  "chapo": "Le Sénat américain a voté à l'unanimité une loi renforçant la surveillance des exportations de puces d'intelligence artificielle vers la Chine, après des soupçons de contrebande visant des composants Nvidia.",
+  "resume": "Le 20 décembre 2026, le Sénat américain a adopté l'Export Controls Modernization Act of 2026 pour mieux empêcher les détournements de semi-conducteurs de pointe. Le texte impose davantage de contrôle parlementaire, une traçabilité accrue des puces et un durcissement vis-à-vis des alliés comme les Pays-Bas et le Japon. Il doit encore être voté par la Chambre des représentants avant d'être transmis au président Donald Trump.",
   "corps": [
-   "Le 20 décembre 2026, le Sénat américain a voté à l'unanimité l'Export Controls Modernization Act of 2026 (S. 6088). Ce paquet législatif vise à limiter l'accès de la Chine aux semi-conducteurs américains les plus performants utilisés pour l'intelligence artificielle. Cette décision fait suite à une enquête parlementaire portant sur de possibles opérations de contrebande impliquant des processeurs conçus par Nvidia.",
-   "Le texte rassemble trois volets complémentaires auparavant examinés séparément. L'AI OVERWATCH Act accroît le poids du Congrès sur les licences d'exportation des puces IA les plus avancées vers les pays jugés sensibles. Le Chip Security Act prévoit d'imposer des systèmes de vérification de localisation ou de suivi sur certains composants exportés pour repérer tout détournement. Enfin, le MATCH Act cible les machines servant à fabriquer les semi-conducteurs, afin de restreindre leurs ventes et leur maintenance en Chine avec l'aide des alliés de Washington.",
-   "Ce durcissement découle de plusieurs auditions tendues au Congrès concernant les circuits d'approvisionnement indirects. Les parlementaires ont interrogé Jensen Huang, dirigeant de Nvidia, sur les soupçons de contournement des restrictions américaines, ainsi que le secrétaire au Commerce, Howard Lutnick, sur les moyens déployés pour empêcher les transferts non autorisés. Le chef de la minorité démocrate au Sénat, Chuck Schumer, a défendu le texte en affirmant que les intérêts commerciaux des fabricants ne doivent pas passer avant la sécurité nationale. Nvidia n'avait pas immédiatement réagi auprès de Reuters.",
-   "L'impact de cette loi dépasse largement les frontières américaines. Via le MATCH Act, Washington souhaite convaincre ses partenaires étrangers de limiter les ventes et les contrats de maintenance d'équipements de fabrication en Chine. Des industriels japonais ainsi que le néerlandais ASML, spécialiste des machines de lithographie à immersion dans l'ultraviolet profond (DUV), sont directement concernés. Aux Pays-Bas, le Premier ministre Rob Jetten a déjà critiqué ce dispositif, qu'il juge disproportionné, révélant des tensions avec les alliés européens.",
-   "Pour entrer en vigueur, l'Export Controls Modernization Act doit encore être approuvé par la Chambre des représentants, dont le vote est prévu le 21 décembre. En cas d'adoption, le texte sera transmis au président Donald Trump pour promulgation, ce qui pourrait redessiner durablement les règles mondiales du commerce et de la surveillance des composants électroniques stratégiques."
+   "Le 20 décembre 2026, le Sénat américain a adopté à l'unanimité un ensemble de mesures baptisé Export Controls Modernization Act of 2026 (S. 6088). L'objectif est clair : limiter plus strictement l'accès de la Chine aux semi-conducteurs américains les plus avancés, utilisés pour faire tourner l'intelligence artificielle. Cette décision fait suite à une enquête parlementaire portant sur de possibles opérations de contrebande impliquant des puces de Nvidia.",
+   "Le texte rassemble trois initiatives législatives jusque-là examinées séparément. D'abord, l'AI OVERWATCH Act renforce le poids du Congrès dans les décisions d'octroi de licences d'exportation vers des destinations sensibles. Ensuite, le Chip Security Act prévoit d'imposer des dispositifs de suivi ou de vérification de localisation sur certaines puces exportées afin de repérer les détournements. Enfin, le MATCH Act vise à mieux coordonner les États-Unis et leurs alliés pour restreindre la vente et la maintenance des machines servant à fabriquer ces composants en Chine.",
+   "Ce vote intervient après plusieurs auditions tendues au Congrès. Le dirigeant de Nvidia, Jensen Huang, a été interrogé sur les contrôles appliqués aux ventes de l'entreprise et sur les soupçons de contournement des restrictions. Le secrétaire au Commerce, Howard Lutnick, a lui aussi dû s'expliquer sur les moyens déployés pour bloquer les circuits d'approvisionnement indirects. Pour Chuck Schumer, chef de la minorité démocrate au Sénat, les fabricants ne doivent pas faire passer leurs intérêts commerciaux avant la sécurité nationale. Nvidia n'avait pas encore réagi aux sollicitations de Reuters.",
+   "Les répercussions de cette loi dépassent largement les frontières américaines. Via le MATCH Act, Washington entend faire pression sur ses partenaires étrangers pour qu'ils limitent les ventes et la maintenance de leurs équipements industriels en Chine. Le géant néerlandais ASML, spécialiste des machines de lithographie à immersion dans l'ultraviolet profond (DUV), ainsi que des fabricants japonais sont directement concernés. Aux Pays-Bas, le Premier ministre Rob Jetten a vivement critiqué ce dispositif, qu'il juge disproportionné, illustrant les frictions entre les États-Unis et l'Europe sur la stratégie face à Pékin.",
+   "Avant d'entrer en vigueur, le projet de loi doit encore franchir une étape décisive : son examen par la Chambre des représentants, dont le vote est attendu le 21 décembre. S'il est adopté, il sera envoyé sur le bureau du président Donald Trump pour promulgation. L'application concrète des obligations de traçabilité et l'issue des discussions avec les alliés européens détermineront ensuite l'ampleur réelle de ce tour de vis technologique."
   ],
   "lexique": [
    {
     "terme": "Semi-conducteur",
-    "definition": "Matériau utilisé pour fabriquer les puces électroniques et les processeurs qui assurent les calculs dans les ordinateurs et les systèmes d'intelligence artificielle."
+    "definition": "Matériau servant à fabriquer les puces électroniques et les processeurs indispensables au fonctionnement des ordinateurs et des systèmes d'intelligence artificielle."
    },
    {
     "terme": "Lithographie DUV",
-    "definition": "Procédé industriel utilisant l'ultraviolet profond pour graver des circuits électroniques minuscules sur des plaques de silicium ; les machines d'ASML figurent parmi les équipements concernés."
+    "definition": "Procédé industriel de fabrication de puces qui utilise une lumière ultraviolette profonde en immersion pour graver des circuits extrêmement fins sur du silicium."
    },
    {
-    "terme": "Traçabilité des puces",
-    "definition": "Ensemble de mécanismes, comme la vérification de localisation, destinés à suivre le parcours d'un processeur après son exportation afin d'éviter son détournement."
+    "terme": "Traçabilité",
+    "definition": "Capacité à suivre le cheminement et la localisation d'un composant électronique afin de vérifier qu'il n'est pas détourné vers un pays soumis à des restrictions."
    }
   ],
   "videos": [
@@ -23732,10 +23848,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Le dispositif combine un renforcement du contrôle parlementaire sur les licences d'exportation (AI OVERWATCH Act), l'obligation d'intégrer des mécanismes de suivi ou de vérification de localisation sur certaines puces exportées (Chip Security Act) et une coordination multilatérale visant à encadrer la vente et la maintenance des machines de fabrication de semi-conducteurs (MATCH Act).",
-   "innovation": "L'intégration prévue d'outils de traçabilité et de vérification géographique directement liés aux puces d'intelligence artificielle exportées, associée à un contrôle étendu jusqu'aux contrats de maintenance des machines industrielles.",
-   "applications": "Détection des réseaux de contrebande et des détournements de composants, surveillance des circuits d'approvisionnement indirects en puces IA et encadrement des équipements de fabrication de semi-conducteurs destinés aux pays soumis à des restrictions.",
-   "limites": "Le texte reste suspendu au vote de la Chambre des représentants et à la signature présidentielle. Il suscite déjà des désaccords diplomatiques, notamment aux Pays-Bas où il est jugé disproportionné, et pose le défi de repérer efficacement les circuits d'approvisionnement indirects."
+   "fonctionnement": "La loi s'appuie sur trois mécanismes : un contrôle renforcé du Congrès sur les licences d'exportation de processeurs IA avancés (AI OVERWATCH Act), l'imposition de systèmes de suivi ou de vérification de localisation sur certaines puces exportées (Chip Security Act), et un alignement multilateral pour encadrer la vente et la maintenance des équipements de fabrication de semi-conducteurs en Chine (MATCH Act).",
+   "innovation": "L'obligation envisagée d'intégrer ou d'associer des dispositifs de vérification de localisation et de suivi aux puces exportées afin de détecter plus rapidement les circuits de contrebande.",
+   "applications": "Surveillance des exportations de puces d'intelligence artificielle, lutte contre le détournement de semi-conducteurs stratégiques et encadrement des contrats internationaux de vente et de maintenance d'équipements de lithographie.",
+   "limites": "Le texte provoque des tensions diplomatiques avec des alliés comme les Pays-Bas, dont le Premier ministre estime les mesures disproportionnées. Il n'est pas encore définitivement adopté et attend le vote de la Chambre des représentants ainsi que la promulgation présidentielle."
   },
   "format": "complet",
   "sujetWikipedia": "Nvidia",
@@ -23753,10 +23869,10 @@
   "score": 71,
   "niveau": "exceptionnel",
   "meconnue": false,
-  "nbSources": 3,
+  "nbSources": 4,
   "date": "2026-12-21T13:02:44.673Z",
   "dateOriginale": "2026-12-21T12:59:07.000Z",
-  "majLe": null,
+  "majLe": "2026-12-23T10:05:26.021Z",
   "sources": [
    {
     "nom": "Le Monde Informatique",
@@ -23782,9 +23898,16 @@
     "langue": "fr",
     "extrait": "Le Sénat américain enquête sur Nvidia et ses puces IA. Le Sénat américain enquête sur Nvidia et ses puces IA KarloBag.eu",
     "verification": true
+   },
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/3375503_apres-la-chine-liran-le-renseignement-americain-aurait-retrouve-des-puces-nvidia-dans-des-drones-militaires-malgre-les-restrictions",
+    "titre": "Après la Chine, l’Iran : le renseignement américain aurait retrouvé des puces Nvidia dans des drones militaires malgré les restrictions",
+    "date": "2026-12-23T09:53:54.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 3,
+  "sourcesRedigees": 4,
   "themeOK": true,
   "galerie": [
    {
@@ -85770,231 +85893,6 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 2
- },
- {
-  "id": "f9232d16ec",
-  "titre": "hotd0g : une faille iOS critique rendue publique après l'absence de correctif d'Apple",
-  "titreOriginal": "Frustré, un chercheur publie les détails d’une faille iOS qu’Apple n’a pas corrigée",
-  "chapo": "Frustré par le silence d'Apple, un chercheur a divulgué le code d'une faille d'isolation applicative touchant iOS 15 à 27.3, permettant à une app de lire les données des autres.",
-  "resume": "Le chercheur Simon Münch a publié sur GitHub les détails de la faille hotd0g, une évasion du bac à sable d'iOS non corrigée depuis cinq ans. Cette vulnérabilité permet à une application installée de contourner l'isolation pour accéder aux fichiers d'autres apps, bien que le trousseau de sécurité reste protégé.",
-  "corps": [
-   "Le 11 décembre 2026, le chercheur en sécurité Simon Münch, connu sous le pseudonyme lostfnm, a publié sur GitHub le code d'exploitation d'une vulnérabilité baptisée hotd0g. Cette faille, qualifiée d'évasion du bac à sable (sandbox escape), affecte les versions d'iOS allant de 15.0 à la version candidate de 27.3. En détournant le service XPC lié aux Raccourcis (siriactionsd) et un défaut de validation de chemin dans PhotosFileProvider, une application ordinaire peut sortir de son cloisonnement pour lire et écrire les données d'autres applications.",
-   "La divulgation fait suite à un signalement effectué le 24 juillet 2026. Selon le chercheur, son rapport est resté sans suite pendant cinq mois, l'estimation d'un correctif pour l'automne ayant disparu du dossier. Frustré par la lenteur du programme de récompenses (bug bounty) d'Apple et craignant de perdre la paternité de sa découverte face à d'autres détenteurs du code, il a choisi la publication anticipée, renonçant ainsi à toute prime financière.",
-   "L'impact de hotd0g est significatif mais limité : l'attaque ne peut pas être menée à distance (zéro-clic) et nécessite l'installation préalable d'une application malveillante. Si elle permet d'accéder aux photos, vidéos et dossiers de bibliothèque d'autres apps, elle ne donne pas accès au Trousseau (Keychain), aux autorisations de confidentialité (TCC) ni aux données actives de l'application Santé. Le code est désormais public et a déjà été intégré par des développeurs tiers à des gestionnaires de fichiers hors App Store.",
-   "Apple n'a pas commenté publiquement cette divulgation. La mise à jour iOS 27.3, déployée le 14 décembre, corrige plusieurs centaines de failles, possiblement aidées par l'IA générative, mais ne mentionne pas spécifiquement hotd0g. Des utilisateurs rapportent que l'exploitation fonctionne toujours sur cette version et sur la première bêta d'iOS 27.4. En attendant un correctif dédié, les experts recommandent d'éviter les applications d'origine inconnue et d'installer les mises à jour système dès leur disponibilité.",
-   "Cet incident met en lumière la pression croissante sur les programmes de sécurité des grands éditeurs, submergés par une avalanche de signalements. Il rappelle aussi l'importance du cloisonnement applicatif comme pilier de la sécurité mobile et la nécessité pour les utilisateurs de rester vigilants quant à la source de leurs applications, en particulier celles installées en dehors de l'App Store."
-  ],
-  "lexique": [
-   {
-    "terme": "Bac à sable (Sandbox)",
-    "definition": "Un environnement isolé dans lequel une application s'exécute, l'empêchant d'accéder aux données ou aux ressources des autres applications ou du système d'exploitation."
-   },
-   {
-    "terme": "Évasion du bac à sable",
-    "definition": "Une technique d'exploitation qui permet à un logiciel de sortir de son environnement isolé pour accéder à des ressources système ou à des données d'autres applications."
-   },
-   {
-    "terme": "Bug bounty",
-    "definition": "Un programme de récompenses mis en place par une entreprise pour encourager les chercheurs en sécurité à signaler des vulnérabilités avant qu'elles ne soient exploitées par des attaquants."
-   },
-   {
-    "terme": "XPC",
-    "definition": "Un protocole de communication inter-processus utilisé sur macOS et iOS pour permettre à des services système et des applications d'échanger des données de manière sécurisée."
-   }
-  ],
-  "videos": [
-   "hS9dTntuqHI"
-  ],
-  "image": {
-   "url": "https://cdn.mos.cms.futurecdn.net/9quEYag5LeYZCCWATHmCCd.jpg",
-   "credit": "Photo : tomsguide.com",
-   "lien": "https://www.tomsguide.com/phones/iphones/new-ios-18-2-features",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La faille exploite une vérification de permission manquante dans le service siriactionsd (Raccourcis) qui permet de résoudre un signet de fichier sans vérifier les droits de l'appelant. Combinée à une traversée de répertoire dans PhotosFileProvider, elle permet de forger des chemins d'accès pour atteindre les conteneurs de données d'autres applications.",
-   "innovation": "La publication open-source d'un exploit fonctionnel pour une faille d'isolation applicative majeure, forçant une prise de conscience sur les délais de correction des éditeurs.",
-   "applications": "Sécurité mobile, cybersécurité, développement d'applications iOS, gestion des vulnérabilités.",
-   "limites": "L'attaque nécessite l'installation et le lancement d'une application malveillante (pas de zéro-clic). Elle ne permet pas d'accéder au Keychain, au TCC ou aux données de santé actives."
-  },
-  "format": "complet",
-  "sujetWikipedia": "iOS",
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.335,
-   "lon": -122.009
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-16T09:03:23.419Z",
-  "dateOriginale": "2026-12-16T09:00:33.000Z",
-  "majLe": "2026-12-16T13:33:52.431Z",
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/274201/frustre-un-chercheur-publie-les-details-dune-faille-ios-quapple-na-pas-corrigee/",
-    "titre": "Frustré, un chercheur publie les détails d’une faille iOS qu’Apple n’a pas corrigée",
-    "date": "2026-12-16T09:00:33.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644725-lasse-d-attendre-apple-un-chercheur-publie-une-faille-qui-laisse-une-app-iphone-fouiller-dans-les-autres.html",
-    "titre": "Lassé d’attendre Apple, un chercheur publie une faille iOS qui permet à une app de lire les données des autres",
-    "date": "2026-12-16T11:41:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/cyberguerre/2402861-excede-par-le-silence-dapple-un-chercheur-lache-hotd0g-dans-la-nature-une-faille-dios-que-personne-na-encore-corrigee.html",
-    "titre": "Excédé par le silence d’Apple, un chercheur lâche « hotd0g » dans la nature, une faille d’iOS que personne n’a encore corrigée",
-    "date": "2026-12-16T13:26:42.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://developer.apple.com/news/images/og/ios-17-og.jpg",
-    "credit": "Photo : storage.googleapis.com",
-    "lien": "https://storage.googleapis.com/dejsdxllxjubee/apple-ios-definition.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.apple.com/newsroom/images/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/article/Apple-WWDC24-iOS-18-Home-Screen-dark-effect-240610_inline.jpg.large_2x.jpg",
-    "credit": "Photo : apple.com",
-    "lien": "https://www.apple.com/th/newsroom/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.shopify.com/s/files/1/0694/0242/7619/files/ios-26-vs-ios-18-2.jpg?v=1758158791",
-    "credit": "Photo : esrtech.com",
-    "lien": "https://www.esrtech.com/fr-eu/blogs/tech-gadgets/ios-26-vs-ios-18-which-one-is-better",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/f9vjvSRZEnvv9rR3q9vCXg.jpg",
-    "credit": "Photo : techradar.com",
-    "lien": "https://www.techradar.com/phones/ios/ios-17-is-launching-today-here-are-the-7-features-im-most-looking-forward-to",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "d78b0d81c2",
-  "titre": "LG intègre une quatrième couleur à ses écrans RGB MiniLED",
-  "titreOriginal": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB",
-  "chapo": "LG dévoile un téléviseur LCD de 116 pouces doté d'un rétroéclairage à quatre couleurs, intégrant des diodes cyan pour enrichir la palette chromatique.",
-  "resume": "Le fabricant coréen LG a présenté un téléviseur de 116 pouces équipé d'un rétroéclairage RGB enrichi de diodes cyan. Cette technologie vise à améliorer la précision des nuances intermédiaires et la densité lumineuse de l'écran.",
-  "corps": [
-   "À l'approche du CES 2027, LG fait évoluer sa technologie d'affichage avec le modèle MRGB99, un téléviseur LCD de 116 pouces baptisé Quad Color Micro RGB AI. Contrairement aux systèmes traditionnels se contentant du rouge, du vert et du bleu, ce rétroéclairage intègre des diodes cyan pour affiner la restitution des couleurs entre le bleu et le vert.",
-   "Pour optimiser ce dispositif, le constructeur a réduit de 33 % la taille de ses diodes par rapport à l'année précédente et introduit un nouveau système de filtrage, le Quad Color Enhancer. L'appareil est également piloté par le processeur Alpha 11 AI Processor 27 et intègre une fréquence de 180 Hz destinée aux joueurs, bien qu'aucun tarif n'ait encore été communiqué."
-  ],
-  "lexique": [
-   {
-    "terme": "Rétroéclairage RGB MiniLED",
-    "definition": "Système d'éclairage par mini-diodes de couleurs primaires (rouge, vert, bleu) placé derrière une dalle LCD pour illuminer l'image."
-   },
-   {
-    "terme": "BT.2020",
-    "definition": "Norme internationale définissant un espace colorimétrique étendu pour la télévision ultra haute définition."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2487538/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système utilise des diodes rouges, vertes, bleues et cyan pilotées individuellement pour le rétroéclairage d'une dalle LCD, associé à un filtrage colorimétrique spécifique afin de réduire les interférences entre les zones de l'image.",
-   "applications": "Affichage vidéo haute fidélité pour les téléviseurs grand public et usage vidéoludique."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "LG Corp",
-  "lieu": {
-   "nom": "Séoul, Corée du Sud",
-   "lat": 37.566,
-   "lon": 126.978
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": true,
-  "score": 59,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-16T09:03:23.419Z",
-  "dateOriginale": "2026-12-16T08:55:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
-    "titre": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB",
-    "date": "2026-12-16T08:55:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic.com",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZS1Eei12WEJKXzNsUkNRczlDLUtHY3JMa0Y0Z0tsUmpLcEtwTTVxeFZBek1TRzNvejJRaGdQOW80R05lZ3B4dlEzUS0zRGFOYnF3QnVlelRGQXQzMng5bkhZVFNIand3TG9VOVVWXzM2MGxTY2x4Sm1HWC0zVERsSkRhd3g5NjBnZ3Q3dnZpakdqaV9mVnZkTG8yQ1dyMWtzWWJMeVFGQ09VU2JMUlpodDVLYUhzTG9RQk9IeVUxcDdicUtVSmxhWXpXVQ?oc=5",
-    "titre": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB",
-    "date": "2026-12-16T08:55:00.000Z",
-    "langue": "fr",
-    "extrait": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB. Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB Clubic.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Yeouido_Park_%28%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90%29_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg/1280px-Yeouido_Park_%28%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90%29_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Seoul Metropolitan Government — CC BY 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Yeouido_Park_(%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90)_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/87bd507c2487538/1600x900/smart/lg-mrgb99.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2479786/raw.webp?fit=smartCrop&width=720&height=300&hash=b7d44273cddfe2dd159830e68fc1794042c9edd6",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2487004/raw.webp?fit=smartCrop&width=720&height=300&hash=ca417439d37b78b5247a1f051a4999ae945e6b27",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2481697/raw.webp?fit=smartCrop&width=720&height=300&hash=062b5a7e35104ab0b9ed915d03863256d3dec4f4",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]

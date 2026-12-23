@@ -99928,5 +99928,230 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "f9232d16ec",
+  "titre": "hotd0g : une faille iOS critique rendue publique après l'absence de correctif d'Apple",
+  "titreOriginal": "Frustré, un chercheur publie les détails d’une faille iOS qu’Apple n’a pas corrigée",
+  "chapo": "Frustré par le silence d'Apple, un chercheur a divulgué le code d'une faille d'isolation applicative touchant iOS 15 à 27.3, permettant à une app de lire les données des autres.",
+  "resume": "Le chercheur Simon Münch a publié sur GitHub les détails de la faille hotd0g, une évasion du bac à sable d'iOS non corrigée depuis cinq ans. Cette vulnérabilité permet à une application installée de contourner l'isolation pour accéder aux fichiers d'autres apps, bien que le trousseau de sécurité reste protégé.",
+  "corps": [
+   "Le 11 décembre 2026, le chercheur en sécurité Simon Münch, connu sous le pseudonyme lostfnm, a publié sur GitHub le code d'exploitation d'une vulnérabilité baptisée hotd0g. Cette faille, qualifiée d'évasion du bac à sable (sandbox escape), affecte les versions d'iOS allant de 15.0 à la version candidate de 27.3. En détournant le service XPC lié aux Raccourcis (siriactionsd) et un défaut de validation de chemin dans PhotosFileProvider, une application ordinaire peut sortir de son cloisonnement pour lire et écrire les données d'autres applications.",
+   "La divulgation fait suite à un signalement effectué le 24 juillet 2026. Selon le chercheur, son rapport est resté sans suite pendant cinq mois, l'estimation d'un correctif pour l'automne ayant disparu du dossier. Frustré par la lenteur du programme de récompenses (bug bounty) d'Apple et craignant de perdre la paternité de sa découverte face à d'autres détenteurs du code, il a choisi la publication anticipée, renonçant ainsi à toute prime financière.",
+   "L'impact de hotd0g est significatif mais limité : l'attaque ne peut pas être menée à distance (zéro-clic) et nécessite l'installation préalable d'une application malveillante. Si elle permet d'accéder aux photos, vidéos et dossiers de bibliothèque d'autres apps, elle ne donne pas accès au Trousseau (Keychain), aux autorisations de confidentialité (TCC) ni aux données actives de l'application Santé. Le code est désormais public et a déjà été intégré par des développeurs tiers à des gestionnaires de fichiers hors App Store.",
+   "Apple n'a pas commenté publiquement cette divulgation. La mise à jour iOS 27.3, déployée le 14 décembre, corrige plusieurs centaines de failles, possiblement aidées par l'IA générative, mais ne mentionne pas spécifiquement hotd0g. Des utilisateurs rapportent que l'exploitation fonctionne toujours sur cette version et sur la première bêta d'iOS 27.4. En attendant un correctif dédié, les experts recommandent d'éviter les applications d'origine inconnue et d'installer les mises à jour système dès leur disponibilité.",
+   "Cet incident met en lumière la pression croissante sur les programmes de sécurité des grands éditeurs, submergés par une avalanche de signalements. Il rappelle aussi l'importance du cloisonnement applicatif comme pilier de la sécurité mobile et la nécessité pour les utilisateurs de rester vigilants quant à la source de leurs applications, en particulier celles installées en dehors de l'App Store."
+  ],
+  "lexique": [
+   {
+    "terme": "Bac à sable (Sandbox)",
+    "definition": "Un environnement isolé dans lequel une application s'exécute, l'empêchant d'accéder aux données ou aux ressources des autres applications ou du système d'exploitation."
+   },
+   {
+    "terme": "Évasion du bac à sable",
+    "definition": "Une technique d'exploitation qui permet à un logiciel de sortir de son environnement isolé pour accéder à des ressources système ou à des données d'autres applications."
+   },
+   {
+    "terme": "Bug bounty",
+    "definition": "Un programme de récompenses mis en place par une entreprise pour encourager les chercheurs en sécurité à signaler des vulnérabilités avant qu'elles ne soient exploitées par des attaquants."
+   },
+   {
+    "terme": "XPC",
+    "definition": "Un protocole de communication inter-processus utilisé sur macOS et iOS pour permettre à des services système et des applications d'échanger des données de manière sécurisée."
+   }
+  ],
+  "videos": [
+   "hS9dTntuqHI"
+  ],
+  "image": {
+   "url": "https://cdn.mos.cms.futurecdn.net/9quEYag5LeYZCCWATHmCCd.jpg",
+   "credit": "Photo : tomsguide.com",
+   "lien": "https://www.tomsguide.com/phones/iphones/new-ios-18-2-features",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite une vérification de permission manquante dans le service siriactionsd (Raccourcis) qui permet de résoudre un signet de fichier sans vérifier les droits de l'appelant. Combinée à une traversée de répertoire dans PhotosFileProvider, elle permet de forger des chemins d'accès pour atteindre les conteneurs de données d'autres applications.",
+   "innovation": "La publication open-source d'un exploit fonctionnel pour une faille d'isolation applicative majeure, forçant une prise de conscience sur les délais de correction des éditeurs.",
+   "applications": "Sécurité mobile, cybersécurité, développement d'applications iOS, gestion des vulnérabilités.",
+   "limites": "L'attaque nécessite l'installation et le lancement d'une application malveillante (pas de zéro-clic). Elle ne permet pas d'accéder au Keychain, au TCC ou aux données de santé actives."
+  },
+  "format": "complet",
+  "sujetWikipedia": "iOS",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.335,
+   "lon": -122.009
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-16T09:03:23.419Z",
+  "dateOriginale": "2026-12-16T09:00:33.000Z",
+  "majLe": "2026-12-16T13:33:52.431Z",
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274201/frustre-un-chercheur-publie-les-details-dune-faille-ios-quapple-na-pas-corrigee/",
+    "titre": "Frustré, un chercheur publie les détails d’une faille iOS qu’Apple n’a pas corrigée",
+    "date": "2026-12-16T09:00:33.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644725-lasse-d-attendre-apple-un-chercheur-publie-une-faille-qui-laisse-une-app-iphone-fouiller-dans-les-autres.html",
+    "titre": "Lassé d’attendre Apple, un chercheur publie une faille iOS qui permet à une app de lire les données des autres",
+    "date": "2026-12-16T11:41:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2402861-excede-par-le-silence-dapple-un-chercheur-lache-hotd0g-dans-la-nature-une-faille-dios-que-personne-na-encore-corrigee.html",
+    "titre": "Excédé par le silence d’Apple, un chercheur lâche « hotd0g » dans la nature, une faille d’iOS que personne n’a encore corrigée",
+    "date": "2026-12-16T13:26:42.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://developer.apple.com/news/images/og/ios-17-og.jpg",
+    "credit": "Photo : storage.googleapis.com",
+    "lien": "https://storage.googleapis.com/dejsdxllxjubee/apple-ios-definition.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.apple.com/newsroom/images/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/article/Apple-WWDC24-iOS-18-Home-Screen-dark-effect-240610_inline.jpg.large_2x.jpg",
+    "credit": "Photo : apple.com",
+    "lien": "https://www.apple.com/th/newsroom/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.shopify.com/s/files/1/0694/0242/7619/files/ios-26-vs-ios-18-2.jpg?v=1758158791",
+    "credit": "Photo : esrtech.com",
+    "lien": "https://www.esrtech.com/fr-eu/blogs/tech-gadgets/ios-26-vs-ios-18-which-one-is-better",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/f9vjvSRZEnvv9rR3q9vCXg.jpg",
+    "credit": "Photo : techradar.com",
+    "lien": "https://www.techradar.com/phones/ios/ios-17-is-launching-today-here-are-the-7-features-im-most-looking-forward-to",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "d78b0d81c2",
+  "titre": "LG intègre une quatrième couleur à ses écrans RGB MiniLED",
+  "titreOriginal": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB",
+  "chapo": "LG dévoile un téléviseur LCD de 116 pouces doté d'un rétroéclairage à quatre couleurs, intégrant des diodes cyan pour enrichir la palette chromatique.",
+  "resume": "Le fabricant coréen LG a présenté un téléviseur de 116 pouces équipé d'un rétroéclairage RGB enrichi de diodes cyan. Cette technologie vise à améliorer la précision des nuances intermédiaires et la densité lumineuse de l'écran.",
+  "corps": [
+   "À l'approche du CES 2027, LG fait évoluer sa technologie d'affichage avec le modèle MRGB99, un téléviseur LCD de 116 pouces baptisé Quad Color Micro RGB AI. Contrairement aux systèmes traditionnels se contentant du rouge, du vert et du bleu, ce rétroéclairage intègre des diodes cyan pour affiner la restitution des couleurs entre le bleu et le vert.",
+   "Pour optimiser ce dispositif, le constructeur a réduit de 33 % la taille de ses diodes par rapport à l'année précédente et introduit un nouveau système de filtrage, le Quad Color Enhancer. L'appareil est également piloté par le processeur Alpha 11 AI Processor 27 et intègre une fréquence de 180 Hz destinée aux joueurs, bien qu'aucun tarif n'ait encore été communiqué."
+  ],
+  "lexique": [
+   {
+    "terme": "Rétroéclairage RGB MiniLED",
+    "definition": "Système d'éclairage par mini-diodes de couleurs primaires (rouge, vert, bleu) placé derrière une dalle LCD pour illuminer l'image."
+   },
+   {
+    "terme": "BT.2020",
+    "definition": "Norme internationale définissant un espace colorimétrique étendu pour la télévision ultra haute définition."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487538/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système utilise des diodes rouges, vertes, bleues et cyan pilotées individuellement pour le rétroéclairage d'une dalle LCD, associé à un filtrage colorimétrique spécifique afin de réduire les interférences entre les zones de l'image.",
+   "applications": "Affichage vidéo haute fidélité pour les téléviseurs grand public et usage vidéoludique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "LG Corp",
+  "lieu": {
+   "nom": "Séoul, Corée du Sud",
+   "lat": 37.566,
+   "lon": 126.978
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-16T09:03:23.419Z",
+  "dateOriginale": "2026-12-16T08:55:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "titre": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB",
+    "date": "2026-12-16T08:55:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZS1Eei12WEJKXzNsUkNRczlDLUtHY3JMa0Y0Z0tsUmpLcEtwTTVxeFZBek1TRzNvejJRaGdQOW80R05lZ3B4dlEzUS0zRGFOYnF3QnVlelRGQXQzMng5bkhZVFNIand3TG9VOVVWXzM2MGxTY2x4Sm1HWC0zVERsSkRhd3g5NjBnZ3Q3dnZpakdqaV9mVnZkTG8yQ1dyMWtzWWJMeVFGQ09VU2JMUlpodDVLYUhzTG9RQk9IeVUxcDdicUtVSmxhWXpXVQ?oc=5",
+    "titre": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB",
+    "date": "2026-12-16T08:55:00.000Z",
+    "langue": "fr",
+    "extrait": "Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB. Après Hisense, LG ajoute une quatrième couleur au rétroéclairage de ses téléviseurs RGB Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Yeouido_Park_%28%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90%29_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg/1280px-Yeouido_Park_%28%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90%29_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Seoul Metropolitan Government — CC BY 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Yeouido_Park_(%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90)_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/87bd507c2487538/1600x900/smart/lg-mrgb99.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2479786/raw.webp?fit=smartCrop&width=720&height=300&hash=b7d44273cddfe2dd159830e68fc1794042c9edd6",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487004/raw.webp?fit=smartCrop&width=720&height=300&hash=ca417439d37b78b5247a1f051a4999ae945e6b27",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2481697/raw.webp?fit=smartCrop&width=720&height=300&hash=062b5a7e35104ab0b9ed915d03863256d3dec4f4",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644704-apres-hisense-lg-ajoute-une-quatrieme-couleur-au-retroeclairage-de-ses-televiseurs-rgb.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
