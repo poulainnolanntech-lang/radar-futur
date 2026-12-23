@@ -1,5 +1,69 @@
 [
  {
+  "id": "92da8b2a8e",
+  "titre": "M5Stack Cardputer : un ordinateur de poche sous Linux pour les bidouilleurs",
+  "titreOriginal": "Clavier, écran, prise jack : ce minuscule ordinateur sous Linux a tout d’un grand",
+  "chapo": "Le fabricant M5Stack dévoile une nouvelle version de son Cardputer, intégrant la carte de développement Arduino UNO Q pour offrir une machine Linux miniature et ultra-connectée.",
+  "resume": "Ce micro-ordinateur compact embarque un processeur Qualcomm et un microcontrôleur pour allier puissance de calcul et contrôle électronique. Destiné aux passionnés, il permet de créer des projets personnalisés grâce à son écosystème matériel complet.",
+  "corps": [
+   "Le nouveau Cardputer de M5Stack se distingue par son intégration de la carte Arduino UNO Q, transformant cet appareil de poche en une véritable station de travail Linux. Sous le capot, on retrouve le processeur Qualcomm Dragonwing QRB2210, doté de quatre cœurs Cortex-A53 cadencés à 2 GHz, couplé à 2 Go de RAM et 16 Go de stockage eMMC. Un microcontrôleur STM32U585 assure le pilotage en temps réel des composants, une caractéristique héritée de l'univers Arduino qui ravira les amateurs de prototypage électronique.",
+   "Malgré son format réduit, l'appareil ne fait pas de compromis sur l'équipement : écran LCD de 1,9 pouce, clavier de 46 touches, capteur photo de 8 Mpx, et connectivité infrarouge. La connectique est pensée pour l'évolutivité avec des ports Qwiic et Grove permettant d'ajouter des capteurs sans soudure. Le constructeur développe également CPOS, un environnement Linux dédié, pour faciliter le partage d'applications au sein de la communauté. Les précommandes sont attendues pour le premier trimestre 2027."
+  ],
+  "lexique": [
+   {
+    "terme": "eMMC",
+    "definition": "Type de mémoire flash intégrée, couramment utilisée dans les appareils mobiles et embarqués pour son faible encombrement et sa consommation d'énergie réduite."
+   },
+   {
+    "terme": "Qwiic / Grove",
+    "definition": "Systèmes de connecteurs standardisés permettant de brancher facilement des capteurs et des modules électroniques à une carte de développement sans avoir besoin de souder."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'appareil combine un processeur d'application (Qualcomm) pour gérer le système d'exploitation Linux et un microcontrôleur (STM32) pour la gestion des entrées/sorties et des composants électroniques, permettant une interaction directe avec le matériel.",
+   "applications": "Prototypage électronique, télécommande universelle, saisie de lignes de commande en mobilité, développement d'applications embarquées et domotique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "M5Stack",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "produitsCites": [
+   {
+    "nom": "Cardputer"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-23T07:46:30.922Z",
+  "dateOriginale": "2026-12-23T07:33:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/23/clavier-ecran-prise-jack-ce-minuscule-ordinateur-sous-linux-a-tout-dun-grand/",
+    "titre": "Clavier, écran, prise jack : ce minuscule ordinateur sous Linux a tout d’un grand",
+    "date": "2026-12-23T07:33:26.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "36c9bed16b",
   "titre": "100% électrique : le prix « Car of the Year » fait sa révolution",
   "titreOriginal": "Recharge des voitures électriques : l'inégalité qui a mis Philippe en colère en 2026",
@@ -86127,102 +86191,6 @@
     "url": "https://www.cours-gratuit.com/images/blog/3826/id-3826-2.png",
     "credit": "Photo : cours-gratuit.com",
     "lien": "https://www.cours-gratuit.com/blog/dropshipping-cdiscount",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "63ed3780b4",
-  "titre": "Google Lyria 4 : l’IA qui transforme un hummed en chanson complète",
-  "titreOriginal": "Lyria 4 : Google transforme un air fredonné en chanson de 5 minutes",
-  "chapo": "Google dévoile Lyria 4, son nouveau modèle d’intelligence artificielle capable de créer, éditer et traduire des morceaux à partir d’un simple air fredonné ou d’un extrait audio de quelques secondes.",
-  "resume": "Lyria 4 génère des pistes de 45 s à 5 min en 48 kHz, avec planification horodatée, édition piste par piste et traduction des paroles. Le service s’appuie sur Gemini et intègre une signature numérique SynthID pour tracer l’origine artificielle des morceaux.",
-  "corps": [
-   "Lyria 4, la dernière version du modèle musical de Google, permet de passer d’un hummed de 5 à 20 secondes à une composition complète incluant batterie, basse, refrain et paroles. Le système établit d’abord un plan horodaté détaillant structure, tempo (BPM), instruments et texte avant de générer le son, offrant ainsi une qualité 48 kHz supérieure au CD. Il accepte aussi des riffs de guitare ou des boucles rythmiques comme point de départ.",
-   "Grâce à une édition fine des stems – les pistes séparées de voix, batterie, basse, etc. – Lyria 4 peut remplacer ou modifier un instrument, réécrire un passage ou traduire les paroles tout en conservant le timbre original. Chaque morceau porte un tatouage numérique SynthID, une signature inaudible qui indique son origine IA, répondant aux enjeux de droits d’auteur."
-  ],
-  "lexique": [
-   {
-    "terme": "stems",
-    "definition": "Pistes audio séparées d’un enregistrement (voix, batterie, basse, etc.) permettant une édition indépendante de chaque élément."
-   },
-   {
-    "terme": "SynthID",
-    "definition": "Signature numérique inaudible intégrée aux pistes générées pour identifier leur origine artificielle."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/1280px-Googleplex_HQ_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Asoundd — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Googleplex_HQ_(cropped).jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le modèle analyse l’extrait audio, crée un plan musical horodaté (structure, tempo, instrumentation) puis génère chaque stem séparément. L’utilisateur peut ensuite intervenir sur chaque piste ou demander une traduction, le tout grâce à des réseaux de neurones entraînés sur les contenus de YouTube et de Google.",
-   "applications": "Création rapide de démos musicales, assistance aux compositeurs, production de bandes‑son originales pour jeux ou publicités, traduction de chansons existantes tout en conservant la voix originale."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Google",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
-  },
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T06:48:24.271Z",
-  "dateOriginale": "2026-12-16T06:38:21.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3366703_lyria-4-google-transforme-un-air-fredonne-en-chanson-de-5-minutes",
-    "titre": "Lyria 4 : Google transforme un air fredonné en chanson de 5 minutes",
-    "date": "2026-12-16T06:38:21.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://s2-oglobo.glbimg.com/aGoIlNoSdcAQMNhoSTlc7QAjsOI=/0x0:3998x2667/888x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2024/d/6/dd1cuHRrG2BklTfj3Vtg/google-franca-bloomberg.jpg",
-    "credit": "Photo : oglobo.globo.com",
-    "lien": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/03/google-lanca-ferramenta-para-medir-quantos-cliques-vem-de-buscas-feitas-com-inteligencia-artificial.ghtml",
-    "ia": false
-   },
-   {
-    "url": "https://c8.alamy.com/compfr/eyt4h1/moteur-de-recherche-google-homepage-eyt4h1.jpg",
-    "credit": "Photo : alamyimages.fr",
-    "lien": "https://www.alamyimages.fr/photos-images/page-d'accueil-google.html",
-    "ia": false
-   },
-   {
-    "url": "https://1.bp.blogspot.com/-hQITp3hNIFk/TtcvQfgGthI/AAAAAAAA7qM/FMyv9Uk_YrM/s640/google-home-dec2011.png",
-    "credit": "Photo : googlesystem.blogspot.com",
-    "lien": "https://googlesystem.blogspot.com/2011/",
-    "ia": false
-   },
-   {
-    "url": "https://www.pngmart.com/files/22/Google-PNG-Background-Image.png",
-    "credit": "Photo : pngmart.com",
-    "lien": "https://www.pngmart.com/image/tag/google",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.images.express.co.uk/img/dynamic/1/590x/Google-1012664.jpg?r=1536035367136",
-    "credit": "Photo : landbars.wordpress.com",
-    "lien": "https://landbars.wordpress.com/category/google/",
     "ia": false
    }
   ],
