@@ -102183,5 +102183,88 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "71732b57f5",
+  "titre": "Pendlock : le malware qui s'adapte à chaque victime",
+  "titreOriginal": "Pendlock, le malware Windows qui génère un exemplaire unique pour chaque machine ciblée",
+  "chapo": "Découvert par Bitdefender, Pendlock est une porte dérobée sophistiquée conçue pour échapper aux outils de sécurité classiques en personnalisant son code pour chaque cible.",
+  "resume": "Ce logiciel malveillant utilise une validation manuelle et un chiffrement unique par machine pour contourner les analyses en bac à sable. Il permet aux attaquants de prendre le contrôle total des systèmes Windows infectés.",
+  "corps": [
+   "Le fonctionnement de Pendlock repose sur une stratégie de déploiement dite « à la demande ». Un premier module, appelé stager, contacte les serveurs des attaquants en transmettant des informations sur la machine cible, comme son nom et son domaine Active Directory. Le malware attend ensuite une validation manuelle avant de télécharger la charge utile principale, qui est spécifiquement chiffrée pour l'ordinateur visé. Cette approche rend le logiciel inexploitable dans un environnement de test ou une sandbox, car il refuse de s'exécuter ailleurs que sur la machine prévue.",
+   "Une fois actif, Pendlock offre des capacités étendues : exécution de commandes à distance, transfert de fichiers, élévation de privilèges et espionnage via la capture de frappes clavier ou d'écran. Comme le hash du fichier change à chaque infection, les méthodes de détection basées sur les signatures sont inefficaces. Les experts recommandent désormais de surveiller les comportements suspects, notamment l'injection de code dans des processus système légitimes, une technique utilisée par ce malware pour se dissimuler."
+  ],
+  "lexique": [
+   {
+    "terme": "Sandbox",
+    "definition": "Environnement informatique isolé et sécurisé permettant d'exécuter des programmes suspects sans risquer d'endommager le système principal."
+   },
+   {
+    "terme": "Backdoor",
+    "definition": "Méthode secrète permettant de contourner l'authentification normale pour accéder à un système informatique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487559/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644722-pendlock-le-malware-windows-qui-genere-un-exemplaire-unique-pour-chaque-machine-ciblee.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le malware utilise un module stager pour valider l'infection auprès d'un serveur distant, puis télécharge une charge utile personnalisée et chiffrée spécifiquement pour la machine cible, empêchant toute analyse en sandbox.",
+   "applications": "Espionnage industriel, vol de données, extorsion, prise de contrôle de serveurs et postes de travail."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Bucarest, Roumanie",
+   "lat": 44.427,
+   "lon": 26.102
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T10:40:56.761Z",
+  "dateOriginale": "2026-12-16T10:19:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644722-pendlock-le-malware-windows-qui-genere-un-exemplaire-unique-pour-chaque-machine-ciblee.html",
+    "titre": "Pendlock, le malware Windows qui génère un exemplaire unique pour chaque machine ciblée",
+    "date": "2026-12-16T10:19:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/2fcbf2f22487559/2500x1407/smart/cyberattaque.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644722-pendlock-le-malware-windows-qui-genere-un-exemplaire-unique-pour-chaque-machine-ciblee.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2484976/raw.webp?fit=smartCrop&width=720&height=300&hash=25f31d4bda1ad50eae02f3dc41cc4849f013067b",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644722-pendlock-le-malware-windows-qui-genere-un-exemplaire-unique-pour-chaque-machine-ciblee.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2485966/raw.webp?fit=smartCrop&width=720&height=300&hash=3153d6f374d21efeb7cda948fced8074c4500295",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644722-pendlock-le-malware-windows-qui-genere-un-exemplaire-unique-pour-chaque-machine-ciblee.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
