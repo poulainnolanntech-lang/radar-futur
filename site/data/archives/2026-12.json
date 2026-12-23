@@ -103638,5 +103638,158 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "d5c1ee05de",
+  "titre": "Renault maintient la pression sur Verkor et mise sur Wandercraft",
+  "titreOriginal": "« J’attends mes batteries » : le patron de Renault maintient la pression sur Verkor, mais salue une autre start-up française",
+  "chapo": "Le groupe Renault fait le point sur ses partenariats avec des start-up françaises, entre retards de production pour les batteries Verkor et avancées prometteuses des robots humanoïdes de Wandercraft.",
+  "resume": "Renault exprime son impatience face aux retards de production de son fournisseur de batteries Verkor, tout en saluant les progrès du robot humanoïde Calvin développé avec Wandercraft. Le constructeur automobile poursuit également ses investissements dans l'automatisation de ses usines et les alliances technologiques.",
+  "corps": [
+   "Lors du salon Adopt AI à Paris, le directeur général du groupe Renault, François Provost, a fait le point sur les alliances nouées avec de jeunes entreprises technologiques françaises. Malgré une participation de 11,6 % dans Verkor, le constructeur automobile fait face à des retards de production importants, l'obligeant notamment à renoncer à équiper son nouveau Master électrique avec les batteries de l'entreprise française. Le dirigeant rappelle toutefois qu'il faut de nombreuses années pour maîtriser cette filière industrielle et appelle les pouvoirs publics à maintenir leur soutien.",
+   "En revanche, la collaboration avec la start-up Wandercraft donne entière satisfaction. Les deux entreprises développent conjointement Calvin, un robot humanoïde capable de manipuler des charges allant jusqu'à 50 kg. Actuellement expérimenté dans l'usine de Douai pour manipuler des pneumatiques, ce robot vise à réduire la pénibilité des tâches. Renault prévoit d'en déployer 350 exemplaires dans ses usines françaises et espagnoles d'ici la fin de l'année 2027."
+  ],
+  "lexique": [
+   {
+    "terme": "Robot humanoïde",
+    "definition": "Robot doté d'une morphologie générale simulant celle d'un être humain, conçu pour évoluer dans des environnements conçus pour l'homme."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bevolt.com/media/2026/12/wandercraft-renault-batteries-robots-scaled.jpg",
+   "credit": "Photo : Automobile Propre",
+   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/innovation/356970-jattends-mes-batteries-le-patron-de-renault-maintient-la-pression-sur-verkor-mais-salue-une-autre-start-up-francaise/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le robot humanoïde Calvin, développé par Wandercraft et testé par Renault, est capable de manipuler des charges lourdes telles que des pneumatiques pour soulager les opérateurs sur les lignes de production.",
+   "applications": "Automatisation des tâches de manutention et réduction de la pénibilité dans les usines de fabrication automobile."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Renault",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "robotique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T12:02:47.244Z",
+  "dateOriginale": "2026-12-16T12:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/innovation/356970-jattends-mes-batteries-le-patron-de-renault-maintient-la-pression-sur-verkor-mais-salue-une-autre-start-up-francaise/",
+    "titre": "« J’attends mes batteries » : le patron de Renault maintient la pression sur Verkor, mais salue une autre start-up française",
+    "date": "2026-12-16T12:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Renault_Technocentre%2C_entr%C3%A9e_de_l%27Avanc%C3%A9e.jpg/1280px-Renault_Technocentre%2C_entr%C3%A9e_de_l%27Avanc%C3%A9e.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wizly-08 — CC BY 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Renault_Technocentre,_entr%C3%A9e_de_l%27Avanc%C3%A9e.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "1f485a2c39",
+  "titre": "L'IA de Google résout une énigme informatique vieille de 35 ans",
+  "titreOriginal": "Le problème des « dictionnaires déterministes » : l’IA de Google a aidé à résoudre une énigme informatique vieille de 35 ans",
+  "chapo": "Une preuve générée par Gemini 4 et vérifiée par Lean 4 démontre que le hasard est indispensable aux tables de hachage pour garantir des performances optimales face à un adversaire malveillant.",
+  "resume": "Deux chercheurs ont prouvé qu'aucune méthode déterministe ne peut garantir des recherches rapides en mémoire limitée. Cette découverte, assistée par l'IA, confirme la nécessité du hasard dans les fonctions de hachage.",
+  "corps": [
+   "Le 15 décembre, Google Research a annoncé la résolution d'un problème ouvert depuis 35 ans en informatique théorique. Les chercheurs Sorrachai Yingchareonthawornchai (EPFL) et Goran Zuzic (Google) ont démontré qu'il est impossible de concevoir une structure de données déterministe qui assure des temps de recherche et d'ajout constants (O(1)) avec une mémoire proportionnelle au nombre d'entrées, si un adversaire peut anticiper le système. En d'autres termes, sans élément aléatoire, un attaquant pourrait provoquer des collisions massives dans les tables de hachage, dégradant drastiquement les performances des bases de données et des systèmes d'indexation.",
+   "La particularité de cette étude réside dans la méthode utilisée : l'essentiel de la preuve formelle a été généré par le modèle d'IA Gemini 4 Neon. Cette démonstration a ensuite été rigoureusement vérifiée à l'aide de l'assistant de preuve Lean 4, garantissant sa validité mathématique. Bien que l'article ait été déposé sur arXiv le 9 décembre, il n'a pas encore fait l'objet d'une évaluation par les pairs, une étape cruciale avant sa publication officielle dans une revue scientifique. Cette avancée souligne le rôle croissant de l'IA dans la résolution de problèmes fondamentaux de l'informatique.",
+   "L'implication pratique est directe pour tous les systèmes qui gèrent de grandes quantités de données, des réseaux sociaux aux bases de données d'entreprise. Le hasard dans les fonctions de hachage n'est pas un simple choix de conception, mais une nécessité théorique pour préserver la robustesse des systèmes face aux attaques ciblées. Cette confirmation théorique renforce la confiance dans les architectures actuelles qui intègrent de l'aléatoire pour sécuriser et accélérer l'accès à l'information."
+  ],
+  "lexique": [
+   {
+    "terme": "Table de hachage",
+    "definition": "Structure de données permettant d'associer des clés à des valeurs pour un accès rapide, en utilisant une fonction mathématique pour déterminer l'emplacement de stockage."
+   },
+   {
+    "terme": "Fonction de hachage",
+    "definition": "Algorithme qui transforme une donnée d'entrée (comme un mot de passe ou un nom) en une valeur fixe, utilisée pour localiser l'information dans une table de hachage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.numerama.com/wp-content/themes/numerama-next/dist/images/premium/iPhone-16-pro-vDJtn9o4_vzSsPIGCFDc5.png",
+   "credit": "Photo : Numerama",
+   "lien": "https://www.numerama.com/tech/2402747-le-probleme-des-dictionnaires-deterministes-lia-de-google-a-aide-a-resoudre-une-enigme-informatique-vieille-de-35-ans.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La preuve utilise des arguments de complexité computationnelle pour montrer qu'un adversaire déterministe peut exploiter les faiblesses d'une table de hachage non aléatoire. L'IA Gemini 4 a généré les étapes de la démonstration, qui ont été validées par le vérificateur de preuves formelles Lean 4.",
+   "applications": "Optimisation et sécurisation des tables de hachage, bases de données, systèmes de gestion de contenu et algorithmes d'indexation en temps réel."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google Research",
+  "lieu": {
+   "nom": "Zurich, Suisse",
+   "lat": 47.377,
+   "lon": 8.542
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 52,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T11:47:09.789Z",
+  "dateOriginale": "2026-12-16T11:45:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2402747-le-probleme-des-dictionnaires-deterministes-lia-de-google-a-aide-a-resoudre-une-enigme-informatique-vieille-de-35-ans.html",
+    "titre": "Le problème des « dictionnaires déterministes » : l’IA de Google a aidé à résoudre une énigme informatique vieille de 35 ans",
+    "date": "2026-12-16T11:45:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.futura-sciences.com/sources/images/actu/google-definition.jpg",
+    "credit": "Photo : futura-sciences.com",
+    "lien": "https://www.futura-sciences.com/tech/definitions/google-google-3987/",
+    "ia": false
+   },
+   {
+    "url": "https://play-lh.googleusercontent.com/GCsSBgR93cedwf2weP7s6VPsBitwir9ioOO0DYjLydIjdCkfQEv0GQzK34ky96L6XMc",
+    "credit": "Photo : play.google.com",
+    "lien": "https://play.google.com/store/apps/details?id=com.google.android.apps.adm&hl=ln",
+    "ia": false
+   },
+   {
+    "url": "https://cdn8.futura-sciences.com/s640/images/Google-Copilot.jpg",
+    "credit": "Photo : futura-sciences.com",
+    "lien": "https://www.futura-sciences.com/tech/questions-reponses/internet-google-moteurs-ia-evolue-recherche-information-ligne-24788/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
