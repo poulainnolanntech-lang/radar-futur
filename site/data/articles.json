@@ -1,5 +1,612 @@
 [
  {
+  "id": "3df538961f",
+  "titre": "PyMilvus 3.0.6 détourné pour voler des clés cloud et IA",
+  "titreOriginal": "PyMilvus release hijacked to target cloud and AI developer credentials",
+  "chapo": "Une version compromise de la bibliothèque Python PyMilvus a tenté de dérober des identifiants cloud et d'outils d'IA, avant d'échouer à cause d'un bug.",
+  "resume": "La version 3.0.6 de PyMilvus, le kit de développement officiel de la base de données vectorielle open source Milvus, a été publiée avec un code malveillant via le propre circuit de diffusion du projet. Visant les identifiants de services cloud, de dépôts de code et d'outils d'IA, le logiciel malveillant a été retiré de PyPI en une trentaine de minutes et contenait une erreur de programmation qui a apparemment bloqué l'envoi des données.",
+  "corps": [
+   "Des chercheurs en cybersécurité ont alerté sur la compromission de la version 3.0.6 de PyMilvus, le kit de développement logiciel (SDK) officiel en Python de la base de données vectorielle open source Milvus, éditée par Zilliz. D'après les statistiques de PyPI citées par Socket, ce paquet enregistre plus de 800 000 téléchargements par semaine. Un code malveillant a été injecté directement dans la branche principale du projet par le biais du compte d'automatisation sre-ci-robot, sous l'intitulé « fix: module initialization update », ajoutant 163 lignes au début du fichier d'initialisation du module.",
+   "Selon la chronologie établie par StepSecurity, la modification a atteint la branche principale à 07h06 UTC, puis la version 3.0.6 a été publiée à 07h24 UTC. Bien que le code ait été annulé sur GitHub une minute plus tard, le paquet est resté disponible sur PyPI pendant environ une demi-heure avant d'être supprimé. Ce code s'exécutait dès l'importation du paquet, sans nécessiter d'utiliser les fonctions du SDK ni de crochet d'installation. Il n'était pas obfusqué et contenait une documentation en chinois le décrivant comme une injection de chaîne logistique.",
+   "Le logiciel malveillant ciblait les identifiants et fichiers de configuration liés à AWS, Azure, Kubernetes, Git, GitLab et HashiCorp Vault, ainsi qu'à des outils d'IA comme Claude Code, OpenAI Codex, Gemini CLI, OpenCode et OpenClaw. Il tentait également de lire les variables d'environnement du processus PID 1, qui correspond souvent au processus principal d'une application dans un conteneur et peut contenir des secrets de bases de données ou d'API internes. Toutefois, une erreur dans le formatage des entrées de répertoires a provoqué une exception Python avant que le code n'atteigne sa requête réseau, empêchant selon Socket l'exfiltration des données par le chemin prévu.",
+   "Cet incident s'inscrit dans une série d'attaques visant les outils utilisés pour créer des applications d'intelligence artificielle, après des versions malveillantes de LiteLLM en mars et une attaque sur des paquets npm de SAP qui exploitait déjà le même mécanisme de publication de confiance (trusted publishing). Si cette méthode évite de stocker des jetons PyPI permanents, elle ne garantit pas la sûreté du code publié. Comme le souligne le chercheur en cybersécurité Rahul Karne, le même compte d'automatisation pouvait ici pousser du code et déclencher sa publication sans validation indépendante.",
+   "Face à ce risque, Socket et Rahul Karne recommandent aux organisations de bloquer la version 3.0.6, de revenir à la version 3.0.5 ou à une autre version vérifiée, et de reconstruire les environnements concernés à partir de caches propres. Les experts conseillent aussi de renouveler par précaution les identifiants potentiellement exposés — en priorité les clés de production et les clés d'API d'IA de longue durée — et d'analyser les journaux d'activité pour détecter tout accès non autorisé. La manière dont l'attaquant a accédé au compte sre-ci-robot reste à ce stade non confirmée."
+  ],
+  "lexique": [
+   {
+    "terme": "SDK",
+    "definition": "Un kit de développement logiciel (Software Development Kit), c'est-à-dire un ensemble d'outils et de bibliothèques qui permettent aux programmeurs de connecter facilement leur application à un service ou une base de données."
+   },
+   {
+    "terme": "Base de données vectorielle",
+    "definition": "Un type de base de données conçu pour stocker et rechercher rapidement des données représentées sous forme de vecteurs numériques, très utilisé dans les applications d'intelligence artificielle."
+   },
+   {
+    "terme": "Publication de confiance (trusted publishing)",
+    "definition": "Un mécanisme de sécurité permettant à une plateforme comme PyPI d'accepter la mise en ligne automatique d'un paquet depuis un dépôt vérifié (comme GitHub), sans stocker de mot de passe ou de jeton permanent."
+   },
+   {
+    "terme": "PID 1",
+    "definition": "L'identifiant du tout premier processus lancé sur un système ou dans un conteneur informatique ; dans un déploiement conteneurisé, il contient souvent les variables d'environnement et secrets de l'application principale."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Milvus_milvus_Jura.jpg/1280px-Milvus_milvus_Jura.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Noel Reynolds — CC BY 2.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Milvus_milvus_Jura.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le code malveillant a été poussé dans le dépôt via le compte d'automatisation sre-ci-robot. PyMilvus utilisant la publication de confiance (trusted publishing) de PyPI, quiconque pouvait créer une version sur GitHub déclenchait automatiquement la mise en ligne sans avoir besoin d'un secret PyPI. Une fois installé, le code se lançait dès l'importation du module Python pour rechercher des fichiers de configuration et des variables d'environnement sensibles, notamment celles du processus PID 1 dans les conteneurs.",
+   "innovation": "non précisé",
+   "applications": "L'incident concerne les équipes et infrastructures qui utilisent PyMilvus pour développer des applications d'IA s'appuyant sur Milvus. Il met en évidence la nécessité de séparer les droits entre le dépôt de code et la publication des paquets, d'attribuer des permissions restreintes aux comptes automatisés et de surveiller tout comportement anormal des robots d'intégration continue.",
+   "limites": "Le logiciel malveillant contenait un bug (des entrées de répertoires mal formatées déclenchant une exception Python) qui semble avoir bloqué l'exfiltration réseau des données. Aucun vol d'identifiants lié à cette version n'a été confirmé. La méthode exacte utilisée pour compromettre le compte sre-ci-robot demeure inconnue et Zilliz n'avait pas immédiatement répondu aux sollicitations."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Milvus",
+  "modeleIA": "gemini-4-helium",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 76,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-23T11:11:33.590Z",
+  "dateOriginale": "2026-12-23T11:05:03.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4264871/pymilvus-release-hijacked-to-target-cloud-and-ai-developer-credentials-2.html",
+    "titre": "PyMilvus release hijacked to target cloud and AI developer credentials",
+    "date": "2026-12-23T11:05:03.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "www.csoonline.com",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLXRpSTRZek5pbVRvMlphbnFCQW5abWgtMjZzUXotbklUeVUwU1RJWmk3eW5lajNpeDhtUzljNWZsSVhJQVB6ei15Sl93YjFkVzNsRmI5TlBOMGFvTDZyczNuTEx4Mzdfa29kanlQb3lZekliV19DRHJHbzNTMW5iSDBUMl9MMHRkQ2xTU01kelRQZXFRNy13QVZSbUZJVXBXOUtrTXByTGV6S1ZDR2h1dU5OWll4WDQ0?oc=5",
+    "titre": "PyMilvus release hijacked to target cloud and AI developer credentials",
+    "date": "2026-12-23T11:01:21.000Z",
+    "langue": "en",
+    "extrait": "PyMilvus release hijacked to target cloud and AI developer credentials. PyMilvus release hijacked to target cloud and AI developer credentials www.csoonline.com",
+    "verification": true
+   },
+   {
+    "nom": "The Hacker News",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVGdobTVLZElGbEc5OHFOcEE3Xzd5aG1UUkFGQ0NzREtmWnZvV2hwUURJWW5qaWFmT3NZSEpUdmw4cURiaFZzZEZxa1dPWG1OZGcyT0xsWU82ZlhkXzlxZ3EwM3Y0ZUd6VFFCY2cwV25NSzlxbTVvQTd2eTh4RnJscGttRGM?oc=5",
+    "titre": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+    "date": "2026-12-22T14:53:00.000Z",
+    "langue": "en",
+    "extrait": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials. Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials The Hacker News",
+    "verification": true
+   },
+   {
+    "nom": "news.lavx.hu",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNd3FuSUFrVHZBX2xpcGplRlhSNVFYcVRCX1k0b1VXalFnMms0SWhtMHRSbWZYX3RFZE9QOGJneHcwNHBsVU9OYkFYa2pqUzh1ckRETDV5UU9fVVVXRUZvTlJoX0JaTTlobmtlTF95UlNVZDV0bktRQjJ1WmFpdDd3dW9ZeDRSc3laYm8tTEpQQ3dsOHg2TkxCNTE5Q1F1OGxjdmxSMmU2NDl6X0JDeUMyWnBkZw?oc=5",
+    "titre": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+    "date": "2026-12-22T16:32:14.000Z",
+    "langue": "en",
+    "extrait": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials. Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials news.lavx.hu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://assets.zilliz.com/milvus_1_0_9b7441a58f.png",
+    "credit": "Photo : milvus.io",
+    "lien": "https://milvus.io/blog/2021-12-21-milvus-2.0.md",
+    "ia": false
+   },
+   {
+    "url": "https://img-blog.csdnimg.cn/21df8334dd1e479b9f04b65d3eb15cd6.webp",
+    "credit": "Photo : blog.csdn.net",
+    "lien": "https://blog.csdn.net/lsb2002/article/details/132222947",
+    "ia": false
+   },
+   {
+    "url": "https://assets.zilliz.com/Milvus_510cf50aee.jpeg",
+    "credit": "Photo : zilliz.com",
+    "lien": "https://zilliz.com/news/Milvus-V1.0-is-coming",
+    "ia": false
+   },
+   {
+    "url": "https://assets.zilliz.com/Milvus_Quickstart_dc35f48e73.png",
+    "credit": "Photo : zilliz.com",
+    "lien": "https://zilliz.com/learn/milvus-vector-database-quickstart",
+    "ia": false
+   },
+   {
+    "url": "https://assets.zilliz.com/Feb_05_Chroma_vs_Milvus_20240202_024325_1633ccfc67.png",
+    "credit": "Photo : zilliz.com",
+    "lien": "https://zilliz.com/blog/milvus-vs-chroma",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Redwood City, États-Unis",
+   "lat": 37.485,
+   "lon": -122.234
+  }
+ },
+ {
+  "id": "b4dc159d5a",
+  "titre": "Dyson CameraJet : le retour de la brosse à dents connectée high-tech",
+  "titreOriginal": "Test Dyson CameraJet : une nouvelle vision du brossage qui bouscule les habitudes bucco-dentaires",
+  "chapo": "Après un retrait temporaire du marché suite à des soucis techniques, la brosse à dents high-tech de Dyson revient dans les rayons avec sa caméra intégrée et son jet dentaire.",
+  "resume": "Dyson relance sa brosse à dents connectée CameraJet après avoir corrigé des défauts initiaux d'étanchéité et de batterie. Cet appareil haut de gamme intègre une caméra pour observer la cavité buccale et un réservoir de bain de bouche.",
+  "corps": [
+   "La CameraJet de Dyson se distingue par un arsenal technologique peu commun pour une brosse à dents. Elle associe un jet dentaire, un réservoir de solution buccale logé dans le manche et une caméra miniature permettant d'observer l'intérieur de la bouche en direct pendant le brossage, le tout relié à une application mobile dédiée.",
+   "L'appareil impose par son format hors norme. Avec un poids de 230 grammes, un diamètre de 2,8 cm et une station de charge volumineuse servant également au remplissage, sa prise en main demande un temps d'adaptation par rapport aux modèles électriques conventionnels vendus sur le marché."
+  ],
+  "lexique": [
+   {
+    "terme": "Jet dentaire",
+    "definition": "Appareil propulsant un fin jet d'eau ou de solution buccale sous pression pour nettoyer les espaces interdentaires."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/test/26/269935/71cdaf61-dyson-camerajet__1200_678__0-149-3000-1724.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/brosse-a-dent-electrique/dyson-camerajet-p78738/test.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La brosse intègre un système combinant un brossage électrique, un jet dentaire alimenté par un réservoir de bain de bouche et une caméra embarquée qui filme la cavité buccale pour guider l'utilisateur via une application mobile.",
+   "applications": "Hygiène bucco-dentaire connectée et suivi personnalisé du brossage des dents."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Dyson",
+  "lieu": {
+   "nom": "Malmesbury, Royaume-Uni",
+   "lat": 51.583,
+   "lon": -2.1
+  },
+  "produitsCites": [
+   {
+    "nom": "CameraJet"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-23T11:11:33.590Z",
+  "dateOriginale": "2026-12-23T11:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/brosse-a-dent-electrique/dyson-camerajet-p78738/test.html",
+    "titre": "Test Dyson CameraJet : une nouvelle vision du brossage qui bouscule les habitudes bucco-dentaires",
+    "date": "2026-12-23T11:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/test/26/269935/71cdaf61-dyson-camerajet__1200_678__0-144-2999-1835.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/brosse-a-dent-electrique/dyson-camerajet-p78738/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/test/26/269935/71cdaf61-dyson-camerajet__1200_1200__530-0-2533-2003.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/brosse-a-dent-electrique/dyson-camerajet-p78738/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/test/26/269935/71cdaf61-dyson-camerajet__1200_900__0-144-2999-1835.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/brosse-a-dent-electrique/dyson-camerajet-p78738/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Airbus_A320-200_of_EasyJet_%28G-EZOW%29_lands_at_Bristol_Airport%2C_England_15Aug2016_arp.jpg/1280px-Airbus_A320-200_of_EasyJet_%28G-EZOW%29_lands_at_Bristol_Airport%2C_England_15Aug2016_arp.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Myself ( Adrian Pingstone ). — Public domain, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Airbus_A320-200_of_EasyJet_(G-EZOW)_lands_at_Bristol_Airport,_England_15Aug2016_arp.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Dyson_booth%2C_Softex_Taipei_20180429.jpg/1280px-Dyson_booth%2C_Softex_Taipei_20180429.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Solomon203 — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Dyson_booth,_Softex_Taipei_20180429.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "6424237821",
+  "titre": "Android 16 : vos écouteurs Bluetooth se connectent aux écrans d'avion sans adaptateur",
+  "titreOriginal": "Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion",
+  "chapo": "Une nouvelle fonctionnalité repérée dans les services Google Play permet de relier vos écouteurs personnels au système de divertissement de l'avion via votre smartphone.",
+  "resume": "Google intègre le « Transitive Pairing » dans Android pour connecter les écouteurs Bluetooth aux écrans d'avion. Cette méthode utilise le smartphone comme intermédiaire sécurisé via NFC ou QR code, éliminant le besoin d'adaptateurs physiques.",
+  "corps": [
+   "Une nouvelle fonctionnalité baptisée « Transitive Pairing » a été découverte dans la version 26.50 des services Google Play, publiée le 21 décembre 2026. Cette mise à jour, repérée par Android Authority, permettrait aux utilisateurs d'Android de connecter leurs écouteurs Bluetooth personnels directement au système d'infodivertissement des avions. L'objectif est de simplifier l'accès aux films et séries à bord sans avoir à utiliser un adaptateur Bluetooth dédié, souvent fourni par la compagnie aérienne.",
+   "Le fonctionnement repose sur une méthode de couplage Bluetooth existante depuis près de vingt ans, appelée « out of band » (OOB). Dans ce scénario, le smartphone Android agit comme un arbitre de confiance. Il détecte le système de l'avion, échange des informations cryptographiques et établit la connexion entre les écouteurs et l'écran du siège. Le terme « transitif » illustre le principe de confiance : si le téléphone fait confiance aux écouteurs et à l'avion, ces deux derniers peuvent se faire confiance mutuellement pour communiquer.",
+   "Pour initier cette connexion sécurisée, un canal de communication externe est nécessaire. L'utilisateur doit scanner un code QR ou utiliser la technologie NFC présente sur l'écran du siège. Ce processus permet au téléphone de confirmer l'identité des écouteurs (via Google Fast Pair) et de valider la connexion avec le système multimédia de l'appareil. Cette approche ajoute une couche de sécurité supplémentaire par rapport à un appairage Bluetooth direct, en évitant les connexions non autorisées.",
+   "L'adoption de cette technologie dépend toutefois de l'équipement des flottes aériennes. Actuellement, seul une partie des avions est dotée de la connectivité Bluetooth. En Europe, Air France et Lufthansa l'intègrent sur leurs cabines long-courriers les plus récentes, notamment celles équipées d'écrans 4K ou de la configuration Allegris. Aux États-Unis, United Airlines vise à équiper plus de 800 avions d'ici 2032, tandis que Delta ne propose cette fonctionnalité que sur certains modèles récents comme l'A350-1000.",
+   "À ce stade, Google n'a pas fait d'annonce officielle ni précisé de calendrier pour l'activation de cette fonctionnalité, qui reste désactivée par défaut. Il est encore incertain quels modèles d'écouteurs et quelles compagnies aériennes seront les premiers à bénéficier pleinement de cette intégration. Cette innovation s'inscrit dans la volonté de Google de rendre l'écosystème Android plus interopérable avec les environnements embarqués, réduisant la friction pour les voyageurs fréquents."
+  ],
+  "lexique": [
+   {
+    "terme": "Transitive Pairing",
+    "definition": "Méthode de couplage où un appareil intermédiaire (le smartphone) établit la confiance entre deux autres appareils (écouteurs et système d'avion) qui ne communiquent pas directement pour l'appairage."
+   },
+   {
+    "terme": "Out of band (OOB)",
+    "definition": "Technique de sécurité Bluetooth qui utilise un canal de communication distinct (comme le NFC ou un QR code) pour échanger les clés de connexion, augmentant la sécurité par rapport à l'appairage radio seul."
+   },
+   {
+    "terme": "Google Fast Pair",
+    "definition": "Fonctionnalité d'Android qui permet de connecter rapidement et en toute sécurité des périphériques Bluetooth compatibles en vérifiant leur identité via des clés chiffrées."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://f.hellowork.com/blogdumoderateur/2018/05/Android-P.png",
+   "credit": "Photo : blogdumoderateur.com",
+   "lien": "https://www.blogdumoderateur.com/android-p/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le smartphone Android utilise la méthode « out of band » pour agir comme intermédiaire. Il établit une relation de confiance avec les écouteurs (via Google Fast Pair) et avec le système de l'avion (via NFC ou QR code), permettant ainsi la connexion directe entre les écouteurs et l'écran sans adaptateur.",
+   "innovation": "L'application novatrice de la méthode de couplage Bluetooth « out of band » pour créer une chaîne de confiance entre trois appareils (téléphone, écouteurs, système d'avion), éliminant le besoin de matériel intermédiaire physique.",
+   "applications": "Divertissement à bord des avions (films, séries), écoute de musique personnelle via le système audio du siège, simplification de l'expérience voyageur sur les vols long-courriers équipés de Bluetooth.",
+   "limites": "Nécessite un avion équipé de la connectivité Bluetooth (adoption encore lente dans les flottes), nécessite un smartphone Android compatible, fonctionnalité non encore activée officiellement par Google, dépend de la compatibilité des écouteurs avec Google Fast Pair."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Android (système d'exploitation)",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 69,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-23T11:11:33.590Z",
+  "dateOriginale": "2026-12-23T11:05:05.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/comment-android-va-connecter-vos-ecouteurs-bluetooth-aux-ecrans-davion-510837.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion",
+    "date": "2026-12-23T11:05:05.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVkFOZk9PSHp3Nmo5cDV2VzRpUm5FSjlpakd3Z29aZ3VnRDFXMlFSZ2tMQTdMbUFzdGxfRl9QZ0dIWGJHMUNycDByTnVTYUNXRklDSVVydUdQdlc1NWdWczRWVTUxMDNwdlBGLV80aVhOVl9Ba3kxT2NNSVV3UmFiUGZtZEI0X1ZIcWQ0MUVYRmVNYnhqaGVzNlJnd3FiRFlxRmk5YXdRLWxwQ1FpUU9hZC1WWQ?oc=5",
+    "titre": "Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion",
+    "date": "2026-12-23T11:05:05.000Z",
+    "langue": "fr",
+    "extrait": "Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion. Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion ZDNET",
+    "verification": true
+   },
+   {
+    "nom": "BlogNT",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNzdERVdROGRPejF6dDJSNlVpWURrQU54THR5SFBfZXJtajBwYmdlNXF4UGg4QUN0WjUtdFhNUm1zdUtXTFl3Qk9EdnFqczh1QlVRVWMyb2xjdGhtMkdxNG9fSlpkWHJvVUtwWE51bDVEaVAtaTd1TXZDR2ZKR0RHamRSaUstU3dZMXYzREtrRW45NmZYdmY5bDV3QWNLX2xadmhVN1dB?oc=5",
+    "titre": "Transitive Pairing : vos écouteurs Bluetooth en avion",
+    "date": "2026-12-23T09:15:00.000Z",
+    "langue": "fr",
+    "extrait": "Transitive Pairing : vos écouteurs Bluetooth en avion. Transitive Pairing : vos écouteurs Bluetooth en avion BlogNT",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc3/Android_12.jpg",
+    "credit": "Photo : notebookcheck.biz",
+    "lien": "https://www.notebookcheck.biz/Android-12-Des-captures-d-ecran-defilantes-un-mode-jeu-et-un-mode-a-une-main-ne-seront-que-quelques-uns-des-points-forts-du-prochain-systeme-d-exploitation-de-Google.522625.0.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.geekit.fr/assets/images/article/670cb4222aaf8.jpg",
+    "credit": "Photo : geekit.fr",
+    "lien": "https://www.geekit.fr/guides-d-achat/smartphones/2946/ios-vs-android-quel-systeme-d-exploitation-mobile-choisir-en-2024",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/959772356/original/f6aceabb18/1?v=1",
+    "credit": "Photo : fr.scribd.com",
+    "lien": "https://fr.scribd.com/presentation/959772356/Chap-1-Android",
+    "ia": false
+   },
+   {
+    "url": "https://f.hellowork.com/bdmtools/2022/04/android-2-1200x628.jpg",
+    "credit": "Photo : blogdumoderateur.com",
+    "lien": "https://www.blogdumoderateur.com/tools/android/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "b7300d0f6b",
+  "titre": "Enceintes connectées : l'IA générative débarque dans les salons en 2026",
+  "titreOriginal": "Alexa+, Gemini, Siri AI : l'IA est entrée dans le salon en 2026, mais la France n'en a reçu qu'une partie",
+  "chapo": "En 2026, les assistants vocaux d'Amazon, Google et Apple adoptent l'intelligence artificielle générative pour mieux comprendre les utilisateurs, avec des déploiements inégaux selon les pays.",
+  "resume": "Les assistants domestiques intègrent l'IA générative pour des conversations plus fluides et naturelles. Toutefois, leur lancement s'accompagne de dysfonctionnements techniques et d'une accessibilité variable en France.",
+  "corps": [
+   "En 2026, les assistants vocaux Alexa, Gemini et Siri ont abandonné leurs réponses figées pour adopter l'intelligence artificielle générative. Désormais, les utilisateurs peuvent formuler des phrases complexes ou enchaîner plusieurs ordres d'une seule traite, transformant radicalement les interactions avec la maison connectée.",
+   "Cependant, cette transition s'est faite de manière fragmentée. Alors qu'Amazon a déployé Alexa+ en France dès le mois de mai avec l'intégration de technologies de Mistral AI, d'autres assistants ont connu des retards ou des limitations. Les utilisateurs rapportent également des bugs agaçants, allant de lampes récalcitrantes à des erreurs de planification."
+  ],
+  "lexique": [
+   {
+    "terme": "IA générative",
+    "definition": "Branche de l'intelligence artificielle capable de créer du contenu textuel, visuel ou audio inédit à partir de données d'apprentissage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487583/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les assistants utilisent des modèles d'IA générative pour analyser le langage naturel, interpréter des requêtes complexes et gérer des routines domotiques de manière contextuelle.",
+   "applications": "Pilotage de la maison connectée, automatisation des tâches domestiques et recherche d'informations vocales au quotidien."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Amazon Alexa",
+  "lieu": {
+   "nom": "Seattle, États-Unis",
+   "lat": 47.606,
+   "lon": -122.332
+  },
+  "produitsCites": [
+   {
+    "nom": "Echo Dot"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-23T11:11:33.590Z",
+  "dateOriginale": "2026-12-23T11:06:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
+    "titre": "Alexa+, Gemini, Siri AI : l'IA est entrée dans le salon en 2026, mais la France n'en a reçu qu'une partie",
+    "date": "2026-12-23T11:06:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/0d59e8802487583/1600x900/smart/top-2026-ia-maison.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/a2b65a592425285/4032x3024/smart/test-alexa-screen.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/665fcff72339113/3840x2797/smart/google-home-speaker-gris.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/16a360202461885/3840x2560/smart/homeview.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/77ccfb3f2487586/1600x900/smart/top-2026-ia-maison.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2489035/raw.webp?fit=smartCrop&width=720&height=300&hash=63fc95c213ba0b3201b679b8932d2c1654704b3c",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "6bfbec4bd2",
+  "titre": "Mistral dévoile le modèle IA Nano : un compromis inattendu",
+  "titreOriginal": "Mistral nous avait promis une IA pour PC portable : pourquoi « 5 Nano » chamboule les plans",
+  "chapo": "La startup française Mistral a publié en préversion la famille Mistral 5, incluant les modèles Nano et Flash, tout en repoussant l'arrivée d'une version dédiée aux ordinateurs portables.",
+  "resume": "Mistral a lancé sa famille de modèles Mistral 5, dont Nano qui compte 95,2 milliards de paramètres pour un usage orienté vers les professionnels et les chercheurs. Son poids de plus de 60 Go et ses exigences matérielles rendent cependant son installation difficile sur un ordinateur portable standard.",
+  "corps": [
+   "Interrogé sur l'arrivée d'un modèle d'intelligence artificielle adapté aux ordinateurs portables, Pierre Stock, vice-président chargé de la science chez Mistral, a finalement revu son calendrier initial. Sept semaines après avoir promis un lancement rapide, il indique ne plus pouvoir s'engager sur une date précise, invoquant la charge de travail de l'équipe et un arbitrage constant entre la taille des modèles et leurs performances.",
+   "Doté de 95,2 milliards de paramètres au total et n'en sollicitant que 6,7 milliards par fragment de texte, le modèle Nano surprend par ses résultats en ligne, surpassant même des versions plus grandes selon les tests. Toutefois, avec un poids officiel de 63,3 Go, il nécessite des configurations matérielles robustes, telles qu'une carte graphique de serveur Nvidia H100, et ne peut donc pas tourner facilement sur la mémoire d'un PC portable classique."
+  ],
+  "lexique": [
+   {
+    "terme": "Paramètre",
+    "definition": "Valeur numérique ajustée lors de l'entraînement d'un modèle d'intelligence artificielle pour lui permettre de comprendre et de générer du texte."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://images.ft.com/v3/image/raw/https://d1e00ek4ebabms.cloudfront.net/production/6ac62718-35db-4002-acbc-f9e51cb4498b.jpg?source=next-article&fit=scale-down&quality=highest&width=700&dpr=1",
+   "credit": "Photo : ft.com",
+   "lien": "https://www.ft.com/content/bc9339a6-a8e4-4c6d-b77a-f9cffafb8a9f?mod=article_inline",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle Mistral 5 Nano repose sur une architecture utilisant 95,2 milliards de paramètres au total, mais n'en active que 6,7 milliards pour chaque fragment de texte traité, optimisant ainsi ses performances et son efficacité.",
+   "applications": "Développement logiciel, recherche en intelligence artificielle et intégration par des entreprises pour divers services textuels."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Mistral AI",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-23T11:11:33.590Z",
+  "dateOriginale": "2026-12-23T11:10:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3374875_mistral-nous-avait-promis-une-ia-pour-pc-portable-pourquoi-5-nano-chamboule-les-plans",
+    "titre": "Mistral nous avait promis une IA pour PC portable : pourquoi « 5 Nano » chamboule les plans",
+    "date": "2026-12-23T11:10:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://alternativeto.net/og/about/mistral-ai-studio.png",
+    "credit": "Photo : alternativeto.net",
+    "lien": "https://alternativeto.net/software/mistral-ai-studio/about/",
+    "ia": false
+   },
+   {
+    "url": "https://mistral.ai/cms-media/api/media/file/Thumbnail-Partner.jpg",
+    "credit": "Photo : mistral.ai",
+    "lien": "https://mistral.ai/news/mistral-ai-and-nvidia-partner-to-accelerate-open-frontier-models/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "2d61ec9ee4",
+  "titre": "Cyberattaques chez Renault et Clarens : des données compromises",
+  "titreOriginal": "Vous roulez en Renault, Peugeot ou Citroën ? Deux cyberattaques ont peut-être exposé vos données",
+  "chapo": "Deux réseaux de concessionnaires automobiles en France, Renault Retail Group et Clarens Automobiles, ont subi des cyberattaques entraînant la fuite de données personnelles de leurs clients.",
+  "resume": "Des cybercriminels ont accédé à des fichiers contenant des coordonnées et des plaques d'immatriculation suite à des intrusions informatiques chez deux prestataires et réseaux de concessionnaires. Les structures concernées ont prévenu la CNIL et alerté leurs clients face aux risques d'usurpation d'identité.",
+  "corps": [
+   "Le premier incident touche Renault Retail Group, dont un prestataire chargé de la gestion des appels téléphoniques a été victime d'un accès non autorisé le 14 décembre. Les données potentiellement compromises incluent les noms, prénoms, numéros de téléphone, adresses e-mail et plaques d'immatriculation des clients, ainsi que le suivi de leurs demandes.",
+   "Le second incident concerne Clarens Automobiles, distributeur de plusieurs marques du groupe Stellantis. Le 11 décembre, des fichiers d'historique de campagnes marketing contenant des adresses e-mail, des numéros de téléphone et des traces de communications ont été téléchargés de manière illicite après une intrusion dans l'environnement informatique du groupe."
+  ],
+  "lexique": [
+   {
+    "terme": "Cyberattaque",
+    "definition": "Action malveillante menée dans le cyberespace visant à compromettre la sécurité d'un système informatique ou de données."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://resize-lejdd.lanmedia.fr/var/jdd/public/media/image/2022/07/22/01/qu-est-ce-que-la-cnil-commission-nationale-de-l-informatique-et-des-libertes.jpg?VersionId=WWUo39gmqXu8bUZrhEMQJjcRFwUBkMxf",
+   "credit": "Photo : lejdd.fr",
+   "lien": "https://www.lejdd.fr/Politique/quest-ce-que-la-cnil-commission-nationale-de-linformatique-et-des-libertes-4003601",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Des individus malveillants ont infiltré les systèmes informatiques de prestataires ou de réseaux de distribution pour télécharger des bases de données clients.",
+   "applications": "Ces données volées peuvent être exploitées par des cybercriminels pour mener des campagnes de phishing ciblées ou des tentatives d'usurpation d'identité."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "CNIL",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-23T11:11:33.590Z",
+  "dateOriginale": "2026-12-23T11:00:21.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/vous-roulez-en-renault-peugeot-ou-citroen-deux-cyberattaques-ont-peut-etre-expose-vos-donnees.html",
+    "titre": "Vous roulez en Renault, Peugeot ou Citroën ? Deux cyberattaques ont peut-être exposé vos données",
+    "date": "2026-12-23T11:00:21.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://c8.alamy.com/compfr/2wmgmey/signature-de-la-commission-nationale-informatique-et-libertes-cnil-administration-francaise-en-charge-de-la-protection-des-donnees-numeriques-et-des-libertes-citoyennes-2wmgmey.jpg",
+    "credit": "Photo : alamyimages.fr",
+    "lien": "https://www.alamyimages.fr/photos-images/logo-cnil.html",
+    "ia": false
+   },
+   {
+    "url": "https://c8.alamy.com/compfr/2he6g0k/france-paris-75-cnil-le-siege-de-la-commission-nationale-du-computering-et-de-la-liberte-2he6g0k.jpg",
+    "credit": "Photo : alamyimages.fr",
+    "lien": "https://www.alamyimages.fr/photos-images/logo-cnil.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.cnil.fr/sites/default/files/2026-01/environnement-cnil-2024.png",
+    "credit": "Photo : cnil.fr",
+    "lien": "https://www.cnil.fr/fr/en-europe/le-comite-europeen-de-la-protection-des-donnees-cepd",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "e141e8764d",
   "titre": "Android 18 prépare une fonction contre les pièges du décalage",
   "titreOriginal": "Android 18 va vous éviter un vrai casse-tête à chaque changement d’heure",
@@ -85474,511 +86081,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "173bc5482c",
-  "titre": "Honor lance la Life Watch H3, une montre-tensiomètre abordable",
-  "titreOriginal": "Honor s'attaque à Huawei avec une montre-tensiomètre à bracelet gonflable, deux fois moins chère que la Watch D3",
-  "chapo": "Honor vient de lancer en Chine la Life Watch H3, une montre connectée équipée d'un véritable bracelet gonflable pour mesurer la tension artérielle à prix cassé.",
-  "resume": "Honor commercialise en Chine la Life Watch H3, une montre connectée intégrant une micro-pompe pour gonfler son bracelet et mesurer la tension artérielle. Vendue environ deux fois moins cher que la Huawei Watch D3, elle concurrence directement cette dernière sur un marché encore restreint.",
-  "corps": [
-   "La Life Watch H3 se distingue par l'intégration d'un airbag en TPU logé dans son bracelet, qui se gonfle pour enserrer le poignet selon la méthode oscillométrique classique. Cette technique diffère des capteurs optiques habituels et permet d'afficher des mesures précises directement sur l'écran de l'appareil. Le constructeur revendique un enregistrement de classe II auprès des autorités médicales chinoises ainsi qu'une conformité à la norme clinique AAMI/ISO 81060-2.",
-   "Proposée à 1 499 yuans (soit environ 180 à 190 euros), cette montre affiche un tarif nettement inférieur à celui de la Huawei Watch D3, vendue près du double. Côté endurance, Honor promet jusqu'à neuf jours d'autonomie avec six mesures quotidiennes, bien que l'utilisation d'un suivi automatique sur 24 heures réduise cette performance. Pour l'instant, aucune commercialisation en France n'a été officialisée."
-  ],
-  "lexique": [
-   {
-    "terme": "Méthode oscillométrique",
-    "definition": "Technique de mesure de la pression artérielle basée sur la détection des oscillations provoquées par le flux sanguin dans une artère lors du dégonflement d'un bracelet."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2487544/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644683-honor-life-watch-h3-une-montre-avec-tensiometre-a-bracelet-gonflable-a-1-499-yuans-en-chine.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Une micro-pompe intégrée au bracelet gonfle un airbag en TPU afin de serrer le poignet, permettant à des capteurs de pression d'effectuer une mesure oscillométrique de la tension artérielle.",
-   "applications": "Mesure et suivi de la tension artérielle au poignet, programmation de relevés automatiques sur 24 heures et analyse des tendances de santé."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Honor (entreprise)",
-  "lieu": {
-   "nom": "Shenzhen, Chine",
-   "lat": 22.543,
-   "lon": 114.058
-  },
-  "produitsCites": [
-   {
-    "nom": "Honor Life Watch H3"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": true,
-  "score": 59,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-16T09:57:28.664Z",
-  "dateOriginale": "2026-12-16T09:54:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644683-honor-life-watch-h3-une-montre-avec-tensiometre-a-bracelet-gonflable-a-1-499-yuans-en-chine.html",
-    "titre": "Honor s'attaque à Huawei avec une montre-tensiomètre à bracelet gonflable, deux fois moins chère que la Watch D3",
-    "date": "2026-12-16T09:54:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic.com",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYVNNRUJSN19pNW5zMkZCSGt3M2hycW9BRGFFcE9xcWdZZy1iMWhFN1UyTDdSRFR0OXJWZ1dXcEdKTFJfcWl2MTZzWFhXSXA2N3dyZ1hnYWM0R281X1Vmd3U1dms3STZVS3JvTl8zODRHUEM0MHpSN0tQOEJZdXhKbjhVZ1M2UjFEaFBXaUtoYnJHZ3owVmQ3TVdETDZxYnZvU3FTS0ttTTdCUUNXRkNIb1JIdEVUSE1yVFRLT0plZmdELVA0QzZDOFp0QXRKbzc1Mmc?oc=5",
-    "titre": "Honor s'attaque à Huawei avec une montre-tensiomètre à bracelet gonflable, deux fois moins chère que la Watch D3",
-    "date": "2026-12-16T09:54:00.000Z",
-    "langue": "fr",
-    "extrait": "Honor s'attaque à Huawei avec une montre-tensiomètre à bracelet gonflable, deux fois moins chère que la Watch D3. Honor s'attaque à Huawei avec une montre-tensiomètre à bracelet gonflable, deux fois moins chère que la Watch D3 Clubic.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/568d9c962487544/1600x900/smart/life-watch-h3.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644683-honor-life-watch-h3-une-montre-avec-tensiometre-a-bracelet-gonflable-a-1-499-yuans-en-chine.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "8d7fa03f49",
-  "titre": "OpenAI et Jony Ive préparent un assistant « Donut » pour 2027",
-  "titreOriginal": "Oubliez le HomePod mini : OpenAI et Jony Ive préparent un Donut qui anticipe vos envies",
-  "chapo": "OpenAI s'associe à Jony Ive pour concevoir un appareil intelligent doté d'une intelligence artificielle avancée, dont la sortie est désormais attendue en 2027.",
-  "resume": "OpenAI reporte en 2027 le lancement de son premier appareil matériel, surnommé « Dot » ou « Donut », développé en partenariat avec l'ancien designer d'Apple Jony Ive. Cet objet connecté intègrera des capteurs avancés, des micros, une caméra et des composants mécaniques pour anticiper les besoins des utilisateurs.",
-  "corps": [
-   "D'après les informations relayées par l'analyste Ming-Chi Kuo et le site iGen, le développement de ce premier terminal physique d'OpenAI connaît quelques retards. Initialement prévu pour 2026, l'appareil ne devrait finalement pas être présenté avant 2027, avec un démarrage de la production en masse estimé au deuxième trimestre de cette même année. Conçu en collaboration avec Jony Ive, cet objet adopte une forme circulaire qui lui vaut le surnom de « Donut ».",
-   "L'appareil se distingue des enceintes connectées traditionnelles par l'intégration de multiples capteurs, dont des micros, une caméra, un haut-parleur et des pièces mécaniques lui permettant de s'orienter. Fonctionnant potentiellement sur batterie grâce à un socle de recharge amovible, il ambitionne d'offrir des capacités d'interaction poussées, en tenant compte de l'environnement immédiat de son propriétaire pour effectuer des tâches autonomes."
-  ],
-  "lexique": [],
-  "videos": [],
-  "image": {
-   "url": "https://images.moneycontrol.com/static-mcnews/2024/10/20241024114212_OpenAI.jpg",
-   "credit": "Photo : moneycontrol.com",
-   "lien": "https://www.moneycontrol.com/technology/openai-adds-new-search-function-to-chatgpt-in-challenge-to-google-article-12856363.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'appareil combine intelligence artificielle, capteurs environnementaux (caméra, micros), haut-parleur et pièces mécaniques pour analyser son entourage, interagir avec l'utilisateur et exécuter des tâches sur des services tiers.",
-   "applications": "Assistance domestique connectée, anticipation des demandes et automatisation de tâches du quotidien."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "OpenAI",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "concept",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T09:57:28.664Z",
-  "dateOriginale": "2026-12-16T09:51:16.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/produits-android/maison-connectee/enceintes/3366803_oubliez-le-homepod-mini-openai-et-jony-ive-preparent-un-donut-qui-anticipe-vos-envies",
-    "titre": "Oubliez le HomePod mini : OpenAI et Jony Ive préparent un Donut qui anticipe vos envies",
-    "date": "2026-12-16T09:51:16.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://i.playground.ru/p/7QDSwAtn6i7kycsV7gtx6Q.jpeg",
-    "credit": "Photo : playground.ru",
-    "lien": "https://www.playground.ru/misc/news/openai_gotovit_k_zapusku_novye_modeli_gpt_4_5_i_gpt_5-1752983",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "04e956466c",
-  "titre": "La conduite assistée de Tesla bientôt autorisée en France",
-  "titreOriginal": "Votre Tesla va bientôt conduire presque seule en France : voici quand et à quel prix",
-  "chapo": "L'Union européenne a approuvé le système de conduite assistée de Tesla, ouvrant la voie à son déploiement en France prévu pour janvier 2027.",
-  "resume": "Les pays membres de l'Union européenne ont validé le système de conduite assistée de Tesla lors d'un vote. Cette décision permettra une commercialisation en France dès le début de l'année 2027.",
-  "corps": [
-   "Réunis au sein du comité technique sur les véhicules à moteur, les représentants des 27 pays de l'Union européenne ont voté le 15 décembre en faveur de la conduite assistée de Tesla. La France, qui s'opposait initialement au dispositif en raison des limitations de vitesse, a finalement revu sa position après des essais routiers concluants menés par le ministère des Transports au mois de décembre.",
-   "Pour s'adapter aux exigences européennes, Tesla a rebaptisé son ancien système FSD en \"Tesla Conduite Assistée\" et a renoncé à certaines demandes d'exemption. Classé en niveau 2, ce système implique que le conducteur doit impérativement rester attentif et capable de reprendre le contrôle à tout moment, tout en respectant les nouvelles règles limitant le dépassement des vitesses autorisées."
-  ],
-  "lexique": [
-   {
-    "terme": "Niveau 2",
-    "definition": "Niveau d'automatisation automobile où le système gère à la fois l'accélération, le freinage et la direction, mais sous la supervision constante du conducteur."
-   }
-  ],
-  "videos": [
-   "ZiZDTmMPF50"
-  ],
-  "image": {
-   "url": "https://www.notateslaapp.com/img/containers/article_images/fsd-beta/tesla-fsd-driving-hero-12.webp/c732d82e5d7045c82233c69a501fa69f/tesla-fsd-driving-hero-12.jpg",
-   "credit": "Photo : notateslaapp.com",
-   "lien": "https://www.notateslaapp.com/news/3875/tesla-fsd-global-roadmap-is-your-country-next",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système de conduite assistée s'appuie sur des technologies de conduite automatisée de niveau 2, nécessitant le maintien des mains sur le volant dans certaines conditions de vitesse et obligeant le conducteur à rester responsable de son véhicule.",
-   "applications": "Utilisation de la conduite assistée sur les véhicules Tesla circulant sur le réseau routier européen et français."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Tesla FSD",
-  "lieu": {
-   "nom": "Austin, États-Unis",
-   "lat": 30.267,
-   "lon": -97.743
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T09:57:28.664Z",
-  "dateOriginale": "2026-12-16T09:33:39.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/16/votre-tesla-va-bientot-conduire-presque-seule-en-france-voici-quand-et-a-quel-prix/",
-    "titre": "Votre Tesla va bientôt conduire presque seule en France : voici quand et à quel prix",
-    "date": "2026-12-16T09:33:39.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.motor1.com/images/mgl/pb0ZQJ/s1/tesla-fsd-beta-update-coming-will-allow-turning-off-steering-wheel-nags.jpg",
-    "credit": "Photo : insideevs.com",
-    "lien": "https://insideevs.com/news/685318/tesla-fsd-autosteer-on-city-streets-official/",
-    "ia": false
-   },
-   {
-    "url": "https://www.electrive.com/media/2025/11/tesla-fsd-supervised-2025-1400x933.jpg",
-    "credit": "Photo : electrive.com",
-    "lien": "https://www.electrive.com/2026/01/14/tesla-to-drop-purchase-option-for-fsd-only-offering-subscription/",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/4a4015e82450038/1920x1080/smart/fsd-de-tesla.jpg",
-    "credit": "Photo : clubic.com",
-    "lien": "https://www.clubic.com/actualite-644425-tesla-fsd-l-europe-dit-enfin-oui-la-conduite-assistee-pourra-rouler-en-france-et-dans-toute-l-ue.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "8e422bc6f0",
-  "titre": "Samsung : vers une démocratisation des écrans Micro RGB en 2027",
-  "titreOriginal": "Samsung pourrait rendre ses téléviseurs Micro RGB encore plus abordables en 2027",
-  "chapo": "Le géant coréen préparerait une nouvelle génération de téléviseurs Micro RGB plus accessibles, grâce à des optimisations techniques et de nouveaux composants de pilotage.",
-  "resume": "Samsung envisage d'élargir sa gamme de téléviseurs Micro RGB en 2027 en réduisant les coûts de fabrication. Des innovations dans les circuits de pilotage des LED pourraient permettre de proposer des modèles plus abordables face à la concurrence.",
-  "corps": [
-   "La technologie Micro RGB, qui utilise des LED rouges, vertes et bleues indépendantes pour le rétroéclairage, pourrait franchir une étape clé en 2027. Selon des informations relayées par la presse coréenne, Samsung chercherait à rendre cette technologie plus compétitive face aux offres MiniLED classiques. La stratégie consisterait à simplifier certains composants tout en maintenant la qualité d'affichage, une approche déjà éprouvée sur des modèles récents comme le R85H.",
-   "Parallèlement, des avancées dans la chaîne d'approvisionnement pourraient accélérer cette baisse des coûts. Le fabricant de semi-conducteurs Global Technology a développé un prototype de module permettant de diviser par trois le nombre de circuits de pilotage nécessaires. L'apparition de nouvelles références dans des bases de certification suggère que Samsung prépare activement le renouvellement de ses gammes, avec des annonces attendues lors du prochain CES à Las Vegas."
-  ],
-  "lexique": [
-   {
-    "terme": "Micro RGB",
-    "definition": "Technologie d'affichage utilisant des LED rouges, vertes et bleues distinctes pour rétroéclairer la dalle, offrant un meilleur contraste et une colorimétrie plus précise que les systèmes LED traditionnels."
-   },
-   {
-    "terme": "MiniLED",
-    "definition": "Technologie de rétroéclairage utilisant des milliers de minuscules LED pour illuminer une dalle LCD, permettant un contrôle localisé de la luminosité (local dimming)."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2397199/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644713-samsung-pourrait-rendre-ses-televiseurs-micro-rgb-encore-plus-abordables-en-2027.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le Micro RGB utilise des LED indépendantes (rouge, verte, bleue) pour chaque zone de rétroéclairage, permettant un contrôle précis de la luminosité et des couleurs, contrairement au rétroéclairage LED classique qui utilise souvent une couche de conversion de couleur.",
-   "applications": "Téléviseurs haut de gamme, écrans de visualisation grand format, moniteurs professionnels."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Samsung Electronics",
-  "lieu": {
-   "nom": "Suwon, Corée du Sud",
-   "lat": 37.264,
-   "lon": 127.029
-  },
-  "produitsCites": [
-   {
-    "nom": "Samsung R85H"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T09:57:28.664Z",
-  "dateOriginale": "2026-12-16T09:41:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644713-samsung-pourrait-rendre-ses-televiseurs-micro-rgb-encore-plus-abordables-en-2027.html",
-    "titre": "Samsung pourrait rendre ses téléviseurs Micro RGB encore plus abordables en 2027",
-    "date": "2026-12-16T09:41:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc5/Samsung-Micro-RGB-R85J-R85H.jpg",
-    "credit": "Photo : Notebookcheck",
-    "lien": "https://www.notebookcheck.biz/De-nouveaux-televiseurs-Samsung-Micro-RGB-reperes-avant-leur-sortie-en-2027.1479099.0.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/d8c6ab052397199/4000x3000/smart/samsung-r95h.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644713-samsung-pourrait-rendre-ses-televiseurs-micro-rgb-encore-plus-abordables-en-2027.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.affilizz.com/__s__/images/products/v2/fr_FR/77df83f6/721ec9/3a2c/df4ded/227adbb9_main.webp",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644713-samsung-pourrait-rendre-ses-televiseurs-micro-rgb-encore-plus-abordables-en-2027.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2487277/raw.webp?fit=smartCrop&width=720&height=300&hash=fd0cca70586a2c3769bd13525278df27c7f03edd",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644713-samsung-pourrait-rendre-ses-televiseurs-micro-rgb-encore-plus-abordables-en-2027.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "bee0c77618",
-  "titre": "Tizen OS : Samsung domine le marché européen des Smart TV",
-  "titreOriginal": "Tizen OS : Samsung revendique plus de 75 millions d'appareils en Europe",
-  "chapo": "Avec plus de 75 millions d'appareils équipés en Europe, le système d'exploitation Tizen de Samsung s'impose comme un standard incontournable pour les téléviseurs connectés.",
-  "resume": "Samsung consolide sa position sur le marché européen grâce à son système d'exploitation Tizen, désormais intégré par plusieurs fabricants tiers via un programme de licence. Cette stratégie permet au constructeur coréen d'étendre son écosystème logiciel bien au-delà de ses propres téléviseurs.",
-  "corps": [
-   "Le succès de Tizen OS repose sur une stratégie d'ouverture initiée en 2021 avec le lancement du programme « Tizen TV Platform Licensing ». Ce dispositif permet à des marques tierces, telles qu'Akai, RCA ou encore Vispera, d'intégrer le système d'exploitation de Samsung sur leurs propres modèles. Cette approche offre aux fabricants un environnement logiciel mature, donnant accès à plus de 4 500 applications et aux services propriétaires du géant coréen, comme l'assistant vocal Bixby ou la plateforme de streaming publicitaire Samsung TV Plus.",
-   "Pour pérenniser cette dynamique, Samsung prévoit de muscler ses partenariats d'approvisionnement afin de stabiliser les coûts de licence pour ses partenaires. Le constructeur mise également sur la longévité logicielle, ayant récemment annoncé une politique de sept ans de mises à jour pour une sélection de ses téléviseurs connectés. Si le chiffre de 75 millions d'appareils actifs en Europe impressionne, la répartition exacte entre les téléviseurs de la marque et ceux sous licence reste toutefois non précisée par le constructeur."
-  ],
-  "lexique": [
-   {
-    "terme": "ODM (Original Design Manufacturer)",
-    "definition": "Entreprise qui conçoit et fabrique des produits (ici des téléviseurs) pour le compte d'autres marques qui les commercialisent ensuite sous leur propre nom."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2284686/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644617-tizen-os-samsung-revendique-plus-de-75-millions-d-appareils-en-europe.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Tizen OS est un système d'exploitation basé sur le noyau Linux, optimisé pour les appareils connectés et les téléviseurs, permettant la gestion d'interfaces graphiques, la connectivité réseau et l'exécution d'applications multimédias.",
-   "applications": "Smart TV, services de streaming vidéo, domotique via l'intégration d'assistants vocaux et écosystèmes connectés."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Tizen",
-  "lieu": {
-   "nom": "Suwon, Corée du Sud",
-   "lat": 37.264,
-   "lon": 127.029
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T09:57:28.664Z",
-  "dateOriginale": "2026-12-16T09:47:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644617-tizen-os-samsung-revendique-plus-de-75-millions-d-appareils-en-europe.html",
-    "titre": "Tizen OS : Samsung revendique plus de 75 millions d'appareils en Europe",
-    "date": "2026-12-16T09:47:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/e49d41db2284686/3840x2880/smart/nouveaute-s-2025-tizen-os_22.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644617-tizen-os-samsung-revendique-plus-de-75-millions-d-appareils-en-europe.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2450038/raw.webp?fit=smartCrop&width=720&height=300&hash=d2eca25fba3971654f345411ddb38e0ce1a32a7a",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644617-tizen-os-samsung-revendique-plus-de-75-millions-d-appareils-en-europe.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2486551/raw.webp?fit=smartCrop&width=720&height=300&hash=9aa7f48f2fc0b7816acf3b82710d6778ed295637",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644617-tizen-os-samsung-revendique-plus-de-75-millions-d-appareils-en-europe.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "0658f8d023",
-  "titre": "STMicroelectronics : un contrat géant avec Amazon pour doper les serveurs IA",
-  "titreOriginal": "Le franco-italien STMicroelectronics décroche un contrat XXL avec Amazon et va investir 250 millions de dollars à Tours pour des lasers d'IA",
-  "chapo": "Le fabricant franco-italien STMicroelectronics va fournir des puces laser essentielles aux centres de données d'Amazon Web Services, tout en investissant massivement dans son site de production de Tours.",
-  "resume": "STMicroelectronics a signé un accord pluriannuel pour livrer des puces laser destinées aux liaisons optiques des centres de données d'Amazon. Cet investissement s'accompagne d'un développement industriel à Tours et d'un partenariat financier stratégique entre les deux entreprises.",
-  "corps": [
-   "Pour répondre aux besoins colossaux de l'intelligence artificielle, la vitesse de transfert des données entre les serveurs est devenue un enjeu critique. STMicroelectronics s'attaque à ce goulot d'étranglement en fournissant à Amazon Web Services (AWS) des puces laser spécialisées. Ces composants sont indispensables pour créer des liaisons optiques capables de transporter les informations sous forme d'impulsions lumineuses, une technologie bien plus rapide que les connexions électriques traditionnelles.",
-   "Cet accord renforce la collaboration entre les deux géants, déjà partenaires sur les semi-conducteurs de puissance et la photonique sur silicium. Pour soutenir cette montée en charge, STMicroelectronics prévoit d'investir plus de 250 millions de dollars dans son usine de Tours et a acquis la technologie laser de la société française Almae Technologies. En contrepartie, Amazon bénéficie de bons de souscription d'actions, liant ainsi ses futurs volumes d'achats à la réussite technologique du fabricant européen."
-  ],
-  "lexique": [
-   {
-    "terme": "Photonique sur silicium",
-    "definition": "Technologie utilisant la lumière (photons) pour transmettre des données à l'intérieur ou entre des puces électroniques, permettant des débits bien plus élevés que les signaux électriques."
-   },
-   {
-    "terme": "Liaisons optiques",
-    "definition": "Système de transmission de données utilisant la fibre optique ou des guides d'ondes pour transporter l'information via des signaux lumineux."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2378071/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644710-le-franco-italien-stmicroelectronics-decroche-un-contrat-xxl-avec-amazon-et-va-investir-250-millions-de-dollars-a-tours-pour-des-lasers-d-ia.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les puces laser servent de source lumineuse pour les liaisons optiques. Elles permettent de convertir les données numériques en impulsions lumineuses qui circulent à très haute vitesse entre les serveurs, évitant ainsi les ralentissements liés aux câblages électriques classiques dans les centres de données.",
-   "applications": "Optimisation des centres de données pour l'intelligence artificielle, accélération des échanges de données entre serveurs, infrastructures cloud."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "STMicroelectronics",
-  "lieu": {
-   "nom": "Tours, France",
-   "lat": 47.394,
-   "lon": 0.685
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T09:57:28.664Z",
-  "dateOriginale": "2026-12-16T09:51:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644710-le-franco-italien-stmicroelectronics-decroche-un-contrat-xxl-avec-amazon-et-va-investir-250-millions-de-dollars-a-tours-pour-des-lasers-d-ia.html",
-    "titre": "Le franco-italien STMicroelectronics décroche un contrat XXL avec Amazon et va investir 250 millions de dollars à Tours pour des lasers d'IA",
-    "date": "2026-12-16T09:51:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.ideal-investisseur.fr/img/0-202611191357-6afef2451b868.jpg",
-    "credit": "Photo : Idéal Investisseur",
-    "lien": "https://www.ideal-investisseur.fr/actions-b/stmicroelectronics-decroche-un-contrat-de-plusieurs-milliards-de-dollars-pour-les-lasers-damazon/31771.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/d1b50f882378071/2500x1875/smart/stmicroelectronics.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644710-le-franco-italien-stmicroelectronics-decroche-un-contrat-xxl-avec-amazon-et-va-investir-250-millions-de-dollars-a-tours-pour-des-lasers-d-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2423236/raw.webp?fit=smartCrop&width=720&height=300&hash=712216afe8e9e3f9b73a3e4420cf4c682a799789",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644710-le-franco-italien-stmicroelectronics-decroche-un-contrat-xxl-avec-amazon-et-va-investir-250-millions-de-dollars-a-tours-pour-des-lasers-d-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2484634/raw.webp?fit=smartCrop&width=720&height=300&hash=190b728ba4b6334241f9d9285e0f1f845fc7c76b",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644710-le-franco-italien-stmicroelectronics-decroche-un-contrat-xxl-avec-amazon-et-va-investir-250-millions-de-dollars-a-tours-pour-des-lasers-d-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2480017/raw.webp?fit=smartCrop&width=720&height=300&hash=af2302c28b801dca2fef03f71586814b6f1d6208",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644710-le-franco-italien-stmicroelectronics-decroche-un-contrat-xxl-avec-amazon-et-va-investir-250-millions-de-dollars-a-tours-pour-des-lasers-d-ia.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2482723/raw.webp?fit=smartCrop&width=720&height=300&hash=8228810945c11631e9dc2015c7bcf39d3b02f5e1",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644710-le-franco-italien-stmicroelectronics-decroche-un-contrat-xxl-avec-amazon-et-va-investir-250-millions-de-dollars-a-tours-pour-des-lasers-d-ia.html",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]
