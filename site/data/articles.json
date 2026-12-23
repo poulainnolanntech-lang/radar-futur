@@ -1,5 +1,108 @@
 [
  {
+  "id": "6eb3ba8bfc",
+  "titre": "NVIDIA et Mistral s'allient pour créer des IA sur mesure pour les entreprises",
+  "titreOriginal": "NVIDIA mise sur le français Mistral pour aider les entreprises à bâtir leur propre IA, quitte à se fâcher avec OpenAI et Anthropic",
+  "chapo": "NVIDIA et le français Mistral collaborent pour fournir des modèles d'IA ouverts que les grandes entreprises pourront adapter à leurs besoins spécifiques, réduisant ainsi leur dépendance aux géants comme OpenAI.",
+  "resume": "Jensen Huang a annoncé que NVIDIA vise à devenir un acteur majeur de la conception de modèles d'IA, pas seulement de puces. La collaboration avec Mistral a donné naissance à des modèles ouverts comme Mistral 5 Nano et Flash, conçus pour être entraînés par les entreprises sur leurs données internes. Cette stratégie permet aux industriels de créer des assistants spécialisés, tout en générant un besoin accru de matériel NVIDIA.",
+  "corps": [
+   "Jensen Huang, PDG de NVIDIA, a défendu lors d'une interview au podcast No Priors la vision de son entreprise : ne plus se limiter à la vente de semi-conducteurs, mais devenir l'un des meilleurs concepteurs de modèles d'intelligence artificielle au monde. Son objectif est de permettre à des géants industriels comme Ford, Walmart ou ExxonMobil de disposer de leur propre IA, spécifiquement entraînée sur leurs données métier, plutôt que de dépendre d'assistants généralistes comme ChatGPT.",
+   "Cette stratégie repose sur la collaboration avec Mistral AI, la société française d'intelligence artificielle. Ensemble, les ingénieurs des deux entreprises ont développé des modèles de base ouverts, dont les versions préliminaires de Mistral 5 Nano et Mistral 5 Flash, mises en ligne le 17 décembre. Ces modèles sont conçus pour être téléchargés et adaptés par les entreprises, qui peuvent ensuite leur enseigner les spécificités de leur secteur d'activité.",
+   "Sur le plan technique, Mistral 5 Nano possède 95 milliards de paramètres et peut fonctionner sur un seul GPU H100 grâce à sa quantification quatre bits. Mistral 5 Flash, quatre fois plus gros, nécessite huit de ces puces. Selon les benchmarks publiés, Flash talonne le modèle DeepSeek V4.1 Flash sur les performances générales, bien qu'il soit distancé en programmation. NVIDIA prévoit de lancer sa propre génération de modèles ouverts, Nemotron 4, au début de l'année prochaine.",
+   "L'initiative s'inscrit dans une logique économique circulaire : une entreprise qui entraîne son propre modèle d'IA a besoin de puissance de calcul massive, que NVIDIA fournit via ses GPU. Cependant, cette approche crée une tension stratégique, car NVIDIA dépend fortement des revenus générés par les grands laboratoires d'IA comme OpenAI et Anthropic, qui représentent environ 15 % de son chiffre d'affaires dans les centres de données. Huang a même évoqué un investissement potentiel de 10 milliards de dollars dans Anthropic.",
+   "La cybersécurité est identifiée comme un marché clé pour cette nouvelle génération d'IA. Huang estime que 99 % des tâches de protection des entreprises pourraient être déléguées à des modèles ouverts et gratuits, formant un « essaim » de défenseurs. Cette approche est jugée plus efficace et accessible que l'utilisation de modèles propriétaires coûteux, particulièrement face à des attaques automatisées.",
+   "Les modèles ouverts de Mistral sont accessibles à tous, mais une licence commerciale est requise pour les entreprises dont le chiffre d'affaires dépasse un milliard de dollars par an ou pour celles qui revendent l'accès. Cette distinction permet à NVIDIA et Mistral de monétiser l'usage industriel tout en maintenant une base ouverte pour la recherche et les petites structures. La concurrence avec OpenAI, qui explore l'achat de puces Google, s'annonce donc intense sur le front de l'infrastructure et des modèles."
+  ],
+  "lexique": [
+   {
+    "terme": "Modèle ouvert",
+    "definition": "Un modèle d'IA dont les poids (paramètres) sont publics et peuvent être téléchargés, modifiés et utilisés librement, contrairement aux modèles fermés accessibles uniquement via API."
+   },
+   {
+    "terme": "Quantification",
+    "definition": "Technique de compression des modèles d'IA qui réduit la précision numérique des paramètres (ici à 4 bits) pour permettre leur exécution sur du matériel moins puissant ou moins coûteux."
+   },
+   {
+    "terme": "Fine-tuning",
+    "definition": "Processus d'entraînement supplémentaire d'un modèle de base sur un jeu de données spécifique pour l'adapter à une tâche ou un domaine particulier."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2464006/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645601-nvidia-mise-sur-le-francais-mistral-pour-aider-les-entreprises-a-batir-leur-propre-ia-quitte-a-se-facher-avec-openai-et-anthropic.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les modèles de base (comme Mistral 5 Nano/Flash) sont fournis ouverts. Les entreprises les téléchargent, les déploient sur leur infrastructure (souvent des GPU NVIDIA), puis les réentraînent (fine-tuning) sur leurs données internes spécifiques (automobile, finance, etc.) pour créer un assistant expert de leur métier.",
+   "innovation": "La démocratisation de l'IA sur mesure via des modèles ouverts de haute performance, permettant aux entreprises de réduire leur dépendance aux API propriétaires tout en optimisant l'usage de leur parc matériel existant.",
+   "applications": "Automatisation des processus métier spécifiques, cybersécurité proactive, assistance technique interne, analyse de données industrielles.",
+   "limites": "Nécessite une infrastructure de calcul coûteuse (GPU H100), une licence commerciale pour les grandes entreprises, et une expertise technique pour l'entraînement et le déploiement des modèles."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Mistral AI",
+  "lieu": {
+   "nom": "Sainte-Agathe-la-Bormont, France",
+   "lat": 45.15,
+   "lon": 5.75
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-23T08:59:54.190Z",
+  "dateOriginale": "2026-12-23T08:56:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645601-nvidia-mise-sur-le-francais-mistral-pour-aider-les-entreprises-a-batir-leur-propre-ia-quitte-a-se-facher-avec-openai-et-anthropic.html",
+    "titre": "NVIDIA mise sur le français Mistral pour aider les entreprises à bâtir leur propre IA, quitte à se fâcher avec OpenAI et Anthropic",
+    "date": "2026-12-23T08:56:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQZkcyTWpPMF9yNEpuMmhQeTd4dXZjdlFKSk50TWk2Tkc2c0hjRWUzNHE2VkJSTFZEOXVwc2M3czZNVjc2WFI1b0VZZlIyVVQ3NlpmaUhSazlIMlVYdDdLWXZBRnhTNE5USjA1ejEtSktCR3k2a1h6MXJjWnpDUUFld19PN1RpRUMxTUlpdE5rd01mWHQ2XzI2cUgweVhXa1ROaExYYS1uWGRxMk5OQlBhRjFsYzVlaEZhc2FZMUJTRmZvSkJ2M2h3bkp6dktaVGNoM1BIczhIY1plcUpXQnVnNjlIZndpZFNUUVY5WnA4NGxrbGhWam8yM2NXbDFaVHBPMGpQUA?oc=5",
+    "titre": "NVIDIA mise sur le français Mistral pour aider les entreprises à bâtir leur propre IA, quitte à se fâcher avec OpenAI et Anthropic",
+    "date": "2026-12-23T08:56:00.000Z",
+    "langue": "fr",
+    "extrait": "NVIDIA mise sur le français Mistral pour aider les entreprises à bâtir leur propre IA, quitte à se fâcher avec OpenAI et Anthropic. NVIDIA mise sur le français Mistral pour aider les entreprises à bâtir leur propre IA, quitte à se fâcher avec OpenAI et Anthropic Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/f21072612464006/1600x900/smart/intelligence-artificielle-robot-chatbot.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645601-nvidia-mise-sur-le-francais-mistral-pour-aider-les-entreprises-a-batir-leur-propre-ia-quitte-a-se-facher-avec-openai-et-anthropic.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/1929717/raw.webp?fit=smartCrop&width=720&height=300&hash=0d07fd86aed00dd65ee9c8f631a39a73ffa9e5da",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645601-nvidia-mise-sur-le-francais-mistral-pour-aider-les-entreprises-a-batir-leur-propre-ia-quitte-a-se-facher-avec-openai-et-anthropic.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2488699/raw.webp?fit=smartCrop&width=720&height=300&hash=11fd645edf7c2bb96169ece4bbb5d939c6761f00",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645601-nvidia-mise-sur-le-francais-mistral-pour-aider-les-entreprises-a-batir-leur-propre-ia-quitte-a-se-facher-avec-openai-et-anthropic.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "7bed5f758b",
   "titre": "LG dévoile la Sound Suite H5, une barre de son 7.1.4 compacte et connectée",
   "titreOriginal": "LG étoffe son écosystème Sound Suite avec la H5, une barre de son 7.1.4 plus compacte et accessible",
@@ -124,7 +227,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.XYD0vDWJOpBs9967nvIdPA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/samsung-display-une-dalle-qd-oled-%C3%A0-5-200-cdm-et-un-format-83-pouces-au-ces-2027/ar-AA2kbHq3",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "La technologie QD-OLED associe des couches électroluminescentes organiques à des boîtes quantiques (Quantum Dots) pour convertir la lumière bleue en rouge et vert. Le rapprochement des couches réduit les pertes optiques.",
    "applications": "Fabrication de téléviseurs haut de gamme et d'écrans de grande taille."
@@ -160,7 +268,8 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": []
  },
  {
   "id": "573f0b4e55",
@@ -179,7 +288,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.owX7VIcXFM5SKctbLmXz3Q&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/android-18-pourrait-vous-pr%C3%A9venir-du-changement-d-heure-chez-vous-m%C3%AAme-%C3%A0-l-autre-bout-du-monde/ar-AA2kbglM",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "L'appareil analyse les paramètres de localisation et de fuseau horaire du domicile configuré par l'utilisateur pour envoyer une notification lors de la transition vers l'heure d'été ou d'hiver.",
    "applications": "Suivi simplifié des décalages horaires et des changements de saison pour les personnes en déplacement à l'étranger."
@@ -215,7 +329,8 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": []
  },
  {
   "id": "aeb23aa60f",
@@ -356,7 +471,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "1464d08852",
@@ -2221,31 +2336,44 @@
  },
  {
   "id": "b9bb64f732",
-  "titre": "Tesla Powershare : la charge bidirectionnelle arrive en France",
+  "titre": "Tesla lance enfin la charge bidirectionnelle Powershare en France",
   "titreOriginal": "Tesla Powershare arrive en France : enfin la charge bidirectionnelle pour les Model 3 et Model Y !",
-  "chapo": "Tesla déploie enfin sa technologie de charge bidirectionnelle V2L en France. Les nouveaux modèles de la marque peuvent désormais alimenter des appareils électriques externes grâce à une mise à jour logicielle et un adaptateur dédié.",
-  "resume": "La fonction Powershare permet aux récentes Tesla Model 3 et Model Y de transformer leur batterie en source d'énergie pour des appareils domestiques. Ce dispositif V2L délivre une puissance de 3,7 kW via un adaptateur spécifique.",
+  "chapo": "La fonction V2L de Tesla arrive en France, permettant aux Model 3 et Model Y de servir de batterie externe pour alimenter des appareils.",
+  "resume": "Tesla déploie en France sa fonction de charge bidirectionnelle Powershare, ou V2L, sur les Model 3 et Model Y produites à partir de fin 2026. Moyennant l'achat d'un adaptateur vendu 115 euros, les véhicules peuvent fournir jusqu'à 3,7 kW d'électricité pour alimenter divers appareils ou dépanner une autre voiture. Cette nouveauté nécessite un onduleur spécifique intégré aux nouveaux modèles, excluant de fait les véhicules plus anciens.",
   "corps": [
-   "Longtemps attendue par les utilisateurs européens, la fonctionnalité Powershare fait son entrée dans l'écosystème Tesla en France. Ce système de type V2L (Vehicle-to-Load) permet d'utiliser l'énergie stockée dans la batterie du véhicule pour alimenter des appareils électriques du quotidien, tels que de l'outillage, des appareils électroménagers ou même pour dépanner un autre véhicule électrique. Pour en profiter, les propriétaires doivent acquérir un adaptateur spécifique se branchant sur le port de charge, capable de délivrer une puissance maximale de 3,7 kW sous 230 volts.",
-   "Attention toutefois : cette nouveauté est strictement réservée aux véhicules produits à partir de fin 2026. Contrairement à une simple mise à jour logicielle, cette fonction repose sur un composant matériel, l'onduleur bidirectionnel PCS2 Lite, intégré nativement dans les nouveaux modèles. Les propriétaires peuvent vérifier la compatibilité de leur véhicule directement via le menu « Logiciel » de l'écran central. Le déploiement s'effectue via la mise à jour logicielle 2026.42.3."
+   "Longtemps attendue par les utilisateurs, la fonction de charge bidirectionnelle de Tesla, baptisée Powershare, fait enfin ses débuts en France. Elle permet aux véhicules de la marque de se comporter comme de véritables batteries externes grâce à la technologie V2L (Vehicle-to-Load). Concrètement, les automobilistes peuvent désormais brancher des équipements électriques directement sur le port de recharge de leur voiture.",
+   "Pour en profiter, l'acquisition d'un adaptateur spécifique, proposé à 115 euros sur la boutique en ligne de Tesla et dans ses centres de service, est indispensable. Cet accessoire se termine par une prise standard de type Schuko et délivre du 230 V avec une puissance maximale de 3,7 kW. Il est ainsi possible de faire fonctionner des appareils du quotidien, de l'outillage de chantier, du matériel de camping ou encore de recharger des vélos électriques. Le système offre également la possibilité de dépanner une autre voiture électrique en urgence.",
+   "Cette nouveauté technique ne concerne toutefois pas l'ensemble du parc automobile déjà en circulation. Tesla indique que la fonction nécessite un onduleur matériel spécifique, le PCS2 Lite, et qu'elle est strictement réservée aux Model 3 et Model Y produites à partir de fin 2026, dotées de la version logicielle 2026.42.3 ou ultérieure. Les propriétaires de véhicules plus anciens ne pourront donc pas bénéficier d'une mise à niveau logicielle.",
+   "Du côté de l'utilisation, le constructeur permet de surveiller le temps d'alimentation restant et de fixer une limite de décharge depuis l'écran central du véhicule ou l'application mobile pour conserver suffisamment d'autonomie pour rouler. Tesla rappelle par ailleurs que l'utilisation d'adaptateurs d'autres marques n'est pas couverte par la garantie du véhicule en cas de dommage. Enfin, la version française se limite pour l'instant au V2L, la fonction V2H permettant d'alimenter une habitation entière restant pour l'heure exclusive au marché nord-américain."
   ],
   "lexique": [
    {
     "terme": "V2L (Vehicle-to-Load)",
-    "definition": "Technologie permettant à un véhicule électrique d'alimenter des appareils électriques externes en utilisant sa propre batterie comme source d'énergie."
+    "definition": "Technologie permettant d'utiliser la batterie d'un véhicule électrique pour alimenter des appareils électriques externes branchés sur une prise dédiée."
    },
    {
     "terme": "Onduleur bidirectionnel",
-    "definition": "Composant électronique capable de convertir le courant dans les deux sens : du réseau vers la batterie (recharge) et de la batterie vers l'extérieur (décharge)."
+    "definition": "Composant électronique qui convertit le courant continu de la batterie en courant alternatif, et inversement, permettant au flux d'énergie de circuler dans les deux sens."
+   },
+   {
+    "terme": "Prise Schuko",
+    "definition": "Standard de prise de courant domestique couramment utilisé en Europe pour les appareils électriques du quotidien."
    }
   ],
   "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "La technologie repose sur un onduleur bidirectionnel intégré au véhicule (PCS2 Lite) qui convertit le courant continu de la batterie en courant alternatif. Un adaptateur externe permet ensuite de brancher des appareils via une prise domestique standard (Schuko).",
-   "applications": "Alimentation d'outils sur chantier, usage en camping, secours lors de coupures de courant domestiques, recharge de vélos électriques ou dépannage ponctuel d'un autre véhicule électrique."
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.AX2YTEDc4YHYiig9A6g3NQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/tesla-lance-enfin-la-charge-bidirectionnelle-v2l-en-france-mais-la-plupart-des-propri%C3%A9taires-n-y-auront-pas-droit/ar-AA2kbt9M",
+   "ia": false
   },
-  "format": "moyen",
+  "details": {
+   "fonctionnement": "L'adaptateur Powershare se branche directement sur le port de recharge de la voiture électrique et convertit l'énergie de la batterie principale pour alimenter des appareils domestiques via une prise 230 V classique.",
+   "innovation": "L'intégration d'un onduleur bidirectionnel physique permettant à la batterie de traction d'un véhicule de restituer du courant vers l'extérieur avec une puissance de 3,7 kW.",
+   "applications": "Alimentation d'appareils électriques en extérieur ou lors de coupures de courant, recharge de vélos électriques, outillage de chantier et dépannage d'urgence d'une autre voiture électrique.",
+   "limites": "Fonction réservée aux véhicules neufs produits à partir de fin 2026, coût de l'adaptateur obligatoire, absence de rétrocompatibilité pour les modèles plus anciens et limitation au V2L (pas de rétro-alimentation de domicile en France)."
+  },
+  "format": "complet",
   "sujetWikipedia": "Tesla",
   "lieu": {
    "nom": "Palo Alto, États-Unis",
@@ -2260,7 +2388,7 @@
     "nom": "Model Y"
    }
   ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "modeleIA": "gemini-3.5-flash-lite",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -2269,10 +2397,10 @@
   "score": 48,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 3,
   "date": "2026-12-22T19:14:12.141Z",
   "dateOriginale": "2026-12-22T19:12:35.000Z",
-  "majLe": "2026-12-23T05:04:44.810Z",
+  "majLe": "2026-12-23T08:59:54.190Z",
   "sources": [
    {
     "nom": "Automobile Propre",
@@ -2287,11 +2415,19 @@
     "titre": "Tesla lance Powershare (V2L) en France : pourquoi votre Model 3 ou Model Y n’y aura pas droit",
     "date": "2026-12-23T05:02:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/tesla/3375363_tesla-lance-enfin-la-charge-bidirectionnelle-v2l-en-france-mais-la-plupart-des-proprietaires-ny-auront-pas-droit",
+    "titre": "Tesla lance enfin la charge bidirectionnelle V2L en France, mais la plupart des propriétaires n’y auront pas droit",
+    "date": "2026-12-23T08:46:12.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2,
+  "sourcesRedigees": 3,
   "themeOK": true,
-  "photosOK": 2
+  "photosOK": 2,
+  "galerie": []
  },
  {
   "id": "837df58ea9",
@@ -86030,99 +86166,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "09080b07dd",
-  "titre": "Tesla FSD arrive enfin en France : les conditions de son déploiement",
-  "titreOriginal": "Tesla : c’est voté, le FSD va rouler en France (mais pas sur toutes les voitures)",
-  "chapo": "Le système de conduite assistée de Tesla a reçu le feu vert européen, ouvrant la voie à son arrivée sur les routes françaises début 2025.",
-  "resume": "Les États membres de l'UE ont validé le déploiement du FSD (Supervised) pour les véhicules Tesla équipés du matériel HW4. Le système sera soumis à des restrictions de sécurité plus strictes qu'aux États-Unis.",
-  "corps": [
-   "Le comité technique européen des véhicules à moteur a approuvé la « Tesla Conduite Assistée », permettant une homologation valable dans toute l'Union européenne, dont la France. Après un refus initial motivé par des inquiétudes sur la sécurité, les autorités françaises ont revu leur position après avoir testé des véhicules Tesla en septembre. La décision formelle de la Commission européenne est attendue pour janvier, avant une activation via une mise à jour à distance.",
-   "Ce système, classé au niveau 2 d'autonomie, signifie que le véhicule gère seul la direction, l'accélération et le freinage, mais que le conducteur conserve l'entière responsabilité du trajet. Pour obtenir cet accord, Tesla a dû accepter des compromis stricts : la marge de dépassement de la vitesse autorisée est réduite à 10 %, les mains doivent rester sur le volant au-delà de 130 km/h et l'activation doit être confirmée avant chaque voyage.",
-   "L'accès à cette fonctionnalité sera limité techniquement. Seuls les véhicules équipés du matériel HW4 (AI4) seront compatibles. Les modèles dotés du Hardware 3, vendus depuis 2019, sont pour l'instant exclus, Elon Musk ayant admis les limites de ce matériel."
-  ],
-  "lexique": [
-   {
-    "terme": "Niveau 2",
-    "definition": "Degré d'automatisation où le véhicule peut contrôler simultanément la direction et la vitesse, mais nécessite une supervision humaine constante."
-   },
-   {
-    "terme": "HW4 (AI4)",
-    "definition": "Quatrième génération de matériel informatique et de processeurs d'intelligence artificielle embarqués dans les véhicules Tesla."
-   }
-  ],
-  "videos": [
-   "-dLwfMPd8Gk"
-  ],
-  "image": {
-   "url": "https://static.overfuel.com/dealers/indy-auto-man/image/tesla_full_self-driving_1.webp",
-   "credit": "Photo : indyautoman.com",
-   "lien": "https://www.indyautoman.com/blog/tesla-full-self-driving",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le logiciel pilote le véhicule en autonomie supervisée, tout en surveillant le regard du conducteur et en exigeant son intervention immédiate si nécessaire.",
-   "applications": "Aide à la conduite sur route ouverte pour réduire la charge de travail du conducteur."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Tesla Full Self-Driving",
-  "lieu": {
-   "nom": "Austin, États-Unis",
-   "lat": 30.267,
-   "lon": -97.743
-  },
-  "modeleIA": "gemma-4-31b-it",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T07:56:46.439Z",
-  "dateOriginale": "2026-12-16T07:55:25.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Tom's Guide FR",
-    "url": "https://www.tomsguide.fr/tesla-cest-vote-le-fsd-va-rouler-en-france-mais-pas-sur-toutes-les-voitures/",
-    "titre": "Tesla : c’est voté, le FSD va rouler en France (mais pas sur toutes les voitures)",
-    "date": "2026-12-16T07:55:25.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.motor1.com/images/mgl/91bLv/s3/tesla-full-self-driving.jpg",
-    "credit": "Photo : motor1.com",
-    "lien": "https://www.motor1.com/news/818991/tesla-assisted-driving-eu-approval/",
-    "ia": false
-   },
-   {
-    "url": "https://www.autonews.com/resizer/v2/7YA4AZ5ELNGUXGACCWESQY2RVU.jpg?focal=409%2C339&auth=395eda1dcc38eca8014e162a85c5889209f9b31540c40019e738d5f205d55c2f&width=900&height=506",
-    "credit": "Photo : autonews.com",
-    "lien": "https://www.autonews.com/tesla/ane-tesla-full-self-driving-europe-approved-1215/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.topcarnews.net/hu/4494/media/id/aHR0cHM6Ly92aWxsYW55YXV0b3Nvay5odS93cC1jb250ZW50L3VwbG9hZHMvMjAyNi8xMi8yMDI2LTExLTIzLWdyZWF0LW9jZWFuLXJvYWQtYXVzenRyYWxpYS0xLTEwMjR4NjgzLmpwZw/b5b2055b9941fb88dea14b6953583bbd.jpg",
-    "credit": "Photo : topcarnews.net",
-    "lien": "https://topcarnews.net/hu/topic/tesla-full-self-driving.html",
-    "ia": false
-   },
-   {
-    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA2j3wBm.img?w=1920&h=1080&m=4&q=89",
-    "credit": "Photo : msn.com",
-    "lien": "https://www.msn.com/en-us/autos/self-driving-cars/tesla-full-self-driving-v14-3-9-is-tested-down-under-with-the-good-and-the-bad/vi-AA2j3BJn",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
  }
 ]
