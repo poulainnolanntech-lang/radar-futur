@@ -106537,5 +106537,95 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "3a78dd4451",
+  "titre": "VirtualBox : Oracle semble abandonner son logiciel de virtualisation",
+  "titreOriginal": "☕️ Nouvelle mouture pour VirtualBox, mais un avenir incertain",
+  "chapo": "Le célèbre logiciel de virtualisation VirtualBox, édité par Oracle, traverse une période trouble. Entre mises à jour de maintenance minimalistes et départs massifs au sein de l'équipe de développement, l'avenir de l'outil semble plus que jamais compromis.",
+  "resume": "Oracle a publié une version de maintenance pour VirtualBox, mais des indices concordants suggèrent un abandon progressif du projet. Plusieurs développeurs clés ont quitté l'entreprise, laissant planer le doute sur la pérennité de cette solution de virtualisation.",
+  "corps": [
+   "La récente mise à jour 7.2.24 de VirtualBox, déployée le 15 décembre, se limite strictement à des correctifs de sécurité sans apporter de nouvelles fonctionnalités. Ce rythme de développement, devenu très lent, s'accompagne de difficultés techniques croissantes, notamment des problèmes d'installation sur les distributions Linux récentes comme Fedora 45. Ces signaux techniques s'ajoutent à une activité sur le dépôt Git du projet en forte baisse.",
+   "La situation semble plus grave en interne. Selon des informations relayées par Phoronix, plusieurs contributeurs majeurs, dont l'architecte principal Knut St. Osmundsen, ne feraient plus partie des effectifs d'Oracle depuis l'automne. Des commentaires de développeurs sur les plateformes de suivi de projet suggèrent qu'Oracle aurait cessé de soutenir activement le développement. Si l'éditeur n'a pas encore officialisé l'arrêt du logiciel, les utilisateurs se tournent déjà vers des alternatives comme KVM sous Linux, Hyper-V sous Windows ou les solutions de virtualisation natives sur macOS."
+  ],
+  "lexique": [
+   {
+    "terme": "Hyperviseur",
+    "definition": "Logiciel ou couche matérielle qui permet de faire fonctionner plusieurs systèmes d'exploitation simultanément sur un même ordinateur physique."
+   },
+   {
+    "terme": "Machine virtuelle",
+    "definition": "Environnement informatique simulé qui se comporte comme un ordinateur physique, permettant d'exécuter un système d'exploitation et des applications de manière isolée."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://f.hellowork.com/bdmtools/2021/05/virtualbox-outil-2.png",
+   "credit": "Photo : blogdumoderateur.com",
+   "lien": "https://www.blogdumoderateur.com/tools/oracle-vm-virtualbox/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "VirtualBox est un hyperviseur de type 2 qui permet de créer et d'exécuter des machines virtuelles (VM) sur un système d'exploitation hôte, simulant ainsi un environnement matériel complet pour faire tourner d'autres systèmes d'exploitation en parallèle.",
+   "applications": "Utilisé principalement pour tester des logiciels, exécuter des systèmes d'exploitation différents sur une même machine ou isoler des environnements de développement et de test."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "VirtualBox",
+  "lieu": {
+   "nom": "Austin, États-Unis",
+   "lat": 30.267,
+   "lon": -97.743
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T14:37:26.540Z",
+  "dateOriginale": "2026-12-16T14:34:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/brief-article/nouvelle-mouture-pour-virtualbox-mais-un-avenir-incertain/",
+    "titre": "☕️ Nouvelle mouture pour VirtualBox, mais un avenir incertain",
+    "date": "2026-12-16T14:34:26.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://1.bp.blogspot.com/-S8J3xy2deSw/YBPc_MicS4I/AAAAAAACCdA/-jhvPO0hJ2chWgWn5gEfULq9_YIutH31ACLcBGAsYHQ/s760/mejores-programas-maquinas-virtuales-oracle-virtualbox_hu95246c6e5e6a324da073997921ee717e_363955_760x0_resize_q85_lanczos.jpg",
+    "credit": "Photo : blog.elhacker.net",
+    "lien": "https://blog.elhacker.net/2024/01/virtualbox-primeros-pasos-tipos-de-red-virtualizar.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.ecured.cu/images/7/77/Virtualbox-ose.png",
+    "credit": "Photo : istammtisch.de",
+    "lien": "https://istammtisch.de/was-ist-virtualbox-vergleich-virtualbox-vs-vmware/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/naNM5qLcpSaNFuMoPXzaGQ.png",
+    "credit": "Photo : techradar.com",
+    "lien": "https://www.techradar.com/computing/artificial-intelligence/i-created-a-windows-11-virtual-machine-to-test-deepseek-safely-heres-how-you-can-do-it-for-free",
+    "ia": false
+   },
+   {
+    "url": "https://itsfoss.com/content/images/2023/07/virtualbox-ubuntu.jpg",
+    "credit": "Photo : itsfoss.com",
+    "lien": "https://itsfoss.com/install-virtualbox-ubuntu/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
