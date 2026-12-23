@@ -1,5 +1,67 @@
 [
  {
+  "id": "32920abc93",
+  "titre": "Nvidia : un bug dans l'application provoque une usure du SSD",
+  "titreOriginal": "Gare à ce bug de l’application Nvidia, il pourrait user votre SSD avant l’heure",
+  "chapo": "Un dysfonctionnement au sein de l'overlay de l'application Nvidia entraîne des écritures massives sur les disques de stockage.",
+  "resume": "Un bug dans l'application Nvidia provoque une réécriture excessive du fichier UGCTracker.json lors de l'indexation des captures d'écran. Cette anomalie génère une usure inutile des SSD pour les utilisateurs disposant d'une grande galerie de fichiers.",
+  "corps": [
+   "De nombreux joueurs utilisent l'overlay de l'application Nvidia pour immortaliser leurs parties sous forme de captures d'écran ou de vidéos. Cependant, un utilisateur a découvert sur le forum officiel de l'entreprise qu'un fichier d'environ 5 Mo, baptisé UGCTracker.json, s'emballe dans certaines conditions. Lorsque l'application perd le fil du contenu de la galerie, elle reconstruit entièrement son index au démarrage en réécrivant le fichier à chaque élément analysé.",
+   "Dans le cas rapporté, comportant environ 27 000 fichiers, l'opération a duré près de quarante minutes, entraînant l'écriture de plusieurs téraoctets de données sur le disque en quelques semaines. Bien qu'un SSD grand public dispose d'une endurance importante et que seule une fraction de ces données atteigne réellement le matériel, cette suractivité engendre une usure prématurée et inutile. En attendant un correctif officiel de la part du fabricant, une astuce consiste à enregistrer une courte vidéo d'une seconde avant de fermer sa session pour rétablir l'index."
+  ],
+  "lexique": [
+   {
+    "terme": "SSD",
+    "definition": "Disque de stockage à mémoire flash, plus rapide qu'un disque dur mécanique mais disposant d'un nombre limité de cycles d'écriture."
+   },
+   {
+    "terme": "Overlay",
+    "definition": "Interface logicielle qui s'affiche par-dessus un jeu vidéo pour proposer des fonctionnalités comme la capture d'images."
+   }
+  ],
+  "videos": [
+   "u9KYPoGUB2k"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'application Nvidia réécrit en boucle un fichier d'indexation JSON lors du démarrage si elle ne parvient plus à reconnaître les fichiers de la galerie de captures.",
+   "applications": "Gestion des captures d'écran et des enregistrements vidéo de jeux sur PC."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Nvidia",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-23T14:10:05.230Z",
+  "dateOriginale": "2026-12-23T14:07:54.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/gare-a-ce-bug-de-lapplication-nvidia-il-pourrait-user-votre-ssd-avant-lheure.html",
+    "titre": "Gare à ce bug de l’application Nvidia, il pourrait user votre SSD avant l’heure",
+    "date": "2026-12-23T14:07:54.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "videoFr": true
+ },
+ {
   "id": "713ddaecef",
   "titre": "HENON : le CubeSat européen qui surveillera les tempêtes solaires",
   "titreOriginal": "Guarding the Planet from Solar Storms",
@@ -86107,80 +86169,6 @@
     "url": "https://a.mktgcdn.com/p/9FZ41PQiSdqEtYOFK-jxicLeT3XcGmySDr1t2QYTdNc/3120x4160.jpg",
     "credit": "Photo : glam.firmatransport.com",
     "lien": "https://glam.firmatransport.com/accenture-cdc5-divyashree-address-chennai/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "ccac577a6c",
-  "titre": "Mistral AI obtient 229 millions d'euros pour ses infrastructures",
-  "titreOriginal": "Mistral AI emprunte 229 M€ pour renforcer ses infrastructures de calcul en France",
-  "chapo": "La jeune pousse française Mistral AI sécurise un financement bancaire de 229 millions d'euros, soutenu par l'État, pour accroître ses capacités de calcul aux Ulis.",
-  "resume": "Mistral AI a levé 229 millions d'euros pour renforcer ses infrastructures de calcul sur son site des Ulis dans l'Essonne. Cette opération, en partie garantie par l'État français, vise à soutenir le développement des services d'intelligence artificielle générative de l'entreprise.",
-  "corps": [
-   "Mistral AI franchit une étape clé dans le renforcement de ses infrastructures informatiques en France. L'entreprise a obtenu un financement bancaire de 229 millions d'euros pour accroître ses capacités de calcul sur son site des Ulis, situé dans l'Essonne. Annoncée le 15 décembre 2026, cette opération bénéficie d'un soutien public majeur à travers la Garantie des projets stratégiques, gérée par Bpifrance Assurance Export, qui couvre la moitié de la dette contractée.",
-   "Ce montage financier réunit six établissements bancaires de premier plan et permet d'alimenter un centre de données d'une puissance annoncée de 10 MW, développé avec l'opérateur Digital Realty. Ces nouveaux moyens techniques sont destinés à répondre aux besoins croissants d'inférence, c'est-à-dire l'exécution des modèles d'intelligence artificielle pour traiter les requêtes des utilisateurs professionnels. L'article ne précise toutefois pas le nombre exact de processeurs qui seront installés ni le calendrier de déploiement."
-  ],
-  "lexique": [
-   {
-    "terme": "Inférence",
-    "definition": "Phase durant laquelle un modèle d'intelligence artificielle déjà entraîné est utilisé pour analyser de nouvelles données et répondre à des requêtes."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/000000094822_86dfc14048.jpg",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-ai-emprunte-229-m-pour-renforcer-ses-infrastructures-de-calcul-en-france",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les fonds servent à développer les capacités d'un centre de données de 10 MW pour exécuter des modèles d'intelligence artificielle.",
-   "applications": "Traitement des requêtes des utilisateurs et des entreprises pour les services d'intelligence artificielle générative."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Mistral AI",
-  "lieu": {
-   "nom": "Les Ulis, France",
-   "lat": 48.683,
-   "lon": 2.167
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T11:35:31.028Z",
-  "dateOriginale": "2026-12-16T11:30:32.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/mistral-ai-emprunte-229-m-pour-renforcer-ses-infrastructures-de-calcul-en-france",
-    "titre": "Mistral AI emprunte 229 M€ pour renforcer ses infrastructures de calcul en France",
-    "date": "2026-12-16T11:30:32.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_16_a_10_46_40_8b9ebdc12a.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-ai-emprunte-229-m-pour-renforcer-ses-infrastructures-de-calcul-en-france",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/000000077774_bb7179b69d.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/mistral-ai-emprunte-229-m-pour-renforcer-ses-infrastructures-de-calcul-en-france",
     "ia": false
    }
   ],
