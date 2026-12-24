@@ -1,5 +1,95 @@
 [
  {
+  "id": "aeeeed565f",
+  "titre": "Une faille critique repérée dans le partage de fichiers de Windows",
+  "titreOriginal": "Faille sans correctif dans Windows 11 : un pirate bien placé peut lire, modifier ou effacer vos fichiers partagés",
+  "chapo": "Une vulnérabilité non corrigée dans le protocole SMB de Windows 11 permet à un pirate d'intercepter et de modifier des fichiers partagés.",
+  "resume": "Microsoft a reconnu une faille de sécurité majeure affectant le protocole SMB sur Windows 11 et Windows Server, liée à l'algorithme AES-GMAC. Un correctif est actuellement en préparation mais aucune date de déploiement n'a été communiquée.",
+  "corps": [
+   "Au cœur du système de partage de fichiers en réseau de Windows, le protocole SMB utilise des signatures numériques pour garantir l'intégrité des échanges. Toutefois, une faiblesse dans la gestion des numéros à usage unique, ou nonces, lors de l'utilisation de la fonction SMB Multichannel permet de générer des signatures identiques pour des messages différents. Un attaquant bien positionné sur le réseau peut ainsi exploiter cette faille pour usurper l'identité d'un utilisateur connecté.",
+   "Répertoriée sous la référence CVE-2026-126983, cette vulnérabilité s'est vu attribuer un score de gravité de 7,4 sur 10 par Microsoft, qui juge l'attaque complexe à mettre en œuvre puisqu'elle nécessite d'intercepter directement les flux de données. De son côté, Linux a déjà réagi : le logiciel libre Samba, qui permet aux serveurs et aux NAS de communiquer avec Windows, a corrigé le même défaut dès le mois de décembre avec un niveau de sévérité évalué à 8,1 sur 10."
+  ],
+  "lexique": [
+   {
+    "terme": "SMB",
+    "definition": "Protocole réseau permettant le partage de fichiers et d'imprimantes entre ordinateurs sous Windows."
+   },
+   {
+    "terme": "CVE",
+    "definition": "Système de référencement public des failles de sécurité informatiques."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487247/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645721-windows-11-et-windows-server-une-faille-smb-non-corrigee-contourne-la-signature-des-fichiers.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille réside dans l'utilisation de l'algorithme AES-GMAC avec SMB 3.1.1, où le nombre à usage unique servant à signer les messages est basé sur une numérotation qui se réinitialise lors de l'activation de connexions multiples via SMB Multichannel.",
+   "applications": "Sécurisation des réseaux d'entreprise, administration de serveurs et protection des partages de fichiers sur NAS."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Server Message Block",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T15:54:53.140Z",
+  "dateOriginale": "2026-12-24T15:47:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645721-windows-11-et-windows-server-une-faille-smb-non-corrigee-contourne-la-signature-des-fichiers.html",
+    "titre": "Faille sans correctif dans Windows 11 : un pirate bien placé peut lire, modifier ou effacer vos fichiers partagés",
+    "date": "2026-12-24T15:47:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.nj1-N7khmHKwIAGDNBcZKQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/faille-sans-correctif-dans-windows-11-un-pirate-bien-plac%C3%A9-peut-lire-modifier-ou-effacer-vos-fichiers-partag%C3%A9s/ar-AA2kgJ9Z",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/378875ba2487247/2500x1407/smart/danger-cyberse-curite.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645721-windows-11-et-windows-server-une-faille-smb-non-corrigee-contourne-la-signature-des-fichiers.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2488960/raw.webp?fit=smartCrop&width=720&height=300&hash=7f35baf8aafb5536c7b266ed21da49d0d5f13b28",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645721-windows-11-et-windows-server-une-faille-smb-non-corrigee-contourne-la-signature-des-fichiers.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2489008/raw.webp?fit=smartCrop&width=720&height=300&hash=1266ceb17dbd52756e25e42e2b839684a52569f0",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645721-windows-11-et-windows-server-une-faille-smb-non-corrigee-contourne-la-signature-des-fichiers.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "497666803c",
   "titre": "Mistral AI lance Mistral Discovery pour propulser l'IA scientifique ouverte",
   "titreOriginal": "Mistral Discovery, l'offensive scientifique de Mistral AI qui pose question",
@@ -85535,119 +85625,6 @@
     "url": "https://www.pngmart.com/files/22/Google-PNG-Background-Image.png",
     "credit": "Photo : pngmart.com",
     "lien": "https://www.pngmart.com/image/tag/google",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "b0890a57bd",
-  "titre": "Databricks lève 4 milliards et mise sur les agents IA",
-  "titreOriginal": "Databricks lève 4 Md$ et atteint une valorisation de 236 Md$",
-  "chapo": "L'éditeur de plateformes de données Databricks a bouclé une levée de fonds de 4 milliards de dollars pour accélérer dans l'intelligence artificielle.",
-  "resume": "Databricks a atteint une valorisation de 236 milliards de dollars après un nouveau tour de table. Ces fonds serviront à développer son agent IA autonome Genie et la couche de connaissance Unity Ontology pour les entreprises.",
-  "corps": [
-   "La société américaine Databricks vient de boucler un tour de financement stratégique de 4 milliards de dollars, portant sa valorisation à 236 milliards de dollars. Menée par TPG avec la participation de plusieurs fonds et investisseurs institutionnels, cette opération reflète la forte croissance de l'éditeur, qui dépasse désormais les 8 milliards de dollars de chiffre d'affaires annualisé.",
-   "Ce nouveau capital servira principalement à financer deux innovations majeures : Genie, un agent IA autonome destiné aux collaborateurs, et Unity Ontology, une couche de connaissance conçue pour contextualiser les données des entreprises. Alors que les modèles d'intelligence artificielle peinent souvent à comprendre les règles et les subtilités d'une organisation, Unity Ontology centralise cette connaissance métier.",
-   "S'appuyant sur le dispositif de gouvernance Unity Catalog, cette solution cartographie les informations, les documents et les processus internes tout en garantissant la sécurité des accès. Databricks a également fait le choix de proposer Unity Ontology en open source pour éviter l'enfermement propriétaire et permettre aux entreprises d'utiliser différents modèles et outils.",
-   "De son côté, l'agent Genie fonctionne en arrière-plan pour gérer des tâches complexes de longue durée, en sollicitant une intervention humaine si nécessaire. Grâce à l'association avec Unity Ontology, ces agents autonomes doivent pouvoir exécuter des opérations concrètes, comme détecter des anomalies ou anticiper des risques au sein des systèmes d'information."
-  ],
-  "lexique": [
-   {
-    "terme": "Agent IA",
-    "definition": "Un programme informatique doté d'intelligence artificielle capable d'agir de manière autonome pour accomplir des objectifs précis."
-   },
-   {
-    "terme": "Open source",
-    "definition": "Logiciel dont le code source est rendu public, permettant à chacun de l'inspecter, de le modifier et de l'utiliser librement."
-   },
-   {
-    "terme": "Gouvernance des données",
-    "definition": "Ensemble des règles, des processus et des outils qui garantissent la sécurité, la qualité et la conformité des données d'une organisation."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/databricks_og_universal_96a5d7de2b.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/databricks-leve-4-md-et-atteint-une-valorisation-de-236-md",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Unity Ontology centralise la connaissance métier d'une entreprise en cartographiant les données, les processus et les rôles. Cela permet aux agents IA d'accéder à un contexte précis et sécurisé pour exécuter des tâches automatisées.",
-   "innovation": "L'intégration d'une couche de connaissance ouverte et structurée (Unity Ontology) pour guider les agents IA autonomes (Genie) en entreprise.",
-   "applications": "Automatisation des tâches de longue durée, détection d'anticipation des risques et analyse des données internes pour les entreprises.",
-   "limites": "Nécessite une gouvernance solide des données, une gestion rigoureuse des droits d'accès et le suivi de la traçabilité des décisions."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Databricks",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 62,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-17T09:19:25.792Z",
-  "dateOriginale": "2026-12-17T09:10:38.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/databricks-leve-4-md-et-atteint-une-valorisation-de-236-md",
-    "titre": "Databricks lève 4 Md$ et atteint une valorisation de 236 Md$",
-    "date": "2026-12-17T09:10:38.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "https://www.leconseilpatrimoine.fr/",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdVNJeUVOZ2I1ZG9CLW9wdFpaR2dIeVB0aDhQbW1FZnIxS2F3SlI4RnRxdjEzbDlzczFGXy15SUVOREE0Q1o4eUtMeWYxOHZtWUdFN0tfMV9qOXVvMDZPMUpMQUl4MzFMU2xjakdEdFNfaHAyUmRVakx1RlhIMjFnTnFOUWJCOVNzSTVxd1p2UVc2WXh1UXRjT2hMNDNHemRBekx4RGp1a3REOC1s?oc=5",
-    "titre": "Databricks lève 4 milliards de dollars : pourquoi sa valorisation atteint désormais 236 milliards",
-    "date": "2026-12-17T06:05:42.000Z",
-    "langue": "fr",
-    "extrait": "Databricks lève 4 milliards de dollars : pourquoi sa valorisation atteint désormais 236 milliards. Databricks lève 4 milliards de dollars : pourquoi sa valorisation atteint désormais 236 milliards https://www.leconseilpatrimoine.fr/",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://itdaily.fr/wp-content/smush-webp/Databricks-728x478.jpg.webp",
-    "credit": "Photo : ITdaily",
-    "lien": "https://itdaily.fr/nouvelles/business/databricks-valorisation-236-milliards/",
-    "ia": false
-   },
-   {
-    "url": "https://www.boursorama.com/bundles/boursoramaui/images/news/trading-news-3.jpg",
-    "credit": "Photo : Boursorama",
-    "lien": "https://www.boursorama.com/bourse/actualites/la-valorisation-de-databricks-s-envole-a-236-milliards-de-dollars-alors-que-les-investisseurs-misent-sur-la-croissance-du-secteur-de-l-ia-6ad5087debfde612d578e2dbf0a4b096",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Data_and_AI_Summit_2026.jpg/1280px-Data_and_AI_Summit_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Databricks Comms — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Data_and_AI_Summit_2026.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/google_cloud_gemini_live_api_architecture_agent_vocal_jpg_0a4800d857.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/databricks-leve-4-md-et-atteint-une-valorisation-de-236-md",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/copilot_cowork_selecteur_modeles_mistral_large_4_jpg_30a3890cd6.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/databricks-leve-4-md-et-atteint-une-valorisation-de-236-md",
     "ia": false
    }
   ],
