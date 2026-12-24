@@ -1,5 +1,118 @@
 [
  {
+  "id": "f81c47e2f4",
+  "titre": "SDesk, la distribution Linux qui redonne vie aux PC Windows 10 obsolètes",
+  "titreOriginal": "PC bloqué sous Windows 10 chez vos parents ? SDesk, la distro Linux ultra-légère qui va le sauver pendant les fêtes",
+  "chapo": "Face à l'arrêt du support de Windows 10, SDesk propose une alternative légère et intuitive pour prolonger la durée de vie des ordinateurs familiaux.",
+  "resume": "SDesk est une distribution Linux basée sur Arch, conçue pour offrir une expérience proche de Windows aux utilisateurs non technophiles. Elle permet de réutiliser des PC incompatibles avec Windows 11 sans achat de matériel neuf.",
+  "corps": [
+   "Alors que de nombreux ordinateurs personnels tournent encore sous Windows 10, dont le support officiel est terminé, les utilisateurs se retrouvent souvent bloqués. L'installation de Windows 11 est souvent impossible en raison de contraintes matérielles (comme le TPM 2.0), et l'achat d'un PC neuf représente un coût élevé. SDesk émerge comme une solution viable pour ces machines « condamnées ».",
+   "Basée sur Arch Linux, SDesk se distingue par sa légèreté et sa rapidité. Contrairement à d'autres distributions Linux qui peuvent intimider les utilisateurs habituels de Windows, elle propose un environnement de bureau GNOME configuré pour ressembler strictement aux repères classiques : panneau de tâches, menu démarrer, barre supérieure et icônes sur le bureau. Cette familiarité réduit la courbe d'apprentissage à quelques minutes.",
+   "L'interface intègre un ensemble d'outils essentiels préinstallés, tels que LibreOffice pour la bureautique, Geary pour la messagerie et des lecteurs multimédias. Le système est optimisé pour la réactivité, héritant de la fluidité typique des distributions basées sur Arch. Un point notable est la gestion avancée des fenêtres, permettant d'ancrer des applications dans les quatre quarts de l'écran, une fonctionnalité appréciée pour le multitâche.",
+   "Cependant, quelques ajustements sont nécessaires pour un usage familial complet. Le navigateur par défaut, Swirl, est minimaliste et peu documenté ; il est recommandé de l'installer avec Firefox ou Chromium via le gestionnaire de paquets graphique Octopi. De plus, les codecs MP3 et MP4 ne sont pas inclus par défaut, nécessitant l'installation de VLC pour la lecture des fichiers multimédias courants.",
+   "Malgré un bug potentiel de gel au démarrage après de grosses mises à jour (contournable en saisissant manuellement les identifiants), SDesk offre une stabilité satisfaisante. Elle constitue une alternative gratuite et efficace pour les « DSI familiaux » souhaitant sécuriser et moderniser les anciens PC de leurs proches sans investissement matériel.",
+   "Le téléchargement de l'image ISO est gratuit et illimité. Cette approche permet non seulement de prolonger la durée de vie du matériel, mais aussi de réduire l'empreinte numérique liée à la production de nouveaux appareils. SDesk s'inscrit dans une tendance croissante de réutilisation du matériel informatique grâce à des systèmes d'exploitation plus légers."
+  ],
+  "lexique": [
+   {
+    "terme": "Distribution Linux",
+    "definition": "Une version spécifique du système d'exploitation Linux, regroupant le noyau, les outils de base et des logiciels, adaptée à un usage particulier (ex: SDesk pour le grand public)."
+   },
+   {
+    "terme": "Arch Linux",
+    "definition": "Une distribution Linux réputée pour sa modularité et sa légèreté, souvent utilisée comme base pour créer des systèmes personnalisés et performants."
+   },
+   {
+    "terme": "GNOME",
+    "definition": "Un environnement de bureau graphique pour Linux, offrant une interface utilisateur avec des fenêtres, des icônes et des menus."
+   },
+   {
+    "terme": "ISO",
+    "definition": "Un fichier image disque contenant l'ensemble des données nécessaires pour installer un système d'exploitation sur un ordinateur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://gdm-catalog-fmapi-prod.imgix.net/ProductScreenshot/fd0eb1bb-a58d-42f9-bb13-c9a03a7d0ee1.png?auto=format&q=50",
+   "credit": "Photo : capterra.in",
+   "lien": "https://www.capterra.in/software/1021988/sdesk",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "SDesk utilise un noyau Linux et l'environnement de bureau GNOME, configuré pour imiter l'interface de Windows. Elle s'appuie sur le système de gestion de paquets d'Arch Linux pour les mises à jour et l'installation de logiciels, tout en offrant un gestionnaire graphique (Octopi) pour simplifier ces opérations aux utilisateurs novices.",
+   "innovation": "L'innovation réside dans l'ergonomie : une distribution Linux « Arch-based » (généralement réservée aux experts) rendue accessible au grand public grâce à une interface quasi identique à Windows et une configuration pré-optimisée pour la performance sur du matériel ancien.",
+   "applications": "Bureautique, navigation web, lecture multimédia, messagerie électronique et usage général sur des PC anciens ou peu puissants.",
+   "limites": "Nécessite une installation manuelle de codecs multimédias et d'un navigateur web complet. Présence d'un bug connu de gel de l'écran de connexion après certaines mises à jour majeures. Moins de support officiel que les grandes distributions commerciales."
+  },
+  "format": "complet",
+  "sujetWikipedia": "SDesk",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 64,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-24T12:19:43.946Z",
+  "dateOriginale": "2026-12-24T12:10:18.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/pratique/pc-bloque-sous-windows-10-chez-vos-parents-sdesk-la-distro-linux-ultra-legere-qui-va-le-sauver-pendant-les-fetes-509659.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "PC bloqué sous Windows 10 chez vos parents ? SDesk, la distro Linux ultra-légère qui va le sauver pendant les fêtes",
+    "date": "2026-12-24T12:10:18.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPTDNEelpkMnFuT2lQTjA1ai1aUWJrSS1rXzBGTGhGLTNuMnpreWh4Z0thcl9zUkJFUFJ0cEk1RldVQ3N1SmZPQjV4eGotNGFWNllFZ2xKZ0tWQVk3MFV5akE0dVdERVlJRzY1dWlIQWd2VDRPOXk1V1M0cHVvcEJFc3MzSDQzOW9rWGFwVjNKZEw4a29TNkVOSU52R2VHclQ2SlZuLU9IazlpdlBoNW16aFV4dlQwSDRSZUlIZUUzcW5QU1NNQ1ZYOU82WTNxaDdtUVNCanY1YThjelJZNXMzUzV3N0RkX0pz?oc=5",
+    "titre": "PC bloqué sous Windows 10 chez vos parents ? SDesk, la distro Linux ultra-légère qui va le sauver pendant les fêtes",
+    "date": "2026-12-24T12:10:18.000Z",
+    "langue": "fr",
+    "extrait": "PC bloqué sous Windows 10 chez vos parents ? SDesk, la distro Linux ultra-légère qui va le sauver pendant les fêtes. PC bloqué sous Windows 10 chez vos parents ? SDesk, la distro Linux ultra-légère qui va le sauver pendant les fêtes ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://distrowatch.org/images/slinks/sdesk.png",
+    "credit": "Photo : distrowatch.org",
+    "lien": "https://distrowatch.org/12183",
+    "ia": false
+   },
+   {
+    "url": "https://images.hive.blog/DQmXgY6s1Q8JSXfmTkWKaV1S6joFXvu86s1g5hYQDLwPpqp/cover.jpg",
+    "credit": "Photo : hive.blog",
+    "lien": "https://hive.blog/linux/@ribalinux/how-to-install-sdesk-2024-06-22",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.shopify.com/app-store/listing_images/8d7a38f565fa6ac4eb7889477fcbf9ea/promotional_image/CJCW8PyegpMDEAE=.png?height=900&width=1600",
+    "credit": "Photo : apps.shopify.com",
+    "lien": "https://apps.shopify.com/sdesk",
+    "ia": false
+   },
+   {
+    "url": "https://gdm-catalog-fmapi-prod.imgix.net/ProductScreenshot/9e809b08-2436-46df-b427-880980e7a337.png?auto=format&q=50",
+    "credit": "Photo : softwareadvice.com.au",
+    "lien": "https://www.softwareadvice.com.au/software/335039/sdesk",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  }
+ },
+ {
   "id": "4ed6c18764",
   "titre": "La Chine vise 50 millions de véhicules vendus par an grâce à l'électrique",
   "titreOriginal": "Grâce à la voiture électrique, la Chine pourrait un jour vendre plus de 50 millions de véhicules par an",
@@ -156,7 +269,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://webcdn.ringover.com/img/big/cegid-d3a23.png",
+   "credit": "Photo : ringover.co.uk",
+   "lien": "https://www.ringover.co.uk/blog/hris-software",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Les plateformes de l'éditeur servent de passerelles de communication sécurisées entre les logiciels de comptabilité des entreprises et leurs banques, en s'appuyant sur le protocole de transfert bancaire européen EBICS.",
    "applications": "Gestion de la comptabilité d'entreprise, automatisation des virements et transmission des relevés bancaires."
@@ -192,7 +310,33 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://www.oxtaam.com/images/librairie/optimisationdesreportings_huf7623edf634e12c49ab7f61392f737d2_129023_1020x0_resize_q90_h2_lanczos.webp",
+    "credit": "Photo : oxtaam.com",
+    "lien": "https://www.oxtaam.com/librairie/nouveau-partenariat-cegid/",
+    "ia": false
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/sites/lejournaldesentreprises.com/files/styles/landscape_web_lg_2x/public/2025-04/Cegid-devrait-transfrer-ses-locaux--Villeurban-982044.png?h=d21fdba3&itok=dVVNL1Ev",
+    "credit": "Photo : lejournaldesentreprises.com",
+    "lien": "https://www.lejournaldesentreprises.com/article/lediteur-de-logiciels-cegid-quitte-lyon-pour-villeurbanne-2116763",
+    "ia": false
+   },
+   {
+    "url": "https://www.compta-online.net/images/cegid-7948-large.webp",
+    "credit": "Photo : compta-online.com",
+    "lien": "https://www.compta-online.com/cegid-pdp-ao7948",
+    "ia": false
+   },
+   {
+    "url": "https://www.compta-online.net/images/cegid-v3-7868-large.jpg",
+    "credit": "Photo : compta-online.com",
+    "lien": "https://www.compta-online.com/cegid-connections-expertise-comptable-ao7868",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "95b0718f4d",
@@ -213,7 +357,12 @@
   "videos": [
    "dlvzRbz8o1E"
   ],
-  "image": null,
+  "image": {
+   "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA21DYkE.img?w=3966&h=2975&m=4&q=75",
+   "credit": "Photo : msn.com",
+   "lien": "https://www.msn.com/en-ca/news/technology/watch-the-cybercab-robotaxi-roll-off-tesla-s-production-line/ar-AA21E3DC",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Le Cybercab est un véhicule autonome sans volant ni pédales qui se déplace de manière autonome et nécessite un abonnement mensuel de 299 dollars ainsi qu'une utilisation restreinte aux zones autorisées par Tesla.",
    "applications": "Transport de passagers en zone urbaine sous forme de service de robotaxi."
@@ -254,8 +403,34 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1,
-  "videoFr": true
+  "photosOK": 2,
+  "videoFr": true,
+  "galerie": [
+   {
+    "url": "https://cdn.motor1.com/images/mgl/2NQJAE/s3/tesla-cybercab-robotaxi.jpg",
+    "credit": "Photo : insideevs.uol.com.br",
+    "lien": "https://insideevs.uol.com.br/news/737066/tesla-cybercab-robotaxi-fotos-oficiais/",
+    "ia": false
+   },
+   {
+    "url": "https://cimg2.ibsrv.net/ibimg/hgm/1920x1080-1/100/944/tesla-robotaxi-cybercab_100944950.jpg",
+    "credit": "Photo : motorauthority.com",
+    "lien": "https://www.motorauthority.com/news/1144707_tesla-cybercab-debuts-as-sub-30-000-robotaxi-due-in-2026",
+    "ia": false
+   },
+   {
+    "url": "https://picolio.auto123.com/auto123-media/tesla_robotaxi_prototype_2.jpg?scaledown=1280",
+    "credit": "Photo : annuelauto.ca",
+    "lien": "https://annuelauto.ca/tesla-devoile-son-robotaxi-le-cybercab/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.motor1.com/images/mgl/xqKyJ6/s1/il-tesla-cybercab-visto-dal-vivo.jpg",
+    "credit": "Photo : motor1.com",
+    "lien": "https://www.motor1.com/news/805874/tesla-cybercab-robotaxi-launch-austin/",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "addccf0716",
@@ -85565,85 +85740,6 @@
     "url": "https://cdn.overlord.media/gemini_7cf21e7d74.jpeg",
     "credit": "Photo : Le Monde Informatique",
     "lien": "https://www.lemondeinformatique.fr/donnees-ia/avec-gemini-titanium-google-muscle-son-arsenal-de-cyberdefense",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "b90d3d8df8",
-  "titre": "Peugeot rappelle les 3008 hybrides légers 48 V pour risque de perte de puissance",
-  "titreOriginal": "Peugeot rappelle des 3008 hybrides en raison d’un risque de perte de puissance",
-  "chapo": "Un rappel ciblé concerne les Peugeot 3008 V3 équipés d’une motorisation hybride légère 48 V, suite à un défaut de refroidissement des déflecteurs avant qui peut entraîner une chute brutale de puissance.",
-  "resume": "Peugeot lance un rappel volontaire des 3008 V3 MHEV produits entre fin juin et mi‑juillet 2026, suite à un problème de refroidissement de la batterie 48 V. Le défaut, lié aux déflecteurs d’air du pare‑chocs, peut couper l’assistance hybride et réduire la puissance disponible.",
-  "corps": [
-   "Le constructeur français a déclenché une campagne de rappel pour les Peugeot 3008 de troisième génération dotés du système hybride léger 48 V (MHEV). Selon l’alerte européenne Safety Gate (SR/03807/26) publiée le 15 décembre, les déflecteurs d’air situés dans la grille du pare‑chocs avant limitent le flux d’air vers le moteur et la batterie, entraînant un refroidissement insuffisant. En cas de surchauffe, la batterie 48 V passe en mode protection, coupe l’assistance électrique et provoque une perte de puissance soudaine, augmentant le risque de blessure pour le conducteur.",
-   "Le rappel cible les véhicules fabriqués du 29 juin 2026 au 16 juillet 2026, identifiés par le code de lot M5W et les références européennes e2*2018/858*00064*14 et g11*2018/858*00524*09. Peugeot invite les propriétaires concernés à se rendre chez un concessionnaire agréé pour faire remplacer les déflecteurs défectueux, sans frais. Cette mesure préventive vise à garantir la conformité du modèle au règlement UE 2018/858 relatif à la sécurité des véhicules à moteur."
-  ],
-  "lexique": [
-   {
-    "terme": "hybride légère 48 V",
-    "definition": "Système de motorisation combinant un moteur thermique et une petite batterie 48 V qui fournit une assistance électrique sans nécessiter de branchement externe."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.k0j8v-nETiYTEj8zDYiybg&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Autoplus via MSN",
-   "lien": "https://www.msn.com/fr-xl/actualite/other/peugeot-rappelle-des-3008-hybrides-en-raison-d-un-risque-de-perte-de-puissance/ar-AA2jKek1",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les déflecteurs d’air dirigent le flux d’air vers le moteur et la batterie 48 V. Un mauvais positionnement réduit le refroidissement, provoquant une surchauffe de la batterie qui active le mode protection et coupe l’assistance hybride, entraînant une perte de puissance du groupe motopropulseur.",
-   "applications": "Cette motorisation hybride légère 48 V est utilisée dans le SUV Peugeot 3008 V3 pour offrir un soutien électrique lors des accélérations et réduire la consommation de carburant en conduite urbaine."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Peugeot 3008",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "produitsCites": [
-   {
-    "nom": "Peugeot 3008 V3 MHEV"
-   }
-  ],
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T07:39:17.385Z",
-  "dateOriginale": "2026-12-17T07:30:47.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/rappel-peugeot-3008-hybride-perte-puissance-1481653.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Peugeot rappelle des 3008 hybrides en raison d’un risque de perte de puissance",
-    "date": "2026-12-17T07:30:47.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Citroen_C5_X_PHEV_Automesse_Ludwigsburg_2022_1X7A5889.jpg/1280px-Citroen_C5_X_PHEV_Automesse_Ludwigsburg_2022_1X7A5889.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Alexander Migl — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Citroen_C5_X_PHEV_Automesse_Ludwigsburg_2022_1X7A5889.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Peugeot_3008_THP_165_EAT6_Allure_GT-Line_%28II%29_%E2%80%93_Frontansicht_%281%29%2C_20._September_2017%2C_D%C3%BCsseldorf.jpg/1280px-Peugeot_3008_THP_165_EAT6_Allure_GT-Line_%28II%29_%E2%80%93_Frontansicht_%281%29%2C_20._September_2017%2C_D%C3%BCsseldorf.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "© M 93 — CC BY-SA 3.0 de, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_THP_165_EAT6_Allure_GT-Line_(II)_%E2%80%93_Frontansicht_(1),_20._September_2017,_D%C3%BCsseldorf.jpg",
     "ia": false
    }
   ],
