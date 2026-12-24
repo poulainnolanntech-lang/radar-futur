@@ -1,5 +1,103 @@
 [
  {
+  "id": "dd46f90b8d",
+  "titre": "Quantification de Qwen4-35B-A3B : quel impact sur les performances ?",
+  "titreOriginal": "La quantification à l’épreuve : on a testé 12 versions de Qwen4-35B-A3B, de BF16 à Q1",
+  "chapo": "Un test approfondi évalue les conséquences de la quantification sur le modèle d'Alibaba, de la version d'origine en BF16 jusqu'aux formats ultra-compressés.",
+  "resume": "Des tests menés sur 12 versions du modèle Qwen4-35B-A3B analysent l'impact de la quantification sur l'empreinte mémoire et la qualité des réponses. L'objectif est de mesurer la perte de précision face à la réduction significative de l'espace requis sur les cartes graphiques.",
+  "corps": [
+   "La technique de la quantification consiste à réduire la précision des poids d'un modèle d'intelligence artificielle afin de diminuer l'espace mémoire nécessaire à son fonctionnement. Alors que le modèle d'origine nécessite plus de 70 Go pour ses seuls poids, les versions compressées testées permettent de descendre sous la barre des 10 Go, facilitant ainsi leur exécution sur des configurations matérielles plus modestes.",
+   "Pour évaluer les répercussions de cette compression, le modèle d'Alibaba a été soumis à 11 variantes de quantification allant de Q8 à Q1, en plus de la version de base en BF16. Les premiers résultats issus de benchmarks synthétiques montrent que la quantification modifie peu les scores globaux, même si des variations apparaissent selon les épreuves spécifiques."
+  ],
+  "lexique": [
+   {
+    "terme": "Quantification",
+    "definition": "Technique informatique visant à réduire la précision numérique des paramètres d'un modèle pour économiser de l'espace mémoire."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Alibaba_Group_provisional_office_at_Xiong%27an_%2820180503164635%29.jpg/1280px-Alibaba_Group_provisional_office_at_Xiong%27an_%2820180503164635%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "N509FZ — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Alibaba_Group_provisional_office_at_Xiong%27an_(20180503164635).jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La quantification réduit le nombre de bits utilisés pour représenter les poids d'un modèle d'intelligence artificielle, ce qui diminue sa taille en mémoire au détriment potentiel de sa précision.",
+   "applications": "Exécution de grands modèles de langage sur des cartes graphiques disposant d'une mémoire limitée."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Alibaba",
+  "lieu": {
+   "nom": "Hangzhou, Chine",
+   "lat": 30.274,
+   "lon": 120.155
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T14:17:47.381Z",
+  "dateOriginale": "2026-12-24T14:15:16.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/275542/la-quantification-a-lepreuve-on-a-teste-12-versions-de-qwen4-35b-a3b-de-bf16-a-q1/",
+    "titre": "La quantification à l’épreuve : on a testé 12 versions de Qwen4-35B-A3B, de BF16 à Q1",
+    "date": "2026-12-24T14:15:16.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-iaetalgorithmes.webp",
+    "credit": "Photo : Next",
+    "lien": "https://next.ink/275542/la-quantification-a-lepreuve-on-a-teste-12-versions-de-qwen4-35b-a3b-de-bf16-a-q1/",
+    "ia": false
+   },
+   {
+    "url": "https://static01.nyt.com/images/2023/03/29/multimedia/28jpALIBABA-print-lfbj/28ALIBABA-lfbj-videoSixteenByNine3000.jpg",
+    "credit": "Photo : nytimes.com",
+    "lien": "https://www.nytimes.com/2023/03/28/business/alibaba-china-e-commerce.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.decideurs-magazine.com/images/01-MAGAZINE-DECIDEURS/01-ARTICLES/old/62874738d27a0.jpg",
+    "credit": "Photo : decideurs-magazine.com",
+    "lien": "https://www.decideurs-magazine.com/digital-marketing/43729-alibaba-a-la-conquete-des-marques.html",
+    "ia": false
+   },
+   {
+    "url": "https://image.cnbcfm.com/api/v1/image/106121131-gettyimages-1817201891.jpg?v=1568109531",
+    "credit": "Photo : aletheia-projekt.de",
+    "lien": "https://aletheia-projekt.de/alibaba-gewerbekunden-elektroinstallation-gewerbe/",
+    "ia": false
+   },
+   {
+    "url": "https://www.investopedia.com/thmb/V8VxGteeY85dIW5gDO7-UHBrOE8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-1368767105-3e816b9920d04eaba601d3360f476305.jpg",
+    "credit": "Photo : investopedia.com",
+    "lien": "https://www.investopedia.com/alibaba-q4-fy2023-earnings-preview-7498452",
+    "ia": false
+   },
+   {
+    "url": "https://img.olympics.com/images/image/private/t_16-9_760/f_auto/primary/bscpo5b93l5eyygj9cvt",
+    "credit": "Photo : olympics.com",
+    "lien": "https://www.olympics.com/ioc/partners/alibaba",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "f6c67cd317",
   "titre": "Pays-Bas : la vente des lunettes connectées de Meta interdite par la justice",
   "titreOriginal": "Pays-Bas : la justice interdit à Meta de vendre ses lunettes connectées",
@@ -85624,106 +85722,6 @@
     "url": "https://media.techeblog.com/images/boston-dynamics-robot-artificial-intelligence-dance.jpg",
     "credit": "Photo : techeblog.com",
     "lien": "https://www.techeblog.com/boston-dynamics-atlas-robot-artificial-intelligence-dance/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "1fcc42842d",
-  "titre": "Voitures électriques : de nouvelles Renault et Volkswagen éligibles",
-  "titreOriginal": "Le score environnemental est validé pour de nouvelles versions des Renault 5, Renault 4 et Volkswagen ID. Buzz",
-  "chapo": "Un arrêté récent intègre de nouvelles versions des Renault 5, Renault 4 et Volkswagen ID. Buzz sur la liste officielle validant le score environnemental.",
-  "resume": "Plusieurs nouvelles déclinaisons de voitures électriques, dont des versions de la Renault 5 E-Tech et du Volkswagen ID. Buzz, viennent d'obtenir le score environnemental requis par un arrêté officiel. Cette validation technique est une étape clé pour prétendre à certaines aides publiques à l'achat ou à la location en France.",
-  "corps": [
-   "Publié au Journal officiel, un arrêté daté du 15 décembre 2026 vient compléter la liste des véhicules électriques atteignant le score environnemental minimal. Ce dispositif sépare les modèles selon des critères stricts incluant leur bilan carbone de fabrication et de transport, leur permettant ainsi d'accéder potentiellement à des dispositifs de soutien étatiques comme le leasing social ou les primes à l'achat.",
-   "Parmi les nouveaux entrants figurent des versions spécifiques de la citadine Renault 5 E-Tech, de la Renault 4 ainsi qu'une variante du grand van Volkswagen ID. Buzz Pure 58 kWh. L'identification de ces modèles validés s'appuie sur des codes précis de Type Variante Version (TVV), garantissant que seuls certains assemblages et motorisations répondent aux exigences fixées."
-  ],
-  "lexique": [
-   {
-    "terme": "Score environnemental",
-    "definition": "Indicateur réglementaire mesurant l'empreinte carbone globale d'un véhicule électrique, de l'extraction des matières premières à son transport sur le lieu de commercialisation."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Volkswagen_ID.Tiguan_Auto_Zuerich_2026_IMG_8986.jpg/1280px-Volkswagen_ID.Tiguan_Auto_Zuerich_2026_IMG_8986.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Alexander Migl — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.Tiguan_Auto_Zuerich_2026_IMG_8986.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le score environnemental évalue l'impact écologique de la production et de l'acheminement d'un véhicule électrique en se basant sur un total de 80 points, nécessitant un minimum de 60 points pour être validé.",
-   "applications": "L'obtention de ce score permet aux véhicules éligibles de se positionner pour l'attribution d'aides à l'achat ou à la location en France."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Renault 5 E-Tech",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "produitsCites": [
-   {
-    "nom": "Renault 5 E-Tech"
-   },
-   {
-    "nom": "Volkswagen ID. Buzz Pure 58 kWh"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T08:32:24.599Z",
-  "dateOriginale": "2026-12-17T08:30:03.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/score-environnemental-renault-5-renault-4-id-buzz-1481655.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Le score environnemental est validé pour de nouvelles versions des Renault 5, Renault 4 et Volkswagen ID. Buzz",
-    "date": "2026-12-17T08:30:03.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269244/b2f86690-renault-5-e-tech-fabriquee-en-france-mais-bientot-privee-d-aides-publiques-a-cause-du-made-in-europe__1200_678__0-199-4256-2433.webp",
-    "credit": "Photo : lesnumeriques.com",
-    "lien": "https://www.lesnumeriques.com/voiture-electrique/renault-5-e-tech-fabriquee-en-france-mais-bientot-privee-d-aides-a-l-achat-a-cause-du-made-in-europe-n269244.html",
-    "ia": false
-   },
-   {
-    "url": "https://img.zoomcar.fr/yahooto/600912_AD001606_1__5273b986b9140274248c87a2376daa9e1b4a455a.jpg",
-    "credit": "Photo : zoomcar.fr",
-    "lien": "https://zoomcar.fr/renault-r5-e-tech-renault-5-e-tech-electrique-150-ch-autonomie-confort-techno-37655390.html",
-    "ia": false
-   },
-   {
-    "url": "https://images.autouncle.com/ch/car_images/b0a7676f-a914-4abf-b615-4acf13aa5d51_2026-renault-5-e-tech-evolution-120.webp",
-    "credit": "Photo : autouncle.ch",
-    "lien": "https://www.autouncle.ch/fr/d/7370472-nouveau-2026-renault-5-e-tech-evolution-120-ch",
-    "ia": false
-   },
-   {
-    "url": "https://images.autouncle.com/ch/car_images/1048d83c-c460-4b79-afca-624c81d2dc3f_2026-renault-5-e-tech-evolution-120.webp",
-    "credit": "Photo : autouncle.ch",
-    "lien": "https://www.autouncle.ch/fr/d/7370472-nouveau-2026-renault-5-e-tech-evolution-120-ch",
-    "ia": false
-   },
-   {
-    "url": "https://www.vehiculeschinois.com/_next/image?url=%2Fcars%2Frenault-5-e-tech.jpg&w=3840&q=75",
-    "credit": "Photo : vehiculeschinois.com",
-    "lien": "https://www.vehiculeschinois.com/comparateur/gwm-ora-03-vs-renault-5-e-tech",
     "ia": false
    }
   ],
