@@ -9780,5 +9780,85 @@
    "Doute signalé par l'IA : Tesla n'a pas précisé si le trajet autonome de cette première livraison s'est effectué sans voiture suiveuse ni opérateur à distance."
   ],
   "recuLe": "2026-12-24T11:51:09.841Z"
+ },
+ {
+  "id": "b9c4116475",
+  "titre": "Samsung prépare le mot d'activation « Hey ChatGPT » pour ses Galaxy",
+  "titreOriginal": "Samsung Galaxy : ce que révèle le code de l'app ChatGPT sur l'arrivée d'un mot d'activation « Hey ChatGPT »",
+  "chapo": "Des indices dans le code de l'application ChatGPT suggèrent une intégration vocale native sur les smartphones Samsung, avec une sortie possible en 2027.",
+  "resume": "L'analyse du code source de l'application ChatGPT révèle la présence de chaînes de caractères liées à un mot d'activation « Hey ChatGPT » destiné aux appareils Samsung Galaxy. Cette intégration permettrait de contrôler cinq applications natives (Calendrier, Horloge, Galerie, Notes, Rappels) via la voix, avec un système de sécurité à deux niveaux. La disponibilité est attendue pour les modèles récents, potentiellement lors d'un événement Galaxy Unpacked ou avec une mise à jour One UI début 2027.",
+  "corps": [
+   "Des développeurs ont identifié dans la dernière version de l'application ChatGPT (v1.2026.349) des chaînes de code inachevées qui pointent vers une future intégration vocale sur les smartphones Samsung. Les termes « samsung_wakeword » et « SamsungWakewordEntryPoint » indiquent qu'OpenAI travaille sur un mot d'activation spécifique, « Hey ChatGPT », pour interagir directement avec l'écosystème Galaxy sans passer par l'interface graphique classique.",
+   "Cette intégration ne se limiterait pas à de simples questions-réponses. Le code révèle des hooks pour cinq applications natives de Samsung : le Calendrier, l'Horloge, la Galerie, les Notes et les Rappels. Concrètement, l'utilisateur pourrait demander à ChatGPT d'ajouter un événement, de régler une alarme, de créer une note ou de retrouver une photo spécifique, le tout par simple commande vocale.",
+   "La sécurité des données personnelles est un point central de cette architecture. Le code mentionne une chaîne « Request authorized without speaker verification », ce qui suggère un modèle de permissions à deux niveaux. Les commandes basiques pourraient s'exécuter sans authentification stricte, tandis que les actions sensibles ou l'accès à des informations privées exigeraient une vérification vocale confirmée de l'utilisateur.",
+   "Cette avancée s'inscrit dans une stratégie de Samsung qui autorise déjà des assistants tiers. La série Galaxy S26, commercialisée en France, intègre déjà Perplexity avec le mot d'activation « Hey Plex ». L'arrivée de ChatGPT confirme la volonté du constructeur coréen de laisser coexister plusieurs intelligences artificielles avec ses assistants natifs Gemini et Bixby, voire de leur donner la priorité selon les usages.",
+   "La disponibilité de cette fonctionnalité n'est pas encore confirmée pour la France ni pour la langue française. Les analystes estiment que la mise à jour sera probablement réservée aux smartphones Galaxy les plus récents, comme la série S26, et pourrait être annoncée lors d'un événement Galaxy Unpacked ou intégrée au cycle de mise à jour One UI prévu pour le début de l'année 2027.",
+   "Pour les utilisateurs européens, cette évolution marque un tournant vers des assistants IA plus interopérables. Elle réduit la dépendance à un seul écosystème propriétaire et offre une flexibilité accrue, permettant de choisir l'IA la plus performante pour une tâche donnée, tout en conservant l'accès rapide aux applications locales du téléphone."
+  ],
+  "lexique": [
+   {
+    "terme": "Wakeword",
+    "definition": "Mot ou phrase spécifique (comme « Hey ChatGPT » ou « Hey Plex ») qui active l'assistant vocal d'un appareil, permettant de le réveiller sans toucher l'écran."
+   },
+   {
+    "terme": "APK",
+    "definition": "Android Package Kit, le format de fichier utilisé pour distribuer et installer les applications sur les systèmes d'exploitation Android."
+   },
+   {
+    "terme": "One UI",
+    "definition": "L'interface utilisateur propriétaire de Samsung, basée sur Android, qui personnalise l'expérience utilisateur sur ses smartphones et tablettes."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système repose sur un « wakeword » (mot d'activation) détecté localement ou via le cloud. Une fois l'assistant réveillé par « Hey ChatGPT », les commandes sont transmises à l'API d'OpenAI. Celle-ci interprète la requête et utilise des « hooks » spécifiques pour interagir avec les API des applications natives Samsung (Calendrier, Notes, etc.). Un système de vérification vocale conditionne l'accès aux données sensibles.",
+   "innovation": "L'innovation réside dans l'intégration native d'un assistant IA tiers (ChatGPT) au niveau système d'exploitation (One UI) via un mot d'activation dédié, permettant un contrôle direct des applications locales sans ouvrir l'application ChatGPT, et en gérant finement les permissions de sécurité.",
+   "applications": "Gestion de l'agenda, création de notes, réglage d'alarmes, recherche de photos dans la galerie, et rappels, le tout par commande vocale sur les smartphones Samsung Galaxy récents.",
+   "limites": "La fonctionnalité n'est pas encore confirmée pour la France ni pour la langue française. Elle sera probablement limitée aux modèles récents de smartphones Galaxy (comme la série S26) et non rétrocompatible avec les anciens appareils. La disponibilité exacte et les conditions d'activation restent à préciser par Samsung et OpenAI."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Samsung Galaxy",
+  "lieu": {
+   "nom": "Suwon, Corée du Sud",
+   "lat": 37.264,
+   "lon": 127.029
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 65,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-24T17:08:52.220Z",
+  "dateOriginale": "2026-12-24T17:00:11.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/samsung-galaxy-ce-que-revele-le-code-de-lapp-chatgpt-sur-larrivee-dun-mot-dactivation-hey-chatgpt-510953.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Samsung Galaxy : ce que révèle le code de l'app ChatGPT sur l'arrivée d'un mot d'activation « Hey ChatGPT »",
+    "date": "2026-12-24T17:00:11.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOV3dsTlNwYllOdTl3eGFoTkJMTnV2YW1fYWFMU29LbFVZSXhDdHJKSEN5eklJamNObHZYNnVnbThHQm1RNmRIUmpGRko2ejMwQTJNRjE5NFhjX2czUFJSUTk2Qk01bTZtXzBDcklsVzlvaDJCS2tuSmx6cVpsdVhIRW9EdlRTc04wQWV4WndORnVPQ2ZsOTJtWGswbWVCUnRfSlNwY2tkbkZWcGc5REVIc0M2UlU4cFFBR3dMNHJDT0FRMUQ5Y0g4QjdxMDE1UlQ3VTV4c0txYw?oc=5",
+    "titre": "Samsung Galaxy : ce que révèle le code de l'app ChatGPT sur l'arrivée d'un mot d'activation « Hey ChatGPT",
+    "date": "2026-12-24T17:00:11.000Z",
+    "langue": "fr",
+    "extrait": "Samsung Galaxy : ce que révèle le code de l'app ChatGPT sur l'arrivée d'un mot d'activation « Hey ChatGPT. Samsung Galaxy : ce que révèle le code de l'app ChatGPT sur l'arrivée d'un mot d'activation « Hey ChatGPT ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "aVerifier": [
+   "Doute signalé par l'IA : L'information est basée sur l'analyse de code source non finalisé (APK inachevé) et n'a pas été officiellement annoncée par Samsung ou OpenAI. La disponibilité en France et la prise en charge du français ne sont pas confirmées."
+  ],
+  "recuLe": "2026-12-24T17:08:52.220Z"
  }
 ]
