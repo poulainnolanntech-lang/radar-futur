@@ -108460,5 +108460,179 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
+ },
+ {
+  "id": "305bb901a0",
+  "titre": "Windows 11 : Microsoft modernise son outil « Exécuter »",
+  "titreOriginal": "Windows 11 : comment débloquer la nouvelle boîte de dialogue Exécuter ?",
+  "chapo": "Héritée de Windows 95, la célèbre boîte de dialogue « Exécuter » de Windows 11 subit une refonte visuelle et technique pour s'aligner sur les standards actuels de l'interface Fluent Design.",
+  "resume": "Microsoft déploie une version modernisée de sa boîte de dialogue Exécuter sur Windows 11, offrant un design harmonisé et des performances de lancement optimisées. Cette mise à jour, incluse dans le dernier Patch Tuesday, marque l'abandon du bouton « Parcourir » au profit d'une interface épurée.",
+  "corps": [
+   "La nouvelle interface de la boîte de dialogue « Exécuter » de Windows 11 abandonne son esthétique vieillissante pour adopter les codes du Fluent Design. Outre des bords arrondis et une adaptation automatique aux modes clair et sombre de l'OS, Microsoft a optimisé son temps de chargement, passant de 103 ms à 94 ms en moyenne. Le champ de saisie a été élargi pour améliorer la lisibilité des commandes.",
+   "Cette évolution s'accompagne d'une simplification fonctionnelle : le bouton « Parcourir », jugé obsolète par l'éditeur, a été supprimé. L'outil intègre désormais un accès facilité au répertoire personnel via la commande « ~\\ » et conserve la navigation dans l'historique via les flèches du clavier. Cette fonctionnalité est accessible suite à l'installation de la mise à jour KB5135566, bien que son activation reste optionnelle pour le moment."
+  ],
+  "lexique": [
+   {
+    "terme": "Fluent Design",
+    "definition": "Langage de conception visuelle développé par Microsoft pour ses interfaces logicielles, caractérisé par l'utilisation de la transparence, du flou, de la lumière et de mouvements fluides."
+   },
+   {
+    "terme": "Patch Tuesday",
+    "definition": "Terme désignant le deuxième mardi de chaque mois, date à laquelle Microsoft publie traditionnellement ses mises à jour de sécurité et correctifs pour ses systèmes d'exploitation."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://fallback2.jam-software.com/sites/default/files/2021-10/Blog-Content-Image_Win-11-Desktop_2021-10-19_EN.png",
+   "credit": "Photo : fallback2.jam-software.com",
+   "lien": "https://fallback2.jam-software.com/blog/windows-11-new-features.shtml",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La boîte de dialogue, accessible via le raccourci clavier Win + R, permet d'exécuter des commandes système ou de lancer des applications directement via leur chemin d'accès. La version modernisée utilise les bibliothèques d'interface Fluent Design de Windows 11 pour s'adapter au thème du système.",
+   "applications": "Utilisation avancée du système d'exploitation, lancement rapide de programmes, accès direct aux répertoires système et exécution de scripts ou de commandes système."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 11",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 56,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Tom's Guide FR",
+    "url": "https://www.tomsguide.fr/windows-11-comment-debloquer-la-nouvelle-boite-de-dialogue-executer/",
+    "titre": "Windows 11 : comment débloquer la nouvelle boîte de dialogue Exécuter ?",
+    "date": "2026-12-16T15:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://assets.entrepreneur.com/content/3x2/2000/1707428083-ENT-MicrosoftWindows11Pro.jpeg",
+    "credit": "Photo : utpaqp.edu.pe",
+    "lien": "https://utpaqp.edu.pe/post/windows-11-operating-system-kufuzi/windows-11-operating-system",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/jPc5AgCewMJvE4HRWoGXpU-1920-80.png",
+    "credit": "Photo : techradar.com",
+    "lien": "https://www.techradar.com/news/windows-11-dont-worry-power-users-theres-something-here-for-you-too",
+    "ia": false
+   },
+   {
+    "url": "https://www.kapilarya.com/assets/W11-24H2-scaled.jpg",
+    "credit": "Photo : digital.hammer-seiten.de",
+    "lien": "https://digital.hammer-seiten.de/windows-11-home-to-windows-11-enterprise/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "da773b66e8",
+  "titre": "Une faille critique vieille de 24 ans corrigée dans Oracle Database",
+  "titreOriginal": "Oracle corrige une faille critique vieille de 24 ans dans Oracle Database",
+  "chapo": "Une vulnérabilité majeure, baptisée Oracle24Shell, a été découverte au sein du composant XML d'Oracle Database. Présente depuis deux décennies, elle permettait une prise de contrôle à distance sans authentification.",
+  "resume": "Oracle a déployé un correctif pour une faille de sécurité critique présente dans ses bases de données depuis 2002. Cette vulnérabilité, détectée grâce à l'IA, permettait l'exécution de commandes à distance sans identifiants.",
+  "corps": [
+   "La vulnérabilité, référencée CVE-2026-127507 et surnommée Oracle24Shell, vient d'être colmatée lors de la mise à jour de sécurité de décembre 2026. Identifiée par des chercheurs utilisant des outils d'analyse assistés par intelligence artificielle, cette faille résidait dans le composant Oracle XML Database (XDB). Elle permettait à un attaquant d'exécuter des commandes système avec les privilèges du compte oracle sans avoir besoin de s'authentifier au préalable.",
+   "Le problème provenait d'une erreur de calcul mémoire lors du traitement des en-têtes HTTP, une faille qui a traversé les versions du logiciel depuis 2002. Bien qu'aucune exploitation malveillante n'ait été signalée à ce jour, la publication d'une démonstration technique pousse les administrateurs à appliquer les correctifs d'urgence. Les versions 19.33 et 23.26.4 d'Oracle Database intègrent désormais le patch nécessaire pour sécuriser les infrastructures."
+  ],
+  "lexique": [
+   {
+    "terme": "CVE",
+    "definition": "Identifiant unique attribué à une faille de sécurité informatique pour faciliter son suivi et sa gestion par les experts."
+   },
+   {
+    "terme": "RCE",
+    "definition": "Type de vulnérabilité permettant à un attaquant d'exécuter du code malveillant sur une machine distante sans autorisation."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/oracle24shell_faille_critique_oracle_database_jpg_588b696127.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite une erreur de calcul dans la gestion de la mémoire lors du traitement des en-têtes HTTP par le composant XDB, permettant une écriture hors zone mémoire autorisée et l'exécution de code arbitraire.",
+   "applications": "Sécurisation des bases de données d'entreprise contre les intrusions à distance."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Oracle Database",
+  "lieu": {
+   "nom": "Austin, États-Unis",
+   "lat": 30.39,
+   "lon": -97.74
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:18:47.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "titre": "Oracle corrige une faille critique vieille de 24 ans dans Oracle Database",
+    "date": "2026-12-16T15:18:47.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/afnic_etude_reussir_avec_le_web_2026_tpe_pme_fr_fond_bleu_jpg_52f51dcb78.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Sans_titre_27_novembre_2026_a_11_23_19_84d3b0be0b.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/quantum_act_commission_europeenne_strasbourg_f5e2f6405e.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/ilovepdf_53bade8ed7.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/oracle-corrige-une-faille-critique-vieille-de-24-ans-dans-oracle-database",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
