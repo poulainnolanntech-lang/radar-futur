@@ -1,5 +1,160 @@
 [
  {
+  "id": "332bc26cf7",
+  "titre": "Quantification des LLM : comment réduire la mémoire GPU avec Qwen4-35B",
+  "titreOriginal": "IA générative : la quantification des LLM expliquée simplement, avec Qwen4-35B-A3B",
+  "chapo": "La quantification permet de faire tourner de grands modèles d'IA sur des cartes graphiques moins puissantes en réduisant la précision des calculs.",
+  "resume": "Pour exécuter localement des modèles comme Qwen4-35B-A3B, il est possible de compresser leurs poids de 16 bits à 4 ou 8 bits. Cette technique, appelée quantification, divise par deux ou quatre l'espace mémoire nécessaire, mais peut impacter les performances.",
+  "corps": [
+   "Un grand modèle de langage (LLM) à poids ouverts, tel que Qwen4-35B-A3B lancé par Alibaba, contient des dizaines de milliards de paramètres. Chaque paramètre est un nombre à virgule flottante qui doit être stocké en mémoire vive, idéalement dans la mémoire du GPU pour des performances optimales. Dans son format natif BF16 (16 bits), ce modèle de 35 milliards de paramètres occupe environ 70 Go de mémoire juste pour les poids, sans compter le cache KV et les tables de plongements, portant le total à plus de 110 Go.",
+   "La quantification consiste à réduire la précision de ces nombres pour diminuer leur empreinte mémoire. En passant de 16 bits à 8 bits, la taille est divisée par deux ; en 4 bits (Q4), elle est divisée par quatre. Ainsi, Qwen4-35B-A3B passerait d'environ 70 Go à 35 Go en 8 bits, 17,5 Go en 4 bits, et seulement 8,75 Go en 2 bits. Cette compression permet de faire tourner des modèles complexes sur des cartes graphiques grand public ou professionnelles qui n'auraient pas la capacité mémoire suffisante en format natif.",
+   "Cependant, cette réduction de la précision n'est pas sans conséquence. En stockant moins d'informations par paramètre, le modèle perd de la finesse dans ses calculs, ce qui peut dégrader la qualité des réponses générées. Le choix du niveau de quantification (Q8, Q4, Q2) représente donc un compromis entre la faisabilité matérielle et la performance intellectuelle du modèle.",
+   "Pour les utilisateurs souhaitant exécuter de l'IA générative en local, la quantification est devenue une étape quasi obligatoire. Elle démocratise l'accès aux modèles de pointe en permettant de les faire tourner sur du matériel accessible, tout en nécessitant une attention particulière aux pertes de performance potentielles selon le niveau de compression choisi."
+  ],
+  "lexique": [
+   {
+    "terme": "Quantification",
+    "definition": "Technique de compression des poids d'un modèle d'IA en réduisant la précision numérique (nombre de bits) utilisée pour les stocker."
+   },
+   {
+    "terme": "BF16",
+    "definition": "Format de nombre à virgule flottante de 16 bits (Brain Float 16) couramment utilisé pour l'entraînement et l'inférence des modèles d'IA."
+   },
+   {
+    "terme": "MoE (Mixture of Experts)",
+    "definition": "Architecture de modèle où plusieurs sous-modèles ('experts') sont activés sélectivement pour traiter chaque partie de l'entrée, réduisant le calcul par token."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La quantification remplace les nombres à virgule flottante de haute précision (comme le BF16, 16 bits) par des nombres de précision inférieure (8, 4 ou 2 bits). Cela réduit la taille des fichiers de poids du modèle, permettant de les charger dans une mémoire GPU plus petite.",
+   "innovation": "L'application de la quantification sur des modèles MoE (Mixture of Experts) comme Qwen4-35B-A3B permet de rendre des architectures complexes exécutables sur du matériel grand public.",
+   "applications": "Exécution locale de l'IA générative, développement sur des stations de travail avec GPU limités, inférence sur le bord (edge computing).",
+   "limites": "Perte de précision des calculs pouvant dégrader la qualité des réponses du modèle, dépendance à la disponibilité de la mémoire GPU même après compression."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Quantification (informatique)",
+  "lieu": {
+   "nom": "Hangzhou, Chine",
+   "lat": 30.274,
+   "lon": 120.155
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 65,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-24T09:30:51.178Z",
+  "dateOriginale": "2026-12-24T09:26:05.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/275480/ia-generative-la-quantification-des-llm-expliquee-simplement-avec-qwen4-35b-a3b/",
+    "titre": "IA générative : la quantification des LLM expliquée simplement, avec Qwen4-35B-A3B",
+    "date": "2026-12-24T09:26:05.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Next.ink",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOHN2LTNMOFRmVTZRSVNadXU3S1dBOEp0aWdPOXJoekNYTnVjRG9ySm5raUxZT1ZzaTZYS2EtdUhvc0NrcFlFckphNmZtN01KSU1aU3lrSzlUc0tTNlRKLTdySlRNLVlpMTFyMkF4UnhjWDA5QmZyYnRGSTliY0xBOHJpOWFKTGJ1RlZHNXFQZEdUS3lWSjlUODN4TkRRVTJWVVJZLTkwTQ?oc=5",
+    "titre": "IA générative : la quantification des LLM expliquée simplement, avec Qwen4-35B-A3B",
+    "date": "2026-12-24T09:26:05.000Z",
+    "langue": "fr",
+    "extrait": "IA générative : la quantification des LLM expliquée simplement, avec Qwen4-35B-A3B. IA générative : la quantification des LLM expliquée simplement, avec Qwen4-35B-A3B Next.ink",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "91ee3d2204",
+  "titre": "Nvidia face aux crises : plan de succession et contrôles renforcés",
+  "titreOriginal": "Sous le flot des affaires, comment Nvidia prépare l'après-Jensen Huang",
+  "chapo": "Fragilisé par des affaires géopolitiques et des failles de conformité, Nvidia s'organise pour préparer l'après-Jensen Huang.",
+  "resume": "Face aux turbulences liées aux enquêtes sur le détournement de ses puces et au bref départ de son PDG, Nvidia met en place un plan de succession et une équipe de crise. Ces affaires révèlent la dépendance du géant des semi-conducteurs envers son dirigeant et complexifient l'approvisionnement pour ses clients européens.",
+  "corps": [
+   "Le fabricant de puces Nvidia traverse une période mouvementée marquée par des tensions géopolitiques et des enquêtes sur ses circuits de distribution. Le PDG Jensen Huang a récemment officialisé la création d'une équipe de crise et d'un plan de succession, évoquant la fragilité d'un groupe bâti autour de sa seule personne. Cette décision fait suite à une brève démission intervenue fin 2024 à la suite de révélations sur ses relations avec une ancienne dirigeante d'une entreprise visée par Washington.",
+   "Parallèlement, la justice de Singapour et plusieurs enquêtes internationales mettent en lumière l'ampleur des failles dans la distribution des composants. Des milliards de dollars de matériel Nvidia ont fait l'objet de détournements, impliquant des intermédiaires en Asie et menant des modules Jetson Orin ou Jetson Thor jusqu'à des drones militaires iraniens ou des entreprises russes, en contournant les restrictions à l'exportation imposées par les États-Unis.",
+   "Ces révélations poussent le Congrès américain à durcir encore les règles d'exportation de semi-conducteurs. Pour les entreprises clientes, notamment les DSI et les hébergeurs cloud en Europe, les conséquences se traduisent par des vérifications de clients alourdies et des risques de tensions accrus sur l'approvisionnement des puces et l'écosystème CUDA.",
+   "Malgré ces turbulences judiciaires et les défaillances reconnues dans ses contrôles internes, Nvidia continue de bénéficier d'une forte demande de la part des hyperscalers et de perspectives financières solides. Le constructeur conserve ainsi le soutien des marchés financiers, mais la gouvernance et la conformité s'imposent désormais comme de nouveaux défis majeurs pour son avenir."
+  ],
+  "lexique": [
+   {
+    "terme": "GPU",
+    "definition": "Processeur graphique spécialisé dans le calcul parallèle, indispensable pour l'entraînement des modèles d'intelligence artificielle."
+   },
+   {
+    "terme": "DSI",
+    "definition": "Direction des Systèmes d'Information, responsable de la stratégie informatique et des infrastructures technologiques au sein d'une entreprise."
+   },
+   {
+    "terme": "CUDA",
+    "definition": "Plateforme de calcul parallèle développée par Nvidia permettant d'exploiter la puissance de ses cartes graphiques pour des applications générales."
+   }
+  ],
+  "videos": [
+   "OL_eRktpt7E"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Nvidia conçoit et commercialise des processeurs graphiques (GPU) et des modules informatiques avancés, comme la gamme Jetson, utilisés pour le calcul intensif et l'intelligence artificielle.",
+   "innovation": "Mise en place d'une structure de direction collégiale et d'un plan de succession formel pour sécuriser la gouvernance d'un leader mondial des semi-conducteurs face aux risques géopolitiques.",
+   "applications": "Intelligence artificielle, calcul haute performance, systèmes autonomes et robotique.",
+   "limites": "Risques de contournement des embargos à l'exportation, complexité accrue des contrôles de conformité pour les clients et dépendance historique envers un dirigeant unique."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Nvidia",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-24T09:30:51.178Z",
+  "dateOriginale": "2026-12-24T09:27:32.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/sous-le-flot-des-affaires-comment-nvidia-prepare-lapres-jensen-huang-510927.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Sous le flot des affaires, comment Nvidia prépare l'après-Jensen Huang",
+    "date": "2026-12-24T09:27:32.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWXdRYlhZOHVuOTl6aVhXVVdhbnR2VlBwT3NSVUVQRHpPc2d4SUdRZW5yWUtkUmpyczM2SXlJdHFZYXpqSjVNd0lidTlKQ1FSanQ5eVhLNU5SZ3hiTVlNMHQ1TGpNS2kzM0N2c0s0WlVLOWZfbGRuSGJXUUpPZER2QUhvSlpSdHhzUUlJNVFhU3IzNW55aGVGeTd2aFFXUGUwR0FLT210dWg3aTB4ZEJfZA?oc=5",
+    "titre": "Sous le flot des affaires, comment Nvidia prépare l'après-Jensen Huang",
+    "date": "2026-12-24T09:27:32.000Z",
+    "langue": "fr",
+    "extrait": "Sous le flot des affaires, comment Nvidia prépare l'après-Jensen Huang. Sous le flot des affaires, comment Nvidia prépare l'après-Jensen Huang ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1,
+  "videoFr": true
+ },
+ {
   "id": "e3b6dc94e0",
   "titre": "DiversifyEU : l'Europe veut verrouiller les fonctions critiques des voitures connectées",
   "titreOriginal": "« Si tout est décidé à Austin ou Shenzhen, imaginez les risques » : ce que prépare l’Europe contre les voitures connectées et autonomes",
@@ -85714,169 +85869,6 @@
    }
   ],
   "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2
- },
- {
-  "id": "2d8e37c3d0",
-  "titre": "YouTube Premium : une nouvelle gestion de file d'attente pour la TV",
-  "titreOriginal": "Cette nouvelle option de YouTube vous sera utile si vous regardez des vidéos sur la TV (et que vous êtes abonné Premium)",
-  "chapo": "Google déploie une fonctionnalité permettant de piloter la file de lecture de son téléviseur directement depuis un smartphone, réservée aux abonnés Premium.",
-  "resume": "YouTube introduit une option de gestion de file d'attente synchronisée entre le smartphone et le téléviseur. Cette nouveauté logicielle vise à fluidifier l'expérience de visionnage sans interrompre le contenu en cours.",
-  "corps": [
-   "Google enrichit son écosystème YouTube avec une fonctionnalité de file d'attente partagée. Désormais, les utilisateurs abonnés à YouTube Premium peuvent organiser leur liste de lecture sur leur téléviseur en utilisant leur smartphone (Android ou iOS) comme télécommande avancée. Cette mise à jour permet d'ajouter des vidéos à la suite sans couper la lecture en cours, offrant ainsi un contrôle plus granulaire sur le flux de contenu diffusé sur grand écran.",
-   "En complément de cette gestion de lecture, l'application mobile bénéficie d'options de personnalisation de l'icône de l'application, ainsi que de l'extension de la fonctionnalité de vitesse automatique à de nouvelles langues. Ces évolutions logicielles s'inscrivent dans une stratégie de Google visant à renforcer la valeur ajoutée de son service d'abonnement Premium par des outils de confort d'utilisation et d'interface."
-  ],
-  "lexique": [
-   {
-    "terme": "File d'attente (Queue)",
-    "definition": "Fonctionnalité logicielle permettant de mettre en attente plusieurs éléments (ici des vidéos) pour qu'ils soient lus les uns après les autres de manière séquentielle."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/YouTube_results_screenshot.jpg/1280px-YouTube_results_screenshot.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Smile and Learn - English, Rockin Robin Cooks, Nicky's Kitchen — Public domain, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:YouTube_results_screenshot.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La synchronisation s'effectue via l'application YouTube sur le téléviseur et le smartphone. L'utilisateur sélectionne des vidéos sur son mobile ou via la télécommande pour les ajouter à une file d'attente gérée par le serveur de Google, qui transmet ensuite l'ordre de lecture au téléviseur connecté.",
-   "applications": "Gestion de playlists vidéo sur téléviseurs connectés, usage domestique multimédia."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "YouTube",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T18:01:39.609Z",
-  "dateOriginale": "2026-12-16T17:56:38.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/cette-nouvelle-option-de-youtube-vous-sera-utile-si-vous-regardez-des-videos-sur-la-tv-et-que-vous-etes-abonne-premium.html",
-    "titre": "Cette nouvelle option de YouTube vous sera utile si vous regardez des vidéos sur la TV (et que vous êtes abonné Premium)",
-    "date": "2026-12-16T17:56:38.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.cbnews.fr/sites/cbnews.fr/files/styles/panoramic_w1600/public/2019-12/youtube-2617510_1920.jpg?itok=ymo6aBsU",
-    "credit": "Photo : cbnews.fr",
-    "lien": "https://www.cbnews.fr/digital/youtube-devance-desormais-les-chaines-television-gratuites-europe",
-    "ia": false
-   },
-   {
-    "url": "https://io-fsly-bfmtv.cdn.nextradiotv.com/PgxlCOp0pggePHqyLAMx39mFM1w=/0x106:2048x1258/2048x0/images/Youtube-visuel-2393084.jpg",
-    "credit": "Photo : bfmtv.com",
-    "lien": "https://www.bfmtv.com/tech/bons-plans/you-tube-est-le-nouveau-spotify-non-il-fait-encore-mieux-et-voici-la-preuve_AB-202612120039.html",
-    "ia": false
-   },
-   {
-    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA2jmYtT.img?w=768&h=432&m=6",
-    "credit": "Photo : msn.com",
-    "lien": "https://www.msn.com/fr-fr/actualite/other/lapp-youtube-gagne-le-choix-de-lic%C3%B4ne-uniquement-pour-les-abonn%C3%A9s-premium/ar-AA2jmuZC",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/75dfe0ed2478463/1600x900/smart/youtube.jpg",
-    "credit": "Photo : clubic.com",
-    "lien": "https://www.clubic.com/actualite-641623-youtube-change-encore-sa-page-d-accueil-sur-smartphone-et-ajoute-une-option-surprenante.html",
-    "ia": false
-   },
-   {
-    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA2jq8qk.img?w=1279&h=617&m=4&q=100",
-    "credit": "Photo : msn.com",
-    "lien": "https://www.msn.com/fr-fr/actualite/other/youtube-int%C3%A8gre-le-paiement-direct-dans-ses-publicit%C3%A9s-aux-%C3%A9tats-unis/ar-AA2jqnC9",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "c8e5bc1811",
-  "titre": "Cognition rachete Zellic pour renforcer la cybersécurité de son agent Devin",
-  "titreOriginal": "Cognition acquires Zellic, its second cyber acquisition in as many months",
-  "chapo": "L'entreprise derrière l'agent de programmation Devin poursuit sa stratégie d'expansion dans la cybersécurité avec le rachat de la firme Zellic.",
-  "resume": "Cognition a annoncé l'acquisition de la société de sécurité Zellic, marquant sa deuxième opération de ce type en deux mois. Cette transaction intègre également V12, un agent autonome de sécurité applicative, alors que l'entreprise déploie son nouvel outil Devin Red Team pour faire face aux menaces liées aux cyberattaques assistées par IA.",
-  "corps": [
-   "La société Cognition, connue pour avoir conçu l'agent de codage par intelligence artificielle Devin, vient d'annoncer l'acquisition de Zellic, une entreprise de sécurité initialement reconnue pour ses travaux dans l'écosystème des cryptomonnaies. Cette transaction englobe également V12, un agent autonome de sécurité des applications qui avait été précédemment séparé de Zellic.",
-   "Il s'agit de la deuxième acquisition de Cognition dans le secteur de la cybersécurité en l'espace de deux mois, après le rachat de Corridor Security. L'entreprise a par ailleurs recruté Alex Stamos au poste de directeur de la sécurité. Les termes financiers de cet accord n'ont pas été communiqués par la direction.",
-   "Selon les responsables de Cognition, la cybersécurité constitue la menace la plus critique à court terme pour les entreprises, face à l'essor d'attaques informatiques coordonnées de manière autonome par des intelligences artificielles. Des incidents récents ont d'ailleurs visé des infrastructures gouvernementales américaines ainsi que des grands groupes comme DoorDash et Athene.",
-   "Pour répondre à ces nouveaux risques, Cognition a introduit plus tôt ce mois-ci un produit baptisé Devin Red Team. Cet outil déploie un essaim d'agents autonomes pour rechercher les vulnérabilités d'une infrastructure informatique en testant différents niveaux de privilèges, tandis qu'un robot de sécurité distinct trie et corrige les failles identifiées."
-  ],
-  "lexique": [
-   {
-    "terme": "Agent IA",
-    "definition": "Programme informatique doté d'intelligence artificielle capable d'agir de manière autonome pour accomplir des tâches complexes."
-   },
-   {
-    "terme": "Red Teaming",
-    "definition": "Exercice de cybersécurité consistant à simuler des attaques réelles contre un système pour en évaluer la résistance et découvrir les failles."
-   }
-  ],
-  "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "Devin Red Team déploie un ensemble d'agents autonomes pour sonder les infrastructures informatiques, simuler des attaques et identifier les failles, avant qu'un robot de sécurité ne procède à leur correction.",
-   "innovation": "L'utilisation d'agents d'intelligence artificielle autonomes capables de mener des tests d'intrusion automatisés pour contrer des cyberattaques elles-mêmes pilotées par IA.",
-   "applications": "Audit automatisé de la sécurité informatique, détection de vulnérabilités et correction de code pour les entreprises.",
-   "limites": "non précisé"
-  },
-  "format": "complet",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 62,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-16T18:01:39.609Z",
-  "dateOriginale": "2026-12-16T18:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "TechCrunch - AI",
-    "url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
-    "titre": "Cognition acquires Zellic, its second cyber acquisition in as many months",
-    "date": "2026-12-16T18:00:00.000Z",
-    "langue": "en"
-   },
-   {
-    "nom": "TechCrunch",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNS2tlTHNZcnZFY0NWdDJpMGQ1OENSQ20ya1JPVWZYWEZfRTBiNG9sTFNqMmtFd0UwQ25veFBxQlU5eVpPZDBaNEIxMmpMZ1VIQ3kxWGIzWlNqQlQxMHRfdndMMllqRFAyQUIzYUtYMnAzYW1zYlRqbllIMk9VZms4cDB3NkhsWFRWbUpZQm5lWHVKaXlodk9LSXUwMDZVZ3VQMU1OYnlDdlgzRzg?oc=5",
-    "titre": "Cognition acquires Zellic, its second cyber acquisition in as many months",
-    "date": "2026-12-16T18:00:00.000Z",
-    "langue": "en",
-    "extrait": "Cognition acquires Zellic, its second cyber acquisition in as many months. Cognition acquires Zellic, its second cyber acquisition in as many months TechCrunch",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
   "themeOK": true,
   "photosOK": 2
  }
