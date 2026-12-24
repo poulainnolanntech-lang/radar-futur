@@ -114611,5 +114611,63 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "4ae696a55e",
+  "titre": "Google restreint l’accès IA à Gmail et Drive dès 2027 : le nouveau Workspace AI Tools Addendum",
+  "titreOriginal": "Gmail et Drive : Google impose des limites à ses concurrents, juste quand Claude arrive sur son terrain",
+  "chapo": "Google impose dès le 1er février 2027 que toute IA accédant à Gmail ou Drive passe obligatoirement par ses serveurs MCP ou son CLI, limitant la mémoire et l’usage des données. Une mesure qui vise à contrôler les données des entreprises face à l’arrivée d’agents comme Claude d’Anthropic.",
+  "resume": "Google publie le Workspace AI Tools Addendum, qui contraint les IA à utiliser ses serveurs MCP et à effacer les données après 30 jours. La mesure s’applique dès février 2027 et introduit un plafond gratuit de 5 000 requêtes par jour.",
+  "corps": [
+   "Le 24 novembre, Google a publié le Workspace AI Tools Addendum, repéré le 16 décembre par Android Authority. Ce texte impose, à compter du 1er février 2027, que tout outil d’intelligence artificielle interagissant avec Gmail ou Google Drive doive passer par les serveurs « Model Context Protocol » (MCP) ou par le Workspace CLI, excluant tout appel direct aux API classiques. En pratique, les agents IA ne pourront plus accéder librement aux API de messagerie et de stockage, et devront respecter des limites strictes de mémoire : les embeddings vectoriels, les index de mémoire et les profils utilisateurs seront conservés au maximum 30 jours et ne pourront pas être réutilisés pour entraîner d’autres modèles.",
+   "Cette restriction s’accompagne d’un plafond gratuit de 5 000 requêtes par jour, par projet et par produit, à compter du 1er avril 2027 (offre « Standard Tier »). Au‑delà, le modèle payant « Scaled Tier » facture chaque requête sur Gmail, Calendar et Drive. Google précise que plus de 99 % des développeurs restent dans la limite gratuite. L’objectif affiché est de garantir aux organisations le contrôle de leurs données, alors que Google prépare l’intégration de son agent Gemini dans Workspace, tandis qu’Anthropic lance Claude pour concurrencer le géant du cloud.",
+   "fonctionnement",
+   ":",
+   "Le protocole MCP agit comme une passerelle sécurisée : l",
+   "IA envoie ses requêtes à un serveur Google qui les relaie aux services Gmail ou Drive",
+   "puis efface les données temporaires après 30 jours",
+   "empêchant toute réutilisation pour l"
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.j6nSDpA9s60Lt1YtdaVbiQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/technologie/logiciel/gmail-et-drive-google-impose-des-limites-%C3%A0-ses-concurrents-juste-quand-claude-arrive-sur-son-terrain/ar-AA2jK9F1",
+   "ia": false
+  },
+  "details": null,
+  "format": "moyen",
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T07:57:00.134Z",
+  "dateOriginale": "2026-12-17T07:52:30.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/3368313_gmail-et-drive-google-impose-des-limites-a-ses-concurrents-juste-quand-claude-arrive-sur-son-terrain",
+    "titre": "Gmail et Drive : Google impose des limites à ses concurrents, juste quand Claude arrive sur son terrain",
+    "date": "2026-12-17T07:52:30.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "galerie": []
  }
 ]
