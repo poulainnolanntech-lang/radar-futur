@@ -108191,5 +108191,107 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "1dab374c82",
+  "titre": "VPN et IPv6 : le risque méconnu de fuite de données",
+  "titreOriginal": "VPN et IPv6 : votre adresse reste-t-elle vraiment masquée ?",
+  "chapo": "L'adoption croissante de l'IPv6 par les opérateurs internet expose les utilisateurs de VPN à des fuites d'identité numérique si le logiciel n'est pas correctement configuré.",
+  "resume": "De nombreux services VPN ne gèrent pas nativement le protocole IPv6, créant des failles où le trafic contourne le tunnel sécurisé. Cette vulnérabilité permet aux sites visités de révéler votre adresse IP réelle et de corréler vos sessions de navigation.",
+  "corps": [
+   "Avec l'épuisement des adresses IPv4, les fournisseurs d'accès déploient massivement l'IPv6. Contrairement à l'IPv4, qui passe souvent par un système de traduction d'adresses (NAT), l'IPv6 attribue à chaque appareil une adresse publique directement routable. Le problème survient lorsqu'un client VPN se contente de sécuriser le trafic IPv4 : le système d'exploitation, privilégiant naturellement l'IPv6, peut alors acheminer certaines requêtes en clair, hors du tunnel chiffré. Cette fuite expose directement l'adresse attribuée par votre opérateur, rendant le masquage inefficace.",
+   "Les solutions varient selon les éditeurs : certains VPN bloquent strictement tout trafic IPv6, d'autres tentent de le transporter via un tunnel natif ou conseillent une désactivation manuelle sur l'appareil. Une étude récente souligne l'ampleur du phénomène, révélant que selon le service utilisé, une part significative des utilisateurs de VPN « IPv4 seul » expose involontairement son adresse IPv6 native. Cette faille permet non seulement d'identifier l'abonné via son préfixe réseau, mais peut également entraîner des fuites DNS si les requêtes sont traitées par les serveurs de l'opérateur."
+  ],
+  "lexique": [
+   {
+    "terme": "IPv6",
+    "definition": "Protocole réseau de nouvelle génération succédant à l'IPv4, offrant un espace d'adressage quasi illimité pour connecter les appareils à internet."
+   },
+   {
+    "terme": "Tunnel VPN",
+    "definition": "Connexion chiffrée établie entre l'appareil de l'utilisateur et un serveur distant, encapsulant le trafic pour le rendre illisible par des tiers."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/article/26/269342/0d4317a3-vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee.png",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/vpn/vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee-a269342.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le protocole IPv6 permet aux appareils de communiquer directement sur internet. Si le client VPN ne redirige pas ce trafic spécifique dans son tunnel sécurisé, les navigateurs et applications utilisent la connexion directe de l'opérateur, contournant ainsi la protection du VPN.",
+   "applications": "Sécurisation des communications réseau, anonymisation des sessions de navigation et protection de la vie privée contre le traçage par adresse IP."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Réseau privé virtuel",
+  "lieu": {
+   "nom": "Californie, États-Unis",
+   "lat": 36.778,
+   "lon": -119.418
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-16T15:32:00.827Z",
+  "dateOriginale": "2026-12-16T15:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/vpn/vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee-a269342.html",
+    "titre": "VPN et IPv6 : votre adresse reste-t-elle vraiment masquée ?",
+    "date": "2026-12-16T15:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/article/26/269342/885d9d7e-vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/vpn/vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee-a269342.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/article/26/269342/fcf92e1e-vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/vpn/vpn-et-ipv6-votre-adresse-reste-t-elle-vraiment-masquee-a269342.html",
+    "ia": false
+   },
+   {
+    "url": "https://master-vpn.fr/img/schemas-explicatif-vpn.png",
+    "credit": "Photo : master-vpn.fr",
+    "lien": "https://master-vpn.fr/definition-vpn",
+    "ia": false
+   },
+   {
+    "url": "https://www.ionos.fr/digitalguide/fileadmin/DigitalGuide/Screenshots/internet-vpn.png",
+    "credit": "Photo : ionos.fr",
+    "lien": "https://www.ionos.fr/digitalguide/serveur/know-how/les-types-de-reseaux-informatiques-a-connaitre/",
+    "ia": false
+   },
+   {
+    "url": "https://img.freepik.com/vecteurs-premium/systeme-technologie-vpn-navigateur-reseau-prive-virtuel-debloquer-site-web-connexion-reseau-securisee-protection-vie-privee_199064-1149.jpg?w=1060",
+    "credit": "Photo : fr.freepik.com",
+    "lien": "https://fr.freepik.com/vecteurs-premium/systeme-technologie-vpn-navigateur-reseau-prive-virtuel-debloquer-site-web-connexion-reseau-securisee-protection-vie-privee_31279825.htm",
+    "ia": false
+   },
+   {
+    "url": "https://image.freepik.com/vecteurs-libre/vpn-reseau-prive-virtuel-connexion-vpn-securisee-cybersecurite-confidentialite_127544-146.jpg",
+    "credit": "Photo : fr.freepik.com",
+    "lien": "https://fr.freepik.com/vecteurs-premium/vpn-reseau-prive-virtuel-connexion-vpn-securisee-cybersecurite-confidentialite_5663939.htm",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
