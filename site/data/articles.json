@@ -1,5 +1,122 @@
 [
  {
+  "id": "4883fcdde7",
+  "titre": "MongoDB : deux failles critiques permettent de pirater les bases de données",
+  "titreOriginal": "MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs",
+  "chapo": "Une simple erreur de lecture de caractères Unicode permet à des attaquants de prendre le contrôle total des serveurs MongoDB Ops Manager.",
+  "resume": "MongoDB a révélé deux vulnérabilités critiques dans son outil de gestion Ops Manager, permettant à des pirates de réinitialiser les mots de passe des administrateurs. Ces failles, notées jusqu'à 9,8 sur 10, exigent une mise à jour immédiate pour éviter des vols de données massifs.",
+  "corps": [
+   "La fin d'année est mouvementée pour les administrateurs de bases de données. MongoDB a dévoilé une série de vulnérabilités majeures impactant son logiciel Ops Manager, un outil utilisé par les entreprises pour surveiller et sauvegarder leurs serveurs. La faille la plus inquiétante, identifiée sous le code CVE-2026-155101, affiche un score de dangerosité presque maximal de 9,8 sur 10.",
+   "Cette vulnérabilité repose sur une technique de manipulation de caractères appelée « case-fold twin ». Un attaquant n'ayant aucun identifiant de connexion peut s'enregistrer sur la plateforme avec un nom d'utilisateur quasiment identique à celui d'un administrateur, en ne changeant qu'un seul caractère Unicode (comme un « i » ou un « s »). Le logiciel confond alors les deux comptes lors de la procédure de réinitialisation du mot de passe.",
+   "En exploitant cette confusion, le pirate peut demander une réinitialisation de mot de passe et recevoir le jeton d'accès destiné au véritable propriétaire du compte. Une fois connecté, il obtient les privilèges de « Global Owner », ce qui lui donne un contrôle total sur la console de gestion : il peut lire, modifier ou supprimer des données sur l'ensemble des serveurs supervisés, tout en verrouillant l'accès aux utilisateurs légitimes.",
+   "Une seconde faille critique, la CVE-2026-159120, concerne la gestion des comptes lors de migrations depuis des systèmes d'authentification externes comme LDAP. Elle permet à un attaquant de s'emparer de comptes n'ayant pas encore de mot de passe local défini. MongoDB a déjà publié des correctifs pour les versions 7, 8 et 9 de son logiciel. Il est fortement conseillé aux entreprises de mettre à jour leurs installations et de désactiver l'auto-enregistrement des utilisateurs en attendant l'application des patchs."
+  ],
+  "lexique": [
+   {
+    "terme": "CVSS",
+    "definition": "Common Vulnerability Scoring System, un système de notation standardisé (de 0 à 10) pour évaluer la gravité des failles de sécurité."
+   },
+   {
+    "terme": "Unicode",
+    "definition": "Standard informatique permettant d'encoder et de représenter des textes de presque toutes les écritures du monde."
+   },
+   {
+    "terme": "LDAP",
+    "definition": "Protocole utilisé pour interroger des services d'annuaire et gérer l'authentification des utilisateurs au sein d'un réseau d'entreprise."
+   },
+   {
+    "terme": "Case-folding",
+    "definition": "Opération informatique consistant à convertir des caractères dans une forme commune pour permettre des comparaisons de texte indépendantes de la casse."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Kzikh.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Alexander Sosluev — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Kzikh.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'attaque exploite une faiblesse dans la manière dont le logiciel compare les chaînes de caractères. En utilisant des caractères Unicode qui se ressemblent visuellement mais diffèrent techniquement, le système de gestion d'identité fusionne par erreur les sessions de l'attaquant et de la victime lors de l'envoi des jetons de sécurité.",
+   "innovation": "L'innovation, bien que malveillante ici, réside dans l'utilisation sophistiquée du « case-folding » Unicode pour contourner les mécanismes de sécurité logique des systèmes de gestion d'identité à distance.",
+   "applications": "Sécurisation des infrastructures de bases de données NoSQL à grande échelle et gestion des accès privilégiés dans les environnements cloud et sur site.",
+   "limites": "L'exploitation de la faille principale nécessite que l'option d'auto-enregistrement des nouveaux utilisateurs soit activée, ce qui est toutefois le réglage par défaut du logiciel."
+  },
+  "format": "complet",
+  "sujetWikipedia": "MongoDB",
+  "lieu": {
+   "nom": "New York, États-Unis",
+   "lat": 40.713,
+   "lon": -74.006
+  },
+  "modeleIA": "gemini-3-flash-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 70,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-24T21:22:00.282Z",
+  "dateOriginale": "2026-12-24T21:18:29.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4265192/mongodbs-christmas-gift-two-critical-account-takeover-flaws-amidst-a-herd-of-cves-2.html",
+    "titre": "MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs",
+    "date": "2026-12-24T21:18:29.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "CSO Online",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNmtpdzA1OEtDaUNjOWlGV3pHVV9BZmRPbXZ4SnlDaC1OVDYybnNzbTVJNmRjb1kteHFGVTJvcFhsUXNLZDZycnRHekZMeFpDeHVMRWxpYWRPd1JEcGY5SmdrV1pBT1huMkZDUXdxcHFtUWw0RWV1OThSY3o1dl9rdFRxZlUwVEJ2cVNBbWkyUGwzZm1sVng1bkt3NG95cEJXN1BMTlFzMEw4cTVnZUtvTUdOVUhVN2UzUmk5MXplRlVBbHVTMk1j?oc=5",
+    "titre": "MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs",
+    "date": "2026-12-24T21:11:56.000Z",
+    "langue": "en",
+    "extrait": "MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs. MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs CSO Online",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.geekboots.com/geek/what-is-mongodb-meta-1653667360921.jpg",
+    "credit": "Photo : geekboots.com",
+    "lien": "https://www.geekboots.com/story/what-is-mongodb",
+    "ia": false
+   },
+   {
+    "url": "https://images.contentstack.io/v3/assets/blt7151619cb9560896/bltfe3bee7877352896/Meta_Generic.png",
+    "credit": "Photo : mongodb.com",
+    "lien": "https://www.mongodb.com/resources/basics/databases/database-design",
+    "ia": false
+   },
+   {
+    "url": "https://www.techieclues.com/Images/article/326/MongoDB-NoSQL.jpg",
+    "credit": "Photo : techieclues.com",
+    "lien": "https://www.techieclues.com/articles/-mongodb-a-flexible-and-scalable-nosql-document-database",
+    "ia": false
+   },
+   {
+    "url": "https://miro.medium.com/v2/resize:fit:1358/1*gRIj0nYWcvpuBePvITJN-Q.png",
+    "credit": "Photo : medium.com",
+    "lien": "https://medium.com/@godawelaus.21/mongodb-e62ee330dc5f",
+    "ia": false
+   },
+   {
+    "url": "https://miro.medium.com/v2/resize:fit:1358/1*O8SXDWpmWB9AB8WzMFgZug.png",
+    "credit": "Photo : medium.com",
+    "lien": "https://medium.com/@roshniverma021/mongodb-architecture-a-comprehensive-guide-c72799347b22",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "2e284912e4",
   "titre": "Le SUV électrique GAC Aion V rejoint les flottes de VTC en France",
   "titreOriginal": "Vous pourriez bientôt monter à bord de ce SUV électrique chinois lors de votre prochaine course en VTC",
