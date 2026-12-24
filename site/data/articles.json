@@ -1,5 +1,89 @@
 [
  {
+  "id": "62bb4cfebb",
+  "titre": "Windows 11 prépare une refonte pour libérer la vitesse des SSD",
+  "titreOriginal": "Windows 11 va enfin libérer tout le potentiel de votre SSD, voici comment",
+  "chapo": "Microsoft travaille sur une prise en charge native du NVMe pour Windows 11, héritée de Windows Server 2025, afin de supprimer les surcouches logicielles et d'accélérer les performances des stockages ultra-rapides.",
+  "resume": "Microsoft adapte son système d'exploitation Windows 11 pour communiquer directement avec les SSD NVMe sans passer par une ancienne architecture SCSI. Cette évolution logicielle promet des gains de performance mesurables selon les composants utilisés.",
+  "corps": [
+   "Actuellement, Windows 10 et 11 utilisent encore une architecture héritée du SCSI pour dialoguer avec les SSD, ce qui nécessite une traduction de chaque échange et sollicite inutilement le processeur. Microsoft a amorcé un changement en introduisant une prise en charge native du NVMe sur Windows Server 2025, et cette évolution est désormais attendue sur Windows 11 à travers les prochaines versions de test de la mise à jour 27H2.",
+   "Des tests non officiels réalisés par des utilisateurs ont montré des résultats variables selon les modèles de SSD, allant d'une progression modeste de 13 % pour certains composants jusqu'à des hausses plus marquées en écritures aléatoires. Cette mise à jour devrait également permettre aux ordinateurs portables de mieux gérer l'alimentation en ajustant la vitesse de liaison avec le stockage pour économiser de l'énergie, bien qu'aucun calendrier officiel pour le grand public n'ait encore été communiqué."
+  ],
+  "lexique": [
+   {
+    "terme": "NVMe",
+    "definition": "Interface de communication conçue spécifiquement pour les mémoires flash et les SSD, permettant de traiter un grand nombre de requêtes en parallèle."
+   },
+   {
+    "terme": "SCSI",
+    "definition": "Ancienne norme d'interface informatique utilisée historiquement pour connecter des périphériques de stockage comme des disques durs."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Intel_SSD_750_series%2C_400_GB_add-in_card_model%2C_top_view.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Dsimic — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Intel_SSD_750_series,_400_GB_add-in_card_model,_top_view.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système d'exploitation communique directement avec le SSD NVMe en supprimant les intermédiaires logiciels hérités des anciennes normes de disques durs, ce qui réduit la charge de travail du processeur lors des transferts de données.",
+   "applications": "Optimisation des performances de lecture et d'écriture des SSD NVMe sur les ordinateurs équipés de Windows 11, avec des gains potentiels sur le temps de traitement et l'autonomie des ordinateurs portables."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "NVM Express",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T13:23:02.958Z",
+  "dateOriginale": "2026-12-24T13:19:36.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/windows-11-va-enfin-liberer-tout-le-potentiel-de-votre-ssd-voici-comment.html",
+    "titre": "Windows 11 va enfin libérer tout le potentiel de votre SSD, voici comment",
+    "date": "2026-12-24T13:19:36.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://news-cdn.softpedia.com/images/news2/IDT-Shows-Impressive-32-Channel-NVMe-SSD-Controller-2.jpg",
+    "credit": "Photo : news.softpedia.com",
+    "lien": "https://news.softpedia.com/news/IDT-Shows-Impressive-32-Channel-NVMe-SSD-Controller-288425.shtml",
+    "ia": false
+   },
+   {
+    "url": "https://media.vandalsports.com/i/640x360/6-2017/201762820459_1.jpg",
+    "credit": "Photo : nodipendenza.com",
+    "lien": "https://nodipendenza.com/nvm-express-13とは-標準-nvm-express-コントローラー/",
+    "ia": false
+   },
+   {
+    "url": "https://www.trippodo.com/1420165-large_default/pny-cs1030-m2-nvme-250-gb-pci-express-30.jpg",
+    "credit": "Photo : trippodo.com",
+    "lien": "https://www.trippodo.com/es/m2-nvme/288383-pny-cs1030-m2-nvme-250-gb-pci-express-30-0751492642444.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "820d4d59ac",
   "titre": "États-Unis : des drones et caméras DJI interdits sous de faux noms",
   "titreOriginal": "Ces drones et caméras DJI se cachaient sous d'autres noms aux États-Unis, mais des erreurs grossières les ont trahis",
@@ -85683,90 +85767,6 @@
     "url": "https://cdn.lesnumeriques.com/optim/news/26/269741/3a72cb22-la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle.jpg",
     "credit": "Photo : Les Numériques",
     "lien": "https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "57d9cbc6a1",
-  "titre": "Microsoft Copilot s'ouvre aux modèles Mistral Large 4 et Grok",
-  "titreOriginal": "Microsoft Copilot s'ouvre à Mistral Large 4 et étend l'accès à Grok",
-  "chapo": "Microsoft diversifie son écosystème d'intelligence artificielle en intégrant des modèles tiers, dont le français Mistral Large 4, pour offrir plus de flexibilité aux entreprises.",
-  "resume": "Microsoft intègre Mistral Large 4 dans son espace agentique Copilot Cowork et élargit l'accès aux modèles Grok. Cette stratégie permet aux organisations de choisir le moteur d'IA le plus adapté à leurs besoins spécifiques.",
-  "corps": [
-   "Microsoft évolue vers une approche multi-modèles pour son assistant Copilot. Auparavant très dépendant d'OpenAI, le groupe intègre désormais Mistral Large 4, un modèle multimodal massif comptant environ 1 000 milliards de paramètres. Ce modèle, particulièrement performant en programmation, finance et cybersécurité, est déployé via le programme Frontier pour automatiser des processus complexes comme le traitement de factures ou la clôture trimestrielle.",
-   "En parallèle, les modèles Grok sont désormais accessibles dans les outils classiques de la suite Office, tels que Word, Excel et PowerPoint. Pour les entreprises européennes, l'intégration de Mistral AI représente un atout majeur : le fournisseur français garantit que le traitement des données s'effectue au sein de l'Union européenne et de l'AELE, tout en s'engageant à ne pas conserver les informations traitées."
-  ],
-  "lexique": [
-   {
-    "terme": "Modèle multimodal",
-    "definition": "Système d'intelligence artificielle capable de traiter et de comprendre différents types de données, comme du texte, des images ou du code."
-   },
-   {
-    "terme": "Environnement agentique",
-    "definition": "Interface où l'IA ne se contente pas de répondre, mais agit comme un agent capable d'exécuter une suite d'actions pour accomplir un objectif."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/copilot_cowork_selecteur_modeles_mistral_large_4_jpg_30a3890cd6.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les utilisateurs peuvent soit sélectionner manuellement le modèle d'IA qu'ils souhaitent utiliser, soit laisser l'environnement Copilot Cowork choisir automatiquement le modèle le plus pertinent en fonction de la demande.",
-   "applications": "Rédaction de documents, automatisation de tâches comptables, programmation informatique, analyse financière et renforcement de la cybersécurité."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Microsoft Copilot",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemma-4-31b-it",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T07:57:00.134Z",
-  "dateOriginale": "2026-12-17T07:45:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
-    "titre": "Microsoft Copilot s'ouvre à Mistral Large 4 et étend l'accès à Grok",
-    "date": "2026-12-17T07:45:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/gemini_7cf21e7d74.jpeg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/gemini_titanium_google_cyberdefense_jpg_b28dea2f0a.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/adobe_131fd6a740.webp",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/microsoft-copilot-s-ouvre-a-mistral-large-4-et-etend-l-acces-a-grok",
     "ia": false
    }
   ],
