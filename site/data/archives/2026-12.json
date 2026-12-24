@@ -112811,5 +112811,504 @@
   "sourcesRedigees": 2,
   "themeOK": true,
   "photosOK": 2
+ },
+ {
+  "id": "eca92ec3f3",
+  "titre": "Google Gemini Titanium : l'IA qui répare les failles de sécurité avant les hackers",
+  "titreOriginal": "Google dévoile Gemini Titanium, un modèle de cybersécurité qui débusque et corrige les failles",
+  "chapo": "Google lance un modèle d'intelligence artificielle ultra-spécialisé capable de détecter et de corriger automatiquement des vulnérabilités informatiques complexes.",
+  "resume": "Gemini Titanium surpasse les modèles généralistes en identifiant cinq fois plus de failles de sécurité. Réservé aux infrastructures critiques, cet outil automatise la défense numérique et la correction de bugs critiques avec une précision inédite.",
+  "corps": [
+   "Face à la sophistication croissante des cyberattaques, Google franchit une nouvelle étape avec Gemini Titanium. Contrairement aux versions classiques de l'IA Gemini, ce modèle a été spécifiquement entraîné pour la cybersécurité. Il ne se contente pas de discuter ; il analyse le code source, identifie des vulnérabilités critiques et propose des correctifs immédiats. Cette spécialisation lui permet de surpasser largement les modèles généralistes dans des tâches techniques complexes.",
+   "Les performances annoncées sont impressionnantes. Lors de tests intensifs, Gemini Titanium a permis de découvrir plus de 100 failles de type « zero-day » (inconnues jusqu'alors) dans des systèmes critiques. Intégré à l'outil CodeMender de Google, il a débusqué 140 vulnérabilités dans Chromium, le moteur qui propulse Chrome et Edge. Plus remarquable encore : la qualité des correctifs générés par l'IA dépasse celle des modèles concurrents dans 97 % des cas testés.",
+   "Le modèle excelle dans sept domaines clés, allant de la rétro-ingénierie de logiciels malveillants aux tests d'intrusion (red teaming). Sa vitesse d'exécution est également un atout majeur, puisqu'il se montre 2,3 fois plus rapide que les meilleures solutions actuelles. En situation réelle, il atteint une précision de 85,2 % lors de l'analyse d'alertes de sécurité, réduisant ainsi considérablement la charge de travail des experts humains.",
+   "Conscient qu'un tel outil pourrait être détourné à des fins malveillantes pour créer des virus indétectables, Google en restreint strictement l'accès. Le modèle est réservé aux partenaires du programme « Fairwind Beacon », incluant des gouvernements, des opérateurs d'infrastructures critiques et des géants de la sécurité comme CrowdStrike ou Fortinet. Le modèle lui-même a été blindé contre les tentatives de manipulation par injection de prompt, affichant un taux de vulnérabilité quasi nul.",
+   "L'arrivée de Gemini Titanium marque le début d'une ère où la défense informatique devient proactive et largement automatisée. En étant capable de corriger le code à la volée, cette technologie pourrait drastiquement réduire la fenêtre d'exposition des entreprises entre la découverte d'une faille et son colmatage. Le service est désormais accessible via API pour les organisations sélectionnées, avec une tarification basée sur le volume de données traitées."
+  ],
+  "lexique": [
+   {
+    "terme": "Zero-day",
+    "definition": "Une vulnérabilité informatique qui n'a pas encore fait l'objet d'un correctif et qui est inconnue des concepteurs du logiciel."
+   },
+   {
+    "terme": "Red teaming",
+    "definition": "Pratique consistant à simuler une cyberattaque contre ses propres systèmes pour tester l'efficacité des défenses."
+   },
+   {
+    "terme": "Rétro-ingénierie",
+    "definition": "Action d'analyser un logiciel fini pour comprendre son fonctionnement interne, souvent utilisée pour disséquer des virus."
+   },
+   {
+    "terme": "Injection de prompt",
+    "definition": "Technique de piratage consistant à envoyer des instructions cachées à une IA pour la forcer à ignorer ses règles de sécurité."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.boursorama.com/bundles/boursoramaui/images/news/trading-news-4.jpg",
+   "credit": "Photo : Boursorama",
+   "lien": "https://www.boursorama.com/bourse/actualites/google-devoile-gemini-titanium-une-ia-pour-chasser-les-failles-de-securite-8aa182ebf8704c33f70afbdf7f38b809",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle analyse des flux de code et des journaux d'événements pour repérer des schémas correspondant à des vulnérabilités connues ou logiques. Une fois la faille identifiée, il simule une attaque pour vérifier son exploitabilité, puis génère un correctif logiciel qu'il teste avant de le soumettre aux développeurs.",
+   "innovation": "Gemini Titanium se distingue par sa capacité à réaliser de la rétro-ingénierie et du 'red teaming' automatisé, des tâches qui exigeaient jusqu'ici une expertise humaine de très haut niveau et beaucoup de temps.",
+   "applications": "Protection des infrastructures critiques (énergie, banques), sécurisation automatique des navigateurs web, analyse rapide de nouveaux malwares et automatisation des centres d'opérations de sécurité (SOC).",
+   "limites": "L'accès est restreint pour éviter les usages offensifs par des cybercriminels, et le coût d'utilisation via API reste élevé pour les petites structures."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Google Gemini",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.422,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3-flash-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 79,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-17T06:29:07.392Z",
+  "dateOriginale": "2026-12-17T06:05:13.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/google-devoile-gemini-titanium-un-modele-de-cybersecurite-qui-debusque-et-corrige-les-failles-510365.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Google dévoile Gemini Titanium, un modèle de cybersécurité qui débusque et corrige les failles",
+    "date": "2026-12-17T06:05:13.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOWnlVNGFFZWxpWkFLVS1ka241dUpSc3pYYTUwWTJXZ1pJQWpscEhpLTByNlJkWXozc0M3WEVQNjFOQkZfZzRGSnhLOU4yZlRzSXFJcUZFcnptSXN3bFd4d1dLOG9NeXp0eWxrWjI3SXJCZWxhQVoyN3gtckJOUHVfRmVtNFZIdUh6R2gyUlMxclpMTjJvQmctZVVERG5tbWF1S3pBYnBLUFRLZl9wV19IMFFCNkhUeGN0bExyMkpneG50RzVraFF3VjBpdnVIeHh4N1E?oc=5",
+    "titre": "Google dévoile Gemini Titanium, un modèle de cybersécurité qui débusque et corrige les failles",
+    "date": "2026-12-17T06:05:13.000Z",
+    "langue": "fr",
+    "extrait": "Google dévoile Gemini Titanium, un modèle de cybersécurité qui débusque et corrige les failles. Google dévoile Gemini Titanium, un modèle de cybersécurité qui débusque et corrige les failles ZDNET",
+    "verification": true
+   },
+   {
+    "nom": "Linformatique.org",
+    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNR21iTzFWLXlHeWpUekgwdVhEVnlfbkE5UmZON0UxZ3ZXdzJyeFZDelJZZ2RjUFV2TGp4NjVlZ1g3WV9KODc4ME9xWjdreGVGZ3czbEh0a2hUdkVpajRkTVVORk11MHZkWG1UQV9tLTllVm9UQ25QYmdHelBzRkdSYk5qMA?oc=5",
+    "titre": "Google lance Gemini Titanium, son modèle IA dédié à la cybersécurité",
+    "date": "2026-12-16T20:42:45.000Z",
+    "langue": "fr",
+    "extrait": "Google lance Gemini Titanium, son modèle IA dédié à la cybersécurité. Google lance Gemini Titanium, son modèle IA dédié à la cybersécurité Linformatique.org",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.P99xcn5AkSz7HiZpAN2eoQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Linformatique.org",
+    "lien": "https://www.linformatique.org/google-gemini-titanium-modele-ia-cybersecurite/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "d92de906ab",
+  "titre": "EuroNCAP : le poids des aides à la conduite dans la sécurité automobile",
+  "titreOriginal": "La Renault Twingo victime d’une injustice ? Notée 2 étoiles au crash-test, contrairement aux concurrentes de Stellantis",
+  "chapo": "La nouvelle Renault Twingo écope de deux étoiles aux tests EuroNCAP, soulignant l'importance croissante des systèmes d'aide à la conduite (ADAS) dans les protocoles de sécurité modernes.",
+  "resume": "L'évaluation de la Renault Twingo par l'EuroNCAP met en lumière le rôle déterminant des technologies d'assistance active dans la notation globale des véhicules. Ce test révèle un écart entre la sécurité structurelle passive et l'intégration des systèmes électroniques de prévention des accidents.",
+  "corps": [
+   "L'EuroNCAP a attribué deux étoiles à la Renault Twingo, une note principalement pénalisée par l'absence de certains systèmes d'aide à la conduite (ADAS) sur les modèles d'entrée de gamme. Si la protection structurelle des occupants reste honorable avec un score de 74 %, le manque d'équipements actifs — comme le régulateur adaptatif ou la détection des usagers vulnérables — pèse lourdement dans le calcul final du protocole actuel.",
+   "Ce résultat illustre la mutation des critères d'évaluation de l'organisme, qui privilégie désormais la prévention technologique des accidents. Cette approche contraste avec les tests précédents de modèles concurrents, où l'EuroNCAP s'était concentré sur la sécurité passive sans appliquer de note étoilée globale. Cette disparité de traitement soulève des questions sur l'harmonisation des protocoles face à l'intégration croissante de l'électronique embarquée."
+  ],
+  "lexique": [
+   {
+    "terme": "ADAS",
+    "definition": "Acronyme de 'Advanced Driver Assistance Systems', désignant les dispositifs électroniques d'aide à la conduite visant à améliorer la sécurité et le confort."
+   },
+   {
+    "terme": "Sécurité passive",
+    "definition": "Ensemble des dispositifs visant à limiter les conséquences d'un accident pour les occupants, tels que la structure du châssis, les airbags ou les ceintures de sécurité."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.O4mlGFB-C8FGsng2Qn52wg&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Caradisiac",
+   "lien": "https://www.caradisiac.com/la-renault-twingo-victime-d-une-injustice-notee-2-etoiles-au-crash-test-contrairement-aux-concurrentes-de-stellantis-225604.htm",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les systèmes ADAS (Advanced Driver Assistance Systems) utilisent des capteurs (caméras, radars, lidars) pour surveiller l'environnement du véhicule, détecter les dangers potentiels et intervenir automatiquement sur le freinage ou la trajectoire pour éviter la collision.",
+   "applications": "Sécurité active, prévention des accidents routiers, automatisation partielle de la conduite."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Euro NCAP",
+  "lieu": {
+   "nom": "Boulogne-Billancourt, France",
+   "lat": 48.835,
+   "lon": 2.24
+  },
+  "produitsCites": [
+   {
+    "nom": "Renault Twingo"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T06:29:07.392Z",
+  "dateOriginale": "2026-12-17T06:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Caradisiac",
+    "url": "https://www.caradisiac.com/la-renault-twingo-victime-d-une-injustice-notee-2-etoiles-au-crash-test-contrairement-aux-concurrentes-de-stellantis-225604.htm#xtor=RSS-40",
+    "titre": "La Renault Twingo victime d’une injustice ? Notée 2 étoiles au crash-test, contrairement aux concurrentes de Stellantis",
+    "date": "2026-12-17T06:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/1997_Renault_Twingo_1.15_%281%29.jpg/1280px-1997_Renault_Twingo_1.15_%281%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Vauxford — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:1997_Renault_Twingo_1.15_(1).jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "7f58e1ddeb",
+  "titre": "Renault et Mobilize : la recharge bidirectionnelle arrive en copropriété",
+  "titreOriginal": "Recharger sa voiture électrique à moitié prix : la nouvelle offre alléchante de Renault",
+  "chapo": "Renault s'associe à Mobilize (Tohmo) pour déployer la recharge bidirectionnelle (V2G) dans les parkings collectifs, permettant aux véhicules électriques de stabiliser le réseau tout en réduisant les coûts d'énergie pour les propriétaires.",
+  "resume": "Grâce à un partenariat avec Mobilize, Renault étend sa technologie de recharge bidirectionnelle aux copropriétés françaises. Ce système permet aux véhicules compatibles de réinjecter de l'électricité dans le réseau lors des pics de consommation, optimisant ainsi les coûts pour l'utilisateur.",
+  "corps": [
+   "La technologie V2G (Vehicle-to-Grid) franchit une nouvelle étape en France avec son déploiement dans l'habitat collectif. Renault, en collaboration avec Mobilize, propose désormais une solution adaptée aux copropriétés équipées de parkings d'au moins 10 places. Le dispositif repose sur l'utilisation de la borne bidirectionnelle « Plug Inn Powerbox », qui permet au véhicule électrique de devenir une unité de stockage mobile capable de restituer de l'énergie au réseau électrique national durant les périodes de forte demande.",
+   "Pour bénéficier de cette optimisation tarifaire, qui peut réduire la facture de recharge de moitié (soit un coût théorique de 8 centimes par kWh), plusieurs conditions sont requises : posséder un véhicule Renault ou Alpine compatible avec la technologie bidirectionnelle, et disposer d'une installation spécifique gérée par Mobilize. Si cette offre est actuellement limitée aux modèles Renault et Alpine, le constructeur prévoit d'étendre la compatibilité à la Dacia Spring dès l'année prochaine, marquant une démocratisation progressive de cette technologie de gestion intelligente de l'énergie."
+  ],
+  "lexique": [
+   {
+    "terme": "V2G (Vehicle-to-Grid)",
+    "definition": "Technologie permettant aux véhicules électriques de communiquer avec le réseau électrique pour injecter de l'énergie stockée dans leur batterie en fonction des besoins du réseau."
+   },
+   {
+    "terme": "Recharge bidirectionnelle",
+    "definition": "Capacité d'un système de recharge à transférer l'électricité dans les deux sens : du réseau vers le véhicule (charge) et du véhicule vers le réseau (décharge)."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La technologie V2G permet une communication bidirectionnelle entre la voiture électrique et le réseau. Lorsque la voiture est branchée, elle peut soit absorber de l'énergie pour charger sa batterie, soit en réinjecter dans le réseau électrique domestique ou public en fonction des besoins de stabilisation du réseau.",
+   "applications": "Stabilisation du réseau électrique national, réduction des coûts de recharge pour les particuliers, stockage d'énergie renouvelable décentralisé."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Vehicle-to-grid",
+  "lieu": {
+   "nom": "Boulogne-Billancourt, France",
+   "lat": 48.835,
+   "lon": 2.24
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T06:29:07.392Z",
+  "dateOriginale": "2026-12-17T06:09:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/recharger-voiture-electrique-8-centimes-kwh-immeuble-nouvelle-offre-allechante-renault.html",
+    "titre": "Recharger sa voiture électrique à moitié prix : la nouvelle offre alléchante de Renault",
+    "date": "2026-12-17T06:09:55.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWTJQbGRkNV9VSmNKMlRMMWxlOGVCRGhhNE91VjBnLXNodHVGYWIxZHNuS2g1T2dDQUVGTU5RU3lieW55LWhTZFRNZEk1NEp2akVRRHNaeGRiNVdDQ0ZWYkYzQ3hJSGl2YzFZaUFwT1FldGxMTzFRd3NtRVVXeUNOMUQ5RUFvWFY5QkhNRi1Zb3R3aEpWdzV2cElBdkFsOG1CWjhWUzZyVGNycWlXcHJDa1NZZTFTbzFZWU1kRkcxWlZJdw?oc=5",
+    "titre": "Recharger sa voiture électrique à moitié prix : la nouvelle offre alléchante de Renault",
+    "date": "2026-12-17T06:09:55.000Z",
+    "langue": "fr",
+    "extrait": "Recharger sa voiture électrique à moitié prix : la nouvelle offre alléchante de Renault. Recharger sa voiture électrique à moitié prix : la nouvelle offre alléchante de Renault 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 2
+ },
+ {
+  "id": "b9dbe27a6a",
+  "titre": "Réforme des titres-restaurant : le numérique au cœur de la gestion",
+  "titreOriginal": "Tickets restaurant 2027 : supermarché, plafond, dimanche, fin du papier… voici ce qui change vraiment",
+  "chapo": "La nouvelle législation sur les titres-restaurant confirme la pérennisation des usages numériques, imposant une gestion automatisée des plafonds de paiement dès 2028.",
+  "resume": "La réforme des titres-restaurant entérine l'usage des cartes et applications pour le paiement des courses alimentaires. Ce système s'appuie sur une gestion logicielle automatisée pour appliquer des plafonds différenciés selon les achats.",
+  "corps": [
+   "Le Parlement a validé une réforme pérennisant l'usage des titres-restaurant pour les achats alimentaires en supermarché, un dispositif qui repose entièrement sur l'infrastructure numérique des émetteurs. Dès le 1er janvier 2028, le système devra gérer un double plafond journalier automatisé, distinguant les achats de repas prêts à consommer des autres produits alimentaires. Cette complexité technique nécessite une mise à jour des algorithmes de paiement intégrés aux terminaux de paiement électronique (TPE) et aux applications mobiles dédiées.",
+   "L'automatisation du paiement au centime près, déjà en vigueur, devient l'outil central pour faire respecter ces nouvelles règles sans intervention humaine. Les solutions de paiement actuelles, qui permettent déjà de coupler la carte titre-restaurant au compte bancaire personnel pour compléter les transactions, seront au cœur de cette transition technologique, garantissant la conformité réglementaire lors du passage en caisse."
+  ],
+  "lexique": [
+   {
+    "terme": "TPE (Terminal de Paiement Électronique)",
+    "definition": "Appareil électronique permettant d'accepter les paiements par carte bancaire ou titre-restaurant dématérialisé en communiquant avec les serveurs bancaires."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système utilise des cartes à puce ou des applications mobiles reliées à une plateforme de gestion centralisée. Lors d'une transaction, le terminal de paiement interroge en temps réel le serveur de l'émetteur pour valider le montant, vérifier le plafond journalier autorisé et débiter le solde disponible, tout en bloquant les catégories de produits non éligibles (comme l'alcool).",
+   "applications": "Paiement dématérialisé en point de vente, gestion des plafonds de dépenses alimentaires, intégration bancaire pour les paiements mixtes."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T06:29:07.392Z",
+  "dateOriginale": "2026-12-17T06:00:29.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/17/tickets-restaurant-2027-supermarche-plafond-dimanche-fin-du-papier-voici-ce-qui-change-vraiment/",
+    "titre": "Tickets restaurant 2027 : supermarché, plafond, dimanche, fin du papier… voici ce qui change vraiment",
+    "date": "2026-12-17T06:00:29.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2
+ },
+ {
+  "id": "2b7009b8de",
+  "titre": "Fuite de données chez Linxo : les informations bancaires de 400 000 utilisateurs exposées",
+  "titreOriginal": "Le vol de données chez Linxo peut concerner des comptes ouverts dans n'importe quelle banque",
+  "chapo": "Une cyberattaque a compromis les IBAN, soldes et historiques d'opérations des utilisateurs de l'agrégateur financier Linvo, racheté par le Crédit Agricole. Le vol touche potentiellement 400 000 comptes, quel que soit leur établissement bancaire.",
+  "resume": "Linxo, l'application d'agrégation de comptes bancaires, a subi une cyberattaque le 14 décembre 2023, entraînant le vol d'IBAN, soldes et historiques de transactions. Le Crédit Agricole, maison mère, a déposé plainte et informe les utilisateurs affectés.",
+  "corps": [
+   "Linxo, lancée en 2010 à Aix‑en‑Provence et rachetée par le Crédit Agricole en 2020, agrège les comptes de plus de 320 banques via une interface unique. Le 14 décembre, des cybercriminels ont accédé à la base de données de l’application, dérobant les IBAN, les soldes et l’historique complet des opérations de près de 400 000 utilisateurs, selon le communiqué du groupe. Les identifiants et mots de passe des comptes restent, selon Linxo, non compromis, mais les données volées permettent de reconstituer le profil financier de chaque victime, facilitant les arnaques de type « virement frauduleux ».",
+   "\"Linxo a immédiatement informé les utilisateurs par e‑mail, précisant que les informations personnelles (nom, prénom, adresse e‑mail) ont également été extraites. Le service a été partiellement rétabli dès le 15 décembre et le Crédit Agricole a déposé plainte. L’entreprise commercialise aussi sa technologie d’agrégation sous le nom « Linxo Connect », vendue à d’autres acteurs du secteur financier."
+  ],
+  "lexique": [
+   {
+    "terme": "Agrégateur de comptes",
+    "definition": "Service qui centralise les informations financières de plusieurs banques via leurs identifiants pour les présenter sur une interface unique."
+   },
+   {
+    "terme": "Phishing bancaire",
+    "definition": "Technique frauduleuse où l'attaquant utilise des données personnelles et bancaires pour inciter la victime à autoriser un virement."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487670/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644806-linxo-vol-donnees-comptes-plusieurs-banques.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Linxo fonctionne comme un agrégateur : les utilisateurs saisissent leurs identifiants bancaires une fois, puis l’application récupère via les API ou le scraping les soldes et les transactions, les centralise et les classe par catégorie. Les données sont stockées dans des serveurs cloud gérés par le groupe, où la faille de sécurité a permis l’exfiltration des informations bancaires.",
+   "applications": "L’outil permet aux particuliers de suivre leurs dépenses, d’établir des budgets et de visualiser leurs comptes en temps réel. La même technologie, Linxo Connect, est proposée aux banques et fintechs pour intégrer l’agrégation de comptes dans leurs propres services."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Linxo",
+  "lieu": {
+   "nom": "Aix-en-Provence, France",
+   "lat": 43.53,
+   "lon": 5.447
+  },
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T06:29:07.392Z",
+  "dateOriginale": "2026-12-17T06:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644806-linxo-vol-donnees-comptes-plusieurs-banques.html",
+    "titre": "Le vol de données chez Linxo peut concerner des comptes ouverts dans n'importe quelle banque",
+    "date": "2026-12-17T06:15:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYmlWZ2ZmeWNOY3pvLTFZNHprVmUwMF9vMXdVOWJVNW81VHlydkRuZlFvLXRpcFYtWVExSlF5WW5CbTdqQ21fQVZCVThwYUsyVmRkd25HUEpTb3hJdS04OHZzb0pWaUt5dlE0T1Q1VjdOQzRVcTBGbXNsLVRDaEkycXdpNGlLOFVBSlJVU25xUERLQQ?oc=5",
+    "titre": "Le vol de données chez Linxo peut concerner des comptes ouverts dans n'importe quelle banque",
+    "date": "2026-12-17T06:15:00.000Z",
+    "langue": "fr",
+    "extrait": "Le vol de données chez Linxo peut concerner des comptes ouverts dans n'importe quelle banque. Le vol de données chez Linxo peut concerner des comptes ouverts dans n'importe quelle banque Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.X0YfY18iKMGD80sJSV-eVA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/le-vol-de-donn%C3%A9es-chez-linxo-peut-concerner-des-comptes-ouverts-dans-nimporte-quelle-banque/ar-AA2jJJJL",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/f2f472252487670/1600x900/smart/linxo.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644806-linxo-vol-donnees-comptes-plusieurs-banques.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2475286/raw.webp?fit=smartCrop&width=720&height=300&hash=405edd8359dca4eb8e7227d207803e3a3fe68669",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644806-linxo-vol-donnees-comptes-plusieurs-banques.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2484655/raw.webp?fit=smartCrop&width=720&height=300&hash=f5dc08fc8b8d4f267e069c6db71b4ac81c669fd1",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644806-linxo-vol-donnees-comptes-plusieurs-banques.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "c12cf19280",
+  "titre": "JBL Cove P1 : une enceinte connectée hybride avec support Auracast",
+  "titreOriginal": "Test JBL Cove P1 : une enceinte portable ultra connectée qui a du coffre",
+  "chapo": "JBL étend sa gamme multiroom avec la Cove P1, une enceinte nomade intégrant la technologie Auracast et une compatibilité Dolby Atmos pour les systèmes home cinéma.",
+  "resume": "La JBL Cove P1 est une enceinte connectée hybride conçue pour un usage sédentaire et nomade grâce à sa batterie intégrée. Elle se distingue par l'intégration du standard Auracast et sa capacité à servir de satellite pour les barres de son de la marque.",
+  "corps": [
+   "La JBL Cove P1 se positionne comme un élément central de l'écosystème audio de la marque, capable de fonctionner aussi bien en streaming domestique qu'en déplacement. Dotée d'une conception acoustique incluant un haut-parleur orienté vers le haut, elle est spécifiquement conçue pour restituer les effets verticaux des pistes audio Dolby Atmos lorsqu'elle est couplée à une barre de son compatible de la série Bar MK2.",
+   "Au-delà de ses capacités de diffusion classique, l'enceinte adopte la technologie Auracast, permettant des options de jumelage étendues et une meilleure gestion des flux audio sans fil. L'appareil, qui pèse 3,3 kg, est livré avec un socle de recharge sans fil, bien qu'il conserve un port USB-C pour une alimentation filaire traditionnelle. Elle intègre nativement l'assistant vocal Amazon Alexa."
+  ],
+  "lexique": [
+   {
+    "terme": "Auracast",
+    "definition": "Une technologie basée sur le Bluetooth Low Energy Audio permettant de diffuser un flux audio vers un nombre illimité de récepteurs compatibles simultanément."
+   },
+   {
+    "terme": "Multiroom",
+    "definition": "Système audio permettant de diffuser de la musique dans plusieurs pièces d'une habitation via un réseau domestique, pilotable depuis une application unique."
+   }
+  ],
+  "videos": [
+   "1aUd7yeIiEw"
+  ],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/test/26/269598/5da45242-jbl-cove-p1__1200_678__0-369-6000-3519_wtmk.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/enceintes-portables/jbl-cove-p1-p78752/test.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'enceinte utilise une connexion sans fil (Wi-Fi/Bluetooth) pour le streaming et le protocole Auracast pour la synchronisation. Elle intègre un haut-parleur dédié aux effets verticaux pour le Dolby Atmos et peut se connecter aux barres de son JBL Bar Series MK2 pour étendre le champ sonore.",
+   "applications": "Utilisation comme enceinte multiroom domestique, satellite pour système home cinéma, ou enceinte portable grâce à sa batterie intégrée."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "JBL (entreprise)",
+  "lieu": {
+   "nom": "Stamford, États-Unis",
+   "lat": 41.053,
+   "lon": -73.539
+  },
+  "produitsCites": [
+   {
+    "nom": "JBL Cove P1"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-17T06:05:39.147Z",
+  "dateOriginale": "2026-12-17T06:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/enceintes-portables/jbl-cove-p1-p78752/test.html",
+    "titre": "Test JBL Cove P1 : une enceinte portable ultra connectée qui a du coffre",
+    "date": "2026-12-17T06:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/test/26/269598/5da45242-jbl-cove-p1__1200_678__0-200-6000-3583_wtmk.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/enceintes-portables/jbl-cove-p1-p78752/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/test/26/269598/5da45242-jbl-cove-p1__1200_1200__537-0-4525-3988_wtmk.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/enceintes-portables/jbl-cove-p1-p78752/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/test/26/269598/5da45242-jbl-cove-p1__1200_900__0-200-6000-3583_wtmk.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/enceintes-portables/jbl-cove-p1-p78752/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/assets/2026/12/16/1797413097892/newebfrontstyleguide/build/img/png/rating_ed_v2@x1.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/enceintes-portables/jbl-cove-p1-p78752/test.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
  }
 ]
