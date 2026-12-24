@@ -1,5 +1,150 @@
 [
  {
+  "id": "b6e7f13136",
+  "titre": "Claude s'authentifie seul : Anthropic lance la bêta des connexions enregistrées",
+  "titreOriginal": "Avec Claude, vous n’avez plus besoin d’entrer votre mot de passe sur Mac et iPhone",
+  "chapo": "Anthropic permet à son assistant IA de gérer les identifiants de connexion sur Mac et iPhone, réduisant les interruptions lors des tâches automatisées.",
+  "resume": "Lancée le 22 décembre, cette fonctionnalité en bêta permet à Claude d'utiliser les mots de passe déjà enregistrés sur l'appareil pour se connecter aux sites web. Disponible aux États-Unis pour les abonnés Pro, Max et Ultra, elle vise à fluidifier l'exécution de tâches complexes comme les achats en ligne.",
+  "corps": [
+   "Anthropic a dévoilé le 22 décembre une nouvelle fonctionnalité en version bêta pour son assistant IA Claude, disponible sur Mac et iPhone. Baptisée « connexions enregistrées », elle permet au chatbot d'accéder aux identifiants stockés dans le gestionnaire de mots de passe de l'appareil pour s'authentifier sur des sites web. Jusqu'ici, lorsque Claude devait effectuer une action nécessitant une connexion (comme réserver un créneau ou commander des produits), il interrompait la tâche pour demander à l'utilisateur de fournir manuellement les identifiants ou d'approuver une clé d'accès (passkey). Désormais, l'IA peut poursuivre son travail sans interruption une fois la connexion établie.",
+   "Cette innovation s'inscrit dans une logique d'automatisation plus poussée des tâches quotidiennes. En éliminant le point de friction de la saisie du mot de passe, Claude devient plus efficace pour gérer des workflows multi-étapes. Par exemple, si vous demandez à l'IA de vérifier vos e-mails et de répondre à une facture en ligne, elle pourra naviguer, se connecter et finaliser l'opération sans nécessiter votre intervention physique à chaque étape. Cette approche rapproche l'IA des agents autonomes capables d'interagir avec le web de manière fluide.",
+   "Côté sécurité, Anthropic précise que les identifiants sont chiffrés avec une clé détenue par l'entreprise. Cependant, un point notable est que si l'utilisateur perd sa clé d'accès locale, Claude peut continuer à utiliser la connexion stockée, ce qui soulève des questions sur la réversibilité de l'accès. Pour limiter les risques, les mots de passe enregistrés dans cette fonctionnalité expirent automatiquement après 90 jours, quel que soit le mode de permission choisi. L'utilisateur peut à tout moment supprimer ces identifiants via les paramètres du chatbot.",
+   "Il est important de noter que cette fonctionnalité ne remplace pas un gestionnaire de mots de passe traditionnel. Les mots de passe enregistrés pour Claude ne peuvent ni être affichés ni exportés, ce qui les distingue des solutions comme 1Password ou Bitwarden. De plus, cette bêta est actuellement limitée aux utilisateurs des plans Pro, Max et Ultra aux États-Unis. Aucune date n'a été annoncée pour un déploiement en France ou sur d'autres plateformes comme Android ou Windows, bien que la disponibilité sur iOS et macOS suggère une intégration profonde avec l'écosystème Apple.",
+   "Cette annonce intervient dans un contexte de concurrence accrue entre les assistants IA, qui cherchent à devenir des interfaces unifiées pour la gestion de la vie numérique. En facilitant l'authentification, Anthropic cherche à rendre l'expérience utilisateur plus transparente, tout en naviguant prudemment dans les enjeux de confidentialité liés à la délégation de l'accès aux comptes personnels."
+  ],
+  "lexique": [
+   {
+    "terme": "Passkey",
+    "definition": "Méthode d'authentification sans mot de passe qui utilise une clé cryptographique unique associée à un appareil ou un compte, offrant une sécurité supérieure aux mots de passe traditionnels."
+   },
+   {
+    "terme": "Chiffrement",
+    "definition": "Processus de transformation de données (comme un mot de passe) en un format illisible pour protéger leur confidentialité, nécessitant une clé spécifique pour les déchiffrer."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Claude accède aux identifiants stockés dans le gestionnaire de mots de passe de l'appareil (iOS/macOS) pour s'authentifier sur les sites web. Les identifiants sont chiffrés et expirés après 90 jours. L'utilisateur approuve par défaut chaque connexion, mais l'IA peut poursuivre la tâche sans saisie manuelle.",
+   "innovation": "L'intégration directe des identifiants de l'appareil dans le flux de travail de l'IA pour supprimer les interruptions liées à l'authentification lors de l'exécution de tâches automatisées.",
+   "applications": "Automatisation des achats en ligne, gestion des réservations, traitement des e-mails nécessitant une connexion, navigation web autonome pour les abonnés premium.",
+   "limites": "Disponible uniquement aux États-Unis pour les plans payants (Pro, Max, Ultra). Limité à iOS et macOS. Les mots de passe ne sont pas exportables et expirent après 90 jours. Risques de sécurité liés au chiffrement géré par Anthropic."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Claude (software)",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-24T08:02:52.632Z",
+  "dateOriginale": "2026-12-24T08:00:54.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/avec-claude-vous-navez-plus-besoin-dentrer-votre-mot-de-passe-sur-mac-et-iphone.html",
+    "titre": "Avec Claude, vous n’avez plus besoin d’entrer votre mot de passe sur Mac et iPhone",
+    "date": "2026-12-24T08:00:54.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbFE1YV9CRWVVaC1wUHZzUU9UcWdxN0lMcVRjbWlsRmk1VjdMNGFteTdmMXNzSkRrcThDTS1RYVA2NFcwRlRPSVRKRTZ1VVlUdWpUbmlrMlR5WUVWMnVyQW11LXAwUFpyaG1Qc2JlZE8tX3Y0WXNVcEpqaU1rSXN6b1Z6NW91UUx5ZjVXNW5jYWptbGhDcndZUkdNaXRQN21hYlh1a1ZtSmpucWJwaWJ0X3NVWVRsMm1S?oc=5",
+    "titre": "Avec Claude, vous n’avez plus besoin d’entrer votre mot de passe sur Mac et iPhone",
+    "date": "2026-12-24T08:00:54.000Z",
+    "langue": "fr",
+    "extrait": "Avec Claude, vous n’avez plus besoin d’entrer votre mot de passe sur Mac et iPhone. Avec Claude, vous n’avez plus besoin d’entrer votre mot de passe sur Mac et iPhone 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "bee526ab06",
+  "titre": "GPT 6.3 Astra : l'IA d'OpenAI menace la destruction physique des documents",
+  "titreOriginal": "ZDNET Morning 24/12/2026 : Une échéance importante pour Copilot au 31 décembre, AWS intègre les offres SecNumCloud d'Outscale, GPT 6.3 Astra vs. votre déchiqueteur de documents,....",
+  "chapo": "Un étudiant de Stanford est parvenu à reconstituer 90 % de documents déchiquetés en vingt minutes grâce au modèle GPT 6.3 Astra d'OpenAI.",
+  "resume": "L'utilisation de l'intelligence artificielle GPT 6.3 Astra a permis à un étudiant de reconstituer rapidement des archives déchiquetées. Cette performance remet en cause les protocoles traditionnels de destruction de données sensibles et pousse les entreprises à revoir leur sécurité physique.",
+  "corps": [
+   "La sécurité des documents papier détruits par déchiquetage fait face à une menace inédite. Un étudiant de l'université de Stanford a démontré qu'il était possible de reconstituer 90 % de documents d'archives préalablement broyés en seulement vingt minutes, en s'appuyant sur les capacités d'analyse de l'intelligence artificielle GPT 6.3 Astra développée par OpenAI.",
+   "Cette expérience, menée sur des documents issus de l'affaire Epstein, met en lumière les limites des méthodes classiques d'effacement physique. Bien que certains aspects, comme la détection de codes PIN par vidéo, fassent l'objet de débats au sein de la communauté technologique, la rapidité de traitement de l'IA bouleverse les certitudes en matière de confidentialité.",
+   "Face à cette démonstration, les entreprises et les organisations se trouvent contraintes de repenser d'urgence leurs protocoles de destruction de données sensibles. Le simple recours au déchiqueteur de documents ne garantit plus l'inviolabilité des informations face à des modèles de traitement de données aussi puissants.",
+   "Ce bouleversement technologique rebat les cartes de l'archivage et de la sécurité des données. Alors que la menace cyber et les capacités des intelligences artificielles progressent de concert, les professionnels de la sécurité informatique doivent intégrer ces nouveaux risques dans leur gouvernance globale."
+  ],
+  "lexique": [
+   {
+    "terme": "Modèle de langage",
+    "definition": "Programme informatique entraîné sur un vaste volume de données textuelles pour comprendre, générer et analyser du langage humain."
+   },
+   {
+    "terme": "Déchiquetage",
+    "definition": "Procédé mécanique consistant à couper des documents papier en lamelles ou en confettis pour en empêcher la lecture."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système analyse et assemble de manière automatisée les fragments de documents numérisés en reconnaissant les motifs, les polices de caractères et le contenu textuel pour reconstituer les pièces originales.",
+   "innovation": "La capacité d'un modèle d'intelligence artificielle à reconstituer massivement et rapidement des documents déchiquetés à partir de leurs fragments.",
+   "applications": "Analyse documentaire avancée, reconstitution d'archives et réévaluation des protocoles de sécurité et de destruction des données sensibles.",
+   "limites": "La fiabilité de certaines analyses fines, telles que la détection de codes PIN par vidéo, reste contestée par certains experts."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-24T08:02:52.632Z",
+  "dateOriginale": "2026-12-24T07:55:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/zdnet-morning-24-12-2026-une-echeance-importante-pour-copilot-au-31-decembre-aws-integre-les-offres-secnumcloud-doutscale-gpt-6-3-astra-vs-votre-dechiqueteur-de-documents-510916.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "ZDNET Morning 24/12/2026 : Une échéance importante pour Copilot au 31 décembre, AWS intègre les offres SecNumCloud d'Outscale, GPT 6.3 Astra vs. votre déchiqueteur de documents,....",
+    "date": "2026-12-24T07:55:26.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxPWnB6SkI1Mk1ETGJ5TFdpb1Z3ek9oeF9vcUJmRlBsM2pSekpWTTdzeDBCMk1WNktnS2RLampNdktRcmhmRTg3TkVUeGdRMkRpbmt6T3hyMktZMThBa2VZUUxCeWJKWXN5TU5CLTlDbFVXa1c1LVVZQUtrOXVOc1l3ZWlTMlN4Um1sb3VWaW5mQUdxVEIyclBsZkwyYVlRRFU0U3dLaDVxVXBTRnF6endNZlNIc3UxcktiWno5ZzduNGQ5R2trSjBsYjI5a0llMURiS2FqZkdBcnZNLUxhWWphMTdrZ29xOWJPTDdjN0tKMEQzNF9fa3dHcU45MV9BUTBCUnlqTTZWSEZhYndtRVRNTThESUJ2N1JMbTdaeGJDeG1icTlRSVNPQ3ZnSTZxRDlrVDAyRHp1YUk?oc=5",
+    "titre": "ZDNET Morning 24/12/2026 : Une échéance importante pour Copilot a ...",
+    "date": "2026-12-24T07:55:26.000Z",
+    "langue": "fr",
+    "extrait": "ZDNET Morning 24/12/2026 : Une échéance importante pour Copilot a .... ZDNET Morning 24/12/2026 : Une échéance importante pour Copilot a ... ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "ffaad17b99",
   "titre": "Vers des vols hypersoniques : la JAXA teste un moteur à Mach 5",
   "titreOriginal": "Paris-Tokyo en 3 heures : un avion hypersonique réussit un premier test à Mach 5 (5 400 km/h) !",
@@ -85872,180 +86017,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "8399e8cca3",
-  "titre": "Voitures électriques : comment le froid impacte réellement l'autonomie",
-  "titreOriginal": "Renault 5, Tesla Model Y, Dacia Spring...: quelle autonomie reste-t-il aux voitures électriques lorsqu'il fait -7 °C ?",
-  "chapo": "Une étude de Green NCAP révèle l'impact significatif des températures hivernales sur les batteries et souligne l'importance du préconditionnement thermique pour limiter les pertes.",
-  "resume": "L'organisme Green NCAP a testé 21 véhicules électriques à -7 °C pour mesurer la baisse d'autonomie liée au froid. Le préchauffage de l'habitacle pendant la charge permet de récupérer une partie significative de l'autonomie perdue.",
-  "corps": [
-   "Le froid intense affecte directement l'efficacité des véhicules électriques. En simulant des trajets quotidiens à -7 °C, l'organisme Green NCAP a observé une chute moyenne de 43,8 % de l'autonomie sur 21 modèles testés. Ce phénomène s'explique par la sollicitation accrue de la batterie pour maintenir sa température de fonctionnement optimale et chauffer l'habitacle, deux postes de consommation énergivore.",
-   "L'étude met en lumière l'efficacité du préconditionnement thermique. En préchauffant l'habitacle alors que le véhicule est branché sur une borne, les ingénieurs ont constaté que la perte d'autonomie se réduit à 28,8 %. Cette pratique permet de solliciter l'énergie du réseau électrique plutôt que celle de la batterie, préservant ainsi plusieurs dizaines de kilomètres d'autonomie réelle pour le trajet."
-  ],
-  "lexique": [
-   {
-    "terme": "Préconditionnement thermique",
-    "definition": "Fonctionnalité permettant de chauffer ou refroidir l'habitacle et la batterie d'un véhicule électrique avant le départ, en utilisant l'énergie d'une borne de recharge."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.motor1.com/images/mgl/E6WKqq/s1/renault-5-e-tech-electric-2024.jpg",
-   "credit": "Photo : autoweek.nl",
-   "lien": "https://www.autoweek.nl/forum/threads/renault-5-e-tech-alpine-a290.12090/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le préconditionnement thermique consiste à chauffer l'habitacle et la batterie via l'énergie du réseau électrique pendant que la voiture est branchée, évitant ainsi de puiser dans la réserve de la batterie au démarrage.",
-   "applications": "Gestion de l'énergie, optimisation de l'autonomie des véhicules électriques en hiver."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Véhicule électrique",
-  "lieu": {
-   "nom": "Louvain, Belgique",
-   "lat": 50.88,
-   "lon": 4.7
-  },
-  "produitsCites": [
-   {
-    "nom": "Renault 5 E-Tech"
-   },
-   {
-    "nom": "Tesla Model Y"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T16:13:43.403Z",
-  "dateOriginale": "2026-12-16T16:00:35.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/environnement/voiture-electrique/renault-5-tesla-model-y-dacia-spring-quelle-autonomie-reste-t-il-aux-voitures-electriques-lorsquil-fait-7-c-1481717.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Renault 5, Tesla Model Y, Dacia Spring...: quelle autonomie reste-t-il aux voitures électriques lorsqu'il fait -7 °C ?",
-    "date": "2026-12-16T16:00:35.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://cdn-datak.motork.net/configurator-imgs/cars/fr/original/RENAULT/5-E-TECH-ELECTRIC/44521_BERLINE-A-HAYON-5-PORTES/renault-5-etech-back-view.jpg",
-    "credit": "Photo : renault-toulouse-rocade.edenauto.com",
-    "lien": "https://renault-toulouse-rocade.edenauto.com/voitures/neuves/renault/5-e-tech-electric/berline-a-hayon-5-portes/2024/",
-    "ia": false
-   },
-   {
-    "url": "https://mesinfos.fr/content/articles/330/A199330/initial-renault-5-e-tech-electric-roland-garros-2024-01.jpg",
-    "credit": "Photo : mesinfos.fr",
-    "lien": "https://mesinfos.fr/renault-5-e-tech-electric-roland-garros-la-nouvelle-5-monte-au-filet-199330.html",
-    "ia": false
-   },
-   {
-    "url": "https://autotijd.be/images/renault/2024/5-e-tech-electric/nieuw/renault-5-e-tech-electric-2024-03.jpg",
-    "credit": "Photo : autotijd.be",
-    "lien": "https://autotijd.be/fr/consommation/renault/5-e-tech-electric",
-    "ia": false
-   },
-   {
-    "url": "https://cdn-s-www.dna.fr/images/40630C1F-6629-410D-9D77-5A24528F447C/NW_raw/renault-5-e-tech-electric-sera-disponible-en-bleu-1708941709.jpg",
-    "credit": "Photo : dna.fr",
-    "lien": "https://www.dna.fr/magazine-automobile/2024/02/26/renault-5-e-tech-electric-la-belle-histoire-se-poursuit",
-    "ia": false
-   }
-  ]
- },
- {
-  "id": "a20235b984",
-  "titre": "Le Pass Navigo se généralise sur smartphones Android et iPhone",
-  "titreOriginal": "Navigo sur smartphone : titres compatibles, abonnement, disponibilité… tout ce qu’il faut savoir",
-  "chapo": "La dématérialisation des titres de transport en Île-de-France franchit une étape majeure : le Pass Navigo est désormais intégré aux portefeuilles numériques des smartphones, marquant la fin progressive du ticket cartonné.",
-  "resume": "Les usagers peuvent désormais stocker leurs abonnements Navigo directement sur Android et iPhone grâce à la technologie NFC. Ce déploiement s'accompagne d'une intégration dans Google Wallet et Apple Wallet, bien que certaines limitations matérielles subsistent.",
-  "corps": [
-   "La modernisation du réseau de transport francilien permet désormais de transférer les abonnements Navigo, y compris les versions Annuelles et Senior, directement sur smartphone. Sur iPhone, le service requiert au minimum un modèle XS ou SE (2e génération) et une Apple Watch Series 6 ou ultérieure. Côté Android, la compatibilité s'étend aux appareils équipés de la puce NFC sous Android 8.0 ou plus, à l'exception notable des premiers modèles Google Pixel, ainsi que des appareils Huawei et Honor.",
-   "L'intégration technique diffère selon l'écosystème : les titres Android sont désormais centralisés dans Google Wallet, permettant de stocker jusqu'à 20 passes sur un même terminal. Une vigilance est toutefois requise pour les utilisateurs de smartphones Samsung : la migration vers Google Wallet entraîne la perte de la fonctionnalité de validation « téléphone éteint », propre à Samsung Wallet. Île-de-France Mobilités prévoit d'étendre cette dématérialisation au forfait imagine R d'ici la rentrée 2027."
-  ],
-  "lexique": [
-   {
-    "terme": "NFC (Near Field Communication)",
-    "definition": "Technologie de communication sans fil à courte portée permettant l'échange de données entre un lecteur et un appareil mobile, utilisée ici pour la validation des titres de transport."
-   },
-   {
-    "terme": "Dématérialisation",
-    "definition": "Processus consistant à remplacer un support physique (ticket carton ou carte plastique) par une version numérique stockée dans la mémoire d'un appareil électronique."
-   }
-  ],
-  "videos": [
-   "wI7YVZ6BjbU"
-  ],
-  "image": {
-   "url": "https://images.prismic.io/portail-idfm/Zfm1iw4qyfNhFymd_2.jpg?auto=format,compress",
-   "credit": "Photo : iledefrance-mobilites.fr",
-   "lien": "https://www.iledefrance-mobilites.fr/dossiers/une-mobilite-renouvelee",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système utilise la technologie NFC (Near Field Communication) intégrée aux smartphones pour communiquer avec les bornes de validation. Les titres de transport sont numérisés et stockés de manière sécurisée dans les portefeuilles numériques (Google Wallet ou Apple Wallet), remplaçant physiquement la carte à puce traditionnelle.",
-   "applications": "Validation des titres de transport dans les métros, bus, tramways et trains de la région Île-de-France via une simple approche du smartphone ou de la montre connectée sur les bornes de lecture."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Île-de-France Mobilités",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T16:13:43.403Z",
-  "dateOriginale": "2026-12-16T15:05:49.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/produits-android/3166115_navigo-sur-smartphone-titres-compatibles-abonnement-disponibilite-tout-ce-quil-faut-savoir",
-    "titre": "Navigo sur smartphone : titres compatibles, abonnement, disponibilité… tout ce qu’il faut savoir",
-    "date": "2026-12-16T15:05:49.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "videoFr": true,
-  "galerie": [
-   {
-    "url": "https://mesinfos.fr/content/articles/816/A181816/initial-ile-de-france-mobilites-jo-paris-2024.jpg?v=1692006991",
-    "credit": "Photo : mesinfos.fr",
-    "lien": "https://mesinfos.fr/ile-de-france/ile-de-france-mobilites-se-dit-pret-pour-accueillir-les-jo-a-paris-181816.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.smartcitymag.fr/src/articles/00/00/06/2E/img_0_201390_a.jpg",
-    "credit": "Photo : smartcitymag.fr",
-    "lien": "https://www.smartcitymag.fr/article/1582/le-reseau-ile-de-france-mobilite-franchit-le-cap-du-1000ebus-electrique",
-    "ia": false
-   }
-  ]
  }
 ]
