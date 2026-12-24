@@ -1,5 +1,78 @@
 [
  {
+  "id": "bf2f343e97",
+  "titre": "Des cybercriminels délèguent leurs attaques à des agents IA",
+  "titreOriginal": "Comment les cybercriminels délèguent leurs attaques à des agents IA",
+  "chapo": "Une enquête de Microsoft révèle que des pirates informatiques automatisent leurs opérations à l'aide de plateformes dotées d'agents conversationnels autonomes.",
+  "resume": "Microsoft a analysé les serveurs de trois plateformes d'automatisation d'attaques utilisées par des cybercriminels. Ces outils permettent à des agents IA de coordonner des opérations malveillantes avec une intervention humaine minime.",
+  "corps": [
+   "Des chercheurs de Microsoft ont examiné les configurations et conversations de trois plateformes d'automatisation des cyberattaques : CyberStrikeAI, DeepSeek Harness et ARTEX. Ces systèmes permettent aux attaquants de déléguer des tâches complexes à des agents dotés d'intelligence artificielle, réduisant ainsi les interventions humaines nécessaires lors des opérations.",
+   "Dans un cas documenté, un opérateur a confié à un agent coordinateur la supervision de quatorze autres agents pour obtenir des droits d'administration sur une plateforme. D'autres exemples montrent des agents gérant seuls des transferts de fonds ou décidant d'interrompre une intrusion pour éviter d'être bloqués par des systèmes de sécurité comme Cloudflare.",
+   "L'analyse d'une instance de CyberStrikeAI a permis de mesurer l'ampleur de ces campagnes : en moins de cinq jours, des milliers d'appels ont été effectués auprès de grands modèles de langage pour cibler plusieurs établissements financiers à travers le monde, traitant près de 1,6 milliard de tokens."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent IA",
+    "definition": "Un programme informatique doté d'intelligence artificielle capable de prendre des initiatives et d'exécuter des tâches complexes de manière autonome pour atteindre un objectif précis."
+   },
+   {
+    "terme": "Token",
+    "definition": "Unité de texte (un mot ou une fraction de mot) traitée par les modèles d'intelligence artificielle générative."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/microsoft_agents_ia_cybercriminels_conversations_230318556f.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/comment-les-cybercriminels-deleguent-leurs-attaques-a-des-agents-ia",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les cybercriminels utilisent des plateformes d'automatisation qui intègrent des agents IA capables de communiquer entre eux, de planifier des tâches, d'analyser des réponses et d'ajuster leurs stratégies d'attaque de manière autonome.",
+   "applications": "Automatisation de cyberattaques, supervision d'opérations malveillantes et gestion de campagnes ciblées contre des infrastructures financières."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T08:13:10.072Z",
+  "dateOriginale": "2026-12-24T08:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/comment-les-cybercriminels-deleguent-leurs-attaques-a-des-agents-ia",
+    "titre": "Comment les cybercriminels délèguent leurs attaques à des agents IA",
+    "date": "2026-12-24T08:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_22_a_14_51_54_92e6a0838f.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/comment-les-cybercriminels-deleguent-leurs-attaques-a-des-agents-ia",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "b6e7f13136",
   "titre": "Claude s'authentifie seul : Anthropic lance la bêta des connexions enregistrées",
   "titreOriginal": "Avec Claude, vous n’avez plus besoin d’entrer votre mot de passe sur Mac et iPhone",
@@ -70,7 +143,7 @@
   ],
   "sourcesRedigees": 2,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "bee526ab06",
@@ -142,7 +215,7 @@
   ],
   "sourcesRedigees": 2,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "ffaad17b99",
@@ -85917,102 +85990,6 @@
     "url": "https://spectrum.ieee.org/media-library/a-map-of-countless-plotted-and-connected-points-resembling-a-sky-of-stars.jpg?id=68941510&width=1200&height=750",
     "credit": "Photo : IEEE Spectrum (AI)",
     "lien": "https://spectrum.ieee.org/formal-verification-code",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "f528e64e36",
-  "titre": "Adobe Commerce Business Agent : l'IA pour fluidifier les achats automatisés",
-  "titreOriginal": "Adobe lance un agent IA pour adapter le commerce en ligne aux assistants d'achat",
-  "chapo": "Adobe lance un nouvel outil pour permettre aux sites marchands de communiquer avec les assistants d'achat basés sur l'intelligence artificielle, transformant ainsi l'expérience du e-commerce.",
-  "resume": "Adobe introduit une solution logicielle pour faciliter l'interaction entre les sites de vente en ligne et les agents IA des consommateurs. Ce dispositif permet aux marques de mieux gérer ces flux automatisés tout en conservant le contrôle sur leurs transactions.",
-  "corps": [
-   "Avec la montée en puissance des assistants personnels capables de comparer les prix et de passer commande, les sites marchands font face à un défi technique : leurs systèmes de sécurité bloquent souvent ces agents automatisés, les confondant avec des robots malveillants. Adobe répond à cette problématique avec l'Adobe Commerce Business Agent. Ce nouvel outil permet aux entreprises d'identifier les agents IA légitimes et de leur transmettre des données commerciales structurées, comme des catalogues de produits ou des tarifs spécifiques.",
-   "Au-delà de la simple identification, Adobe intègre des outils d'optimisation baptisés Personal Agent Optimization. Ces fonctionnalités permettent aux marques d'analyser le trafic généré par ces assistants, d'observer leurs interactions avec le site et d'identifier les points de blocage qui empêchent la finalisation d'une transaction. Les entreprises gardent ainsi la main sur leur stratégie commerciale, pouvant choisir de limiter l'interaction à la simple consultation de catalogue ou d'autoriser l'assistant à conclure l'achat directement."
-  ],
-  "lexique": [
-   {
-    "terme": "Agent IA",
-    "definition": "Programme informatique capable d'effectuer des tâches autonomes, comme rechercher des produits ou comparer des prix, pour le compte d'un utilisateur."
-   },
-   {
-    "terme": "Personal Agent Protocol",
-    "definition": "Standard technique permettant aux sites web d'identifier et de communiquer de manière sécurisée avec les assistants personnels automatisés."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/adobe_131fd6a740.webp",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'outil agit comme une passerelle entre les systèmes de vente des commerçants et les agents IA des utilisateurs. Il utilise notamment le Personal Agent Protocol pour faciliter l'identification des assistants et permet aux marques de configurer les accès, les données transmises et les permissions de transaction.",
-   "applications": "Gestion des interactions entre sites e-commerce et assistants IA, optimisation de l'expérience d'achat automatisée, analyse du trafic généré par les modèles de langage sur les plateformes de vente."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Adobe",
-  "lieu": {
-   "nom": "San Jose, États-Unis",
-   "lat": 37.338,
-   "lon": -121.886
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 58,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-16T16:13:43.403Z",
-  "dateOriginale": "2026-12-16T15:51:49.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
-    "titre": "Adobe lance un agent IA pour adapter le commerce en ligne aux assistants d'achat",
-    "date": "2026-12-16T15:51:49.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Adobe_wall_%28detail%29_1.jpg/1280px-Adobe_wall_%28detail%29_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Climent Sostres — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Adobe_wall_(detail)_1.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/salesforce_nouveau_marketing_cloud_jpg_adc37cab21.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_16_a_13_50_40_5865293a70.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/gemini_7cf21e7d74.jpeg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/000000092695_3b7462c3dd.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/adobe-lance-un-agent-ia-pour-adapter-le-commerce-en-ligne-aux-assistants-d-achat",
     "ia": false
    }
   ],
