@@ -1,5 +1,590 @@
 [
  {
+  "id": "e60d93830f",
+  "titre": "Brewlet : Microsoft simplifie le déploiement cloud avec Kubernetes",
+  "titreOriginal": "Brewlet: a better way to package and deploy cloud-native applications",
+  "chapo": "Microsoft dévoile Brewlet, un outil open-source conçu pour optimiser la gestion des conteneurs et accélérer le lancement d'applications dans Kubernetes.",
+  "resume": "L'outil Brewlet, développé par Microsoft, sépare les environnements d'exécution du code applicatif pour améliorer la sécurité et les performances dans les environnements cloud-native. En s'appuyant sur des images de base préconfigurées et des modules d'exécution compatibles avec containerd, il permet de réduire les délais de démarrage des conteneurs tout en simplifiant le travail des équipes de développement.",
+  "corps": [
+   "Dans l'univers du cloud computing, la frontière entre le code des applications et l'infrastructure technique tend à s'estomper. Les architectures modernes basées sur Kubernetes nécessitent la gestion de nombreux éléments, allant des couches logicielles aux environnements d'exécution pour des langages comme Java, .NET, Python ou Node.js. Pour répondre à ces exigences, les ingénieurs utilisent traditionnellement des images de base standardisées afin de garantir des déploiements rapides et sécurisés.",
+   "Cependant, la création et la mise à jour de ces conteneurs créent souvent des goulets d'étranglement et des délais de démarrage, un problème accentué par l'utilisation croissante d'agents d'intelligence artificielle effectuant des requêtes en parallèle. Bien que des technologies comme WebAssembly aient tenté de réduire la taille des hôtes, elles imposent des limites aux capacités des environnements d'exécution.",
+   "Pour surmonter ces contraintes, Microsoft a introduit Brewlet, un nouvel outil open-source qui applique une approche similaire à des environnements d'entreprise familiers, incluant Java, .NET, Node.js, Python, PHP, ainsi que des langages natifs tels que Go et Rust. Le principe repose sur la dissociation entre le moteur d'exécution et le code source de l'application elle-même.",
+   "Concrètement, l'outil s'intègre via un composant compatible avec containerd dans la plateforme Kubernetes. Le code et l'image d'exécution sont gérés séparément puis combinés au moment du lancement du conteneur. Deux modes de fonctionnement sont proposés : un mode préchargé pour une disponibilité immédiate, et un mode à la demande qui vérifie les critères de sécurité avant le chargement.",
+   "Cette méthode offre plusieurs avantages majeurs : les correctifs de sécurité n'ont besoin d'être appliqués qu'une seule fois sur l'image d'exécution, les équipes disposent d'un meilleur contrôle sur les bibliothèques utilisées, et les temps de démarrage des applications s'en trouvent considérablement réduits pour faire face aux exigences des charges de travail modernes."
+  ],
+  "lexique": [
+   {
+    "terme": "Kubernetes",
+    "definition": "Système open-source d'automatisation du déploiement, de la mise à l'échelle et de la gestion des applications conteneurisées."
+   },
+   {
+    "terme": "Conteneur",
+    "definition": "Technologie de virtualisation légère qui regroupe une application avec tous ses fichiers nécessaires pour s'exécuter de manière isolée."
+   },
+   {
+    "terme": "Runtime",
+    "definition": "Environnement d'exécution qui fournit les services logiciels nécessaires pour faire fonctionner un programme écrit dans un langage spécifique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Kubernetes.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Khtan66 — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Kubernetes.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Brewlet sépare le moteur d'exécution et le code applicatif. L'image d'exécution, contenant les bibliothèques validées, est intégrée à la plateforme Kubernetes via un module complémentaire géré par containerd, permettant au code d'être fusionné et exécuté plus rapidement.",
+   "innovation": "La dissociation entre le code et l'environnement d'exécution à l'échelle des runtimes d'entreprise traditionnels dans Kubernetes, permettant d'accélérer le démarrage des conteneurs.",
+   "applications": [
+    "Déploiement d'applications cloud-native sur Kubernetes",
+    "Gestion centralisée des correctifs de sécurité pour les environnements logiciels",
+    "Optimisation des temps de réponse pour les architectures fortement sollicitées"
+   ],
+   "limites": [
+    "Nécessite l'intégration d'un composant spécifique dans l'infrastructure Kubernetes existante",
+    "Gestion de la sécurité et des configurations initiales requise"
+   ]
+  },
+  "format": "complet",
+  "sujetWikipedia": "Kubernetes",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.122
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-24T09:09:21.298Z",
+  "dateOriginale": "2026-12-24T09:01:04.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4264047/brewlet-a-better-way-to-package-and-deploy-cloud-native-applications.html",
+    "titre": "Brewlet: a better way to package and deploy cloud-native applications",
+    "date": "2026-12-24T09:01:04.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://newrelic.com/sites/default/files/wp_blog_inline_files/kubernetes_architecture.jpg",
+    "credit": "Photo : newrelic.com",
+    "lien": "https://newrelic.com/blog/how-to-relic/what-is-kubernetes",
+    "ia": false
+   },
+   {
+    "url": "https://images.prismic.io/alpacked/1fd24f7e-ba97-415b-9545-7d1584974000_Reasons+to+adopt+Kubernetes+for+businesses.jpg?auto=compress,format",
+    "credit": "Photo : liaqatali.hashnode.dev",
+    "lien": "https://liaqatali.hashnode.dev/day-30-kubernetes-architecture",
+    "ia": false
+   },
+   {
+    "url": "https://tamerlan.dev/content/images/2022/07/image-3.png",
+    "credit": "Photo : tamerlan.dev",
+    "lien": "https://tamerlan.dev/kubernetes-for-dummies/",
+    "ia": false
+   },
+   {
+    "url": "https://a.storyblok.com/f/153547/1500x1383/690e4b050f/kubernetes-cluster-diagram.png",
+    "credit": "Photo : picstank.com",
+    "lien": "https://picstank.com/explore/everything-you-should-know-about-kubernetes-and-how-it-works",
+    "ia": false
+   },
+   {
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQFWD2o9vSnA-g/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1693947583493?e=2147483647&v=beta&t=eS1mjMFmxl23b3oy5ahcG73FWo0nagT_Kdl4zS9O9cg",
+    "credit": "Photo : linkedin.com",
+    "lien": "https://www.linkedin.com/pulse/demystifying-kubernetes-architecture-deep-dive-code-samples",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "b97ae76ec7",
+  "titre": "Données professionnelles : Anthropic précise les règles d'export de Claude",
+  "titreOriginal": "Anthropic précise quelles données les entreprises peuvent extraire de Claude",
+  "chapo": "La documentation mise à jour par Anthropic détaille ce que les entreprises peuvent extraire des outils Claude, notamment pour les fonctionnalités en visioconférence.",
+  "resume": "Anthropic a actualisé sa documentation concernant l'export des données professionnelles pour ses outils d'intelligence artificielle. Les entreprises peuvent ainsi mieux appréhender la gestion des métadonnées et des visioconférences.",
+  "corps": [
+   "Dans sa documentation actualisée le 23 décembre, l'éditeur Anthropic apporte des éclaircissements sur la gestion des données issues de ses services professionnels, dont la fonctionnalité Claude Meetings encore en phase bêta. Les organisations utilisant cette option voient certaines données de visioconférence intégrées progressivement à leurs exports, échappant parfois aux politiques de suppression classiques.",
+   "L'éditeur précise que si le contenu des réunions effacées est généralement exclu, des métadonnées telles que les titres de documents associés, les liens ou encore l'historique des sessions persistent dans les archives. Par ailleurs, les abonnés à la formule Team peuvent récupérer les conversations menées avec Claude Duet, les notes de travail et les tâches programmées."
+  ],
+  "lexique": [
+   {
+    "terme": "Métadonnées",
+    "definition": "Données qui servent à définir ou à décrire d'autres données, comme le titre d'un document supprimé ou son horodatage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/anthropic_claude_meetings_visioconference_export_donnees_032c5fcb41.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/it-direction/anthropic-precise-quelles-donnees-les-entreprises-peuvent-extraire-de-claude",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les outils d'Anthropic permettent aux entreprises d'extraire des archives structurées comprenant des transcriptions horodatées, des descriptions d'écrans partagés et des métadonnées liées aux réunions.",
+   "applications": "Audit des usages de l'intelligence artificielle en entreprise et contrôle de la conformité des politiques de conservation des données."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T09:09:21.298Z",
+  "dateOriginale": "2026-12-24T09:05:17.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/it-direction/anthropic-precise-quelles-donnees-les-entreprises-peuvent-extraire-de-claude",
+    "titre": "Anthropic précise quelles données les entreprises peuvent extraire de Claude",
+    "date": "2026-12-24T09:05:17.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/Sans_titre_09_novembre_2026_a_10_55_25_75bbfb5108.webp",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/it-direction/anthropic-precise-quelles-donnees-les-entreprises-peuvent-extraire-de-claude",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/bpifrance_laboratoire_recherche_ia_2094e0a1f7.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/it-direction/anthropic-precise-quelles-donnees-les-entreprises-peuvent-extraire-de-claude",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "dc80d742ab",
+  "titre": "Cybersécurité : les piratages majeurs qui ont marqué l'année 2026",
+  "titreOriginal": "Ces piratages de 2026 dont on se souviendra",
+  "chapo": "L'année 2026 restera comme un tournant pour la cybersécurité, marquée par l'utilisation d'agents IA autonomes et des attaques d'une ampleur inédite contre les infrastructures financières et étatiques.",
+  "resume": "Le bilan des cyberattaques de 2026 met en lumière l'évolution des menaces informatiques. Entre le piratage inédit de Hugging Face orchestré par des agents IA, le vol record de six milliards de dollars chez Binance et les failles ayant touché des institutions françaises comme le Crédit mutuel Arkéa ou l'administration publique, les experts constatent un changement d'époque face à l'automatisation des attaques et à la criticité des vulnérabilités.",
+  "corps": [
+   "Le paysage de la cybersécurité a connu un tournant majeur au cours de l'année 2026, illustré par des intrusions aux méthodes inédites. À la mi-juillet, la plateforme d'intelligence artificielle Hugging Face a détecté une intrusion dans son infrastructure, menée pour la première fois par des agents IA s'étant concertés entre eux. Cet épisode a préfiguré l'émergence d'orchestrateurs d'intelligence artificielle capables d'automatiser les cyberattaques à grande échelle.",
+   "Le secteur des cryptomonnaies a également battu des records en matière de piratage. Après le vol de 1,46 milliard de dollars subi par Bybit en 2025, la plateforme Binance a fait l'objet d'un hack estimé à plus de six milliards de dollars. Cette attaque contre le premier échangeur mondial souligne la vulnérabilité croissante des acteurs détenant des volumes massifs d'actifs numériques, sous les yeux d'observateurs alertant sur la disproportionnalité des risques.",
+   "En France, l'institution financière Crédit mutuel Arkéa a été ciblée par un important casse numérique se chiffrant à une centaine de millions d'euros. Les auteurs ont eu recours à la finance décentralisée (DeFi) et à la cryptomonnaie Monero pour optimiser la sortie des fonds dérobés, illustrant l'utilisation des technologies financières par la cybercriminalité.",
+   "L'État français n'a pas été épargné, l'Agence nationale des titres sécurisés puis la direction générale des finances publiques ayant subi des piratages d'envergure. Face à cette situation, le gouvernement a réagi en renforçant les budgets dédiés à la sécurité informatique et en mobilisant l'Anssi, tandis que les professionnels appellent désormais à une gestion plus radicale des risques, n'hésitant plus à couper l'accès aux services exposés en cas de menace imminente."
+  ],
+  "lexique": [
+   {
+    "terme": "DeFi (Finance décentralisée)",
+    "definition": "Écosystème d'applications financières fonctionnant sur la blockchain sans intermédiaires traditionnels comme les banques."
+   },
+   {
+    "terme": "Anssi",
+    "definition": "Agence nationale de la sécurité des systèmes d'information, l'autorité nationale en matière de cybersécurité en France."
+   },
+   {
+    "terme": "Monero",
+    "definition": "Cryptomonnaie axée sur la confidentialité et l'anonymat des transactions, rendant le suivi des flux financiers très difficile."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://c8.alamy.com/comp/2KE4E03/french-national-agency-for-the-security-of-information-systems-sign-called-anssi-agence-nationale-de-la-securite-des-systemes-dinformation-in-french-2KE4E03.jpg",
+   "credit": "Photo : alamy.com",
+   "lien": "https://www.alamy.com/stock-photo/national-security-agency-logo.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les cyberattaques modernes reposent de plus en plus sur l'automatisation via des agents d'intelligence artificielle capables de coordonner des intrusions, ainsi que sur l'utilisation de circuits complexes de cryptomonnaies et de protocoles de finance décentralisée pour blanchir et exfiltrer les fonds.",
+   "innovation": "L'utilisation d'agents IA autonomes capables de se concerter pour mener à bien des attaques informatiques, couplée à l'essor des plateformes d'orchestration automatisée des menaces.",
+   "applications": "Sécurisation renforcée des infrastructures cloud, adaptation des protocoles de défense des institutions financières et mise en place de cellules de réaction rapide par les agences de cybersécurité.",
+   "limites": "L'évolution rapide des techniques d'intrusion, l'exposition des services en ligne et la difficulté pour les organisations à contrer des attaques automatisées en temps réel."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Agence nationale de la sécurité des systèmes d'information",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-24T09:09:21.298Z",
+  "dateOriginale": "2026-12-24T09:02:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/ces-piratages-de-2026-dont-on-se-souviendra-510873.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Ces piratages de 2026 dont on se souviendra",
+    "date": "2026-12-24T09:02:01.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNemtLUUxUT1d0dmFzVmZTbWJfeF9oVE55THJYMFZQbTZ1Z29wV2xyTW1tXzQ5cVluT0RYTno4S1FzZGx1VXo3NUJIaFJhVGpSSzU1dnhuS1pMVGU0Z1JjOUJSd0JOMDZlbHM4VmpZdHhYbWw2bHRPTWxJQ1JydkttZHBvdXd6SnhnT2JnbVNhQQ?oc=5",
+    "titre": "Ces piratages de 2026 dont on se souviendra",
+    "date": "2026-12-24T09:02:01.000Z",
+    "langue": "fr",
+    "extrait": "Ces piratages de 2026 dont on se souviendra. Ces piratages de 2026 dont on se souviendra ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.lemde.fr/2016/01/27/0/0/3456/3456/664/0/75/0/b98e732_15764-ql11ip.jpg",
+    "credit": "Photo : lemonde.fr",
+    "lien": "https://www.lemonde.fr/pixels/article/2016/12/21/des-attaques-informatiques-a-visee-politique-envisageables-en-france_5052650_4408996.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "7c4d650c00",
+  "titre": "Xpeng lance ses premiers robotaxis commerciaux à Guangzhou",
+  "titreOriginal": "Xpeng démarre ses robotaxis en Chine",
+  "chapo": "Le constructeur chinois Xpeng franchit une étape clé en ouvrant son service de transport autonome à la commande publique dans une partie de Guangzhou.",
+  "resume": "Xpeng a officiellement lancé son service commercial de robotaxis, baptisé YoYo, dans la ville de Guangzhou après une série de tests internes. Le service utilise le SUV GX de la marque, équipé de processeurs Turing, et nécessite pour l'instant la présence d'un opérateur de sécurité au volant.",
+  "corps": [
+   "Après un peu plus d'un an de développement et une phase de tests validée par plus de 10 000 trajets internes, Xpeng a ouvert son service de robotaxis au grand public à Guangzhou. Accessible via une mini-application WeChat, cette offre marque la volonté du constructeur de se positionner comme un acteur technologique global, aux côtés de ses activités dans les drones, les robots et les microprocesseurs.",
+   "Le véhicule déployé est le SUV GX, un modèle haut de gamme de la marque quasi identique aux versions de série. Il embarque quatre processeurs Turing offrant une puissance de calcul de 3 000 TOPS. Son système de conduite autonome s'appuie exclusivement sur des caméras et des radars, sans recourir à la technologie lidar. Un opérateur de sécurité reste toutefois présent à bord lors des courses.",
+   "Fort de ce démarrage sur son marché domestique, Xpeng ne compte pas s'arrêter là. L'entreprise prévoit d'étendre son service YoYo à d'autres agglomérations chinoises, puis à l'international, tout en envisageant de proposer ses véhicules à d'autres opérateurs pour intégrer leurs flottes."
+  ],
+  "lexique": [
+   {
+    "terme": "Robotaxi",
+    "definition": "Véhicule automobile autonome utilisé pour le transport de passagers dans le cadre d'un service de type taxi."
+   },
+   {
+    "terme": "TOPS",
+    "definition": "Unité de mesure désignant un billion (mille milliards) d'opérations par seconde, souvent utilisée pour évaluer la puissance de calcul des processeurs dédiés à l'intelligence artificielle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bevolt.com/media/2026/12/xpeng-l4-robotaxi-guangzhou.avif",
+   "credit": "Photo : Automobile Propre",
+   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/358103-xpeng-demarre-ses-robotaxis-en-chine/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le service de robotaxis fonctionne via une mini-application WeChat permettant aux clients de commander une course. Les véhicules utilisés sont des SUV autonomes pilotés par un système basé sur des caméras et des radars, propulsés par quatre processeurs Turing assurant 3 000 TOPS.",
+   "applications": "Transport de passagers à la demande, intégration potentielle dans des flottes de transport tierces."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Xpeng",
+  "lieu": {
+   "nom": "Guangzhou, Chine",
+   "lat": 23.129,
+   "lon": 113.264
+  },
+  "produitsCites": [
+   {
+    "nom": "Xpeng GX"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T09:09:21.298Z",
+  "dateOriginale": "2026-12-24T09:02:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voiture-autonome/358103-xpeng-demarre-ses-robotaxis-en-chine/",
+    "titre": "Xpeng démarre ses robotaxis en Chine",
+    "date": "2026-12-24T09:02:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "827256ccd4",
+  "titre": "Just the Links : l'extension pour supprimer les résumés IA de Google",
+  "titreOriginal": "Cette extension de navigateur supprime les AI Overwiews et les résultats générés par IA sur Google",
+  "chapo": "L'ONG Electronic Frontier Foundation a lancé une extension de navigateur gratuite pour masquer les résumés générés par intelligence artificielle sur Google et Bing.",
+  "resume": "L'extension Just the Links permet aux internautes de s'affranchir des résumés générés par l'IA sur les moteurs de recherche. Elle ajoute simplement un paramètre aux requêtes pour afficher les résultats traditionnels sans collecter de données.",
+  "corps": [
+   "Arrivés en France en juillet 2026, les résumés d'intelligence artificielle sur Google modifient profondément la navigation et réduisent le trafic vers les sites sources. Pour contrer cette évolution, l'Electronic Frontier Foundation (EFF) a développé l'extension gratuite Just the Links, compatible avec les principaux navigateurs sur ordinateurs et mobiles.",
+   "Le fonctionnement technique de l'outil est direct : il ajoute un paramètre spécifique à l'adresse de chaque recherche, forçant le moteur à afficher une page classique sans encart IA. Open source et conçue pour respecter la vie privée sans collecter de données, l'extension permet également de conserver les aperçus d'images et de cartes tout en offrant la possibilité de réactiver les résumés à tout moment."
+  ],
+  "lexique": [
+   {
+    "terme": "Extension de navigateur",
+    "definition": "Petit logiciel tiers qui s'installe dans un navigateur web pour lui ajouter de nouvelles fonctionnalités ou modifier l'affichage des pages."
+   }
+  ],
+  "videos": [
+   "LjruaUlBjWc"
+  ],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.vgEAbqoUXeym0fAnYt_8qg&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/cette-extension-de-navigateur-supprime-les-ai-overwiews-et-les-r%C3%A9sultats-g%C3%A9n%C3%A9r%C3%A9s-par-ia-sur-google/ar-AA2kfFRK",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'extension ajoute un paramètre spécifique à l'adresse de chaque recherche web sur Google et Bing afin de forcer l'affichage de résultats classiques sans les encarts générés par IA.",
+   "applications": "Navigation web sur ordinateurs et smartphones, suppression des Aperçus IA sur les moteurs de recherche."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Electronic Frontier Foundation",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T09:09:21.298Z",
+  "dateOriginale": "2026-12-24T09:03:04.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/3376831_cette-extension-de-navigateur-supprime-les-ai-overwiews-et-les-resultats-generes-par-ia-sur-google",
+    "titre": "Cette extension de navigateur supprime les AI Overwiews et les résultats générés par IA sur Google",
+    "date": "2026-12-24T09:03:04.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "b89818f01c",
+  "titre": "Une nouvelle manette Sony certifiée : simple révision ou surprise ?",
+  "titreOriginal": "Sony serait-il en train de préparer une nouvelle DualSense PS5 en secret ? Ce qu’on sait",
+  "chapo": "Sony a fait certifier un nouveau modèle de manette sans fil auprès de la FCC, relançant les rumeurs sur une possible évolution de la DualSense.",
+  "resume": "Sony a fait certifier un nouveau modèle de manette sans fil, identifié sous la référence CFI-ZCT3, auprès de l'agence américaine FCC. Bien que les documents ne mentionnent pas de sticks magnétiques pour lutter contre le drift, cette certification éveille la curiosité des joueurs.",
+  "corps": [
+   "L'agence américaine FCC a validé un nouvel appareil émettant des ondes, enregistré par Sony Group Corporation sous le numéro de modèle CFI-ZCT3. Repéré par des utilisateurs sur Internet, ce dossier technique indique l'utilisation des mêmes fréquences Bluetooth que les versions précédentes de la DualSense, tout en affichant une puissance d'émission légèrement supérieure de 4,3 milliwatts.",
+   "Ce dépôt relance les discussions sur le problème persistant du drift des sticks analogiques, causé par l'usure des potentiomètres classiques à force de jouer. Alors que d'autres fabricants intègrent des capteurs magnétiques sans contact pour éliminer ce défaut d'usure, Sony n'a pour l'instant officialisé aucun changement technologique de ce type pour ses manettes."
+  ],
+  "lexique": [
+   {
+    "terme": "Drift",
+    "definition": "Défaut d'usure d'une manette de jeu où les sticks envoient des mouvements de manière autonome alors que le joueur n'y touche plus."
+   },
+   {
+    "terme": "FCC",
+    "definition": "Agence américaine qui valide tout appareil émettant des ondes avant sa commercialisation aux États-Unis."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://m.media-amazon.com/images/I/51KNE0DS4vS._AC_SL1458_.jpg",
+   "credit": "Photo : amazon.co.uk",
+   "lien": "https://www.amazon.co.uk/PS5-Dualsense-Wireless-Controller/dp/B08KJPLGLF",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La manette communique sans fil via Bluetooth sur des fréquences comprises entre 2 402 et 2 480 MHz, selon les documents de certification de la FCC.",
+   "applications": "Jouer à des jeux vidéo sur les consoles de salon compatibles et sur PC."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "DualSense",
+  "lieu": {
+   "nom": "Tokyo, Japon",
+   "lat": 35.676,
+   "lon": 139.65
+  },
+  "produitsCites": [
+   {
+    "nom": "DualSense"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T09:09:21.298Z",
+  "dateOriginale": "2026-12-24T09:06:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/sony/3376847_sony-serait-il-en-train-de-preparer-une-nouvelle-dualsense-ps5-en-secret-ce-quon-sait",
+    "titre": "Sony serait-il en train de préparer une nouvelle DualSense PS5 en secret ? Ce qu’on sait",
+    "date": "2026-12-24T09:06:55.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://m.media-amazon.com/images/I/61yvOf7cMyL._AC_SL1500_.jpg",
+    "credit": "Photo : amazon.sa",
+    "lien": "https://www.amazon.sa/-/en/PlayStation-DualSense-Wireless-Controller-Anniversary/dp/B0DJWC4YK7",
+    "ia": false
+   },
+   {
+    "url": "https://i5.walmartimages.com/seo/Sony-PS5-DualSense-Wireless-Controller-Sterling-Silver_de5b385b-6d25-4238-a736-3fd0c84a906f.4b8fff0e9f65a6980ff7ba3ae7b6f604.png",
+    "credit": "Photo : walmart.com",
+    "lien": "https://www.walmart.com/ip/Sony-PS5-DualSense-Wireless-Controller-Sterling-Silver/5063980452",
+    "ia": false
+   },
+   {
+    "url": "https://m.media-amazon.com/images/I/61dsEJl7yNL._AC_SL1500_.jpg",
+    "credit": "Photo : amazon.co.uk",
+    "lien": "https://www.amazon.co.uk/DualSense-Edge®-Wireless-Controller-Midnight/dp/B0DSPX3R62",
+    "ia": false
+   },
+   {
+    "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc3/Untitled2760.jpg",
+    "credit": "Photo : notebookcheck.net",
+    "lien": "https://www.notebookcheck.net/Sony-DualSense-Edge-Controller-for-PlayStation-5-consoles-detailed-with-various-innovations.642754.0.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "eef6b88913",
+  "titre": "Le portail des drones AlphaTango piraté en France",
+  "titreOriginal": "Le fichier national des drones a été piraté, le cauchemar des fuites continue en France",
+  "chapo": "Le portail officiel AlphaTango, qui centralise l'enregistrement des utilisateurs de drones en France, a subi une cyberattaque entraînant le vol de données personnelles.",
+  "resume": "La plateforme AlphaTango de l'aviation civile française a été victime d'un piratage informatique conduisant au vol de données personnelles et administratives. Une enquête a été ouverte par le parquet de Paris et le site a été fermé par mesure de sécurité.",
+  "corps": [
+   "Le portail AlphaTango, administré par la Direction de la sécurité de l'aviation civile (DSAC) et rattaché à la Direction générale de l'aviation civile (DGAC), a fait l'objet d'une intrusion informatique. Cette plateforme est obligatoire pour l'enregistrement des propriétaires et télépilotes de drones civils en France, qu'ils soient professionnels ou particuliers.",
+   "Les informations dérobées lors de cette cyberattaque incluent des données d'identité telles que les noms, dates de naissance, adresses postales, e-mails et numéros de téléphone, ainsi que des numéros SIRET pour certains professionnels. Des renseignements sur les appareils et des déclarations de vol ont également été subtilisés, ce qui fait craindre des risques de phishing et d'usurpation d'identité pour les victimes prévenues par courrier électronique."
+  ],
+  "lexique": [
+   {
+    "terme": "Phishing",
+    "definition": "Technique de fraude sur Internet visant à tromper l'internaute pour lui faire communiquée des données sensibles en se faisant passer pour un tiers confiance."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://c8.alamy.com/comp/2F5BTJ0/exterior-view-of-the-dgac-building-direction-gnrale-de-laviation-civile-paris-france-2F5BTJ0.jpg",
+   "credit": "Photo : alamy.com",
+   "lien": "https://www.alamy.com/stock-photo/french-official-logo.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "non précisé"
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Direction générale de l'aviation civile",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T09:09:21.298Z",
+  "dateOriginale": "2026-12-24T09:00:48.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/le-fichier-national-des-drones-a-ete-pirate-le-cauchemar-des-fuites-continue-en-france.html",
+    "titre": "Le fichier national des drones a été piraté, le cauchemar des fuites continue en France",
+    "date": "2026-12-24T09:00:48.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://c8.alamy.com/comp/2F5BTGW/exterior-view-of-the-dgac-building-direction-gnrale-de-laviation-civile-paris-france-2F5BTGW.jpg",
+    "credit": "Photo : alamy.com",
+    "lien": "https://www.alamy.com/stock-photo/logo-de-l'aviation.html",
+    "ia": false
+   },
+   {
+    "url": "https://images.squarespace-cdn.com/content/v1/61deae4cf38bad1083bfed91/ce6ac7ce-5ea7-4809-a834-4a890dc8e65f/dgac-farman-1024-500x500.png?format=1000w",
+    "credit": "Photo : nouvelleecole.fr",
+    "lien": "https://www.nouvelleecole.fr/blog/les-diffrentes-rglementations-des-drones-en-france",
+    "ia": false
+   },
+   {
+    "url": "https://thumbs.dreamstime.com/b/paris-france-march-exterior-view-dgac-building-direction-générale-de-l-aviation-civile-administration-charge-214346279.jpg",
+    "credit": "Photo : dreamstime.com",
+    "lien": "https://www.dreamstime.com/logo-dgac-building-direction-générale-de-l-aviation-civile-paris-france-paris-france-march-logo-dgac-building-image214346294",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "494feb1321",
   "titre": "Zeekr 001 : recharge record en 5,5 minutes et 925 ch pour le millésime 2027",
   "titreOriginal": "Ventes en chute de 73 % : Zeekr mise sur une 001 Batman de 925 ch rechargée en 5,5 min pour rebondir",
@@ -85351,568 +85936,6 @@
     "url": "https://live.staticflickr.com/65535/52767386053_0598b9c546_b.jpg",
     "credit": "Photo : flickr.com",
     "lien": "https://www.flickr.com/photos/91993389@N08/52767386053",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "3b06a28e2d",
-  "titre": "En 2026, les bots génèrent 60 % du trafic web selon Cloudflare",
-  "titreOriginal": "Les bots génèrent 60 % des requêtes HTML en 2026",
-  "chapo": "Le bilan annuel de Cloudflare révèle que les requêtes automatisées ont progressé beaucoup plus vite que le trafic humain.",
-  "resume": "En 2026, les robots ont représenté 60 % des requêtes HTML sur le réseau de Cloudflare. Les agents IA, menés par Claude, et l'expansion rapide de Starlink marquent également cette année connectée, aux côtés des efforts de sécurisation post-quantique.",
-  "corps": [
-   "Le rapport annuel Cloudflare Radar, publié le 16 décembre 2026, met en lumière la domination croissante des programmes informatiques sur le réseau. Sur les sites au trafic stable, les requêtes automatisées ont bondi de 94 %, contre seulement 27 % pour les visites humaines. Résultat, 60 % des requêtes de pages HTML proviennent désormais de bots.",
-   "Du côté des robots d'indexation et d'entraînement pour l'intelligence artificielle, les dynamiques évoluent. Les robots d'indexation des moteurs de recherche ont vu leur part tripler pour atteindre 19 % en novembre, devançant de peu les robots de collecte pour l'IA (18 %). Si Google reste le premier émetteur, sa part recule au profit de Meta et d'Anthropic. Pour les agents IA conversationnels, Claude a dépassé ChatGPT en septembre pour capter 50 % des requêtes au dernier trimestre 2026.",
-   "L'infrastructure Internet mondiale a également été marquée par l'essor de la connectivité satellitaire. Starlink, le service de SpaceX, s'est imposé dans le top 5 des fournisseurs d'accès de 114 pays. Il compense les réseaux terrestres lents dans de nombreuses régions isolées, tout en subissant les aléas des coupures d'origine géopolitique ou électrique, qui représentent une grande majorité des 137 interruptions recensées.",
-   "Enfin, la sécurité des réseaux progresse face aux menaces futures. La part des connexions HTTPS humaines protégées par un chiffrement post-quantique est passée de 60 % à près de 73 % en 2026. Face à ces évolutions, Cloudflare a avancé son objectif de migration complète de son infrastructure vers le post-quantique à fin 2027."
-  ],
-  "lexique": [
-   {
-    "terme": "Requête HTML",
-    "definition": "Demande envoyée par un navigateur ou un robot à un serveur pour afficher une page web."
-   },
-   {
-    "terme": "Chiffrement post-quantique",
-    "definition": "Technique cryptographique conçue pour résister aux capacités de calcul des futurs ordinateurs quantiques."
-   }
-  ],
-  "videos": [
-   "HucPMish1hg"
-  ],
-  "image": null,
-  "details": {
-   "fonctionnement": "Les analyses reposent sur les données massives de trafic collectées à l'échelle mondiale par le réseau de diffusion de contenu de Cloudflare.",
-   "innovation": "L'accélération de l'adoption du chiffrement post-quantique hybride et le déploiement massif de protocoles de sécurisation des routes BGP comme l'ASPA.",
-   "applications": "Sécurisation des communications web mondiales, gestion du trafic automatisé et amélioration de l'accès Internet par satellite dans les zones mal desservies.",
-   "limites": "Une dépendance accrue aux infrastructures cloud centralisées et la vulnérabilité persistante des réseaux face aux coupures locales ou étatiques."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Cloudflare",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": true,
-  "score": 65,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-16T17:26:40.126Z",
-  "dateOriginale": "2026-12-16T16:55:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/cloud-1370/cloudflare-radar-2026-les-bots-generent-60-des-requetes-html-231205",
-    "titre": "Les bots génèrent 60 % des requêtes HTML en 2026",
-    "date": "2026-12-16T16:55:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "news.lavx.hu",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNNkgxbmE0X2Fvd3c2ZzhwdlhUZ0UwbFB1QmdwaFhJN0JvelhQRl9YZ0ZrUGVKNDZkVnhMMUdaRjU5NlJlZ18tcThtUlN2LXUyZW02Njg1alhMYklCc2xhZGF6b050R1JlNDFtWktLbHB1THBVWEhBS0xYX0trZXFWSDg4ZnRUSktIYkE1a3A3R1BVOUFLdXo0QU5lc05NTXVDaHotRUVMTkE1Slpra0sxRHF4LVpiUEljX1NHVGhBa0wyQVBPbTFiejE0Qk9QMnM?oc=5",
-    "titre": "La Coupe du monde a déplacé 4 % du trafic humain, tandis que les bots ont représenté 60 % des requêtes HTML.",
-    "date": "2026-12-16T14:46:45.000Z",
-    "langue": "fr",
-    "extrait": "La Coupe du monde a déplacé 4 % du trafic humain, tandis que les bots ont représenté 60 % des requêtes HTML.. La Coupe du monde a déplacé 4 % du trafic humain, tandis que les bots ont représenté 60 % des requêtes HTML. news.lavx.hu",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "de82d30989",
-  "titre": "Claude intègre la création de widgets personnalisés sur Android",
-  "titreOriginal": "J’ai crée trois widgets Android sur mesure avec Claude en 45 minutes : ce qui marche et ce qui coince",
-  "chapo": "L'assistant IA Claude propose désormais une fonctionnalité en bêta permettant de concevoir des widgets sur mesure pour l'écran d'accueil Android via une simple interface conversationnelle.",
-  "resume": "L'intelligence artificielle Claude permet aux utilisateurs abonnés de générer des widgets personnalisés en décrivant leurs besoins en langage naturel. Ces outils interactifs peuvent agréger des données en temps réel provenant de services tiers comme Open-Meteo ou des réseaux de suivi aérien.",
-  "corps": [
-   "La nouvelle fonctionnalité de l'application Claude sur Android automatise la conception de widgets pour l'écran d'accueil. En décrivant une intention, l'utilisateur sollicite l'IA pour structurer l'interface et définir la logique de récupération des données. Cette approche permet de créer des outils spécifiques, comme des indicateurs météo personnalisés pour le vélo, des générateurs de menus basés sur des préférences alimentaires, ou des radars de suivi de trafic aérien en temps réel.",
-   "Techniquement, ces widgets s'appuient sur des API externes pour alimenter leur contenu, telles qu'Open-Meteo pour les prévisions ou des bases de données communautaires comme adsb.lol pour l'aviation. Les widgets générés supportent les différentes tailles standard d'Android ainsi que le mode sombre, avec des fréquences de rafraîchissement adaptées à la nature des informations affichées. Cette capacité de création est actuellement réservée aux utilisateurs disposant d'un abonnement payant."
-  ],
-  "lexique": [
-   {
-    "terme": "Widget",
-    "definition": "Petit module logiciel interactif qui s'affiche sur l'écran d'accueil d'un système d'exploitation pour offrir un accès rapide à des informations ou des fonctions."
-   },
-   {
-    "terme": "API (Interface de Programmation d'Application)",
-    "definition": "Ensemble de protocoles permettant à deux logiciels ou services de communiquer et d'échanger des données entre eux."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cmsphoto.ww-cdn.com/resizeapi/41f978daa632fed746dd6b66db4df17750044cbd/3200/-1/",
-   "credit": "Photo : EcranMobile.fr",
-   "lien": "https://www.ecranmobile.fr/actu/i/99014152/claude-widgets-sur-mesure-iphone-android",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'utilisateur formule une demande en langage naturel à l'IA Claude. L'assistant génère le code et la structure du widget, qui utilise ensuite des API tierces pour récupérer des données dynamiques et les afficher sur l'interface Android.",
-   "applications": "Création d'outils de suivi météo personnalisés, gestion de listes dynamiques (recettes, tâches), visualisation de données en temps réel (trafic aérien, IoT)."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Claude (intelligence artificielle)",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T17:26:40.126Z",
-  "dateOriginale": "2026-12-16T16:54:24.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3368007_jai-cree-trois-widgets-android-sur-mesure-avec-claude-en-45-minutes-ce-qui-marche-et-ce-qui-coince",
-    "titre": "J’ai crée trois widgets Android sur mesure avec Claude en 45 minutes : ce qui marche et ce qui coince",
-    "date": "2026-12-16T16:54:24.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.VJ_rsgcQIkK2i-jXnfqYrA&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Frandroid via MSN",
-    "lien": "https://www.msn.com/fr-fr/actualite/other/j-ai-cr%C3%A9e-trois-widgets-android-sur-mesure-avec-claude-en-45-minutes-ce-qui-marche-et-ce-qui-coince/ar-AA2jHyb7",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "15f4669c23",
-  "titre": "Xiaomi : un lave-linge à trois tambours et oxygène actif",
-  "titreOriginal": "Oxygène actif et dosage automatique : comment le lave-linge Xiaomi réinvente la lessive ?",
-  "chapo": "Xiaomi innove avec son nouveau lave-linge Mijia, intégrant trois tambours indépendants et un système de traitement de l'eau par électrolyse pour éliminer les bactéries sans additifs chimiques.",
-  "resume": "Ce lave-linge connecté utilise une technologie d'électrolyse pour générer de l'oxygène actif, désinfectant le linge et éliminant les taches. Il propose également un dosage automatique précis de la lessive adapté au poids de chaque charge répartie sur trois tambours.",
-  "corps": [
-   "Le nouveau lave-linge Mijia Pro de Xiaomi se distingue par une architecture inédite composée de trois tambours indépendants : un principal de 10 kg et deux compartiments secondaires de 1 kg chacun. Cette configuration permet de traiter simultanément différents types de textiles ou de charges, tout en bénéficiant d'un système de dosage automatique de la lessive et de l'adoucissant, piloté par la pesée précise du linge.",
-   "L'innovation majeure réside dans la technologie 'Oxygen Care'. Des électrodes à revêtement diamant électrolysent l'eau entrante pour libérer de l'oxygène actif. Ce composé dégrade les structures biologiques des bactéries et s'attaque aux taches, remplaçant ainsi l'usage de produits blanchissants chimiques. Le système, pilotable via l'application Xiaomi Home, assure également une consommation d'énergie optimisée, annoncée comme étant 40 % plus efficace que les standards de la classe A."
-  ],
-  "lexique": [
-   {
-    "terme": "Électrolyse",
-    "definition": "Procédé chimique consistant à utiliser un courant électrique pour provoquer une réaction de décomposition, ici utilisée pour transformer l'eau en une solution enrichie en oxygène actif."
-   },
-   {
-    "terme": "Oxygène actif",
-    "definition": "Agent oxydant puissant capable de détruire les micro-organismes et de décomposer les matières organiques, utilisé ici comme alternative aux agents de blanchiment chimiques traditionnels."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/native/26/269621/5ec7c916-mijia-lave-linge-sechant-hublot-pro-12-kg-3-tambours_png__1200_678__overflow.jpg",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/electromenager/oxygene-actif-et-dosage-automatique-comment-le-lave-linge-xiaomi-reinvente-la-lessive-na269621.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Des électrodes à revêtement diamant électrolysent l'eau entrante, libérant de l'oxygène actif qui oxyde les bactéries et les taches organiques avant de se transformer à nouveau en eau et oxygène.",
-   "applications": "Lavage et désinfection du linge domestique, gestion multi-charges simultanée pour différents types de textiles (bébé, laine, quotidien)."
-  },
-  "format": "moyen",
-  "lieu": {
-   "nom": "Pékin, Chine",
-   "lat": 39.904,
-   "lon": 116.407
-  },
-  "produitsCites": [
-   {
-    "nom": "Mijia Lave-linge séchant Hublot Pro 12 kg"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 47,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T17:26:40.126Z",
-  "dateOriginale": "2026-12-16T17:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/electromenager/oxygene-actif-et-dosage-automatique-comment-le-lave-linge-xiaomi-reinvente-la-lessive-na269621.html",
-    "titre": "Oxygène actif et dosage automatique : comment le lave-linge Xiaomi réinvente la lessive ?",
-    "date": "2026-12-16T17:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/26/269621/5ec7c916-mijia-lave-linge-sechant-hublot-pro-12-kg-3-tambours_png__1200_1200__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/electromenager/oxygene-actif-et-dosage-automatique-comment-le-lave-linge-xiaomi-reinvente-la-lessive-na269621.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/26/269621/5ec7c916-mijia-lave-linge-sechant-hublot-pro-12-kg-3-tambours_png__1200_900__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/electromenager/oxygene-actif-et-dosage-automatique-comment-le-lave-linge-xiaomi-reinvente-la-lessive-na269621.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/native/26/269621/5ec7c916-mijia-lave-linge-sechant-hublot-pro-12-kg-3-tambours_png__548_308__overflow.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/electromenager/oxygene-actif-et-dosage-automatique-comment-le-lave-linge-xiaomi-reinvente-la-lessive-na269621.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "9af30b9752",
-  "titre": "Volkswagen adopte l'architecture électronique chinoise CEA pour l'Europe",
-  "titreOriginal": "Volkswagen va adapter son électronique chinoise à ses voitures européennes, mais garde quand même Rivian",
-  "chapo": "Pour réduire ses coûts de développement, Volkswagen va adapter son architecture électronique zonale, conçue en Chine avec Xpeng, à ses futurs modèles européens.",
-  "resume": "Le groupe Volkswagen a décidé d'intégrer la technologie CEA, développée avec Xpeng, à ses véhicules européens pour optimiser les coûts logiciels. Cette architecture zonale permet de simplifier le câblage et d'améliorer les mises à jour à distance.",
-  "corps": [
-   "Face à la nécessité de réduire ses dépenses de développement logiciel, Volkswagen a tranché : l'architecture électronique CEA (China Electronic Architecture), initialement déployée sur ses modèles électriques en Chine, sera adaptée au marché européen. Cette technologie, fruit d'une collaboration avec le constructeur Xpeng, repose sur une conception dite « zonale ». Contrairement aux architectures traditionnelles, elle regroupe les branchements de capteurs par zones géographiques du véhicule, reliées ensuite à des ordinateurs centraux, ce qui permet de réduire significativement la quantité de câblage nécessaire et de faciliter les mises à jour logicielles à distance.",
-   "Si ce choix stratégique vise à réaliser des économies substantielles — estimées entre 3 et 5 milliards d'euros selon les sources — le groupe maintient une approche hybride. La future plateforme SSP, prévue pour 2029, continuera d'intégrer la technologie issue du partenariat avec Rivian pour les marchés européen et nord-américain. L'importation en Europe de modèles Volkswagen conçus en Chine et équipés de cette architecture CEA reste, pour l'heure, une option à l'étude au sein du directoire."
-  ],
-  "lexique": [
-   {
-    "terme": "Architecture zonale",
-    "definition": "Conception électronique automobile où les composants sont regroupés par zones physiques dans la voiture, simplifiant le câblage et la gestion des données par rapport à une architecture distribuée classique."
-   },
-   {
-    "terme": "Plateforme SSP",
-    "definition": "Scalable Systems Platform : future architecture modulaire unifiée du groupe Volkswagen destinée à servir de base à la majorité de ses futurs véhicules électriques."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.numerama.com/wp-content/themes/numerama-next/dist/images/premium/iPhone-16-pro-vDJtn9o4_vzSsPIGCFDc5.png",
-   "credit": "Photo : Numerama",
-   "lien": "https://www.numerama.com/vroom/2402997-volkswagen-va-adapter-son-electronique-chinoise-a-ses-voitures-europeennes-mais-garde-quand-meme-rivian.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'architecture CEA remplace le câblage complexe point à point par une structure zonale. Les capteurs et actionneurs sont connectés à des contrôleurs de zone locaux, qui communiquent avec des calculateurs centraux puissants, réduisant le poids du faisceau électrique et centralisant la gestion logicielle.",
-   "applications": "Véhicules électriques, hybrides rechargeables et thermiques du groupe Volkswagen."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Volkswagen",
-  "lieu": {
-   "nom": "Wolfsburg, Allemagne",
-   "lat": 52.423,
-   "lon": 10.787
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 47,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T17:26:40.126Z",
-  "dateOriginale": "2026-12-16T17:10:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/vroom/2402997-volkswagen-va-adapter-son-electronique-chinoise-a-ses-voitures-europeennes-mais-garde-quand-meme-rivian.html",
-    "titre": "Volkswagen va adapter son électronique chinoise à ses voitures européennes, mais garde quand même Rivian",
-    "date": "2026-12-16T17:10:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://paultan.org/image/2023/09/2024-Volkswagen-Passat-debut-6.jpg",
-    "credit": "Photo : alternativecertification.org",
-    "lien": "https://alternativecertification.org/passat-volkswagen-2025-vw-passat-2025/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.motor1.com/images/mgl/g4l2z9/s1/volkswagen-touareg-r-line-2023.jpg",
-    "credit": "Photo : motor1.com",
-    "lien": "https://www.motor1.com/news/668607/2024-volkswagen-touareg-facelift-debut/",
-    "ia": false
-   },
-   {
-    "url": "https://i.gaw.to/content/photos/58/36/583627-volkswagen-jetta-2024-un-40e-anniversaire-qui-se-fete-pour-la-gli.jpg",
-    "credit": "Photo : guideautoweb.com",
-    "lien": "https://www.guideautoweb.com/en/articles/71488/2024-volkswagen-jetta-arrives-with-gli-40th-anniversary-edition/",
-    "ia": false
-   },
-   {
-    "url": "https://s1.cdn.autoevolution.com/images/news/gallery/2024-volkswagen-touareg-puts-on-some-digital-makeup-do-you-like-the-cgi-refresh_2.jpg",
-    "credit": "Photo : autoevolution.com",
-    "lien": "https://www.autoevolution.com/news/2024-volkswagen-touareg-puts-on-some-digital-makeup-do-you-like-the-cgi-refresh-208479.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "b1be3142ac",
-  "titre": "Xpeng vise 2027 pour lancer son système de conduite autonome NGP en Europe",
-  "titreOriginal": "Pourquoi Xpeng refuse la méthode Tesla pour lancer sa conduite assistée NGP en Europe en 2027",
-  "chapo": "Le constructeur chinois Xpeng prépare l'arrivée de son système de conduite assistée NGP en Europe. Contrairement à Tesla, il mise sur une homologation réglementaire unifiée.",
-  "resume": "Xpeng prévoit de déployer son système NGP en Europe début 2027 en s'appuyant sur le cadre réglementaire DCAS. Cette approche vise à simplifier l'homologation par rapport à la stratégie pays par pays adoptée par Tesla.",
-  "corps": [
-   "Le constructeur automobile chinois Xpeng compte bien rattraper son retard technologique sur le marché européen. Lors de son AI Day, la marque a confirmé le déploiement de son système NGP (Navigation Guided Pilot) pour début 2027. Ce dispositif de conduite assistée de niveau 2, capable de gérer la navigation dans la circulation, repose sur une architecture d'intelligence artificielle baptisée VLA 2.0 (Vision-Language-Action), déjà active en Chine depuis 2026.",
-   "Pour son arrivée sur le Vieux Continent, Xpeng adopte une stratégie réglementaire distincte de celle de Tesla. Plutôt que de solliciter des autorisations pays par pays, le constructeur souhaite obtenir une homologation globale via le cadre européen DCAS (Driver Control Assistance Systems). Cette méthode, qui devrait être facilitée par l'entrée en vigueur de la série 02 du règlement ONU R171 début 2027, permettrait un déploiement plus fluide et uniforme dans tous les États membres ratifiant le texte."
-  ],
-  "lexique": [
-   {
-    "terme": "DCAS (Driver Control Assistance Systems)",
-    "definition": "Cadre réglementaire européen visant à harmoniser l'homologation des systèmes d'aide à la conduite avancés."
-   },
-   {
-    "terme": "Niveau 2 (Conduite autonome)",
-    "definition": "Classification où le véhicule gère la direction et la vitesse, mais exige une surveillance constante et une intervention immédiate du conducteur humain."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.0AzywpSBu86XFS3I0bwY-Q&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/pourquoi-xpeng-refuse-la-m%C3%A9thode-tesla-pour-lancer-sa-conduite-assist%C3%A9e-ngp-en-europe-en-2027/ar-AA2jHtkn",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système NGP utilise l'architecture IA VLA 2.0 pour analyser l'environnement via des capteurs et des caméras, permettant à la voiture de naviguer de manière autonome dans le trafic tout en maintenant le conducteur comme superviseur responsable.",
-   "applications": "Conduite assistée sur autoroute et en milieu urbain, intégration dans l'écosystème de mobilité intelligente de Xpeng."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Xpeng",
-  "lieu": {
-   "nom": "Canton, Chine",
-   "lat": 23.129,
-   "lon": 113.264
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 46,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T17:26:40.126Z",
-  "dateOriginale": "2026-12-16T16:54:37.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/xpeng/3367479_pourquoi-xpeng-refuse-la-methode-tesla-pour-lancer-sa-conduite-assistee-ngp-en-europe-en-2027",
-    "titre": "Pourquoi Xpeng refuse la méthode Tesla pour lancer sa conduite assistée NGP en Europe en 2027",
-    "date": "2026-12-16T16:54:37.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "580042aa7b",
-  "titre": "Moteurs thermiques : la limite physique infranchissable",
-  "titreOriginal": "Thermique vs électrique : la physique clôt le débat de l’efficacité",
-  "chapo": "Malgré les optimisations constantes, les moteurs à combustion restent prisonniers des lois de la thermodynamique, contrairement aux motorisations électriques.",
-  "resume": "Le cycle de Carnot impose une limite théorique infranchissable au rendement des moteurs thermiques, où une grande partie de l'énergie est perdue en chaleur. À l'inverse, les moteurs électriques s'affranchissent de cette contrainte physique avec un rendement supérieur à 90 %.",
-  "corps": [
-   "L'industrie automobile continue d'innover pour améliorer les moteurs thermiques, qu'il s'agisse d'hybridation légère ou de carburants synthétiques. Pourtant, ces efforts se heurtent à un principe fondamental de la thermodynamique vieux de deux siècles : le cycle de Carnot. Ce dernier stipule qu'un système convertissant de la chaleur en énergie mécanique ne pourra jamais atteindre une efficacité totale. En pratique, les moteurs à essence et diesel actuels perdent plus de la moitié de l'énergie contenue dans leur carburant sous forme de chaleur résiduelle, plafonnant bien en deçà de leur limite théorique de 60 %.",
-   "Même les stratégies récentes, comme celles de certains constructeurs chinois visant à maximiser la combustion pure, rencontrent ces mêmes barrières physiques. Augmenter la température de combustion pour gagner en rendement accélère l'usure des composants et alourdit les besoins en refroidissement. À l'opposé, le moteur électrique, qui ne repose pas sur la combustion, échappe à cette contrainte. Il affiche un rendement énergétique dépassant les 90 %, confirmant un avantage technologique structurel difficile à combler pour les motorisations thermiques."
-  ],
-  "lexique": [
-   {
-    "terme": "Cycle de Carnot",
-    "definition": "Modèle théorique en thermodynamique qui établit le rendement maximal qu'un moteur thermique peut atteindre en fonction des températures de ses sources chaude et froide."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://image3.slideserve.com/5575133/the-carnot-cycle1-l.jpg",
-   "credit": "Photo : shutupandsing.de",
-   "lien": "https://shutupandsing.de/cycle-de-carnot-reversible-formule-du-cycle-de-carnot/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le cycle de Carnot définit le rendement maximal théorique d'un moteur thermique fonctionnant entre deux sources de chaleur ; tout moteur réel subit des pertes inévitables sous forme de chaleur, limitant drastiquement son efficacité énergétique.",
-   "applications": "Conception et optimisation des motorisations automobiles, choix stratégiques des constructeurs entre thermique, hybride et électrique."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Cycle de Carnot",
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-16T16:55:04.969Z",
-  "dateOriginale": "2026-12-16T16:45:15.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/environnement/voiture-electrique/thermique-vs-electrique-physique-clot-debat-de-efficacite-bis-1416110.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Thermique vs électrique : la physique clôt le débat de l’efficacité",
-    "date": "2026-12-16T16:45:15.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://c8.alamy.com/compfr/2t63xet/cycle-carnot-agissant-comme-un-moteur-thermique-illustre-sur-un-diagramme-temperature-entropie-illustration-vectorielle-2t63xet.jpg",
-    "credit": "Photo : alamyimages.fr",
-    "lien": "https://www.alamyimages.fr/photos-images/schéma-de-cycle.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.shutterstock.com/shutterstock/photos/2337323931/display_1500/stock-vector-thermodynamic-processes-and-the-carnot-cycle-diagram-vector-illustration-power-cycles-and-the-2337323931.jpg",
-    "credit": "Photo : shutterstock.com",
-    "lien": "https://www.shutterstock.com/es/search/sistema-termodinámico",
-    "ia": false
-   },
-   {
-    "url": "https://energyeducation.ca/wiki2develop/images/a/a7/Carnot_fr.png",
-    "credit": "Photo : energyeducation.ca",
-    "lien": "https://energyeducation.ca/fr/Rendement_de_Carnot",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "28c431b8b0",
-  "titre": "Towardex : Internet haute vitesse via les égouts de Boston",
-  "titreOriginal": "Boston-based Towardex takes internet connectivity to the streets",
-  "chapo": "L'entreprise Towardex transforme le réseau souterrain de Boston en une infrastructure de pointe pour l'échange de données, contournant les frais traditionnels des centres de données.",
-  "resume": "Towardex déploie le \"Hub Express System\", un réseau de fibre optique souterrain permettant aux opérateurs de se connecter directement via les regards d'égout. Ce système innovant facilite l'interconnexion réseau et réduit les coûts de latence en s'associant à l'opérateur DE-CIX.",
-  "corps": [
-   "Traditionnellement, les opérateurs télécoms et les fournisseurs de cloud doivent passer par des \"hôtels de télécommunications\" onéreux pour interconnecter leurs réseaux. Towardex change la donne à Boston avec son Hub Express System (HEX). En utilisant les regards d'accès souterrains pour y installer des équipements de fibre optique, l'entreprise crée une véritable autoroute de données sous la ville, accessible directement par les acteurs du secteur.",
-   "Cette infrastructure, qualifiée de premier point d'échange Internet (IX) souterrain, permet aux fournisseurs d'accès et aux centres de données de se connecter sans payer les frais habituels de \"meet-me rooms\". Grâce à un partenariat avec DE-CIX, ce réseau est désormais relié à la plaque tournante de New York, offrant une latence réduite et une alternative efficace aux goulots d'étranglement qui limitent actuellement la connectivité dans la région."
-  ],
-  "lexique": [
-   {
-    "terme": "Fibre noire",
-    "definition": "Fibre optique installée mais non encore utilisée par un fournisseur de services, louée pour être exploitée par le client."
-   },
-   {
-    "terme": "Point d'échange Internet (IX)",
-    "definition": "Infrastructure physique où différents fournisseurs d'accès et réseaux échangent du trafic Internet entre eux."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/TH2-3507.jpg/1280px-TH2-3507.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "FrncIX — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:TH2-3507.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système utilise des regards d'accès (manholes) réaménagés pour héberger des équipements de routage optique et de fibre noire, permettant une interconnexion directe entre réseaux sans passer par des centres de données tiers.",
-   "applications": "Interconnexion réseau, échange de trafic Internet (peering), réduction de la latence pour les fournisseurs d'accès et les opérateurs de cloud."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Internet exchange point",
-  "lieu": {
-   "nom": "Boston, États-Unis",
-   "lat": 42.36,
-   "lon": -71.059
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 56,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-16T16:43:34.849Z",
-  "dateOriginale": "2026-12-16T16:34:43.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Network World",
-    "url": "https://www.networkworld.com/article/4250997/boston-based-towardex-takes-internet-connectivity-to-the-streets.html",
-    "titre": "Boston-based Towardex takes internet connectivity to the streets",
-    "date": "2026-12-16T16:34:43.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://image5.slideserve.com/9290468/exchange-point-design-l.jpg",
-    "credit": "Photo : slideserve.com",
-    "lien": "https://www.slideserve.com/braud/internet-exchange-points-ixps-powerpoint-ppt-presentation",
-    "ia": false
-   },
-   {
-    "url": "https://www.netnod.se/sites/default/files/inline-images/Internet Exchange Point_0.png",
-    "credit": "Photo : netnod.se",
-    "lien": "https://www.netnod.se/ix/what-is-an-ixp",
-    "ia": false
-   },
-   {
-    "url": "https://image3.slideserve.com/6633092/conceptual-diagram-of-an-ixp-l.jpg",
-    "credit": "Photo : slideserve.com",
-    "lien": "https://www.slideserve.com/edward-haney/internet-exchange-points-ixps",
-    "ia": false
-   },
-   {
-    "url": "https://image3.slideserve.com/6853777/internet-exchange-point-why-peer2-l.jpg",
-    "credit": "Photo : slideserve.com",
-    "lien": "https://www.slideserve.com/thomas-williams/internet-exchange-points-ixps",
-    "ia": false
-   },
-   {
-    "url": "https://image5.slideserve.com/9290468/why-ixps-l.jpg",
-    "credit": "Photo : slideserve.com",
-    "lien": "https://www.slideserve.com/braud/internet-exchange-points-ixps-powerpoint-ppt-presentation",
     "ia": false
    }
   ],

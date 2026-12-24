@@ -9555,5 +9555,71 @@
    "Doute signalé par l'IA : L'information provient d'une fuite de fiche produit chez un revendeur et n'est pas encore confirmée officiellement par Samsung. La date de sortie est également spéculative."
   ],
   "recuLe": "2026-12-24T08:13:10.072Z"
+ },
+ {
+  "id": "e5ae781d73",
+  "titre": "Créer son assistant email local avec IA : le guide pour la vie privée",
+  "titreOriginal": "Make your own email assistant with local AI and code",
+  "chapo": "Une méthode détaillée pour utiliser des modèles d'IA locaux et du code classique pour automatiser la gestion de sa boîte mail sans envoyer de données dans le cloud.",
+  "resume": "Face aux préoccupations sur la confidentialité des agents IA cloud, un développeur propose une solution hybride. Elle combine des scripts R pour le traitement de base et des LLM locaux (Gemma 4) pour la synthèse et l'analyse des emails, garantissant que les messages ne quittent jamais l'ordinateur.",
+  "corps": [
+   "Les assistants IA personnels comme OpenClaw ou les agents d'OpenAI sont populaires, mais ils soulèvent des inquiétudes légitimes concernant la confidentialité. Laisser une IA hébergée dans le cloud lire des emails peut exposer des informations sensibles. La solution proposée repose sur l'utilisation de modèles de langage locaux (LLM) capables de tourner sur des ordinateurs grand public, évitant ainsi tout transfert de données vers des serveurs distants.",
+   "L'architecture du système est hybride. Des scripts écrits en langage R s'occupent des tâches mécaniques et répétitives : téléchargement des messages via des packages comme gmailr ou mRpostman, nettoyage des données et catégorisation des emails évidents. Cette approche par code classique rend le pipeline plus fiable et reproductible que de tout confier à l'IA.",
+   "Pour les tâches nécessitant du jugement, deux modèles locaux sont utilisés. Un modèle plus petit, le Gemma 4 12B, résume chaque message et catégorise ceux que les scripts n'ont pas pu identifier. Un modèle plus puissant, le Gemma 4 26B, analyse ensuite ces résumés pour déterminer quels emails nécessitent une action immédiate de la part de l'utilisateur.",
+   "Le processus de conception a été assisté par des IA cloud (Claude et Codex) pour rédiger les instructions et le code, mais l'exécution finale reste locale. L'auteur souligne que si les modèles locaux sont moins performants que les modèles de pointe du cloud, ils sont suffisamment capables pour ce type de tâche, surtout lorsqu'ils sont exécutés en arrière-plan comme des tâches planifiées plutôt qu'en temps réel.",
+   "Le résultat est un digest HTML local qui présente les recommandations d'action en tête, suivi de sections pour les messages personnels, importants, les actualités et les fournisseurs. Chaque résumé est lié à une copie lisible de l'email stockée sur le disque local. Cette méthode permet de garder le contrôle total sur ses données tout en bénéficiant de l'aide de l'IA pour trier une boîte de réception encombrée.",
+   "Pour reproduire ce système, il faut un ordinateur avec une carte graphique suffisamment puissante (l'auteur utilise 12 Go de VRAM) et des comptes email accessibles via API. Une précaution importante est de ne pas laisser les assistants IA cloud accéder aux dossiers contenant les emails téléchargés, afin de préserver la confidentialité du processus."
+  ],
+  "lexique": [
+   {
+    "terme": "LLM local",
+    "definition": "Un grand modèle de langage qui s'exécute directement sur le matériel de l'utilisateur (CPU/GPU) plutôt que sur des serveurs distants, garantissant la confidentialité des données."
+   },
+   {
+    "terme": "VRAM",
+    "definition": "La mémoire vidéo dédiée de la carte graphique, essentielle pour exécuter efficacement les modèles d'IA de grande taille en local."
+   },
+   {
+    "terme": "Pipeline",
+    "definition": "Une série d'étapes de traitement automatisées où les données (ici les emails) passent d'un script à l'autre pour être transformées en un résultat final (le digest)."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système fonctionne en deux étapes principales. D'abord, des scripts R téléchargent et pré-traitent les emails. Ensuite, un petit LLM local (Gemma 4 12B) génère des résumés, et un plus grand LLM local (Gemma 4 26B) filtre ces résumés pour identifier les actions requises. Le tout est compilé dans un rapport HTML local.",
+   "innovation": "L'innovation réside dans l'hybridation précise entre code déterministe (R) et IA générative locale pour optimiser la confidentialité et la fiabilité, sans dépendre d'API cloud pour le traitement des données sensibles.",
+   "applications": "Cette méthode s'applique à la gestion personnelle de la messagerie professionnelle ou privée, permettant de créer des digests personnalisés et sécurisés pour tout utilisateur disposant d'un matériel informatique récent.",
+   "limites": "Les modèles locaux sont moins performants que les modèles cloud de pointe et peuvent être lents sur des machines modestes. De plus, la configuration initiale nécessite des compétences en programmation (R, Python) et une certaine familiarité avec les LLM locaux."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Gemma (modèle de langage)",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-24T09:09:21.298Z",
+  "dateOriginale": "2026-12-24T09:01:49.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4263328/make-your-own-email-assistant-with-local-ai-and-code.html",
+    "titre": "Make your own email assistant with local AI and code",
+    "date": "2026-12-24T09:01:49.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-24T09:09:21.298Z"
  }
 ]
