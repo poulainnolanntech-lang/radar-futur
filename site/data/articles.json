@@ -2740,22 +2740,18 @@
  },
  {
   "id": "fd164723af",
-  "titre": "WhatsApp renforce la sécurité de ses messages face à la menace quantique",
+  "titre": "WhatsApp déploie un chiffrement post-quantique",
   "titreOriginal": "WhatsApp déploie le chiffrement post-quantique pour renforcer la sécurité de vos conversations",
-  "chapo": "Pour anticiper les capacités de décryptage des futurs ordinateurs quantiques, WhatsApp déploie une nouvelle couche de chiffrement hybride sur l'ensemble de ses plateformes.",
-  "resume": "WhatsApp intègre désormais des algorithmes post-quantiques à son chiffrement de bout en bout existant. Cette mise à jour automatique vise à protéger les données contre le stockage actuel de messages destinés à être déchiffrés ultérieurement par des machines quantiques.",
+  "chapo": "La messagerie de Meta intègre une protection hybride pour sécuriser les conversations face aux futures menaces informatiques.",
+  "resume": "WhatsApp déploie actuellement un chiffrement post-quantique pour renforcer son système de bout en bout sur Android, iOS et le Web. Cette mesure hybride vise à anticiper de futures attaques menées par des ordinateurs quantiques et à contrer le stockage malveillant de données.",
   "corps": [
-   "Face à l'évolution rapide de l'informatique quantique, Meta a décidé d'anticiper les risques pour la confidentialité de ses utilisateurs. Bien que les ordinateurs actuels soient incapables de briser le chiffrement de bout en bout standard, la crainte est celle du scénario « récolter maintenant, déchiffrer plus tard » : des attaquants pourraient intercepter des données aujourd'hui pour les décoder une fois que la puissance de calcul quantique sera disponible.",
-   "La solution adoptée est une approche hybride : elle combine les algorithmes cryptographiques classiques avec de nouveaux algorithmes post-quantiques. Ce déploiement est progressif sur Android, iOS et WhatsApp Web, couvrant les messages textuels individuels et certains groupes de discussion. Cette protection s'active automatiquement via les mises à jour de l'application, sans nécessiter d'intervention de l'utilisateur, et devrait prochainement s'étendre aux appels vocaux et vidéo."
+   "Pour se prémunir contre les risques posés par les futurs ordinateurs quantiques, WhatsApp met en place une couche de sécurité supplémentaire. Cette protection post-quantique vient s'ajouter au chiffrement de bout en bout existant sans le remplacer, en combinant des algorithmes cryptographiques classiques et post-quantiques.",
+   "Meta souhaite ainsi contrer la menace des attaques de type « stocker maintenant, décrypter plus tard », où des données chiffrées sont interceptées dans l'attente de machines suffisamment puissantes pour les lire. Le déploiement s'effectue de manière progressive et s'applique automatiquement lors des mises à jour, touchant les messages individuels et certains groupes."
   ],
   "lexique": [
    {
     "terme": "Chiffrement post-quantique",
-    "definition": "Ensemble d'algorithmes cryptographiques conçus pour être sécurisés face à la puissance de calcul des futurs ordinateurs quantiques, capables de résoudre des problèmes mathématiques insolubles pour les ordinateurs actuels."
-   },
-   {
-    "terme": "Chiffrement de bout en bout",
-    "definition": "Technique de sécurité garantissant que seuls l'émetteur et le destinataire d'un message peuvent en lire le contenu, empêchant toute interception par des tiers, y compris le fournisseur de service."
+    "definition": "Ensemble d'algorithmes cryptographiques conçus pour résister aux attaques menées par des ordinateurs quantiques."
    }
   ],
   "videos": [],
@@ -2766,8 +2762,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Le système utilise un protocole hybride associant des méthodes de chiffrement classiques (comme la courbe elliptique) à des algorithmes post-quantiques conçus pour résister aux calculs complexes que seuls les futurs ordinateurs quantiques pourront effectuer.",
-   "applications": "Sécurisation des échanges de messagerie instantanée, protection des données personnelles contre l'interception à long terme, renforcement de la confidentialité des communications privées et professionnelles."
+   "fonctionnement": "Le système associe des algorithmes cryptographiques classiques à des algorithmes post-quantiques pour créer une protection hybride qui renforce la sécurité des messages échangés.",
+   "applications": "Sécurisation des messages textuels et des groupes de discussion sur les applications mobiles et sur WhatsApp Web."
   },
   "format": "moyen",
   "sujetWikipedia": "WhatsApp",
@@ -2776,7 +2772,7 @@
    "lat": 37.485,
    "lon": -122.148
   },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "modeleIA": "gemini-3.5-flash-lite",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -2785,10 +2781,10 @@
   "score": 44,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-24T10:58:53.827Z",
   "dateOriginale": "2026-12-24T10:55:12.000Z",
-  "majLe": null,
+  "majLe": "2026-12-24T14:12:44.573Z",
   "sources": [
    {
     "nom": "01net",
@@ -2796,9 +2792,16 @@
     "titre": "WhatsApp déploie le chiffrement post-quantique pour renforcer la sécurité de vos conversations",
     "date": "2026-12-24T10:55:12.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/24/whatsapp-messagerie-meta-deploie-le-chiffrement-post-quantique/",
+    "titre": "WhatsApp a une excellente nouvelle pour ses 3 milliards d’utilisateurs : la messagerie de Meta déploie le chiffrement post-quantique pour protéger vos messages des attaques du futur",
+    "date": "2026-12-24T14:00:30.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "photosOK": 2,
   "galerie": [
