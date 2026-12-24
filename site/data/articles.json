@@ -1,5 +1,388 @@
 [
  {
+  "id": "d80654c5db",
+  "titre": "Bug algorithmique : un radar flashe une police et amende un véhicule garé",
+  "titreOriginal": "Un radar flashe une voiture de police, c’est le propriétaire de la voiture voisine qui reçoit l’amende",
+  "chapo": "À Enschede, aux Pays-Bas, un radar mobile de type « flexflitser » a attribué l'excès de vitesse d'une patrouille à une voiture stationnée, révélant les limites de l'automatisation.",
+  "resume": "Un dysfonctionnement logiciel a conduit un radar automatique à verbaliser une Seat Ibiza à l'arrêt au lieu d'un véhicule de police en mouvement. Ce bug récurrent sur ce modèle de radar mobile pose la question de la fiabilité des algorithmes de corrélation entre vitesse mesurée et lecture de plaque.",
+  "corps": [
+   "L'incident s'est produit dans la nuit du 16 novembre 2026 sur la Parkweg à Enschede. Un Ford Kuga de la police néerlandaise a été détecté à 58 km/h dans une zone limitée à 50 km/h. Si l'infraction était réelle, le système de traitement automatique a commis une erreur d'identification majeure en envoyant la contravention de 55 € au propriétaire d'une Seat Ibiza qui était pourtant garée le long du trottoir.",
+   "Le dispositif en cause est un « flexflitser », un radar mobile autonome capable de surveiller le trafic et de lire les plaques d'immatriculation. Selon les premières analyses, lorsque deux véhicules apparaissent simultanément dans le champ de vision de l'appareil, l'algorithme peut échouer à attribuer la vitesse mesurée au bon objet. Dans ce cas précis, le système a ignoré le véhicule de police pour lier la vitesse à la plaque d'immatriculation de la voiture stationnée.",
+   "Cette erreur technique met en lumière une faille dans la gestion des « listes blanches ». Les véhicules de secours sont normalement enregistrés dans une base de données pour être exemptés de sanctions lors de petites infractions en mission. Ici, le radar a contourné cette protection en identifiant un autre véhicule présent sur le cliché. Le propriétaire de la Seat affirme avoir déjà reçu huit amendes injustifiées au même emplacement, suggérant un défaut de parallaxe ou de segmentation logicielle persistant.",
+   "L'Openbaar Ministerie (le ministère public néerlandais) a reconnu le dysfonctionnement et a procédé à l'annulation des amendes. Une enquête technique est actuellement menée sur ce radar spécifique pour comprendre pourquoi il ne parvient pas à distinguer un véhicule statique d'un véhicule en mouvement lors de la superposition des données radar et optiques. L'appareil est régulièrement déplacé, mais le problème semble ressurgir à chaque réinstallation sur ce tronçon urbain.",
+   "Pour les experts en technologies de sécurité routière, cet incident souligne l'importance d'une double vérification, humaine ou technologique, notamment via l'usage de capteurs LiDAR plus précis. En France comme aux Pays-Bas, ces erreurs rappellent aux usagers qu'en cas de doute sur une verbalisation automatisée, l'examen de la photo originale reste le meilleur moyen de prouver une défaillance du système de mesure."
+  ],
+  "lexique": [
+   {
+    "terme": "Flexflitser",
+    "definition": "Type de radar mobile utilisé aux Pays-Bas, déplaçable et capable de fonctionner de manière autonome pendant plusieurs mois."
+   },
+   {
+    "terme": "Liste blanche",
+    "definition": "Base de données répertoriant les immatriculations autorisées à déroger à certaines règles (police, ambulances) sans déclencher de sanction."
+   },
+   {
+    "terme": "Segmentation",
+    "definition": "Processus informatique consistant à isoler différents objets (voitures, décors) au sein d'une image pour les analyser séparément."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img5.autodeclics.com/6/2026/12/photo_article/152575/393499/1200-L-un-radar-dfectueux-flashe-une-voiture-de-police-et-fait-payer-l-amende-au-propritaire-d-un-vhicule-gar.jpg",
+   "credit": "Photo : Autonews",
+   "lien": "https://www.autonews.fr/buzz/un-radar-defectueux-flashe-une-voiture-de-police-et-fait-payer-lamende-au-proprietaire-dun-vehicule-gare-152575",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le radar utilise l'effet Doppler pour mesurer la vitesse d'un mobile. Simultanément, une caméra OCR (Reconnaissance Optique de Caractères) capture la plaque d'immatriculation. Un algorithme de fusion de données doit ensuite associer la mesure physique au numéro identifié sur l'image.",
+   "innovation": "Utilisation de radars mobiles autonomes (flexflitsers) capables de fonctionner sans intervention humaine sur de longues périodes, intégrant une gestion automatisée des listes d'exemption pour les services d'urgence.",
+   "applications": "Contrôle automatisé de la vitesse en zone urbaine, gestion du trafic et verbalisation électronique sans interception.",
+   "limites": "Difficulté de l'algorithme à segmenter plusieurs objets proches, erreurs d'attribution de vitesse en cas de véhicules stationnés dans le champ, et dépendance à la précision de l'alignement optique."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Cinémomètre",
+  "lieu": {
+   "nom": "Enschede, Pays-Bas",
+   "lat": 52.221,
+   "lon": 6.894
+  },
+  "modeleIA": "gemini-3-flash-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 75,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-24T16:16:10.406Z",
+  "dateOriginale": "2026-12-24T14:15:56.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/insolite/un-radar-flashe-une-voiture-de-police-cest-le-proprietaire-de-la-voiture-voisine-qui-recoit-lamende-1486425.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Un radar flashe une voiture de police, c’est le propriétaire de la voiture voisine qui reçoit l’amende",
+    "date": "2026-12-24T14:15:56.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Google Actualités",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPb3lsSmVNZk9sWWVjQndTZjY0cXprVS1vZW1nYThKY1phWmUwWDVXV2I3bGItc3IyS0dOM1JzMXFQUVdMQVZTSF9MTllMTjFmbW9pTmNORXZKZlA0UEJuc05TZ0JRM3NKTDFiNGJkWGw4TlBhNjZ4YXh0WGZvUzB5NjdoN3BjSnJLM3IwY2tMUm0wTGxlVmdQRE9TVF9tSkNC?oc=5",
+    "titre": "Une voiture de police se fait flasher, mais c'est le propriétaire d'une voiture garée qui reçoit l'amende - L'Auto-Journal",
+    "date": "2026-12-20T18:00:07.000Z",
+    "langue": "fr",
+    "extrait": "Une voiture de police se fait flasher, mais c'est le propriétaire d'une voiture garée qui reçoit l'amende - L'Auto-Journal. Une voiture de police se fait flasher, mais c'est le propriétaire d'une voiture garée qui reçoit l'amende L'Auto-Journal",
+    "verification": true
+   },
+   {
+    "nom": "Autonews",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNRDV4RTZ2TV9NUnFCNnZnMFUwN2dpbUJERk9wb1BoRF9Qbm51bVNOZnVoaWU5NzZGSWdXempCT3NXNkNsNXUyWDlPVTZoODBKTmtyMnBRY056dTE3ZHNranI5SXViSGFmb1hHX2xEZ0MtUkgyeXBLWXg0VkhHekZZR3FsY1d0Sm1fR1I0STJXWnRaQkY1T1dWUnR0YVFFWXhjMXd4ZC01Y0RtSklCM0x5Zzh2STdGNUFvdDhZZlp1dU93MTJsY2dIdHNySnJqV2o0Y0RJWEhMcw?oc=5",
+    "titre": "‎Un radar défectueux flashe une voiture de police et fait payer l'amende au propriétaire d'un véhicule garé",
+    "date": "2026-12-23T11:12:00.000Z",
+    "langue": "fr",
+    "extrait": "‎Un radar défectueux flashe une voiture de police et fait payer l'amende au propriétaire d'un véhicule garé. ‎Un radar défectueux flashe une voiture de police et fait payer l'amende au propriétaire d'un véhicule garé Autonews",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.wrKO3z1wMjQiApKaSb2IEw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Autoplus via MSN",
+    "lien": "https://www.msn.com/fr-xl/actualite/other/un-radar-flashe-une-voiture-de-police-cest-le-propri%C3%A9taire-de-la-voiture-voisine-qui-re%C3%A7oit-lamende/ar-AA2khaqX",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.BhsYnWkyf1mvfcIwfMlFmQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Auto Journal via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/une-voiture-de-police-se-fait-flasher-mais-cest-le-propri%C3%A9taire-dune-voiture-gar%C3%A9e-qui-re%C3%A7oit-lamende/ar-AA2k0eZP",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Saint_Remy_les_Chevreuse_Panneau_Signalisation_Vitesse.jpg/1280px-Saint_Remy_les_Chevreuse_Panneau_Signalisation_Vitesse.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Lionel Allorge — CC BY-SA 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Saint_Remy_les_Chevreuse_Panneau_Signalisation_Vitesse.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "4f02307bad",
+  "titre": "Tesla livre son premier Cybercab autonome",
+  "titreOriginal": "Tesla livre son premier Cybercab, mais le robotaxi autonome soulève encore des questions",
+  "chapo": "Tesla a effectué la première livraison de son Cybercab, un robotaxi entièrement autonome dépourvu de volant et de pédales.",
+  "resume": "Tesla a livré son premier Cybercab à un particulier au Texas pour un prix de 29 990 dollars. Ce robotaxi 100 % électrique fonctionne sans volant ni pédales grâce à un système de caméras et de réseaux neuronaux.",
+  "corps": [
+   "Tesla vient de franchir une étape importante en livrant son premier Cybercab à un particulier, Matt Holm, président du Tesla Owners Club d'Austin. Vendu à 29 990 dollars, ce véhicule biplace et 100 % électrique a réalisé seul le trajet depuis la Gigafactory texane. Le Cybercab se distingue par son absence totale de volant, de pédales et de rétroviseurs, misant entièrement sur une conception futuriste avec des portes à ouverture en élytre et une carrosserie jaune or.",
+   "Pour assurer la conduite sans intervention humaine, le robotaxi s'appuie sur plusieurs caméras qui analysent l'environnement, combinées à des réseaux neuronaux pour le traitement des images. Cependant, l'utilisation de ce véhicule comporte des contraintes notables, comme un abonnement mensuel de 299 dollars pour la conduite autonome et une limitation géographique stricte selon les autorisations locales. De plus, le véhicule fait l'objet d'une enquête de la NHTSA, l'agence américaine de sécurité routière, concernant sa conformité aux normes fédérales en raison de l'absence de commandes manuelles."
+  ],
+  "lexique": [
+   {
+    "terme": "Robotaxi",
+    "definition": "Véhicule automobile autonome destiné au transport de passagers sans conducteur."
+   },
+   {
+    "terme": "Réseau neuronal",
+    "definition": "Modèle informatique inspiré du cerveau biologique utilisé pour le traitement et l'analyse d'images."
+   }
+  ],
+  "videos": [
+   "dlvzRbz8o1E"
+  ],
+  "image": {
+   "url": "https://img.generation-nt.com/cybercab-02_04B002A301726151.webp",
+   "credit": "Photo : Génération NT",
+   "lien": "https://www.generation-nt.com/actualites/tesla-livre-premier-cybercab-particulier-2086641",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le véhicule analyse son environnement via plusieurs caméras et utilise des réseaux neuronaux pour traiter les images et déterminer les actions de conduite sans intervention humaine.",
+   "applications": "Transport individuel autonome et service de robotaxi."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Tesla Cybercab",
+  "lieu": {
+   "nom": "Austin, États-Unis",
+   "lat": 30.267,
+   "lon": -97.743
+  },
+  "produitsCites": [
+   {
+    "nom": "Tesla Cybercab"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T16:16:10.406Z",
+  "dateOriginale": "2026-12-24T16:04:51.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/tesla-livre-son-premier-cybercab-mais-le-robotaxi-autonome-souleve-encore-des-questions.html",
+    "titre": "Tesla livre son premier Cybercab, mais le robotaxi autonome soulève encore des questions",
+    "date": "2026-12-24T16:04:51.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.mX4zcXtaDRlDDy1YweGJvg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : iPhonote",
+    "lien": "https://www.iphonote.com/actu/391844/tesla-cybercab-livraison-particulier",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "fdff956358",
+  "titre": "Essai de la Ferrari 250 AVD Revival par un préparateur belge",
+  "titreOriginal": "Pourquoi la Ferrari 250 GTO vaut plus de 50 millions d'euros : j'ai essayé la 250 AVD Revival pour comprendre",
+  "chapo": "Découverte des sensations de la célèbre voiture de collection grâce au travail d'un préparateur belge sur une base Ferrari.",
+  "resume": "Un journaliste a essayé la Ferrari 250 AVD Revival en Belgique pour comprendre les sensations offertes par ce mythe automobile. Ce modèle est préparé à partir d'une vraie Ferrari pour s'approcher de l'expérience de conduite d'origine.",
+  "corps": [
+   "Le préparateur belge AVD Revival s'attelle à recréer les sensations de conduite de la mythique Ferrari 250 GTO en partant d'un vrai châssis de la marque. Cette démarche permet d'approcher l'expérience de ce modèle légendaire dont les originaux atteignent des prix astronomiques sur le marché de la collection, dépassant parfois plusieurs dizaines de millions d'euros.",
+   "L'article revient également sur l'histoire de la voiture de course d'origine, conçue dans les années 1960 et confrontée à l'époque à de rudes concurrentes comme les Shelby Cobra américaines dans le championnat du monde des constructeurs, qu'elle a remporté de 1962 à 1964."
+  ],
+  "lexique": [],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/1962_Ferrari_250_GTO_34_2.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Auteur inconnu — CC BY-SA 3.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:1962_Ferrari_250_GTO_34_2.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le véhicule est assemblé par un préparateur en modifiant une vraie Ferrari pour imiter les caractéristiques et les sensations de conduite du modèle historique.",
+   "applications": "Utilisation sur route ou sur circuit pour les collectionneurs et passionnés d'automobiles anciennes."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Ferrari 250 GTO",
+  "lieu": {
+   "nom": "Belgique",
+   "lat": 50.504,
+   "lon": 4.47
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T16:16:10.406Z",
+  "dateOriginale": "2026-12-24T16:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Caradisiac",
+    "url": "https://www.caradisiac.com/pourquoi-la-ferrari-250-gto-vaut-plus-de-50-millions-d-euros-j-ai-essaye-la-250-avd-revival-pour-comprendre-225565.htm#xtor=RSS-40",
+    "titre": "Pourquoi la Ferrari 250 GTO vaut plus de 50 millions d'euros : j'ai essayé la 250 AVD Revival pour comprendre",
+    "date": "2026-12-24T16:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://images.caradisiac.com/images/5/5/6/5/225565/S1-ca-ferait-quoi-de-conduire-une-ferrari-250-gto-a-50-millions-d-euros-901147.jpg",
+    "credit": "Photo : Caradisiac",
+    "lien": "https://www.caradisiac.com/pourquoi-la-ferrari-250-gto-vaut-plus-de-50-millions-d-euros-j-ai-essaye-la-250-avd-revival-pour-comprendre-225565.htm#xtor=RSS-40",
+    "ia": false
+   },
+   {
+    "url": "https://images.caradisiac.com/images/5/5/6/5/225565/S1-ca-ferait-quoi-de-conduire-une-ferrari-250-gto-a-50-millions-d-euros-901148.jpg",
+    "credit": "Photo : Caradisiac",
+    "lien": "https://www.caradisiac.com/pourquoi-la-ferrari-250-gto-vaut-plus-de-50-millions-d-euros-j-ai-essaye-la-250-avd-revival-pour-comprendre-225565.htm#xtor=RSS-40",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "19e09d05b6",
+  "titre": "Android veut simplifier la connexion de vos casques Bluetooth en avion",
+  "titreOriginal": "Les propriétaires de casques Bluetooth vont adorer cette nouveauté Android : Google veut faciliter leur connexion avec les écrans d’avion",
+  "chapo": "Google développe une technologie baptisée « Transitive Pairing » pour connecter facilement vos écouteurs sans fil aux systèmes de divertissement des avions via votre smartphone.",
+  "resume": "Google intègre une nouvelle fonction dans Android pour servir d'intermédiaire entre les casques Bluetooth et les écrans d'avion. Cette solution repose sur une connexion facilitée, potentiellement via un QR code, pour éviter les câbles.",
+  "corps": [
+   "La nouvelle fonctionnalité, repérée dans une mise à jour des Google Play Services, s'appelle « Transitive Pairing ». Son objectif est de résoudre une frustration courante des voyageurs : l'incompatibilité ou la complexité d'appairage entre les casques Bluetooth personnels et les systèmes multimédias intégrés aux sièges des avions. Le smartphone Android agirait ici comme un pont technologique, facilitant la synchronisation sans avoir à manipuler les réglages souvent obscurs des écrans de bord.",
+   "Le processus envisagé permettrait à l'utilisateur de scanner un QR code associé à son siège, permettant ainsi au smartphone de transmettre le signal audio du système de divertissement directement vers le casque. Toutefois, cette innovation logicielle dépend entièrement de l'adoption par les compagnies aériennes. Si Google a préparé le terrain côté Android, le déploiement réel nécessitera une mise à niveau des infrastructures matérielles des avions, dont beaucoup restent encore limitées aux prises jack filaires traditionnelles."
+  ],
+  "lexique": [
+   {
+    "terme": "Transitive Pairing",
+    "definition": "Procédé technique permettant à un appareil (ici un smartphone) de faciliter l'appairage Bluetooth entre deux autres périphériques qui ne communiquent pas directement entre eux."
+   },
+   {
+    "terme": "Google Play Services",
+    "definition": "Ensemble de services et d'API en arrière-plan sur Android qui permet aux applications de communiquer entre elles et d'intégrer des fonctionnalités système sans mise à jour complète de l'OS."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le smartphone Android sert d'intermédiaire de communication (passerelle) entre le système de divertissement de l'avion et le casque Bluetooth de l'utilisateur, potentiellement en scannant un QR code pour authentifier la connexion.",
+   "applications": "Utilisation de casques et écouteurs Bluetooth personnels pour écouter les contenus multimédias proposés par les systèmes de divertissement en vol des compagnies aériennes."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Android",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.422,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T16:16:10.406Z",
+  "dateOriginale": "2026-12-24T16:00:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/24/les-proprietaires-de-casques-bluetooth-vont-adorer-cette-nouveaute-android-google-veut-faciliter-leur-connexion-avec-les-ecrans-davion/",
+    "titre": "Les propriétaires de casques Bluetooth vont adorer cette nouveauté Android : Google veut faciliter leur connexion avec les écrans d’avion",
+    "date": "2026-12-24T16:00:58.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "1073f14a2f",
+  "titre": "Samsung Galaxy Z Flip 8 : finesse et écran externe optimisé",
+  "titreOriginal": "#FrandroidOffreMoi le Samsung Galaxy Z Flip 8 en 512 Go",
+  "chapo": "Le nouveau smartphone pliable à clapet de Samsung mise sur une conception affinée et une meilleure intégration logicielle de son écran externe.",
+  "resume": "Le Samsung Galaxy Z Flip 8 propose un châssis plus léger et une dalle OLED LTPO de 6,9 pouces. Son écran externe permet désormais d'utiliser nativement toutes les applications sans restriction.",
+  "corps": [
+   "Samsung poursuit l'évolution de sa gamme de smartphones pliables avec le Galaxy Z Flip 8. Ce modèle se distingue par un châssis allégé et plus fin, améliorant la prise en main par rapport aux générations précédentes. L'écran principal, une dalle OLED LTPO de 6,9 pouces cadencée à 120 Hz, offre une luminosité optimisée pour une utilisation en extérieur. L'écran externe gagne également en polyvalence, permettant désormais d'accéder nativement à l'ensemble des applications sans nécessiter de configuration logicielle supplémentaire.",
+   "Côté performances, l'appareil est équipé de la puce Exynos 2600, capable de gérer les usages quotidiens et le jeu, bien qu'une chauffe puisse entraîner une baisse de régime lors d'utilisations intensives. Le volet photographique supporte l'enregistrement vidéo en 4K à 60 images par seconde. Samsung mise sur la pérennité avec un support logiciel garanti sur 7 ans, intégrant ses outils d'intelligence artificielle et ses fonctions créatives."
+  ],
+  "lexique": [
+   {
+    "terme": "OLED LTPO",
+    "definition": "Technologie d'écran permettant de faire varier dynamiquement le taux de rafraîchissement (de 1 à 120 Hz) pour économiser l'énergie tout en conservant une fluidité optimale."
+   },
+   {
+    "terme": "Exynos 2600",
+    "definition": "Système sur une puce (SoC) conçu par Samsung, intégrant le processeur central, la puce graphique et les composants de traitement de l'image."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le smartphone repose sur une charnière permettant de plier un écran OLED flexible. Le processeur Exynos 2600 gère les calculs, tandis que l'interface logicielle est optimisée pour basculer l'affichage entre l'écran interne principal et l'écran externe secondaire.",
+   "applications": "Usage quotidien, photographie mobile, création de contenu, multitâche mobile."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Samsung Galaxy Z",
+  "lieu": {
+   "nom": "Suwon, Corée du Sud",
+   "lat": 37.264,
+   "lon": 127.029
+  },
+  "produitsCites": [
+   {
+    "nom": "Samsung Galaxy Z Flip 8"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-24T16:16:10.406Z",
+  "dateOriginale": "2026-12-24T16:08:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/humanoid/concours/3373153_frandroidoffremoi-le-samsung-galaxy-z-flip-8-en-512-go",
+    "titre": "#FrandroidOffreMoi le Samsung Galaxy Z Flip 8 en 512 Go",
+    "date": "2026-12-24T16:08:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "f566445a94",
   "titre": "Voitures électriques en Europe : Tesla et l'Europe en tête",
   "titreOriginal": "Trois marques portent les ventes de voitures électriques en Europe, et elles ne sont pas Chinoises !",
@@ -200,7 +583,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "aeeeed565f",
@@ -1478,28 +1861,28 @@
  },
  {
   "id": "f6c67cd317",
-  "titre": "Pays-Bas : la justice interdit la vente des lunettes connectées de Meta",
+  "titre": "Les lunettes connectées de Meta interdites à la vente aux Pays-Bas pour atteinte à la vie privée",
   "titreOriginal": "Pays-Bas : la justice interdit à Meta de vendre ses lunettes connectées",
-  "chapo": "Saisi par des associations de défense de la vie privée, le tribunal d'Amsterdam suspend la commercialisation des lunettes intelligentes de Meta sur le territoire néerlandais.",
-  "resume": "La justice néerlandaise a prononcé en référé l'interdiction de vendre les lunettes connectées de Meta aux Pays-Bas. Le tribunal pointe du doigt les atteintes à la vie privée et le non-respect du RGPD. L'entreprise de Menlo Park a annoncé son intention de faire appel.",
+  "chapo": "Une décision de justice historique aux Pays-Bas bannit les lunettes intelligentes de Meta, jugeant leur discrétion incompatible avec le respect de la vie privée.",
+  "resume": "Le tribunal d'Amsterdam a ordonné l'arrêt immédiat de la vente des lunettes connectées Ray-Ban Meta sur le territoire néerlandais. La justice estime que l'appareil permet de filmer à l'insu des passants, violant ainsi le RGPD et le droit à l'image.",
   "corps": [
-   "Le tribunal d'Amsterdam a rendu une décision marquante en interdisant à Meta de commercialiser ses lunettes connectées sur le territoire néerlandais. La justice en référé a ainsi donné raison à trois organisations de protection des consommateurs et de la vie privée, à savoir Offlimits, Firewall et Consumentenbond. Cette interdiction de vente prend effet immédiatement et s'accompagne d'une astreinte de 100 000 euros par jour à partir du 18 janvier, plafonnée à 10 millions d'euros.",
-   "Pour justifier cette décision, le juge des référés met en avant le design des lunettes, jugé trop similaire à celui de montures traditionnelles, ce qui rend l'appareil particulièrement discret. La LED intégrée pour signaler qu'une capture est en cours a été jugée inefficace pour prévenir les tiers. Le tribunal a notamment mentionné des dérives concrètes, comme l'enregistrement à leur insu de centaines de femmes dont les séquences ont été diffusées sur un canal Telegram de plus de 30 000 membres.",
-   "Sur le plan juridique, la justice s'appuie sur le Règlement général sur la protection des données (RGPD). Meta n'a pas été en mesure d'établir la base légale lui permettant de collecter et de traiter les images de personnes filmées sans leur consentement explicite. Par conséquent, la décision interdit également à Meta de traiter les enregistrements des résidents néerlandais et de les exploiter pour entraîner ses modèles d'intelligence artificielle.",
-   "L'entreprise américaine a exprimé son profond désaccord avec ce jugement, estimant que le tribunal a mal évalué le fonctionnement de ses produits ainsi que ses dispositifs de protection, et a confirmé son intention d'interjeter appel. Les demandes visant le partenaire d'ingénierie et de distribution Essilor-Luxottica ont été rejetées, et la décision n'impose ni le rappel des produits déjà vendus ni l'interdiction de les porter dans l'espace public."
+   "Le tribunal d'Amsterdam a rendu un verdict sans appel : Meta doit cesser la commercialisation de ses lunettes connectées aux Pays-Bas. Cette décision, rendue en référé, fait suite à une action menée par plusieurs organisations de défense des consommateurs. Le juge a estimé que le design de l'appareil, trop proche de montures classiques, empêche les citoyens de savoir s'ils sont enregistrés ou non, nuisant à la spontanéité de la vie sociale.",
+   "Au cœur du litige se trouve la petite diode LED censée signaler l'enregistrement. Pour la justice néerlandaise, ce dispositif est jugé « insuffisamment efficace » pour alerter l'entourage. Le tribunal a notamment cité des cas graves où des centaines de femmes ont été filmées à leur insu, les images étant ensuite diffusées sur des canaux de messagerie privés comptant des dizaines de milliers de membres.",
+   "Sur le plan juridique, Meta est accusé de ne pas respecter le Règlement général sur la protection des données (RGPD). L'entreprise n'a pas pu démontrer de base légale pour le traitement des données des personnes filmées sans leur consentement explicite. En plus de l'interdiction de vente, Meta se voit interdire d'utiliser les données collectées aux Pays-Bas pour entraîner ses modèles d'intelligence artificielle.",
+   "Cette décision pourrait créer un précédent majeur au sein de l'Union européenne. Alors que la CNIL en France et d'autres autorités en Italie ou en Autriche surveillent déjà de près ces technologies, une action coordonnée à l'échelle européenne n'est pas exclue. Meta a annoncé son intention de faire appel, dénonçant une mauvaise compréhension du fonctionnement de ses produits et de ses dispositifs de protection."
   ],
   "lexique": [
    {
     "terme": "RGPD",
-    "definition": "Règlement général sur la protection des données, texte de référence européen réglementant le traitement des données à caractère personnel."
-   },
-   {
-    "terme": "Référé",
-    "definition": "Procédure judiciaire d'urgence permettant d'obtenir rapidement d'un juge des mesures provisoires."
+    "definition": "Règlement général sur la protection des données, cadre juridique européen imposant des règles strictes sur la collecte et le traitement des données personnelles."
    },
    {
     "terme": "Astreinte",
-    "definition": "Condamnation à payer une somme d'argent fixée par jour de retard tant qu'une obligation décidée par la justice n'est pas exécutée."
+    "definition": "Sanction financière calculée par jour de retard tant qu'une décision de justice n'est pas appliquée par l'entreprise concernée."
+   },
+   {
+    "terme": "IA multimodale",
+    "definition": "Intelligence artificielle capable de traiter et de comprendre simultanément différents types d'informations comme du texte, des images et du son."
    }
   ],
   "videos": [],
@@ -1510,10 +1893,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Les lunettes connectées intègrent une caméra cachée dans une monture d'apparence classique, activable par l'utilisateur, avec un témoin lumineux LED censé indiquer aux tiers qu'une capture vidéo ou photo est en cours d'enregistrement.",
-   "innovation": "L'intégration de capteurs photo, vidéo et d'outils d'intelligence artificielle directement au sein d'une monture de lunettes du quotidien.",
-   "applications": "Prise de photos et de vidéos en vue subjective, interaction avec une intelligence artificielle et partage de contenus multimédias.",
-   "limites": "Le témoin lumineux LED est jugé trop discret, facilitant la capture d'images à l'insu des personnes présentes et posant des problèmes majeurs de conformité avec le RGPD."
+   "fonctionnement": "Les lunettes intègrent des caméras miniatures dans la monture, permettant de prendre des photos, de filmer ou de diffuser en direct via une connexion Bluetooth avec un smartphone. Une LED s'allume pour prévenir l'entourage lors d'une capture.",
+   "innovation": "Miniaturisation extrême des composants optiques et électroniques dans une monture de lunettes standard, couplée à une intégration logicielle pour l'intelligence artificielle.",
+   "applications": "Capture de souvenirs en point de vue subjectif, assistance par intelligence artificielle multimodale, navigation GPS et appels mains libres.",
+   "limites": "Autonomie restreinte, dépendance constante à un smartphone et problèmes majeurs d'acceptabilité sociale liés à la surveillance invisible."
   },
   "format": "complet",
   "sujetWikipedia": "Ray-Ban Meta",
@@ -1522,7 +1905,7 @@
    "lat": 52.368,
    "lon": 4.904
   },
-  "modeleIA": "gemini-3.6-flash",
+  "modeleIA": "gemini-3-flash-preview",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -1531,10 +1914,10 @@
   "score": 70,
   "niveau": "exceptionnel",
   "meconnue": false,
-  "nbSources": 6,
+  "nbSources": 7,
   "date": "2026-12-24T14:06:07.601Z",
   "dateOriginale": "2026-12-24T14:03:27.000Z",
-  "majLe": "2026-12-24T15:14:06.604Z",
+  "majLe": "2026-12-24T16:16:10.406Z",
   "sources": [
    {
     "nom": "Next",
@@ -1583,9 +1966,16 @@
     "titre": "“Les gens ne peuvent plus être librement eux-mêmes” : la justice interdit la vente des lunettes Meta aux Pays-Bas",
     "date": "2026-12-24T15:09:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/it-direction/la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente-de-ses-lunettes-connectees",
+    "titre": "La justice néerlandaise ordonne à Meta de suspendre la vente de ses lunettes connectées",
+    "date": "2026-12-24T16:00:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 6,
+  "sourcesRedigees": 7,
   "themeOK": true,
   "galerie": [
    {
@@ -85090,505 +85480,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "9439d3c1a9",
-  "titre": "Microsoft repousse la fin d'Outlook classique à 2035 pour rassurer les entreprises",
-  "titreOriginal": "Microsoft prolonge le support d'Outlook classique jusqu'en 2035",
-  "chapo": "Face aux défis techniques de migration, Microsoft accorde un sursis de six ans supplémentaires à la version historique de son logiciel de messagerie.",
-  "resume": "L'éditeur américain a annoncé le maintien du support d'Outlook classique sous Windows jusqu'en 2035 au moins. Cette décision annule le basculement automatique initialement prévu pour 2027 et permet aux organisations de conserver leurs outils spécifiques comme les macros VBA et les compléments COM.",
-  "corps": [
-   "Microsoft change de cap concernant l'avenir de son client de messagerie phare. Alors que la fin de la version « classique » d'Outlook était initialement envisagée pour 2029, le géant de Redmond vient d'étendre son support officiel jusqu'en 2035. Ce délai supplémentaire de six ans est une réponse directe aux difficultés rencontrées par les grandes organisations pour migrer vers le « nouvel Outlook », une version basée sur des technologies web plus légères mais encore moins riches en fonctionnalités avancées.",
-   "Initialement, la stratégie de Microsoft prévoyait une transition forcée dès mars 2027, étape où les utilisateurs auraient été basculés automatiquement vers la nouvelle interface. Ce projet est désormais abandonné. Les administrateurs système conservent la main sur le calendrier de déploiement, garantissant qu'aucune configuration ne sera modifiée sans intervention humaine. Pour faciliter la cohabitation, un nouveau bouton permettra dès janvier 2027 de lancer les deux versions simultanément sans fermer l'une ou l'autre.",
-   "Le principal frein à l'adoption massive du nouvel Outlook réside dans son architecture logicielle. La version classique repose sur des technologies historiques comme les compléments COM, le langage VBA (macros) et l'interface MAPI, essentiels pour de nombreux logiciels métiers et automatisations industrielles. Le nouvel Outlook ne supporte pas encore ces protocoles, ce qui rendrait caduques des décennies de développements internes pour de nombreuses entreprises dépendantes de ces extensions.",
-   "En alignant la fin d'Outlook classique sur celle d'Exchange Server Subscription Edition, également fixée à 2035, Microsoft offre une visibilité à long terme aux directions informatiques. Ce sursis permet d'échelonner les investissements nécessaires pour réécrire les extensions logicielles ou attendre que le nouveau client gagne en maturité, notamment sur la gestion des fichiers de données PST et les capacités de travail hors connexion, encore limitées sur la nouvelle mouture."
-  ],
-  "lexique": [
-   {
-    "terme": "COM (Component Object Model)",
-    "definition": "Interface de programmation permettant à différents logiciels de communiquer et d'échanger des fonctionnalités sous Windows."
-   },
-   {
-    "terme": "VBA (Visual Basic for Applications)",
-    "definition": "Langage de programmation utilisé pour créer des macros et automatiser des tâches répétitives dans les logiciels de la suite Microsoft Office."
-   },
-   {
-    "terme": "MAPI (Messaging Application Programming Interface)",
-    "definition": "Architecture logicielle permettant aux applications d'accéder aux services de messagerie et de stockage de données de manière standardisée."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/microsoft_outlook_classique_support_2035_ea916ce03b.jpg",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/applications-developpement/microsoft-prolonge-le-support-d-outlook-classique-jusqu-en-2035",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Outlook classique fonctionne comme une application native Windows utilisant des protocoles locaux (MAPI, COM) pour interagir directement avec le système d'exploitation et d'autres logiciels tiers, tandis que le nouvel Outlook est une application web encapsulée (PWA) plus dépendante du cloud.",
-   "innovation": "L'innovation réside dans la stratégie de cohabitation logicielle, permettant d'intégrer progressivement des outils modernes comme l'IA Copilot tout en maintenant une couche de compatibilité avec des infrastructures critiques héritées (legacy).",
-   "applications": "Gestion des communications professionnelles, automatisation de flux de travail via des macros, et interconnexion de la messagerie avec des logiciels de gestion d'entreprise (ERP et CRM).",
-   "limites": "Le nouvel Outlook souffre encore de l'absence de support pour les macros VBA, les compléments COM, et d'une gestion restreinte des archives locales (fichiers PST)."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Microsoft Outlook",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3-flash-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 71,
-  "niveau": "exceptionnel",
-  "meconnue": false,
-  "nbSources": 6,
-  "date": "2026-12-17T09:44:36.167Z",
-  "dateOriginale": "2026-12-17T09:30:00.000Z",
-  "majLe": "2026-12-17T15:56:59.956Z",
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/applications-developpement/microsoft-prolonge-le-support-d-outlook-classique-jusqu-en-2035",
-    "titre": "Microsoft prolonge le support d'Outlook classique jusqu'en 2035",
-    "date": "2026-12-17T09:30:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Génération NT",
-    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUUxpcXU2emdfMnMzcVh0UFptNjhtc2VTazBFN3BnWENvMHBEbF82RXV6Tk92ZmJnRXVnTGFZX2xZUzlkZ3NMMWRGaEdtQlpNMDR0aExQSTFnRWNQSl9rWUpkSWlMa3NESjdSZHBUT09ONXpUOURySHowazVOWktpa2RzRWFLMG5nSWFQWTBuS1ZZazDSAZgBQVVfeXFMTkZHWnZiZVIzeWVEMUdzZ2NNN1d3UllZSm9YcUZNUmU4S3kzdHpkR3lFUURzX3pyc0IyYjAtN0d5MHhJVHpKTFpoang0d1lGOURQZmZxd0REZFNaZHNIbVhLQ3Q0ZkNRdnlaXzJSczVQVk1Rb3BuSThFVmJxTm8tYW9seXJPdGFwUnowaUNEZHN2VDlfVnRYSFo?oc=5",
-    "titre": "Microsoft prolonge le support d'Outlook classique jusqu'en 2035",
-    "date": "2026-12-16T17:05:01.000Z",
-    "langue": "fr",
-    "extrait": "Microsoft prolonge le support d'Outlook classique jusqu'en 2035. Microsoft prolonge le support d'Outlook classique jusqu'en 2035 Génération NT",
-    "verification": true
-   },
-   {
-    "nom": "KarloBag.eu",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNDJ3RTdTcEJPZkhfVlV3N3Q0NG8ySXQxMDdBZWZCUEFxenAwNU5kdHkzZ1RydGRKQlVybWZ1MF9fcy1DVzBndFFuSmVZZFhKZDYtazA0Qy1QZFZUaDR1N0U0YTVEcGRoaFYwZTE0dGlTZlUwNFR4dDE2UVNieWdFcHUzMXd6SVhUTy0weFNEYkk3WWxUOTBxeXRGN1lKTnFSR2p2R3BVNjdHbVZWOXQ4ckZ0enJmMEVwRjBHWlNlUQ?oc=5",
-    "titre": "Microsoft prolonge le support d'Outlook classique à 2035",
-    "date": "2026-12-16T15:21:38.000Z",
-    "langue": "fr",
-    "extrait": "Microsoft prolonge le support d'Outlook classique à 2035. Microsoft prolonge le support d'Outlook classique à 2035 KarloBag.eu",
-    "verification": true
-   },
-   {
-    "nom": "NeoTeo",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcEU1LTFINkdIcEc0S3I3MHpFQmMzZ2JWaUhzMHZfLWJITWpjbnlCQmRIVmw3TUJLcHBlX3JMc0ZUZC1SWlNCWGVHNGJXWUJxOHBNNUVsN1FSZi1VYXk4SzVMWmlEQkVudVFmbE1Sb3VJcWJrTHVTSVhhcDBlRzh0U25LbXNqVlFFM29pMHU4UUhqcTNNb3dhcml0R2dhNG9iVVRDTWlIbkxGcXJWaGxz?oc=5",
-    "titre": "Outlook classique : support jusqu’en 2035 au moins",
-    "date": "2026-12-16T18:29:34.000Z",
-    "langue": "fr",
-    "extrait": "Outlook classique : support jusqu’en 2035 au moins. Outlook classique : support jusqu’en 2035 au moins NeoTeo",
-    "verification": true
-   },
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644767-outlook-classique-microsoft-prolonge-finalement-son-support-jusqu-en-2035-au-moins.html",
-    "titre": "Microsoft maintient Outlook classique jusqu'en 2035 et annule la migration automatique de mars 2027",
-    "date": "2026-12-17T13:07:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/le-nouvel-outlook-recule-la-version-classique-supportee-jusquen-2035/",
-    "titre": "☕️ Le nouvel Outlook recule, la version classique supportée jusqu’en 2035",
-    "date": "2026-12-17T15:56:03.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 6,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://img.generation-nt.com/outlook_04B002A301720378.webp",
-    "credit": "Photo : Génération NT",
-    "lien": "https://www.generation-nt.com/actualites/outlook-classique-microsoft-support-2035-2086250",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.Itwj4mGx1_nCfow-b8jYlQ&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : 01net",
-    "lien": "https://www.01net.com/actualites/finalement-microsoft-mettra-a-jour-outlook-classique-jusquen-2035.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/agents_ia_controle_agentique_poste_de_travail_ce74f17378.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/applications-developpement/microsoft-prolonge-le-support-d-outlook-classique-jusqu-en-2035",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/windows_4f3baade6c.jpeg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/applications-developpement/microsoft-prolonge-le-support-d-outlook-classique-jusqu-en-2035",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/000000045339_6460d84e3b.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/applications-developpement/microsoft-prolonge-le-support-d-outlook-classique-jusqu-en-2035",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "c0f4ef9df9",
-  "titre": "Galaxy S27 Ultra et Pro : des schémas révèlent leur bloc photo",
-  "titreOriginal": "Galaxy S27 Ultra et S27 Pro : des schémas détaillent l’épaisseur de leurs nouveaux modules photo",
-  "chapo": "De nouveaux schémas fuités détaillent les dimensions des futurs smartphones haut de gamme de Samsung, mettant en lumière un module photo redessiné.",
-  "resume": "Des fuites de schémas détaillent l'épaisseur et les dimensions du module photo des futurs Galaxy S27 Ultra et S27 Pro. Ces appareils arborent un nouveau plateau rectangulaire plus large destiné à limiter l'effet de bascule.",
-  "corps": [
-   "Le leaker Ice Universe a publié des cotes issues de schémas CAD non officiels concernant les futurs Galaxy S27 Ultra et Galaxy S27 Pro de Samsung. Le modèle Ultra conserverait un châssis fin de 7,97 mm, mais son nouveau bloc photo rectangulaire s'étirerait sur une épaisseur totale de 4,56 mm, portant l'épaisseur maximale du téléphone à 12,53 mm. Cette conception revoit légèrement à la baisse des estimations précédentes tout en dépassant l'épaisseur du modèle précédent.\nLa principale nouveauté réside dans la forme de cet îlot optique, qui abandonne le format vertical des générations antérieures pour un large plateau rectangulaire occupant près de 91 % de la largeur du châssis. Ce changement de design vise notamment à stabiliser l'appareil lorsqu'il est posé à plat. Les deux variantes, S27 Ultra et S27 Pro, partageraient une épaisseur de châssis identique, la différence se situant principalement au niveau des optiques."
-  ],
-  "lexique": [
-   {
-    "terme": "Schéma CAD",
-    "definition": "Représentation numérique en trois dimensions d'un objet technique utilisée pour sa conception."
-   }
-  ],
-  "videos": [
-   "I6cEskmlEhE"
-  ],
-  "image": {
-   "url": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/12/1797033698194_galaxy-s27-ultra-14-54.png",
-   "credit": "Photo : vietnam.vn",
-   "lien": "https://www.vietnam.vn/fr/galaxy-s27-ultra-la-mau-galaxy-s-duy-nhat-dang-cho-doi-nam-2027",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les schémas CAO (conception assistée par ordinateur) proviennent de sources industrielles et permettent d'analyser les dimensions physiques avant la fabrication en série.",
-   "applications": "Ces dimensions informent sur l'ergonomie et l'intégration des nouveaux capteurs photographiques dans les futurs smartphones."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Samsung Galaxy",
-  "lieu": {
-   "nom": "Séoul, Corée du Sud",
-   "lat": 37.566,
-   "lon": 126.978
-  },
-  "produitsCites": [
-   {
-    "nom": "Samsung Galaxy S27 Ultra"
-   },
-   {
-    "nom": "Samsung Galaxy S27 Pro"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "concept",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T09:44:36.167Z",
-  "dateOriginale": "2026-12-17T09:42:59.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/samsung/3368433_galaxy-s27-ultra-et-s27-pro-des-schemas-detaillent-lepaisseur-de-leurs-nouveaux-modules-photo",
-    "titre": "Galaxy S27 Ultra et S27 Pro : des schémas détaillent l’épaisseur de leurs nouveaux modules photo",
-    "date": "2026-12-17T09:42:59.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA2dWz1y.img?w=768&h=432&m=6",
-    "credit": "Photo : msn.com",
-    "lien": "https://www.msn.com/fr-fr/actualite/other/prix-samsung-galaxy-s27-gel-des-tarifs-sur-les-s27-et-s27-hausse-limit%C3%A9e-sur-le-s27-ultra-en-cor%C3%A9e-du-sud/ar-AA2j5L5f",
-    "ia": false
-   },
-   {
-    "url": "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/12/galaxy-s27-ultra-06-55.png?width=260&s=-t39Nfv7hPKJJ4p-UTdkFw",
-    "credit": "Photo : vietnam.vn",
-    "lien": "https://www.vietnam.vn/fr/galaxy-s27-ultra-la-mau-galaxy-s-duy-nhat-dang-cho-doi-nam-2027",
-    "ia": false
-   },
-   {
-    "url": "https://zmobiles.pk/_next/image/?url=https:%2F%2Fcdn.zmobiles.pk%2Fuploads%2F2026%2F12%2Fsamsung-galaxy-s27-ultra-CJB3PS_X.webp&w=1920&q=75",
-    "credit": "Photo : zmobiles.pk",
-    "lien": "https://zmobiles.pk/blog/samsung-galaxy-s27-ultra-launch-date-specs-prices-complete-details/",
-    "ia": false
-   },
-   {
-    "url": "https://media.techz.vn/media2019/upload2019/2026/12/17/samsung-galaxy-s27-ultra-1797474433.png",
-    "credit": "Photo : techz.vn",
-    "lien": "https://www.techz.vn/225-1226-2-galaxy-s27-ultra-ngay-cang-giong-iphone-18-pro-max-nhung-lai-bi-doi-thu-trung-quoc-bo-xa-ve-thong-so-ylt721172.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "44ffd6ba99",
-  "titre": "Gmail maintient finalement la fonction « Envoyer en tant que »",
-  "titreOriginal": "Google fait marche arrière et va finalement vous laisser envoyer des mails depuis des adresses tierces",
-  "chapo": "Sous la pression de ses utilisateurs, Google fait marche arrière et conserve la compatibilité avec les adresses e-mail tierces dans la version web de Gmail.",
-  "resume": "Google a annulé sa décision de supprimer la fonctionnalité permettant d'envoyer des courriels via des adresses externes dans Gmail. Cependant, d'autres outils comme Gmailify et l'accès POP seront bien retirés en janvier 2027.",
-  "corps": [
-   "Initialement prévue pour disparaître, la fonction « Envoyer en tant que » restera finalement disponible sur la version web de Gmail. Cette option, très prisée des utilisateurs avancés, permet de centraliser l'envoi de courriers électroniques provenant de différentes adresses (professionnelles ou personnelles) au sein d'une interface unique. Google a confirmé cette mise à jour de sa politique le 16 décembre 2026, répondant directement aux retours négatifs de sa communauté suite à l'annonce initiale en août dernier.",
-   "Il est toutefois crucial de noter que cette clémence ne s'applique pas à l'ensemble des services de messagerie tiers. La suppression de Gmailify, qui permet d'appliquer les filtres antispam de Google à des comptes externes, ainsi que la fin de la prise en charge du protocole POP, restent maintenues pour janvier 2027. Les nouveaux comptes sont d'ailleurs déjà restreints, et seule l'application mobile conservera une gestion simplifiée des comptes tiers, bien que sans les outils de filtrage avancés de Gmailify."
-  ],
-  "lexique": [
-   {
-    "terme": "SMTP",
-    "definition": "Protocole standard utilisé pour le transfert de courrier électronique sur Internet. Il définit les règles permettant aux serveurs de transmettre des messages d'un expéditeur vers un destinataire."
-   },
-   {
-    "terme": "POP",
-    "definition": "Protocole de réception de courrier électronique qui permet de télécharger les messages d'un serveur distant vers un client local, souvent en supprimant la copie sur le serveur."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.42QkkPsGYBkCArCmUnEEYg&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/google-fait-marche-arri%C3%A8re-et-va-finalement-vous-laisser-envoyer-des-mails-depuis-des-adresses-tierces/ar-AA2jLCmy",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La fonctionnalité repose sur le protocole SMTP (Simple Mail Transfer Protocol), qui permet à un serveur de messagerie d'envoyer des courriels pour le compte d'une autre adresse e-mail, en utilisant les serveurs d'envoi du fournisseur tiers tout en passant par l'interface de Gmail.",
-   "applications": "Gestion centralisée de plusieurs adresses e-mail professionnelles ou personnelles depuis une interface unique, permettant de conserver une identité d'expéditeur spécifique tout en utilisant les outils de gestion de Gmail."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Gmail",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.422,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T09:44:36.167Z",
-  "dateOriginale": "2026-12-17T09:36:55.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/android/applications/3368405_google-fait-marche-arriere-et-va-finalement-vous-laisser-envoyer-des-mails-depuis-des-adresses-tierces",
-    "titre": "Google fait marche arrière et va finalement vous laisser envoyer des mails depuis des adresses tierces",
-    "date": "2026-12-17T09:36:55.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "e62696133b",
-  "titre": "Google exige un compte dès la 4e page de recherche sur PC",
-  "titreOriginal": "Fini la recherche anonyme sur PC : Google impose un compte dès la quatrième page de résultats",
-  "chapo": "La firme de Mountain View restreint l'accès aux résultats de son moteur de recherche sur ordinateur pour les utilisateurs non connectés.",
-  "resume": "Google impose désormais la connexion à un compte utilisateur pour accéder à la quatrième page de résultats sur ordinateur. Cette restriction s'applique sur les principaux navigateurs, y compris en navigation privée.",
-  "corps": [
-   "Depuis le 16 décembre 2026, les internautes effectuant des recherches sur un ordinateur doivent se connecter à un compte Google s'ils souhaitent consulter au-delà de la troisième page de résultats. Les trente premiers résultats restent accessibles de manière anonyme, mais une invite de connexion bloque l'accès à partir de la quatrième page, que l'utilisateur navigue pas à pas ou tente d'y accéder directement.",
-   "Cette limitation a été constatée sur plusieurs navigateurs, notamment Google Chrome, Mozilla Firefox et Microsoft Edge, ainsi qu'en mode de navigation privée. Pour l'instant, les smartphones semblent épargnés par cette mesure. Google justifie cette exigence par la nécessité de vérifier que l'utilisateur est bien une personne physique, sans fournir de détails supplémentaires pour le moment."
-  ],
-  "lexique": [
-   {
-    "terme": "Navigation privée",
-    "definition": "Mode de navigation sur un navigateur web qui évite d'enregistrer l'historique local et les cookies, bien qu'il ne garantisse pas l'anonymat en ligne."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://f.hellowork.com/blogdumoderateur/2020/07/google-1200x800.jpeg",
-   "credit": "Photo : blogdumoderateur.com",
-   "lien": "https://www.blogdumoderateur.com/grow-with-google-outils-formations/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le moteur de recherche détecte si l'utilisateur est connecté à un compte Google et bloque l'affichage des pages de résultats au-delà de la troisième sur les ordinateurs.",
-   "applications": "Navigation web et recherche d'information en ligne."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Google (entreprise)",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.422,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T09:44:36.167Z",
-  "dateOriginale": "2026-12-17T09:38:12.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/google/3368339_fini-la-recherche-anonyme-sur-pc-google-impose-un-compte-des-la-quatrieme-page-de-resultats",
-    "titre": "Fini la recherche anonyme sur PC : Google impose un compte dès la quatrième page de résultats",
-    "date": "2026-12-17T09:38:12.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.portail-autoentrepreneur.fr/media/knowledgebase/google-business_08.jpg",
-    "credit": "Photo : portail-autoentrepreneur.fr",
-    "lien": "https://www.portail-autoentrepreneur.fr/academie/developpement/communication/avis-google-my-business",
-    "ia": false
-   },
-   {
-    "url": "https://www.itweb.co.za/static/pictures/2023/08/Google-reception-2023.jpg",
-    "credit": "Photo : itweb.africa",
-    "lien": "https://itweb.africa/article/google-workspace-reinvents-company-culture-for-modern-workforces/mQwkoM6YXwd73r9A",
-    "ia": false
-   },
-   {
-    "url": "https://bofu.ca/cdn/shop/files/Guide_google_my_business_bofu_4.png?v=1660669140&width=706",
-    "credit": "Photo : bofu.ca",
-    "lien": "https://bofu.ca/products/le-guide-ultime-google-my-business",
-    "ia": false
-   },
-   {
-    "url": "https://bofu.ca/cdn/shop/files/Guide-Google-my-business.png?v=1660668720&width=708",
-    "credit": "Photo : bofu.ca",
-    "lien": "https://bofu.ca/products/le-guide-ultime-google-my-business",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "12cbfe7b1b",
-  "titre": "Téléviseurs : quand le firmware triche pour fausser les tests",
-  "titreOriginal": "Le LG OLED G6 savait quand il était testé : un simple fond gris l'a démasqué",
-  "chapo": "Plusieurs constructeurs de téléviseurs intègrent des lignes de code spécifiques pour détecter les protocoles de test. Une pratique qui remet en question la fiabilité des mesures de performance.",
-  "resume": "Le site spécialisé RTINGS a découvert que des téléviseurs LG, Samsung, TCL et Hisense reconnaissent les mires de test. Ces appareils adaptent alors leur comportement logiciel pour masquer des défauts d'image lors des évaluations.",
-  "corps": [
-   "L'enquête menée par le média RTINGS révèle une pratique préoccupante dans l'industrie de l'affichage. En analysant le code source des firmwares de téléviseurs LG, Samsung, TCL et Hisense, les chercheurs ont identifié des références directes aux protocoles de test du site. Ces lignes de code permettent aux téléviseurs de détecter lorsqu'ils sont soumis à des mires spécifiques, comme le carré blanc sur fond noir utilisé pour mesurer la gestion des saccades, ou judder.",
-   "Une fois le test identifié, le téléviseur modifie son traitement d'image pour afficher des résultats artificiellement meilleurs. Ce comportement, qui s'apparente à une forme de triche logicielle, soulève des questions sur la transparence des constructeurs et la pertinence des benchmarks actuels. Cette découverte oblige désormais les laboratoires à repenser leurs méthodes d'évaluation pour garantir l'impartialité des mesures face à des appareils de plus en plus capables d'analyser leur propre flux vidéo."
-  ],
-  "lexique": [
-   {
-    "terme": "Firmware",
-    "definition": "Logiciel interne intégré directement dans le matériel d'un appareil électronique pour contrôler ses fonctions de base."
-   },
-   {
-    "terme": "Judder",
-    "definition": "Saccade visuelle apparaissant lors de la lecture d'une vidéo lorsque la fréquence d'images de la source ne correspond pas au taux de rafraîchissement de l'écran."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2487718/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644839-le-lg-oled-g6-savait-quand-il-etait-teste-un-simple-fond-gris-l-a-demasque.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le firmware du téléviseur analyse en permanence le signal vidéo entrant. S'il détecte une séquence d'images correspondant à une mire de test connue, il active un algorithme de traitement d'image spécifique pour corriger ou masquer les défauts techniques qui seraient normalement visibles en usage réel.",
-   "applications": "Optimisation logicielle, contrôle qualité, marketing pour obtenir de meilleurs scores dans les tests techniques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Téléviseur",
-  "lieu": {
-   "nom": "Séoul, Corée du Sud",
-   "lat": 37.52,
-   "lon": 126.92
-  },
-  "produitsCites": [
-   {
-    "nom": "OLED G6"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T09:44:36.167Z",
-  "dateOriginale": "2026-12-17T09:40:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644839-le-lg-oled-g6-savait-quand-il-etait-teste-un-simple-fond-gris-l-a-demasque.html",
-    "titre": "Le LG OLED G6 savait quand il était testé : un simple fond gris l'a démasqué",
-    "date": "2026-12-17T09:40:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/LG_G7_%EC%94%BD%ED%81%90_%2842074545892%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "credit": "LG전자 — CC BY 2.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:LG_G7_%EC%94%BD%ED%81%90_(42074545892)_(cropped).jpg",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Samsung_LE26R41BD_and_Yamada_DVD_player_20030624.jpg/1280px-Samsung_LE26R41BD_and_Yamada_DVD_player_20030624.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Ma8thew — CC BY-SA 2.5, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Samsung_LE26R41BD_and_Yamada_DVD_player_20030624.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/186222f72487718/3840x2160/smart/te-le-viseurs.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644839-le-lg-oled-g6-savait-quand-il-etait-teste-un-simple-fond-gris-l-a-demasque.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/0ee6ea312387653/4000x3000/smart/lg-oled-g6.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644839-le-lg-oled-g6-savait-quand-il-etait-teste-un-simple-fond-gris-l-a-demasque.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/17b5583d2405530/3503x2627/smart/test-hisense-ur9s.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644839-le-lg-oled-g6-savait-quand-il-etait-teste-un-simple-fond-gris-l-a-demasque.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2291727/raw.webp?fit=smartCrop&width=720&height=300&hash=7d8130b52f594dbb89961f1a34f3748dfb65a13d",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-644839-le-lg-oled-g6-savait-quand-il-etait-teste-un-simple-fond-gris-l-a-demasque.html",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]
