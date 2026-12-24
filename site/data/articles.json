@@ -1,5 +1,125 @@
 [
  {
+  "id": "7467ef61e7",
+  "titre": "OpenAI met fin au support de ChatGPT et Codex sur Mac Intel dès 2027",
+  "titreOriginal": "OpenAI met fin au support de ChatGPT et Codex sur les Mac Intel",
+  "chapo": "À partir du 15 janvier 2027, l'application de bureau ChatGPT et les outils de programmation Codex ne seront plus officiellement pris en charge sur les Mac équipés de processeurs Intel.",
+  "resume": "Dans des notes de mise à jour publiées le 18 décembre et relayées le 23 décembre, OpenAI a annoncé l'arrêt du support officiel des Mac Intel pour ChatGPT et Codex au 15 janvier 2027. Cette décision suit l'abandon progressif de cette architecture par Apple et oblige les équipes informatiques à vérifier leurs parcs de machines ainsi que leurs automatisations. Les applications déjà installées continueront de fonctionner, mais l'éditeur invite à préparer la transition vers Apple Silicon ou Linux.",
+  "corps": [
+   "OpenAI a fixé la fin de la prise en charge officielle des Mac Intel au 15 janvier 2027. La mesure touche l'application de bureau ChatGPT, l'interface en ligne de commande (CLI) de son agent de programmation Codex et son extension pour les environnements de développement intégrés (IDE). Les formules professionnelles et éducatives, Enterprise et Edu, sont également concernées.",
+   "Ce retrait s'inscrit dans la stratégie d'Apple, qui délaisse progressivement les processeurs Intel. Alors que macOS Tahoe constitue la dernière version majeure compatible avec cette architecture, macOS 27 est réservé aux puces maison Apple Silicon. De plus, Apple a confirmé en septembre que macOS 27 serait la dernière mouture à prendre en charge Rosetta pour l'ensemble des applications Intel, seuls certains jeux anciens conservant ensuite ce soutien. OpenAI choisit donc de concentrer son développement et ses tests sur Apple Silicon.",
+   "Pour les services informatiques des entreprises, le simple remplacement des anciens ordinateurs ne suffit pas toujours. Grâce à Rosetta, qui traduit le code Intel pour les puces Apple, des Mac récents peuvent encore faire tourner la version Intel de ChatGPT sans que l'utilisateur s'en aperçoive. Il faut donc vérifier l'architecture via le Finder dans la fenêtre « Lire les informations » et déployer la version native. Par ailleurs, les réglages de mise à jour de ChatGPT ne gèrent ni le CLI de Codex ni son extension IDE, qui doivent être contrôlés séparément.",
+   "Les équipes de développement devront également inspecter leurs chaînes d'intégration continue. La commande codex exec permet d'automatiser des tâches de programmation, comme des vérifications de code ou la rédaction de notes de version, sans intervention humaine. Un développeur équipé d'un Mac Apple Silicon peut ainsi déclencher à distance un traitement exécuté sur un Mac Intel. OpenAI recommande de recenser ces machines et de migrer les tâches vers des Mac Apple Silicon ou des serveurs Linux compatibles après une phase de test.",
+   "Les installations existantes ne seront pas bloquées du jour au lendemain et OpenAI n'écarte pas totalement de futures mises à jour pour Intel après l'échéance. L'éditeur conseille toutefois de vérifier la disponibilité d'une version compatible avant toute désinstallation, tout en rappelant que ChatGPT reste accessible via un navigateur web. Enfin, pour ceux qui remplacent leur ordinateur, l'historique des conversations ne garantit pas la récupération des fichiers et dépôts de code liés à Work et Codex : il faudra vérifier leur accès sur le nouveau poste avant de rendre l'ancien."
+  ],
+  "lexique": [
+   {
+    "terme": "Rosetta",
+    "definition": "Logiciel d'Apple qui traduit automatiquement les programmes conçus pour les processeurs Intel afin qu'ils puissent fonctionner sur les puces Apple Silicon."
+   },
+   {
+    "terme": "IDE",
+    "definition": "Environnement de développement intégré : un logiciel regroupant les outils nécessaires aux programmeurs pour écrire, tester et corriger du code."
+   },
+   {
+    "terme": "Intégration continue",
+    "definition": "Méthode de travail en programmation qui automatise la vérification et l'assemblage du code à chaque modification apportée à un projet."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/openai_chatgpt_codex_fin_support_mac_intel_4d7f7c6457.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/applications-developpement/openai-met-fin-au-support-de-chatgpt-et-codex-sur-les-mac-intel",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Sur les Mac Apple Silicon, le logiciel Rosetta traduit les applications compilées pour les processeurs Intel afin qu'elles puissent encore s'exécuter. Pour vérifier si ChatGPT utilise l'ancienne version, il faut ouvrir la fenêtre « Lire les informations » depuis le Finder. Dans les équipes techniques, la commande codex exec lance l'agent de programmation automatiquement dans des scripts ou des chaînes d'intégration continue.",
+   "innovation": "non précisé",
+   "applications": "Utilisation quotidienne de l'assistant IA ChatGPT sur ordinateur, déploiement centralisé en entreprise via des outils de gestion des terminaux (MDM) et automatisation de tâches de développement logiciel (vérification de code, génération de notes de version) grâce à Codex.",
+   "limites": "Les paramètres de mise à jour de l'application de bureau ChatGPT ne couvrent pas le CLI ni l'extension IDE de Codex. De plus, les tâches exécutées uniquement en local nécessitent toujours l'application installée sur la machine d'origine, et l'historique des conversations ne remplace pas la sauvegarde des fichiers et des dépôts de code."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-4-helium",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 71,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-24T13:52:02.782Z",
+  "dateOriginale": "2026-12-24T13:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/applications-developpement/openai-met-fin-au-support-de-chatgpt-et-codex-sur-les-mac-intel",
+    "titre": "OpenAI met fin au support de ChatGPT et Codex sur les Mac Intel",
+    "date": "2026-12-24T13:30:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Meteora Web",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRjdtd29WVEpETFg4TGhlQndYaHRHejlMZVpyMVpCa21xV0VsTk9WYXRDYlJIZGNkZHNSc2RXWlN4eFZrVUpvWjdUZEZtQ293Q3I1N3BwS1JFR3dkOVlCYVpiTW9MTldoODFhSTk3YllNekZmMDFJbWJWMWdLd2UxVjkyRHluWG1TUFM1ZDJwLTVHeG9oUHc5RjFoZw?oc=5",
+    "titre": "ChatGPT et Codex sur Mac Intel, fin du support officiel le 15 janvier 2027",
+    "date": "2026-12-24T11:44:58.000Z",
+    "langue": "fr",
+    "extrait": "ChatGPT et Codex sur Mac Intel, fin du support officiel le 15 janvier 2027. ChatGPT et Codex sur Mac Intel, fin du support officiel le 15 janvier 2027 Meteora Web",
+    "verification": true
+   },
+   {
+    "nom": "iPhoneAddict.fr",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUGpDbmxpaUdzS0xFM1Z2eWRSX3FOcVE2bzBnUmdNUXZZeENaQVdWSnhHYXNQNkhSN3hJRi1JcW1qQzdfaW94UmVXTk50VW5ZaG9QdlBMRGloal9qdkd5VjF6NnIwd3N2bWdkZDBrUXVkbTI0SExZRjY0X0xpT3dKdnRLRWtyYzRnak5z?oc=5",
+    "titre": "ChatGPT et Codex vont abandonner le support des Mac Intel",
+    "date": "2026-12-24T07:00:12.000Z",
+    "langue": "fr",
+    "extrait": "ChatGPT et Codex vont abandonner le support des Mac Intel. ChatGPT et Codex vont abandonner le support des Mac Intel iPhoneAddict.fr",
+    "verification": true
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWHV2U2JIWjlhZDg1aU9ZWG9SaWZOZFZZRkxGanlac3dHS3lEQkZhUEhfYmFRUzZnT0JzUXY4LWE1WkZYVm1pbVJIMjBHU29jeHFWX2hHLXhVS3Q0TmFGcjA5aEFzMHlnTnlONVRNT2NJX1hCeWMtYXJRVkpTWDJDaWR5VkgtV1htVW5LanFrcVhIR2hlUE9PR3JzYlV2OE1TSUp0VDlxdEh3QlB6ejJMSW9vSnNGUzZCVlNJdnpn?oc=5",
+    "titre": "OpenAI arrête le support de ChatGPT et Codex sur Mac Intel",
+    "date": "2026-12-24T01:19:00.000Z",
+    "langue": "fr",
+    "extrait": "OpenAI arrête le support de ChatGPT et Codex sur Mac Intel. OpenAI arrête le support de ChatGPT et Codex sur Mac Intel KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.fQpWmMPGiusIbF7LSuJ9Pw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : appsystem",
+    "lien": "https://www.appsystem.fr/267135/mac-intel-fin-support-chatgpt-codex/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_23_a_11_00_53_2dd901ee73.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/applications-developpement/openai-met-fin-au-support-de-chatgpt-et-codex-sur-les-mac-intel",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/000000106297_970623fc56.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/applications-developpement/openai-met-fin-au-support-de-chatgpt-et-codex-sur-les-mac-intel",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "a48ad1d610",
   "titre": "Voitures électriques : des centaines de milliers de kilomètres au compteur",
   "titreOriginal": "530 000 km en Kia EV6, 370 000 km en Tesla Model S… les plus gros rouleurs de nos témoignages 2026",
@@ -110,7 +230,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Cloudflare_office_entrance_area.jpg/1280px-Cloudflare_office_entrance_area.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "HaeB — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Cloudflare_office_entrance_area.jpg",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "L'Autonomous WAF analyse en continu l'évolution du trafic web pour détecter des anomalies comportementales. Il recommande ensuite des règles de protection adaptées, avec pour objectif futur d'automatiser le déploiement de ces mesures défensives.",
    "innovation": "L'intégration de l'IA au sein d'un pare-feu applicatif pour détecter des attaques complexes et automatiser la réponse défensive face à des menaces elles-mêmes pilotées par IA.",
@@ -166,7 +291,8 @@
   ],
   "sourcesRedigees": 3,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": []
  },
  {
   "id": "61add2c35b",
@@ -221,7 +347,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "dd0c4c4f54",
@@ -240,7 +366,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Meta_Headquarters_Sign.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Nokia621 — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Meta_Headquarters_Sign.jpg",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "L'utilisation de protocoles de partage décentralisés comme BitTorrent permet le téléchargement de fichiers tout en contribuant simultanément à leur mise à disposition pour d'autres utilisateurs du réseau.",
    "applications": "Entraînement de grands modèles de langage et de systèmes d'intelligence artificielle générative."
@@ -276,7 +407,39 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://serena-app.com/images/blog/coherence-cardiaque-guide-complet-section-2.webp",
+    "credit": "Photo : serena-app.com",
+    "lien": "https://serena-app.com/blog/coherence-cardiaque-guide-complet",
+    "ia": false
+   },
+   {
+    "url": "https://static.wixstatic.com/media/451e8c_24f9ec9d1f814bdbb7c11b476d58a2f2~mv2.webp/v1/fill/w_980,h_547,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/451e8c_24f9ec9d1f814bdbb7c11b476d58a2f2~mv2.webp",
+    "credit": "Photo : handflow.com",
+    "lien": "https://www.handflow.com/articles/coherence-cardiaque-365",
+    "ia": false
+   },
+   {
+    "url": "https://i.pinimg.com/originals/1c/39/4c/1c394c6e5e2ee4967aa6f8e5c537e2ea.jpg",
+    "credit": "Photo : fr.pinterest.com",
+    "lien": "https://fr.pinterest.com/pin/exercice-de-cohrence-cardiaque-en-5-minutes--671599363200525362/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.auchan.fr/media/d601e69f-204a-492c-9096-da7fc7ec4c7d_1200x1200/B2CD/",
+    "credit": "Photo : auchan.fr",
+    "lien": "https://www.auchan.fr/defi-30-jours-de-coherence-cardiaque-3-fois-5-minutes-par-jour-pour-decouvrir-tous-les-incroyables-tresors-de-votre-coeur-et-reequilibrer-votre-sante-globale-vers-un-mieux-etre-durable-noncent-stephanie/pr-e48eed51-e9a6-4659-b61f-a6cd2ef1a66e",
+    "ia": false
+   },
+   {
+    "url": "https://www.objectif-vitalite.com/assets/images/video-coherence-cardiaque-1.png",
+    "credit": "Photo : objectif-vitalite.com",
+    "lien": "https://www.objectif-vitalite.com/coherence-cardiaque.html",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "5381ca3c56",
@@ -85523,91 +85686,6 @@
     "url": "https://pic.clubic.com/v1/images/2486317/raw.webp?fit=smartCrop&width=720&height=300&hash=279668c021ff76bd13ba061c62917dff857cb2a9",
     "credit": "Photo : Clubic",
     "lien": "https://www.clubic.com/actualite-644833-le-canada-a-adopte-sa-loi-controversee-sur-la-surveillance-numerique-le-vpn-windscribe-annonce-son-depart.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "ceed3f5976",
-  "titre": "IA agentique : Meta, Google et OpenAI s'attaquent au contrôle du PC",
-  "titreOriginal": "Les géants de l'IA se disputent le contrôle agentique du PC",
-  "chapo": "En l'espace de 48 heures, trois géants de la tech ont déployé des agents capables de piloter vos logiciels. Objectif : automatiser les tâches répétitives sur votre poste de travail.",
-  "resume": "Meta, Google et OpenAI ont lancé simultanément des fonctionnalités permettant à l'IA de contrôler directement les logiciels installés sur Windows et Mac. Ces agents agentiques visent à automatiser les interactions avec les interfaces graphiques, marquant un tournant dans l'usage du poste de travail.",
-  "corps": [
-   "Le 15 décembre, Meta a déployé son agent personnel Muse sur Windows, distribué via le Microsoft Store et compatible avec les architectures x64 et ARM64. Trois mois après son arrivée sur macOS, cette application permet à l'agent de consulter et modifier des fichiers locaux, ainsi que de manipuler les interfaces graphiques des logiciels installés, sous réserve des autorisations de l'utilisateur. Meta s'appuie également sur une machine virtuelle cloud pour poursuivre certaines tâches en arrière-plan, même après la fermeture de l'application, ce qui soulève des questions sur la circulation des données entre le poste local et les infrastructures de l'entreprise.",
-   "Le même jour, Google a ouvert gratuitement les capacités de pilotage informatique de Gemini sur Mac, élargissant l'accès à sa fonctionnalité Computer Use jusqu'ici réservée à certains abonnés. L'agent intervient dans un environnement graphique distinct, permettant à l'utilisateur de continuer son travail pendant l'exécution des tâches. La veille, le 14 décembre, OpenAI avait présenté Skydive, une fonctionnalité permettant de contrôler un ordinateur par la voix ou via des instructions écrites, privilégiant l'interaction en temps réel.",
-   "Ces lancements successifs marquent l'arrivée des agents IA directement sur le poste de travail, après leur intégration dans les navigateurs et les interfaces conversationnelles. Cette évolution modifie les usages du PC en permettant la délégation d'opérations sans passer par les interfaces traditionnelles, mais impacte aussi la sécurité et l'administration des environnements informatiques d'entreprise. Microsoft avait d'ailleurs annoncé en octobre l'intégration de ce type d'agents à sa technologie d'isolement MXC, bien que Meta n'ait pas confirmé son utilisation dans l'application publiée."
-  ],
-  "lexique": [
-   {
-    "terme": "Agent IA",
-    "definition": "Un logiciel d'intelligence artificielle capable de percevoir son environnement, de prendre des décisions et d'agir de manière autonome pour atteindre un objectif spécifique, comme piloter une interface graphique."
-   },
-   {
-    "terme": "Computer Use",
-    "definition": "Fonctionnalité permettant à un modèle d'IA d'interagir avec l'interface graphique d'un ordinateur (clics, saisie de texte) pour exécuter des tâches complexes sans programmation spécifique."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/agents_ia_controle_agentique_poste_de_travail_ce74f17378.jpg",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/applications-developpement/les-geants-de-l-ia-se-disputent-le-controle-agentique-du-pc",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les agents IA interagissent avec les interfaces graphiques des logiciels pour exécuter des tâches (remplir des formulaires, manipuler des fichiers). Ils peuvent fonctionner en local sur le poste de l'utilisateur ou en arrière-plan via des infrastructures cloud, avec des niveaux de permissions définis par l'utilisateur.",
-   "applications": "Automatisation des tâches bureautiques répétitives, navigation multi-logiciels, remplissage de formulaires, manipulation de tableurs et gestion de fichiers locaux sur les postes de travail professionnels et grand public."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Intelligence artificielle",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 55,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T08:19:24.327Z",
-  "dateOriginale": "2026-12-17T08:06:47.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/applications-developpement/les-geants-de-l-ia-se-disputent-le-controle-agentique-du-pc",
-    "titre": "Les géants de l'IA se disputent le contrôle agentique du PC",
-    "date": "2026-12-17T08:06:47.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/windows_4f3baade6c.jpeg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/applications-developpement/les-geants-de-l-ia-se-disputent-le-controle-agentique-du-pc",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/000000045339_6460d84e3b.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/applications-developpement/les-geants-de-l-ia-se-disputent-le-controle-agentique-du-pc",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/panne_meta_facebook_whatsapp_instagram_applications_jpg_f9ed8c5b86.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/applications-developpement/les-geants-de-l-ia-se-disputent-le-controle-agentique-du-pc",
     "ia": false
    }
   ],
