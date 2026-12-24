@@ -1,5 +1,199 @@
 [
  {
+  "id": "7814fa2be7",
+  "titre": "Sam Altman propose une agence fédérale pour encadrer les IA avancées",
+  "titreOriginal": "Sam Altman propose une agence fédérale pour limiter les capacités des IA les plus avancées",
+  "chapo": "Le PDG d'OpenAI suggère la création d'un régulateur américain capable d'inspecter les laboratoires et de fixer des limites aux capacités des modèles de superintelligence.",
+  "resume": "Sam Altman détaille sa vision d'une agence fédérale chargée de superviser les développements les plus risqués en intelligence artificielle. Cette structure aurait le pouvoir d'imposer des seuils de capacités et d'exiger des dossiers de sûreté avant le déploiement de nouveaux modèles.",
+  "corps": [
+   "Mercredi 23 décembre, Sam Altman, directeur général d'OpenAI, a publié sur X les détails d'une proposition visant à créer une agence fédérale américaine dédiée à la sécurité de l'intelligence artificielle. Une semaine après ses échanges avec des parlementaires à Washington, l'entrepreneur précise que cette nouvelle entité aurait pour mission d'inspecter les travaux des laboratoires développant les systèmes les plus avancés, ceux susceptibles de provoquer des dommages catastrophiques. L'objectif est de déterminer jusqu'où les capacités de ces modèles peuvent dépasser celles des humains.",
+   "Contrairement à une législation rigide, cette agence spécialisée pourrait adapter ses exigences aux évolutions technologiques rapides. Pour franchir chaque seuil de capacités autorisé, les laboratoires devraient constituer un dossier de sûreté (safety case) prouvant l'efficacité de leurs dispositifs de protection. L'évaluation porterait sur les performances générales du modèle, la fiabilité des mécanismes encadrant son comportement et la sécurité physique des datacenters. Sam Altman privilégie une réglementation fédérale commune à l'ensemble des États américains, avec pour ambition de contribuer à terme à l'élaboration de normes internationales.",
+   "La proposition ne vise pas les simples intégrateurs de modèles ou les entreprises utilisatrices, mais uniquement les développeurs de systèmes de pointe. Parmi les critères envisagés pour mesurer l'intelligence des modèles, OpenAI évoque la perplexité, une mesure statistique qui traduit la capacité d'un modèle de langage à prédire le prochain token d'une séquence. Plus cette valeur est faible, mieux le modèle prédit les données. Cependant, le directeur scientifique d'OpenAI, Jakub Pachocki, reconnaît que cet indicateur ne permet pas d'anticiper précisément toutes les compétences émergentes, notamment celles issues des techniques de raisonnement.",
+   "Les principaux acteurs du secteur divergent sur les modalités de cette supervision. En juillet, Demis Hassabis, PDG de Google DeepMind, proposait un organisme d'autorégulation inspiré de la FINRA, qui supervise les intermédiaires boursiers. De son côté, Dario Amodei, PDG d'Anthropic, défend des obligations de transparence et la présence d'évaluateurs indépendants au sein des laboratoires. OpenAI a déjà généralisé l'usage des dossiers de sûreté à ses activités de recherche impliquant l'inférence, via un système centralisé baptisé Control Room qui bloque le lancement d'opérations non approuvées.",
+   "Une question sensible demeure : cette agence pourrait-elle suspendre un modèle déjà commercialisé ? Sam Altman ne le précise pas, ce qui inquiète les directeurs des systèmes d'information dont les applications dépendent des API américaines. En juin dernier, une directive sur le contrôle des exportations avait conduit Anthropic à suspendre brutalement l'accès à certains de ses modèles pour tous les utilisateurs, faute de pouvoir appliquer la restriction de manière sélective, avant que Washington ne lève ces restrictions dix-huit jours plus tard.",
+   "Pour justifier l'adoption de règles communes, OpenAI invoque le coût concurrentiel de ses mesures de sécurité. L'entreprise reconnaît que la procédure de validation des dossiers de sûreté a sensiblement ralenti ses recherches, mais estime qu'une régulation fédérale permettrait de standardiser ces exigences et de réduire l'incertitude pour l'ensemble de l'industrie."
+  ],
+  "lexique": [
+   {
+    "terme": "Perplexité",
+    "definition": "Mesure statistique qui évalue la capacité d'un modèle de langage à prédire le prochain élément (token) d'une séquence. Une valeur plus faible indique une meilleure performance prédictive."
+   },
+   {
+    "terme": "Dossier de sûreté (Safety case)",
+    "definition": "Document technique détaillant les dispositifs de protection et les mesures de sécurité mises en place pour garantir que le système d'IA reste sous contrôle et ne présente pas de risques inacceptables."
+   },
+   {
+    "terme": "Superintelligence",
+    "definition": "Concept désignant une intelligence artificielle dont les capacités cognitives dépasseraient de manière significative celles des humains dans la plupart des domaines."
+   }
+  ],
+  "videos": [
+   "NFtPM_epQRo"
+  ],
+  "image": {
+   "url": "https://cdn.overlord.media/Sans_titre_07_decembre_2026_a_09_16_15_7_1d29af02dd.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/it-direction/sam-altman-propose-une-agence-federale-pour-limiter-les-capacites-des-ia-les-plus-avancees",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'agence fédérale inspecterait les laboratoires et exigerait des dossiers de sûreté pour valider le dépassement de seuils de capacités. Elle utiliserait des métriques comme la perplexité et évaluerait la sécurité des datacenters et des mécanismes de contrôle comportemental.",
+   "innovation": "La création d'un régulateur technique spécifique à l'IA, capable d'adapter dynamiquement les normes aux progrès scientifiques, plutôt que de s'appuyer sur une loi statique.",
+   "applications": "Supervision des modèles de superintelligence, contrôle des capacités cognitives des IA, sécurité des infrastructures de calcul (datacenters) et harmonisation des normes internationales.",
+   "limites": "Difficulté à prédire précisément les compétences émergentes via la perplexité, divergence entre les grandes entreprises sur les méthodes de supervision, et incertitude sur le pouvoir de suspension des modèles commercialisés."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 69,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-24T14:27:30.415Z",
+  "dateOriginale": "2026-12-24T14:17:25.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/it-direction/sam-altman-propose-une-agence-federale-pour-limiter-les-capacites-des-ia-les-plus-avancees",
+    "titre": "Sam Altman propose une agence fédérale pour limiter les capacités des IA les plus avancées",
+    "date": "2026-12-24T14:17:25.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Unite.AI",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQU5mY2xzQ1JadXdkOUpsYVAtYnBHUmVfWFZRWVB0YVgtOUREWUljY1FoalNBOTU4enpmTjc3aVAtLVEtNmV0alQ4OU8wUVFPeFY3MmxOeEtYU28zZ0xVV3pJZ2dMLUJaeTBUbFJKMk9ZekkwTkE3QnIzWFM5U2dnYVVZYmU4WUlvWVVoTXNn?oc=5",
+    "titre": "Sam Altman propose une agence fédérale de l’IA dotée de limites de capacités",
+    "date": "2026-12-23T21:46:06.000Z",
+    "langue": "fr",
+    "extrait": "Sam Altman propose une agence fédérale de l’IA dotée de limites de capacités. Sam Altman propose une agence fédérale de l’IA dotée de limites de capacités Unite.AI",
+    "verification": true
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOd0NoRXBfV0Z0Tk51QVU5QXFRSFEzdnNZTmdFb1hyOXNPa3pBUktrY1BlOVdNTHdwVUdETjR1SUROZjJ3TmpsWkY0dk1kN2lIQjVzZFhzMzkzRUMtWlVxbUMxSy1VTEZIbXVYTkdXYTZsa2Q1Vld1VS1ITUNJYnBDWEt3NHpxZEpyY0VlVnBKaGgzaHo1VkdnLWxYQUZwR2xWSnR4RlFpMTNZc3Nuam1PZUlRVDN2MW9zbEVfdHAzVQ?oc=5",
+    "titre": "Sam Altman propose une nouvelle agence fédérale américaine pour encadrer la sécurité de l'IA avancée",
+    "date": "2026-12-23T23:21:28.000Z",
+    "langue": "fr",
+    "extrait": "Sam Altman propose une nouvelle agence fédérale américaine pour encadrer la sécurité de l'IA avancée. Sam Altman propose une nouvelle agence fédérale américaine pour encadrer la sécurité de l'IA avancée KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.piri.net/mncropresize/1200/675/piri/ys-fr/img/2026/12/24/e0e57e46-openai-altman-propose-une-agence-federale-pour-lia.webp",
+    "credit": "Photo : fr.yenisafak.com",
+    "lien": "https://fr.yenisafak.com/technologie/openai-altman-propose-une-agence-federale-pour-lia-avancee-62390",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.Uxmt8u4gof1ArUwzOZIZRA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Unite.AI",
+    "lien": "https://www.unite.ai/fr/sam-altman-proposes-federal-ai-agency-with-capability-limits/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/apprendre_avec_ia_au_travail_c2e7a58a35.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/it-direction/sam-altman-propose-une-agence-federale-pour-limiter-les-capacites-des-ia-les-plus-avancees",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/anthropic_claude_meetings_visioconference_export_donnees_032c5fcb41.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/it-direction/sam-altman-propose-une-agence-federale-pour-limiter-les-capacites-des-ia-les-plus-avancees",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "79854a2902",
+  "titre": "Synthesia lance des avatars IA pour former les salariés",
+  "titreOriginal": "Les avatars IA pourraient permettre aux managers surmenés de souffler un peu… mais à quel prix ?",
+  "chapo": "La solution « Roleplay Sessions » de Synthesia utilise des avatars intelligents pour simuler des entretiens professionnels et alléger la charge des managers.",
+  "resume": "L'entreprise Synthesia a introduit une nouvelle fonctionnalité d'avatars dopés à l'intelligence artificielle destinée à la formation en entreprise et aux jeux de rôle managériaux. Disponible en France, cet outil vise à diffuser l'information et à coacher les salariés à grande échelle, tout en soulevant des interrogations sur l'isolement au travail.",
+  "corps": [
+   "La plateforme Synthesia a étendu ses services avec le lancement de « Roleplay Sessions », un outil de coaching automatisé reposant sur des avatars dotés d'intelligence artificielle. Présentée comme un moyen de diffuser l'information à grande échelle dans les entreprises, cette solution permet aux collaborateurs de s'entraîner à mener des conversations professionnelles complexes et de recevoir des évaluations instantanées.",
+   "Conçu pour se substituer en partie aux exercices pratiques traditionnels supervisés par des responsables souvent surmenés, le système fonctionne comme un simulateur de vol pour les équipes commerciales. Les employés peuvent ainsi répéter des argumentaires de vente ou des situations de gestion sans risquer de compromettre de réelles opportunités commerciales avec de vrais clients.",
+   "Selon les données communiquées par l'entreprise, cet entraînement virtuel permettrait d'améliorer significativement les compétences relationnelles et techniques des apprenants en quelques semaines. L'algorithme s'appuie sur des normes de référence sectorielles et des enregistrements d'appels pour affiner ses retours, tentant ainsi de fournir un accompagnement pertinent et conforme aux exigences réglementaires européennes.",
+   "Cependant, cette automatisation croissante des interactions professionnelles suscite des débats sur le bien-être au travail. Des études et observateurs soulignent le risque d'accentuer l'isolement et la déconnexion chez les salariés, en particulier les plus jeunes, qui pourraient regretter la spontanéité et la chaleur des échanges humains face à des tuteurs numériques.",
+   "Face à ces défis, l'avenir de ces outils dépendra de leur capacité à compléter le mentorat humain plutôt qu'à le remplacer totalement. Alors que l'intégration de l'intelligence artificielle dans les processus RH se poursuit, l'enjeu consistera à trouver un équilibre entre l'efficacité opérationnelle recherchée par les directions et la préservation du lien social en entreprise."
+  ],
+  "lexique": [
+   {
+    "terme": "Avatar IA",
+    "definition": "Représentation visuelle numérique et interactive animée par des algorithmes d'intelligence artificielle capable de communiquer de manière autonome."
+   },
+   {
+    "terme": "Charge cognitive",
+    "definition": "Niveau de sollicitation de la mémoire de travail et des capacités mentales d'une personne lors de l'exécution d'une tâche."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'outil utilise des avatars vidéo animés par l'intelligence artificielle pour simuler des entretiens et des jeux de rôle interactifs avec les employés, en s'appuyant sur des bases de données et des enregistrements d'appels pour évaluer les performances.",
+   "innovation": "L'automatisation du coaching managérial et des simulations de vente par le biais d'avatars vidéo interactifs conformes aux normes de protection des données.",
+   "applications": "Formation professionnelle, intégration des salariés, entraînement aux techniques de vente et développement des compétences relationnelles en entreprise.",
+   "limites": "Risque d'isolement et de perte de lien social pour les salariés, absence de référence standardisée du secteur pour mesurer l'efficacité, et imprévisibilité potentielle des réactions de l'avatar."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Synthesia",
+  "lieu": {
+   "nom": "Londres, Royaume-Uni",
+   "lat": 51.507,
+   "lon": -0.128
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-24T14:27:30.415Z",
+  "dateOriginale": "2026-12-24T14:23:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/les-avatars-ia-pourraient-permettre-aux-managers-surmenes-de-souffler-un-peu-mais-a-quel-prix-510949.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Les avatars IA pourraient permettre aux managers surmenés de souffler un peu… mais à quel prix ?",
+    "date": "2026-12-24T14:23:26.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPMkx5a0Fkdjk2YVprLVRDX0NFUFhQTjdYcUswc05ZWDFiSXNGQmJKR3QyRlpjSmdLblJnVkswcVBTZ0JUN2xQZzREbDRjWnRWWTNZbnhVMENSNllPSWVSWmhGcDdiUDhZaHR4RVVMeXRUcHZfMXFXdmJ2WVJ4bHVwN24wTDR2YWJieERqZ3R4Z0h1RkJfYk45VmpnQW9YSFpJNkJfYjdsVTY5NFUyb0syNDlVYUQ1MkNpSDE2TERrSUpJbWc3NWJobUhWeEljMTNnT0E?oc=5",
+    "titre": "Les avatars IA pourraient permettre aux managers surmenés de souffler un peu… mais à quel prix",
+    "date": "2026-12-24T14:23:26.000Z",
+    "langue": "fr",
+    "extrait": "Les avatars IA pourraient permettre aux managers surmenés de souffler un peu… mais à quel prix. Les avatars IA pourraient permettre aux managers surmenés de souffler un peu… mais à quel prix ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "dd46f90b8d",
   "titre": "Quantification de Qwen4-35B-A3B : quel impact sur les performances ?",
   "titreOriginal": "La quantification à l’épreuve : on a testé 12 versions de Qwen4-35B-A3B, de BF16 à Q1",
@@ -85546,185 +85740,5 @@
   ],
   "photosOK": 2,
   "videoFr": true
- },
- {
-  "id": "d5512f25d6",
-  "titre": "L'intelligence artificielle menace des millions d'emplois",
-  "titreOriginal": "Ces métiers que l’intelligence artificielle pourrait faire disparaître d’ici 2030",
-  "chapo": "Un rapport de l'Organisation Internationale du Travail met en garde contre l'impact de l'IA générative sur les métiers de bureau.",
-  "resume": "L'intelligence artificielle expose près d'un quart des emplois mondiaux à des transformations ou à des risques de disparition, touchant particulièrement les secteurs administratifs et intellectuels dans les pays riches. Les métiers manuels apparaissent quant à eux paradoxalement mieux préservés face à cette automatisation.",
-  "corps": [
-   "Selon un rapport de l'Organisation Internationale du Travail (OIT), l'intelligence artificielle menace ou transforme l'équivalent de 834 millions d'emplois à travers le monde. Les secteurs les plus touchés concernent l'administration, la finance, le droit, les ressources humaines, ainsi que la création et le commerce, où des outils comme les grands modèles de langage automatisent des tâches de rédaction ou d'analyse.",
-   "En France, une étude de Coface et de l'Observatoire des emplois menacés et émergents indique un net ralentissement des recrutements, avec une baisse de 20 à 35 % des offres d'emploi pour les professions exposées. Les pays à revenu élevé sont les plus touchés, avec 34 % d'emplois exposés contre 11 % dans les pays à faible revenu, les femmes étant statistiquement plus concernées en raison de la structure du marché du travail."
-  ],
-  "lexique": [
-   {
-    "terme": "Modèle de langage",
-    "definition": "Programme informatique entraîné sur de vastes quantités de textes pour comprendre et générer du langage humain."
-   }
-  ],
-  "videos": [
-   "p9eh357Lsro"
-  ],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.pztpQKzkNId2gQUNMkBHRA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Yahoo Finance",
-   "lien": "https://fr.finance.yahoo.com/actualites/m%C3%A9tiers-lintelligence-artificielle-menace-073620895.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "non précisé",
-   "applications": "Automatisation de tâches administratives, rédaction de courriers, analyse financière et création visuelle."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Organisation internationale du travail",
-  "lieu": {
-   "nom": "Genève, Suisse",
-   "lat": 46.204,
-   "lon": 6.143
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 46,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T08:43:18.284Z",
-  "dateOriginale": "2026-12-17T08:33:55.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/17/ces-metiers-que-lintelligence-artificielle-pourrait-faire-disparaitre-dici-2030/",
-    "titre": "Ces métiers que l’intelligence artificielle pourrait faire disparaître d’ici 2030",
-    "date": "2026-12-17T08:33:55.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/North_Carolina_National_Guard_%2848677621826%29.jpg/1280px-North_Carolina_National_Guard_%2848677621826%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "The National Guard Master Sgt. Nathan Clark/145th Airlift Wing, Public Affairs N — Public domain, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:North_Carolina_National_Guard_(48677621826).jpg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "b5530164a0",
-  "titre": "Atlas de Boston Dynamics franchit un cap chez Hyundai",
-  "titreOriginal": "ZDNET Morning 17/12/2026 : Paiement par carte bancaire RATP, Avocats et IA, Une solution pour limiter la casse côté courriels,...",
-  "chapo": "Le robot humanoïde Atlas fait ses preuves en milieu industriel avec un taux de réussite élevé dans une usine automobile.",
-  "resume": "Le robot humanoïde Atlas, développé par Boston Dynamics, a été testé avec succès dans une usine automobile de Hyundai. Affichant un taux de réussite de 98 % dans les tâches logistiques, il illustre les progrès de l'automatisation avancée.",
-  "corps": [
-   "L'entreprise Boston Dynamics a récemment mis en lumière les performances de son robot humanoïde Atlas au sein d'une usine de fabrication automobile du groupe Hyundai située en Géorgie. Conçu pour exécuter des tâches physiques complexes, le robot a été filmé en train d'enchaîner des missions de tri et d'ordonnancement de pièces détachées, démontrant ainsi sa capacité à opérer dans un environnement industriel réel.",
-   "Au cours de ces essais, Atlas a atteint un taux de réussite de 98 % dans l'exécution de ses séquences de travail. Le système a également montré sa capacité à s'adapter aux imprévus, par exemple en ramassant de manière autonome une pièce qui venait de tomber au sol, nécessitant seulement une intervention ou une assistance humaine toutes les vingt minutes en moyenne.",
-   "Cette expérimentation marque une étape importante dans l'intégration de la robotique humanoïde bipède au sein des chaînes de logistique et de production automobile. Jusqu'à présent cantonnés à des démonstrations en laboratoire ou à des mouvements préprogrammés très stricts, ces robots gagnent en autonomie et en polyvalence grâce aux progrès conjoints de la mécanique et des logiciels de perception.",
-   "L'adoption de telles technologies dans l'industrie manufacturière vise à épauler les opérateurs humains sur des tâches particulièrement répétitives ou physiquement exigeantes. Si les résultats observés chez Hyundai témoignent d'une maturité technique croissante, la généralisation de ces robots humanoïdes dans les usines nécessitera encore des phases d'optimisation pour réduire la fréquence des interventions humaines."
-  ],
-  "lexique": [
-   {
-    "terme": "Robot humanoïde",
-    "definition": "Un robot doté d'une morphologie générale similaire à celle de l'être humain, incluant généralement un tronc, une tête, deux bras et deux jambes."
-   },
-   {
-    "terme": "Logistique industrielle",
-    "definition": "Ensemble des techniques et des flux physiques gérant l'approvisionnement, le stockage et la distribution des pièces et des matériaux au sein d'une usine."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2022_-_On_the_floor_SM7_6945_%2852472784103%29.jpg/1280px-2022_-_On_the_floor_SM7_6945_%2852472784103%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Web Summit — CC BY 2.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:2022_-_On_the_floor_SM7_6945_(52472784103).jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le robot utilise des systèmes de vision et des algorithmes de contrôle pour percevoir son environnement, identifier les objets, planifier ses déplacements et manipuler des pièces de manière autonome.",
-   "innovation": "L'intégration réussie d'un robot humanoïde bipède capable de trier des composants et de rattraper des objets tombés dans une usine automobile active.",
-   "applications": "Logistique industrielle, tri de pièces détachées, assistance sur les chaînes de montage et manutention automatisée.",
-   "limites": "Nécessite encore une assistance humaine régulière, soit environ une intervention toutes les vingt minutes."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Boston Dynamics",
-  "lieu": {
-   "nom": "Waltham, États-Unis",
-   "lat": 42.388,
-   "lon": -71.243
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "robotique",
-  "verifieWeb": true,
-  "score": 61,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-17T08:32:24.599Z",
-  "dateOriginale": "2026-12-17T08:23:08.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/actualites/zdnet-morning-17-12-2026-paiement-par-carte-bancaire-ratp-avocats-et-ia-une-solution-pour-limiter-la-casse-cote-courriels-510386.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "ZDNET Morning 17/12/2026 : Paiement par carte bancaire RATP, Avocats et IA, Une solution pour limiter la casse côté courriels,...",
-    "date": "2026-12-17T08:23:08.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "ZDNET",
-    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOQU56dmF2akhja241RG92ODdKdS13YVRHWkxmZklicEY1a3M0dGpoT201Umd6Zk00eXlMY3RDT2o5OXNncUZ3N1VLM052SldhY01sY2dRQ1hpRWQxV1BDc2hfR3VMSUFULUtSeGhPcURvZUI1V1ozU2hzOUdvWXdkaVlyQlJlZmZqN09CaHpYdHdRM3JhYzBIWldOS1YyYTVYek9qUWtnSFRnY2hMSk5WamVaY1c0Z0VHb002Y1FpS1BaYnIxQlJlZFczQVV6cmhTZG5jVl9oYzdOY09YY2ppZzM1WS1IS2JlUlhfWFRMNnRJZGVacm84?oc=5",
-    "titre": "ZDNET Morning 17/12/2026 : Paiement par carte bancaire RATP, Avoc ...",
-    "date": "2026-12-17T08:23:08.000Z",
-    "langue": "fr",
-    "extrait": "ZDNET Morning 17/12/2026 : Paiement par carte bancaire RATP, Avoc .... ZDNET Morning 17/12/2026 : Paiement par carte bancaire RATP, Avoc ... ZDNET",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://media.techeblog.com/images/boston-dynamics-atlas-spot-robot-dance.jpg",
-    "credit": "Photo : techeblog.com",
-    "lien": "https://www.techeblog.com/boston-dynamics-atlas-spot-robot-dance/",
-    "ia": false
-   },
-   {
-    "url": "https://www.slashgear.com/img/gallery/boston-dynamics-atlas-robot-just-got-a-major-upgrade-heres-what-it-can-do/l-intro-1767942359.jpg",
-    "credit": "Photo : memesita.com",
-    "lien": "https://www.memesita.com/boston-dynamics-atlas-robot-new-features-future-uses/",
-    "ia": false
-   },
-   {
-    "url": "https://gagadget.com/media/post_big2/boston-dynamics-atlas.webp",
-    "credit": "Photo : gagadget.com",
-    "lien": "https://gagadget.com/uk/691255-boston-dynamics-zapuskaie-virobnitstvo-gumanoyidnogo-atlas-pershi-roboti-otrimaie-hyundai-i-google-deepmind/",
-    "ia": false
-   },
-   {
-    "url": "https://s.yimg.com/os/creatr-uploaded-images/2021-09/ee3ff320-163c-11ec-bfdb-2a50419e0cd5",
-    "credit": "Photo : engadget.com",
-    "lien": "https://www.engadget.com/boston-dynamics-spot-robot-dog-3-update-161912759.html",
-    "ia": false
-   },
-   {
-    "url": "https://media.techeblog.com/images/boston-dynamics-robot-artificial-intelligence-dance.jpg",
-    "credit": "Photo : techeblog.com",
-    "lien": "https://www.techeblog.com/boston-dynamics-atlas-robot-artificial-intelligence-dance/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
  }
 ]
