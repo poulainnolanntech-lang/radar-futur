@@ -118917,5 +118917,85 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "76603d6d2a",
+  "titre": "Web skimming : quand votre navigateur devient une faille de sécurité",
+  "titreOriginal": "Web skimming : cette technique permet de voler vos données bancaires pendant vos achats en ligne",
+  "chapo": "Le web skimming, ou « formjacking », est une menace informatique insidieuse qui détourne vos données bancaires directement depuis votre navigateur, sans altérer l'apparence des sites marchands.",
+  "resume": "Cette technique de piratage consiste à injecter un script malveillant dans des pages web pour intercepter les saisies des utilisateurs en temps réel. Le chiffrement HTTPS classique ne protège pas contre cette menace, car le code malveillant s'exécute localement dans le navigateur.",
+  "corps": [
+   "Le web skimming, aussi appelé attaque Magecart, repose sur l'injection de scripts malveillants, généralement en JavaScript, au sein de sites e-commerce légitimes ou via des services tiers (outils de statistiques, modules de chat ou extensions de paiement). Lorsqu'un utilisateur remplit un formulaire de paiement, le script espion capture les données saisies — numéros de carte, cryptogrammes, identifiants — et les transmet instantanément à un serveur contrôlé par des cybercriminels.",
+   "La dangerosité de cette méthode réside dans sa discrétion : le processus d'achat se déroule normalement pour le client, qui reçoit sa confirmation de commande, tandis que ses informations bancaires sont dérobées en parallèle. Le protocole HTTPS, bien qu'essentiel pour sécuriser les échanges, est ici inopérant, car il protège le transfert de données entre le client et le serveur, mais ne peut empêcher l'exécution d'un code malveillant déjà présent sur la page web visitée."
+  ],
+  "lexique": [
+   {
+    "terme": "Web skimming",
+    "definition": "Technique de cyberattaque consistant à injecter un code malveillant dans une page web pour intercepter les données saisies par les utilisateurs dans des formulaires."
+   },
+   {
+    "terme": "Formjacking",
+    "definition": "Autre nom du web skimming, faisant référence au détournement des formulaires de saisie sur les sites web."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image5.slideserve.com/11071186/what-is-magecart-attack-n.jpg",
+   "credit": "Photo : slideserve.com",
+   "lien": "https://www.slideserve.com/sysvoot/what-is-magecart-attack",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Un script malveillant est injecté dans une page web. Lors de la saisie d'un formulaire, ce script intercepte les données (numéro de carte, nom, adresse) et les exfiltre vers un serveur distant avant même qu'elles ne soient traitées par le site marchand.",
+   "applications": "Vol de données bancaires, usurpation d'identité, collecte d'identifiants de connexion pour des campagnes de phishing ultérieures."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Magecart",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T10:57:21.093Z",
+  "dateOriginale": "2026-12-17T10:30:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/17/web-skimming-cette-technique-permet-de-voler-vos-donnees-bancaires-pendant-vos-achats-en-ligne/",
+    "titre": "Web skimming : cette technique permet de voler vos données bancaires pendant vos achats en ligne",
+    "date": "2026-12-17T10:30:58.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieuEssai": 1,
+  "galerie": [
+   {
+    "url": "https://images.ctfassets.net/yewqr8zk7e5s/migrated-b4e8d9de7ac0e835f5e2c78e3b0e7caed51a50a2/c1d22bb798caae765622b31c50bc91e6/magecart-attack.png?w=652&h=402&q=80&fm=jpg",
+    "credit": "Photo : packetlabs.net",
+    "lien": "https://www.packetlabs.net/posts/magecart-creditcard-attacks/",
+    "ia": false
+   },
+   {
+    "url": "https://www.vaimo.com/_next/image/?url=https:%2F%2Fimages.ctfassets.net%2Fuhjf3e8n6xht%2F1Ay47KsDEgpnXLXbBM16nF%2Fa2ad49b454edcda7ea52d6c334f91e78%2Fupdate-magecart-attacks-what-are-they-and-how-to-protect-your-business-linkedin-2.png&w=3840&q=75",
+    "credit": "Photo : vaimo.com",
+    "lien": "https://www.vaimo.com/blog/magecart-attacks-protect-your-business/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bleepstatic.com/content/posts/2019/10/04/magecart.jpg",
+    "credit": "Photo : bleepingcomputer.com",
+    "lien": "https://www.bleepingcomputer.com/news/security/magecart-impacts-hundreds-of-thousands-of-websites-still-growing/",
+    "ia": false
+   }
+  ]
  }
 ]
