@@ -1,5 +1,78 @@
 [
  {
+  "id": "7d20ae5d57",
+  "titre": "Fisker Ocean : des propriétaires créent leur propre OS",
+  "titreOriginal": "Fisker Ocean : deux ans après la faillite, des propriétaires créent leur propre système d'exploitation",
+  "chapo": "Suite à la faillite du constructeur, une communauté d'ingénieurs et de propriétaires a développé un système d'exploitation alternatif pour le SUV électrique.",
+  "resume": "Face à l'abandon de leur véhicule après la liquidation de la marque, des propriétaires et développeurs ont conçu un nouveau système d'exploitation. Cette solution logicielle alternative vise à corriger les bugs et à ajouter des fonctionnalités inédites.",
+  "corps": [
+   "Deux ans après la faillite du fabricant du SUV électrique, les automobilistes se retrouvaient sans support officiel pour les mises à jour et les services connectés. Pour pallier cette absence, un groupe d'ingénieurs baptisé UNFISKERED a pris les choses en main en concevant un système d'exploitation entièrement inédit pour le véhicule.",
+   "À l'origine, le modèle souffrait de nombreux bugs informatiques et de promesses non tenues en matière d'équipements logiciels avant la disparition de l'entreprise. Ce nouveau logiciel développé par la communauté doit permettre de redonner vie aux fonctionnalités du véhicule et d'introduire des options que la marque n'avait pas eu le temps de finaliser."
+  ],
+  "lexique": [
+   {
+    "terme": "Système d'exploitation (OS)",
+    "definition": "Ensemble de programmes qui dirige le fonctionnement d'un appareil électronique et gère ses logiciels."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bevolt.com/media/2026/12/fisker_ocean_motorworld_munich_1x7a0120-scaled.jpg",
+   "credit": "Photo : Automobile Propre",
+   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/358305-fisker-ocean-systeme-exploitation-proprietaires/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système d'exploitation alternatif est conçu par une équipe indépendante pour remplacer le logiciel d'origine du véhicule et gérer ses fonctions connectées et multimédias.",
+   "applications": "Maintenance et mise à jour logicielle de véhicules électriques dont le constructeur a disparu du marché."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Fisker Ocean",
+  "lieu": {
+   "nom": "Californie, États-Unis",
+   "lat": 36.778,
+   "lon": -119.418
+  },
+  "produitsCites": [
+   {
+    "nom": "Fisker Ocean"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-25T18:03:51.553Z",
+  "dateOriginale": "2026-12-25T18:02:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/voitures-electriques/358305-fisker-ocean-systeme-exploitation-proprietaires/",
+    "titre": "Fisker Ocean : deux ans après la faillite, des propriétaires créent leur propre système d'exploitation",
+    "date": "2026-12-25T18:02:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Fisker_Ocean_Motorworld_Munich_1X7A0079.jpg/1280px-Fisker_Ocean_Motorworld_Munich_1X7A0079.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Alexander-93 — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Fisker_Ocean_Motorworld_Munich_1X7A0079.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "06dd8dc02a",
   "titre": "Toyota et Nissan en discussion autour de moteurs hybrides",
   "titreOriginal": "Toyota pourrait voler au secours de Nissan, mais dément vouloir entrer au capital",
@@ -85598,120 +85671,6 @@
   "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "3509a7a576",
-  "titre": "Cybersécurité : une faille critique 10/10 exploite activement les pare-feu Cisco",
-  "titreOriginal": "Une faille critique dans les pare-feux Cisco activement exploitée",
-  "chapo": "Une vulnérabilité d'exécution de code à distance dans les pare-feu Cisco ASA et FTD permet aux attaquants de prendre le contrôle total des équipements sans authentification.",
-  "resume": "Cisco a révélé le 16 décembre 2026 une faille critique (CVE-2026-131524) dans ses pare-feu, déjà corrigée en septembre mais activement exploitée depuis novembre. Cette vulnérabilité, notée 10 sur 10, permet d'exécuter du code avec les privilèges root via le serveur web VPN. Les entreprises sont appelées à mettre à jour leurs systèmes et à vérifier si elles ont déjà été compromises.",
-  "corps": [
-   "Le 16 décembre 2026, Cisco a publié un bulletin de sécurité alertant sur une vulnérabilité critique référencée CVE-2026-131524, affectant ses logiciels Secure Firewall Adaptive Security Appliance (ASA) et Secure Firewall Threat Defense (FTD). Cette faille d'exécution de code à distance (RCE) affiche un score CVSS 3.1 maximal de 10. Elle résulte d'une mauvaise gestion d'un tampon mémoire dans le serveur web VPN. En envoyant des requêtes HTTP spécifiques, un attaquant peut provoquer un déni de service ou exécuter du code arbitraire avec les privilèges root, sans nécessiter d'authentification préalable ni d'interaction utilisateur.",
-   "L'équipe de réponse aux incidents de sécurité de Cisco (PSIRT) avait connaissance de l'exploitation active de cette faille dès novembre 2026. La particularité de cette alerte réside dans le fait que la CVE-2026-131524 était déjà corrigée dans les versions de durcissement logiciel diffusées par Cisco en septembre 2026, soit trois mois avant sa divulgation publique. Les entreprises ayant installé ces mises à jour sont donc protégées contre cette vulnérabilité spécifique, mais celles qui n'ont pas mis à jour restent exposées.",
-   "Cette faille ne concerne pas toutes les installations, mais uniquement celles exécutant une version logicielle affectée sur lesquelles sont activés les services SSL VPN ou les accès distants VPN IKEv2 avec les services clients associés. Le logiciel d'administration centralisée Secure Firewall Management Center (FMC) n'est pas concerné. Selon les chercheurs de Censys, sur quelque 132 000 hôtes ASA et FTD accessibles depuis Internet, environ 88 000 répondent aux sondes du serveur web VPN, bien que le nombre exact d'équipements vulnérables reste inconnu faute d'identification des versions logicielles.",
-   "La compromission d'un pare-feu peut avoir des conséquences graves : un attaquant disposant des privilèges root pourrait modifier les règles de filtrage, accéder aux informations transitant par l'équipement ou faciliter une intrusion dans d'autres systèmes du réseau. L'agence américaine CISA a inscrit cette vulnérabilité dans son catalogue des vulnérabilités activement exploitées (KEV). Les chercheurs de Rapid7 recommandent une mise à jour urgente, accompagnée d'investigations pour détecter une éventuelle compromission antérieure, car l'installation d'un correctif ne garantit pas l'intégrité d'un équipement déjà compromis.",
-   "Cisco a également publié le même jour un second bulletin détaillant quatre autres vulnérabilités affectant les fonctionnalités SSL VPN (CVE-2026-131525, CVE-2026-131526, CVE-2026-131527 et CVE-2026-131529). Ces failles ne sont pas couvertes par les correctifs de septembre. Les entreprises doivent donc vérifier leurs équipements et privilégier les versions logicielles intégrant l'ensemble des corrections. Le CERT-EU appelle les organisations concernées à actualiser leurs équipements sans attendre.",
-   "Depuis juillet 2026, Cisco a réorganisé la publication de ses bulletins de sécurité pour absorber la multiplication des découvertes de vulnérabilités à l'aide de l'intelligence artificielle. L'équipementier regroupe désormais une partie des failles par catégorie et programme ses divulgations deux fois par mois, tout en prévoyant des exceptions en cas d'exploitation avérée. Cette nouvelle approche soulève des questions sur la rapidité de la communication en cas de menace critique, comme l'a montré le délai de trois mois entre la correction et la divulgation de la CVE-2026-131524."
-  ],
-  "lexique": [
-   {
-    "terme": "RCE (Remote Code Execution)",
-    "definition": "Exécution de code à distance : une vulnérabilité qui permet à un attaquant d'exécuter des commandes ou du code sur un système distant sans y être autorisé."
-   },
-   {
-    "terme": "CVSS (Common Vulnerability Scoring System)",
-    "definition": "Système de notation standardisé des vulnérabilités, allant de 0 à 10. Un score de 10 indique une gravité maximale."
-   },
-   {
-    "terme": "IKEv2 (Internet Key Exchange version 2)",
-    "definition": "Un protocole de sécurité utilisé pour établir des connexions VPN sécurisées, permettant l'échange de clés et l'authentification des parties."
-   },
-   {
-    "terme": "KEV (Known Exploited Vulnerabilities)",
-    "definition": "Catalogue de l'agence américaine CISA listant les vulnérabilités activement exploitées par des attaquants dans le monde réel."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/cisco_faille_critique_pare_feux_asa_ftd_jpg_7ddad863ad.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/une-faille-critique-dans-les-pare-feux-cisco-activement-exploitee",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La vulnérabilité exploite une erreur de gestion de tampon mémoire (buffer overflow) dans le serveur web VPN des pare-feu Cisco. Un attaquant envoie des requêtes HTTP spécialement conçues qui provoquent un débordement de mémoire, permettant soit de faire planter le système (déni de service), soit d'exécuter du code arbitraire avec les privilèges root.",
-   "innovation": "L'innovation principale réside dans l'utilisation de l'intelligence artificielle par Cisco pour détecter et cataloguer un volume croissant de vulnérabilités, ce qui a conduit à une réorganisation de la stratégie de divulgation des correctifs de sécurité.",
-   "applications": "Cette faille affecte les pare-feu professionnels utilisés pour sécuriser les infrastructures informatiques des entreprises, en particulier ceux configurés avec des services VPN SSL ou IKEv2 pour l'accès distant.",
-   "limites": "Le correctif ne permet pas de détecter ou de retirer un attaquant qui a déjà compromis l'équipement. De plus, pour certaines branches logicielles (ASA 9.19 et FTD 7.3), Cisco ne mentionne pas de version corrective spécifique, ce qui complique la remédiation."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Cisco Systems",
-  "lieu": {
-   "nom": "San Jose, États-Unis",
-   "lat": 37.338,
-   "lon": -121.886
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 61,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-17T12:35:05.652Z",
-  "dateOriginale": "2026-12-17T12:30:00.000Z",
-  "majLe": "2026-12-17T14:44:37.091Z",
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/une-faille-critique-dans-les-pare-feux-cisco-activement-exploitee",
-    "titre": "Une faille critique dans les pare-feux Cisco activement exploitée",
-    "date": "2026-12-17T12:30:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "KarloBag.eu",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPa2FkaFRTelJpVjNWVm5ELWswNkNEOU5jVEVxV1AwRGJhbU82Mkc1ZFJTU3JnSVlZQ3J4TlZjb1BOTGFKUVZRa2Foc01NQWZBMTJMTTMtU3BidThkYXZzSzlaVnR2NUZrV292aU92R1R5ekg0bjlLNVBXN2x3djUycWczZzJObmFRN3NMbXozZjR4OWl4SHZKNzhTRXBxbEZpOGtlaVJBOWx6eVNsaFJJOGtKTXRJVEg0OWZPQzRrRQ?oc=5",
-    "titre": "Cisco ASA et FTD : une faille critique exploitée activement",
-    "date": "2026-12-17T08:56:09.000Z",
-    "langue": "fr",
-    "extrait": "Cisco ASA et FTD : une faille critique exploitée activement. Cisco ASA et FTD : une faille critique exploitée activement KarloBag.eu",
-    "verification": true
-   },
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644938-cisco-devoile-une-faille-notee-10-sur-10-dans-le-vpn-de-ses-pare-feu-activement-exploitee-par-des-pirates.html",
-    "titre": "Cisco dévoile une faille notée 10 sur 10 dans le VPN de ses pare-feu, activement exploitée par des pirates",
-    "date": "2026-12-17T14:32:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/sergeitokmakov_gavel_7233485_1920_fb61647c6f.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/une-faille-critique-dans-les-pare-feux-cisco-activement-exploitee",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/php_correctifs_failles_critiques_securite_dda51d4a1d.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/une-faille-critique-dans-les-pare-feux-cisco-activement-exploitee",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/Sans_titre_24_novembre_2026_a_22_48_07_40e0add1c1.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/une-faille-critique-dans-les-pare-feux-cisco-activement-exploitee",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]
