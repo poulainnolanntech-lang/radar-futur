@@ -1,5 +1,95 @@
 [
  {
+  "id": "14c0a8c094",
+  "titre": "NVIDIA App : un bug d'indexation sature le SSD et le processeur",
+  "titreOriginal": "NVIDIA App sollicite fortement le processeur et le SSD au démarrage de Windows après une capture d'écran",
+  "chapo": "Un problème connu dans la superposition de NVIDIA App provoque des réindexations massives de la galerie de captures, générant jusqu'à 30 Go d'écritures sur le disque système à chaque démarrage.",
+  "resume": "La superposition de NVIDIA App réécrit intégralement son fichier d'index après chaque capture d'écran, ce qui peut déclencher une réindexation complète de la galerie au démarrage de Windows. Cette opération sollicitant fortement le processeur et le SSD, elle peut ralentir le système et augmenter l'usure du disque, bien que l'impact sur l'endurance totale reste faible pour un usage standard.",
+  "corps": [
+   "Un utilisateur du forum GeForce a identifié une anomalie dans le fonctionnement de NVIDIA App, le logiciel de gestion des cartes graphiques. La superposition, qui permet de prendre des captures en jeu, enregistre une empreinte numérique (CRC) de la galerie. Si cette empreinte est mal calculée ou modifiée après une capture, le logiciel considère à tort que la bibliothèque a changé au prochain démarrage. Il lance alors une réindexation complète, réécrivant le fichier d'index UGCTracker.json une fois par fichier présent dans la galerie.",
+   "Sur un PC équipé de 27 000 captures, cette opération a généré environ 30 Go d'écritures sur le SSD système et a saturé le processeur pendant près de 40 minutes. Bien que 6 971 Go d'écritures aient été demandés sur sept semaines, l'usure réelle du SSD (limitée par le système de fichiers) n'a consommé que 0,5 % de l'endurance totale d'un disque de 1 To. Les utilisateurs disposant de grandes galeries de captures ou de vidéos sont les plus concernés par cette surcharge inutile au démarrage de Windows."
+  ],
+  "lexique": [
+   {
+    "terme": "Réindexation",
+    "definition": "Processus par lequel un logiciel rescanne et réorganise ses fichiers pour mettre à jour sa base de données ou son index."
+   },
+   {
+    "terme": "Endurance du SSD",
+    "definition": "Capacité totale d'écritures qu'un disque SSD peut supporter avant de voir sa performance chuter ou son usure devenir critique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2489380/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645766-nvidia-app-bug-capture-ecran-ssd-30-go-demarrage.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le logiciel compare une empreinte numérique (CRC) de la galerie de captures. En cas de divergence, il réécrit l'intégralité du fichier d'index (UGCTracker.json) pour chaque fichier présent, provoquant une charge élevée sur le CPU et le SSD.",
+   "applications": "Optimisation de la gestion des ressources système pour les joueurs utilisant intensivement la fonction de capture d'écran de NVIDIA."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "NVIDIA",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-25T12:21:16.453Z",
+  "dateOriginale": "2026-12-25T12:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645766-nvidia-app-bug-capture-ecran-ssd-30-go-demarrage.html",
+    "titre": "NVIDIA App sollicite fortement le processeur et le SSD au démarrage de Windows après une capture d'écran",
+    "date": "2026-12-25T12:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/c95992602489380/1600x900/smart/nvidia-app.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645766-nvidia-app-bug-capture-ecran-ssd-30-go-demarrage.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2488339/raw.webp?fit=smartCrop&width=720&height=300&hash=abd9d1a4cd447ea21f2feefea4e2b29fde6b5e28",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645766-nvidia-app-bug-capture-ecran-ssd-30-go-demarrage.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486047/raw.webp?fit=smartCrop&width=720&height=300&hash=9f0c2b6fbbf7de4501f727cf4d8fd5199ff02245",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645766-nvidia-app-bug-capture-ecran-ssd-30-go-demarrage.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2318472/raw.webp?fit=smartCrop&width=720&height=300&hash=93043d8fcd6f2858ebd1698264bb237216fa977b",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645766-nvidia-app-bug-capture-ecran-ssd-30-go-demarrage.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "028658f793",
   "titre": "iOS 27 : la nouvelle détection d'usurpation d'identité pour bloquer les arnaques",
   "titreOriginal": "iPhone ou iPad de vos proches sous iOS 27 : activez cette fonction anti-arnaques cachée avant de repartir des fêtes",
@@ -77,7 +167,7 @@
   ],
   "sourcesRedigees": 2,
   "themeOK": true,
-  "photosOK": 1,
+  "photosOK": 2,
   "videoFr": true
  },
  {
@@ -85586,99 +85676,5 @@
   "themeOK": true,
   "photosOK": 2,
   "galerie": []
- },
- {
-  "id": "83b5cd1653",
-  "titre": "Apple : deux fonctions IA pour montres reportées",
-  "titreOriginal": "Pourquoi Apple reporte deux nouveautés majeures de sa montre liées à l’IA",
-  "chapo": "Face aux critiques sur la protection de la vie privée, Apple diffère le lancement de \"Siri Recap\" et \"Live Rewind\" sur ses dernières montres connectées.",
-  "resume": "Apple a suspendu le déploiement de deux fonctionnalités d'intelligence artificielle sur ses Apple Watch Series 12 et Ultra 4. La firme souhaite améliorer ces outils face aux inquiétudes concernant la confidentialité des données et le consentement des interlocuteurs.",
-  "corps": [
-   "Initialement prévues pour accompagner les Apple Watch Series 12 et Ultra 4, les fonctionnalités \"Siri Recap\" et \"Live Rewind\" ne seront finalement pas intégrées à la mise à jour watchOS 27.3. Ces outils, basés sur l'intelligence artificielle, permettaient respectivement de générer des résumés automatiques de conversations et de réécouter les 15 dernières secondes d'un échange audio.",
-   "Ce report fait suite à des inquiétudes soulevées par des associations de défense de la vie privée. Les critiques pointent l'enregistrement permanent des conversations sans consentement explicite des interlocuteurs, ainsi que le traitement des données audio via l'infrastructure \"Private Cloud Compute\" d'Apple. La firme a indiqué vouloir prendre le temps d'améliorer ces outils en tenant compte des retours utilisateurs, bien qu'ils restent accessibles dans les versions bêta hors Europe."
-  ],
-  "lexique": [
-   {
-    "terme": "Private Cloud Compute",
-    "definition": "Infrastructure de serveurs sécurisée d'Apple conçue pour traiter les requêtes complexes liées à l'intelligence artificielle tout en garantissant la confidentialité des données."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/watch-compare-series-12-202609?wid=520&hei=520&fmt=png-alpha&.v=eEpjZGlsbzI4YmtuR2pKQXNDTzZ5M0ZLRG9pNmhWMEtWWTF2Vk1nWEZPbERrbkNTUjRjeWMzS083WGlUYmh1ZjAzOVFHb3N0MkVmS01ZcFh0d1Y4R25yZ1VoS3RaaGR1amtBSWJUdGZlM2M",
-   "credit": "Photo : apple.com",
-   "lien": "https://www.apple.com/ie/shop/buy-watch/apple-watch/46mm-gps-space-grey-aluminium-olive-sport-loop",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'IA analyse les flux audio captés par le microphone de la montre pour transcrire et résumer les échanges ou permettre une relecture rapide des derniers instants capturés.",
-   "applications": "Assistance lors de réunions professionnelles ou de rendez-vous médicaux pour faciliter la prise de notes et la mémorisation d'informations."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Apple Watch",
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.332,
-   "lon": -122.031
-  },
-  "produitsCites": [
-   {
-    "nom": "Apple Watch Series 12"
-   },
-   {
-    "nom": "Apple Watch Ultra 4"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T11:45:42.112Z",
-  "dateOriginale": "2026-12-17T11:33:12.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/17/pourquoi-apple-reporte-deux-nouveautes-majeures-de-sa-montre-liees-a-lia/",
-    "titre": "Pourquoi Apple reporte deux nouveautés majeures de sa montre liées à l’IA",
-    "date": "2026-12-17T11:33:12.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://i.blogs.es/c263cf/series-12/840_560.jpeg",
-    "credit": "Photo : applesfera.com",
-    "lien": "https://www.applesfera.com/nuevo/apple-watch-series-12-informacion",
-    "ia": false
-   },
-   {
-    "url": "https://www.apple.com/newsroom/images/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/article/Apple-Watch-Series-12-Natural-Titanium-with-Milanese-Loop-260909_inline.jpg.large_2x.jpg",
-    "credit": "Photo : images.apple.com",
-    "lien": "https://images.apple.com/uk/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
-    "ia": false
-   },
-   {
-    "url": "https://www.apple.com/newsroom/images/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/article/Apple-Watch-Series-12-Shazam-260909_inline.jpg.large_2x.jpg",
-    "credit": "Photo : apple.com",
-    "lien": "https://www.apple.com/uk/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
-    "ia": false
-   },
-   {
-    "url": "https://www.apple.com/newsroom/images/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/article/Apple-Watch-Series-12-daytime-vitals-260909_inline.jpg.large.jpg",
-    "credit": "Photo : apple.com",
-    "lien": "https://www.apple.com/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
-    "ia": false
-   }
-  ]
  }
 ]
