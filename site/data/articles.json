@@ -1,5 +1,180 @@
 [
  {
+  "id": "e609190cac",
+  "titre": "Guirlandes Govee : une faille critique expose des millions d'objets",
+  "titreOriginal": "ZD Tech : Vos guirlandes de Noël connectées Govee peuvent-elles exposer votre entreprise ?",
+  "chapo": "Une faille de sécurité majeure dans l'application GoveeHome a permis à un chercheur de pirater à distance des millions d'appareils connectés, révélant les risques liés à l'Internet des objets dans les entreprises.",
+  "resume": "Le chercheur en sécurité Sammy Azdoufal a exploité une clé de chiffrement codée en dur pour prendre le contrôle de 37 millions d'appareils Govee. Cet incident met en lumière la présence d'objets connectés grand public non sécurisés au sein d'infrastructures sensibles comme SpaceX ou Disney World.",
+  "corps": [
+   "La cybersécurité vient de subir un rappel à l'ordre édifiant avec la découverte d'une vulnérabilité critique affectant l'écosystème de la marque Govee, spécialisée dans l'éclairage intelligent et les objets connectés. Le chercheur espagnol Sammy Azdoufal a démontré qu'il était possible de prendre le contrôle à distance de 37 millions d'appareils depuis Barcelone. En s'introduisant dans le système, il a pu modifier l'affichage de luminaires extérieurs, actionner des bouilloires et déclencher des arroseurs automatiques.",
+   "La faille reposait sur une faiblesse de conception élémentaire : une clé de chiffrement symétrique codée en dur, dont la valeur exacte correspondait au nom de l'application elle-même, soit « GoveeHome ». Cette faille permettait d'accéder aux données stockées sur le cloud de l'entreprise. Au-delà des désagréments pour les particuliers, l'enquête a révélé que plus de 1 500 comptes gouvernementaux, des équipements situés dans des locaux de SpaceX au Texas et un boîtier au cœur d'une attraction de Disney World étaient exposés.",
+   "Cette situation illustre le phénomène de l'Internet des objets de l'ombre. Des employés introduisent des appareils grand public sur leur lieu de travail pour gagner en confort, sans l'aval des services informatiques. Une simple bouilloire ou une guirlande connectée insérée sur le réseau de l'entreprise peut ainsi devenir une porte d'entrée idéale pour des pirates informatiques cherchant à compromettre des infrastructures sensibles.",
+   "Face à cette menace, la réaction de l'entreprise a été rapide : la cause du problème a été corrigée en l'espace de trois jours, et la majorité des failles critiques ont été colmatées en neuf jours avec des avis de sécurité officiels. Cet événement sert d'avertissement pour les organisations, soulignant l'importance d'un cloisonnement strict des réseaux dédiés aux objets connectés et d'une gouvernance rigoureuse de la sécurité informatique."
+  ],
+  "lexique": [
+   {
+    "terme": "Clé de chiffrement symétrique",
+    "definition": "Un mécanisme de sécurité utilisant la même clé secrète pour chiffrer et déchiffrer les données échangées entre un appareil et un serveur."
+   },
+   {
+    "terme": "Internet des objets (IoT)",
+    "definition": "Ensemble des objets physiques connectés à Internet et capables de communiquer des données avec d'autres systèmes."
+   }
+  ],
+  "videos": [
+   "NtlRy-J1H74"
+  ],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Internet_of_Things_using_NEST.png/1280px-Internet_of_Things_using_NEST.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Leenaborbarua — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Internet_of_Things_using_NEST.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploitait une clé de chiffrement symétrique codée en dur dans le logiciel, c'est-à-dire un secret unique et prévisible protégeant les échanges avec le cloud, qui a permis au chercheur d'intercepter et de contrôler les commandes des appareils connectés à distance.",
+   "innovation": "L'incident met en évidence la vulnérabilité globale des architectures cloud gérant des millions d'objets connectés hétérogènes et démontre la nécessité d'une sécurisation renforcée des clés cryptographiques.",
+   "applications": "Sécurisation des parcs d'objets connectés, cloisonnement des réseaux d'entreprise et durcissement des politiques de gouvernance informatique face au phénomène de l'Internet des objets de l'ombre.",
+   "limites": "L'utilisation d'appareils grand public non autorisés sur des réseaux professionnels expose les infrastructures à des failles de sécurité majeures indépendantes de la volonté des services informatiques."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Internet des objets",
+  "lieu": {
+   "nom": "Barcelone, Espagne",
+   "lat": 41.385,
+   "lon": 2.173
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 65,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-25T06:32:37.335Z",
+  "dateOriginale": "2026-12-25T06:30:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/zd-tech-vos-guirlandes-de-noel-connectees-govee-peuvent-elles-exposer-votre-entreprise-510792.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "ZD Tech : Vos guirlandes de Noël connectées Govee peuvent-elles exposer votre entreprise ?",
+    "date": "2026-12-25T06:30:01.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTTU0eVdoQmJ2YTRTb3h3bk10eTluQWRjQTRLLWgwa0todGpRVUN6Z09BelcyOU5lc1I4R0t1MElBc09talNDNHRwdFFaUkdINXpTMGFNUFJ4RVhuVlUwRDdRSmRUbUU3UnoxaFdqVFpsalg5dlpCTFNncF9xRl9fX290YzBITkpEa3hiMzhhTnFSaU1Sc3M1YmpsdkVBbDFIWEZFUHhVWmZCNzU3UUNXTUxnQ1g1MHdiUHExRzRTRWhuUTRJQ2lMNA?oc=5",
+    "titre": "ZD Tech : Vos guirlandes de Noël connectées Govee peuvent-elles exposer votre entreprise",
+    "date": "2026-12-25T06:30:01.000Z",
+    "langue": "fr",
+    "extrait": "ZD Tech : Vos guirlandes de Noël connectées Govee peuvent-elles exposer votre entreprise. ZD Tech : Vos guirlandes de Noël connectées Govee peuvent-elles exposer votre entreprise ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://images.prismic.io/teclone-clacified/f3323758-f34a-448d-af15-421ffdea6b05_hottest_+most+sexy+female+soccer+players+.jpeg?auto=compress,format&rect=0,58,1080,608&w=1200&h=675",
+    "credit": "Photo : clacified.com",
+    "lien": "https://www.clacified.com/sports/most-sexy-hottest-female-footballers",
+    "ia": false
+   },
+   {
+    "url": "https://www.sportsboom.com/_next/image?url=https:%2F%2Fassets.sportsboom.com%2FAlisha_Lehmann_0eaa5904f1.jpg&w=640&q=75",
+    "credit": "Photo : sportsboom.com",
+    "lien": "https://www.sportsboom.com/football/hottest-women-footballers/",
+    "ia": false
+   },
+   {
+    "url": "https://1.bp.blogspot.com/-g9ljILSgUKs/VFzgsLMlcGI/AAAAAAAAJzc/UPnR7vsnRoA/s5000/97166bdf-d6d8-451d-a3c1-505c9bdae95f.jpg",
+    "credit": "Photo : best4allwallpaper.blogspot.com",
+    "lien": "https://best4allwallpaper.blogspot.com/2014/05/best-hd-image-sexy-soccer-wallpapers-1.html",
+    "ia": false
+   },
+   {
+    "url": "https://sportal365images.com/process/smp-images-production/ringier.africa/25052023/54cbec86-de92-4f81-b2f4-66646dc6a58e.jpg",
+    "credit": "Photo : storage.googleapis.com",
+    "lien": "https://storage.googleapis.com/drpdxqgrrardse/female-soccer-players-ranking.html",
+    "ia": false
+   },
+   {
+    "url": "https://live.staticflickr.com/5602/15672248996_a5e5bffc7f_b.jpg",
+    "credit": "Photo : flickr.com",
+    "lien": "https://www.flickr.com/photos/126356219@N07/15672248996",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "57cbd40990",
+  "titre": "Roole Map : l'alternative française face à Waze et Google Maps",
+  "titreOriginal": "Waze ou Google Maps ? Une application française propose aussi de choisir votre itinéraire en fonction de votre budget",
+  "chapo": "Conçue par le club automobile Roole, l'application de navigation Roole Map mise sur la protection de la vie privée et la gestion du budget des conducteurs.",
+  "resume": "Roole Map est une application de navigation GPS française gratuite et sans publicité, lancée pour concurrencer Waze et Google Maps. Elle intègre des fonctionnalités de calcul des coûts de carburant, de péage et de stationnement pour les automobilistes en France.",
+  "corps": [
+   "Lancée en 2022 par le club automobile Roole (anciennement Identicar), l'application Roole Map propose une approche de la navigation axée sur la maîtrise du budget et le respect de la vie privée. Disponible sur Android et iOS ainsi que sur Apple CarPlay et Android Auto, elle intègre des informations détaillées sur le trafic en temps réel, les prix du carburant, les péages et les bornes de recharge électrique.",
+   "L'application se distingue des géants américains en ne diffusant aucune publicité et en revendiquant le label Origine France Garantie. En décembre 2026, elle totalise 1,5 million de téléchargements et s'appuie sur des partenariats avec des acteurs comme Girève ou Chargeprice pour alimenter ses bases de données accessibles aux conducteurs."
+  ],
+  "lexique": [
+   {
+    "terme": "Apple CarPlay",
+    "definition": "Système embarqué permettant d'afficher l'interface d'un iPhone sur l'écran tactile du tableau de bord d'un véhicule."
+   }
+  ],
+  "videos": [
+   "kXDZqOqQRyM"
+  ],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.VwnJ5pi6SC3ALcCjIaGp6Q&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : BuzzArena",
+   "lien": "https://www.buzzarena.com/google-maps-vs-waze-quelle-application-gps-choisir-4533089",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'application calcule les itinéraires automobiles en intégrant les données de circulation en temps réel, les coûts des péages, les tarifs du carburant en station et la disponibilité des bornes de recharge.",
+   "applications": "Guidage routier pour les automobilistes en France, estimation globale du coût des trajets et localisation des services utiles sur la route."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "France",
+   "lat": 46.228,
+   "lon": 2.214
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-25T06:32:37.335Z",
+  "dateOriginale": "2026-12-25T06:30:51.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/waze-ou-google-maps-une-application-francaise-propose-aussi-de-choisir-votre-itineraire-en-fonction-de-votre-budget-1449611.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Waze ou Google Maps ? Une application française propose aussi de choisir votre itinéraire en fonction de votre budget",
+    "date": "2026-12-25T06:30:51.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "4883fcdde7",
   "titre": "MongoDB : deux failles critiques permettent de pirater les bases de données",
   "titreOriginal": "MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs",
@@ -85372,170 +85547,6 @@
     "ia": false
    }
   ],
-  "photosOK": 2
- },
- {
-  "id": "28e90e135d",
-  "titre": "Meta lance Muse Video 2 et Muse Image 2 pour la création audiovisuelle par IA",
-  "titreOriginal": "Muse Video 2 / Muse Image 2 : Meta étend ses capacités de génération et de retouche multimédia",
-  "chapo": "Cinq mois après sa première génération d'outils, Meta déploie ses nouveaux modèles Muse Video 2 et Muse Image 2, visant une meilleure cohérence visuelle et une automatisation accrue de la production vidéo.",
-  "resume": "Meta a officialisé le lancement de ses nouveaux modèles d'IA générative, Muse Video 2 et Muse Image 2, capables de créer et retoucher des contenus multimédias complexes. Ces outils permettent désormais de générer des séquences vidéo plus longues avec une bande-son synchronisée et une meilleure fidélité aux références fournies.",
-  "corps": [
-   "Muse Video 2 marque une avancée dans la génération de vidéos par intelligence artificielle, capable de produire des séquences allant de 4 à 30 secondes en résolution 720p à 24 images par seconde. Le modèle se distingue par sa capacité à intégrer des références multiples — jusqu'à 20 images, 5 vidéos et 5 extraits audio — pour guider précisément la création des personnages, des mouvements de caméra ou des décors. Une fonctionnalité clé permet d'étendre des séquences existantes en s'appuyant sur la dernière image produite, facilitant ainsi la création de contenus plus longs ou l'assemblage de scènes complexes.",
-   "Parallèlement, Muse Image 2 améliore le photoréalisme et la gestion du texte au sein des images générées. Ces deux modèles sont accessibles via l'API de Meta et sont progressivement intégrés dans des plateformes tierces comme Runway ou Adobe Firefly. Meta propose également une documentation pour permettre aux agents IA d'automatiser des flux de production complets, de la conception des personnages à leur animation, avec une tarification à l'usage fixée à 0,08 dollar par seconde de vidéo générée."
-  ],
-  "lexique": [
-   {
-    "terme": "IA générative",
-    "definition": "Type d'intelligence artificielle capable de créer de nouveaux contenus (texte, image, son, vidéo) à partir de données d'apprentissage."
-   },
-   {
-    "terme": "API",
-    "definition": "Interface de programmation qui permet à différents logiciels de communiquer entre eux et d'utiliser les fonctionnalités d'un service tiers."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/meta_muse_video_2_muse_image_2_jpg_3c62ee36d4.webp",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/donnees-ia/avec-muse-video-2-et-muse-image-2-meta-etend-ses-capacites-de-generation-et-de-retouche-multimedia",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les modèles utilisent des instructions textuelles combinées à des références visuelles et audio (images, vidéos, sons) pour générer ou modifier des contenus. Muse Video 2 peut prolonger des séquences en utilisant la dernière image comme point de départ, tandis que Muse Image 2 permet des retouches successives sans nécessiter une recomposition totale.",
-   "applications": "Production de vidéos publicitaires à partir de photos de produits, création de contenus pédagogiques animés, automatisation des flux de travail audiovisuels via des agents IA."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Meta Platforms",
-  "lieu": {
-   "nom": "Menlo Park, États-Unis",
-   "lat": 37.485,
-   "lon": -122.148
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 53,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T10:10:56.336Z",
-  "dateOriginale": "2026-12-17T09:45:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/donnees-ia/avec-muse-video-2-et-muse-image-2-meta-etend-ses-capacites-de-generation-et-de-retouche-multimedia",
-    "titre": "Muse Video 2 / Muse Image 2 : Meta étend ses capacités de génération et de retouche multimédia",
-    "date": "2026-12-17T09:45:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.boursorama.com/bundles/boursoramaui/images/news/trading-news-7.jpg",
-    "credit": "Photo : Boursorama",
-    "lien": "https://www.boursorama.com/bourse/actualites/meta-lance-muse-image-et-etend-ses-capacites-d-ia-generative-591741ab33ae083f2e369f467c60874e",
-    "ia": false
-   },
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Meta_Headquarters_Sign.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "credit": "Nokia621 — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Meta_Headquarters_Sign.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/google_cloud_gemini_live_api_architecture_agent_vocal_jpg_0a4800d857.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/avec-muse-video-2-et-muse-image-2-meta-etend-ses-capacites-de-generation-et-de-retouche-multimedia",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/ia_vocale_dictee_smartphone_entreprise_8dd7d69f4d.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/avec-muse-video-2-et-muse-image-2-meta-etend-ses-capacites-de-generation-et-de-retouche-multimedia",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/Oracle_8ebbe39ba9.webp",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/avec-muse-video-2-et-muse-image-2-meta-etend-ses-capacites-de-generation-et-de-retouche-multimedia",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/databricks_og_universal_96a5d7de2b.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/donnees-ia/avec-muse-video-2-et-muse-image-2-meta-etend-ses-capacites-de-generation-et-de-retouche-multimedia",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "073a3ba386",
-  "titre": "AppLovin propose 1,5 milliard de dollars pour racheter Criteo",
-  "titreOriginal": "AppLovin offre 1,5 milliard $ pour Criteo et vise l’Europe",
-  "chapo": "La plateforme américaine de marketing AppLovin a formulé une offre ferme de rachat pour le spécialiste français de la publicité en ligne Criteo, visant à s'implanter sur le marché européen.",
-  "resume": "AppLovin souhaite acquérir Criteo pour environ 1,5 milliard de dollars afin d'étendre sa publicité grand public dans l'Union européenne. L'opération, proposée à 27,50 dollars par action, reste soumise aux consultations sociales, aux autorisations réglementaires et à un vote des actionnaires prévu pour mi-2027.",
-  "corps": [
-   "L'entreprise américaine AppLovin a annoncé une offre ferme pour racheter la société Criteo pour un montant total avoisinant 1,5 milliard de dollars en numéraire. Cette proposition fixe le prix à 27,50 dollars par action, ce qui représente une prime d'environ 55 % par rapport au cours moyen de l'action calculé sur une période de trente jours arrêtée au début du mois de juillet 2026. L'acquéreur prévoit de financer cette transaction en mobilisant directement ses liquidités disponibles.",
-   "Grâce à cette acquisition, AppLovin entend s'appuyer sur le portefeuille de Criteo, qui compte près de 17 000 annonceurs orientés sur la performance. Cette intégration doit permettre au groupe américain de propulser son offre de publicité grand public au sein de l'Union européenne et de renforcer sa position sur le marché mondial de la technologie publicitaire.",
-   "Le montage financier repose sur une option de vente que Criteo pourra exercer après avoir achevé la procédure d'information-consultation de son comité social et économique en France et finalisé sa redomiciliation aux États-Unis. Si toutes les conditions réglementaires et l'approbation des actionnaires sont réunies, la conclusion définitive de l'opération est espérée pour le milieu de l'année 2027."
-  ],
-  "lexique": [
-   {
-    "terme": "Adtech",
-    "definition": "Ensemble des technologies et logiciels utilisés pour optimiser la publicité numérique et la gestion des campagnes publicitaires."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.frenchweb.fr/breaking-news/images/r23/general.jpg",
-   "credit": "Photo : FRENCHWEB.FR",
-   "lien": "https://www.frenchweb.fr/breaking-news/criteo-fait-l-objet-d-une-offre-de-rachat-de-1-27-milliard-d-euros-par-applovin/e508e0e0-3279-4255-ab95-65ea9fc5ef97",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "non précisé",
-   "applications": "Publicité en ligne, marketing ciblé et extension de plateformes publicitaires grand public."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Criteo",
-  "lieu": {
-   "nom": "Palo Alto, États-Unis",
-   "lat": 37.442,
-   "lon": -122.143
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 53,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T10:10:56.336Z",
-  "dateOriginale": "2026-12-17T09:58:35.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/business-1367/applovin-offre-1-5-milliard-pour-criteo-et-vise-l-europe-231215",
-    "titre": "AppLovin offre 1,5 milliard $ pour Criteo et vise l’Europe",
-    "date": "2026-12-17T09:58:35.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
   "photosOK": 2
  }
 ]
