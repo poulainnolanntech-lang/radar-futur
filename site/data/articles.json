@@ -1,5 +1,86 @@
 [
  {
+  "id": "028658f793",
+  "titre": "iOS 27 : la nouvelle détection d'usurpation d'identité pour bloquer les arnaques",
+  "titreOriginal": "iPhone ou iPad de vos proches sous iOS 27 : activez cette fonction anti-arnaques cachée avant de repartir des fêtes",
+  "chapo": "Apple intègre dans iOS 27 un système capable de repérer les tentatives d'ingénierie sociale en temps réel, une protection désactivée par défaut qu'il est crucial d'activer.",
+  "resume": "La mise à jour iOS 27 et iPadOS 27 introduit une fonctionnalité de sécurité avancée destinée à contrer les escroqueries par manipulation. En analysant discrètement les signaux de l'appareil lors d'actions sensibles, le système alerte les applications compatibles sur le niveau de risque. Cette protection, désactivée par défaut, renforce la cybersécurité des utilisateurs face aux attaques sociales.",
+  "corps": [
+   "Apple déploie avec iOS 27 et iPadOS 27 une nouvelle brique de sécurité baptisée « Détection des risques d'usurpation d'identité ». Contrairement aux protections classiques qui se concentrent sur les mots de passe ou la biométrie, cette fonction cible spécifiquement l'ingénierie sociale, c'est-à-dire les manipulations psychologiques visant à faire agir la victime contre son intérêt, comme lors d'un faux appel bancaire ou d'un SMS de livraison frauduleux.",
+   "Le mécanisme fonctionne en arrière-plan lorsque l'utilisateur s'apprête à réaliser une opération sensible, telle qu'un virement, un changement de mot de passe ou le partage d'accès à un compte. Le système d'exploitation analyse l'état du compte Apple et certains signaux techniques de l'appareil pour évaluer la probabilité d'une arnaque en cours. Il ne lit pas le contenu des messages ou des photos, préservant ainsi la vie privée, mais se base sur des métadonnées et des comportements anormaux.",
+   "Lorsque l'analyse est terminée, iOS transmet à l'application concernée l'un des trois niveaux de risque : inconnu, moyen ou élevé. C'est ensuite à l'application de décider de la réaction adéquate, qui peut aller de la simple alerte visuelle à la demande d'une vérification d'identité renforcée, voire au retardement temporaire de l'action pour laisser à l'utilisateur le temps de se ressaisir.",
+   "Cette innovation est particulièrement pertinente dans un contexte où les cyberattaques ciblant les particuliers, et notamment les personnes âgées, sont en forte hausse. En offrant un filet de sécurité technique contre la manipulation humaine, Apple comble une lacune majeure des systèmes d'exploitation actuels, qui dépendaient jusqu'ici uniquement de la vigilance de l'utilisateur.",
+   "La fonctionnalité est actuellement désactivée par défaut. Pour l'activer, les utilisateurs doivent se rendre dans Réglages, puis Confidentialité et sécurité, et sélectionner « Détection des risques d'usurpation d'identité ». Il faut ensuite activer l'option « Partager avec les développeurs d'applications ». Une fois activée, la protection devient pleinement opérationnelle après un délai maximal de 24 heures.",
+   "Les applications tierces ne reçoivent que le score de risque, sans accès aux données personnelles utilisées pour le calcul. Cette approche par API sécurisée permet aux banques et aux services de paiement d'intégrer cette protection sans compromettre la confidentialité des utilisateurs, marquant une étape importante dans la lutte contre la fraude numérique sur mobile."
+  ],
+  "lexique": [
+   {
+    "terme": "Ingénierie sociale",
+    "definition": "Technique de manipulation psychologique utilisée par les cybercriminels pour amener une victime à divulguer des informations confidentielles ou à effectuer des actions risquées."
+   },
+   {
+    "terme": "Double authentification",
+    "definition": "Méthode de sécurité qui exige deux preuves d'identité (comme un mot de passe et un code SMS) pour accéder à un compte, mais qui peut être contournée si l'utilisateur est manipulé."
+   },
+   {
+    "terme": "API (Interface de programmation d'application)",
+    "definition": "Jeu de règles permettant à deux logiciels de communiquer entre eux. Ici, iOS transmet le score de risque aux applications via une API sécurisée."
+   }
+  ],
+  "videos": [
+   "4icdpvFF-Ok"
+  ],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le système analyse discrètement l'état du compte Apple et les signaux de l'appareil lors d'actions sensibles. Il transmet ensuite un score de risque (inconnu, moyen, élevé) à l'application, qui décide de la réponse à apporter (alerte, vérification renforcée, retardement).",
+   "innovation": "Intégration native de la détection d'ingénierie sociale au niveau du système d'exploitation, permettant de contrer les manipulations humaines qui contournent la double authentification classique.",
+   "applications": "Protection contre les faux conseillers bancaires, arnaques aux colis, usurpation d'identité lors des changements de mots de passe et partage de comptes.",
+   "limites": "Désactivée par défaut, nécessitant une activation manuelle. La réaction finale dépend de l'application tierce, qui peut choisir de ne pas bloquer l'action même en cas de risque élevé. Ne garantit pas une sécurité absolue (niveau 'inconnu' ne signifie pas 'sûr')."
+  },
+  "format": "complet",
+  "sujetWikipedia": "iOS",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.335,
+   "lon": -122.009
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 65,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-25T12:12:21.886Z",
+  "dateOriginale": "2026-12-25T12:10:36.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/pratique/iphone-ou-ipad-de-vos-proches-sous-ios-27-activez-cette-fonction-anti-arnaques-cachee-avant-de-repartir-des-fetes-509650.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "iPhone ou iPad de vos proches sous iOS 27 : activez cette fonction anti-arnaques cachée avant de repartir des fêtes",
+    "date": "2026-12-25T12:10:36.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSXBONV93M1VKNGZkU0dXMnVQa09CUWpjZXkya2hCbGlHQkI1S21NSU5RTDdlSU5fcXIxWEctbmVha0hucVUta2dKUEZ0TWV6Z051N0Y4MncxSVRRbS1jZk5uNEJ1UVRBM3lKRWh1amg4LVhGRE1RSzhacGcxeHp5Sk9xN1lQelgxUHRYazlUSDduVTdHbmx5d2RGTDVJU2R2YXFkdk5WOTgxcVNSU2Q4d05BR01aRmFZOGpqTUFzaHV2aW9TRUtLb2QyTG0yMVpNckhLTG04anR2ZWszc0loSmVBdVNBOEM5d2c?oc=5",
+    "titre": "iPhone ou iPad de vos proches sous iOS 27 : activez cette fonction anti-arnaques cachée avant de repartir des fêtes",
+    "date": "2026-12-25T12:10:36.000Z",
+    "langue": "fr",
+    "extrait": "iPhone ou iPad de vos proches sous iOS 27 : activez cette fonction anti-arnaques cachée avant de repartir des fêtes. iPhone ou iPad de vos proches sous iOS 27 : activez cette fonction anti-arnaques cachée avant de repartir des fêtes ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 1,
+  "videoFr": true
+ },
+ {
   "id": "555fb75ce7",
   "titre": "Alpine A390 : rappel urgent et risque d'incendie",
   "titreOriginal": "Alpine A390 : des propriétaires sommés d’arrêter de rouler, en raison d’un risque d’incendie",
@@ -85596,96 +85677,6 @@
     "url": "https://www.apple.com/newsroom/images/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/article/Apple-Watch-Series-12-daytime-vitals-260909_inline.jpg.large.jpg",
     "credit": "Photo : apple.com",
     "lien": "https://www.apple.com/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
-    "ia": false
-   }
-  ]
- },
- {
-  "id": "658cd382c0",
-  "titre": "Chrome : Google corrige 236 failles de sécurité, dont 22 critiques",
-  "titreOriginal": "Google corrige 236 failles de sécurité Chrome, dont 22 critiques : mettez vite à jour votre navigateur",
-  "chapo": "Une mise à jour majeure de Google Chrome vient d'être déployée pour colmater plus de 200 vulnérabilités, dont certaines ont été identifiées grâce à l'intelligence artificielle.",
-  "resume": "Google a publié un correctif de sécurité massif pour son navigateur Chrome, corrigeant 236 failles, dont 22 classées comme critiques. Plusieurs de ces vulnérabilités ont été détectées avec l'aide de l'intelligence artificielle.",
-  "corps": [
-   "Le géant de Mountain View a réagi rapidement après la découverte d'un nombre important de failles dans son navigateur Chrome. Cette mise à jour, qui concerne les versions Windows, Mac et Linux, corrige 236 vulnérabilités au total. Parmi elles, 22 sont qualifiées de critiques, le niveau de risque le plus élevé. Bien qu'aucune preuve d'exploitation active par des cybercriminels n'ait été constatée, Google recommande vivement aux utilisateurs de mettre à jour leur logiciel sans attendre, car la divulgation publique de ces failles facilite généralement la création d'outils d'attaque.",
-   "Une particularité notable de cette vague de correctifs est l'implication de l'intelligence artificielle. Plusieurs failles ont été identifiées par des chercheurs de la start-up Anthropic, en utilisant l'IA Claude pour analyser le code. Les vulnérabilités corrigées incluent notamment des problèmes de type « use after free » et des failles liées au composant WebGPU, qui permet aux sites web d'accéder aux ressources de la carte graphique. Pour appliquer la mise à jour, il suffit de se rendre dans le menu « Aide » puis « À propos de Google Chrome » dans les paramètres du navigateur."
-  ],
-  "lexique": [
-   {
-    "terme": "Use after free",
-    "definition": "Une vulnérabilité logicielle qui survient lorsqu'un programme continue d'utiliser un pointeur vers une zone de mémoire après que celle-ci a été libérée, permettant potentiellement à un attaquant d'exécuter du code malveillant."
-   },
-   {
-    "terme": "WebGPU",
-    "definition": "Une API web moderne qui permet aux navigateurs d'exploiter la puissance de calcul des cartes graphiques (GPU) pour des applications complexes comme le rendu 3D ou l'accélération de l'IA."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://images.filepuma.com/screenshots/web_browsers/google_chrome_64bit/wa_FP-google_chrome_64bit_f1c658390c7d72c940538287882.png",
-   "credit": "Photo : filepuma.com",
-   "lien": "https://www.filepuma.com/fr/download/google_chrome_64bit_159.0.8154.59-75129/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La mise à jour corrige des erreurs de gestion mémoire, notamment des vulnérabilités de type « use after free », où le navigateur tente d'accéder à une zone mémoire déjà libérée, ainsi que des failles dans les composants WebGPU (Tint et Dawn) utilisés pour le rendu graphique.",
-   "applications": "Sécurisation de la navigation web et protection des données des utilisateurs contre l'exécution de code malveillant via des pages web piégées."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Google Chrome",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T11:45:42.112Z",
-  "dateOriginale": "2026-12-17T11:33:49.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/google-corrige-236-failles-de-securite-chrome-dont-22-critiques-mettez-vite-a-jour-votre-navigateur.html",
-    "titre": "Google corrige 236 failles de sécurité Chrome, dont 22 critiques : mettez vite à jour votre navigateur",
-    "date": "2026-12-17T11:33:49.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://images.filepuma.com/screenshots/web_browsers/google_chrome_32bit/wa_FP-google_chrome_32bit_f1c6596489412bdb70209509299.png",
-    "credit": "Photo : filepuma.com",
-    "lien": "https://www.filepuma.com/fr/download/google_chrome_32bit_159.0.8154.59-75130/",
-    "ia": false
-   },
-   {
-    "url": "https://images.filepuma.com/screenshots/web_browsers/google_chrome_32bit/wa_FP-google_chrome_32bit_f1c6583909a4ea6016807152668.png",
-    "credit": "Photo : filepuma.com",
-    "lien": "https://www.filepuma.com/fr/download/google_chrome_32bit_159.0.8154.59-75130/",
-    "ia": false
-   },
-   {
-    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA2j1sbA.img?w=768&h=432&m=6",
-    "credit": "Photo : msn.com",
-    "lien": "https://www.msn.com/fr-fr/technologie/logiciel/google-chrome-commence-%C3%A0-l%C3%A2cher-windows-10-%C3%AAtes-vous-concern%C3%A9/ar-AA2j1aDc",
-    "ia": false
-   },
-   {
-    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA2j1hnH.img?w=768&h=768&m=6",
-    "credit": "Photo : msn.com",
-    "lien": "https://www.msn.com/fr-be/actualite/other/google-chrome-face-%C3%A0-la-menace-de-lia-tout-un-pan-du-web-risque-le-blocage-d%C3%A8s-le-15-mars/ar-AA2j0iJO",
     "ia": false
    }
   ]
