@@ -363,41 +363,46 @@
  },
  {
   "id": "028658f793",
-  "titre": "iOS 27 : la nouvelle détection d'usurpation d'identité pour bloquer les arnaques",
+  "titre": "iOS 27 : la nouvelle détection anti-arnaque sociale d'Apple enfin activable",
   "titreOriginal": "iPhone ou iPad de vos proches sous iOS 27 : activez cette fonction anti-arnaques cachée avant de repartir des fêtes",
-  "chapo": "Apple intègre dans iOS 27 un système capable de repérer les tentatives d'ingénierie sociale en temps réel, une protection désactivée par défaut qu'il est crucial d'activer.",
-  "resume": "La mise à jour iOS 27 et iPadOS 27 introduit une fonctionnalité de sécurité avancée destinée à contrer les escroqueries par manipulation. En analysant discrètement les signaux de l'appareil lors d'actions sensibles, le système alerte les applications compatibles sur le niveau de risque. Cette protection, désactivée par défaut, renforce la cybersécurité des utilisateurs face aux attaques sociales.",
+  "chapo": "Apple intègre dans iOS 27 un système intelligent capable de détecter les tentatives d'usurpation d'identité et d'alerter les applications compatibles.",
+  "resume": "La mise à jour iOS 27 introduit une fonctionnalité de sécurité majeure : la « Détection des risques d'usurpation d'identité ». Désactivée par défaut, elle analyse les signaux d'ingénierie sociale lors des opérations sensibles comme les paiements ou les changements de mot de passe pour protéger les utilisateurs.",
   "corps": [
-   "Apple déploie avec iOS 27 et iPadOS 27 une nouvelle brique de sécurité baptisée « Détection des risques d'usurpation d'identité ». Contrairement aux protections classiques qui se concentrent sur les mots de passe ou la biométrie, cette fonction cible spécifiquement l'ingénierie sociale, c'est-à-dire les manipulations psychologiques visant à faire agir la victime contre son intérêt, comme lors d'un faux appel bancaire ou d'un SMS de livraison frauduleux.",
-   "Le mécanisme fonctionne en arrière-plan lorsque l'utilisateur s'apprête à réaliser une opération sensible, telle qu'un virement, un changement de mot de passe ou le partage d'accès à un compte. Le système d'exploitation analyse l'état du compte Apple et certains signaux techniques de l'appareil pour évaluer la probabilité d'une arnaque en cours. Il ne lit pas le contenu des messages ou des photos, préservant ainsi la vie privée, mais se base sur des métadonnées et des comportements anormaux.",
-   "Lorsque l'analyse est terminée, iOS transmet à l'application concernée l'un des trois niveaux de risque : inconnu, moyen ou élevé. C'est ensuite à l'application de décider de la réaction adéquate, qui peut aller de la simple alerte visuelle à la demande d'une vérification d'identité renforcée, voire au retardement temporaire de l'action pour laisser à l'utilisateur le temps de se ressaisir.",
-   "Cette innovation est particulièrement pertinente dans un contexte où les cyberattaques ciblant les particuliers, et notamment les personnes âgées, sont en forte hausse. En offrant un filet de sécurité technique contre la manipulation humaine, Apple comble une lacune majeure des systèmes d'exploitation actuels, qui dépendaient jusqu'ici uniquement de la vigilance de l'utilisateur.",
-   "La fonctionnalité est actuellement désactivée par défaut. Pour l'activer, les utilisateurs doivent se rendre dans Réglages, puis Confidentialité et sécurité, et sélectionner « Détection des risques d'usurpation d'identité ». Il faut ensuite activer l'option « Partager avec les développeurs d'applications ». Une fois activée, la protection devient pleinement opérationnelle après un délai maximal de 24 heures.",
-   "Les applications tierces ne reçoivent que le score de risque, sans accès aux données personnelles utilisées pour le calcul. Cette approche par API sécurisée permet aux banques et aux services de paiement d'intégrer cette protection sans compromettre la confidentialité des utilisateurs, marquant une étape importante dans la lutte contre la fraude numérique sur mobile."
+   "Apple déploie avec iOS 27 et iPadOS 27 une nouvelle couche de défense contre les arnaques par ingénierie sociale. Cette fonctionnalité, nommée « Détection des risques d'usurpation d'identité », vise à contrer les escrocs qui manipulent leurs victimes pour qu'elles valident elles-mêmes des opérations risquées, contournant ainsi les protections classiques comme la double authentification.",
+   "Le système fonctionne en arrière-plan lorsque l'utilisateur s'apprête à effectuer une action sensible, telle qu'un virement bancaire, une modification de mot de passe ou le partage d'accès à un compte. iOS analyse discrètement l'état du compte Apple et certains signaux de l'appareil pour évaluer le niveau de risque, sans jamais lire le contenu des e-mails, messages ou photos de l'utilisateur.",
+   "À l'issue de cette analyse, le système transmet à l'application concernée l'un des trois niveaux de risque : inconnu, moyen ou élevé. C'est ensuite l'application qui décide de la réaction appropriée, qu'il s'agisse de demander une vérification d'identité renforcée, d'afficher une alerte explicite ou de retarder temporairement l'action pour laisser à l'utilisateur le temps de réfléchir.",
+   "Cette protection est désactivée par défaut afin de ne pas imposer de contraintes aux utilisateurs qui ne le souhaitent pas. Pour l'activer, il faut se rendre dans Réglages, puis Confidentialité et sécurité, et activer l'option « Partager avec les développeurs d'applications ». Il faut ensuite patienter jusqu'à 24 heures pour que le dispositif devienne pleinement opérationnel sur l'appareil.",
+   "Cette innovation est particulièrement pertinente en cette période de fêtes, où les tentatives de phishing et d'escroquerie en ligne augmentent significativement. Elle offre un filet de sécurité précieux, notamment pour les utilisateurs moins avertis des risques numériques, en leur offrant une alerte contextuelle avant qu'il ne soit trop tard.",
+   "Apple précise que les applications tierces ne reçoivent que le score de risque, et non les données personnelles utilisées pour le calculer, garantissant ainsi la confidentialité des utilisateurs. Cette approche collaborative entre le système d'exploitation et les applications développeurs marque une étape importante dans la cybersécurité mobile."
   ],
   "lexique": [
    {
     "terme": "Ingénierie sociale",
-    "definition": "Technique de manipulation psychologique utilisée par les cybercriminels pour amener une victime à divulguer des informations confidentielles ou à effectuer des actions risquées."
+    "definition": "Technique de manipulation psychologique utilisée par les cybercriminels pour inciter une victime à révéler des informations confidentielles ou à effectuer une action risquée."
    },
    {
-    "terme": "Double authentification",
-    "definition": "Méthode de sécurité qui exige deux preuves d'identité (comme un mot de passe et un code SMS) pour accéder à un compte, mais qui peut être contournée si l'utilisateur est manipulé."
+    "terme": "Usurpation d'identité",
+    "definition": "Action consistant à se faire passer pour quelqu'un d'autre afin d'accéder à ses comptes, ses données ou ses biens."
    },
    {
-    "terme": "API (Interface de programmation d'application)",
-    "definition": "Jeu de règles permettant à deux logiciels de communiquer entre eux. Ici, iOS transmet le score de risque aux applications via une API sécurisée."
+    "terme": "Score de risque",
+    "definition": "Indicateur transmis par le système d'exploitation aux applications pour évaluer la probabilité qu'une opération soit liée à une tentative d'arnaque."
    }
   ],
   "videos": [
    "4icdpvFF-Ok"
   ],
-  "image": null,
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.sLQsYLS195A7h7Xga8azNQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet",
+   "lien": "https://www.zdnet.fr/pratique/iphone-ou-ipad-de-vos-proches-sous-ios-27-activez-cette-fonction-anti-arnaques-cachee-avant-de-repartir-des-fetes-509650.htm",
+   "ia": false
+  },
   "details": {
-   "fonctionnement": "Le système analyse discrètement l'état du compte Apple et les signaux de l'appareil lors d'actions sensibles. Il transmet ensuite un score de risque (inconnu, moyen, élevé) à l'application, qui décide de la réponse à apporter (alerte, vérification renforcée, retardement).",
-   "innovation": "Intégration native de la détection d'ingénierie sociale au niveau du système d'exploitation, permettant de contrer les manipulations humaines qui contournent la double authentification classique.",
-   "applications": "Protection contre les faux conseillers bancaires, arnaques aux colis, usurpation d'identité lors des changements de mots de passe et partage de comptes.",
-   "limites": "Désactivée par défaut, nécessitant une activation manuelle. La réaction finale dépend de l'application tierce, qui peut choisir de ne pas bloquer l'action même en cas de risque élevé. Ne garantit pas une sécurité absolue (niveau 'inconnu' ne signifie pas 'sûr')."
+   "fonctionnement": "Lors d'une opération sensible, iOS 27 analyse l'état du compte et les signaux de l'appareil pour détecter des indices d'arnaque. Il transmet ensuite un score de risque (inconnu, moyen, élevé) à l'application, qui peut alors alerter ou bloquer l'action.",
+   "innovation": "L'intégration d'une détection proactive de l'ingénierie sociale au niveau du système d'exploitation, permettant aux applications de réagir en temps réel aux tentatives d'usurpation d'identité sans exposer les données personnelles de l'utilisateur.",
+   "applications": "Protection contre les arnaques bancaires, les faux conseillers, les tentatives de piratage de comptes et les manipulations lors des changements de mots de passe ou de partage d'accès.",
+   "limites": "La fonctionnalité est désactivée par défaut et nécessite une activation manuelle. Elle n'offre pas une garantie à 100 % de sécurité et dépend de l'adoption par les développeurs d'applications. Un délai de 24 heures est nécessaire après activation pour une pleine opérationnalité."
   },
   "format": "complet",
   "sujetWikipedia": "iOS",
@@ -410,15 +415,15 @@
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
-  "rubrique": "informatique",
+  "rubrique": "electronique",
   "verifieWeb": true,
   "score": 65,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 3,
   "date": "2026-12-25T12:12:21.886Z",
   "dateOriginale": "2026-12-25T12:10:36.000Z",
-  "majLe": null,
+  "majLe": "2026-12-25T13:34:43.764Z",
   "sources": [
    {
     "nom": "ZDNet France",
@@ -435,12 +440,20 @@
     "langue": "fr",
     "extrait": "iPhone ou iPad de vos proches sous iOS 27 : activez cette fonction anti-arnaques cachée avant de repartir des fêtes. iPhone ou iPad de vos proches sous iOS 27 : activez cette fonction anti-arnaques cachée avant de repartir des fêtes ZDNET",
     "verification": true
+   },
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/telephone-portable/sur-android-et-iphone-appuyer-5-fois-sur-le-bouton-d-alimentation-permet-d-appeler-les-secours-n269961.html",
+    "titre": "Sur Android et iPhone, appuyer 5 fois sur le bouton d'alimentation permet d'appeler les secours",
+    "date": "2026-12-25T13:30:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 2,
+  "sourcesRedigees": 3,
   "themeOK": true,
   "photosOK": 2,
-  "videoFr": true
+  "videoFr": true,
+  "galerie": []
  },
  {
   "id": "555fb75ce7",
