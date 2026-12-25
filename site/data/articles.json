@@ -1,5 +1,124 @@
 [
  {
+  "id": "9bc3077fc3",
+  "titre": "YubiKey : pourquoi votre clé de sécurité ne peut jamais être mise à jour",
+  "titreOriginal": "Sécurité pratique : utilisateurs des clés de sécurité YubiKey, vérifiez un point précis !",
+  "chapo": "Les clés YubiKey offrent une protection anti-phishing robuste, mais leur micrologiciel figé à vie pose des limites de stockage que les utilisateurs doivent connaître.",
+  "resume": "Yubico confirme que le micrologiciel des clés YubiKey ne peut jamais être mis à jour, un choix de sécurité délibéré. Cette immutabilité signifie que les modèles anciens restent limités à 25 clés d'accès, tandis que les nouveaux modèles (firmware 5.8) permettent d'en stocker 100.",
+  "corps": [
+   "Les clés de sécurité YubiKey sont devenues un standard dans la protection contre le phishing, permettant de stocker des identifiants sécurisés pour de nombreux sites web. Cependant, un utilisateur de ZDNet a découvert une limitation inattendue : son appareil, acheté il y a deux ans, affichait un message indiquant qu'il n'y avait plus d'espace de stockage pour un nouvel identifiant. La cause ? La capacité maximale de 25 clés d'accès, définie par la version du micrologiciel installé.",
+   "Le point crucial est que ce micrologiciel ne peut pas être mis à jour. Contrairement aux smartphones ou aux télévisions, les clés YubiKey sont programmées en usine avec la dernière version disponible au moment de la fabrication. Une fois sortie de l'usine, la clé est verrouillée définitivement. Yubico a confirmé à ZDNet qu'il s'agit d'un choix de conception sécuritaire délibéré pour empêcher toute altération, modification non autorisée ou attaque visant à rétrograder le logiciel.",
+   "Cette politique a des conséquences pratiques directes. Les modèles récents, livrés avec le firmware 5.8, offrent une capacité de 100 clés d'accès et 64 identifiants OATH. En revanche, les modèles plus anciens, comme ceux avec les versions 5.2.6 ou 5.2.7, restent bloqués à 25 entrées. Il n'existe aucun moyen de faire évoluer l'ancienne clé vers une capacité supérieure ; la seule solution est d'acheter un nouvel appareil.",
+   "Pour gérer cette contrainte, Yubico propose l'application gratuite YubiKey Authenticator. Cet outil permet aux utilisateurs de consulter la liste des clés enregistrées, d'identifier celles qui ne sont plus nécessaires et de les supprimer pour libérer de l'espace. C'est une fonctionnalité rare chez les fabricants de clés de sécurité, offrant un contrôle granulaire sur le stockage des identifiants.",
+   "Pour les lecteurs français et européens, il est important de vérifier la version du micrologiciel avant l'achat ou en consultant la fiche produit sur le site de Yubico. Si vous utilisez une clé depuis plusieurs années et que vous vous connectez à de nombreux services, votre capacité de stockage est probablement saturée. La migration vers un modèle plus récent est la seule option pour bénéficier de la capacité étendue, un aspect à prendre en compte dans la durée de vie de ces dispositifs de sécurité matérielle."
+  ],
+  "lexique": [
+   {
+    "terme": "Micrologiciel (Firmware)",
+    "definition": "Logiciel de base qui contrôle le fonctionnement matériel d'un appareil, ici gravé de manière permanente dans la puce de la clé de sécurité."
+   },
+   {
+    "terme": "Phishing",
+    "definition": "Technique de hameçonnage où un attaquant se fait passer pour une entité de confiance pour voler des identifiants de connexion."
+   },
+   {
+    "terme": "Identifiants OATH",
+    "definition": "Codes à usage unique générés selon des standards (comme TOTP) pour l'authentification à deux facteurs, stockés sur la clé."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Yubikey4.jpg/1280px-Yubikey4.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Aldolat — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Yubikey4.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La clé de sécurité stocke des clés cryptographiques sur une puce sécurisée (Secure Element). Le micrologiciel gère les opérations d'authentification. Comme il est gravé en usine et non modifiable, la capacité de stockage des identifiants est fixe et dépend de la version du firmware au moment de la fabrication.",
+   "innovation": "L'innovation réside ici dans la philosophie de sécurité radicale : l'immutabilité du firmware élimine la surface d'attaque liée aux mises à jour (vulnérabilités potentielles, signatures de code, etc.), au prix d'une obsolescence fonctionnelle plus rapide en termes de capacité de stockage.",
+   "applications": "Protection contre le phishing, authentification à deux facteurs (2FA) pour les comptes bancaires, e-mails, réseaux sociaux et services professionnels. Gestion de l'authentification pour les entreprises et les particuliers exigeants.",
+   "limites": "Capacité de stockage limitée sur les anciens modèles (25 clés vs 100 sur les nouveaux). Impossibilité de mise à jour logicielle, rendant les anciens modèles obsolètes fonctionnellement sans possibilité de réparation ou d'upgrade. Nécessité d'acheter un nouvel appareil pour augmenter la capacité."
+  },
+  "format": "complet",
+  "sujetWikipedia": "YubiKey",
+  "lieu": {
+   "nom": "Stockholm, Suède",
+   "lat": 59.329,
+   "lon": 18.069
+  },
+  "produitsCites": [
+   {
+    "nom": "YubiKey 5"
+   }
+  ],
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-25T11:28:48.000Z",
+  "dateOriginale": "2026-12-25T11:23:07.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/pratique/securite-pratique-utilisateurs-des-cles-de-securite-yubikey-verifiez-un-point-precis-510980.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Sécurité pratique : utilisateurs des clés de sécurité YubiKey, vérifiez un point précis !",
+    "date": "2026-12-25T11:23:07.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxORGt2ODJsV05oR1Y3UDcwYmJMekE5TEx5TEpsS0NZWDJRRE8zMWlpTmJEVkJSdkJpU1JycXR5bUxqUWVSeUllWUZZeHJHUWJQZHRwYlJmMUpWS3N5bEVmLWRVTWljOGhqbzFIWmdKcUQyakJ3Q1pfVkdmc3M2S2w3UWlNZWl1YVBwcEkzN09aMldKZVJlY3ZfMG5aN1JCQkdleDJ5N2hneEF0VmRud1o4MnAzczJlVFBFdGJ1MjUwVG1iMlE?oc=5",
+    "titre": "Sécurité pratique : utilisateurs des clés de sécurité YubiKey, vérifiez un point précis !",
+    "date": "2026-12-25T11:23:07.000Z",
+    "langue": "fr",
+    "extrait": "Sécurité pratique : utilisateurs des clés de sécurité YubiKey, vérifiez un point précis !. Sécurité pratique : utilisateurs des clés de sécurité YubiKey, vérifiez un point précis ! ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://m.media-amazon.com/images/I/61NUp10FMDL._AC_.jpg",
+    "credit": "Photo : amazon.in",
+    "lien": "https://www.amazon.in/Yubico-Yubikey-Flash-Drive-Pack/dp/B08DHL1YDL",
+    "ia": false
+   },
+   {
+    "url": "https://resources.yubico.com/53ZDUYE6/at/3g78wt5rmb5bvsk886kq5r/yubikey5anfc-blister-front.png?auto=webp&format=png&width=1000&height=1000",
+    "credit": "Photo : yubico.com",
+    "lien": "https://www.yubico.com/product/yubikey-5-series/",
+    "ia": false
+   },
+   {
+    "url": "https://resources.yubico.com/53ZDUYE6/at/wgc5z6hnhqv8qk3txh6nm4f/yubikey5cnfc-front.png?auto=webp&format=png&width=1000&height=1000",
+    "credit": "Photo : yubico.com",
+    "lien": "https://www.yubico.com/cl/product/yubikey-5-series/yubikey-5c-nfc/",
+    "ia": false
+   },
+   {
+    "url": "https://m.media-amazon.com/images/I/71RGqnPxRXL._AC_.jpg",
+    "credit": "Photo : amazon.fr",
+    "lien": "https://www.amazon.fr/Yubico-Security-USB-Factor-Authentication/dp/B07M8YBWQZ",
+    "ia": false
+   },
+   {
+    "url": "https://resources.yubico.com/53ZDUYE6/at/bpnth5jfpjqpz6x6zgjqs38/anfc-nfc.jpg?auto=webp&format=jpg",
+    "credit": "Photo : codeisland.org",
+    "lien": "https://codeisland.org/yubikey-5-nfc-yubikey-5-window/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "65eb75453d",
   "titre": "Contrôle parental : Apple et Google détaillent la configuration des comptes enfants",
   "titreOriginal": "iPhone, iPad, Android : comment bien configurer le contrôle parental pour un enfant ?",
@@ -85535,105 +85654,5 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
- },
- {
-  "id": "5c6f8c21a0",
-  "titre": "PHP déploie une série de correctifs pour des failles critiques",
-  "titreOriginal": "PHP prépare de nouveaux correctifs pour des failles critiques",
-  "chapo": "L'équipe de sécurité du langage PHP a publié de nouvelles mises à jour pour corriger plusieurs vulnérabilités critiques affectant les versions 8.2 à 8.6.",
-  "resume": "Face à la récurrence des alertes de sécurité, l'équipe de PHP a mis en ligne une nouvelle série de correctifs pour ses branches maintenues. Cette intervention rapide vise à contrer des failles de sécurité, dont certaines affichent des scores de gravité élevés, touchant notamment des modules comme Apache ou le compilateur JIT d'OPcache.",
-  "corps": [
-   "Moins d'un mois après une précédente fournée de correctifs, l'équipe de développement de PHP a procédé au déploiement de nouvelles versions correctives, allant de la 8.2.37 à la 8.6.1. Cette publication s'inscrit dans le cycle de maintenance régulier du langage open source, qui fait tourner une part prépondérante des sites web à travers le monde.",
-   "Parmi les correctifs apportés, 14 vulnérabilités disposent d'un identifiant CVE. Quatre d'entre elles se distinguent par un niveau de gravité particulièrement élevé, noté entre 9,2 et 9,3 sur l'échelle de criticité. Les détails techniques révèlent des failles variées, incluant une injection SQL liée à un encodage spécifique, une injection de commande dans la fonction mail(), ainsi que des problèmes de corruption mémoire au sein du module Apache et du compilateur JIT d'OPcache.",
-   "Bien que ces failles soient qualifiées de critiques, les responsables de la sécurité rappellent que leur exploitation exige généralement des configurations non standard ou des environnements peu courants. Néanmoins, l'omniprésence de PHP dans l'écosystème web, combinée aux menaces amplifiées par l'utilisation d'outils d'intelligence artificielle pour la recherche de vulnérabilités, pousse les administrateurs à une vigilance accrue.",
-   "Pour les DSI et les RSSI, la gestion de ces correctifs dépasse le cadre des simples serveurs web, s'étendant aux applications métiers et aux conteneurs logiciels. Les équipes techniques doivent ainsi planifier rapidement ces interventions, en particulier pour les infrastructures reposant sur la version 8.2, dont la fin du support officiel est programmée pour la fin du mois de décembre."
-  ],
-  "lexique": [
-   {
-    "terme": "CVE",
-    "definition": "Common Vulnerabilities and Exposures, un système de référencement public standardisé pour les failles de sécurité informatiques."
-   },
-   {
-    "terme": "Injection SQL",
-    "definition": "Une vulnérabilité permettant à un attaquant d'interférer avec les requêtes d'une application vers sa base de données."
-   },
-   {
-    "terme": "JIT",
-    "definition": "Just-In-Time, un mode de compilation à la volée utilisé pour améliorer les performances d'exécution des programmes informatiques."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/php_correctifs_failles_critiques_securite_dda51d4a1d.jpg",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/php-prepare-de-nouveaux-correctifs-pour-des-failles-critiques",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les correctifs de sécurité appliquent des modifications au code source du langage PHP pour combler les failles identifiées dans ses différentes branches, en renforçant le traitement des données et la gestion de la mémoire.",
-   "innovation": "L'accélération du rythme de correction des failles logistiques et l'adaptation des équipes de développement face aux menaces sophistiquées.",
-   "applications": "Sécurisation des serveurs web, des applications hébergées et des infrastructures informatiques utilisant le langage PHP.",
-   "limites": "L'exploitation de certaines failles reste possible si des configurations spécifiques sont activées, et la mise à jour dépend de la réactivité des administrateurs et des hébergeurs."
-  },
-  "format": "complet",
-  "sujetWikipedia": "PHP",
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 50,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-17T11:21:08.447Z",
-  "dateOriginale": "2026-12-17T10:55:11.000Z",
-  "majLe": "2026-12-17T14:44:37.091Z",
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/php-prepare-de-nouveaux-correctifs-pour-des-failles-critiques",
-    "titre": "PHP prépare de nouveaux correctifs pour des failles critiques",
-    "date": "2026-12-17T10:55:11.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644881-failles-php-apres-php2shell-une-troisieme-salve-de-correctifs-critiques-arrive-cet-apres-midi.html",
-    "titre": "Failles PHP : après PHP2Shell, une troisième salve de correctifs critiques arrive cet après-midi",
-    "date": "2026-12-17T11:35:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/nouveaux-correctifs-critiques-pour-php-des-versions-8-2-a-8-6/",
-    "titre": "☕️ Nouveaux correctifs critiques pour PHP, des versions 8.2 à 8.6",
-    "date": "2026-12-17T14:39:37.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/Sans_titre_24_novembre_2026_a_22_48_07_40e0add1c1.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/php-prepare-de-nouveaux-correctifs-pour-des-failles-critiques",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/pexels_ann_hannes_45017_38486967_6455d177d5.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/php-prepare-de-nouveaux-correctifs-pour-des-failles-critiques",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Frankfurt, Allemagne",
-   "lat": 50.111,
-   "lon": 8.682
-  }
  }
 ]
