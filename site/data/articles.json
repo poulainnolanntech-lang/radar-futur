@@ -2311,18 +2311,23 @@
  },
  {
   "id": "bbeb05a625",
-  "titre": "Cyberattaque : le paiement des amendes en ligne suspendu",
+  "titre": "Cybersécurité : 2,7 millions d'amendes fuitent, le paiement en ligne suspendu",
   "titreOriginal": "Le paiement en ligne des amendes est suspendu après la fuite de 2,7 millions de PV, et le délai pour payer est plus court de 15 jours par chèque",
-  "chapo": "Suite à une compromission confirmée par l'ANSSI, le site Amendes.gouv.fr a suspendu son service de paiement en ligne après la fuite de millions de contraventions.",
-  "resume": "Le site officiel de paiement des amendes a été contraint de suspendre son service suite à une cyberattaque ayant entraîné la fuite de millions de contraventions. Une enquête a été ouverte par la justice pour déterminer l'origine de cette compromission informatique.",
+  "chapo": "Le portail amendes.gouv.fr est hors ligne après la publication de millions de références de contraventions par un pirate. L'ANSSI confirme la compromission, mais le ministère de l'Intérieur écarte une fuite de données personnelles.",
+  "resume": "Un pirate a mis en ligne 2,7 millions de références d'amendes, provoquant la suspension conservatoire du paiement en ligne par le ministère de l'Intérieur. Une enquête préliminaire a été ouverte pour atteinte à un système de traitement automatisé de données.",
   "corps": [
-   "C'est un incident majeur pour la sécurité numérique des services publics. Le site Amendes.gouv.fr a dû interrompre en urgence son service de télépaiement après la mise en ligne non autorisée de 2,7 millions de contraventions. Une compromission informatique formellement confirmée par l'Agence nationale de la sécurité des systèmes d'information (ANSSI).",
-   "Face à cette suspension décidée à titre conservatoire par le ministère de l'Intérieur, les usagers doivent se tourner vers des solutions alternatives, telles que le serveur vocal sécurisé de l'ANTAI ou le passage chez des buralistes agréés. Une enquête préliminaire a été ouverte et confiée à la brigade de lutte contre la cybercriminalité."
+   "Le site officiel de paiement des amendes a été mis hors ligne le 24 décembre, après qu'un acteur malveillant surnommé Angel_Batista a publié sur un forum cybercriminel 2,7 millions de références de contraventions. L'Agence nationale de la sécurité des systèmes d'information (ANSSI) a confirmé la compromission du système, entraînant l'ouverture d'une enquête préliminaire par le parquet de Paris pour atteinte à un système de traitement automatisé de données. Le ministère de l'Intérieur a suspendu le service « à titre conservatoire » le temps de sécuriser la plateforme.",
+   "L'analyse des fichiers divulgués par le site spécialisé FrenchBreaches révèle la présence de montants, d'historiques de paiement et, dans 1,1 million de dossiers, de numéros de carte bancaire incomplets. Bien que le ministère assure qu'aucune donnée personnelle n'est concernée et que l'agence ANTAI n'a pas été directement piratée, ces éléments fragmentés suffisent à faciliter des arnaques par faux SMS de rappel d'amende. Les automobilistes doivent donc redoubler de vigilance et utiliser les canaux alternatifs comme le téléphone ou les bureaux de tabac, sans que les délais de paiement ne soient prolongés.",
+   "Face à cette indisponibilité, les usagers peuvent régler leurs contraventions par téléphone via le serveur vocal de l'ANTAI, dans un centre des Finances publiques, ou chez un buraliste agréé si le code Datamatrix est présent. Il est important de noter que le délai de paiement par chèque est de 45 jours, tandis que les règlements par carte bancaire (téléphone ou en ligne) bénéficient de 60 jours, une différence qui peut impacter le montant final de l'amende en cas de retard."
   ],
   "lexique": [
    {
     "terme": "ANSSI",
-    "definition": "Agence nationale de la sécurité des systèmes d'information, l'organisme public français chargé de la sécurité informatique et de la défense des réseaux de l'État."
+    "definition": "Agence nationale de la sécurité des systèmes d'information, organisme français chargé de la cybersécurité des systèmes d'information de l'État et des opérateurs d'importance vitale."
+   },
+   {
+    "terme": "Compromission",
+    "definition": "En cybersécurité, terme désignant le fait qu'un système a été atteint par une vulnérabilité ou une intrusion, permettant à un attaquant d'accéder à des données ou de perturber le service."
    }
   ],
   "videos": [],
@@ -2333,8 +2338,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Une faille ou un accès non autorisé a permis l'extraction de millions de données de contraventions, poussant les autorités à couper l'infrastructure de paiement en ligne.",
-   "applications": "Sécurisation des plateformes web administratives et gestion des cybermenaces sur les services informatiques de l'État."
+   "fonctionnement": "La fuite provient d'un accès non autorisé au système de paiement hébergé par un prestataire externe. Les données exfiltrées incluent des références de télépaiement et des fragments de coordonnées bancaires, ce qui a conduit à la mise hors ligne du portail pour prévenir de nouvelles exfiltrations ou fraudes.",
+   "applications": "Cette incident met en lumière la vulnérabilité des services publics numériques et l'importance de la cybersécurité dans la gestion des données administratives. Il impacte directement la capacité des citoyens à régler leurs amendes en ligne et augmente le risque de phishing ciblé."
   },
   "format": "moyen",
   "sujetWikipedia": "Agence nationale de la sécurité des systèmes d'information",
@@ -2343,8 +2348,8 @@
    "lat": 48.857,
    "lon": 2.352
   },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "non précisé",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
   "rubrique": "informatique",
@@ -2352,10 +2357,10 @@
   "score": 43,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-25T11:35:36.430Z",
   "dateOriginale": "2026-12-25T11:30:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-26T08:00:01.596Z",
   "sources": [
    {
     "nom": "Clubic",
@@ -2363,9 +2368,16 @@
     "titre": "Le paiement en ligne des amendes est suspendu après la fuite de 2,7 millions de PV, et le délai pour payer est plus court de 15 jours par chèque",
     "date": "2026-12-25T11:30:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2408395-pas-de-repit-pour-les-pv-malgre-le-piratage-du-site-des-amendes-et-limpossibilite-de-payer-en-ligne-la-majoration-court-toujours.html",
+    "titre": "Pas de répit pour les PV : malgré le piratage du site des amendes et l’impossibilité de payer en ligne, la majoration court toujours",
+    "date": "2026-12-26T07:58:13.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
