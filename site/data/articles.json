@@ -1,5 +1,103 @@
 [
  {
+  "id": "16b5ad09c5",
+  "titre": "Android SafetyCore : le service de sécurité discret qui analyse vos photos",
+  "titreOriginal": "Nouveau smartphone Android sous le sapin ? Comment vérifier et désactiver SafetyCore, ce service discret qui analyse les photos",
+  "chapo": "Google a déployé en silence un nouveau composant système sur Android qui détecte les contenus sensibles, suscitant des interrogations sur la vie privée.",
+  "resume": "Android System SafetyCore est un service système installé par défaut sur les appareils Android récents. Il analyse localement les images pour détecter la nudité ou les menaces, sans envoyer de données à Google. Les utilisateurs peuvent le désactiver ou le désinstaller via les paramètres.",
+  "corps": [
+   "Sur la majorité des smartphones et tablettes Android récents (Android 9 et ultérieurs), un nouveau composant nommé « Android System SafetyCore » a été installé silencieusement par Google. Contrairement à d'autres fonctionnalités, il ne possède ni icône sur l'écran d'accueil, ni notification d'installation, ce qui a surpris de nombreux utilisateurs découvrant sa présence dans la liste des applications système.",
+   "Selon Google, ce service fournit une infrastructure commune pour protéger les utilisateurs contre les contenus indésirables. Concrètement, il alimente les avertissements de Google Messages en détectant et en floutant automatiquement les images contenant de la nudité avant leur affichage ou leur envoi. Il peut également contribuer à la détection des spams, des arnaques et des logiciels malveillants.",
+   "La principale préoccupation des utilisateurs concerne la confidentialité. Cependant, Google affirme que toute l'analyse s'effectue exclusivement en local sur l'appareil. Des chercheurs en sécurité indépendants, notamment l'équipe de GrapheneOS, ont vérifié que SafetyCore ne transmet aucune donnée à Google ou à des tiers. Le reproche principal porte donc sur la méthode de déploiement, jugée trop discrète par rapport à l'approche d'Apple qui propose une fonction similaire avec un interrupteur visible.",
+   "Pour les utilisateurs souhaitant plus de contrôle, il est possible de désactiver l'analyse des photos spécifiquement dans Google Messages via les paramètres de protection et sécurité. Il est aussi possible de désinstaller complètement SafetyCore sans risque pour le bon fonctionnement général du smartphone, bien que Google recommande de le conserver pour bénéficier des fonctions de sécurité associées. En cas de réapparition après une mise à jour système, la manipulation devra être répétée.",
+   "Cette initiative s'inscrit dans la stratégie de Google de modulariser Android pour permettre des mises à jour rapides et isoler les données selon le principe du moindre privilège. Bien que la technologie d'analyse d'image en local ne soit pas nouvelle, son intégration silencieuse comme service système de base marque un changement dans la gestion des fonctionnalités de sécurité par défaut sur la plateforme Android."
+  ],
+  "lexique": [
+   {
+    "terme": "Analyse en local (On-device processing)",
+    "definition": "Traitement des données directement sur le processeur de l'appareil, sans envoi vers des serveurs distants, afin de préserver la confidentialité des informations."
+   },
+   {
+    "terme": "Composant système",
+    "definition": "Un logiciel intégré au système d'exploitation qui fonctionne en arrière-plan pour fournir des services de base aux applications, souvent invisible pour l'utilisateur final."
+   },
+   {
+    "terme": "Principe du moindre privilège",
+    "definition": "Une règle de sécurité informatique qui consiste à accorder à chaque service ou application uniquement les permissions strictement nécessaires à son fonctionnement, limitant ainsi les risques en cas de compromission."
+   }
+  ],
+  "videos": [
+   "jMOUA8fzgBw"
+  ],
+  "image": {
+   "url": "https://static.giga.de/f9/ab/c4/7c4d9d3a646580f6b659ac5b2f_cmUgMTMwMCAwA2ZiN2QzNDg2NWMy.jpeg",
+   "credit": "Photo : giga.de",
+   "lien": "https://www.giga.de/tech/android-system-safetycore-ploetzlich-installiert-was-soll-diese-app--01JMHHE7BVJJX154Y224C5M98H",
+   "ia": false
+  },
+  "details": {
+   "innovation": "L'innovation réside dans l'intégration d'un service de sécurité unifié et modulaire au noyau système Android, permettant une mise à jour rapide des modèles de détection sans dépendre des mises à jour complètes du système d'exploitation, tout en garantissant le traitement des données en local.",
+   "applications": "Détection et floutage de la nudité dans les messages, alerte contre les spams et arnaques, protection contre les logiciels malveillants, et renforcement de la sécurité des comptes enfants supervisés via Family Link.",
+   "limites": "Le déploiement silencieux sans consentement explicite de l'utilisateur lors de l'installation. La possibilité de réapparition du service après des mises à jour système. L'absence d'interface utilisateur dédiée pour gérer les paramètres de sécurité de manière centralisée."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Android System SafetyCore",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 66,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-26T12:12:09.980Z",
+  "dateOriginale": "2026-12-26T12:10:34.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/pratique/nouveau-smartphone-android-sous-le-sapin-comment-verifier-et-desactiver-safetycore-ce-service-discret-qui-analyse-les-photos-509651.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Nouveau smartphone Android sous le sapin ? Comment vérifier et désactiver SafetyCore, ce service discret qui analyse les photos",
+    "date": "2026-12-26T12:10:34.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPY0NrREVxSjVqYzREbEJhY3UtQkx3cmhPMGZhbWVVQzNXTWIwU3BNZnFRT2hVZmNyeHhxYl9tQzYyb3pqWlB6OUZsZEEyYkt6ZEZVUXR6azFLZkRLM2tHejFyVTVZcU5QRzZjUnc2U0VVcGc2dng4QzdtTzVaMTlSR3dydWRjZEctd3pPaHBWT1RQbXg0TTJRaTBtV0owdlY1N2lqUTZiTGluVDI0MENGUlBoMHBTR2cxZkxjak44MFJ0UkdtajlhalhyemtrUlNBZlF5WjEyUm1KTEJ1MWZydUp6T2Fra3VVM1VPMF9pNjNocTZ6TnVHQw?oc=5",
+    "titre": "Nouveau smartphone Android sous le sapin ? Comment vérifier et dé ...",
+    "date": "2026-12-26T12:10:34.000Z",
+    "langue": "fr",
+    "extrait": "Nouveau smartphone Android sous le sapin ? Comment vérifier et dé .... Nouveau smartphone Android sous le sapin ? Comment vérifier et dé ... ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://images.antihype.com.br/posts/heroes-gpt/external/android-system-safetycore-o-que-e-pode-desinstalar-e3a9ee.webp?w=1600",
+    "credit": "Photo : antihype.com.br",
+    "lien": "https://antihype.com.br/c/seguranca/android-system-safetycore-o-que-e-pode-desinstalar/",
+    "ia": false
+   },
+   {
+    "url": "https://images.antihype.com.br/posts/b0be18/external/android-system-safetycore-o-que-e-pode-desinstalar-2e7e7d.webp",
+    "credit": "Photo : antihype.com.br",
+    "lien": "https://antihype.com.br/c/seguranca/android-system-safetycore-o-que-e-pode-desinstalar/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "9eec07d353",
   "titre": "Une IA de 98 Ko qui converse sur une calculatrice Casio",
   "titreOriginal": "Il installe une IA sur une calculatrice Casio, mais elle ne sait même pas calculer",
@@ -3279,25 +3377,23 @@
  },
  {
   "id": "65eb75453d",
-  "titre": "Contrôle parental : Apple et Google détaillent la configuration des comptes enfants",
+  "titre": "Contrôle parental : comment configurer les appareils de vos enfants",
   "titreOriginal": "iPhone, iPad, Android : comment bien configurer le contrôle parental pour un enfant ?",
-  "chapo": "Pour éviter les achats intempestifs et sécuriser l'usage numérique des mineurs, Apple et Google proposent des outils natifs gratuits. La clé réside dans la création d'un compte dédié plutôt que le partage du compte parent.",
-  "resume": "Apple et Google offrent des solutions intégrées pour encadrer l'utilisation des smartphones et tablettes par les enfants. Ces outils permettent de contrôler les achats, limiter le temps d'écran et gérer les applications accessibles.",
+  "chapo": "Protéger ses enfants en ligne passe par une bonne configuration des appareils et des outils dédiés proposés par Apple, Google et Nintendo.",
+  "resume": "Les guides de configuration du contrôle parental sur smartphone, tablette et console permettent d'encadrer l'usage numérique des enfants. Ces outils gratuits aident à limiter les achats non désirés et à gérer le temps d'écran.",
   "corps": [
-   "La pratique de prêter un ancien smartphone ou de gifter un appareil neuf à un enfant est courante, mais elle expose les familles à des risques financiers et sécuritaires si la configuration n'est pas adaptée. De nombreux parents rapportent des dépenses imprévues dans les jeux vidéo, parfois de montants élevés, faute de protections actives. La règle fondamentale édictée par les fabricants est simple : ne jamais partager son propre compte, mais créer un compte spécifique pour l'enfant. En France, l'accord parental est requis pour les moins de 15 ans.",
-   "Côté écosystème Apple, la création d'un compte enfant via le « Partage familial » permet de lier jusqu'à six comptes et d'exercer un contrôle à distance. Les parents peuvent valider les achats, définir les applications autorisées dès le premier démarrage et ajuster les restrictions en fonction de la date de naissance saisie. Pour les appareils Android, l'application Google Family Link offre une fonctionnalité similaire, incluant le suivi des activités, la gestion des achats et la localisation de l'appareil. Ces outils natifs, gratuits et intégrés au système d'exploitation, constituent la première ligne de défense numérique pour les familles."
+   "Que ce soit sur iOS, Android ou sur les consoles Nintendo, configurer le contrôle parental est essentiel pour encadrer l'accès au numérique des plus jeunes. Sur iPhone et iPad, la création d'un compte Apple dédié via le Partage familial permet aux parents de valider les demandes et de surveiller les activités à distance. Une démarche similaire existe sur Android avec l'application Google Family Link.",
+   "Du côté de Nintendo, la console propose des restrictions d'âge et de contenu directement depuis ses paramètres ou via une application mobile dédiée. Cette dernière permet notamment de suivre le temps de jeu quotidien et d'ajuster les autorisations en toute transparence avec l'enfant."
   ],
   "lexique": [
    {
-    "terme": "Partage familial",
-    "definition": "Fonctionnalité d'Apple permettant de regrouper plusieurs comptes Apple (jusqu'à 6) pour partager des achats, des abonnements et exercer un contrôle parental sur les comptes enfants."
-   },
-   {
-    "terme": "Google Family Link",
-    "definition": "Application et service de Google permettant aux parents de créer des comptes enfants, de surveiller l'activité en ligne, de gérer les applications et les achats sur les appareils Android."
+    "terme": "Contrôle parental",
+    "definition": "Ensemble d'outils logiciels permettant de limiter l'accès à certains contenus, services ou fonctionnalités d'un appareil électronique."
    }
   ],
-  "videos": [],
+  "videos": [
+   "mMYaopq5gwQ"
+  ],
   "image": {
    "url": "https://www.bing.com/th?id=ONUT.0do0DC_wzouo8NWR7B1L6w&w=1200&h=675&c=7&rs=1&pid=News",
    "credit": "Photo : Numerama via MSN",
@@ -3305,8 +3401,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Les systèmes d'exploitation iOS/iPadOS et Android intègrent des modules de contrôle parental qui se lient à un compte utilisateur spécifique. Ces modules permettent aux administrateurs (parents) de définir des règles de restriction (achats, applications, temps d'écran) qui s'appliquent automatiquement sur l'appareil de l'enfant, avec possibilité de validation à distance pour les actions sensibles.",
-   "applications": "Sécurisation des achats in-app, limitation du temps d'écran, filtrage des applications accessibles, localisation de l'appareil, suivi des activités numériques."
+   "fonctionnement": "Le contrôle parental s'appuie sur des comptes spécifiques liés aux parents ou sur des applications dédiées permettant de filtrer les contenus, de limiter le temps d'utilisation et de bloquer les achats intégrés.",
+   "applications": "Sécurisation des smartphones, tablettes et consoles de jeux utilisés par les enfants."
   },
   "format": "moyen",
   "sujetWikipedia": "Google Family Link",
@@ -3315,19 +3411,19 @@
    "lat": 37.323,
    "lon": -122.032
   },
-  "modeleIA": "qwen/qwen3.8-27b",
+  "modeleIA": "gemini-3.5-flash-lite",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
-  "rubrique": "electronique",
+  "rubrique": "informatique",
   "verifieWeb": false,
   "score": 53,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-25T11:20:06.050Z",
   "dateOriginale": "2026-12-25T11:18:08.000Z",
-  "majLe": null,
+  "majLe": "2026-12-26T12:12:09.980Z",
   "sources": [
    {
     "nom": "Numerama",
@@ -3335,12 +3431,20 @@
     "titre": "iPhone, iPad, Android : comment bien configurer le contrôle parental pour un enfant ?",
     "date": "2026-12-25T11:18:08.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/nintendo/743512_nintendo-switch-comment-configurer-le-controle-parental",
+    "titre": "Nintendo Switch 2 : comment configurer le contrôle parental ?",
+    "date": "2026-12-26T12:02:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2
+  "photosOK": 2,
+  "videoFr": true
  },
  {
   "id": "beefbc132f",
@@ -85542,73 +85646,5 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
- },
- {
-  "id": "e27862ee19",
-  "titre": "Cybersécurité : une faille Microsoft expose des agences fédérales américaines",
-  "titreOriginal": "The Download: AI’s year in 10 charts and China’s grip on rare earths",
-  "chapo": "Une vulnérabilité exploitée par une cyberattaque assistée par IA a permis de compromettre le système d'urgence du département de la Justice américain, touchant également la NASA et le département de l'Énergie.",
-  "resume": "Des agences gouvernementales américaines ont été victimes d'une cyberattaque majeure exploitant une faille dans les logiciels Microsoft. Cette intrusion, facilitée par l'intelligence artificielle, souligne la vulnérabilité des infrastructures critiques.",
-  "corps": [
-   "Le département de la Justice des États-Unis a été la cible d'une cyberattaque de grande ampleur, orchestrée via une faille de sécurité identifiée dans les systèmes de Microsoft. Cette intrusion ne s'est pas limitée à une seule entité : la NASA ainsi que le département de l'Énergie ont également été touchés par cette vague d'attaques informatiques.",
-   "L'incident est particulièrement préoccupant car il a été propulsé par des outils d'intelligence artificielle, illustrant une nouvelle ère de menaces numériques où l'automatisation permet de démultiplier l'efficacité des attaques. Cet événement met en lumière les défis croissants de cybersécurité auxquels sont confrontées les institutions étatiques face à des vecteurs d'attaque de plus en plus sophistiqués."
-  ],
-  "lexique": [
-   {
-    "terme": "Vulnérabilité",
-    "definition": "Une faille ou une faiblesse dans un système informatique ou un logiciel qui peut être exploitée par un attaquant pour compromettre la sécurité, l'intégrité ou la disponibilité des données."
-   },
-   {
-    "terme": "Cyberattaque",
-    "definition": "Action offensive menée dans le cyberespace contre des systèmes informatiques, des réseaux ou des données, visant à voler, modifier ou détruire des informations."
-   }
-  ],
-  "videos": [
-   "fLyIIYGoCtY"
-  ],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Solange_Ghernaouti.jpg/1280px-Solange_Ghernaouti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Rebecca Bowring — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Solange_Ghernaouti.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'attaque a exploité une vulnérabilité logicielle spécifique dans les systèmes Microsoft pour infiltrer les réseaux protégés du gouvernement américain, en utilisant des capacités d'IA pour automatiser et accélérer l'intrusion.",
-   "applications": "Cette technologie d'attaque est utilisée par des acteurs malveillants pour compromettre des infrastructures critiques, des systèmes de gestion d'urgence et des bases de données gouvernementales."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Cybersécurité",
-  "lieu": {
-   "nom": "Washington D.C., États-Unis",
-   "lat": 38.895,
-   "lon": -77.036
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 50,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T13:33:03.936Z",
-  "dateOriginale": "2026-12-17T13:10:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "MIT Technology Review",
-    "url": "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/",
-    "titre": "The Download: AI’s year in 10 charts and China’s grip on rare earths",
-    "date": "2026-12-17T13:10:00.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "videoFr": true
  }
 ]
