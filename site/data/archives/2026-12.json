@@ -124666,5 +124666,107 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "4feb915063",
+  "titre": "Govee : une faille critique exposait des millions d'objets connectés",
+  "titreOriginal": "Depuis Barcelone, un chercheur pouvait piloter 37 millions d'objets Govee et situer des foyers au mètre près",
+  "chapo": "Une vulnérabilité majeure dans l'application Govee Home a permis à un chercheur en cybersécurité de prendre le contrôle à distance de millions d'appareils et de localiser précisément des utilisateurs.",
+  "resume": "Le chercheur Sammy Azdoufal a démontré qu'une faille de sécurité dans l'application Govee Home permettait de pirater des millions d'objets connectés. Cette brèche exposait non seulement le contrôle des appareils, mais aussi les données de géolocalisation de centaines de milliers de foyers.",
+  "corps": [
+   "La faille reposait sur une erreur de conception critique : l'application utilisait une clé de signature de jetons de connexion trop prévisible, permettant à n'importe qui de se faire passer pour un autre utilisateur. En exploitant cette faiblesse, le chercheur a pu prendre le contrôle d'appareils à distance, manipulant éclairages, bouilloires et systèmes d'arrosage sans que les propriétaires ne reçoivent la moindre alerte. Au total, ce sont près de 37,6 millions d'appareils qui étaient potentiellement vulnérables, dont environ 271 000 comptes localisés en France.",
+   "Au-delà du simple pilotage des objets, la vulnérabilité permettait d'accéder aux coordonnées géographiques enregistrées par l'application pour synchroniser l'éclairage avec le cycle solaire, situant ainsi certains domiciles au mètre près. Govee a réagi en remplaçant la clé de sécurité fautive début novembre, après avoir été alerté par le chercheur. L'entreprise assure n'avoir détecté aucune exploitation malveillante de cette faille et prévoit de finaliser les correctifs de sécurité restants d'ici la fin du premier trimestre 2027."
+  ],
+  "lexique": [
+   {
+    "terme": "Jeton de connexion (Token)",
+    "definition": "Un élément numérique temporaire utilisé par un système pour authentifier l'identité d'un utilisateur et lui permettre d'accéder à des services sans avoir à ressaisir ses identifiants à chaque requête."
+   },
+   {
+    "terme": "Vulnérabilité",
+    "definition": "Une faille ou une faiblesse dans la conception, l'implémentation ou la configuration d'un logiciel ou d'un système informatique, pouvant être exploitée pour compromettre sa sécurité."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487853/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'application utilisait une clé de signature de jetons de connexion identique pour tous les utilisateurs et une numérotation séquentielle des comptes, permettant de générer facilement des accès frauduleux et de s'approprier les appareils d'autrui.",
+   "applications": "Domotique, contrôle à distance d'appareils électroménagers et systèmes d'éclairage connectés."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Govee",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:53:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "titre": "Depuis Barcelone, un chercheur pouvait piloter 37 millions d'objets Govee et situer des foyers au mètre près",
+    "date": "2026-12-17T14:53:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/ddcec8bd2487853/1600x900/smart/govee-piratage.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2457769/raw?fit=smartCrop&width=1200&height=437&hash=638ba435f76a585ad1be8fd5089caa59807c87da",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/96f4983e2322432/3840x2160/smart/ampoule-connecte-e-smartphone.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487676/raw.webp?fit=smartCrop&width=720&height=300&hash=455ac85b76630fde3d957b4791b7f4082a6d241b",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2487487/raw.webp?fit=smartCrop&width=720&height=300&hash=359029b5dc261cd7f1bf33652bf447e998448550",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486737/raw.webp?fit=smartCrop&width=720&height=300&hash=9bcd48a1653718e14766f1941e858012348799b1",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644968-depuis-barcelone-un-chercheur-pouvait-piloter-37-millions-d-objets-govee-et-situer-des-foyers-au-metre-pres.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
