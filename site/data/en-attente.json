@@ -9815,5 +9815,107 @@
    "Formulation forte à vérifier (record) avec une seule source"
   ],
   "recuLe": "2026-12-24T18:47:19.722Z"
+ },
+ {
+  "id": "9b53bea5e9",
+  "titre": "SpaceX entraîne son IA Grok géante en 20 jours grâce à 220 000 puces Nvidia",
+  "titreOriginal": "Elon Musk annonce que 220 000 puces Nvidia permettent de former la prochaine génération de Grok en 20 jours contre plus de six mois auparavant",
+  "chapo": "Elon Musk annonce un bond technologique majeur : le nouveau modèle Grok, doté de 3 600 milliards de paramètres, a été entraîné en seulement 20 jours. Cette performance record s'appuie sur un parc de 220 000 GPU Nvidia GB300 et un logiciel maison en C/C++ qui remplace l'ancien environnement JAX.",
+  "resume": "SpaceX a réduit le temps d'entraînement de son IA la plus avancée de plus de six mois à 20 jours grâce à une infrastructure massive de 220 000 processeurs graphiques Nvidia. Cette accélération est rendue possible par un nouveau logiciel propriétaire en C/C++ et le réutilisation des technologies réseau de Starlink pour optimiser les communications entre les puces.",
+  "corps": [
+   "Pour entraîner la prochaine génération de Grok, SpaceX a déployé 220 000 puces Nvidia GB300, un volume cinq fois supérieur à la capacité maximale de l'ancien logiciel JAX, qui plafonnait à environ 45 000 GPU. Face aux limites de cette bibliothèque Python, les ingénieurs ont développé un environnement d'entraînement sur mesure en C et C++. Ce changement de stack logicielle, décrit par Elon Musk comme plus efficace et proche du matériel, permet de coordonner cette masse de calculs et de traiter environ 130 000 milliards de tokens, une quantité de données bien supérieure à celle utilisée par les modèles concurrents récents.",
+   "La stabilité de ce réseau de calculs massifs repose sur une innovation inattendue : la réutilisation du logiciel réseau de Starlink. Habitués à gérer les communications entre satellites, les ingénieurs ont adapté ces outils pour résoudre les problèmes de connexions instables entre les milliers de machines du centre de données. Selon Musk, sans cette optimisation du trafic réseau, l'entraînement d'un modèle de cette envergure serait impossible. Le modèle de 3 600 milliards de paramètres servira principalement de « professeur » pour entraîner d'autres IA, tandis que la version destinée au grand public, Grok 4.8, basée sur un modèle de 1 800 milliards de paramètres, devrait sortir en bêta peu après Noël.",
+   "Elon Musk souligne que les goulots d'étranglement actuels résident dans la vitesse d'échange des données via les connexions NVLink et Ethernet. Il évoque la possibilité d'accélérer encore le processus en utilisant des formats de nombres plus compacts (NVFP4) pour alléger le trafic. Toutefois, ces annonces reposent sur les déclarations du dirigeant, aucun test indépendant n'ayant encore confirmé ces performances record ni la localisation exacte de l'intégralité des 220 000 puces, bien que le supercalculateur Colossus 2 à Memphis soit le principal suspect."
+  ],
+  "lexique": [
+   {
+    "terme": "Token",
+    "definition": "Unité de base du texte ou de la donnée traitée par une IA, représentant un mot, un fragment de mot ou un caractère."
+   },
+   {
+    "terme": "GB300",
+    "definition": "Puce d'IA de Nvidia conçue pour le calcul haute performance, souvent utilisée dans les supercalculateurs pour l'entraînement des grands modèles."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/27/270049/e1211b0d-elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant__1200_678__967-0-7571-3467.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant-n270049.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système utilise 220 000 GPU Nvidia GB300 reliés par des connexions NVLink et Ethernet. Un logiciel propriétaire en C/C++ orchestre les calculs, tandis que des algorithmes dérivés de Starlink optimisent la transmission des données inter-puces pour éviter les goulots d'étranglement.",
+   "applications": "Entraînement de modèles d'IA de très grande taille (3 600 milliards de paramètres) servant de base pour d'autres systèmes, et développement de l'assistant conversationnel Grok 4.8."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Grok (software)",
+  "lieu": {
+   "nom": "Boca Chica, États-Unis",
+   "lat": 26.35,
+   "lon": -80.05
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 2,
+  "date": "2026-12-26T11:18:48.176Z",
+  "dateOriginale": "2026-12-26T11:15:00.000Z",
+  "majLe": "2026-12-26T14:04:52.096Z",
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant-n270049.html",
+    "titre": "Elon Musk annonce que 220 000 puces Nvidia permettent de former la prochaine génération de Grok en 20 jours contre plus de six mois auparavant",
+    "date": "2026-12-26T11:15:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645814-elon-musk-grok-geant-20-jours-220-000-puces-nvidia.html",
+    "titre": "Elon Musk annonce un Grok géant entraîné en 20 jours sur 220 000 puces NVIDIA, mais il servira de professeur à d'autres IA",
+    "date": "2026-12-26T14:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270049/e1211b0d-elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant__1200_678__955-0-7559-3724.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant-n270049.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270049/e1211b0d-elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant__1200_1200__1978-0-6381-4403.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant-n270049.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270049/e1211b0d-elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant__1200_900__955-0-7559-3724.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-annonce-que-220-000-puces-nvidia-permettent-de-former-la-prochaine-generation-de-grok-en-20-jours-contre-plus-de-six-mois-auparavant-n270049.html",
+    "ia": false
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/CPT-TheoryOfComp-Binary-Search-Python.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "MsDennig — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:CPT-TheoryOfComp-Binary-Search-Python.png",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "aVerifier": [
+   "Doute signalé par l'IA : Les performances annoncées (20 jours pour 220 000 GPU) reposent uniquement sur les déclarations d'Elon Musk et n'ont pas encore été confirmées par des tests indépendants. La localisation exacte de l'ensemble des puces n'est pas officiellement confirmée."
+  ],
+  "recuLe": "2026-12-26T14:04:52.096Z"
  }
 ]
