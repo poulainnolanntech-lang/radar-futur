@@ -124962,5 +124962,174 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "4823215518",
+  "titre": "Redis : une brèche majeure expose des sauvegardes clients et des secrets CI/CD",
+  "titreOriginal": "Redis breach exposes customer backups and CI/CD secrets across GitHub repos",
+  "chapo": "Un attaquant a compromis les systèmes de développement de Redis, exfiltrant des données de 26 bases de données clients et injectant des workflows malveillants dans des dépôts GitHub publics.",
+  "resume": "Redis a révélé une intrusion début décembre 2026, via un service de gestion de tests, permettant à un acteur malveillant de voler des sauvegardes et des jetons GitHub. Des workflows conçus pour exfiltrer des secrets ont été déployés dans neuf dépôts publics, y compris ceux de Redis 8 et Redis Stack. L'entreprise a révoqué les jetons compromis et travaille à la rotation des clés de signature.",
+  "corps": [
+   "Selon la déclaration officielle de Redis, l'incident a débuté le 13 décembre lorsque l'attaquant a accédé à un service interne utilisé pour gérer les résultats des tests logiciels. Le lendemain, le 14 décembre, le pirate a exploité des jetons GitHub compromis pour injecter des workflows malveillants dans neuf dépôts publics, dont RediSearch, RedisJSON et RedisTimeSeries. Ces scripts, repérés par la société de cybersécurité Aikido Security, utilisaient l'expression `toJSON(secrets)` pour collecter et afficher dans les journaux publics tous les secrets disponibles, avant que les branches ne soient supprimées.",
+   "L'attaque a également permis l'exfiltration de 8,4 Mo de données de sauvegarde provenant de 26 bases de données d'entrée de gamme, hébergées dans le stockage géré par Redis. Ces bases avaient été acquises par les clients via des services tiers. Redis précise que l'exposition ne concerne pas d'autres niveaux de service et a contacté directement les propriétaires des bases affectées. Bien que l'attaquant ait lu des fichiers dans le stockage de distribution Redis Software, les journaux d'audit n'ont montré aucune écriture ni suppression, suggérant que les paquets distribués n'ont pas été falsifiés à ce stade.",
+   "Pour contenir la menace, Redis a désactivé GitHub Actions sur 208 dépôts le 15 décembre et a révoqué les jetons compromis le 14 décembre. L'entreprise a également remplacé trois clés de publication GitHub App pour Redis JSON, Redis Time Series et Redis Bloom. La rotation de la clé de signature du dépôt APT de Redis est en cours. Aikido Security avertit que les secrets exposés doivent être considérés comme compromis jusqu'à confirmation de leur rotation par Redis, et recommande aux utilisateurs de verrouiller leurs versions de paquets et d'images à celles publiées avant le 14 décembre.",
+   "Cette brèche s'inscrit dans une série d'attaques récentes ciblant la chaîne d'approvisionnement logicielle. Elle fait écho à une attaque du 5 décembre contre HashiCorp, où des comptes de bot avaient poussé des workflows similaires dans 12 dépôts, et à une campagne de novembre ayant utilisé des identifiants volés pour infecter des dizaines de milliers de dépôts. Bien que Redis et Aikido n'aient pas établi de lien direct entre ces incidents, la similarité des techniques utilisées soulève des inquiétudes quant à la sécurité des infrastructures de développement open source.",
+   "Pour les utilisateurs en France et ailleurs, les recommandations immédiates incluent le maintien de la vérification des signatures APT et la surveillance des mises à jour. Redis conseille de contacter son support pour planifier les mises à niveau et de vérifier les configurations de mise à jour automatique. La transparence de Redis sur la nature de l'incident et les mesures correctives prises est essentielle pour restaurer la confiance, mais la question de la rotation complète de tous les identifiants exposés reste à confirmer."
+  ],
+  "lexique": [
+   {
+    "terme": "CI/CD",
+    "definition": "Intégration Continue / Déploiement Continu : processus automatisé de construction, de test et de déploiement du code logiciel."
+   },
+   {
+    "terme": "Workflow GitHub Actions",
+    "definition": "Scripts automatisés exécutés sur les serveurs de GitHub pour effectuer des tâches comme les tests ou les déploiements lors de modifications du code."
+   },
+   {
+    "terme": "Secrets",
+    "definition": "Données sensibles (mots de passe, clés API, jetons) stockées de manière sécurisée dans les variables d'environnement des pipelines CI/CD."
+   },
+   {
+    "terme": "Clé de signature APT",
+    "definition": "Clé cryptographique utilisée pour vérifier l'authenticité et l'intégrité des paquets logiciels distribués via le système de gestion de paquets APT (utilisé par Debian/Ubuntu)."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thetechnews.com/media/9da367fc-0aa2-411a-92c8-63fa722c4646",
+   "credit": "Photo : thetechnews.com",
+   "lien": "https://thetechnews.com/story/redis-confirms-github-token-breach-26-databases",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'attaquant a compromis un service de gestion de tests, puis utilisé des jetons GitHub volés pour exécuter des workflows malveillants. Ces workflows utilisaient la fonction `toJSON(secrets)` de GitHub Actions pour extraire et imprimer dans les logs publics tous les secrets d'environnement disponibles pour le job, permettant leur exfiltration par quiconque lisait les logs avant suppression.",
+   "innovation": "",
+   "applications": "",
+   "limites": "La rotation de certains identifiants (clés cloud, credentials IA, token crates.io) est toujours en cours d'examen. Il n'est pas confirmé si l'attaquant a réellement réussi à exfiltrer tous les secrets, bien que la probabilité soit élevée. L'origine exacte de l'accès initial au service de tests n'a pas été divulguée."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Redis",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:45:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4262624/redis-breach-exposes-customer-backups-and-ci-cd-secrets-across-github-repos-2.html",
+    "titre": "Redis breach exposes customer backups and CI/CD secrets across GitHub repos",
+    "date": "2026-12-17T14:45:28.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "CSO Online",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZmJxLUwzYVVOY1VDbzdDb0pNZk8zbWw4SUV6YnFwWmM0clJDeHRrbXRSNHR0eXNpMkMtSzlrX2tnZ0hDN3pTY2VBNW81WkoxMHVoOGxSWkJUZG5uQTMzZFpMYkJzdER6c2ZvSWtkWGhfdUg0YXpQMHg4SzdEODduZnVYTEtvUWdiRGQ0eDB1RWlKUVFibEl6bkRaY2QwM29Tck1qTFdQVDc5dTRsa2lsVkRLTlk1MmtJTE1FdTRmRQ?oc=5",
+    "titre": "Redis breach exposes customer backups and CI/CD secrets across GitHub repos",
+    "date": "2026-12-17T14:42:18.000Z",
+    "langue": "en",
+    "extrait": "Redis breach exposes customer backups and CI/CD secrets across GitHub repos. Redis breach exposes customer backups and CI/CD secrets across GitHub repos CSO Online",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "2aa4985b24",
+  "titre": "PHP : une nouvelle mise à jour critique en plein gel de fin d'année",
+  "titreOriginal": "PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2",
+  "chapo": "Le projet PHP déploie un troisième correctif de sécurité majeur en deux mois, compliquant la maintenance des infrastructures informatiques à l'approche des fêtes.",
+  "resume": "L'équipe de développement de PHP a publié un nouveau lot de correctifs critiques le 17 décembre 2026. Cette intervention survient dans un contexte de confusion sur les vulnérabilités précédentes et marque la fin imminente du support pour la version 8.2.",
+  "corps": [
+   "L'écosystème PHP traverse une période de tension sécuritaire inédite. Ce 17 décembre, les développeurs ont diffusé une nouvelle série de correctifs pour combler des failles critiques. Il s'agit de la troisième vague de mises à jour de sécurité majeures en moins de soixante jours, après les épisodes d'octobre et de novembre 2026. Cette récurrence impose une charge de travail importante aux équipes d'exploitation, souvent en période de gel des mises en production pour les fêtes de fin d'année.",
+   "La situation est complexifiée par une confusion persistante autour des numéros de CVE (Common Vulnerabilities and Exposures). Certains observateurs ont amalgamé ces nouveaux correctifs avec des failles déjà traitées en novembre, comme celles liées à la désérialisation de session ou au 'request smuggling' via PHP-FPM. L'équipe de PHP précise que les vulnérabilités actuelles concernent des configurations spécifiques, mais leur correction reste impérative pour maintenir l'intégrité des serveurs.",
+   "Ce déploiement intervient à un moment charnière pour la pérennité des infrastructures. La version 8.2 de PHP arrive officiellement en fin de support de sécurité le 31 décembre 2026. Les administrateurs système doivent donc non seulement appliquer ce correctif d'urgence, mais également planifier une migration vers une version supérieure dès le début de l'année 2027 pour éviter de laisser leurs services exposés sans protection officielle.",
+   "Pour les organisations qui ne peuvent pas appliquer immédiatement les correctifs, des mesures de contournement existent, comme la désactivation de 'session.upload_progress' ou la restriction des connexions persistantes FastCGI. Les experts rappellent toutefois que la simple mise à jour du binaire PHP ne suffit pas : il est crucial de redémarrer les processus 'php-fpm' et de reconstruire les images de conteneurs pour que les correctifs soient réellement effectifs."
+  ],
+  "lexique": [
+   {
+    "terme": "CVE",
+    "definition": "Common Vulnerabilities and Exposures : une liste standardisée de vulnérabilités de sécurité informatique identifiées publiquement."
+   },
+   {
+    "terme": "PHP-FPM",
+    "definition": "FastCGI Process Manager : une implémentation alternative du protocole FastCGI pour PHP, largement utilisée pour améliorer les performances des serveurs web."
+   },
+   {
+    "terme": "Désérialisation",
+    "definition": "Processus consistant à transformer des données stockées (souvent dans un fichier ou une session) en objets utilisables par le code informatique. Une faille ici peut permettre l'exécution de code malveillant."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.jvn1rY1QkoDdT7SuIGl_uw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ZDNet",
+   "lien": "https://www.zdnet.fr/actualites/php-publie-un-3e-correctif-critique-en-deux-mois-attention-a-la-confusion-sur-les-cve-et-a-la-fin-de-php-8-2-510444.htm",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "PHP utilise un système de gestion de processus appelé PHP-FPM (FastCGI Process Manager) pour traiter les requêtes web. Les correctifs de sécurité nécessitent souvent une mise à jour du moteur PHP lui-même, suivie d'un redémarrage complet des processus 'workers' pour appliquer les nouvelles règles de sécurité en mémoire.",
+   "innovation": "Bien qu'il s'agisse d'une maintenance corrective, la gestion du cycle de vie des versions de PHP repose sur une architecture modulaire permettant de patcher des composants spécifiques (comme PHP-FPM ou le moteur de traitement des sessions) sans refondre l'intégralité du langage.",
+   "applications": "Développement web côté serveur, gestion de sites e-commerce, outils métiers basés sur le web et infrastructures de serveurs d'applications.",
+   "limites": "La lenteur de mise à jour des parcs informatiques mondiaux reste une vulnérabilité majeure. De nombreux serveurs continuent de tourner sur des versions obsolètes (8.1 ou antérieures) qui ne reçoivent plus de correctifs officiels, augmentant les risques d'exploitation par des attaquants."
+  },
+  "format": "complet",
+  "sujetWikipedia": "PHP",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:49:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/php-publie-un-3e-correctif-critique-en-deux-mois-attention-a-la-confusion-sur-les-cve-et-a-la-fin-de-php-8-2-510444.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2",
+    "date": "2026-12-17T14:49:55.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPMTRRS3hnVUk1WU9rQkpFYVRTYS14WHRJbEFrMXVFNzhIdG9jRkJpV0pLQ3FiekwzZFFSdVAwVndSa05ZQXR0VUY0MVY3V05tRk9mTndKemZmZHZzYTZTbll0MmRMbmRsY0NfWGRITDE3b1hnSVZsTFRLRlVZMEFtSzhJamFsOUpPRGZ6Ul95S3lHd20wYWs4QzJsMndCbFdVRmlkNC1UVlg3Z2pGZHhlZEVSdHZ3bWZpVmlVMHQwSkxRdGZDTzBaQm1VbkdGYTVGQURHMlJNMEZHMW5GbWgxWXRHdHhuQQ?oc=5",
+    "titre": "PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2",
+    "date": "2026-12-17T14:49:55.000Z",
+    "langue": "fr",
+    "extrait": "PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2. PHP publie un 3e correctif critique en deux mois : attention à la confusion sur les CVE et à la fin de PHP 8.2 ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "photosOK": 2,
+  "galerie": []
  }
 ]
