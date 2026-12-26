@@ -1,5 +1,107 @@
 [
  {
+  "id": "d71dac6c9d",
+  "titre": "WinRust : l'interface de Windows 11 réécrite en Rust pour alléger la RAM",
+  "titreOriginal": "Un développeur réécrit l'interface de Windows 11 et réduit de 87 % sa consommation de mémoire vive selon ses tests",
+  "chapo": "Un développeur a créé WinRust, un remplacement open source de l'interface Windows 11 qui réduit drastiquement la consommation de mémoire et accélère les recherches de fichiers.",
+  "resume": "WinRust remplace les composants natifs de Windows 11 par des applications légères en Rust, réduisant la consommation de RAM de 87 % selon les tests. Le logiciel accélère également les opérations de fichiers grâce à un indexation optimisée de la table MFT.",
+  "corps": [
+   "Emin Cananov, alias Lemxy, a développé WinRust, un projet open source visant à remplacer les outils graphiques de Windows 11, notamment l'Explorateur de fichiers et la barre des tâches. En utilisant le langage de programmation Rust et des applications natives Win32, le logiciel évite les dépendances lourdes comme .NET ou Electron. Les tests effectués sur un PC équipé d'une RTX 4060 Laptop montrent que les quatre processus de WinRust n'occupent que 46 Mo de RAM, contre 366 Mo pour le programme standard explorer.exe, soit une économie de 320 Mo. Cette optimisation est particulièrement pertinente pour les ordinateurs limités à 8 Go de mémoire vive.",
+   "Au-delà de la légèreté, WinRust améliore les performances de traitement. L'ouverture d'un dossier prend 60 ms au lieu de 420 ms, et la recherche de fichiers sur le lecteur C: s'effectue en 45 ms, contre 8 340 ms pour la commande standard. Cette rapidité s'explique par l'utilisation de l'index MFT (Master File Table) de NTFS, permettant au logiciel de consulter une liste en mémoire plutôt que de parcourir physiquement les dossiers. Cependant, le développeur précise que la comparaison n'a pas été faite avec le moteur de recherche intégré de Windows (Windows Search), qui utilise lui aussi un index."
+  ],
+  "lexique": [
+   {
+    "terme": "Rust",
+    "definition": "Un langage de programmation moderne conçu pour la sécurité mémoire et les performances, souvent utilisé pour les systèmes d'exploitation et les outils système."
+   },
+   {
+    "terme": "MFT (Master File Table)",
+    "definition": "Une table de données dans le système de fichiers NTFS qui recense les informations de tous les fichiers et dossiers d'un volume, permettant une recherche rapide sans balayage complet du disque."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/27/270047/32975ba6-un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests__1200_678__608-645-4760-2824.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests-n270047.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "WinRust remplace les composants graphiques de Windows par des processus Rust natifs. Il utilise l'index MFT du système de fichiers NTFS pour accélérer les recherches et réduit la redondance des vérifications d'affichage de la barre des tâches.",
+   "applications": "Optimisation des PC à faible capacité de RAM, amélioration de la réactivité de l'interface utilisateur, remplacement du Gestionnaire des tâches et de l'Explorateur de fichiers."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 11",
+  "lieu": {
+   "nom": "Monde (Projet open source)",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-26T09:17:50.101Z",
+  "dateOriginale": "2026-12-26T09:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/ordinateur-de-bureau/un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests-n270047.html",
+    "titre": "Un développeur réécrit l'interface de Windows 11 et réduit de 87 % sa consommation de mémoire vive selon ses tests",
+    "date": "2026-12-26T09:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270047/32975ba6-un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests__1200_678__632-524-4784-2865.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests-n270047.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270047/32975ba6-un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests__1200_1200__1043-216-3950-3123.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests-n270047.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270047/32975ba6-un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests__1200_900__632-524-4784-2865.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests-n270047.html",
+    "ia": false
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Windows11abstract.webp?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "MikoSushi000 — Public domain, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Windows11abstract.webp",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270047/b07b44e9-un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests-n270047.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270047/c146a4ce-un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/ordinateur-de-bureau/un-developpeur-reecrit-l-interface-de-windows-11-et-reduit-de-87-sa-consommation-de-memoire-vive-selon-ses-tests-n270047.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "c50b68c958",
   "titre": "Toyota vise 1 000 km d'autonomie avec ses batteries solides en 2027",
   "titreOriginal": "1 000 km d’autonomie et 10 minutes de recharge : Toyota prépare enfin la production de ses batteries solides",
@@ -85550,96 +85652,6 @@
     "url": "https://cdn.lesnumeriques.com/optim/news/26/269754/ddda691c-volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros__1200_900__660-1004-6704-4412.jpg",
     "credit": "Photo : Les Numériques",
     "lien": "https://www.lesnumeriques.com/voiture/volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros-n269754.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "bb0e488f20",
-  "titre": "Steam adopte à son tour le chiffrement post-quantique",
-  "titreOriginal": "Steam se met à son tour à la protection post-quantique, mais ce n’est que le début",
-  "chapo": "La dernière mise à jour du client Steam intègre le protocole ML-KEM pour sécuriser les connexions persistantes face aux futurs ordinateurs quantiques.",
-  "resume": "Le client Steam prend désormais en charge l'échange de clés ML-KEM pour ses connexions avec les serveurs de Valve. Cette mise à jour apporte également des améliorations pour le mode hors-ligne et la gestion des manettes.",
-  "corps": [
-   "Valve a déployé une mise à jour de son client Steam qui intègre le chiffrement post-quantique, rejoignant ainsi d'autres services comme Proton Mail et NordVPN. Le logiciel utilise désormais l'algorithme ML-KEM, validé par le NIST, pour sécuriser ses « connexions persistantes » avec les serveurs. Cette protection vise à contrer de futures menaces portées par les ordinateurs quantiques, et la mise à jour s'effectue automatiquement pour tous les utilisateurs sans intervention requise.",
-   "Au-delà de cette brique de cybersécurité, la mise à jour améliore l'expérience hors-ligne, très utile sur Steam Deck, en enregistrant localement les avatars et les icônes de succès. Le client optimise également la fonction Remote Play avec un encodage matériel H.264 et HEVC sur les cartes graphiques Intel, élargit la compatibilité des manettes via Steam Input, et prend en charge l'audio spatial pour l'enregistrement de parties sous Windows."
-  ],
-  "lexique": [
-   {
-    "terme": "ML-KEM",
-    "definition": "Algorithme cryptographique d'établissement de clés conçu pour résister aux attaques des futurs ordinateurs quantiques."
-   },
-   {
-    "terme": "Connexions persistantes",
-    "definition": "Liaison réseau maintenue active de manière continue entre un logiciel client et un serveur."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.nationhive.com/sites/www.nationhive.com/files/styles/article_list/public/2021-07/comment-se-faire-rembourser-un-jeu-steam.jpg?itok=ESLki9uv",
-   "credit": "Photo : nationhive.com",
-   "lien": "https://www.nationhive.com/fr/categories/steam",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le logiciel client et les serveurs de Valve utilisent l'algorithme d'échange de clés ML-KEM pour négocier un secret partagé chiffré, garantissant la confidentialité des échanges persistants.",
-   "applications": "Sécurisation des communications en ligne des joueurs contre le futur déchiffrement par des ordinateurs quantiques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Steam (logiciel)",
-  "lieu": {
-   "nom": "Bellevue, États-Unis",
-   "lat": 47.61,
-   "lon": -122.2
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T13:23:33.750Z",
-  "dateOriginale": "2026-12-17T13:09:17.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/valve/3369115_steam-se-met-a-son-tour-a-la-protection-post-quantique-mais-ce-nest-que-le-debut",
-    "titre": "Steam se met à son tour à la protection post-quantique, mais ce n’est que le début",
-    "date": "2026-12-17T13:09:17.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/v1/images/1722709/raw",
-    "credit": "Photo : clubic.com",
-    "lien": "https://www.clubic.com/jeu-video/steam-machine/actualite-860221-valve-leve-voile-interface-steam.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.cloudflare.steamstatic.com/steamdeck/images/ver2/software_library_french.jpg",
-    "credit": "Photo : steamdeck.com",
-    "lien": "https://www.steamdeck.com/fr/software",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.shopify.com/s/files/1/0090/2125/9831/files/Install_Steam-3.png?v=1706082963",
-    "credit": "Photo : softwarekeep.com",
-    "lien": "https://softwarekeep.com/blogs/how-to/download-and-instal-steam",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/eRscWPzeoKxdF7BjtBWcQh.jpg",
-    "credit": "Photo : techradar.com",
-    "lien": "https://www.techradar.com/how-to/opt-into-the-steam-client-beta",
     "ia": false
    }
   ],
