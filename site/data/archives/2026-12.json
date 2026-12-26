@@ -122278,5 +122278,96 @@
   ],
   "photosOK": 2,
   "videoFr": true
+ },
+ {
+  "id": "acb59bc6af",
+  "titre": "Une faille critique dans le noyau Linux découverte",
+  "titreOriginal": "Devenir « root en moins d’une seconde » : un chercheur déniche Dirty Wrap, une faille tapie dans Linux depuis 2018",
+  "chapo": "Baptisée Dirty Wrap, une vulnérabilité présente dans le noyau Linux depuis 2018 permet à un utilisateur standard d'obtenir les privilèges administrateur en un instant.",
+  "resume": "Une faille de sécurité majeure nommée Dirty Wrap a été découverte dans le noyau Linux, permettant d'élever ses privilèges en moins d'une seconde. Le problème, lié au composant kTLS, a d'ores et déjà été corrigé par les développeurs.",
+  "corps": [
+   "Révélée en décembre 2026 par le chercheur Juan Agustin Niccolini, la faille référencée CVE-2026-145930 touche le noyau Linux. Elle permet à un simple utilisateur d'acquérir les pleins pouvoirs sur une machine avec une grande fiabilité, affectant plusieurs distributions majeures comme Ubuntu, Debian, Red Hat et Fedora.",
+   "La vulnérabilité exploite un défaut dans kTLS, le composant en charge du chiffrement des échanges réseau. En contournant les restrictions de modification des fichiers protégés en mémoire vive, un acteur malveillant peut altérer des programmes systèmes sensibles et potentiellement s'échapper de conteneurs Docker.",
+   "Bien que cette attaque nécessite de pouvoir déjà exécuter du code sur la machine visée et ne permette pas un piratage direct à distance, elle représente un risque sérieux pour les serveurs partagés et le cloud. Une correction a été apportée au code, mais le déploiement des mises à jour sur l'ensemble des distributions reste en cours."
+  ],
+  "lexique": [
+   {
+    "terme": "Noyau Linux",
+    "definition": "Le composant central du système d'exploitation Linux qui fait l'intermédiaire entre le matériel et les logiciels."
+   },
+   {
+    "terme": "kTLS",
+    "definition": "Un sous-système du noyau Linux permettant de gérer le chiffrement des connexions réseau directement au niveau du noyau pour améliorer les performances."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image1.slideserve.com/1945049/noyau-linux-l.jpg",
+   "credit": "Photo : slideserve.com",
+   "lien": "https://www.slideserve.com/faunia/pr-histoire-et-histoire-de-linux",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite une mauvaise gestion de l'espace circulaire par kTLS lors du chiffrement des échanges réseau, permettant de corrompre des fichiers protégés conservés en mémoire vive pour obtenir les droits administrateur.",
+   "applications": "Sécurisation des serveurs informatiques, des environnements cloud et des conteneurs virtuels."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Noyau Linux",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T12:44:07.677Z",
+  "dateOriginale": "2026-12-17T12:40:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2403423-devenir-root-en-moins-dune-seconde-un-chercheur-deniche-dirty-wrap-une-faille-tapie-dans-linux-depuis-2018.html",
+    "titre": "Devenir « root en moins d’une seconde » : un chercheur déniche Dirty Wrap, une faille tapie dans Linux depuis 2018",
+    "date": "2026-12-17T12:40:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://tuto.joliciel.org/assets/images/kernel_shell-ef8af2d83e24ee37c25ae02a4c942f1e.png",
+    "credit": "Photo : tuto.joliciel.org",
+    "lien": "https://tuto.joliciel.org/docs/OPS/Linux/Decouvrir_Linux/",
+    "ia": false
+   },
+   {
+    "url": "https://www.inetdoc.net/guides/linux.networking/images/noyau.png",
+    "credit": "Photo : inetdoc.net",
+    "lien": "https://www.inetdoc.net/guides/linux.networking/linux.networking.presentation.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.hostragons.com/images/blog/fr/personnalisation-du-noyau-compilation-du-noyau-linux.jpg",
+    "credit": "Photo : hostragons.com",
+    "lien": "https://www.hostragons.com/fr/blog/personnalisation-du-noyau-compilation-du-noyau-linux/",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/617130695/original/fd31dd4c62/1?v=1",
+    "credit": "Photo : fr.scribd.com",
+    "lien": "https://fr.scribd.com/document/617130695/Noyau-linux",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
