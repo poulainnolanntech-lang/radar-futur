@@ -122876,5 +122876,97 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "cb72e7fb85",
+  "titre": "Faille critique dans l'application Govee Home",
+  "titreOriginal": "Bouilloire, ampoule ou mur lumineux : une seule clé ouvrait 37 millions d’objets Govee",
+  "chapo": "Une importante vulnérabilité de sécurité a exposé des millions d'appareils connectés de la marque Govee.",
+  "resume": "Une faille de sécurité majeure dans l'application Govee Home a permis à un chercheur de compromettre potentiellement des millions d'appareils connectés. La marque a rapidement déployé des correctifs sur son infrastructure après avoir été alertée.",
+  "corps": [
+   "Le chercheur indépendant en cybersécurité Sammy Azdoufal a mis en évidence des failles critiques au sein de l'application Govee Home, utilisée pour piloter à distance les équipements connectés de la marque Govee. L'application utilisait une clé de sécurité unique et prévisible, correspondant au nom même de l'application, pour signer les jetons de connexion des utilisateurs.",
+   "Cette faiblesse permettait de générer des jetons à la volée et d'usurper n'importe quel compte client. Le chercheur a également relevé que la fonction de réinitialisation de mot de passe ne limitait pas les tentatives infructueuses, facilitant ainsi les attaques par force brute. Govee a depuis corrigé les principales vulnérabilités signalées sur ses serveurs."
+  ],
+  "lexique": [
+   {
+    "terme": "Force brute",
+    "definition": "Méthode d'attaque informatique consistant à tester toutes les combinaisons possibles d'un mot de passe ou d'un code jusqu'à trouver la bonne."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Michael_Gove_Official_Cabinet_Portrait%2C_October_2022_%28cropped%29.jpg/1280px-Michael_Gove_Official_Cabinet_Portrait%2C_October_2022_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "UK Government — CC BY 2.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Michael_Gove_Official_Cabinet_Portrait,_October_2022_(cropped).jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'exploitation reposait sur l'utilisation d'une clé de signature de jeton unique et publique, combinée à une numérotation séquentielle des identifiants utilisateurs et à l'absence de limitation des tentatives de réinitialisation de mot de passe.",
+   "applications": "Contrôle à distance d'appareils domestiques connectés tels que des éclairages, des bouilloires et des purificateurs d'air."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Govee",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T13:23:33.750Z",
+  "dateOriginale": "2026-12-17T13:20:40.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/274287/bouilloire-ampoule-ou-mur-lumineux-une-seule-cle-ouvrait-37-millions-dobjets-govee/",
+    "titre": "Bouilloire, ampoule ou mur lumineux : une seule clé ouvrait 37 millions d’objets Govee",
+    "date": "2026-12-17T13:20:40.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-securite.webp",
+    "credit": "Photo : Next",
+    "lien": "https://next.ink/274287/bouilloire-ampoule-ou-mur-lumineux-une-seule-cle-ouvrait-37-millions-dobjets-govee/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/H607C_ce44ad14-3476-494f-a18c-5ae4ab78fe49.png?v=1743667338&width=1000&height=1000&crop=center",
+    "credit": "Photo : us.govee.com",
+    "lien": "https://us.govee.com/products/govee-ai-sync-box-kit-2",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/KrH3jpvM3AmSJ9Maqa65di.jpg",
+    "credit": "Photo : windowscentral.com",
+    "lien": "https://www.windowscentral.com/gaming/govee-unveils-tv-backlight-t2-with-dual-camera-more-light-beads-per-meter-and-better-color-accuracy",
+    "ia": false
+   },
+   {
+    "url": "https://m.media-amazon.com/images/I/714t2YAm0XL._AC_.jpg",
+    "credit": "Photo : amazon.com",
+    "lien": "https://www.amazon.com/Govee-Dimmable-Backyard-Waterproof-Assistant/dp/B0CT4ZR4Y9",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.shopify.com/s/files/1/0512/3489/8105/files/11749.png?v=1714305660&width=2400&crop=center",
+    "credit": "Photo : us.govee.com",
+    "lien": "https://us.govee.com/products/govee-rgbicww-led-permanent-outdoor-lights",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
