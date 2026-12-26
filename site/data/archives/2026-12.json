@@ -125131,5 +125131,89 @@
   "themeOK": true,
   "photosOK": 2,
   "galerie": []
+ },
+ {
+  "id": "2c48db4645",
+  "titre": "Perplexity lance Hydra 1 Flash, un modèle IA pour la recherche multi-agents",
+  "titreOriginal": "Perplexity dévoile Hydra 1 Flash, un modèle ouvert conçu pour la recherche web multi-agents",
+  "chapo": "Perplexity s'attaque au marché des modèles à poids ouverts avec Hydra 1 Flash, une IA conçue pour orchestrer des systèmes de recherche automatisés complexes.",
+  "resume": "Perplexity introduit Hydra 1 Flash, un modèle de 321 milliards de paramètres optimisé pour la coordination d'agents IA spécialisés. Distribué sous licence MIT, cet outil permet aux développeurs de créer des systèmes de recherche web autonomes et personnalisables.",
+  "corps": [
+   "Hydra 1 Flash se distingue par son architecture de type « Mixture of Experts » (MoE), composée de 288 experts, dont huit sont activés simultanément pour chaque token traité. Développé sur la base du modèle GLM-5.3-Flash de Z.ai, il a été spécifiquement entraîné par renforcement pour exceller dans les tâches de recherche multi-agents. Cette approche permet de diviser une requête complexe en sous-tâches confiées à plusieurs agents spécialisés, qui collaborent ensuite pour collecter, traiter et synthétiser les informations provenant du web.",
+   "La mise à disposition des poids du modèle sous licence MIT marque une volonté de Perplexity de s'imposer dans l'écosystème des modèles ouverts. Cette liberté d'utilisation, de modification et de redistribution offre aux entreprises et aux développeurs la possibilité d'intégrer Hydra 1 Flash dans leurs propres infrastructures. Cela facilite des usages professionnels exigeants, tels que la veille concurrentielle, l'analyse documentaire approfondie ou le suivi de pistes de recherche parallèles, sans dépendre exclusivement d'API propriétaires."
+  ],
+  "lexique": [
+   {
+    "terme": "Mixture of Experts (MoE)",
+    "definition": "Architecture de réseau de neurones où le modèle est divisé en sous-réseaux spécialisés (experts). Pour chaque donnée traitée, seuls quelques experts pertinents sont activés, ce qui permet d'augmenter la capacité du modèle sans alourdir proportionnellement les coûts de calcul."
+   },
+   {
+    "terme": "Poids ouverts",
+    "definition": "Se dit d'un modèle d'IA dont les paramètres entraînés sont accessibles publiquement, permettant à des tiers de l'exécuter sur leurs propres serveurs ou de l'adapter, contrairement aux modèles fermés accessibles uniquement via une API."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/perplexity_448fc6eadc.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle utilise une architecture MoE (Mixture of Experts) où seuls 8 des 288 experts sont sollicités par token. Il est conçu pour être intégré dans des systèmes multi-agents où chaque agent gère une partie d'une recherche web, partageant ses résultats avec les autres pour optimiser la synthèse finale.",
+   "applications": "Veille stratégique, analyse documentaire, recherche concurrentielle, comparaison de sources multiples et suivi de pistes de recherche complexes en parallèle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Perplexity AI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 57,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-17T15:00:31.197Z",
+  "dateOriginale": "2026-12-17T14:29:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents",
+    "titre": "Perplexity dévoile Hydra 1 Flash, un modèle ouvert conçu pour la recherche web multi-agents",
+    "date": "2026-12-17T14:29:58.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Capture_d%27%C3%A9cran_-_Perplexity.png/1280px-Capture_d%27%C3%A9cran_-_Perplexity.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Småland, Sweden — Public domain, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Capture_d%27%C3%A9cran_-_Perplexity.png",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_17_a_14_45_21_af05f7cfc3.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/replit_6a0a9e880d.webp",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
