@@ -1,5 +1,89 @@
 [
  {
+  "id": "3e14784cd4",
+  "titre": "Windows 11 : un développeur affiche les coulisses du démarrage",
+  "titreOriginal": "Le créateur de Tiny11 transforme le démarrage de Windows 11 pour afficher les opérations que Microsoft dissimule derrière son logo",
+  "chapo": "Le créateur de Tiny11 a modifié le démarrage de Windows 11 pour afficher en direct les services et pilotes lancés par le système, s'inspirant des méthodes de Linux et de ReactOS.",
+  "resume": "Le développeur NTDEV a conçu un outil pour afficher les journaux d'événements cachés derrière le logo de Windows 11 lors du démarrage. Cette modification permet de suivre en temps réel le chargement des pilotes et des services du système d'exploitation.",
+  "corps": [
+   "Habituellement, Microsoft dissimule les opérations de démarrage de Windows 11 derrière son logo. S'inspirant du mode de démarrage détaillé du système libre ReactOS et du fonctionnement de Linux, le développeur NTDEV a réussi à rendre visibles ces étapes sur une machine virtuelle exécutant Windows 11 26H2.",
+   "Au cours du processus, le micrologiciel UEFI vérifie le matériel avant de confier la main au gestionnaire de démarrage et au noyau. Le système initialise ensuite la mémoire, lance les pilotes nécessaires et démarre les services en arrière-plan, des étapes que l'outil de NTDEV expose désormais à l'écran."
+  ],
+  "lexique": [
+   {
+    "terme": "UEFI",
+    "definition": "Interface micrologicielle standard qui remplace le BIOS traditionnel et initialise le matériel avant le lancement du système d'exploitation."
+   },
+   {
+    "terme": "Pilote",
+    "definition": "Programme informatique permettant au système d'exploitation de communiquer avec un matériel connecté à l'ordinateur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://products.eneba.games/drms/Microsoft Windows-1743398109.png",
+   "credit": "Photo : eneba.com",
+   "lien": "https://www.eneba.com/us/microsoft-windows-microsoft-windows-11-oem-home-key-global",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'outil développé par NTDEV intercepte et affiche les journaux d'événements et le chargement des pilotes pendant la phase de démarrage de Windows 11, en se basant sur une machine virtuelle Hyper-V.",
+   "applications": "Diagnostic des pannes de démarrage et suivi en temps réel du chargement des pilotes et des services système sous Windows 11."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft Windows",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-27T11:26:28.734Z",
+  "dateOriginale": "2026-12-27T11:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/ordinateur-de-bureau/le-createur-de-tiny11-transforme-le-demarrage-de-windows-11-pour-afficher-les-operations-que-microsoft-dissimule-derriere-son-logo-n270065.html",
+    "titre": "Le créateur de Tiny11 transforme le démarrage de Windows 11 pour afficher les opérations que Microsoft dissimule derrière son logo",
+    "date": "2026-12-27T11:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/7kZUkvTX3qs2LE52ZBteaN-2560-80.jpg",
+    "credit": "Photo : windowscentral.com",
+    "lien": "https://www.windowscentral.com/microsoft/windows-11/microsoft-highlights-all-the-new-features-that-have-shipped-on-windows-11-in-2025-and-promises-more-to-come",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.neowin.com/news/images/uploaded/2023/08/1691046087_windows_11_story.jpg",
+    "credit": "Photo : neowin.net",
+    "lien": "https://www.neowin.net/news/windows-11-will-soon-be-able-to-speak-text-using-your-voice/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.neowin.com/news/images/uploaded/2021/06/1624545516_windows_11_1a_story.jpg",
+    "credit": "Photo : autocad123.vn",
+    "lien": "https://autocad123.vn/blog-2/logo-microsoft-windows-vi-cb/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "b5dc469d23",
   "titre": "Cybersécurité 2027 : l'IA transforme les menaces en attaques autonomes",
   "titreOriginal": "Cyberattaques : les 7 tendances qui risquent de faire de 2027 un cauchemar",
@@ -85376,112 +85460,6 @@
     "url": "https://www.bing.com/th?id=ONUT.CRIvussXWrjQ9whcSGPFJw&w=1200&h=675&c=7&rs=1&pid=News",
     "credit": "Photo : Next",
     "lien": "https://next.ink/brief-article/annas-archive-annonce-sa-fermeture/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieuEssai": 1
- },
- {
-  "id": "d49f3a8925",
-  "titre": "Butler Music : créez votre propre plateforme de streaming audio",
-  "titreOriginal": "Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous",
-  "chapo": "Pour s'affranchir des abonnements des géants du streaming, le projet open source Butler Music permet de déployer son propre serveur audio personnel, accessible sur tous ses appareils.",
-  "resume": "Butler Music est une solution logicielle open source permettant d'héberger sa propre bibliothèque musicale et de la diffuser comme un service de streaming classique. Ce système offre une alternative aux plateformes commerciales en redonnant le contrôle total de l'hébergement et des données à l'utilisateur.",
-  "corps": [
-   "Butler Music se présente comme une alternative aux plateformes comme Spotify ou Deezer, en proposant une infrastructure que l'utilisateur installe et administre lui-même. Le logiciel indexe les fichiers audio locaux (MP3, FLAC, WAV, etc.) et les rend accessibles via une interface web ou des applications dédiées. Il intègre des fonctionnalités classiques de streaming, telles que la gestion des playlists, la file d'attente, les paroles synchronisées et même le fondu enchaîné entre les titres.",
-   "L'architecture repose sur un serveur personnel, idéalement déployé via Docker ou sous Linux, garantissant une indépendance totale vis-à-vis des services tiers. Le système supporte la synchronisation entre plusieurs appareils, inclut une application Android compatible avec Android Auto, et permet l'importation de playlists depuis Spotify via OAuth. Bien que puissant, Butler Music s'adresse à un public averti, capable de gérer l'administration système et le stockage de ses propres données."
-  ],
-  "lexique": [
-   {
-    "terme": "Auto-hébergement",
-    "definition": "Pratique consistant à faire fonctionner ses propres services informatiques sur son propre matériel plutôt que de passer par des prestataires externes."
-   },
-   {
-    "terme": "OAuth",
-    "definition": "Protocole standard permettant à un utilisateur d'autoriser une application tierce à accéder à des ressources sécurisées sur un autre service sans partager ses identifiants."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2487844/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le logiciel s'installe sur un serveur personnel (via Docker ou Linux) pour indexer des fichiers audio locaux. Il diffuse ensuite ce contenu via une interface web ou des applications clientes, en utilisant l'API Subsonic pour assurer la compatibilité avec des lecteurs tiers.",
-   "applications": "Création d'un service de streaming musical privé et familial, gestion de bibliothèques audio personnelles volumineuses, alternative souveraine aux plateformes commerciales."
-  },
-  "format": "moyen",
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 58,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-17T16:20:19.181Z",
-  "dateOriginale": "2026-12-17T16:15:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
-    "titre": "Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous",
-    "date": "2026-12-17T16:15:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic.com",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNDRGZkdpRjNnRTN6V3ZGWXd2R243cUFkdDQ3OXhKZ1pVUkdDdWw0alZKX19nZzdIRzJPSGh6VW05UlFORGhURkFsNmRfZXhfak5VZXF6UnRCY1dSRHRrQ3AzRXZjUW1MVDlxRk1jbkRtb3pFQU1laE81QzB6a3hZWDdtU2pLNHRERWZTZlJRNlh1NDlZX1c2UnBiRmR3a2g1djdIVWpCWXJIZXJkWTJKcE42VjJpUWlBLW1DWGtMQURhblB2cWs0?oc=5",
-    "titre": "Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous",
-    "date": "2026-12-17T16:15:00.000Z",
-    "langue": "fr",
-    "extrait": "Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous. Gratuit, open source et sans pub : ce service de streaming musical s'héberge chez vous Clubic.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/24a528a72487844/1600x900/smart/et-si-votre-service-de-streaming-musical-e-tait-he-berge-chez-vous.png",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2487760/raw.webp?fit=smartCrop&width=720&height=300&hash=95e96ada8b96455bb5d7dea42d4b1a53926dead6",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2484844/raw.webp?fit=smartCrop&width=720&height=300&hash=dd4399e10daa5cf90752f42c5b04786bfb3abfb0",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2262707/raw.webp?fit=smartCrop&width=720&height=300&hash=2f918e49409fc93689b4ddbb3eb2b50719a8adad",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2448232/raw.webp?fit=smartCrop&width=720&height=300&hash=272bc60f6ae6d5228984bfe6f330753f199ef62b",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2487796/raw.webp?fit=smartCrop&width=720&height=300&hash=5299cb4ae9cdd138e15905e83b4070664af16ca0",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-630757-gratuit-open-source-et-sans-pub-ce-service-de-streaming-musical-s-heberge-chez-vous.html",
     "ia": false
    }
   ],
