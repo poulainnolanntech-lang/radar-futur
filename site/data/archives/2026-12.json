@@ -128249,5 +128249,89 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "photosOK": 2
+ },
+ {
+  "id": "762b084b49",
+  "titre": "L'INRAE bascule vers Proxmox pour sa virtualisation",
+  "titreOriginal": "Comment l’INRAE a engagé sa migration de VMware vers Proxmox",
+  "chapo": "Face à l'explosion des coûts de licence de VMware, l'institut de recherche français INRAE entame une migration stratégique vers la solution open source Proxmox.",
+  "resume": "L'INRAE remplace son infrastructure de virtualisation VMware par Proxmox pour ses datacenters et sites régionaux. Ce projet technique vise à réduire les coûts tout en conservant une gestion performante des serveurs.",
+  "corps": [
+   "L'INRAE (Institut national pour l'agriculture, l'alimentation et l'environnement) a officialisé son choix : d'ici 2026, l'intégralité de son infrastructure de virtualisation reposera sur Proxmox. Cette décision fait suite à une étude comparative rigoureuse menée face à XCP-ng, où Proxmox s'est distingué par une meilleure gestion des droits et une intégration SSO (Single Sign-On) plus aboutie. L'institut cherchait une alternative robuste pour pallier la hausse drastique des tarifs de VMware, dont le coût des licences avait été multiplié par 3,3.",
+   "Le déploiement technique est d'envergure. Il concerne trois datacenters principaux (Toulouse, Bruyères-le-Châtel et Montpellier) ainsi qu'une cinquantaine de sites régionaux. Pour assurer une transition sans interruption de service, les équipes informatiques utilisent une stratégie de bascule progressive. Elles exploitent notamment le NetApp Shift Toolkit pour convertir les machines virtuelles existantes vers le nouveau format, tout en maintenant les outils de stockage et de sauvegarde déjà en place."
+  ],
+  "lexique": [
+   {
+    "terme": "Virtualisation",
+    "definition": "Technique informatique permettant de faire fonctionner plusieurs systèmes d'exploitation ou applications sur un seul serveur physique."
+   },
+   {
+    "terme": "Cluster",
+    "definition": "Ensemble de plusieurs serveurs interconnectés travaillant ensemble pour offrir une haute disponibilité et une meilleure puissance de calcul."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://medlearning.ma/courses/gerer-une-infrastructure-virtualisee/opengraph-image-uq2i7?def1d27d5fc15ef9",
+   "credit": "Photo : medlearning.ma",
+   "lien": "https://medlearning.ma/courses/gerer-une-infrastructure-virtualisee",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Proxmox permet de créer et de gérer des clusters de serveurs virtualisés. Dans le cas de l'INRAE, chaque nœud est configuré avec des réseaux dédiés pour le trafic des machines virtuelles, le stockage NFS et l'administration, garantissant ainsi la stabilité des services comme le DNS ou l'Active Directory.",
+   "applications": "Gestion de parcs de serveurs virtualisés, hébergement de services informatiques internes et support aux équipes scientifiques."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Proxmox Virtual Environment",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T17:15:53.040Z",
+  "dateOriginale": "2026-12-17T16:58:12.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/business-1367/inrae-vmware-proxmox-231232",
+    "titre": "Comment l’INRAE a engagé sa migration de VMware vers Proxmox",
+    "date": "2026-12-17T16:58:12.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://daniel-ziegler.com/assets/img/posts/Proxmox_VE/proxmox_ve_create_vm_on_cluster.jpg",
+    "credit": "Photo : hu.gallounfair.com",
+    "lien": "https://hu.gallounfair.com/pve-proxmox-virtual-environment/",
+    "ia": false
+   },
+   {
+    "url": "https://img-c.udemycdn.com/course/480x270/7462067_7481_2.jpg",
+    "credit": "Photo : udemy.com",
+    "lien": "https://www.udemy.com/course/proxmox-ve-treinamento-pratico-de-virtualizacao/",
+    "ia": false
+   },
+   {
+    "url": "https://std.rocks/fr/images/virtualization/proxmox/install/013-proxmox-network-setup-diagram.png",
+    "credit": "Photo : std.rocks",
+    "lien": "https://std.rocks/fr/virtualization-proxmox9-install.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]

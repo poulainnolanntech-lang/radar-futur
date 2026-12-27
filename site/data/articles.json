@@ -1,5 +1,59 @@
 [
  {
+  "id": "353be8fd45",
+  "titre": "Un pouce robotique contrôlé par les pieds intégré par le cerveau",
+  "titreOriginal": "Et si nous avions six doigts ? Ce pouce robot révèle l’incroyable capacité d’adaptation du cerveau humain",
+  "chapo": "Une étude montre qu'un pouce robotique supplémentaire, piloté par les orteils, est rapidement adopté par le cerveau humain.",
+  "resume": "Plus d'une centaine de volontaires ont testé un pouce robotisé imprimé en 3D et commandé par des capteurs placés sous les orteils. En une semaine, le cerveau a intégré cette prothèse comme un membre naturel, modifiant son organisation dans le cortex somatosensoriel.",
+  "corps": [
+   "Baptisé Third Thumb et conçu par la designer Dani Clode, cet appareil s'attache sur le côté de la main et se pilote à l'aide de deux capteurs de pression glissés dans les chaussures, sous les gros orteils. Des chercheurs de l'unité MRC de cognition et sciences du cerveau, à Cambridge, ont confié cette prothèse à plus de cent volontaires afin d'analyser leur adaptation.",
+   "Bien que l'appareil ne soit doté d'aucun capteur tactile ou de peau électronique, les participants ont rapidement su identifier la texture d'objets ou estimer des vibrations grâce aux mouvements transmis à leur main. Après une semaine d'entraînement intensif, des examens par IRM fonctionnelle ont révélé que la représentation cérébrale du pouce artificiel s'était imbriquée au sein des cartes neuronales gérant les doigts biologiques."
+  ],
+  "lexique": [
+   {
+    "terme": "cortex somatosensoriel",
+    "definition": "Région du cerveau responsable du traitement des informations tactiles et sensorielles du corps."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La prothèse Third Thumb est imprimée en 3D, fixée sur la tranche de la main et commandée par deux capteurs de pression placés sous les gros orteils. Le cerveau interprète les vibrations et pressions transmises au reste de la main pour piloter le dispositif sans l'aide de capteurs tactiles intégrés.",
+   "applications": "Augmentation des capacités corporelles humaines, rééducation et potentielle assistance gestuelle."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Cambridge, Royaume-Uni",
+   "lat": 52.205,
+   "lon": 0.122
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "emergentes",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-27T15:10:05.522Z",
+  "dateOriginale": "2026-12-27T15:03:52.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/et-si-nous-avions-six-doigts-ce-pouce-robot-revele-lincroyable-capacite-dadaptation-du-cerveau-humain.html",
+    "titre": "Et si nous avions six doigts ? Ce pouce robot révèle l’incroyable capacité d’adaptation du cerveau humain",
+    "date": "2026-12-27T15:03:52.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "220a7d7f33",
   "titre": "Les articles longs sur X sont désormais gratuits pour tout le monde",
   "titreOriginal": "Tous les utilisateurs peuvent désormais utiliser cette fonction de X gratuitement",
@@ -85460,90 +85514,6 @@
     "url": "https://i.pcmag.com/imagery/articles/078tBOpPepCTxUjmCtJiiAq-4.fit_lim.v1740154737.jpg",
     "credit": "Photo : pcmag.com",
     "lien": "https://www.pcmag.com/news/even-tesla-is-unsure-about-its-tech-how-fast-are-its-superchargers-really",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "762b084b49",
-  "titre": "L'INRAE bascule vers Proxmox pour sa virtualisation",
-  "titreOriginal": "Comment l’INRAE a engagé sa migration de VMware vers Proxmox",
-  "chapo": "Face à l'explosion des coûts de licence de VMware, l'institut de recherche français INRAE entame une migration stratégique vers la solution open source Proxmox.",
-  "resume": "L'INRAE remplace son infrastructure de virtualisation VMware par Proxmox pour ses datacenters et sites régionaux. Ce projet technique vise à réduire les coûts tout en conservant une gestion performante des serveurs.",
-  "corps": [
-   "L'INRAE (Institut national pour l'agriculture, l'alimentation et l'environnement) a officialisé son choix : d'ici 2026, l'intégralité de son infrastructure de virtualisation reposera sur Proxmox. Cette décision fait suite à une étude comparative rigoureuse menée face à XCP-ng, où Proxmox s'est distingué par une meilleure gestion des droits et une intégration SSO (Single Sign-On) plus aboutie. L'institut cherchait une alternative robuste pour pallier la hausse drastique des tarifs de VMware, dont le coût des licences avait été multiplié par 3,3.",
-   "Le déploiement technique est d'envergure. Il concerne trois datacenters principaux (Toulouse, Bruyères-le-Châtel et Montpellier) ainsi qu'une cinquantaine de sites régionaux. Pour assurer une transition sans interruption de service, les équipes informatiques utilisent une stratégie de bascule progressive. Elles exploitent notamment le NetApp Shift Toolkit pour convertir les machines virtuelles existantes vers le nouveau format, tout en maintenant les outils de stockage et de sauvegarde déjà en place."
-  ],
-  "lexique": [
-   {
-    "terme": "Virtualisation",
-    "definition": "Technique informatique permettant de faire fonctionner plusieurs systèmes d'exploitation ou applications sur un seul serveur physique."
-   },
-   {
-    "terme": "Cluster",
-    "definition": "Ensemble de plusieurs serveurs interconnectés travaillant ensemble pour offrir une haute disponibilité et une meilleure puissance de calcul."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://medlearning.ma/courses/gerer-une-infrastructure-virtualisee/opengraph-image-uq2i7?def1d27d5fc15ef9",
-   "credit": "Photo : medlearning.ma",
-   "lien": "https://medlearning.ma/courses/gerer-une-infrastructure-virtualisee",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Proxmox permet de créer et de gérer des clusters de serveurs virtualisés. Dans le cas de l'INRAE, chaque nœud est configuré avec des réseaux dédiés pour le trafic des machines virtuelles, le stockage NFS et l'administration, garantissant ainsi la stabilité des services comme le DNS ou l'Active Directory.",
-   "applications": "Gestion de parcs de serveurs virtualisés, hébergement de services informatiques internes et support aux équipes scientifiques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Proxmox Virtual Environment",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 53,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-17T17:15:53.040Z",
-  "dateOriginale": "2026-12-17T16:58:12.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Silicon.fr",
-    "url": "https://www.silicon.fr/business-1367/inrae-vmware-proxmox-231232",
-    "titre": "Comment l’INRAE a engagé sa migration de VMware vers Proxmox",
-    "date": "2026-12-17T16:58:12.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://daniel-ziegler.com/assets/img/posts/Proxmox_VE/proxmox_ve_create_vm_on_cluster.jpg",
-    "credit": "Photo : hu.gallounfair.com",
-    "lien": "https://hu.gallounfair.com/pve-proxmox-virtual-environment/",
-    "ia": false
-   },
-   {
-    "url": "https://img-c.udemycdn.com/course/480x270/7462067_7481_2.jpg",
-    "credit": "Photo : udemy.com",
-    "lien": "https://www.udemy.com/course/proxmox-ve-treinamento-pratico-de-virtualizacao/",
-    "ia": false
-   },
-   {
-    "url": "https://std.rocks/fr/images/virtualization/proxmox/install/013-proxmox-network-setup-diagram.png",
-    "credit": "Photo : std.rocks",
-    "lien": "https://std.rocks/fr/virtualization-proxmox9-install.html",
     "ia": false
    }
   ],
