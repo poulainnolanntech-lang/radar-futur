@@ -126794,5 +126794,60 @@
   "photosOK": 2,
   "galerie": [],
   "videoFr": true
+ },
+ {
+  "id": "e543742735",
+  "titre": "Cybersécurité : PHP déploie un correctif critique pour ses serveurs",
+  "titreOriginal": "Encore un correctif critique pour PHP, le troisième depuis octobre",
+  "chapo": "Le langage de programmation PHP a publié une mise à jour d'urgence pour colmater quinze failles de sécurité, dont certaines permettent une prise de contrôle à distance.",
+  "resume": "L'équipe de développement de PHP a corrigé plusieurs vulnérabilités critiques affectant ses serveurs, notamment via le module Apache. Les administrateurs système sont invités à mettre à jour leurs installations vers les versions les plus récentes.",
+  "corps": [
+   "La sécurité des infrastructures web est sous tension. Ce jeudi 17 décembre, les mainteneurs de PHP ont diffusé un correctif majeur, le troisième en seulement trois mois, pour répondre à une série de vulnérabilités découvertes au sein du langage. Parmi les quinze failles identifiées, les plus préoccupantes concernent le module Apache et la gestion des requêtes vers les bases de données. Si elles sont exploitées, ces brèches pourraient offrir à des attaquants un accès total au serveur.",
+   "Bien que PHP souligne que ces failles nécessitent des configurations spécifiques pour être exploitées, la prudence reste de mise. Les versions corrigées sont désormais disponibles (PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 et 8.6.1). Il est recommandé aux administrateurs de vérifier leur version actuelle via la commande 'php -v' et de procéder à une mise à jour immédiate, suivie d'un redémarrage des services PHP-FPM ou Apache. Pour les systèmes gérés par des distributions Linux ou des hébergeurs mutualisés, la mise à jour sera déployée par les gestionnaires de paquets ou les prestataires."
+  ],
+  "lexique": [
+   {
+    "terme": "PHP-FPM",
+    "definition": "PHP FastCGI Process Manager, une implémentation alternative du protocole FastCGI pour PHP, permettant de gérer efficacement les requêtes sur les serveurs web."
+   },
+   {
+    "terme": "Score CVSS",
+    "definition": "Common Vulnerability Scoring System, un standard industriel permettant d'évaluer la gravité d'une faille de sécurité sur une échelle de 0 à 10."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "PHP est un langage de script côté serveur utilisé pour générer des pages web dynamiques. Les correctifs de sécurité visent à boucher des failles logicielles (bugs) qui permettent à un utilisateur malveillant d'exécuter du code arbitraire sur le serveur hébergeant le site.",
+   "applications": "Développement de sites web, gestion de bases de données, serveurs d'applications web."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "PHP",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-17T16:07:08.993Z",
+  "dateOriginale": "2026-12-17T16:00:19.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/securite-applications/3369471_encore-un-correctif-critique-pour-php-le-troisieme-depuis-octobre",
+    "titre": "Encore un correctif critique pour PHP, le troisième depuis octobre",
+    "date": "2026-12-17T16:00:19.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieuEssai": 1
  }
 ]
