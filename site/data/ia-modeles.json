@@ -1,6 +1,16 @@
 {
- "maj": "2026-12-20T18:27:45.896Z",
+ "maj": "2026-12-27T18:32:19.499Z",
  "modeles": [
+  {
+   "cle": "gemini:gemini-3.5-flash",
+   "fournisseur": "gemini",
+   "id": "gemini-3.5-flash",
+   "note": 55,
+   "rpd": 20,
+   "tpm": 250000,
+   "estime": false,
+   "noteInternet": true
+  },
   {
    "cle": "gemini:gemini-helium",
    "fournisseur": "gemini",
@@ -153,6 +163,11 @@
  "organisation": {
   "assistant": [
    {
+    "cle": "gemini:gemini-3.5-flash",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
     "cle": "gemini:gemini-helium",
     "garde": 0,
     "rpd": 20
@@ -240,6 +255,11 @@
   ],
   "premium": [
    {
+    "cle": "gemini:gemini-helium",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
     "cle": "gemini:gemini-4-helium",
     "garde": 0,
     "rpd": 20
@@ -315,7 +335,7 @@
     "rpd": 1000
    },
    {
-    "cle": "gemini:gemini-helium",
+    "cle": "gemini:gemini-3.5-flash",
     "garde": 20,
     "rpd": 20
    },
@@ -370,6 +390,11 @@
     "cle": "groq:allam-2-7b",
     "garde": 0,
     "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash",
+    "garde": 20,
+    "rpd": 20
    },
    {
     "cle": "gemini:gemini-helium",
@@ -459,6 +484,11 @@
     "rpd": 1000
    },
    {
+    "cle": "gemini:gemini-3.5-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
     "cle": "gemini:gemini-helium",
     "garde": 20,
     "rpd": 20
@@ -546,6 +576,11 @@
     "rpd": 1000
    },
    {
+    "cle": "gemini:gemini-3.5-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
     "cle": "gemini:gemini-helium",
     "garde": 20,
     "rpd": 20
@@ -631,6 +666,11 @@
     "cle": "groq:allam-2-7b",
     "garde": 500,
     "rpd": 1000
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash",
+    "garde": 20,
+    "rpd": 20
    },
    {
     "cle": "gemini:gemini-helium",
