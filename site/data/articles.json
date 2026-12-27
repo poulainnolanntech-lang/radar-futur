@@ -1,5 +1,108 @@
 [
  {
+  "id": "6ba53cdbd2",
+  "titre": "PocketNT : Windows 11 tourne nativement sur Android sans machine virtuelle",
+  "titreOriginal": "Un développeur permet aux smartphones Android de faire tourner les logiciels de Windows 11 sans machine virtuelle",
+  "chapo": "Un développeur a créé PocketNT, un outil open source qui permet d'exécuter des applications Windows 11 directement sur les smartphones Android compatibles, sans recourir à l'émulation lourde d'une machine virtuelle.",
+  "resume": "En réutilisant les bibliothèques officielles de Microsoft et en interceptant les appels système via le noyau Linux, PocketNT transforme les logiciels Windows en processus Android natifs. Cette approche permet de réduire drastiquement la consommation de mémoire et d'exploiter directement la puissance du processeur du smartphone.",
+  "corps": [
+   "Everett, le créateur de ce projet inspiré d'iDroid, a publié PocketNT gratuitement sur GitHub. Contrairement aux solutions classiques qui simulent un PC complet, cette application récupère les fichiers DLL de Windows, notamment ntdll.dll, et recrée les fonctions essentielles du noyau de Microsoft directement dans l'environnement Android. Grâce à un mécanisme appelé seccomp, PocketNT intercepte les requêtes des logiciels Windows et les traduit pour le système d'exploitation du téléphone, permettant ainsi à chaque programme de fonctionner comme un processus Android standard, sans surcharge liée à une machine virtuelle.",
+   "L'innovation majeure réside dans la gestion graphique et l'optimisation des ressources. Everett a développé un pilote permettant à Direct3D 11 de communiquer avec la puce graphique du smartphone via Vulkan, offrant une interface fidèle avec le menu Démarrer et la barre des tâches. Les tests réalisés sur un Google Pixel 10 Pro montrent une réduction de 87 % de la consommation de mémoire vive. La version 0.2.0 prend même en charge les applications x64 grâce à l'adaptation de Prism, l'outil de traduction d'instructions de Windows, bien que les performances restent inférieures à celles des logiciels natifs ARM64.",
+   "La compatibilité varie selon les appareils et les logiciels. Si des applications comme LibreOffice, Audacity ou Visual Studio Code fonctionnent, certains utilisateurs ont signalé des fermetures forcées sur d'autres modèles comme le Xiaomi 15T Pro, notamment lors de l'ouverture de navigateurs lourds. Ce projet reste en phase de développement actif et nécessite une architecture de processeur compatible (ARM64), ce qui exclut les anciens smartphones équipés de puces x86."
+  ],
+  "lexique": [
+   {
+    "terme": "seccomp",
+    "definition": "Un filtre de sécurité du noyau Linux qui permet de restreindre les appels système disponibles pour un processus, utilisé ici pour intercepter les requêtes Windows."
+   },
+   {
+    "terme": "Vulkan",
+    "definition": "Une API graphique de bas niveau qui permet aux applications de communiquer directement avec le processeur graphique, offrant de meilleures performances que les API plus anciennes."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/27/270068/cc4a5c3d-un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle__1200_678__0-168-5184-2889.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/telephone-portable/un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle-n270068.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "PocketNT utilise les bibliothèques Windows officielles (DLL) et intercepte les appels au noyau via seccomp pour les exécuter comme des processus Android. Il traduit les instructions graphiques Direct3D 11 en Vulkan pour utiliser le GPU du téléphone et gère la mémoire et les fichiers via les APIs d'Android.",
+   "applications": "Exécution de logiciels de bureautique (LibreOffice), d'édition audio (Audacity), de développement (Visual Studio Code) et de navigation (Firefox) sur smartphone Android."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Android",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-27T14:23:45.002Z",
+  "dateOriginale": "2026-12-27T14:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/telephone-portable/un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle-n270068.html",
+    "titre": "Un développeur permet aux smartphones Android de faire tourner les logiciels de Windows 11 sans machine virtuelle",
+    "date": "2026-12-27T14:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270068/cc4a5c3d-un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle__1200_678__0-208-5184-3131.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle-n270068.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270068/cc4a5c3d-un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle__1200_1200__812-0-4273-3461.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle-n270068.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270068/cc4a5c3d-un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle__1200_900__0-208-5184-3131.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle-n270068.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270068/953164e3-un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle-n270068.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270068/8a4317ff-un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle-n270068.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270068/8f5e6d79-un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/telephone-portable/un-developpeur-permet-aux-smartphones-android-de-faire-tourner-les-logiciels-de-windows-11-sans-machine-virtuelle-n270068.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "a5a3ae931e",
   "titre": "Ukraine : une IA abatt un drone russe plus rapide que son intercepteur",
   "titreOriginal": "L’Ukraine réalise une première avec un drone kamikaze piloté par IA",
@@ -4115,25 +4218,23 @@
  },
  {
   "id": "0b83384ef8",
-  "titre": "Jaecoo 5 BEV : le SUV électrique chinois qui bouscule le marché français",
+  "titre": "Jaecoo 5 BEV : le SUV électrique chinois débarque en France",
   "titreOriginal": "J’ai essayé le Jaecoo 5 BEV : pourquoi je vous conseille d’attendre avant d’acheter la « voiture électrique de Jean Reno »",
-  "chapo": "Après le succès fulgurant de sa version hybride, la marque chinoise Jaecoo lance en France son SUV 100 % électrique. Un modèle abordable et spacieux qui vise à s'imposer face aux géants européens sur un marché où l'électrique représente déjà près de la moitié des ventes.",
-  "resume": "La Jaecoo 5 BEV reprend les dimensions et l'espace intérieur de sa sœur hybride, devenue un best-seller en France avec 8 000 unités vendues depuis avril. Cette version électrique mise sur un positionnement prix agressif pour concurrencer les marques établies, malgré des critiques sur son design modifié et son autonomie.",
+  "chapo": "La marque chinoise Jaecoo décline son SUV à succès en version 100 % électrique, misant sur un tarif attractif et un équipement complet.",
+  "resume": "Le nouveau Jaecoo 5 BEV arrive sur le marché français avec une motorisation électrique et un positionnement abordable. Malgré un espace intérieur appréciable, ses performances en matière d'autonomie et de recharge sur autoroute incitent à la prudence.",
   "corps": [
-   "Arrivée en France en avril dernier, la marque Omoda & Jaecoo a connu une adoption rapide, dépassant les 16 000 véhicules vendus, dont 8 000 Jaecoo 5 Hybrid. Face à une part de marché de 47 % pour les véhicules électriques en novembre, le constructeur chinois a dévoilé la Jaecoo 5 BEV pour ne pas rater ce segment. Le véhicule conserve les dimensions de la version hybride (4,38 m de long, 2,62 m d'empattement), offrant un espace intérieur généreux pour quatre adultes, mais adopte un design plus sobre avec une calandre pleine couleur carrosserie pour optimiser l'aérodynamisme.",
-   "L'essai met en lumière un compromis entre accessibilité et performance. Si l'habitabilité est jugée satisfaisante grâce à une ligne de toit droite, le confort des sièges avant est critiqué pour une assise jugée trop courte. Le modèle se distingue par son positionnement abordable dans un segment très disputé, où il doit faire face à des concurrents européens désormais bien établis sur l'électrique. La disponibilité de seulement trois teintes (blanc, noir, gris) et l'absence de toit noir contrasté marquent une différence stylistique notable par rapport à la version hybride."
+   "Le constructeur chinois Jaecoo poursuit son implantation en France avec le lancement du Jaecoo 5 BEV, la version 100 % électrique de son SUV compact. Reprenant les dimensions du modèle hybride avec 4,38 mètres de long, ce véhicule se distingue par l'adoption d'une calandre pleine couleur carrosserie, conçue pour optimiser l'aérodynamisme au détriment du design originel inspiré du Range Rover Evoque. À l'intérieur, l'habitabilité permet d'accueillir confortablement quatre adultes grâce à une ligne de toit rectiligne.",
+   "Proposé à un tarif de 32 490 euros hors bonus, le SUV mise sur une riche dotation de série pour séduire les automobilistes français. Cependant, les premiers essais soulignent des limites techniques, notamment en matière de longs trajets. L'autonomie estimée sur autoroute s'établit autour de 290 kilomètres, tandis que la recharge de 10 à 80 % réclame environ 34 minutes, positionnant ce modèle en retrait face à certains concurrents européens bien installés."
   ],
   "lexique": [
    {
-    "terme": "BEV",
-    "definition": "Acronyme de Battery Electric Vehicle, désignant un véhicule 100 % électrique propulsé par une batterie rechargeable, sans moteur thermique."
-   },
-   {
-    "terme": "Empattement",
-    "definition": "Distance entre les axes des roues avant et arrière d'un véhicule, un facteur clé pour l'espace à bord et la stabilité."
+    "terme": "Freinage régénératif",
+    "definition": "Système qui permet de récupérer de l'énergie cinétique lors des phases de décélération pour la stocker dans la batterie sous forme d'électricité."
    }
   ],
-  "videos": [],
+  "videos": [
+   "AjjUp3MrKwA"
+  ],
   "image": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/2026_Jaecoo_J6_grey_front.jpg/1280px-2026_Jaecoo_J6_grey_front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "credit": "vipnumber — CC BY 4.0, via Wikimedia Commons",
@@ -4141,8 +4242,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "non précisé",
-   "applications": "non précisé"
+   "fonctionnement": "Le véhicule propulse ses roues grâce à un moteur électrique alimenté par une batterie rechargeable, tout en intégrant un système de freinage régénératif pour récupérer de l'énergie lors des décélérations.",
+   "applications": "Ce SUV s'adresse aux conducteurs recherchant un véhicule familial pour les déplacements quotidiens ou les trajets modérés."
   },
   "format": "moyen",
   "sujetWikipedia": "Jaecoo 5",
@@ -4156,7 +4257,7 @@
     "nom": "Jaecoo 5 BEV"
    }
   ],
-  "modeleIA": "qwen/qwen3.8-27b",
+  "modeleIA": "gemini-3.5-flash-lite",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -4165,10 +4266,10 @@
   "score": 50,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-26T13:30:36.930Z",
   "dateOriginale": "2026-12-26T13:03:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-27T14:23:45.002Z",
   "sources": [
    {
     "nom": "Frandroid",
@@ -4176,9 +4277,16 @@
     "titre": "J’ai essayé le Jaecoo 5 BEV : pourquoi je vous conseille d’attendre avant d’acheter la « voiture électrique de Jean Reno »",
     "date": "2026-12-26T13:03:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/vroom/2407855-lessai-du-jaecoo-5-et-du-tesla-fsd-sous-le-sapin-pour-plusieurs-pays-le-recap-vroom-de-la-semaine.html",
+    "titre": "L’essai du Jaecoo 5 et du Tesla FSD sous le sapin pour plusieurs pays : le récap Vroom de la semaine",
+    "date": "2026-12-27T14:16:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
@@ -4212,7 +4320,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "videoFr": true
  },
  {
   "id": "f19ed12127",
@@ -85403,129 +85512,6 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 2
- },
- {
-  "id": "e14d1059ea",
-  "titre": "Adobe Photoshop et Lightroom : un bouton pour désactiver l'IA générative",
-  "titreOriginal": "Après avoir mis de l’IA générative partout, Adobe ajoute un bouton pour la désactiver",
-  "chapo": "Face aux exigences de transparence et aux contraintes du photojournalisme, Adobe permet désormais de masquer ses outils d'intelligence artificielle générative.",
-  "resume": "Adobe introduit une option pour désactiver les fonctions d'IA générative dans Photoshop et Lightroom. Cette décision vise à rassurer les photographes et médias qui refusent l'usage de contenus synthétiques pour garantir l'authenticité de leurs images.",
-  "corps": [
-   "Après avoir intégré massivement l'intelligence artificielle générative dans ses logiciels phares, Adobe opère un ajustement stratégique. L'éditeur vient de déployer une mise à jour pour Photoshop et Lightroom incluant un réglage inédit : la possibilité de désactiver totalement les fonctions basées sur l'IA générative. Ce bouton « off » répond à une demande croissante des professionnels de l'image qui souhaitent séparer clairement la retouche traditionnelle de la création assistée par algorithmes.",
-   "Cette décision n'est pas uniquement ergonomique, elle est avant tout pragmatique. Des institutions de presse prestigieuses, à l'instar du New York Times, ont récemment imposé des restrictions strictes sur l'usage des versions de Photoshop intégrant l'IA générative. Pour ces médias, l'enjeu est la préservation de la confiance du public : un photojournaliste doit pouvoir garantir que son cliché n'a pas été modifié par un moteur de génération d'images, même par inadvertance.",
-   "Techniquement, l'activation de ce réglage ne paralyse pas l'ensemble des outils intelligents. Les fonctions d'IA dites « classiques », comme la sélection automatique d'un sujet ou le masquage intelligent, restent disponibles. En revanche, les outils basés sur le modèle Firefly, tels que le remplissage génératif ou l'extension d'image, sont grisés ou masqués de l'interface. Cela permet aux créateurs de naviguer dans un environnement de travail certifié sans génération de contenu synthétique.",
-   "Adobe prévoit d'étendre cette fonctionnalité à l'ensemble de sa suite Creative Cloud. Si Photoshop et Lightroom ouvrent le bal, les logiciels Illustrator et InDesign recevront cette option en janvier prochain, suivis de Premiere Pro et After Effects au printemps. Pour les entreprises, des outils d'administration permettront même de bloquer ces fonctions à l'échelle d'un parc informatique complet, assurant ainsi le respect des chartes éditoriales ou légales.",
-   "Enfin, cette initiative s'inscrit dans une démarche plus large de transparence portée par le standard C2PA (Content Credentials). Ces métadonnées, sorte de « certificat d'authenticité » numérique, sont automatiquement intégrées aux fichiers pour tracer l'historique des modifications. En permettant de désactiver l'IA générative à la source, Adobe offre aux professionnels un moyen supplémentaire de prouver l'intégrité de leurs œuvres dès l'étape de production."
-  ],
-  "lexique": [
-   {
-    "terme": "IA générative",
-    "definition": "Technologie capable de créer de nouveaux contenus (images, textes, sons) à partir de modèles statistiques entraînés sur de vastes bases de données."
-   },
-   {
-    "terme": "C2PA",
-    "definition": "Standard technique ouvert permettant de certifier l'origine et l'historique des modifications d'un contenu numérique via des métadonnées sécurisées."
-   },
-   {
-    "terme": "Métadonnées",
-    "definition": "Informations invisibles attachées à un fichier décrivant ses propriétés, son auteur et les outils utilisés pour sa création."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-iaetalgorithmes.webp",
-   "credit": "Photo : Next",
-   "lien": "https://next.ink/274638/apres-avoir-mis-de-lia-generative-partout-adobe-ajoute-un-bouton-pour-la-desactiver/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Dans les préférences des logiciels (Photoshop 28.1, Lightroom Classic 16.1), un nouveau commutateur permet de désactiver les services connectés d'IA générative. Une fois activé, les icônes liées à ces fonctions sont grisées et les menus correspondants deviennent inaccessibles.",
-   "innovation": "La possibilité de segmenter l'usage de l'IA au sein d'un flux de travail professionnel pour garantir l'intégrité des fichiers et le respect de normes éthiques strictes.",
-   "applications": "Photojournalisme, photographie d'art certifiée sans IA, environnements de production d'entreprise avec des contraintes légales sur le droit d'auteur.",
-   "limites": "Le réglage ne supprime pas les métadonnées d'IA déjà présentes dans les fichiers importés et n'affecte pas les modules complémentaires (plug-ins) tiers."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Adobe Photoshop",
-  "lieu": {
-   "nom": "San Jose, États-Unis",
-   "lat": 37.338,
-   "lon": -121.886
-  },
-  "modeleIA": "gemini-3-flash-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 71,
-  "niveau": "exceptionnel",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-17T17:15:53.040Z",
-  "dateOriginale": "2026-12-17T16:40:36.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/274638/apres-avoir-mis-de-lia-generative-partout-adobe-ajoute-un-bouton-pour-la-desactiver/",
-    "titre": "Après avoir mis de l’IA générative partout, Adobe ajoute un bouton pour la désactiver",
-    "date": "2026-12-17T16:40:36.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Next.ink",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQzBzQWdscVk2bUJDTFMzWnNxa2lCUjhQODNzMklIbFVJNGtBaUNRSWthTkx2YXNxT3RJb1d1T2drXzUxVVhZUUVGemlvY25QWWMtblpOajVNNUVTZkhKSnBmMlhEcTlRckQzRW85TDBqWHZwVTRzaWhLVDZuRkNrR2RCMVZWRllleFMxdU9obm1PUktYVUU0YWpvVU5WMkdGUVpZRjJjY091dGYt?oc=5",
-    "titre": "Après avoir mis de l’IA générative partout, Adobe ajoute un bouton pour la désactiver",
-    "date": "2026-12-17T16:40:36.000Z",
-    "langue": "fr",
-    "extrait": "Après avoir mis de l’IA générative partout, Adobe ajoute un bouton pour la désactiver. Après avoir mis de l’IA générative partout, Adobe ajoute un bouton pour la désactiver Next.ink",
-    "verification": true
-   },
-   {
-    "nom": "BlogNT",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYjZ5SUQzeHJiY0lxZlA0NHh2ejdfSnBWQ0d4NGhMZzY3Yzc1WmU5b2djSGRJX2ZCSjB1N256Yi1HM250ZTB4N0h5YVdMYnh6SFB4Z0RES2pTcDBXMXZKQTQ3ZGJIRzVNWDhQNTYxemozajk4b1hOa1FqbjlCNVBCT1hVVU1QVnd5c0Z2UjdB?oc=5",
-    "titre": "IA générative Photoshop : Adobe ajoute un bouton off",
-    "date": "2026-12-17T09:15:00.000Z",
-    "langue": "fr",
-    "extrait": "IA générative Photoshop : Adobe ajoute un bouton off. IA générative Photoshop : Adobe ajoute un bouton off BlogNT",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://appsumo2-cdn.appsumo.com/media/selfsubmissions/images/1be35fc7-5b39-42bc-a9cc-f33d89d5b634.png?width=1352",
-    "credit": "Photo : appsumo.com",
-    "lien": "https://appsumo.com/products/adobe-photoshop/",
-    "ia": false
-   },
-   {
-    "url": "https://gdm-catalog-fmapi-prod.imgix.net/ProductScreenshot/60ecf6ea-c738-49e4-bb99-82a5bc725dda.png?auto=format&q=50",
-    "credit": "Photo : softwareadvice.com.au",
-    "lien": "https://www.softwareadvice.com.au/software/221524/adobe-photoshop",
-    "ia": false
-   },
-   {
-    "url": "https://i.pcmag.com/imagery/reviews/03sVKba71UjUZYxH3OWw6pS-168.png",
-    "credit": "Photo : me.pcmag.com",
-    "lien": "https://me.pcmag.com/en/photo-editing/14969/adobe-photoshop",
-    "ia": false
-   },
-   {
-    "url": "https://images-eds-ssl.xboxlive.com/image?url=4rt9.lXDC4H_93laV1_eHHFT949fUipzkiFOBH3fAiZZUCdYojwUyX2aTonS1aIwMrx6NUIsHfUHSLzjGJFxxhfRM_njI7Pu32CmBLMdmnmlT.gGc0DyT2sV7oBkWgncrOHsafmGCkboWG4iqztOxlAoyDYbhuCZmFe5yTcJ4WM-&format=source",
-    "credit": "Photo : apps.microsoft.com",
-    "lien": "https://apps.microsoft.com/detail/xpfd4t9n395qn6?hl=fr-FR&gl=BS",
-    "ia": false
-   },
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Photoshop-screenshot.JPG/500px-Photoshop-screenshot.JPG",
-    "credit": "Photo : hu.wikipedia.org",
-    "lien": "https://hu.wikipedia.org/wiki/Adobe_Photoshop",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]
