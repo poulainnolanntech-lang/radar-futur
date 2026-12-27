@@ -1,5 +1,129 @@
 [
  {
+  "id": "c8969966bf",
+  "titre": "Une IA danoise prédit le risque vital d'un patient via une simple photo du visage",
+  "titreOriginal": "Une IA danoise évalue le risque de décès d'un patient à partir d'une photo de son visage, mais elle n'a pas encore été testée dès l'arrivée aux urgences",
+  "chapo": "Des chercheurs de Copenhague ont développé un modèle d'intelligence artificielle capable d'évaluer la gravité d'un état de santé en analysant des traits faciaux, avec des résultats supérieurs aux scores cliniques actuels.",
+  "resume": "Une étude publiée dans Nature Communications montre qu'une IA entraînée sur 27 660 photos de patients hospitalisés détecte mieux le risque de décès à 30 jours que la note de gravité standard (Early Warning Score). Bien que prometteuse, la technologie n'est pas encore prête pour un usage clinique immédiat car les photos utilisées étaient prises plusieurs jours après l'admission.",
+  "corps": [
+   "À l'hôpital de Herlev, près de Copenhague, les soignants évaluent traditionnellement la gravité d'un patient via l'Early Warning Score (EWS), basé sur des paramètres vitaux comme le pouls, la tension et l'oxygénation. Une équipe de l'université de Copenhague a cherché à compléter cette approche en entraînant une intelligence artificielle sur une base de 27 660 photos de patients. En croisant ces images avec les registres de mortalité danois, les chercheurs ont pu vérifier si des signes visuels invisibles à l'œil nu pouvaient prédire un décès survenu dans les trente jours suivant l'admission.",
+   "L'étude, publiée dans la revue Nature Communications, révèle que le modèle d'IA est capable d'identifier des patients en danger critique même lorsque leur score clinique est rassurant. Selon les données rapportées, l'IA prévoit un décès rapide 34 % mieux que la note de gravité calculée par les soignants. L'écart est particulièrement marqué chez les patients ayant obtenu un score de zéro (le meilleur) : parmi ceux classés dans le groupe à plus haut risque par l'IA, 14,9 % sont décédés en moins de trente jours, contre seulement 1,3 % dans le groupe le moins risqué.",
+   "Le fonctionnement exact de l'IA reste pour l'instant une boîte noire. Les chercheurs indiquent que le modèle analyse principalement les yeux, le nez, la bouche et le teint, mais ils ignorent encore quels signes physiologiques précis il détecte. Cette opacité, ainsi que la possibilité que l'IA utilise des éléments contextuels comme la présence d'appareils médicaux dans le champ de la photo, imposent une prudence quant à l'interprétation des résultats.",
+   "Le principal obstacle à l'adoption de cette technologie réside dans le timing des images utilisées. Dans l'étude, les photos ont été prises en moyenne six jours après l'admission, et moins d'un patient sur dix a été photographié le premier jour. Or, aux urgences, les décisions de triage doivent être prises dès l'arrivée du patient. Pour que l'outil soit réellement utile, il devra être testé sur des images capturées à l'accueil, dans des conditions standardisées, et validé sur des populations différentes de celle de l'est du Danemark.",
+   "Les auteurs de l'étude soulignent que cette IA est conçue comme un outil d'aide à la décision, et non comme un remplacement du jugement médical. Le médecin reste le seul à décider des examens complémentaires ou du niveau de surveillance. À terme, la technologie pourrait être intégrée dans des applications mobiles pour des téléconsultations. Indra Heckenbach, qui a mené l'étude, a d'ailleurs fondé une société américaine spécialisée dans l'IA médicale et déposé une demande de brevet. En France, l'usage de telles images dans le dossier médical reste strictement encadré par la CNIL, qui exige un accord écrit explicite du patient.",
+   "Ce type de recherche s'inscrit dans une tendance plus large où l'analyse d'images médicales par IA commence à révéler des corrélations entre l'apparence physique et l'état de santé interne. Des équipes américaines ont récemment obtenu des résultats similaires en utilisant des photos de patients atteints de cancer. Bien que ces avancées soient fascinantes, elles rappellent que la validation clinique rigoureuse et la prise en compte des biais potentiels sont indispensables avant qu'un tel outil ne soit déployé dans les hôpitaux."
+  ],
+  "lexique": [
+   {
+    "terme": "Early Warning Score (EWS)",
+    "definition": "Note de gravité calculée par les soignants à partir de paramètres vitaux (pouls, tension, respiration, oxygène, conscience) pour évaluer le risque de détérioration rapide d'un patient hospitalisé."
+   },
+   {
+    "terme": "Boîte noire",
+    "definition": "Terme désignant un modèle d'intelligence artificielle dont les décisions internes ne sont pas transparentes ou explicables de manière simple par les humains, même si les résultats sont précis."
+   },
+   {
+    "terme": "Triage",
+    "definition": "Processus médical consistant à classer les patients selon l'urgence de leur prise en charge, afin d'optimiser l'allocation des ressources dans les services d'urgences."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2489608/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645862-ia-photo-visage-risque-deces-patient-copenhague.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle d'IA est entraîné sur une large base de photos de patients hospitalisés. Il analyse des caractéristiques faciales (yeux, nez, bouche, teint) pour détecter des signes subtils de détérioration de l'état de santé. Il compare ensuite ces indices visuels aux données de mortalité réelles pour prédire le risque de décès à 30 jours, offrant une estimation souvent plus fine que les scores cliniques traditionnels basés uniquement sur les constantes vitales.",
+   "innovation": "L'innovation réside dans la capacité à extraire des informations pronostiques fiables à partir de simples images faciales, sans nécessiter de capteurs physiologiques supplémentaires. Elle permet de détecter des cas de détresse silencieuse que les protocoles de triage actuels (Early Warning Score) peuvent manquer, potentiellement améliorant la prise en charge précoce des patients critiques.",
+   "applications": "À court terme, l'application principale est le triage aux urgences et la surveillance des patients hospitalisés. À plus long terme, la technologie pourrait être intégrée dans des applications de téléconsultation sur smartphone, permettant aux médecins d'évaluer l'état d'un patient à distance. Elle pourrait aussi servir d'alerte précoce pour déclencher des examens complémentaires chez des patients apparemment stables.",
+   "limites": "La principale limite est le délai de prise des photos dans l'étude (6 jours en moyenne après admission), ce qui invalide l'usage immédiat au triage. De plus, le modèle n'est pas explicable : on ne sait pas exactement quels traits il analyse. Il existe un risque de biais lié au contexte de la photo (présence d'équipements médicaux) et la généralisation des résultats à d'autres populations ou systèmes de santé reste à prouver."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Intelligence artificielle en médecine",
+  "lieu": {
+   "nom": "Copenhague, Danemark",
+   "lat": 55.676,
+   "lon": 12.568
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 67,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-27T17:03:15.387Z",
+  "dateOriginale": "2026-12-27T17:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645862-ia-photo-visage-risque-deces-patient-copenhague.html",
+    "titre": "Une IA danoise évalue le risque de décès d'un patient à partir d'une photo de son visage, mais elle n'a pas encore été testée dès l'arrivée aux urgences",
+    "date": "2026-12-27T17:00:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdlUxQktBemo3emVTajAtS0I2ejdEd3I1aXdrcDNTUjUzOGdzVUtPbVN5U1JhekNwdVpnTU5HZ0pSc3E4OHFHTkM2ZDJmamYyaVhZUEdBZkp2cVRfU25ESDdZbkdMVVlCSk1pLWJKTU5fQkQ4U3oxMmM1ZlE2Uld5c0oySWdGUzVLLUhyWXVpaklDQ2pwWFZn?oc=5",
+    "titre": "Une IA danoise évalue le risque de décès d'un patient à partir d'une photo de son visage, mais elle n'a pas encore été testée dès l'arrivée aux urgences",
+    "date": "2026-12-27T17:00:00.000Z",
+    "langue": "fr",
+    "extrait": "Une IA danoise évalue le risque de décès d'un patient à partir d'une photo de son visage, mais elle n'a pas encore été testée dès l'arrivée aux urgences. Une IA danoise évalue le risque de décès d'un patient à partir d'une photo de son visage, mais elle n'a pas encore été testée dès l'arrivée aux…",
+    "verification": true
+   },
+   {
+    "nom": "Génération NT",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQS3VaT19peEJqakxIQVR6bE5qSUtHSUJmb3pzQXJ3U2szQVNpNVZLUDQ0QmVGSTNmaVM0RzVEdjMyM2l0aHRuWi1BQlRCY3J2M1ZjSjZmcGEzZ0pPOC1nQ0xwWGJpMjVQbkRrcUUzTWdDanotQ1VPazNMclpoWDFBNFJsQ0dVejVXeVHSAY8BQVVfeXFMTmg2TXZDc1plZ0NINFFwUmtwNEhGeVhwZVFRbzdqUnlIa1FOWlBDMkoyQVVTak9lV2dhOUpuYVk1bjJobGM5RjNJcHVCY2d6bV9fOXNJSjVraEo5TXR0Y3VsWFlidm5uUXR4MGkwVEozN0M1QUFKYWZ6RDV1WFhmMFBNVy1IS2dscTBKekIyMzQ?oc=5",
+    "titre": "Une IA prédit le risque de décès à partir d'un selfie",
+    "date": "2026-12-27T13:30:01.000Z",
+    "langue": "fr",
+    "extrait": "Une IA prédit le risque de décès à partir d'un selfie. Une IA prédit le risque de décès à partir d'un selfie Génération NT",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/selfie_04B002A301736130.webp",
+    "credit": "Photo : Génération NT",
+    "lien": "https://www.generation-nt.com/actualites/ia-prediction-deces-photo-hopital-2086593",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/a0bc28ab2489608/1600x900/smart/selfie-patient-ho-pital.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645862-ia-photo-visage-risque-deces-patient-copenhague.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/fe0a169c2489611/1600x900/smart/selfie-urgences-de-ce-s-ia.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645862-ia-photo-visage-risque-deces-patient-copenhague.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2489443/raw.webp?fit=smartCrop&width=720&height=300&hash=b3db001d13ec4bd8ffaaa8817cb9cca36e7697a2",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645862-ia-photo-visage-risque-deces-patient-copenhague.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2489392/raw.webp?fit=smartCrop&width=720&height=300&hash=05df988eba23ce3bf918e7ac070aa2091528b2df",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645862-ia-photo-visage-risque-deces-patient-copenhague.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "24ef436c9f",
   "titre": "Accord majeur entre Nvidia et Groq dans l'inférence",
   "titreOriginal": "Son coût est l’un des indicateurs les plus scrutés par les géants de l’IA : c’est quoi, l’inférence ?",
@@ -2442,7 +2566,7 @@
   "nbSources": 1,
   "date": "2026-12-27T07:32:15.861Z",
   "dateOriginale": "2026-12-27T07:30:56.000Z",
-  "majLe": null,
+  "majLe": "2026-12-27T17:03:15.387Z",
   "sources": [
    {
     "nom": "Auto Plus",
@@ -85388,97 +85512,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "3aee4d0e8e",
-  "titre": "Microverdi : le constructeur suisse Micro dévoile un micro SUV électrique et modulaire",
-  "titreOriginal": "Après la Microlino, Micro dévoile un mini SUV électrique au look rétro accessible dès 14 ans !",
-  "chapo": "Après le succès de la Microlino, la marque suisse Micro présente le Microverdi, un quadricycle électrique au look de baroudeur accessible dès 14 ans.",
-  "resume": "Le Microverdi est un micro SUV électrique décliné en versions sans permis (45 km/h) et avec permis (90 km/h). Basé sur une nouvelle architecture tubulaire, il promet jusqu'à 200 km d'autonomie pour un prix inférieur à 15 000 euros.",
-  "corps": [
-   "Micro, l'entreprise suisse connue pour sa réinterprétation moderne de l'Isetta, franchit une nouvelle étape avec le Microverdi. Ce véhicule, présenté comme le premier « micro SUV » électrique du marché, vient compléter une gamme jusqu'ici centrée sur la citadine ultra-compacte. Ce nouveau modèle adopte un design radicalement différent de sa petite sœur, avec des lignes rectilignes et musclées évoquant les véhicules tout-terrain classiques.",
-   "Sur le plan technique, le Microverdi inaugure une architecture tubulaire inédite. Contrairement à la structure monocoque plus complexe de la Microlino, ce châssis est conçu pour être plus économique à produire tout en offrant une grande modularité. Cette base permettra à la marque de proposer quatre configurations de carrosserie différentes : un SUV classique avec toit rigide, une version avec toit en toile, un pick-up et un buggy dépourvu de portes.",
-   "Le véhicule sera proposé en deux motorisations correspondant aux réglementations européennes des quadricycles. La version L6e, accessible sans permis dès 14 ans en France, dispose d'une batterie de 8 kWh pour une vitesse limitée à 45 km/h et environ 100 km d'autonomie. La version L7e, plus performante, embarque un pack de 15 kWh permettant d'atteindre 90 km/h et de parcourir jusqu'à 200 km sur une seule charge.",
-   "Bien que ses dimensions restent contenues avec seulement 2,93 mètres de long, le Microverdi se veut plus polyvalent. Micro a déjà annoncé qu'une déclinaison à quatre places, dotée d'un empattement allongé, rejoindra ultérieurement le modèle biplace initial. La production de ce nouveau venu devrait débuter à la fin de l'année 2027, pour des premières livraisons attendues au début de l'année 2028."
-  ],
-  "lexique": [
-   {
-    "terme": "Quadricycle (L6e/L7e)",
-    "definition": "Catégories européennes de véhicules légers à quatre roues. L6e désigne les quadricycles légers (45 km/h max) et L7e les quadricycles lourds (vitesse supérieure)."
-   },
-   {
-    "terme": "Châssis tubulaire",
-    "definition": "Structure de véhicule composée de tubes métalliques soudés, offrant une grande rigidité et une légèreté optimale par rapport à une carrosserie autoporteuse."
-   },
-   {
-    "terme": "Empattement",
-    "definition": "Distance entre l'axe des roues avant et l'axe des roues arrière, influençant l'espace habitable et la stabilité du véhicule."
-   }
-  ],
-  "videos": [
-   "TEqzdomngKQ"
-  ],
-  "image": {
-   "url": "https://img5.autodeclics.com/6/2026/12/photo_article/152211/393405/1200-L-micro-microverdi-aprs-la-microlino-un-mini-suv-lectrique-qui-joue-la-carte-rtro.jpg",
-   "credit": "Photo : Autonews",
-   "lien": "https://www.autonews.fr/actualite/micro-microverdi-apres-la-microlino-un-mini-suv-electrique-qui-joue-la-carte-retro-152211",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le Microverdi utilise une propulsion électrique alimentée par des modules de batteries lithium-ion de 8 ou 15 kWh. Sa structure repose sur un châssis tubulaire en acier qui supporte la carrosserie et les composants mécaniques, optimisant le poids pour respecter les limites de la catégorie des quadricycles.",
-   "innovation": "L'innovation réside dans l'utilisation d'une plateforme tubulaire modulaire pour un véhicule de très petite taille, permettant de décliner plusieurs types de carrosseries (SUV, pick-up, buggy) sur une base technique commune et économique.",
-   "applications": "Mobilité urbaine et périurbaine, conduite accompagnée ou autonome pour les mineurs dès 14 ans, et usage de loisir ou utilitaire léger grâce aux variantes pick-up et buggy.",
-   "limites": "Vitesse de pointe limitée à 90 km/h excluant l'usage sur autoroute, sécurité passive inférieure à celle d'une voiture standard, et délai de commercialisation lointain (2028)."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Micro Mobility Systems",
-  "lieu": {
-   "nom": "Küsnacht, Suisse",
-   "lat": 47.319,
-   "lon": 8.581
-  },
-  "modeleIA": "gemini-3-flash-preview",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": true,
-  "score": 75,
-  "niveau": "exceptionnel",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-17T17:53:54.818Z",
-  "dateOriginale": "2026-12-17T17:45:09.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/environnement/apres-la-microlino-micro-devoile-un-mini-suv-electrique-au-look-retro-accessible-des-14-ans-1481822.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Après la Microlino, Micro dévoile un mini SUV électrique au look rétro accessible dès 14 ans !",
-    "date": "2026-12-17T17:45:09.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Autonews",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZm9JYUN6MmVuUDBUbkpFVno5REpPQTZINkxUejcydmtrbm05aUxwbHVSVUpjZWhmN3RfWmtWVk4yZUlQYTBKd2tqNnFWS3czMk96VTJYUksxdmV3cU9FRy0ydEFvZ1dYSnJQWV8tcXY4NXEyVVZnanN5Q092SkpaM1A3aGRmbjNRRXY2dTBieUNPX1hRVHotQVp3aDdCaVc5cDZUdm1MMzVfRi1SVFR2TXVuTGNPaDAyOXp2TmNYSi0?oc=5",
-    "titre": "Micro Microverdi : après la Microlino, un mini SUV électrique qui joue la carte rétro",
-    "date": "2026-12-16T14:20:00.000Z",
-    "langue": "fr",
-    "extrait": "Micro Microverdi : après la Microlino, un mini SUV électrique qui joue la carte rétro. Micro Microverdi : après la Microlino, un mini SUV électrique qui joue la carte rétro Autonews",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Microlino_Red_Genf_2018.jpg/1280px-Microlino_Red_Genf_2018.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Alexander Migl — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Microlino_Red_Genf_2018.jpg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
  }
 ]
