@@ -138696,5 +138696,70 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "978daf6d34",
+  "titre": "Cloudflare sort de son réseau avec sa plateforme d'agents IA souveraine",
+  "titreOriginal": "Cloudflare va installer sa plateforme chez des clients « souverains »",
+  "chapo": "Cloudflare lance Everywhere, permettant d'exécuter ses Workers et agents IA dans les datacenters privés des clients, une première pour l'entreprise.",
+  "resume": "Cloudflare annonce Cloudflare Everywhere, une solution qui déplace ses briques logicielles, notamment les Workers, dans les infrastructures privées des entreprises. Cette initiative vise à répondre aux besoins de souveraineté des données et à la pénurie de processeurs pour les agents IA.",
+  "corps": [
+   "Le 17 décembre 2026, Cloudflare a dévoilé Cloudflare Everywhere, une offre qui marque un tournant stratégique pour l'entreprise : pour la première fois, ses briques de plateforme sortent de son propre réseau mondial. Cette solution permet aux clients d'exécuter des composants essentiels, comme Workers, directement dans leur cloud privé ou leur datacenter sur site. L'objectif est de s'adresser aux organisations, notamment les entités souveraines, qui doivent impérativement garder le contrôle total de leurs données sans renoncer aux outils de Cloudflare.",
+   "L'innovation technique repose sur l'utilisation des isolats (isolation) plutôt que sur des machines virtuelles ou des conteneurs classiques. Jusqu'ici, Workers ne fonctionnait que sur le réseau de Cloudflare. Avec Everywhere, les clients peuvent faire tourner des agents IA sur leurs propres serveurs. Cloudflare justifie ce choix par une contrainte matérielle majeure : selon l'entreprise, la production actuelle de processeurs est insuffisante pour attribuer une machine virtuelle ou un conteneur à chaque agent IA autonome, dont le nombre pourrait atteindre des milliards. Les isolats permettent de partager un même moteur sous-jacent, optimisant ainsi l'utilisation des ressources."
+  ],
+  "lexique": [
+   {
+    "terme": "Isolats",
+    "definition": "Environnements d'exécution qui séparent logiquement les programmes les uns des autres tout en partageant les mêmes ressources matérielles et le même moteur, contrairement aux machines virtuelles qui sont isolées physiquement ou virtuellement de manière plus lourde."
+   },
+   {
+    "terme": "Souveraineté numérique",
+    "definition": "Capacité d'une organisation ou d'un État à contrôler ses données et les infrastructures qui les hébergent, souvent pour des raisons de sécurité ou de conformité légale."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.0B-nc4ar2NS6dXYpcBnEhw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : ITdaily",
+   "lien": "https://itdaily.fr/nouvelles/centre-de-donnees/cloudflare-everywhere-plateforme-datacenters-clients/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La plateforme utilise des isolats, des environnements logiciels qui isolent les programmes tout en partageant un moteur d'exécution commun, évitant ainsi la surcharge liée à l'attribution de machines virtuelles individuelles à chaque agent IA.",
+   "applications": "Exécution d'agents IA autonomes dans des environnements à haute sécurité, gestion de données sensibles pour les gouvernements et grandes entreprises, optimisation de l'infrastructure face à la pénurie de CPU."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cloudflare",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T12:10:36.875Z",
+  "dateOriginale": "2026-12-18T12:00:49.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Silicon.fr",
+    "url": "https://www.silicon.fr/cloud-1370/cloudflare-everywhere-etend-workers-aux-datacenters-des-231251",
+    "titre": "Cloudflare va installer sa plateforme chez des clients « souverains »",
+    "date": "2026-12-18T12:00:49.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
  }
 ]
