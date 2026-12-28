@@ -1,5 +1,66 @@
 [
  {
+  "id": "dc62845e66",
+  "titre": "macOS 27 installé sur un PC portable Nvidia avec l'IA",
+  "titreOriginal": "Il installe macOS 27 sur un PC portable Nvidia avec l’IA, et ça marche presque comme sur un Mac",
+  "chapo": "Un ingénieur a réussi à faire tourner macOS 27 de manière presque native sur un ordinateur portable Asus équipé d'une puce Arm de Nvidia, en s'aidant notamment de l'intelligence artificielle.",
+  "resume": "Un ingénieur logiciel a réussi à installer et à faire fonctionner macOS 27 sur un PC portable Asus ProArt P14 doté d'une puce Nvidia N1X. Pour y parvenir, il a développé des pilotes spécifiques et modifié le noyau du système d'exploitation, en partie grâce à l'aide d'outils d'intelligence artificielle.",
+  "corps": [
+   "La prouesse a été réalisée sur un PC portable Asus ProArt P14 équipé d'une puce Arm de Nvidia. Sur le papier, cette architecture matérielle est proche de celle utilisée par Apple pour ses propres ordinateurs. Cependant, le système d'exploitation d'Apple ne reconnaissant pas nativement le matériel graphique et les composants de la machine, il a fallu concevoir des pilotes adaptés.",
+   "Après une première tentative ralentie en machine virtuelle, le développeur a opté pour un démarrage natif en modifiant le noyau de macOS, nommé XNU. L'intelligence artificielle, notamment l'assistant Claude, a été mise à contribution pour l'aider dans cette tâche, bien que certains filtres de sécurité aient nécessité des contournements. Malgré un fonctionnement global jugé fluide, quelques instabilités subsistent, comme des plantages d'applications, et plusieurs fonctions matérielles n'ont pas encore été détaillées."
+  ],
+  "lexique": [],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/2010-01-21_MacBook_Pro_Mac_OS_X_Snow_Leopard_with_Earth_background.jpg/1280px-2010-01-21_MacBook_Pro_Mac_OS_X_Snow_Leopard_with_Earth_background.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Ildar Sagdejev ( Specious ) — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:2010-01-21_MacBook_Pro_Mac_OS_X_Snow_Leopard_with_Earth_background.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système d'exploitation macOS est exécuté directement sur le matériel d'un PC portable tiers grâce à l'utilisation d'une architecture de puce compatible (Arm) et à la création de pilotes sur mesure capables de piloter les composants graphiques et internes.",
+   "applications": "Cette expérimentation illustre la flexibilité des architectures matérielles modernes et les capacités des outils d'assistance par intelligence artificielle pour le développement logiciel et l'adaptation de systèmes."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "macOS",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "produitsCites": [
+   {
+    "nom": "Asus ProArt P14"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-28T11:44:12.107Z",
+  "dateOriginale": "2026-12-28T11:43:37.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/apple/3378547_il-installe-macos-27-sur-un-pc-portable-nvidia-avec-lia-et-ca-marche-presque-comme-sur-un-mac",
+    "titre": "Il installe macOS 27 sur un PC portable Nvidia avec l’IA, et ça marche presque comme sur un Mac",
+    "date": "2026-12-28T11:43:37.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "6ba903ed83",
   "titre": "ISS : trois sorties spatiales pour réparer une pompe",
   "titreOriginal": "Oubliez la trêve des fêtes de fin d’année : les astronautes enchaînent trois sorties spatiales pour une pompe de 2006 sur l’ISS",
@@ -84820,85 +84881,6 @@
     "url": "https://img.20mn.fr/BmmIZwymSVyUN8R-iD5wzik/1444x920_interieur-data-center",
     "credit": "Photo : 20minutes.fr",
     "lien": "https://www.20minutes.fr/economie/3157959-20211028-marseille-apportent-data-centers-ville",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "4638c5256d",
-  "titre": "VMware : trois failles critiques de type VM escape",
-  "titreOriginal": "VMware : trois failles critiques permettent de s'échapper d'une machine virtuelle",
-  "chapo": "Broadcom a publié un bulletin de sécurité alertant sur treize vulnérabilités touchant les solutions VMware, dont trois failles majeures permettant de s'échapper d'une machine virtuelle.",
-  "resume": "Broadcom a révélé l'existence de trois failles critiques de sécurité dans les outils de virtualisation VMware. Ces vulnérabilités permettent à un attaquant disposant de privilèges administrateur de s'extraire d'une machine virtuelle pour atteindre le système hôte.",
-  "corps": [
-   "Dans un bulletin de sécurité diffusé en décembre, Broadcom détaille treize vulnérabilités affectant notamment ESX, vCenter, Workstation et Fusion. Parmi elles, trois failles affichent un score CVSS de 9,3 sur 10 et menacent directement le principe de cloisonnement des environnements d'exécution, ouvrant la voie à des attaques par « VM escape ».",
-   "La première faille critique, référencée CVE-2026-149556, concerne le périphérique graphique virtuel SVGA sur ESX, Workstation et Fusion. Les deux autres vulnérabilités touchent Workstation et Fusion via les dossiers partagés utilisant le protocole 9PFS et l'adaptateur réseau virtuel VMXNET3.",
-   "Pour se protéger, des correctifs sont disponibles selon les branches logicielles utilisées, bien que les entreprises ayant déjà appliqué les mises à jour de novembre sur ESX bénéficient déjà d'une protection pour la partie graphique."
-  ],
-  "lexique": [
-   {
-    "terme": "Machine virtuelle (VM)",
-    "definition": "Émulation d'un système informatique complet s'exécutant sur un ordinateur physique hôte."
-   },
-   {
-    "terme": "VM escape",
-    "definition": "Technique d'attaque permettant à un programme malveillant de s'échapper de l'environnement isolé d'une machine virtuelle pour attaquer le système d'exploitation hôte."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/vmware_by_broadcom_failles_critiques_sortie_vm_vmsa_2026_0012_2f55c4be27.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/vmware-trois-failles-critiques-permettent-de-s-echapper-d-une-machine-virtuelle",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'exploitation de ces failles requiert des privilèges d'administrateur local à l'intérieur d'une machine virtuelle. En exploitant des accès mémoire hors limites dans des composants comme le pilote graphique SVGA ou l'adaptateur réseau VMXNET3, un attaquant peut franchir la frontière de virtualisation et compromettre le système hôte.",
-   "applications": "Sécurisation des infrastructures cloud, des serveurs d'entreprise et des environnements de virtualisation informatique gérés par les solutions de Broadcom."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "VMware",
-  "lieu": {
-   "nom": "Palo Alto, États-Unis",
-   "lat": 37.442,
-   "lon": -122.143
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T10:27:01.767Z",
-  "dateOriginale": "2026-12-18T10:07:59.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/vmware-trois-failles-critiques-permettent-de-s-echapper-d-une-machine-virtuelle",
-    "titre": "VMware : trois failles critiques permettent de s'échapper d'une machine virtuelle",
-    "date": "2026-12-18T10:07:59.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/huawei_immeuble_puces_ia_ascend_2027_png_b1cc916cb3.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/vmware-trois-failles-critiques-permettent-de-s-echapper-d-une-machine-virtuelle",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/000000108461_56600f06b9.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/vmware-trois-failles-critiques-permettent-de-s-echapper-d-une-machine-virtuelle",
     "ia": false
    }
   ],

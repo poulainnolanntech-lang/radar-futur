@@ -136348,5 +136348,84 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "4638c5256d",
+  "titre": "VMware : trois failles critiques de type VM escape",
+  "titreOriginal": "VMware : trois failles critiques permettent de s'échapper d'une machine virtuelle",
+  "chapo": "Broadcom a publié un bulletin de sécurité alertant sur treize vulnérabilités touchant les solutions VMware, dont trois failles majeures permettant de s'échapper d'une machine virtuelle.",
+  "resume": "Broadcom a révélé l'existence de trois failles critiques de sécurité dans les outils de virtualisation VMware. Ces vulnérabilités permettent à un attaquant disposant de privilèges administrateur de s'extraire d'une machine virtuelle pour atteindre le système hôte.",
+  "corps": [
+   "Dans un bulletin de sécurité diffusé en décembre, Broadcom détaille treize vulnérabilités affectant notamment ESX, vCenter, Workstation et Fusion. Parmi elles, trois failles affichent un score CVSS de 9,3 sur 10 et menacent directement le principe de cloisonnement des environnements d'exécution, ouvrant la voie à des attaques par « VM escape ».",
+   "La première faille critique, référencée CVE-2026-149556, concerne le périphérique graphique virtuel SVGA sur ESX, Workstation et Fusion. Les deux autres vulnérabilités touchent Workstation et Fusion via les dossiers partagés utilisant le protocole 9PFS et l'adaptateur réseau virtuel VMXNET3.",
+   "Pour se protéger, des correctifs sont disponibles selon les branches logicielles utilisées, bien que les entreprises ayant déjà appliqué les mises à jour de novembre sur ESX bénéficient déjà d'une protection pour la partie graphique."
+  ],
+  "lexique": [
+   {
+    "terme": "Machine virtuelle (VM)",
+    "definition": "Émulation d'un système informatique complet s'exécutant sur un ordinateur physique hôte."
+   },
+   {
+    "terme": "VM escape",
+    "definition": "Technique d'attaque permettant à un programme malveillant de s'échapper de l'environnement isolé d'une machine virtuelle pour attaquer le système d'exploitation hôte."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/vmware_by_broadcom_failles_critiques_sortie_vm_vmsa_2026_0012_2f55c4be27.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/vmware-trois-failles-critiques-permettent-de-s-echapper-d-une-machine-virtuelle",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'exploitation de ces failles requiert des privilèges d'administrateur local à l'intérieur d'une machine virtuelle. En exploitant des accès mémoire hors limites dans des composants comme le pilote graphique SVGA ou l'adaptateur réseau VMXNET3, un attaquant peut franchir la frontière de virtualisation et compromettre le système hôte.",
+   "applications": "Sécurisation des infrastructures cloud, des serveurs d'entreprise et des environnements de virtualisation informatique gérés par les solutions de Broadcom."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "VMware",
+  "lieu": {
+   "nom": "Palo Alto, États-Unis",
+   "lat": 37.442,
+   "lon": -122.143
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T10:27:01.767Z",
+  "dateOriginale": "2026-12-18T10:07:59.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/vmware-trois-failles-critiques-permettent-de-s-echapper-d-une-machine-virtuelle",
+    "titre": "VMware : trois failles critiques permettent de s'échapper d'une machine virtuelle",
+    "date": "2026-12-18T10:07:59.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/huawei_immeuble_puces_ia_ascend_2027_png_b1cc916cb3.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/vmware-trois-failles-critiques-permettent-de-s-echapper-d-une-machine-virtuelle",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/000000108461_56600f06b9.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/vmware-trois-failles-critiques-permettent-de-s-echapper-d-une-machine-virtuelle",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
