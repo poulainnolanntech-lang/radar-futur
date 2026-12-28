@@ -138103,5 +138103,107 @@
   "photosOK": 2,
   "videoFr": true,
   "galerie": []
+ },
+ {
+  "id": "41bf54afa3",
+  "titre": "Cyberattaque chez Alwaysdata : les données de clients exposées",
+  "titreOriginal": "Cyberattaque chez alwaysdata : l'hébergeur français demande à tous ses clients de changer leurs mots de passe",
+  "chapo": "L'hébergeur français Alwaysdata a été victime d'une intrusion majeure. Pendant plus de 30 heures, un attaquant a pu accéder à l'ensemble des données hébergées, forçant l'entreprise à demander une réinitialisation générale des accès.",
+  "resume": "Une intrusion informatique a permis à un attaquant d'extraire des identifiants et des clés d'accès sur les serveurs d'Alwaysdata. L'hébergeur appelle ses clients à renouveler immédiatement leurs mots de passe et clés SSH par mesure de sécurité.",
+  "corps": [
+   "L'incident, qualifié de « majeur et sans précédent » par l'hébergeur, s'est déroulé entre le 15 et le 16 décembre 2026. Selon les investigations, un attaquant a infiltré l'infrastructure pendant plus de 30 heures, accédant à l'intégralité des données stockées. Si l'entreprise affirme n'avoir observé aucune exfiltration massive de fichiers ou de bases de données, elle confirme le vol ciblé de « secrets » informatiques : mots de passe, clés d'API et jetons d'accès.",
+   "Ce vol expose indirectement les clients à des risques sur des services tiers connectés à leurs applications, comme des plateformes de paiement ou des outils d'intelligence artificielle. Bien que les numéros de carte bancaire soient épargnés, les informations de profil (noms, adresses, IBAN) ont été exposées. Alwaysdata a neutralisé la menace et rétabli ses services, mais recommande désormais une rotation complète des identifiants et des clés de sécurité pour prévenir toute intrusion ultérieure sur les services externes."
+  ],
+  "lexique": [
+   {
+    "terme": "Clé SSH",
+    "definition": "Un protocole de communication sécurisé permettant de se connecter à un serveur distant de manière authentifiée, remplaçant avantageusement les mots de passe classiques."
+   },
+   {
+    "terme": "Clé d'API",
+    "definition": "Un code unique utilisé par une application pour s'identifier et accéder aux services ou aux données d'une autre plateforme logicielle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2488123/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645079-cyberattaque-chez-alwaysdata-l-hebergeur-francais-pirate-mots-de-passe-cles-ssh-et-jetons-api-derobes.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'attaquant a utilisé une faille pour s'introduire dans l'infrastructure, puis a scanné automatiquement les fichiers serveurs à la recherche de clés d'authentification (mots de passe, clés API, jetons) pour les extraire.",
+   "applications": "Sécurisation des accès aux serveurs web, aux bases de données et aux services tiers connectés via des API."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Alwaysdata",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T11:55:46.101Z",
+  "dateOriginale": "2026-12-18T11:43:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645079-cyberattaque-chez-alwaysdata-l-hebergeur-francais-pirate-mots-de-passe-cles-ssh-et-jetons-api-derobes.html",
+    "titre": "Cyberattaque chez alwaysdata : l'hébergeur français demande à tous ses clients de changer leurs mots de passe",
+    "date": "2026-12-18T11:43:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.NZzwuGGXnwOlEJXmd0wwIQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/cyberattaque-chez-alwaysdata-lh%C3%A9bergeur-fran%C3%A7ais-demande-%C3%A0-tous-ses-clients-de-changer-leurs-mots-de-passe/ar-AA2jRmJk",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/86b972f12488123/3344x1882/smart/alerte-cyberattaque.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645079-cyberattaque-chez-alwaysdata-l-hebergeur-francais-pirate-mots-de-passe-cles-ssh-et-jetons-api-derobes.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486419/raw.webp?fit=smartCrop&width=720&height=300&hash=7d35fb9a479731c12e3baa09bf39974cbe318abe",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645079-cyberattaque-chez-alwaysdata-l-hebergeur-francais-pirate-mots-de-passe-cles-ssh-et-jetons-api-derobes.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2483803/raw.webp?fit=smartCrop&width=720&height=300&hash=a9e66991304f76e46171d614f8fc3b3083026f61",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645079-cyberattaque-chez-alwaysdata-l-hebergeur-francais-pirate-mots-de-passe-cles-ssh-et-jetons-api-derobes.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2480533/raw.webp?fit=smartCrop&width=720&height=300&hash=98d1598fa99ee6c18df10a86bf79f87a21953a1e",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645079-cyberattaque-chez-alwaysdata-l-hebergeur-francais-pirate-mots-de-passe-cles-ssh-et-jetons-api-derobes.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2482723/raw.webp?fit=smartCrop&width=720&height=300&hash=8228810945c11631e9dc2015c7bcf39d3b02f5e1",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645079-cyberattaque-chez-alwaysdata-l-hebergeur-francais-pirate-mots-de-passe-cles-ssh-et-jetons-api-derobes.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
