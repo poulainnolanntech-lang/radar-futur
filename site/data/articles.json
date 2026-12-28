@@ -1,5 +1,255 @@
 [
  {
+  "id": "afcba9eabe",
+  "titre": "Recharge ultra-rapide BYD : le déploiement des bornes 1,5 MW prend du retard",
+  "titreOriginal": "Recharge en 5 minutes : BYD rate le lancement de ses bornes en Europe et la France attend toujours la première",
+  "chapo": "BYD ambitionne de révolutionner la recharge électrique avec des bornes ultra-puissantes capables de charger une batterie à 70 % en seulement 5 minutes. Mais le déploiement concret de cette technologie se heurte à des obstacles administratifs et logistiques majeurs.",
+  "resume": "Le constructeur BYD développe des bornes de recharge ultra-rapides de 1 500 kW intégrant des batteries tampons de 370 kWh. Le déploiement de cette infrastructure, initialement prévu pour fin 2026, est repoussé à 2027 en Europe et en Australie.",
+  "corps": [
+   "La technologie de recharge proposée par BYD se distingue par une puissance phénoménale de 1 500 kW, soit cinq fois supérieure aux bornes rapides actuelles les plus performantes. Pour pallier les contraintes des réseaux électriques locaux, chaque station intègre un système de stockage stationnaire de 370 kWh. Ce dispositif permet de charger lentement les batteries internes de la borne, qui restituent ensuite l'énergie quasi instantanément au véhicule lors de la recharge.",
+   "Malgré ces performances techniques, l'installation concrète sur le terrain piétine. En Allemagne comme en France, le constructeur fait face à des défis complexes : choix stratégique des emplacements, lourdeur des démarches de raccordement au réseau, certifications techniques obligatoires et intégration des systèmes de paiement. Si une première station a été identifiée à Saint-Ouen-l'Aumône, sa mise en service effective reste incertaine, le calendrier global de déploiement ayant glissé vers 2027."
+  ],
+  "lexique": [
+   {
+    "terme": "Batterie tampon",
+    "definition": "Système de stockage d'énergie intermédiaire permettant d'accumuler de l'électricité sur une longue période pour la restituer très rapidement, évitant ainsi de solliciter excessivement le réseau électrique local."
+   }
+  ],
+  "videos": [
+   "SHbXMz4P8z0"
+  ],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.FeMTuSe8AObl3ERi-QlgIw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/recharge-en-5-minutes-byd-rate-le-lancement-de-ses-bornes-en-europe-et-la-france-attend-toujours-la-premi%C3%A8re/ar-AA2kuxWV",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La borne utilise un système de batterie tampon interne de 370 kWh. Cette batterie se charge progressivement via le réseau électrique standard, puis décharge sa puissance accumulée vers le véhicule électrique à très haut débit (jusqu'à 1 500 kW) lors de la session de recharge.",
+   "applications": "Recharge ultra-rapide de véhicules électriques pour réduire le temps d'attente à celui d'un plein d'essence classique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "BYD",
+  "lieu": {
+   "nom": "Saint-Ouen-l'Aumône, France",
+   "lat": 49.049,
+   "lon": 2.104
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 55,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-28T17:51:12.412Z",
+  "dateOriginale": "2026-12-28T17:43:29.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/byd/3378519_recharge-en-5-minutes-byd-rate-le-lancement-de-ses-bornes-en-europe-et-la-france-attend-toujours-la-premiere",
+    "titre": "Recharge en 5 minutes : BYD rate le lancement de ses bornes en Europe et la France attend toujours la première",
+    "date": "2026-12-28T17:43:29.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.M3ceCX1ON1gd63KiU47y1A&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Autoplus",
+    "lien": "https://www.autoplus.fr/environnement/le-service-de-recharge-en-5-minutes-de-byd-setend-en-europe-1481624.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "e8594f0104",
+  "titre": "Cybersécurité : la faille React2Shell exploitée pour voler des clés API d'IA",
+  "titreOriginal": "Avec la faille React2Shell, un pirate vole les clés API d'IA d'une entreprise et lorgne ses finances",
+  "chapo": "Une campagne d'attaque informatique a ciblé une entreprise turque en exploitant la vulnérabilité React2Shell pour dérober des clés API d'IA et tenter d'accéder à des données financières.",
+  "resume": "Des pirates ont utilisé la faille React2Shell pour s'infiltrer dans un serveur et dérober des clés API liées à des modèles d'intelligence artificielle. L'objectif était d'accéder aux ressources financières de la victime via les outils de gestion internes.",
+  "corps": [
+   "L'attaque, documentée par la société de cybersécurité Lupovis, a débuté par l'exploitation de la vulnérabilité React2Shell, connue pour affecter des frameworks de développement web comme Next.js. Cette faille permet à un attaquant d'exécuter des commandes à distance sur un serveur sans authentification. Une fois l'accès initial obtenu, les pirates ont ciblé LiteLLM, une passerelle open source utilisée pour centraliser les appels aux différentes API d'intelligence artificielle.",
+   "Bien que la base de données principale de LiteLLM ait résisté, les assaillants ont réussi à récupérer neuf clés API actives appartenant à des fournisseurs majeurs comme OpenAI, Anthropic et Google Gemini. Le script malveillant, structuré en 53 étapes, visait également des outils de gestion financière et de messagerie, suggérant une tentative d'extorsion ou de fraude financière ciblée. La découverte de fichiers listant d'autres organisations cibles indique que cette campagne pourrait être plus large."
+  ],
+  "lexique": [
+   {
+    "terme": "Clé API",
+    "definition": "Code unique permettant à une application de s'identifier auprès d'un service tiers (comme une IA) pour utiliser ses fonctionnalités et facturer la consommation."
+   },
+   {
+    "terme": "React2Shell",
+    "definition": "Vulnérabilité informatique permettant l'exécution de commandes système à distance sur des serveurs utilisant certains frameworks web."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2489761/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-646009-avec-la-faille-react2shell-un-pirate-vole-les-cles-api-d-ia-d-une-entreprise-et-lorgne-ses-finances.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille React2Shell permet l'exécution de code à distance sur des serveurs web. Les attaquants l'utilisent pour accéder aux configurations logicielles, notamment les clés API stockées par des outils comme LiteLLM, afin d'utiliser les ressources d'IA des victimes ou d'accéder à leurs données sensibles.",
+   "applications": "Cette attaque illustre les nouveaux vecteurs de menaces pesant sur les infrastructures intégrant l'intelligence artificielle, où les clés API deviennent des cibles prioritaires pour les cybercriminels."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cybersécurité",
+  "lieu": {
+   "nom": "Turquie",
+   "lat": 39.933,
+   "lon": 32.86
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-28T17:51:12.412Z",
+  "dateOriginale": "2026-12-28T17:43:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-646009-avec-la-faille-react2shell-un-pirate-vole-les-cles-api-d-ia-d-une-entreprise-et-lorgne-ses-finances.html",
+    "titre": "Avec la faille React2Shell, un pirate vole les clés API d'IA d'une entreprise et lorgne ses finances",
+    "date": "2026-12-28T17:43:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZk82eWt5TFJfZEN6ZldMZnMzTDcyYzhiZ0VZVkpNMVNMYjdvdF83RDVfei1EVy13UXk2ZnRrczg3UnlYZ2VUeEpNdTZiWUg1V01iZjc3cjNOMjhoMVlUbnlsb2pMSTBjVG1nUGlXSlJzWHBfZEQzS3BRanBaRmhTc0E1N0NuMXBUMDYyRWpHUGEtQkROVk5ERzhEaF9FWGNWYjNQYkJxRDhWTjVCRXdKWjBKdFZHRkJ5NlV3RWktaDl3ZVpQdlNXbXBUb2YtNnNZaHA4MXZBMGhUd0xR?oc=5",
+    "titre": "Avec la faille React2Shell, un pirate vole les clés API d'IA d'une entreprise et lorgne ses finances",
+    "date": "2026-12-28T17:43:00.000Z",
+    "langue": "fr",
+    "extrait": "Avec la faille React2Shell, un pirate vole les clés API d'IA d'une entreprise et lorgne ses finances. Avec la faille React2Shell, un pirate vole les clés API d'IA d'une entreprise et lorgne ses finances Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.LEC4w3x3cayWNDGYuQ2BFw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/avec-la-faille-react2shell-un-pirate-vole-les-cl%C3%A9s-api-dia-dune-entreprise-et-lorgne-ses-finances/ar-AA2ktP01",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/d70274b92489761/1920x1080/smart/api-ia.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646009-avec-la-faille-react2shell-un-pirate-vole-les-cles-api-d-ia-d-une-entreprise-et-lorgne-ses-finances.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/bf80090e2489767/1920x900/smart/les-capteurs-de-lupovis-ont-vu-passer-quatre-types-de-reque-tes-visant-litellm.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646009-avec-la-faille-react2shell-un-pirate-vole-les-cles-api-d-ia-d-une-entreprise-et-lorgne-ses-finances.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2489707/raw.webp?fit=smartCrop&width=720&height=300&hash=d2fbb3ca6fcfd17beb1c61ba2ed6cb59ab19b494",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646009-avec-la-faille-react2shell-un-pirate-vole-les-cles-api-d-ia-d-une-entreprise-et-lorgne-ses-finances.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2489647/raw.webp?fit=smartCrop&width=720&height=300&hash=46e4f83c89215321391a0fe64211d7d321c2f325",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646009-avec-la-faille-react2shell-un-pirate-vole-les-cles-api-d-ia-d-une-entreprise-et-lorgne-ses-finances.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2050734/raw.webp?fit=smartCrop&width=720&height=300&hash=a09af1aae1b0697caf16ffea6a0adc1967b143af",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646009-avec-la-faille-react2shell-un-pirate-vole-les-cles-api-d-ia-d-une-entreprise-et-lorgne-ses-finances.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "3b98e3eefa",
+  "titre": "Cybersécurité : les banques chinoises se préparent à la menace de l'IA",
+  "titreOriginal": "IA : en Chine aussi les banques font exploser leur budget cybersécurité pour mieux se protéger",
+  "chapo": "Face à la montée des cyberattaques dopées à l'intelligence artificielle, les géants bancaires chinois augmentent massivement leurs investissements en cybersécurité.",
+  "resume": "Les principales banques étatiques chinoises prévoient une hausse de 10 à 15 % de leur budget cybersécurité pour 2025. L'objectif est de contrer les attaques par IA et d'anticiper la menace des futurs ordinateurs quantiques.",
+  "corps": [
+   "Les institutions financières chinoises, dont l'Agricultural Bank of China et la China Construction Bank, révisent leur stratégie de défense face à une menace devenue omniprésente. Longtemps convaincues d'être protégées par l'utilisation exclusive de systèmes technologiques nationaux, ces banques font face à une réalité différente : les cyberattaques assistées par intelligence artificielle sont désormais capables de cibler efficacement leurs infrastructures. Ce changement de paradigme impose une mise à jour urgente des systèmes de cryptage et des protocoles de sécurité.",
+   "Au-delà du renforcement des défenses classiques, une partie des budgets, initialement allouée au cloud, sera redirigée vers la sécurisation des interconnexions avec les prestataires externes. Ces banques intègrent également des tests de résistance pour leurs systèmes de cryptage, visant à anticiper la puissance de calcul des futurs ordinateurs quantiques, capables de briser les méthodes de chiffrement actuelles. Cette accélération des investissements souligne l'urgence de protéger les données financières sensibles contre des menaces technologiques de plus en plus sophistiquées."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptage post-quantique",
+    "definition": "Méthodes de chiffrement conçues pour être résistantes aux capacités de calcul des futurs ordinateurs quantiques, qui pourraient théoriquement casser les algorithmes de sécurité actuels."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2461069/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-646000-ia-en-chine-aussi-les-banques-font-exploser-leur-budget-cybersecurite-pour-mieux-se-proteger.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les banques renforcent leurs systèmes informatiques par une augmentation des budgets dédiés à la protection des données, la mise à jour des protocoles de cryptage pour résister à l'informatique quantique et une sécurisation accrue des passerelles logicielles avec les fournisseurs tiers.",
+   "applications": "Protection des transactions financières, sécurisation des données bancaires sensibles et défense contre les cyberattaques automatisées par IA."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cybersécurité",
+  "lieu": {
+   "nom": "Pékin, Chine",
+   "lat": 39.904,
+   "lon": 116.407
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-28T17:51:12.412Z",
+  "dateOriginale": "2026-12-28T17:38:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-646000-ia-en-chine-aussi-les-banques-font-exploser-leur-budget-cybersecurite-pour-mieux-se-proteger.html",
+    "titre": "IA : en Chine aussi les banques font exploser leur budget cybersécurité pour mieux se protéger",
+    "date": "2026-12-28T17:38:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/1788e47b2461069/1600x900/smart/hackers-chine.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646000-ia-en-chine-aussi-les-banques-font-exploser-leur-budget-cybersecurite-pour-mieux-se-proteger.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "027144e6bc",
   "titre": "Batteries tout solide : la course est lancée pour 2027",
   "titreOriginal": "Attendre la batterie solide de Toyota pour passer à l’électrique : pourquoi c’est une mauvaise idée",
@@ -84608,254 +84858,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "f162f1878a",
-  "titre": "TikTok condamné à 1,91 milliard d'euros d'amende par l'UE",
-  "titreOriginal": "TikTok écope d’une amende : qu’est-ce qui pourrait changer sur le réseau social ?",
-  "chapo": "La Commission européenne a lourdement sanctionné le réseau social pour sa conception jugée addictive, pointant du doigt l'impact de ses fonctionnalités sur les mineurs.",
-  "resume": "TikTok écope d'une amende record de 1,91 milliard d'euros en vertu du Digital Services Act. Bruxelles lui reproche de ne pas avoir suffisamment protégé le bien-être de ses utilisateurs face à l'addiction provoquée par son interface.",
-  "corps": [
-   "Le 17 décembre 2026, la Commission européenne a prononcé une amende historique de 1,91 milliard d'euros à l'encontre de TikTok. Cette sanction clôt une investigation ouverte en février 2024 concernant le respect du Digital Services Act (DSA), qui impose des obligations strictes aux très grandes plateformes en ligne.",
-   "Bruxelles reproche au réseau social de n'avoir pas correctement évalué ni atténué les risques liés à la conception addictive de sa plateforme. Sont particulièrement visés le défilement infini, la lecture automatique des vidéos courtes et les flux ultra-personnalisés, qui encouragent un usage excessif et nuisent au sommeil des jeunes utilisateurs."
-  ],
-  "lexique": [
-   {
-    "terme": "Digital Services Act",
-    "definition": "Règlement européen visant à responsabiliser les plateformes en ligne et à protéger les utilisateurs contre les contenus illégaux et les risques systémiques."
-   }
-  ],
-  "videos": [
-   "zWPb40jY9PY"
-  ],
-  "image": {
-   "url": "https://play-lh.googleusercontent.com/Ui_-OW6UJI147ySDX9guWWDiCPSq1vtxoC-xG17BU2FpU0Fi6qkWwuLdpddmT9fqrA",
-   "credit": "Photo : play.google.com",
-   "lien": "https://play.google.com/store/apps/details?id=com.ss.android.ugc.trill&hl=id&gl=id",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La plateforme utilise des algorithmes de recommandation et des interfaces conçues pour maximiser l'engagement des utilisateurs à travers un flux continu de contenus personnalisés.",
-   "applications": "Diffusion de vidéos courtes et divertissement en ligne pour des millions d'utilisateurs à travers le monde."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "TikTok",
-  "lieu": {
-   "nom": "Bruxelles, Belgique",
-   "lat": 50.85,
-   "lon": 4.352
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T14:13:09.344Z",
-  "dateOriginale": "2026-12-18T14:01:43.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/tiktok-ecope-dune-amende-quest-ce-qui-pourrait-changer-sur-le-reseau-social.html",
-    "titre": "TikTok écope d’une amende : qu’est-ce qui pourrait changer sur le réseau social ?",
-    "date": "2026-12-18T14:01:43.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "videoFr": true,
-  "galerie": [
-   {
-    "url": "https://p16-va-tiktok.ibyteimg.com/obj/musically-maliva-obj/8fc7cd5aaa3777af17b8e71a1b96cc7d.png",
-    "credit": "Photo : newsroom.tiktok.com",
-    "lien": "https://newsroom.tiktok.com/es-latam/descubre-nuevas-formas-de-crear-y-conectar-de-manera-autentica-con-tiktok-now",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.pixabay.com/photo/2020/06/21/02/26/tiktok-5323005_1280.jpg",
-    "credit": "Photo : pixabay.com",
-    "lien": "https://pixabay.com/images/search/tiktok/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.pixabay.com/photo/2020/08/12/11/46/tiktok-5482438_1280.jpg",
-    "credit": "Photo : pixabay.com",
-    "lien": "https://pixabay.com/fr/images/search/tiktok/",
-    "ia": false
-   },
-   {
-    "url": "https://assets-global.website-files.com/5fac161927bf86485ba43fd0/632879e383abaa9b01690345_Blog Cover_2022_08_10 Best TikTok Video Makers _ Editing Apps for Engaging Content.webp",
-    "credit": "Photo : riverside.fm",
-    "lien": "https://riverside.fm/blog/best-tiktok-video-maker",
-    "ia": false
-   }
-  ]
- },
- {
-  "id": "d2da4d98b4",
-  "titre": "Cybersécurité : une IA aide Synacktiv à pirater le bastion Wallix Bastion",
-  "titreOriginal": "Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA",
-  "chapo": "Le cabinet Synacktiv a publié un exploit pour une faille critique de Wallix Bastion, développé avec l'aide de l'intelligence artificielle, permettant un accès root sans authentification.",
-  "resume": "Synacktiv a rendu publique une preuve de concept exploitant une vulnérabilité critique dans la solution de gestion des accès à privilèges Wallix Bastion. L'analyse technique et le script d'attaque ont été assistés par une IA, marquant une évolution des méthodes de recherche offensive. Les correctifs sont disponibles depuis octobre 2026, mais la publication de l'exploit accélère la nécessité de mise à jour.",
-  "corps": [
-   "Le cabinet français de cybersécurité Synacktiv a publié sur GitHub l'analyse technique et une preuve de concept (PoC) ciblant la vulnérabilité WSA-2026-10-0702. Cette faille affecte Wallix Bastion, une solution logicielle de gestion des accès à privilèges (PAM) qui sert de point de passage obligatoire entre les administrateurs et les ressources critiques d'une entreprise. Si ce système est compromis, un attaquant peut contourner les barrières de sécurité et accéder à l'ensemble des serveurs sensibles protégés.",
-   "Le détail le plus notable de cette publication est l'implication de l'intelligence artificielle dans le processus de recherche offensive. Les chercheurs de Synacktiv précisent que le script d'exploitation permettant de déclencher l'attaque a été développé avec l'aide de l'IA. Cette approche illustre l'évolution des méthodes de cybersécurité, où les outils génératifs commencent à être utilisés pour identifier et exploiter des vulnérabilités complexes, réduisant potentiellement le temps nécessaire pour créer des exploits fonctionnels.",
-   "Techniquement, la faille réside dans la bibliothèque libsashimi, chargée de gérer les connexions du proxy SSH. En envoyant des messages SSH_MSG_EXT_INFO malformés avant toute authentification, un attaquant peut provoquer une corruption mémoire spécifique (un appel à free() sur un pointeur non initialisé). Cette manipulation permet d'exécuter du code à distance et d'obtenir un accès root grâce aux privilèges élevés du service sashimi, entraînant la compromission totale de la solution.",
-   "La vulnérabilité avait été signalée à l'éditeur Wallix le 13 octobre 2026, après avoir été identifiée en interne. Un bulletin officiel a été publié le 26 octobre 2026, rendant disponibles les correctifs dans les versions 12.0.27 et 12.5.0. Bien que l'éditeur ait initialement évalué la sévérité à 6,9 (CVSS 4.0) ou 8,6 (CVSS 3.1), Synacktiv la classe comme critique. La version 12.5.0 est particulièrement recommandée car elle corrige également 14 autres failles du proxy SSH, dont une autre critique (CVSS 9,1), ainsi que des vulnérabilités dans le proxy RDP et l'API REST.",
-   "La publication publique d'un exploit fonctionnel réduit drastiquement la marge de manœuvre des organisations n'ayant pas encore appliqué les mises à jour. Pour les responsables de la sécurité (RSSI), la migration vers la branche 12.5.0 est devenue une urgence absolue. Cet incident souligne l'importance de la veille technologique et de la rapidité de patching, surtout lorsque des outils d'IA facilitent la création d'armes offensives contre les infrastructures critiques.",
-   "Ce cas met en lumière la double face de l'IA dans la cybersécurité : si elle peut aider à détecter des failles, elle peut aussi accélérer leur exploitation. Les équipes IT et OT doivent rester vigilantes et s'assurer que leurs systèmes de gestion des accès sont à jour, car la clé de voûte de la sécurité d'un système d'information ne doit jamais être laissée sans protection adéquate."
-  ],
-  "lexique": [
-   {
-    "terme": "PAM (Privileged Access Management)",
-    "definition": "Solution de sécurité qui gère et surveille les accès des utilisateurs privilégiés (administrateurs) aux ressources critiques d'une organisation."
-   },
-   {
-    "terme": "PoC (Proof of Concept)",
-    "definition": "Démonstration technique prouvant qu'une vulnérabilité peut être exploitée, souvent sous forme de code ou de script."
-   },
-   {
-    "terme": "CVSS (Common Vulnerability Scoring System)",
-    "definition": "Système standardisé d'évaluation de la sévérité des vulnérabilités de sécurité, attribuant une note de 0 à 10."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Buccaneer_by_Walter_Appleton_Clark_in_Scribner%27s_Magazine_of_March_1907.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "credit": "illustrator: Walter Appleton Clark (American, 1876-1906) — Public domain, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:The_Buccaneer_by_Walter_Appleton_Clark_in_Scribner%27s_Magazine_of_March_1907.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La faille exploite une corruption mémoire dans la bibliothèque libsashimi du proxy SSH. L'envoi de paquets SSH malformés avant authentification déclenche un appel à free() sur un pointeur non initialisé, permettant l'exécution de code à distance et l'élévation de privilèges jusqu'à l'accès root.",
-   "innovation": "L'utilisation de l'intelligence artificielle pour développer le script d'exploitation (PoC) de la vulnérabilité, marquant une étape dans l'automatisation de la recherche offensive.",
-   "applications": "Gestion des accès à privilèges (PAM) dans les environnements IT et OT, protection des infrastructures critiques contre les accès non autorisés.",
-   "limites": "La publication de l'exploit augmente le risque pour les systèmes non patchés. La dépendance à l'IA pour la création d'exploits soulève des questions sur la rapidité d'adaptation des défenseurs."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Wallix",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 67,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-18T13:58:15.144Z",
-  "dateOriginale": "2026-12-18T13:44:12.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/actualites/faille-critique-dans-wallix-bastion-synacktiv-publie-un-exploit-developpe-avec-lia-510546.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA",
-    "date": "2026-12-18T13:44:12.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "ZDNET",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOa3pvUGhlNlBsWmx4dWZXS0dzak83V1Z5TGJ3T2kxLS1EaktYeDZjTUg5b1VBY3JIbExJa3RkYXZGQ3RYeDRYXzROTG1qQTBhVkVGUUdLMTJFNmNFYjltdzFCMjVVbDROLUxveExta1FHbGd6UTZ2UlNzWHZXNkdqblAzd1RDbm5TZnowdlVIQjBoUWFwLXU5ZGpsbHF6MDh4eHcza0ZuWW94SmZrdjZscDdJTGw4Ri1EbXYwV1dzN3hTZEU?oc=5",
-    "titre": "Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA",
-    "date": "2026-12-18T13:44:12.000Z",
-    "langue": "fr",
-    "extrait": "Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA. Faille critique dans Wallix Bastion : Synacktiv publie un exploit développé avec l'IA ZDNET",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "5fd7d78de7",
-  "titre": "Linux Mint 27 « Adrien » débarque avec Cinnamon 6.8",
-  "titreOriginal": "[MàJ] Linux Mint 27 disponible : nouvelles applications, Cinnamon 6.8 et Ubuntu 26.04",
-  "chapo": "La nouvelle version majeure de la célèbre distribution Linux est disponible, apportant une base modernisée, un support de Wayland étendu et de nombreuses améliorations logicielles.",
-  "resume": "Linux Mint 27, surnommée « Adrien », est désormais disponible avec un cycle de mise à jour annuel et une base reposant sur Ubuntu 26.04. Cette version intègre l'environnement Cinnamon 6.8, qui offre un support complet de Wayland et diverses optimisations pour le gestionnaire de fichiers Nemo.",
-  "corps": [
-   "La distribution Linux Mint passe à la version 27 et inaugure une nouvelle convention de nommage, adoptant désormais des prénoms masculins avec « Adrien » ainsi qu'un rythme de parution annuel. Cette mouture majeure repose sur la base d'Ubuntu 26.04 LTS et s'appuie sur un noyau Linux 7.0, garantissant un support technique de cinq ans jusqu'en 2031.",
-   "L'une des principales évolutions réside dans l'intégration de l'environnement de bureau Cinnamon 6.8, qui apporte une prise en charge complète du serveur d'affichage Wayland. Cela inclut l'accélération 3D, la gestion du HiDPI, les gestes tactiles ainsi que de nouveaux composants pour l'écran de verrouillage, tout en conservant la compatibilité avec X11.",
-   "Du côté des applications, le gestionnaire de fichiers Nemo évolue sensiblement avec l'ajout d'un volet d'aperçu pour les fichiers multimédias, des affichages de dossiers accélérés et une barre de progression de copie optimisée tenant compte du cache. Les utilisateurs peuvent dès à présent télécharger les images ISO pour une installation neuve."
-  ],
-  "lexique": [
-   {
-    "terme": "Wayland",
-    "definition": "Un protocole de serveur d'affichage moderne destiné à remplacer X11 pour gérer l'affichage graphique sur Linux."
-   },
-   {
-    "terme": "Cinnamon",
-    "definition": "L'environnement de bureau principal développé pour Linux Mint, offrant une interface familière proche de celle de Windows."
-   }
-  ],
-  "videos": [
-   "SGeEb0I5jOI"
-  ],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/LinuxMint22-Wilma-English.png/1280px-LinuxMint22-Wilma-English.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "User:Mipinggrey — GPL, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:LinuxMint22-Wilma-English.png",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Linux Mint 27 fonctionne comme un système d'exploitation pour ordinateurs, gérant les composants matériels et l'interface utilisateur à travers l'environnement de bureau Cinnamon et le noyau Linux.",
-   "applications": "Utilisation sur des ordinateurs de bureau et portables pour la bureautique, la navigation web et le développement informatique."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Linux Mint",
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T13:58:15.144Z",
-  "dateOriginale": "2026-12-18T13:54:38.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/270777/linux-mint-27-beta-nouvelles-applications-cinnamon-6-8-et-ubuntu-26-04/",
-    "titre": "[MàJ] Linux Mint 27 disponible : nouvelles applications, Cinnamon 6.8 et Ubuntu 26.04",
-    "date": "2026-12-18T13:54:38.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-logiciel.webp",
-    "credit": "Photo : Next",
-    "lien": "https://next.ink/270777/linux-mint-27-beta-nouvelles-applications-cinnamon-6-8-et-ubuntu-26-04/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true,
-  "lieu": {
-   "nom": "Dublin, Irlande",
-   "lat": 53.35,
-   "lon": -6.26
-  }
  }
 ]
