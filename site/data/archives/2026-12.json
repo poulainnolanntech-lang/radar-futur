@@ -140824,5 +140824,83 @@
   "galerie": [],
   "photosOK": 2,
   "videoFr": true
+ },
+ {
+  "id": "9b0f0e7231",
+  "titre": "Vsora prépare Jotunn8, sa puce IA française",
+  "titreOriginal": "Vsora, la puce IA française qui veut bousculer Nvidia sur le marché de l'inférence",
+  "chapo": "La startup française Vsora développe le processeur Jotunn8 pour concurrencer les puces d'inférence de Nvidia et d'AMD dans les centres de données.",
+  "resume": "La jeune pousse française Vsora ambitionne de lancer début 2027 son processeur Jotunn8, un accélérateur d'intelligence artificielle dédié à l'inférence. Elle s'associe à des acteurs du cloud comme OVHcloud et Scaleway pour tester son intégration.",
+  "corps": [
+   "Fondée en 2015 par Khaled Maalej, l'entreprise Vsora a conçu une architecture de calcul spécifique pour répondre aux besoins des centres de données, en se concentrant particulièrement sur l'inférence. Contrairement à la phase d'entraînement, cette étape consiste à traiter les requêtes des utilisateurs à l'aide d'un modèle déjà formé, un segment crucial pour réduire les coûts d'exploitation des assistants conversationnels.",
+   "Le processeur Jotunn8, dont la gravure à 5 nanomètres est confiée au fondeur taïwanais TSMC, affiche des performances théoriques de 3,2 pétaflops en précision FP8, avec 288 Go de mémoire HBM3e et une bande passante de 8 To/s. Son architecture vise à limiter les temps d'attente entre la mémoire et les unités de calcul pour exploiter au mieux ses capacités, même lors de l'arrivée de petits volumes de requêtes.",
+   "Pour valider son approche, Vsora colmate des partenariats industriels en France. L'entreprise a intégré le programme Research & Open Innovation d'OVHcloud afin d'évaluer l'usage de sa puce, et collabore également avec Scaleway et ZML sur un projet de déploiement de serveurs en Île-de-France."
+  ],
+  "lexique": [
+   {
+    "terme": "Inférence",
+    "definition": "Phase durant laquelle un modèle d'intelligence artificielle déjà entraîné analyse les requêtes et génère des réponses."
+   },
+   {
+    "terme": "HBM3e",
+    "definition": "Type de mémoire à haute bande passante utilisée pour accélérer les transferts de données dans les processeurs hautes performances."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_18_a_15_32_50_881995ea0d.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/vsora-la-puce-ia-francaise-qui-veut-bousculer-nvidia-sur-le-marche-de-l-inference",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le processeur Jotunn8 repose sur une organisation optimisée des échanges entre la mémoire HBM3e et les unités de calcul pour réduire les temps d'attente et améliorer l'efficacité lors du traitement des requêtes d'inférence.",
+   "applications": "Exécution de modèles de langage et d'assistants conversationnels dans les infrastructures de cloud computing pour abaisser le coût de production des tokens."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T14:41:22.645Z",
+  "dateOriginale": "2026-12-18T14:37:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/vsora-la-puce-ia-francaise-qui-veut-bousculer-nvidia-sur-le-marche-de-l-inference",
+    "titre": "Vsora, la puce IA française qui veut bousculer Nvidia sur le marché de l'inférence",
+    "date": "2026-12-18T14:37:28.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/datacenters_8f721441d4.webp",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/vsora-la-puce-ia-francaise-qui-veut-bousculer-nvidia-sur-le-marche-de-l-inference",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/vmware_by_broadcom_failles_critiques_sortie_vm_vmsa_2026_0012_2f55c4be27.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/vsora-la-puce-ia-francaise-qui-veut-bousculer-nvidia-sur-le-marche-de-l-inference",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
