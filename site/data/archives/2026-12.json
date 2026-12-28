@@ -131431,5 +131431,286 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "515be8d0db",
+  "titre": "Windows 11 : de nouvelles exigences de sécurité pour les futurs PC",
+  "titreOriginal": "Les prochaines versions de Windows 11 refuseront de s'installer sur certains PC pourtant compatibles, comment savoir si le vôtre est concerné",
+  "chapo": "Microsoft durcit les conditions d'installation pour les prochaines versions majeures de Windows 11, en imposant une mise à jour des certificats de démarrage sécurisé.",
+  "resume": "Microsoft va rendre obligatoire le certificat Windows UEFI CA 2023 pour installer les futures mises à jour majeures de Windows 11. Cette mesure de sécurité pourrait rendre certains PC actuels incompatibles si leur firmware n'est pas mis à jour par le constructeur.",
+  "corps": [
+   "Microsoft fait évoluer sa politique de sécurité liée au démarrage des ordinateurs. Le géant de Redmond a annoncé qu'à l'avenir, l'installation des versions majeures de Windows 11 et de Windows Server exigera la présence du certificat « Windows UEFI CA 2023 » au sein du firmware de la machine. Cette décision marque une rupture avec le certificat utilisé depuis 2011, désormais jugé obsolète pour les futures exigences de sécurité de l'éditeur.",
+   "Bien que les versions actuelles de Windows continuent de supporter les anciens chargeurs de démarrage, cette compatibilité sera supprimée lors des prochaines grandes mises à jour. Les utilisateurs dont le matériel ne reconnaît pas cette nouvelle signature numérique devront impérativement se rapprocher des constructeurs de leurs appareils pour obtenir une mise à jour du firmware (BIOS/UEFI), sous peine de ne plus pouvoir installer les futures évolutions du système d'exploitation."
+  ],
+  "lexique": [
+   {
+    "terme": "UEFI",
+    "definition": "Interface logicielle située entre le matériel et le système d'exploitation, remplaçant le traditionnel BIOS pour gérer le démarrage des composants."
+   },
+   {
+    "terme": "Secure Boot",
+    "definition": "Protocole de sécurité intégré au firmware qui vérifie que seuls des logiciels approuvés par le fabricant peuvent être exécutés au démarrage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2461777/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644953-les-prochaines-versions-de-windows-11-refuseront-de-s-installer-sur-certains-pc-pourtant-compatibles-comment-savoir-si-le-votre-est-concerne.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le Secure Boot (démarrage sécurisé) est une fonctionnalité UEFI qui vérifie la signature numérique des composants logiciels au démarrage du PC pour empêcher l'exécution de codes malveillants avant le chargement de l'OS. Le nouveau certificat 2023 devient la clé de voûte de cette vérification pour les futures versions de Windows.",
+   "applications": "Sécurisation du processus de démarrage des ordinateurs sous Windows 11 et Windows Server contre les logiciels malveillants de type rootkit."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 11",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.1-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T07:14:29.455Z",
+  "dateOriginale": "2026-12-18T07:12:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644953-les-prochaines-versions-de-windows-11-refuseront-de-s-installer-sur-certains-pc-pourtant-compatibles-comment-savoir-si-le-votre-est-concerne.html",
+    "titre": "Les prochaines versions de Windows 11 refuseront de s'installer sur certains PC pourtant compatibles, comment savoir si le vôtre est concerné",
+    "date": "2026-12-18T07:12:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/970a6ff62461777/1600x900/smart/windows-update-securite.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644953-les-prochaines-versions-de-windows-11-refuseront-de-s-installer-sur-certains-pc-pourtant-compatibles-comment-savoir-si-le-votre-est-concerne.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/7971edf62398876/1534x916/smart/securite-windows-secure-boot.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644953-les-prochaines-versions-de-windows-11-refuseront-de-s-installer-sur-certains-pc-pourtant-compatibles-comment-savoir-si-le-votre-est-concerne.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2448232/raw.webp?fit=smartCrop&width=720&height=300&hash=272bc60f6ae6d5228984bfe6f330753f199ef62b",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644953-les-prochaines-versions-de-windows-11-refuseront-de-s-installer-sur-certains-pc-pourtant-compatibles-comment-savoir-si-le-votre-est-concerne.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "ec3a232b95",
+  "titre": "Google restreint l'accès à ses résultats de recherche sur ordinateur",
+  "titreOriginal": "Google limite désormais le nombre de résultats de recherche si vous n’êtes pas connecté à un compte",
+  "chapo": "Pour contrer le scraping massif et les robots d'IA, Google limite désormais l'affichage des résultats de recherche aux utilisateurs non connectés sur desktop.",
+  "resume": "Google restreint l'accès aux résultats de recherche au-delà de la troisième page pour les utilisateurs non connectés sur ordinateur. Cette mesure technique vise à limiter le scraping automatisé par des intelligences artificielles.",
+  "corps": [
+   "Depuis le 16 décembre, Google a modifié le fonctionnement de son moteur de recherche sur les versions desktop. Désormais, les utilisateurs qui ne sont pas connectés à un compte Google ne peuvent plus consulter que les trente premiers résultats d'une requête. Au-delà, le moteur impose une authentification pour confirmer que l'utilisateur est bien une personne physique.",
+   "Cette restriction technique répond à une volonté de freiner le « scraping » automatique et les robots d'indexation utilisés pour entraîner ou alimenter des modèles d'intelligence artificielle. Si cette mesure protège les données de la firme, elle impacte également les outils professionnels de suivi SEO (Search Engine Optimization), qui se retrouvent limités dans leur capacité à analyser les classements de mots-clés."
+  ],
+  "lexique": [
+   {
+    "terme": "Scraping",
+    "definition": "Technique d'extraction automatisée de données depuis des sites web, souvent utilisée pour collecter des informations à grande échelle."
+   },
+   {
+    "terme": "SEO",
+    "definition": "Acronyme de Search Engine Optimization, désignant l'ensemble des techniques visant à améliorer la visibilité d'un site dans les résultats des moteurs de recherche."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.pixabay.com/photo/2016/10/23/06/04/google-1762248_1280.png",
+   "credit": "Photo : pixabay.com",
+   "lien": "https://pixabay.com/es/images/search/google社屋/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système détecte la session utilisateur. Sans connexion, le moteur bloque la pagination après la troisième page et affiche une invite de connexion pour prouver l'identité humaine.",
+   "applications": "Protection des données de recherche, limitation du trafic automatisé par des bots d'IA."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google Search",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.1-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T07:14:29.455Z",
+  "dateOriginale": "2026-12-18T07:10:48.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/google-limite-desormais-le-nombre-de-resultats-de-recherche-si-vous-netes-pas-connecte-a-un-compte.html",
+    "titre": "Google limite désormais le nombre de résultats de recherche si vous n’êtes pas connecté à un compte",
+    "date": "2026-12-18T07:10:48.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://c8.alamy.com/compfr/eyt4h1/moteur-de-recherche-google-homepage-eyt4h1.jpg",
+    "credit": "Photo : alamyimages.fr",
+    "lien": "https://www.alamyimages.fr/photos-images/page-d'accueil-google.html",
+    "ia": false
+   },
+   {
+    "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/f4b8cd246599315.69c7debb6641a.png",
+    "credit": "Photo : behance.net",
+    "lien": "https://www.behance.net/gallery/246599315/strategic-branding-study-GOOGLE",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "569a2b86d8",
+  "titre": "Testez Android 17 directement dans votre navigateur web",
+  "titreOriginal": "Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer",
+  "chapo": "Le projet open source wasmdroid permet de lancer le système d'exploitation mobile d'ici un navigateur, sans installation préalable.",
+  "resume": "Grâce au format WebAssembly et à un émulateur, le projet wasmdroid fait tourner Android (jusqu'à la version 17 basée sur LineageOS) directement dans les navigateurs sur PC. Tous les calculs s'effectuent localement, offrant un accès à des applications et des fichiers APK sans modifier son smartphone.",
+  "corps": [
+   "Essayer une nouvelle version d'Android sans risquer de bloquer son smartphone ou d'installer une lourde machine virtuelle est désormais possible. Le projet open source wasmdroid propose de faire tourner le système d'exploitation directement dans une simple page web, gratuitement et sans inscription.",
+   "Sous le capot, le système repose sur LineageOS et un véritable noyau Linux. Celui-ci est compilé en WebAssembly, un format exécutable rapidement par les navigateurs modernes. Comme le code cible initialement les architectures arm64, un émulateur intégré se charge de le traduire à la volée, tandis que l'affichage est géré par WebGL2.",
+   "L'ensemble des calculs est réalisé directement sur la machine de l'utilisateur et non dans le cloud. Les internautes peuvent ainsi configurer les paramètres de l'émulateur, choisir entre plusieurs versions d'Android (15, 16 ou 17) et même installer des applications via le navigateur Fennec préinstallé ou par glisser-déposer de fichiers APK compatibles.",
+   "Pour faire fonctionner le système, il faut compter environ 3 Go de RAM et télécharger près de 400 Mo de données au lancement. La solution est compatible avec Windows ou macOS via des navigateurs comme Chrome, Edge, Opera ou Firefox, bien que les appareils iOS d'Apple restent pour l'instant exclus de l'expérience."
+  ],
+  "lexique": [
+   {
+    "terme": "WebAssembly",
+    "definition": "Un format de code binaire compact qui permet d'exécuter des applications à haute performance dans les navigateurs web à des vitesses proches du natif."
+   },
+   {
+    "terme": "LineageOS",
+    "definition": "Un système d'exploitation libre et open source pour smartphones et tablettes, basé sur le code source d'Android."
+   },
+   {
+    "terme": "APK",
+    "definition": "Le format de fichier utilisé par le système d'exploitation Android pour la distribution et l'installation de logiciels."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2487868/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "wasmdroid compile un noyau Linux et LineageOS en WebAssembly pour les exécuter dans le navigateur. Un émulateur traduit le code arm64 à la volée et WebGL2 gère l'affichage, le tout calculé localement sur l'ordinateur de l'utilisateur.",
+   "innovation": "Permettre d'exécuter un système d'exploitation mobile complet avec ses applications directement dans un navigateur web sans installation de machine virtuelle.",
+   "applications": "Tester de nouvelles versions d'Android, exécuter des fichiers APK sur ordinateur, ou partager une instance d'Android via un simple lien web.",
+   "limites": "Nécessite environ 3 Go de RAM et 400 Mo de téléchargement, limité aux architectures compatibles, non disponible sur iPhone et iPad, avec un relais internet bridé à 3 Mo/s."
+  },
+  "format": "complet",
+  "sujetWikipedia": "LineageOS",
+  "lieu": {
+   "nom": "Helsinki, Finlande",
+   "lat": 60.17,
+   "lon": 24.938
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T06:59:46.559Z",
+  "dateOriginale": "2026-12-18T06:44:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "titre": "Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer",
+    "date": "2026-12-18T06:44:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOGVUWDZldGlNTkZwOExzUzE2ZlZQbGg1UlFtR2l5UmttLXg4dElhb1BTLVpwV21RS2hZMk13VGNFSVVJa1I2YzlDOUlJTl9YS29DamVmcng0eXluZGpjMXBKUlhvSFlaZHBnVmFuUlAzMDFxRV9WcDdNWjRVOHQ4U1EtSnh0YTVSX2dQdnlFOEVISWVBZjdXVFQ4c01zZEZFeDNkSlNITV9KQ0NFZjVWWElYNzROQQ?oc=5",
+    "titre": "Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer",
+    "date": "2026-12-18T06:44:00.000Z",
+    "langue": "fr",
+    "extrait": "Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer. Vous pouvez essayer gratuitement Android 17 dans votre navigateur, sans rien installer Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.GBHwtRaBT8zgX2BOXmlcgg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/vous-pouvez-essayer-gratuitement-android-17-dans-votre-navigateur-sans-rien-installer/ar-AA2jPJil",
+    "ia": false
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/LineageOS_23.2_Home_Screen.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "By the LineageOS Project (Interface Design), Santy8X (Who took the screenshot) — CC BY 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:LineageOS_23.2_Home_Screen.png",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/185c69ff2487856/1600x1000/smart/wasmdroid-android-17-navigateur.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486716/raw.webp?fit=smartCrop&width=720&height=300&hash=6006f5c56bd3639c04ebfdb187f68543bbfe9ca1",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2481895/raw.webp?fit=smartCrop&width=720&height=300&hash=d5e6f3cceb5b12de3953a1d0339b2bc2efd0e431",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2452534/raw.webp?fit=smartCrop&width=720&height=300&hash=49864338c7807e5890da89e18bca974aa0a8b826",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-644980-android-17-s-invite-dans-votre-navigateur-sans-la-moindre-installation.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
