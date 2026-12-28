@@ -138612,5 +138612,89 @@
     "ia": false
    }
   ]
+ },
+ {
+  "id": "288fec3b83",
+  "titre": "Cybersécurité : l'Anssi durcit ses recommandations face aux IA",
+  "titreOriginal": "Face aux progrès de l'IA, l'Anssi recommande de renforcer la cryptographie RSA et ECC",
+  "chapo": "L'agence française de sécurité informatique préconise d'augmenter la taille des clés de chiffrement classiques pour contrer les nouvelles capacités d'analyse des intelligences artificielles.",
+  "resume": "Face aux progrès de l'IA dans l'analyse cryptographique, l'Anssi recommande de renforcer les standards RSA et ECC. Cette mesure transitoire vise à protéger les données avant la généralisation de la cryptographie post-quantique.",
+  "corps": [
+   "L'Agence nationale de la sécurité des systèmes d'information (Anssi) a publié un avis le 18 décembre 2026 imposant un renforcement immédiat des mécanismes cryptographiques. En cause : des modèles d'intelligence artificielle, développés notamment par Anthropic et OpenAI, qui auraient mis en lumière des faiblesses inédites dans les fondements mathématiques des courbes elliptiques (ECC). Bien qu'aucune menace opérationnelle immédiate ne soit confirmée, l'agence préfère anticiper en augmentant les paramètres de sécurité.",
+   "Concrètement, l'Anssi préconise désormais l'utilisation de clés RSA d'au moins 3 072 bits et de courbes elliptiques d'au moins 384 bits. Cette directive constitue une étape intermédiaire : elle ne protège pas contre les futurs ordinateurs quantiques, mais offre un sursis de sécurité. L'agence maintient par ailleurs sa stratégie d'hybridation, combinant méthodes classiques et post-quantiques pour les échanges de clés, tout en soulignant que la migration des signatures électroniques reste un défi technique plus complexe à court terme."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptographie sur les courbes elliptiques (ECC)",
+    "definition": "Une méthode de chiffrement basée sur les propriétés algébriques des courbes elliptiques, permettant d'obtenir un niveau de sécurité élevé avec des clés plus courtes que le RSA."
+   },
+   {
+    "terme": "Cryptographie post-quantique",
+    "definition": "Nouvelle génération d'algorithmes de chiffrement conçus pour résister à la puissance de calcul théorique des futurs ordinateurs quantiques."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/cisco_faille_critique_pare_feux_asa_ftd_jpg_7ddad863ad.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le renforcement consiste à augmenter la longueur des clés mathématiques utilisées pour chiffrer les données. Des clés plus longues exigent une puissance de calcul exponentiellement plus importante pour être déchiffrées par force brute ou par analyse algorithmique, rendant les méthodes d'attaque actuelles moins efficaces.",
+   "applications": "Sécurisation des communications réseau (protocoles TLS 1.3, SSH), protection des certificats électroniques et renforcement de l'intégrité des données sensibles au sein des infrastructures critiques et des entreprises."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Cryptographie sur les courbes elliptiques",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T12:10:36.875Z",
+  "dateOriginale": "2026-12-18T12:03:45.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+    "titre": "Face aux progrès de l'IA, l'Anssi recommande de renforcer la cryptographie RSA et ECC",
+    "date": "2026-12-18T12:03:45.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/sergeitokmakov_gavel_7233485_1920_fb61647c6f.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/anssi_cisco_alerte_pare_feu_asa_ftd_ce6d1b62a5.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/i_tracing_agentic_voc_ia_agentique_vulnerabilites_31aa10ae0c.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]

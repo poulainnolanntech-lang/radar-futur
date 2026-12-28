@@ -1,5 +1,105 @@
 [
  {
+  "id": "e4f45ab82b",
+  "titre": "2027 : les puces neuromorphiques arrivent dans nos maisons",
+  "titreOriginal": "Brain-Like Computing Is Coming to Consumers in 2027",
+  "chapo": "Inspirées du cerveau, ces puces ultra-économes en énergie vont équiper des objets du quotidien comme les baby-sitters intelligents et les détecteurs de fumée.",
+  "resume": "Les puces neuromorphiques, longtemps cantonnées à la recherche, s'apprêtent à conquérir le marché grand public dès 2027. Grâce à leur architecture inspirée du cerveau, elles permettent de faire tourner l'IA localement sur des appareils à très faible consommation, sans besoin de cloud.",
+  "corps": [
+   "Jusqu'ici, les ordinateurs neuromorphiques restaient des curiosités de laboratoire. En 2027, cette technologie va faire son entrée dans les foyers grâce à des objets connectés « always-on ». L'objectif est de traiter les données directement sur l'appareil, éliminant la dépendance au cloud et réduisant drastiquement la consommation énergétique. Selon Dylan Muir, ancien dirigeant de SynSense, aucune puce neuromorphique ne peut encore rivaliser avec l'efficacité des GPU à l'échelle des centres de données, mais elle excelle sur les petites tâches locales.",
+   "Le premier produit grand public annoncé est le BabyCry, un baby-sitter intelligent développé par Joya Design (Chine) et équipé de la puce Pulsar d'Innatera (Pays-Bas). Ce dispositif utilise une architecture à spikes (impulsions) pour identifier en temps réel la cause des pleurs d'un bébé (faim, fatigue, inconfort). La même puce sera intégrée dans des appareils de suivi pour animaux de compagnie, de sport et de santé, exploitant un moteur de traitement audio dédié.",
+   "D'autres applications concrètes voient le jour. Aaroh Labs (Inde) développe un détecteur de fumée intelligent qui utilise le radar pour localiser les humains pendant un incendie. Grâce à la faible consommation de la puce neuromorphique d'Innatera, le fabricant promet une autonomie de batterie de cinq ans. Au Moyen-Orient, Onsor Technologies (Oman) travaille sur des lunettes connectées Nexa équipées d'une puce Akida de BrainChip (Australie). Ces lunettes intègrent des capteurs EEG pour prédire les crises d'épilepsie, avec une précision cible de 95 % actuellement en cours d'essais cliniques.",
+   "L'avantage principal de cette technologie réside dans son fonctionnement événementiel : la puce ne calcule que lorsqu'un capteur détecte un changement. Comme l'explique Sean Hehir, CEO de BrainChip, « si vous ne calculez pas sur quelque chose qui ne change pas, vous économisez beaucoup d'énergie ». Les fabricants revendiquent des réductions de consommation allant d'un facteur 100 à 500 par rapport aux processeurs traditionnels, ce qui est crucial pour les appareils portables ou autonomes.",
+   "Pour faciliter l'adoption, les entreprises du secteur simplifient l'intégration de leurs puces. BrainChip a récemment lancé une carte de développement qui se branche sur un port PCIe standard d'ordinateur de bureau et prend en charge des frameworks d'IA populaires comme TensorFlow et PyTorch. Innatera, de son côté, collabore avec Byte Lab (Croatie) pour aider les autres fabricants à intégrer sa technologie dans leurs produits embarqués et développe une plateforme en ligne nommée Synfire pour gérer les modèles d'IA.",
+   "Cette montée en puissance s'inscrit dans une tendance plus large : l'inférence d'IA « sur le bord » (edge), c'est-à-dire hors des centres de données. Cela permet non seulement de réduire la consommation d'énergie, mais aussi de garder les données sensibles (comme les signaux cérébraux ou les sons de la chambre d'un bébé) locales, renforçant ainsi la vie privée des utilisateurs."
+  ],
+  "lexique": [
+   {
+    "terme": "Neuromorphique",
+    "definition": "Type d'architecture informatique inspirée de la structure et du fonctionnement du cerveau biologique, utilisant des neurones artificiels qui communiquent par impulsions."
+   },
+   {
+    "terme": "Spiking Neural Network (SNN)",
+    "definition": "Réseau de neurones à impulsions où l'information est transmise par des signaux discrets (spikes) plutôt que par des valeurs continues, permettant une grande efficacité énergétique."
+   },
+   {
+    "terme": "Edge AI",
+    "definition": "Traitement de l'intelligence artificielle directement sur l'appareil (le « bord » du réseau) plutôt que dans le cloud, ce qui réduit la latence et la consommation de bande passante."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://spectrum.ieee.org/media-library/image.jpg?id=68941658&width=1200&height=600&coordinates=0%2C210%2C0%2C210",
+   "credit": "Photo : IEEE Spectrum",
+   "lien": "https://spectrum.ieee.org/neuromorphic-gadgets",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les puces neuromorphiques fonctionnent via des réseaux de neurones spiking. Au lieu de traiter des flux de données continus, elles n'agissent que lorsqu'un événement (un signal capteur) se produit. Des impulsions électriques (spikes) voyagent entre des synapses artificielles ; chaque synapse ajuste son poids interne jusqu'à atteindre un seuil qui déclenche une nouvelle impulsion. Ce mécanisme imite le cerveau et permet de ne consommer de l'énergie que lors de l'activité réelle.",
+   "innovation": "L'innovation majeure est la transition de la recherche vers le grand public avec des puces capables de faire tourner l'IA localement avec une consommation énergétique 100 à 500 fois inférieure aux processeurs classiques, rendant possible l'autonomie longue durée des objets connectés sans cloud.",
+   "applications": "Surveillance infantile (identification des pleurs), détection de fumée avec localisation des victimes, suivi de la santé (prédiction d'épilepsie via EEG), suivi d'animaux de compagnie et de sport.",
+   "limites": "Ces puces ne peuvent pas encore rivaliser avec l'efficacité des GPU pour les tâches lourdes à l'échelle des centres de données. La complexité d'intégration a longtemps été un frein, bien que des outils de développement plus simples commencent à apparaître. Les économies d'énergie exactes ne sont pas encore officiellement benchmarkées de manière standardisée."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Informatique neuromorphique",
+  "lieu": {
+   "nom": "Rijswijk, Pays-Bas",
+   "lat": 51.95,
+   "lon": 4.43
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 60,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-28T15:05:27.125Z",
+  "dateOriginale": "2026-12-28T15:00:03.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "IEEE Spectrum",
+    "url": "https://spectrum.ieee.org/neuromorphic-gadgets",
+    "titre": "Brain-Like Computing Is Coming to Consumers in 2027",
+    "date": "2026-12-28T15:00:03.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://spectrum.ieee.org/media-library/stylized-pink-microchip-with-organic-neuron-like-pattern-on-dark-blue-background.png?id=68941512&width=1200&height=1200&coordinates=354%2C0%2C355%2C0",
+    "credit": "Photo : IEEE Spectrum",
+    "lien": "https://spectrum.ieee.org/neuromorphic-gadgets",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/stylized-pink-microchip-with-organic-neuron-like-pattern-on-dark-blue-background.png?id=68941512&width=2000&height=1500&coordinates=0%2C0%2C0%2C0",
+    "credit": "Photo : IEEE Spectrum",
+    "lien": "https://spectrum.ieee.org/neuromorphic-gadgets",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/stylized-pink-microchip-with-organic-neuron-like-pattern-on-dark-blue-background.png?id=68941512&width=1245&height=700&coordinates=0%2C266%2C0%2C266",
+    "credit": "Photo : IEEE Spectrum",
+    "lien": "https://spectrum.ieee.org/neuromorphic-gadgets",
+    "ia": false
+   },
+   {
+    "url": "https://spectrum.ieee.org/media-library/stylized-pink-microchip-with-organic-neuron-like-pattern-on-dark-blue-background.png?id=68941512&width=1200&height=899",
+    "credit": "Photo : IEEE Spectrum",
+    "lien": "https://spectrum.ieee.org/neuromorphic-gadgets",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "c0d8a3cd6b",
   "titre": "Rockstar mise sur l'IA pour accélérer ses développements",
   "titreOriginal": "Red Dead Redemption 3 : un jeu qui pourrait être plus rapide à produire que GTA 6, et un hypothétique calendrier",
@@ -84780,90 +84880,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "288fec3b83",
-  "titre": "Cybersécurité : l'Anssi durcit ses recommandations face aux IA",
-  "titreOriginal": "Face aux progrès de l'IA, l'Anssi recommande de renforcer la cryptographie RSA et ECC",
-  "chapo": "L'agence française de sécurité informatique préconise d'augmenter la taille des clés de chiffrement classiques pour contrer les nouvelles capacités d'analyse des intelligences artificielles.",
-  "resume": "Face aux progrès de l'IA dans l'analyse cryptographique, l'Anssi recommande de renforcer les standards RSA et ECC. Cette mesure transitoire vise à protéger les données avant la généralisation de la cryptographie post-quantique.",
-  "corps": [
-   "L'Agence nationale de la sécurité des systèmes d'information (Anssi) a publié un avis le 18 décembre 2026 imposant un renforcement immédiat des mécanismes cryptographiques. En cause : des modèles d'intelligence artificielle, développés notamment par Anthropic et OpenAI, qui auraient mis en lumière des faiblesses inédites dans les fondements mathématiques des courbes elliptiques (ECC). Bien qu'aucune menace opérationnelle immédiate ne soit confirmée, l'agence préfère anticiper en augmentant les paramètres de sécurité.",
-   "Concrètement, l'Anssi préconise désormais l'utilisation de clés RSA d'au moins 3 072 bits et de courbes elliptiques d'au moins 384 bits. Cette directive constitue une étape intermédiaire : elle ne protège pas contre les futurs ordinateurs quantiques, mais offre un sursis de sécurité. L'agence maintient par ailleurs sa stratégie d'hybridation, combinant méthodes classiques et post-quantiques pour les échanges de clés, tout en soulignant que la migration des signatures électroniques reste un défi technique plus complexe à court terme."
-  ],
-  "lexique": [
-   {
-    "terme": "Cryptographie sur les courbes elliptiques (ECC)",
-    "definition": "Une méthode de chiffrement basée sur les propriétés algébriques des courbes elliptiques, permettant d'obtenir un niveau de sécurité élevé avec des clés plus courtes que le RSA."
-   },
-   {
-    "terme": "Cryptographie post-quantique",
-    "definition": "Nouvelle génération d'algorithmes de chiffrement conçus pour résister à la puissance de calcul théorique des futurs ordinateurs quantiques."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/cisco_faille_critique_pare_feux_asa_ftd_jpg_7ddad863ad.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le renforcement consiste à augmenter la longueur des clés mathématiques utilisées pour chiffrer les données. Des clés plus longues exigent une puissance de calcul exponentiellement plus importante pour être déchiffrées par force brute ou par analyse algorithmique, rendant les méthodes d'attaque actuelles moins efficaces.",
-   "applications": "Sécurisation des communications réseau (protocoles TLS 1.3, SSH), protection des certificats électroniques et renforcement de l'intégrité des données sensibles au sein des infrastructures critiques et des entreprises."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Cryptographie sur les courbes elliptiques",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T12:10:36.875Z",
-  "dateOriginale": "2026-12-18T12:03:45.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
-    "titre": "Face aux progrès de l'IA, l'Anssi recommande de renforcer la cryptographie RSA et ECC",
-    "date": "2026-12-18T12:03:45.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/sergeitokmakov_gavel_7233485_1920_fb61647c6f.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/anssi_cisco_alerte_pare_feu_asa_ftd_ce6d1b62a5.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/i_tracing_agentic_voc_ia_agentique_vulnerabilites_31aa10ae0c.png",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]
