@@ -1953,18 +1953,19 @@
  },
  {
   "id": "3ce9fa8cdb",
-  "titre": "Anthropic désactive un module controversé de Claude Desktop",
+  "titre": "Anthropic désactive un module espion dans Claude Desktop",
   "titreOriginal": "Claude : sur desktop, Anthropic a désactivé un module de l'application qui collectait de nombreuses données sur la machine",
-  "chapo": "Anthropic a suspendu un module de collecte de données sur son application de bureau, après des accusations comparant l'outil à un logiciel espion.",
-  "resume": "Un utilisateur a découvert qu'un module nommé Umber Finch collectait de nombreuses informations sur les ordinateurs Windows et macOS. Anthropic a expliqué qu'il s'agissait d'un test destiné à lutter contre la revente de comptes, avant de désactiver la fonctionnalité.",
+  "chapo": "Un module caché collectant de nombreuses données sur les PC a été découvert dans l'application Claude Desktop, poussant Anthropic à le désactiver rapidement.",
+  "resume": "Des développeurs ont découvert un module baptisé Umber Finch dans l'application Claude Desktop, capable de collecter de nombreuses données sur les ordinateurs des utilisateurs. Face à la polémique, Anthropic a défendu un test destiné à lutter contre la fraude avant de désactiver la fonctionnalité.",
   "corps": [
-   "Sur les versions Windows et macOS de l'application Claude Desktop, un module baptisé Umber Finch a récemment été épinglé pour son comportement inquisiteur. Repéré par un utilisateur grâce à un outil tiers, ce composant procédait à de nombreuses requêtes système pour dresser un rapport détaillé sur la machine de l'utilisateur.",
-   "Face aux inquiétudes soulevées, comparant le module à un logiciel espion, Anthropic a réagi par la voix d'un de ses collaborateurs. L'entreprise a confirmé qu'il s'agissait d'un test discret visant à repérer les fermes de comptes et les revendeurs d'accès non autorisés. Assurant que les conversations privées n'ont pas été lues, Anthropic a désactivé le dispositif tout en n'excluant pas son retour futur."
+   "Fin décembre, un utilisateur a révélé sur le réseau social X la présence d'un module controversé, baptisé Umber Finch, intégré discrètement dans l'application Claude Desktop sur Windows et macOS. Repéré grâce à l'outil LiteLoaderCC, ce mécanisme réalisait de nombreuses requêtes pour analyser l'appareil et le système d'exploitation, générant des rapports détaillés sur la machine.",
+   "Face aux accusations assimilant ce comportement à celui d'un logiciel espion, Anthropic a réagi par la voix d'Addy Osmani, ingénieur sur Claude Code. Il a expliqué qu'il s'agissait d'un test mené sur certains comptes pour repérer les fermes de comptes et les reventes illégales d'accès, assurant que les conversations des utilisateurs n'avaient pas été lues.",
+   "Malgré ces explications et la désactivation rapide du module, le manque de transparence de l'entreprise a suscité de vives inquiétudes auprès des utilisateurs et des experts en cybersécurité. Anthropic a indiqué qu'il communiquerait davantage sur le fonctionnement de ce dispositif s'il décidait de l'intégrer durablement à ses outils de prévention des abus."
   ],
   "lexique": [
    {
-    "terme": "Ferme de comptes",
-    "definition": "Réseau de faux comptes ou de comptes automatisés gérés en grand nombre pour contourner les règles d'utilisation d'un service en ligne."
+    "terme": "Logiciel espion",
+    "definition": "Un logiciel malveillant ou intrusif qui collecte des informations sur un utilisateur ou un système à son insu."
    }
   ],
   "videos": [],
@@ -1975,8 +1976,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Le module analyse l'appareil et le système d'exploitation pour collecter des données matérielles, réseau, de localisation et comportementales afin de repérer les fraudes.",
-   "applications": "Détection des fermes de comptes et de la revente illicite d'accès à l'intelligence artificielle."
+   "fonctionnement": "Le module Umber Finch analyse le matériel et le système d'exploitation de l'appareil sur lequel Claude Desktop est installé afin d'établir un rapport détaillé de l'ordinateur.",
+   "applications": "Prévention des abus, détection des fermes de comptes et lutte contre la revente non autorisée d'accès à l'intelligence artificielle."
   },
   "format": "moyen",
   "sujetWikipedia": "Anthropic",
@@ -1994,10 +1995,10 @@
   "score": 50,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-28T10:10:49.517Z",
   "dateOriginale": "2026-12-28T10:04:00.000Z",
-  "majLe": null,
+  "majLe": "2026-12-28T11:58:11.684Z",
   "sources": [
    {
     "nom": "Les Numériques",
@@ -2005,9 +2006,16 @@
     "titre": "Claude : sur desktop, Anthropic a désactivé un module de l'application qui collectait de nombreuses données sur la machine",
     "date": "2026-12-28T10:04:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645937-anthropic-desactive-un-controle-cache-des-pc-dans-claude-desktop-decouvert-par-des-developpeurs.html",
+    "titre": "Anthropic désactive un contrôle caché des PC dans Claude Desktop, découvert par des développeurs",
+    "date": "2026-12-28T11:58:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
