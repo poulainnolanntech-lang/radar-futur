@@ -216,7 +216,7 @@ export async function bingWeb(requete, n = 8) {
 }
 async function pagesTechniques(cle, requete, nom, specs, n = 5) {
   let l = cle ? await tavily(cle, requete, n + 2, { pages: true }) : [];
-  if (l.length < 2) l = [...l, ...await bingWeb(requete)].filter((x, i, t) => t.findIndex(y => y.url === x.url) === i);
+  if (!cle) l = await bingWeb(requete);   // secours modeste : ses résultats sont souvent hors sujet, le tri ci-dessous les écarte
   const bonnes = l.filter(x => correspondance(nom, `${x.titre} ${x.url.replace(/[-_/]+/g, ' ')}`) >= 0.6 || correspondance(nom, x.contenu) >= 0.99).slice(0, n);
   const res = await Promise.all(bonnes.map(async (x, i) => {
     const page = x.page.length > 600 ? x.page : i < 3 ? await lirePageTexte(x.url, 40000) : '';

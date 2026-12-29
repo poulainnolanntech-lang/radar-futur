@@ -77,7 +77,8 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
     let x = E.file.shift();
     if (!x) {
       // file vide : d'abord les fiches jamais mesurées ou à trous, les mieux notées en premier, puis les plus anciennes
-      const trous = CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => !f.attendues && !(E.echecs[f.id] >= 1)).sort((a, b) => (a.f.confiance === 'élevée') - (b.f.confiance === 'élevée') || (b.f.note ?? 0) - (a.f.note ?? 0));
+      // (seulement tant qu'il reste des recherches web aujourd'hui : sans elles, la fiche ne serait pas mieux remplie)
+      const trous = E.tavily >= R.tavilyParJour || !process.env.TAVILY_API_KEY ? [] : CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => !f.attendues && !(E.echecs[f.id] >= 1)).sort((a, b) => (a.f.confiance === 'élevée') - (b.f.confiance === 'élevée') || (b.f.note ?? 0) - (a.f.note ?? 0));
       const vieilles = trous.length ? trous : CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => Date.now() - Date.parse(f.majLe || 0) > R.rafraichirApresJours * 864e5)
         .sort((a, b) => Date.parse(a.f.majLe || 0) - Date.parse(b.f.majLe || 0));
       if (!vieilles.length) break;
