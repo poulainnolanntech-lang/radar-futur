@@ -221,18 +221,11 @@
     85: ['Averses de neige', 'neige'], 86: ['Averses de neige', 'neige'], 95: ['Orages', 'orage'], 96: ['Orages et grêle', 'orage'], 99: ['Orages et grêle', 'orage'] };
   const ciel = (code, jour = true) => { const c = CIEL[code] || ['Temps variable', 'nuages']; return !jour && code <= 2 ? [{ 0: 'Ciel dégagé', 1: 'Plutôt dégagé', 2: 'Quelques nuages' }[code], c[1]] : c; };
   // petites icônes animées dessinées en SVG
+  // Icônes de ciel de la famille Radar Futur (dessinées avec Gemini, choisies par Nolann)
+  const ICONES_CIEL = { soleil: ['soleil', 'lune'], 'nuages-soleil': ['soleil-nuage', 'lune-nuage'], nuages: ['nuages', 'nuages'], pluie: ['pluie', 'pluie'], neige: ['neige', 'neige'], orage: ['orage', 'orage'], brouillard: ['brouillard', 'brouillard'] };
   function iconeMeteo(type, jour = true, taille = 44) {
-    const soleil = `<g class="xm-soleil"><circle cx="24" cy="24" r="9" fill="url(#xm-or)"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="24" y1="7" x2="24" y2="11" transform="rotate(${a} 24 24)" stroke="#ffc94d" stroke-width="2.6" stroke-linecap="round"/>`).join('')}</g>`;
-    const lune = `<path class="xm-lune" d="M30 10a14 14 0 1 0 8 25 12 12 0 0 1-8-25z" fill="#dfe6ff"/>`;
-    const nuage = (x = 0, y = 0, o = 1) => `<path class="xm-nuage" transform="translate(${x} ${y})" opacity="${o}" d="M14 36h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2A8 8 0 0 0 14 36z" fill="url(#xm-nuage)"/>`;
-    const gouttes = `<g class="xm-gouttes" stroke="#4aa8ff" stroke-width="3.4" stroke-linecap="round"><line x1="17" y1="37" x2="15" y2="43"/><line x1="25" y1="37" x2="23" y2="43"/><line x1="33" y1="37" x2="31" y2="43"/></g>`;
-    const flocon = (x, y) => `<path d="M${x} ${y - 3.6}v7.2M${x - 3.1} ${y - 1.8}l6.2 3.6M${x + 3.1} ${y - 1.8}l-6.2 3.6"/>`;
-    const flocons = `<g class="xm-gouttes xm-flocons" stroke="#8fd0ff" stroke-width="1.9" stroke-linecap="round" fill="none">${flocon(15.5, 40)}${flocon(25, 42)}${flocon(34.5, 40)}</g>`;
-    const eclair = `<path class="xm-eclair" d="M25 34l-5 8h4l-2 6 7-9h-4l3-5z" fill="#ffd34d"/>`;
-    const brume = `<g stroke="#cfd8ea" stroke-width="2.6" stroke-linecap="round" class="xm-brume"><line x1="8" y1="30" x2="40" y2="30"/><line x1="12" y1="36" x2="36" y2="36"/><line x1="8" y1="42" x2="34" y2="42"/></g>`;
-    const astre = jour ? soleil : lune;
-    const dessin = { soleil: astre, 'nuages-soleil': `<g transform="translate(-6 -6) scale(.8)">${astre}</g>${nuage(2, 2)}`, nuages: `${nuage(-4, -4, .7)}${nuage(2, 2)}`, pluie: `${nuage(0, -4)}${gouttes}`, neige: `${nuage(0, -4)}${flocons}`, orage: `${nuage(0, -6)}${eclair}`, brouillard: `${nuage(0, -10, .8)}${brume}` }[type] || nuage();
-    return `<svg class="xm-icone" width="${taille}" height="${taille}" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="xm-or" cx=".4" cy=".35"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb020"/></radialGradient><linearGradient id="xm-nuage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdd7ee"/></linearGradient></defs>${dessin}</svg>`;
+    const n = (ICONES_CIEL[type] || ['nuage', 'nuage'])[jour ? 0 : 1];
+    return `<img class="xm-icone" src="images-site/meteo/icones/${n}.webp" width="${taille}" height="${taille}" alt="" decoding="async" draggable="false">`;
   }
   // illustrations de ciel (scènes générées avec Google Flow) : on essaie la version jour/nuit, puis la version unique
   // carte.json (écrite par l'installation) relie chaque ciel au fichier image correspondant
