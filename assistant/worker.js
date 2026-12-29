@@ -52,24 +52,41 @@ async function articles(env) {
 // Mots vides : ils se trouvent dans tous les articles et ne disent rien du sujet de la question
 const MOTS_VIDES = new Set('les des une est que qui quoi pour par avec dans sur pas plus mais son ses leur leurs cette ces ete etre avoir fait faire tout tous toute comme aussi bien tres peu moi toi lui nous vous ils elles mon ton mes tes notre votre quel quelle quels quelles comment pourquoi quand combien explique expliquer dis dire raconte raconter parle parler peux veux sais savoir bonjour salut merci stp svp histoire question chose choses truc trucs ca cela ceci voila alors donc car entre depuis avant apres encore jamais toujours deja vers chez sans sous selon the and for you what how'.split(' '));
 const GENERAL = /quoi de neuf|actu(alit[ée]s?)?\b|derni[eè]res? (annonces?|nouvelles?|infos?|actus?)|aujourd.?hui|cette semaine|r[ée]cemment|nouveaut[ée]s/i;
-function choisir(liste, question, idsProposes) {
-  const termes = [...new Set(norm(question).split(/\W+/).filter(m => (m.length > 2 || /\d/.test(m)) && !MOTS_VIDES.has(m)))];
-  const textes = liste.map(a => norm([a.titre, a.titreOriginal, a.resume, (a.corps || []).join(' ')].join(' ')));
-  // un mot présent dans plus d'un article sur six ne sert pas à trouver le sujet
-  const utiles = termes.filter(m => textes.filter(t => t.includes(m)).length < Math.max(8, liste.length / 6));
-  const notes = liste.map((a, i) => {
-    const titre = norm(a.titre || ''); let s = 0;
-    for (const m of utiles) if (textes[i].includes(m)) s += titre.includes(m) ? 2 : 1;
-    if (s && idsProposes.includes(a.id)) s += 2;
-    return [s + (Date.parse(a.date) || 0) / 1e14, a, s];
-  }).filter(x => x[2] >= (utiles.length > 1 ? 2 : 1));
-  notes.sort((x, y) => y[0] - x[0]);
-  // seulement les articles vraiment proches du meilleur (pas 6 d'office)
-  const meilleur = notes[0]?.[2] || 0;
-  const trouves = notes.filter(x => x[2] >= Math.max(1, meilleur * 0.6)).slice(0, 5).map(x => x[1]);
-  if (trouves.length) return trouves;
-  // question sur l'actualité en général : les derniers articles ; sinon aucun (l'IA répond avec ses connaissances)
-  return GENERAL.test(question) ? liste.slice(0, 5) : [];
+const motsDe = t => new Set(norm(t).split(/[^a-z0-9+]+/).filter(Boolean));
+const aMot = (e, m) => e.has(m) || e.has(`${m}s`) || (m.length > 3 && /[sx]$/.test(m) && e.has(m.slice(0, -1)));
+// Mots d'une question qui désignent vraiment un sujet : ni « neuf », ni « combien », ni « annonces »
+const TOURNURES = new Set('neuf aujourd hui annonce annonces annoncer annonces news info infos nouveau nouveaux nouvelle nouvelles nouveaute nouveautes dernier derniers derniere dernieres recent recents recente recentes coute coutent couter combien vaut valent valoir fonctionne fonctionnent marche marchent meilleur meilleure meilleurs meilleures existe faut date prix sortie sorti sortir sort sais sait savoir dire dis parle parler raconte explique expliquer resume resumer actu actus actualite actualites semaine jour matin soir site article articles salut bonjour bonsoir merci'.split(' '));
+const termesDe = q => [...new Set(norm(q).split(/[^a-z0-9+]+/).filter(m => (m.length > 2 || /\d/.test(m) || m === 'ia') && !MOTS_VIDES.has(m) && !TOURNURES.has(m)))];
+/* Ne garde que les articles qui parlent vraiment du sujet : le mot entier, dans le titre ou le résumé (« art » ne trouve plus « smartphone »).
+   Il peut donc y en avoir zéro : c'est une vraie information, et l'IA le dit. */
+export function choisir(liste, question, precedente = '') {
+  const chercher = q => {
+    const termes = termesDe(q); if (!termes.length) return [];
+    const fiches = liste.map(a => ({ a, titre: motsDe(`${a.titre} ${a.titreOriginal || ''}`), tete: motsDe(`${a.titre} ${a.titreOriginal || ''} ${a.chapo || ''} ${a.resume || ''}`), corps: motsDe((a.corps || []).join(' ')) }));
+    // un mot présent partout (« ia », « google »…) ne suffit pas à lui seul quand la question en contient de plus précis
+    const rare = new Map(termes.map(m => [m, 1 / Math.log2(2 + fiches.filter(f => aMot(f.tete, m)).length)])), total = termes.reduce((n, m) => n + rare.get(m), 0);
+    return fiches.map(f => {
+      let p = 0, titre = 0; for (const m of termes) { if (aMot(f.tete, m)) { p += rare.get(m); if (aMot(f.titre, m)) titre++; } else if (aMot(f.corps, m)) p += rare.get(m) * .35; }
+      const modele = termes.filter(m => /\d/.test(m)).every(m => aMot(f.tete, m) || aMot(f.corps, m));   // « S27 » n'est pas « S26 »
+      return { a: f.a, part: p / total, titre, modele };
+    }).filter(x => x.modele && x.part >= .55 && (x.titre || termes.length > 1 && x.part >= .8))
+      .sort((x, y) => (y.part + y.titre * .12) - (x.part + x.titre * .12) || Date.parse(y.a.date) - Date.parse(x.a.date));
+  };
+  let l = chercher(question), suite = false;
+  // « et son prix ? » : la question continue la précédente
+  if (!l.length && precedente && termesDe(question).length <= 1 && !GENERAL.test(question) && question.length > 6 && !/^\s*(merci|salut|bonjour|bonsoir|ok|super|d['’]accord)/i.test(question)) { l = chercher(`${precedente} ${question}`); if (!l.length) l = chercher(precedente); suite = l.length > 0; }
+  // « les dernières annonces de Google » : les plus récents d'abord
+  if (l.length && GENERAL.test(question)) l = l.filter(x => x.titre).sort((x, y) => Date.parse(y.a.date) - Date.parse(x.a.date)).map(x => ({ ...x, part: 1 }));
+  if (l.length) { const m = l[0].part; return { articles: l.filter(x => x.part >= m * .85).slice(0, 5).map(x => x.a), genre: suite ? 'suite' : 'sujet' }; }
+  if (GENERAL.test(question)) return { articles: [...liste].sort((x, y) => Date.parse(y.date) - Date.parse(x.date)).slice(0, 5), genre: 'recents' };
+  return { articles: [], genre: termesDe(question).length ? 'aucun' : 'bavardage' };
+}
+// Ce que l'IA fait réellement, dit avec les vrais titres
+export function direLecture({ articles: l, genre }, fiches = []) {
+  const t = a => `« ${a.titre.length > 52 ? `${a.titre.slice(0, 50).replace(/\s+\S*$/, '')}…` : a.titre} »`, f = fiches.length ? `la fiche ${fiches.map(x => x.nom || x.produit).join(' et ')}` : '';
+  if (genre === 'recents') return `Je parcours les ${l.length} derniers articles, dont ${t(l[0])}`;
+  if (l.length) return `Je lis ${t(l[0])}${l.length > 1 ? ` et ${l.length === 2 ? 'un autre article' : `${l.length - 1} autres articles`}` : ''}${f ? `, puis ${f}` : ''}`;
+  return f ? `Je lis ${f}` : genre === 'bavardage' ? 'J’écris ma réponse…' : 'Aucun article du site n’en parle : je réponds avec ce que je sais';
 }
 async function quotaDepasse(env) {
   const limite = Number(env.LIMITE_JOUR || 200), jour = new Date().toISOString().slice(0, 10);
@@ -504,8 +521,10 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","verdict":"3 à 4 phrases","g
   // question libre
   const question = coupe(corps.question, 500).trim();
   if (!question) throw new Error('Question vide');
-  etape('Recherche dans les articles du site…');
-  const choisis = choisir(await articles(env), question, Array.isArray(corps.articles) ? corps.articles.map(String) : []);
+  const base = await articles(env);
+  etape(`Je cherche parmi les ${base.length} articles du site…`);
+  const precedente = [...(Array.isArray(corps.historique) ? corps.historique : [])].reverse().find(m => m?.role === 'user')?.content;
+  const lecture = choisir(base, question, coupe(precedente, 300)), choisis = lecture.articles;
   // produits du catalogue cites dans la question (notes, prix, caracteristiques)
   const index = await indexCatalogue(env);
   const qn = norm(question);
@@ -517,11 +536,11 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","verdict":"3 à 4 phrases","g
 DOMAINE : tu ne traites QUE la high-tech et les sciences et technologies (IA, informatique, smartphones et appareils, internet, jeux vidéo, espace, robotique, énergie et voitures électriques, cybersécurité, entreprises de la tech) ainsi que les articles, produits, comparatifs et notes du site. Pour toute autre demande (cuisine, recettes, santé, devoirs sans lien avec la tech, conseils personnels…), réponds en une ou deux phrases aimables que tu es l'assistant high-tech de Radar Futur et propose une question en rapport avec la tech, sans traiter la demande.
 Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus). Appuie-toi en priorité sur les articles du site ci-dessous ; pour l'actualité récente, n'utilise QUE ces articles.
 Tu peux expliquer des notions générales avec tes connaissances. ${surTexte ? `Si répondre correctement exige une information récente ou précise que ni les articles ni tes connaissances sûres ne donnent, ta réponse doit être UNIQUEMENT une ligne « WEB: requête de recherche courte » (rien d'autre) : une recherche sera faite et tu pourras répondre ensuite.` : SI_MANQUE}
-Termine par la liste des identifiants d'articles utilisés, sur une dernière ligne au format : ARTICLES: id1, id2
+Termine par les identifiants des seuls articles dont tu as VRAIMENT repris une information, sur une dernière ligne au format : ARTICLES: id1, id2. Si aucun ne t'a servi, écris « ARTICLES: aucun ».
 
 Articles du site :
 ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site :\n${fichesProduits.map(f => ficheTexte(f, 1500)).join('\n')}` : ''}`;
-  etape(choisis.length ? `${choisis.length} article${choisis.length > 1 ? 's' : ''} du site sur ce sujet : rédaction de la réponse…` : 'Rédaction de la réponse…');
+  etape(direLecture(lecture, fichesProduits));
   const msgs = [{ role: 'system', content: systeme }, ...historique, { role: 'user', content: question }];
   let texte;
   if (surTexte) {

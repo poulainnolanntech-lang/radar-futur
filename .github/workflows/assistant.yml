@@ -35,4 +35,8 @@ jobs:
       - name: Tester l'assistant
         run: |
           sleep 15
-          curl -s -X POST https://radar-futur-assistant.nolann-nxt.workers.dev/ -H 'Content-Type: application/json' -H 'Origin: https://poulainnolanntech-lang.github.io' -d '{"question":"Quelles sont les dernieres actualites ?"}' | head -c 800
+          # mêmes demandes que le site : on voit les vraies étapes, puis la réponse
+          for Q in 'Quelles sont les dernieres actualites ?' 'C est quoi le Tesla Cybercab ?' 'Comment fonctionne un trou noir ?'; do
+            echo "== $Q"
+            curl -s -X POST https://radar-futur-assistant.nolann-nxt.workers.dev/ -H 'Content-Type: application/json' -H 'Origin: https://poulainnolanntech-lang.github.io' -d "{\"action\":\"question\",\"flux\":true,\"question\":\"$Q\"}" | grep -E '"(etape|fin|erreur)"' | cut -c1-700
+          done

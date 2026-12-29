@@ -1447,12 +1447,14 @@
     notes.sort((x, y) => y.tout - x.tout || y.titre - x.titre || Date.parse(y.a.date) - Date.parse(x.a.date));
     return notes[0]?.a || null;
   }
+  // D'où vient vraiment la réponse : seulement les articles que l'IA dit avoir utilisés
+  const origineReponse = (lies, web) => lies.length ? `<p class="ia-origine">D’après ${lies.length === 1 ? 'cet article du site' : `ces ${lies.length} articles du site`}</p>` : web?.length ? '' : '<p class="ia-origine">Réponse de l’IA, sans article du site</p>';
   let demandeNo = 0;
   async function demander(q) {
     const no = ++demandeNo;
     bulle('moi', esc(q));
     const attente = bulle('ia', '');
-    const finReflexion = reflexionIA(attente, ['Recherche dans les articles du site…', 'Lecture des sources…', 'Vérification sur Internet si besoin…', 'Rédaction de la réponse…']);
+    const finReflexion = reflexionIA(attente, ['Je lis votre question…']);
     document.body.classList.add('ia-reflechit');
     const trouves = rechercheLocale(q);
     const sujetQ = (() => { let t = q.replace(/[?!.]+$/, '').trim(); for (let k = 0; k < 3; k++) t = t.replace(/^(c['’]est quoi|qu['’]est-ce que( c['’]est)?|raconte[- ]moi|parle[- ]moi( de)?|explique[- ]moi|l['’]histoire( de| d['’])?|histoire( de| d['’])?|comment (fonctionne|marche)|qui est|présente[- ]moi)\s*/i, '').replace(/^(l['’]|la |le |les |de |du |des |d['’])/i, '').trim(); return t.split(/\s+/).length <= 4 && t.length >= 2 ? t : ''; })();
@@ -1488,7 +1490,7 @@
       const json = await appelIA('question', { question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) }).finally(() => suiviTexte.delete(recevoir));
       const lies = (json.articles || []).map(id => etat.articles.find(a => a.id === id)).filter(Boolean);
       await rattrape(); finReflexion(); cancelAnimationFrame(image);
-      attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + liensArticles(lies.length ? lies : trouves.slice(0, 3)) + versLabo;
+      attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + origineReponse(lies, json.sourcesWeb) + liensArticles(lies) + versLabo;
       if (!direct) revelerTexte($('.corps-ia', attente), { suivre: $('#assistant-messages') });
       historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
       const cible = articleQuiRepond(q, lies);
