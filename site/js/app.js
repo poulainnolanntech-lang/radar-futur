@@ -1454,6 +1454,17 @@
     const no = ++demandeNo;
     bulle('moi', esc(q));
     const attente = bulle('ia', '');
+    // La page du site qui répond déjà (fiche, comparaison, dernier modèle, dossier d'une marque) s'ouvre sans attendre l'IA.
+    const page = await Promise.resolve(P()?.index?.()).then(index => window.RFTrouver?.(q, { index: index || [] })).catch(() => null);
+    const allerVers = (lien, nom, delai) => {
+      attente.insertAdjacentHTML('afterend', `<p class="ia-ouvre-article" role="status">J’ouvre ${esc(nom)}…</p>`);
+      setTimeout(() => {
+        $$('.ia-ouvre-article').forEach(x => x.remove());
+        if (no !== demandeNo || $('#assistant').hidden || $('#assistant-question').value.trim() || location.hash === lien) return;
+        sauverPosition(); location.hash = lien; if (petitEcran()) ranger(q);
+      }, delai);
+    };
+    const ouverte = !!page?.direct; if (ouverte) allerVers(page.lien, page.genre === 'comparaison' ? `la comparaison ${page.nom}` : page.genre === 'classement' ? page.nom : page.genre === 'dossier' ? `le dossier ${page.nom}` : `la page ${page.nom}`, 900);
     const finReflexion = reflexionIA(attente, ['Je lis votre question…']);
     document.body.classList.add('ia-reflechit');
     const trouves = rechercheLocale(q);
@@ -1493,17 +1504,10 @@
       attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + origineReponse(lies, json.sourcesWeb) + liensArticles(lies) + versLabo;
       if (!direct) revelerTexte($('.corps-ia', attente), { suivre: $('#assistant-messages') });
       historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
-      const cible = articleQuiRepond(q, lies);
-      if (cible && !location.hash.includes(encodeURIComponent(cible.id))) {
-        attente.insertAdjacentHTML('beforeend', '<p class="ia-ouvre-article" role="status">J’ouvre l’article qui en parle…</p>');
-        // une seconde pour voir la réponse arriver ; si l'on écrit déjà autre chose, on ne coupe rien
-        setTimeout(() => {
-          $('.ia-ouvre-article', attente)?.remove();
-          if (no !== demandeNo || $('#assistant').hidden || $('#assistant-question').value.trim()) return;
-          sauverPosition(); location.hash = lienArticle(cible);
-          if (petitEcran()) ranger('Une autre question ?');
-        }, 1300);
-      }
+      const cible = ouverte ? null : articleQuiRepond(q, lies);
+      if (page) attente.insertAdjacentHTML('beforeend', `<div class="liens"><a href="${esc(page.lien)}">${esc(page.nom)}</a></div>`);
+      if (cible) allerVers(lienArticle(cible), 'l’article qui en parle', 1300); else if (page && !ouverte) allerVers(page.lien, `la page ${page.nom}`, 1300);
+      miniPrete();
     } catch (e) {
       finReflexion();
       attente.innerHTML = (trouves.length ? `<p>${esc(e.message)} Voici les articles du site qui en parlent :</p>` : `<p>${esc(e.message)}</p><p>Je n’ai pas trouvé d’article sur ce sujet. Essayez un autre mot.</p>`) + liensArticles(trouves) + versLabo;
@@ -1535,26 +1539,44 @@
     z.innerHTML = `<p>${salut} ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, de vous expliquer un sujet ou de comparer des produits.</p><div class="suggestions">${sug.slice(0, 3).map(t => `<button type="button">${esc(t)}</button>`).join('')}</div>`;
   }
   const petitEcran = () => matchMedia('(max-width: 860px)').matches;
-  /* Téléphone : le panneau se replie dans l'orbe, qui part se ranger toute seule sur le côté.
-     La conversation reste intacte : on touche l'orbe pour y revenir, et on peut la déplacer au doigt. */
-  function ranger(mot = 'Reprendre') {
-    const p = $('#assistant'), o = $('#assistant-ouvrir'); if (!p || p.hidden) return;
-    const depart = p.getBoundingClientRect();
-    $('#assistant-question').blur(); basculerAssistant(false);
-    document.body.classList.add('conversation-rangee');
-    const bas = Math.round(innerHeight * .30); placerOrbe(0, -bas);
-    const etiquette = $('.etiquette-orbe', o); etiquette.textContent = mot; o.classList.add('parle');
-    clearTimeout(ranger.fin); ranger.fin = setTimeout(() => o.classList.remove('parle'), 5200);
+  /* Téléphone : le chat rétrécit en bulle, est aspiré vers le haut, rebondit, puis s'ouvre en petite fenêtre.
+     On la touche pour retrouver la conversation, qui fait le chemin inverse. */
+  const rectMini = () => { const l = Math.min(innerWidth - 24, 286), b = $('#entete').getBoundingClientRect().bottom; return { x: (innerWidth - l) / 2, y: Math.max(12, b) + 10, l, h: 54 }; };
+  const etat4 = (x, y, l, h, r) => ({ left: `${x}px`, top: `${y}px`, width: `${l}px`, height: `${h}px`, borderRadius: `${r}px` });
+  function goutteIA() { const g = document.createElement('div'); g.className = 'ia-goutte'; g.innerHTML = '<span class="icone-ia" aria-hidden="true"></span>'; document.body.appendChild(g); return g; }
+  function ranger(mot = '') {
+    const p = $('#assistant'); if (!p || p.hidden) return;
+    const d = p.getBoundingClientRect(), m = rectMini(), cx = innerWidth / 2;
+    $('#assistant-question').blur(); p.hidden = true; $('#assistant-ouvrir').setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('assistant-ouvert'); document.body.classList.add('conversation-rangee'); orbes.forEach(x => x.eveil(false));
+    const derniere = mot || [...historique].reverse().find(x => x.role === 'user')?.content || 'Votre conversation';
+    $('#ia-mini')?.remove();
+    document.body.insertAdjacentHTML('beforeend', `<div class="ia-mini" id="ia-mini"><button type="button" class="ia-mini-ouvrir" aria-label="Revenir à la conversation"><span class="icone-ia" aria-hidden="true"></span><span><b>${esc(derniere)}</b><small>${document.body.classList.contains('ia-reflechit') ? 'Réponse en cours…' : 'Toucher pour continuer'}</small></span></button><button type="button" class="icone-bouton ia-mini-non" aria-label="Fermer la conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>`);
+    const mini = $('#ia-mini'); Object.assign(mini.style, { left: `${m.x}px`, top: `${m.y}px`, width: `${m.l}px` });
+    $('.ia-mini-ouvrir', mini).onclick = () => rouvrir(); $('.ia-mini-non', mini).onclick = () => { mini.remove(); document.body.classList.remove('conversation-rangee'); };
     if (mouvementReduit()) return;
-    const f = o.getBoundingClientRect(), x = depart.left + 34 - (f.left + f.width / 2), y = depart.top + 40 - (f.top + f.height / 2), t = `${orbeX}px`, u = orbeY;
-    o.animate([
-      { translate: `${orbeX + x}px ${u + y}px`, scale: '.5', opacity: 0, offset: 0 },
-      { translate: `${orbeX + x * .92}px ${u + y - 26}px`, scale: '1.12', opacity: 1, offset: .22, easing: 'cubic-bezier(.45, 0, .3, 1)' },
-      { translate: `${orbeX + x * .30}px ${u + y * .45 - 70}px`, scale: '.96', offset: .62, easing: 'cubic-bezier(.3, 0, .3, 1)' },
-      { translate: `calc(${t} + 5px) ${u}px`, scale: '1.06', offset: .86, easing: 'ease-out' },
-      { translate: `${t} ${u}px`, scale: '1', offset: 1 }
-    ], { duration: 950, easing: 'cubic-bezier(.2, .8, .3, 1)' });
+    mini.classList.add('attend'); const g = goutteIA(), b = 58, h = m.y + m.h / 2;
+    g.animate([
+      { ...etat4(d.left, d.top, d.width, d.height, 26), easing: 'cubic-bezier(.5, 0, .2, 1)' },
+      // il se ramasse en bulle, un peu plus bas : l'élan
+      { ...etat4(cx - b * .62, d.top + d.height * .46, b * 1.24, b * .9, 40), offset: .34, easing: 'cubic-bezier(.55, 0, .85, .4)' },
+      // aspiré vers le haut, il s'étire
+      { ...etat4(cx - b * .36, h + (d.top - h) * .35, b * .72, b * 1.55, 40), offset: .52, easing: 'cubic-bezier(.2, .5, .4, 1)' },
+      // il tape en haut et s'écrase
+      { ...etat4(cx - b * .72, m.y - 12, b * 1.44, b * .62, 40), offset: .64, easing: 'cubic-bezier(.3, 0, .4, 1)' },
+      { ...etat4(cx - b * .46, m.y + 20, b * .92, b * 1.06, 40), offset: .76, easing: 'cubic-bezier(.3, 0, .3, 1)' },
+      // il s'ouvre en petite fenêtre
+      { ...etat4(m.x - 6, m.y - 1, m.l + 12, m.h, 27), offset: .92, easing: 'ease-out' }, etat4(m.x, m.y, m.l, m.h, 27)
+    ], { duration: 980 }).onfinish = () => { mini.classList.remove('attend'); g.remove(); };
   }
+  function rouvrir() {
+    const mini = $('#ia-mini'), p = $('#assistant'); if (!mini) return basculerAssistant(true);
+    const m = mini.getBoundingClientRect(); mini.remove(); basculerAssistant(true); if (mouvementReduit()) return;
+    p.classList.remove('ouvre'); const d = p.getBoundingClientRect(), g = goutteIA(), b = 58, cx = innerWidth / 2; p.style.visibility = 'hidden';
+    g.animate([{ ...etat4(m.left, m.top, m.width, m.height, 27), easing: 'cubic-bezier(.4, 0, .3, 1)' }, { ...etat4(cx - b / 2, m.top + 6, b, b, 40), offset: .28, easing: 'cubic-bezier(.5, 0, .8, .5)' }, { ...etat4(cx - b * .38, d.top - 40, b * .76, b * 1.5, 40), offset: .55, easing: 'cubic-bezier(.2, .7, .2, 1)' }, etat4(d.left, d.top, d.width, d.height, 26)], { duration: 560 })
+      .onfinish = () => { p.style.visibility = ''; g.remove(); const z = $('#assistant-messages'); z.scrollTop = 1e9; };
+  }
+  const miniPrete = () => { const t = $('#ia-mini small'); if (t) { t.textContent = 'Réponse prête'; $('#ia-mini').classList.add('prete'); } };
   let orbeX = 0, orbeY = 0;
   function placerOrbe(x, y) { orbeX = Math.round(x); orbeY = Math.round(y); $('#assistant-ouvrir').style.translate = x || y ? `${orbeX}px ${orbeY}px` : ''; $('#assistant-ouvrir').classList.toggle('a-gauche', x < -innerWidth / 3); }
   // Au téléphone, l'orbe se pose où l'on veut : elle rejoint seule le bord le plus proche.
@@ -1596,7 +1618,7 @@
   }
   function basculerAssistant(vis) {
     const p = $('#assistant'), o = $('#assistant-ouvrir'); if (!p) return;
-    if (vis) { document.body.classList.remove('conversation-rangee'); o.classList.remove('parle'); $('.etiquette-orbe', o).textContent = 'Une question sur l’actu ?'; if (petitEcran()) placerOrbe(0, 0); }
+    if (vis) { $('#ia-mini')?.remove(); document.body.classList.remove('conversation-rangee'); if (petitEcran()) placerOrbe(0, 0); }
     else document.body.classList.remove('assistant-ouvert');
     if (vis) accueilAssistant();
     // l'assistant jaillit de l'orbe : point de départ de l'animation = centre de l'orbe
@@ -1654,7 +1676,7 @@
       new MutationObserver(() => orbes.forEach(x => x.reflexion(document.body.classList.contains('ia-reflechit')))).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
     bouton.onclick = () => basculerAssistant($('#assistant').hidden);
-    $('#assistant-fermer').onclick = () => basculerAssistant(false);
+    $('#assistant-fermer').onclick = () => petitEcran() && historique.length ? ranger() : basculerAssistant(false);
     orbeDeplacable(bouton); poigneePanneau($('#assistant')); suivreClavier($('#assistant'));
     $('#assistant-messages').addEventListener('click', e => {
       const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent);

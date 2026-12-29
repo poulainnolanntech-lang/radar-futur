@@ -1,0 +1,5 @@
+import '../../site/js/trouver.js';
+import { readFileSync } from 'node:fs';
+const index = JSON.parse(readFileSync(new URL('../../site/data/catalogue/index.json', import.meta.url), 'utf8'));
+for (const q of ['Galaxy S26', 'galaxy s26 ultra', 'S26', 'iphone 17', 'Google', 'c’est qui Nvidia ?', 'c’est quoi les caractéristiques de la dernière voiture et tout', 'le dernier téléphone', 'le dernier Samsung', 'dernier iPhone', 'la dernière voiture Renault', 'compare le Galaxy S26 et l’iPhone 17', 'Galaxy S26 vs iPhone 17 Pro', 'quel est le meilleur casque ?', 'autonomie du Galaxy S26', 'Quoi de neuf aujourd’hui ?', 'Comment fonctionne un trou noir ?', 'Pourquoi Google a été piraté à Noël ?', 'Renault 5', 'PS5', 'playstation 5 pro', 'quelles nouveautés pour le Galaxy S27', 'Salut', 'explique le nouveau modèle d’IA de Google'])
+  { const r = globalThis.RFTrouver(q, { index, aujourdhui: new Date('2026-12-29') }); console.log(q.padEnd(62), r ? `${r.genre} ${r.lien}${r.direct ? '' : ' (souple)'}` : '—'); }
