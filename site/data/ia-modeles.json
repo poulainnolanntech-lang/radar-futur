@@ -1,16 +1,6 @@
 {
- "maj": "2026-12-27T18:32:19.499Z",
+ "maj": "2026-12-29T22:30:30.724Z",
  "modeles": [
-  {
-   "cle": "gemini:gemini-3.5-flash",
-   "fournisseur": "gemini",
-   "id": "gemini-3.5-flash",
-   "note": 55,
-   "rpd": 20,
-   "tpm": 250000,
-   "estime": false,
-   "noteInternet": true
-  },
   {
    "cle": "gemini:gemini-helium",
    "fournisseur": "gemini",
@@ -65,13 +55,24 @@
    "tpm": 250000
   },
   {
+   "cle": "gemini:gemini-3.5-flash",
+   "fournisseur": "gemini",
+   "id": "gemini-3.5-flash",
+   "note": 26,
+   "rpd": 20,
+   "tpm": 250000,
+   "estime": false,
+   "noteInternet": true
+  },
+  {
    "cle": "gemini:gemini-3-flash-preview",
    "fournisseur": "gemini",
    "id": "gemini-3-flash-preview",
    "note": 25,
    "rpd": 20,
    "tpm": 250000,
-   "estime": true
+   "estime": false,
+   "noteInternet": true
   },
   {
    "cle": "groq:qwen/qwen3.8-27b",
@@ -97,7 +98,8 @@
    "note": 20,
    "rpd": 500,
    "tpm": 250000,
-   "estime": true
+   "estime": false,
+   "noteInternet": true
   },
   {
    "cle": "gemini:gemma-4-31b-it",
@@ -160,13 +162,14 @@
    "estime": true
   }
  ],
+ "payants": [
+  "gemini-3.1-pro-preview",
+  "gemini-3.1-pro-preview-customtools",
+  "gemini-4-carbon",
+  "gemini-4-neon"
+ ],
  "organisation": {
   "assistant": [
-   {
-    "cle": "gemini:gemini-3.5-flash",
-    "garde": 0,
-    "rpd": 20
-   },
    {
     "cle": "gemini:gemini-helium",
     "garde": 0,
@@ -194,6 +197,11 @@
    },
    {
     "cle": "gemini:gemini-3.6-flash",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash",
     "garde": 0,
     "rpd": 20
    },
@@ -255,11 +263,6 @@
   ],
   "premium": [
    {
-    "cle": "gemini:gemini-helium",
-    "garde": 0,
-    "rpd": 20
-   },
-   {
     "cle": "gemini:gemini-4-helium",
     "garde": 0,
     "rpd": 20
@@ -281,6 +284,11 @@
    },
    {
     "cle": "gemini:gemini-3.6-flash",
+    "garde": 0,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash",
     "garde": 0,
     "rpd": 20
    },
@@ -335,7 +343,7 @@
     "rpd": 1000
    },
    {
-    "cle": "gemini:gemini-3.5-flash",
+    "cle": "gemini:gemini-helium",
     "garde": 20,
     "rpd": 20
    },
@@ -392,11 +400,6 @@
     "rpd": 1000
    },
    {
-    "cle": "gemini:gemini-3.5-flash",
-    "garde": 20,
-    "rpd": 20
-   },
-   {
     "cle": "gemini:gemini-helium",
     "garde": 20,
     "rpd": 20
@@ -423,6 +426,11 @@
    },
    {
     "cle": "gemini:gemini-3.6-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash",
     "garde": 20,
     "rpd": 20
    },
@@ -484,11 +492,6 @@
     "rpd": 1000
    },
    {
-    "cle": "gemini:gemini-3.5-flash",
-    "garde": 20,
-    "rpd": 20
-   },
-   {
     "cle": "gemini:gemini-helium",
     "garde": 20,
     "rpd": 20
@@ -515,6 +518,11 @@
    },
    {
     "cle": "gemini:gemini-3.6-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash",
     "garde": 20,
     "rpd": 20
    },
@@ -576,11 +584,6 @@
     "rpd": 1000
    },
    {
-    "cle": "gemini:gemini-3.5-flash",
-    "garde": 20,
-    "rpd": 20
-   },
-   {
     "cle": "gemini:gemini-helium",
     "garde": 20,
     "rpd": 20
@@ -607,6 +610,11 @@
    },
    {
     "cle": "gemini:gemini-3.6-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash",
     "garde": 20,
     "rpd": 20
    },
@@ -668,11 +676,6 @@
     "rpd": 1000
    },
    {
-    "cle": "gemini:gemini-3.5-flash",
-    "garde": 20,
-    "rpd": 20
-   },
-   {
     "cle": "gemini:gemini-helium",
     "garde": 20,
     "rpd": 20
@@ -699,6 +702,11 @@
    },
    {
     "cle": "gemini:gemini-3.6-flash",
+    "garde": 20,
+    "rpd": 20
+   },
+   {
+    "cle": "gemini:gemini-3.5-flash",
     "garde": 20,
     "rpd": 20
    },
