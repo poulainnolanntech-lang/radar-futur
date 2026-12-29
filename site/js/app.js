@@ -1216,9 +1216,9 @@
     $$('.segments[data-reglage]', panneauReglages).forEach(s => $$('button', s).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.valeur === valeurReglage(s.dataset.reglage)))));
     const cc = $('#choix-couleur'), c = racine.dataset.couleur, demain = new Date(Date.now() + 864e5);
     if (cc) {
-      cc.innerHTML = [['signal', 'D’origine', 'conic-gradient(from 210deg, #ff7a30, #ff3d9a, #7b52ff, #ff7a30)'], ['jour', 'Chaque jour', `conic-gradient(${[0, 45, 90, 135, 180, 225, 270, 315, 360].map(pastille).join(',')})`], ...COULEURS_SITE.map(([id, nom, h]) => [id, nom, pastille(h)])]
+      cc.innerHTML = [['signal', 'D’origine', 'conic-gradient(from 210deg, #ff7a30, #ff3d9a, #7b52ff, #ff7a30)'], ['jour', 'Change chaque jour', `conic-gradient(${[0, 45, 90, 135, 180, 225, 270, 315, 360].map(pastille).join(',')})`], ...COULEURS_SITE.map(([id, nom, h]) => [id, nom, pastille(h)])]
         .map(([id, nom, fond]) => `<button type="button" role="radio" data-couleur="${id}" aria-checked="${c === id}"><i style="background:${fond}"></i><span>${nom}</span></button>`).join('');
-      $('#aide-couleur').innerHTML = c === 'jour' ? `Le site prend une nouvelle couleur chaque matin. <span class="jour-couleur"><i style="background:${pastille(teinteDuJour())}"></i>aujourd’hui</span> <span class="jour-couleur"><i style="background:${pastille(teinteDuJour(demain))}"></i>demain</span>` : c === 'signal' ? 'Les couleurs du logo : orange, rose et violet.' : 'Cette couleur reste jusqu’à ce que vous en changiez.';
+      $('#aide-couleur').innerHTML = c === 'jour' ? `Le site change de couleur tout seul, tous les matins. <span class="jour-couleur"><i style="background:${pastille(teinteDuJour())}"></i>aujourd’hui</span> <span class="jour-couleur"><i style="background:${pastille(teinteDuJour(demain))}"></i>demain</span>` : c === 'signal' ? 'Les couleurs du logo : orange, rose et violet.' : 'Cette couleur reste jusqu’à ce que vous en changiez.';
     }
     const cr = $('#choix-rubriques');
     if (cr) cr.innerHTML = etat.rubriques.map(r => `<button type="button" class="puce" data-rub="${esc(r.id)}" aria-pressed="${!masquees.has(r.id)}">${esc(r.court)}</button>`).join('');
@@ -1542,7 +1542,7 @@
   /* Téléphone : le chat rétrécit en bulle, est aspiré vers le haut, rebondit, puis s'ouvre en petite fenêtre.
      On la touche pour retrouver la conversation, qui fait le chemin inverse. */
   const rectMini = () => { const l = Math.min(innerWidth - 24, 286), b = $('#entete').getBoundingClientRect().bottom; return { x: (innerWidth - l) / 2, y: Math.max(12, b) + 10, l, h: 54 }; };
-  const etat4 = (x, y, l, h, r) => ({ left: `${x}px`, top: `${y}px`, width: `${l}px`, height: `${h}px`, borderRadius: `${r}px` });
+  const etat4 = (x, y, l, h, r) => ({ left: `${x}px`, top: `${y}px`, width: `${l}px`, height: `${h}px`, borderRadius: typeof r === 'string' ? r : `${r}px ${r}px ${r}px ${r}px` });
   function goutteIA() { const g = document.createElement('div'); g.className = 'ia-goutte'; g.innerHTML = '<span class="icone-ia" aria-hidden="true"></span>'; document.body.appendChild(g); return g; }
   function ranger(mot = '') {
     const p = $('#assistant'); if (!p || p.hidden) return;
@@ -1555,33 +1555,38 @@
     const mini = $('#ia-mini'); Object.assign(mini.style, { left: `${m.x}px`, top: `${m.y}px`, width: `${m.l}px` });
     $('.ia-mini-ouvrir', mini).onclick = () => rouvrir(); $('.ia-mini-non', mini).onclick = () => { mini.remove(); document.body.classList.remove('conversation-rangee'); };
     if (mouvementReduit()) return;
-    mini.classList.add('attend'); envol(d, m, () => mini.classList.remove('attend'));
+    mini.classList.add('attend'); envol(d, m, () => { mini.classList.remove('attend'); $$('b, small, .ia-mini-non', mini).forEach(x => x.animate([{ opacity: 0, transform: 'translateX(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' })); });
   }
-  /* L'envol, calculé comme un vrai objet : il s'étire avec sa vitesse, s'écrase au choc, et chaque rebond est plus petit.
-     Le plafond est le bas de la barre du site : elle encaisse le coup, s'allume et projette des gouttes. */
+  /* L'envol, calculé comme un vrai objet : il s'étire avec sa vitesse, touche une seule fois la barre du site,
+     s'y étale comme de l'eau, puis se reforme d'un seul geste en petite fenêtre. */
   function envol(d, m, fin) {
     const barre = $('#entete'), plafond = barre.getBoundingClientRect().bottom + 2, R = 29, cx = innerWidth / 2, dx = d.left + d.width / 2 - cx;
-    const T = { boule: 150, vol: 150, un: 200, deux: 120, ouvre: 190 }, total = Object.values(T).reduce((a, b) => a + b, 0);
+    const T = { boule: 150, vol: 150, etale: 130, reforme: 370 }, total = Object.values(T).reduce((a, b) => a + b, 0);
     const y0 = Math.min(innerHeight - 90, d.top + d.height * .5), haut = plafond + R, doux = x => x * x * (3 - 2 * x), mel = (a, b, k) => a + (b - a) * k;
     const pose = t => {   // centre x, centre y, demi-largeur, demi-hauteur, rayon
       if (t < T.boule) { const k = doux(t / T.boule), e = Math.sin(k * Math.PI) * 10; return [cx + dx * (1 - k), mel(d.top + d.height / 2, y0 + 22, k), mel(d.width / 2, R * 1.12, k), mel(d.height / 2, R * .86, k) - e * .2, mel(26, R, k)]; }
       t -= T.boule;
       if (t < T.vol) { const k = t / T.vol, a = Math.pow(k, 2.1), v = Math.min(1, k * 1.5); return [cx, mel(y0 + 22, haut, a), R * (1 - .34 * v), R * (1 + .75 * v), R]; }
       t -= T.vol;
-      const rebond = (t, duree, saut, ecrase) => { const k = t / duree, y = 4 * saut * k * (1 - k), c = Math.exp(-k * 9) + .75 * Math.exp(-(1 - k) * 11), v = Math.abs(1 - 2 * k) * (1 - Math.min(1, c)); const rx = R * (1 + ecrase * c - .16 * v), ry = R * (1 - ecrase * .72 * c + .22 * v); return [cx, plafond + ry + y, rx, ry, R]; };
-      if (t < T.un) return rebond(t, T.un, 74, .62); t -= T.un;
-      if (t < T.deux) return rebond(t, T.deux, 24, .34); t -= T.deux;
-      const k = Math.min(1, t / T.ouvre), o = 1 - Math.exp(-6.2 * k) * Math.cos(8.6 * k), u = k >= 1 ? 1 : o; return [cx, mel(haut - 4, m.y + m.h / 2, Math.min(1, k * 1.6)), mel(R, m.l / 2, u), mel(R, m.h / 2, Math.min(1.06, u)), 27];
+      // l'eau s'étale sous la barre : large et fine, le dessus collé au plafond
+      const large = Math.min(innerWidth / 2 - 14, m.l / 2 + 26), mince = 7;
+      if (t < T.etale) { const k = t / T.etale, e = 1 - Math.pow(1 - k, 2.6), ry = mel(R * 1.75, mince, Math.min(1, e * 1.08)); return [cx, plafond + ry, mel(R * .66, large, e), ry, `${mel(R, 5, e)}px ${mel(R, 5, e)}px ${mel(R, 16, e)}px ${mel(R, 16, e)}px`]; }
+      t -= T.etale;
+      // la tension la rassemble : elle gonfle, se détache et prend sa forme, avec une seule ondulation très douce
+      const k = Math.min(1, t / T.reforme), o = 1 - Math.exp(-5.4 * k) * (Math.cos(5.2 * k) + .5 * Math.sin(5.2 * k)), u = k >= 1 ? 1 : mel(o, 1, k * k), ry = mel(mince, m.h / 2, u), bas = doux(Math.min(1, k * 1.25)), coin = mel(5, 27, doux(Math.min(1, k * 1.5)));
+      return [cx, mel(plafond + ry, m.y + m.h / 2, bas), mel(large, m.l / 2, u), ry, `${coin}px ${coin}px ${mel(16, 27, u)}px ${mel(16, 27, u)}px`];
     };
     const images = []; for (let t = 0; t <= total; t += 1000 / 90) images.push(pose(t)); images.push([cx, m.y + m.h / 2, m.l / 2, m.h / 2, 27]);
     const cles = images.map(([x, y, a, b, r]) => etat4(x - a, y - b, a * 2, b * 2, r)), couleurs = getComputedStyle(document.documentElement);
     // la traînée : la même course, un peu en retard, de plus en plus fine
-    const vol = images.slice(Math.floor(T.boule * .09), Math.floor((T.boule + T.vol + T.un + T.deux) * .09));
+    const vol = images.slice(Math.floor(T.boule * .09), Math.floor((T.boule + T.vol + 40) * .09));
     for (let n = 1; n <= 5; n++) {
       const f = document.createElement('i'); f.className = 'ia-trainee'; f.style.background = `rgb(${couleurs.getPropertyValue(['--c-rose', '--c-violet', '--c-cyan', '--c-orange', '--c-violet'][n - 1])})`; document.body.appendChild(f);
       const e = 1 - n * .13; f.animate(vol.map(([x, y, a, b], i) => ({ ...etat4(x - a * e, y - b * e, a * 2 * e, b * 2 * e, R), opacity: Math.min(1, i / 4) * Math.max(0, 1 - i / vol.length) * (.55 - n * .07) })), { duration: vol.length * 1000 / 90, delay: T.boule + n * 17, fill: 'both' }).onfinish = () => f.remove();
     }
     const g = goutteIA();
+    // pendant qu'elle se forme, l'icône glisse à sa place : rien ne saute à l'arrivée
+    $('.icone-ia', g).animate([{ transform: 'none' }, { transform: `translateX(${-m.l / 2 + 28}px) scale(.773)` }], { delay: T.boule + T.vol + T.etale + 50, duration: T.reforme - 60, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
     g.animate(cles, { duration: total, fill: 'forwards' }).onfinish = () => { fin(); g.remove(); };
     const choc = (quand, force) => setTimeout(() => {
       navigator.vibrate?.(Math.round(12 * force));
@@ -1591,11 +1596,11 @@
       const nb = Math.round(12 * force);
       for (let k = 0; k < nb; k++) {
         const c = document.createElement('i'), a = (k + .5) / nb * Math.PI, p = (34 + (k * 37 % 40)) * force, t = 3 + k % 4; c.className = 'ia-eclat'; Object.assign(c.style, { left: `${cx}px`, top: `${plafond + 3}px`, width: `${t}px`, height: `${t}px`, background: `rgb(${couleurs.getPropertyValue(['--c-rose', '--c-violet', '--c-cyan', '--c-orange'][k % 4])})` }); document.body.appendChild(c);
-        const x = Math.cos(a) * p * 1.9, y = Math.sin(a) * p * .55;
-        c.animate([{ transform: 'translate(0, 0) scale(1.3)', opacity: 1 }, { transform: `translate(${x * .75}px, ${y}px) scale(1)`, opacity: 1, offset: .45, easing: 'ease-in' }, { transform: `translate(${x}px, ${y + 46 * force}px) scale(.2)`, opacity: 0 }], { duration: 430 + k % 3 * 60, easing: 'cubic-bezier(.1, .7, .4, 1)' }).onfinish = () => c.remove();
+        const x = Math.cos(a) * (120 + p), y = 4 + Math.sin(a) * p * .5;
+        c.animate([{ transform: 'translate(0, 0) scale(1.4, .8)', opacity: 1 }, { transform: `translate(${x}px, ${y}px) scale(1)`, opacity: 1, offset: .42, easing: 'cubic-bezier(.5, 0, .5, 1)' }, { transform: `translate(${x * .55}px, ${m.y + m.h / 2 - plafond}px) scale(.3)`, opacity: 0 }], { duration: 440 + k % 3 * 40, easing: 'cubic-bezier(.1, .7, .3, 1)' }).onfinish = () => c.remove();
       }
     }, quand);
-    choc(T.boule + T.vol, 1); choc(T.boule + T.vol + T.un, .45);
+    choc(T.boule + T.vol, .8);
   }
   function rouvrir() {
     const mini = $('#ia-mini'), p = $('#assistant'); if (!mini) return basculerAssistant(true);
