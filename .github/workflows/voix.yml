@@ -39,6 +39,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           VOIX_MAX: "40"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # le brief du matin, une fois par jour
           VOIX_MINUTES: "30"
         run: python robot/voix.py
       # Toujours publier la DERNIERE version du site (sinon une installation faite pendant la creation des voix etait ecrasee)

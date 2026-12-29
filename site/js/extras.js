@@ -503,7 +503,7 @@
       <header class="x-brief-tete"><span class="x-etiquette">${esc(date)} · ${b && b.jour === jour() ? 'le brief du jour' : 'le dernier brief'}</span><h1>${salut()} !</h1><p>${b ? esc(b.titre) : 'Le brief arrive chaque matin vers 6 h.'}</p></header>
       <div class="x-brief-grille">
         <div class="x-tuile lentille x-tuile-meteo" id="x-meteo"></div>
-        ${b ? `<button type="button" class="x-tuile x-tuile-ecoute" id="x-ecouter"><span class="x-brief-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Écouter le brief</b><small>${R().voix()[b.id]?.d ? `${Math.max(1, Math.round(R().voix()[b.id].d / 60))} min, voix du site` : 'Voix du site, préparée en quelques secondes'}</small></button>` : ''}
+        ${b ? `<button type="button" class="x-tuile x-tuile-ecoute" id="x-ecouter"><span class="x-brief-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Écouter le brief</b><small>${R().voix()[b.id]?.d ? `${Math.max(1, Math.round(R().voix()[b.id].d / 60))} min, voix du site` : 'Voix du site'}</small></button>` : ''}
         ${n.length ? `<a class="x-tuile lentille" href="#/suivis"><span class="x-etiquette">Vos suivis</span><b>${n.reduce((s, x) => s + x.nouveaux.length, 0)} nouvelle(s) actu(s)</b><small>${esc(n.map(x => x.p.nom).slice(0, 3).join(', '))}</small></a>` : ''}
         ${m ? `<a class="x-tuile lentille" href="${lienArticle(m.article)}"><span class="x-etiquette">Le mot du jour</span><b>${esc(m.terme)}</b><small>${esc(m.definition.slice(0, 90))}${m.definition.length > 90 ? '…' : ''}</small></a>` : ''}
       </div>
