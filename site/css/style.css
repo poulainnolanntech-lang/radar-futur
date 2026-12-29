@@ -2943,7 +2943,6 @@ button.mc:active { transform: scale(.985); }
 /* r42 : grande météo sur ordinateur, le texte est dans le ciel et non sur la ville */
 @media (min-width: 900px) {
   .xm-ciel .xm-illu, .xm-ciel .xm-video { object-position: 50% 44%; }
-  .xm-scene-texte { padding-top: 14px; }
+  .xm-scene-texte { padding-top: 14px; background: linear-gradient(rgba(6, 20, 44, .56), rgba(6, 20, 44, .44) 28%, transparent 50%); }
   .xm-scene-texte .xm-actuel { text-shadow: 0 1px 14px rgba(0, 0, 0, .5); }
-  .xm-ciel .xm-decor::before { content: ""; position: absolute; inset: 0 0 38%; z-index: 1; background: linear-gradient(rgba(6, 20, 44, .62), rgba(6, 20, 44, .5) 55%, transparent); }
 }
