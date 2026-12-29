@@ -118,9 +118,10 @@ async function organisationIA(env) {
 // (Gemini 4 Helium, Hydrogen…) est utilisé dès sa sortie, sans attendre la mise à jour hebdomadaire du robot.
 let geminiCache = { quand: 0, liste: [] };
 function rangGemini(id) {
-  const m = /^gemini-(\d+)(?:\.(\d+))?-([a-z]+)(?:-([a-z]+))?/.exec(id); if (!m) return -1;
-  if (/tts|image|live|audio|embed|robotics|computer|lite/.test(id)) return -1;
-  const palier = { argon: 9, neon: 8, pro: 8, carbon: 7, hydrogen: 6, helium: 5, flash: 4 }[m[3]] ?? 3;
+  // « gemini-helium » n'a pas de numéro : c'est la suite de Gemini 4 Hydrogène (18 décembre 2026), la meilleure de la famille gratuite.
+  const m = /^gemini-(\d+)(?:\.(\d+))?-([a-z]+)(?:-([a-z]+))?/.exec(/^gemini-[a-z]+(-|$)/.test(id) ? id.replace('gemini-', 'gemini-4-') : id); if (!m) return -1;
+  if (/tts|image|live|audio|embed|robotics|computer|lite|latest/.test(id)) return -1;
+  const palier = { argon: 9, neon: 8, pro: 8, carbon: 7, helium: 6.5, hydrogen: 6, flash: 4 }[m[3]] ?? 3;
   return Number(m[1]) * 100 + Number(m[2] || 0) * 10 + palier - (/preview|exp/.test(id) ? 0.5 : 0);
 }
 async function meilleursGemini(env) {
