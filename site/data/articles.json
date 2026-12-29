@@ -1,5 +1,75 @@
 [
  {
+  "id": "715ef869cb",
+  "titre": "AirPods Pro 3 : un bug iOS fait exploser le stockage de l'iPhone",
+  "titreOriginal": "Bug AirPods Pro 3 : jusqu’à 137 Go avalés sur certains iPhone",
+  "chapo": "Une erreur dans le catalogue de firmware d'Apple provoque une boucle de téléchargement sur les iPhone équipés d'AirPods Pro 3, consommant jusqu'à 137 Go de mémoire.",
+  "resume": "Un bug logiciel lié au firmware 9B47 des AirPods Pro 3 force les iPhone à générer des centaines de copies inutiles du logiciel des écouteurs. Cette anomalie, identifiée début janvier, peut saturer le stockage de l'appareil et provoquer des ralentissements.",
+  "corps": [
+   "Selon des vérifications techniques relayées par MacRumors et iClarified, le catalogue de firmware d'Apple contient une entrée mal formée pour les AirPods Pro 3 (référence A3064). La version y est listée avec un préfixe erroné (« 91 » au lieu de « 9 »), ce qui trompe le système d'exploitation iOS. Ce dernier interprète cette différence comme la présence d'une mise à jour plus récente, déclenchant ainsi un processus de téléchargement inutile à chaque connexion des écouteurs.",
+   "Le mécanisme, démonté par un développeur sur le forum Apple, implique un service système nommé uarpd qui prépare une copie d'environ 18 Mo du firmware. Les AirPods refusent cette mise à jour car ils possèdent déjà la bonne version, mais le cycle de tentative se répète sept à huit fois par connexion. Sur la bêta d'iOS 27.4, un développeur a comptabilisé 468 copies créées en 37 heures pour seulement 116 supprimées. Cette accumulation de fichiers temporaires peut faire grimper les « Données système » de plusieurs dizaines de gigaoctets, voire jusqu'à 137 Go en quatre semaines, causant parfois des redémarrages d'interface et des réinitialisations d'applications."
+  ],
+  "lexique": [
+   {
+    "terme": "Firmware",
+    "definition": "Logiciel de base intégré aux composants matériels (comme les écouteurs) qui permet leur fonctionnement, distinct du système d'exploitation de l'appareil hôte (iOS)."
+   },
+   {
+    "terme": "Données système",
+    "definition": "Espace de stockage occupé par les fichiers temporaires, caches et composants essentiels au fonctionnement d'iOS, non accessibles directement par l'utilisateur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Apple_airpods_pro.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Arne Müseler — CC BY-SA 3.0 de, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Apple_airpods_pro.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le service uarpd d'iOS détecte une divergence de version dans le catalogue Apple. Il tente de télécharger et d'installer le firmware, mais l'opération échoue car les écouteurs sont déjà à jour. Le fichier temporaire n'est pas correctement nettoyé, créant une boucle d'accumulation de données.",
+   "applications": "Aucune application commerciale directe, il s'agit d'un bug système affectant la gestion du stockage et la stabilité de l'interface utilisateur sur iPhone."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "AirPods Pro",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.335,
+   "lon": -122.009
+  },
+  "produitsCites": [
+   {
+    "nom": "AirPods Pro 3"
+   }
+  ],
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T08:40:12.007Z",
+  "dateOriginale": "2026-12-29T08:38:34.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/apple/3379389_bug-airpods-pro-3-jusqua-137-go-avales-sur-certains-iphone",
+    "titre": "Bug AirPods Pro 3 : jusqu’à 137 Go avalés sur certains iPhone",
+    "date": "2026-12-29T08:38:34.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "b59c0104be",
   "titre": "Satya Nadella veut traiter les agents IA comme des risques",
   "titreOriginal": "Satya Nadella appelle à traiter les agents IA comme des risques internes",
@@ -84851,139 +84921,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "d714817ae2",
-  "titre": "OpenAI déploie l'analyse vidéo en direct sur ChatGPT avec le modèle GPT-Live-1.2",
-  "titreOriginal": "OpenAI adds live video chat to ChatGPT",
-  "chapo": "ChatGPT peut désormais analyser en temps réel ce que filme la caméra de votre smartphone ou ce qui s'affiche sur votre écran.",
-  "resume": "OpenAI a lancé GPT-Live-1.2, une mise à niveau majeure de son modèle vocal capable de traiter des flux vidéo en direct. Les utilisateurs peuvent désormais montrer leur environnement ou partager leur écran pour obtenir de l'aide instantanée, concurrençant directement Google Gemini Live.",
-  "corps": [
-   "OpenAI franchit une nouvelle étape dans l'interaction multimodale en intégrant la vidéo en direct à ChatGPT. Grâce au déploiement du modèle full-duplex baptisé GPT-Live-1.2, l'intelligence artificielle est désormais en mesure de voir et d'analyser en temps réel ce qui l'entoure à travers l'objectif de la caméra d'un smartphone, tout en conversant oralement avec l'utilisateur.",
-   "Cette technologie permet des interactions concrètes au quotidien. Un utilisateur peut par exemple orienter sa caméra pour faire traduire un menu en langue étrangère, identifier l'utilité d'une pièce mécanique dans un appareil électroménager ou suivre un guidage pas à pas lors du montage d'un meuble. L'outil prend également en charge le partage d'écran de l'appareil mobile, permettant à l'assistant de répondre à des requêtes portant directement sur des applications ou des pages web affichées à l'écran.",
-   "Deux variantes du système sont introduites : GPT-Live-1.2 et GPT-Live-1.2-Quip. Selon OpenAI, ces moutures bénéficient d'une meilleure compréhension des consignes, d'une intelligence générale accrue et d'une perception audio perfectionnée. Pour accompagner cette sortie, quinze nouvelles voix font leur apparition, couvrant plusieurs accents anglais ainsi que l'arabe égyptien, le mandarin, l'espagnol d'Espagne et le turc.",
-   "La version standard GPT-Live-1.2 devient le modèle par défaut pour les abonnés ChatGPT Plus, Pro, Business et Enterprise, qui profitent pleinement du partage vidéo et d'écran. De leur côté, les utilisateurs des offres Free et Go accèdent par défaut à la version Quip. Les développeurs disposent également d'un accès par API, tandis que des partenaires comme l'application d'assistance visuelle Be My Eyes expérimentent déjà le système.",
-   "Cette nouveauté place frontalement OpenAI face à Google, dont la solution concurrente Gemini Live gagne rapidement du terrain. Au-delà des smartphones, cette capacité à appréhender le monde visuel en direct constitue une base technologique essentielle pour alimenter les futurs équipements matériels sur lesquels travaille l'entreprise californienne."
-  ],
-  "lexique": [
-   {
-    "terme": "full-duplex",
-    "definition": "Technologie de communication permettant la transmission bidirectionnelle et simultanée d'informations, sans interruption entre la parole de l'utilisateur et celle de la machine."
-   },
-   {
-    "terme": "API",
-    "definition": "Interface de programmation qui permet à des développeurs externes d'intégrer les fonctionnalités d'un logiciel ou d'un modèle d'IA dans leurs propres applications."
-   },
-   {
-    "terme": "multimodalité",
-    "definition": "Capacité d'un modèle d'intelligence artificielle à traiter et croiser simultanément plusieurs types de données, comme le texte, la voix et l'image."
-   }
-  ],
-  "videos": [
-   "oVYmpYKPz2s"
-  ],
-  "image": {
-   "url": "https://i-blog.csdnimg.cn/direct/34d7fe0a1664413aa7dda3da059735a1.png",
-   "credit": "Photo : blog.csdn.net",
-   "lien": "https://blog.csdn.net/weixin_40425640/article/details/142996624",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le modèle full-duplex traite simultanément le flux vidéo capturé par la caméra ou l'écran du smartphone et le flux audio de l'utilisateur, permettant un échange vocal fluide et continu pendant que l'intelligence artificielle observe la scène.",
-   "innovation": "L'intégration native d'une compréhension visuelle en temps réel sans latence perceptible, permettant d'interagir par la voix tout en montrant des objets physiques en mouvement ou des interfaces logicielles.",
-   "applications": "Traduction visuelle instantanée, assistance au bricolage et au dépannage d'appareils, aide visuelle pour personnes malvoyantes, et guidage numérique par partage d'écran.",
-   "limites": "L'accès complet avec vidéo et partage d'écran est réservé en priorité aux abonnements payants, et l'efficacité dépend de la qualité de connexion réseau ainsi que du cadrage de la caméra."
-  },
-  "format": "complet",
-  "sujetWikipedia": "ChatGPT",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.8-flash",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 76,
-  "niveau": "exceptionnel",
-  "meconnue": false,
-  "nbSources": 5,
-  "date": "2026-12-18T16:01:02.411Z",
-  "dateOriginale": "2026-12-18T16:00:00.000Z",
-  "majLe": "2026-12-19T09:09:05.017Z",
-  "sources": [
-   {
-    "nom": "TechCrunch - AI",
-    "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
-    "titre": "OpenAI adds live video chat to ChatGPT",
-    "date": "2026-12-18T16:00:00.000Z",
-    "langue": "en"
-   },
-   {
-    "nom": "The Decoder",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeUVzMW93NWZzWG15SF9LN1lBeWxFRnh6cENZYmdZb3hvaDFVUTl6WEN1NTBhbU1WYVFrNGx2cWVzSDEtVGZqWVZxY1Vzd2VMLXB1ZU5odDU0SndUZHhTeXFSSnFJR0JjSVJVVzYwcVFoOWJZRXhzZXRJWTkyWEYxN2FjR2JwWDZOblYtNDVEOG9aMHR4WjZnOXdxNGU?oc=5",
-    "titre": "OpenAI launches Skydive to let ChatGPT control computers via live video",
-    "date": "2026-12-14T20:08:32.000Z",
-    "langue": "en",
-    "extrait": "OpenAI launches Skydive to let ChatGPT control computers via live video. OpenAI launches Skydive to let ChatGPT control computers via live video The Decoder",
-    "verification": true
-   },
-   {
-    "nom": "news.lavx.hu",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPaHVnZG95M3BMRGNlZXZpelI1WEtjV2V2a0tFQndZMm8xcEk4TWt0N0dTZ2kyNC1LSC1Ka2N5RHBMeDQ5Y1d4ZjQ0ODlYY1NIQVg4ak9NZmxOME40cmlLZ0J2WFRqVl9GbkJ2dF9wRW5qSXU0UlhaMEJvaDJ0cnQ4ZnEtRjExMWxwLTdoY0x6Nm9kZw?oc=5",
-    "titre": "OpenAI adds email to ChatGPT dots and merges Chat with Work",
-    "date": "2026-12-15T18:01:09.000Z",
-    "langue": "en",
-    "extrait": "OpenAI adds email to ChatGPT dots and merges Chat with Work. OpenAI adds email to ChatGPT dots and merges Chat with Work news.lavx.hu",
-    "verification": true
-   },
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/tech/2404857-chatgpt-peut-desormais-ecouter-parler-et-voir-en-meme-temps-avec-gpt-live-1-2-il-analyse-ce-que-vous-filmez-en-temps-reel-et-intervient-de-lui-meme.html",
-    "titre": "ChatGPT peut désormais écouter, parler et voir en même temps : avec GPT-Live-1.2, il analyse ce que vous filmez en temps réel et intervient de lui-même",
-    "date": "2026-12-19T08:02:43.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-645169-gemini-helium-remplace-hydrogen-application-gemini-mode-auto-meme-prix.html",
-    "titre": "Gemini Helium remplace Hydrogen dans l'application Gemini, gratuitement en mode Auto et au même prix pour les développeurs",
-    "date": "2026-12-19T09:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 5,
-  "themeOK": true,
-  "photosOK": 2,
-  "videoFr": true,
-  "galerie": [
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/BMhfp5RLWWkQFAGznGQFFb.jpg",
-    "credit": "Photo : techradar.com",
-    "lien": "https://www.techradar.com/computing/artificial-intelligence/openai-launch-chatgpt-advanced-voice-mode-on-desktop-and-now-pcs-and-macs-can-join-the-conversation",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.forbes.com.mx/2023/02/chatgpt-1.webp",
-    "credit": "Photo : forbes.com.mx",
-    "lien": "https://forbes.com.mx/openai-presenta-chatgpt-4o-la-nueva-version-gratuita-mas-rapida-y-mejorada-del-chatbot/",
-    "ia": false
-   },
-   {
-    "url": "https://images.hindustantimes.com/tech/img/2023/01/14/960x540/OPENAI-CHATGPT-29_1673677367866_1673677367866_1673677380619_1673677380619.jpg",
-    "credit": "Photo : tech.hindustantimes.com",
-    "lien": "https://tech.hindustantimes.com/tech/news/openai-gives-chatgpt-the-ability-to-speak-in-five-different-voices-71695658987619.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.eyerys.com/sites/default/files/openai-chatgpt-45.webp",
-    "credit": "Photo : eyerys.com",
-    "lien": "https://www.eyerys.com/articles/news/openai-unleashes-api-chatgpt-and-whisper",
-    "ia": false
-   }
-  ]
  }
 ]
