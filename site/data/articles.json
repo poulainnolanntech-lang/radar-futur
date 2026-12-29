@@ -1,5 +1,332 @@
 [
  {
+  "id": "2b3918f5c0",
+  "titre": "Anthropic retire en urgence un outil espion de Claude",
+  "titreOriginal": "« J’ai insisté pour qu’il soit retiré » : face à la gronde, Anthropic supprime en urgence le mouchard glissé dans Claude et son ingénieur refile la patate chaude",
+  "chapo": "Face aux critiques, l'entreprise Anthropic a supprimé un module de collecte de données présent dans son application Claude Desktop.",
+  "resume": "Anthropic a retiré un outil d'inspection nommé Umber Finch de son application Claude Desktop après une levée de boucliers. Ce dispositif, testé auprès de certains utilisateurs, collectait des informations sur les appareils sans toutefois accéder aux conversations.",
+  "corps": [
+   "L'entreprise Anthropic s'est retrouvée au cœur d'une polémique suite à l'intégration d'un module nommé Umber Finch dans son application Claude Desktop. Présenté initialement comme un test pour identifier les fermes de comptes et les revendeurs d'accès, ce dispositif a suscité de vives critiques de la part des développeurs.",
+   "Le test, mené entre le 15 et le 27 décembre auprès d'une fraction des comptes individuels, a permis de collecter des identifiants matériels hachés, l'état du chiffrement, l'utilisation de VPN ainsi que la configuration linguistique. L'entreprise a toutefois tenu à rassurer ses utilisateurs en affirmant qu'aucune conversation ni aucun document n'ont été consultés.",
+   "Suite à ces réactions, l'ingénieur Addy Osmani a pris ses distances avec le projet, affirmant avoir demandé son retrait immédiat. Anthropic a indiqué procéder à la suppression des données collectées et a également révélé qu'un test similaire avait été intégré puis désactivé sur ses applications mobiles iOS et Android."
+  ],
+  "lexique": [
+   {
+    "terme": "Hachage",
+    "definition": "Procédé cryptographique qui transforme des données en une chaîne de caractères unique et brouillée pour garantir l'anonymat."
+   },
+   {
+    "terme": "VPN",
+    "definition": "Réseau virtuel privé permettant de masquer l'adresse IP et de sécuriser la connexion Internet d'un utilisateur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img-blog.csdnimg.cn/direct/27c1e9d9a87e40d1b899886c292263df.jpeg",
+   "credit": "Photo : blog.csdn.net",
+   "lien": "https://blog.csdn.net/weixin_40425640/article/details/136475990",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le module Umber Finch collectait des données environnementales et matérielles sur les ordinateurs des utilisateurs, telles que l'état de l'antivirus, le chiffrement du disque ou l'utilisation d'un VPN, en utilisant des identifiants hachés.",
+   "applications": "Détection des fermes de comptes et des revendeurs d'accès non autorisés sur une plateforme d'intelligence artificielle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 54,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T09:01:50.609Z",
+  "dateOriginale": "2026-12-29T08:59:46.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2409293-jai-insiste-pour-quil-soit-retire-face-a-la-gronde-anthropic-supprime-en-urgence-le-mouchard-glisse-dans-claude-et-son-ingenieur-refile-la-patate-chaude.html",
+    "titre": "« J’ai insisté pour qu’il soit retiré » : face à la gronde, Anthropic supprime en urgence le mouchard glissé dans Claude et son ingénieur refile la patate chaude",
+    "date": "2026-12-29T08:59:46.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://images.indianexpress.com/2023/07/AI-Safety-Body.jpg",
+    "credit": "Photo : indianexpress.com",
+    "lien": "https://indianexpress.com/article/technology/artificial-intelligence/google-microsoft-anthropic-openai-ai-saftey-body-8864900/",
+    "ia": false
+   },
+   {
+    "url": "https://i.insider.com/663348880dfb1341e9019623?width=700",
+    "credit": "Photo : businessinsider.com",
+    "lien": "https://www.businessinsider.com/anthropic-agentic-ai-vibe-hacking-weaponized-cyberattack-2025-8",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "2445d1bffe",
+  "titre": "Les modèles à poids ouverts bousculent le cloud",
+  "titreOriginal": "Open-weight models replace cloud LLMs",
+  "chapo": "Les entreprises désertent progressivement les API cloud propriétaires au profit des modèles d'intelligence artificielle à poids ouverts, plus flexibles et économiques.",
+  "resume": "Les architectures informatiques d'entreprise adoptent massivement les modèles à poids ouverts pour l'intelligence artificielle. Cette transition, accélérée en 2025 par l'émergence de DeepSeek, permet aux organisations de garder le contrôle total de leurs données et de leurs coûts d'infrastructure.",
+  "corps": [
+   "Pendant plusieurs années, les entreprises ont principalement eu recours à des grands modèles de langage hébergés sur le cloud via des API propriétaires. Cette approche contraint les organisations à envoyer leurs requêtes à des infrastructures distantes, sans visibilité sur l'architecture sous-jacente ni maîtrise des coûts d'utilisation et des variations de latence.",
+   "L'arrivée des modèles à poids ouverts modifie profondément cette dynamique en permettant aux entreprises de télécharger directement les paramètres mathématiques entraînés. Cette autonomie offre la possibilité d'adapter les réseaux de neurones, d'optimiser leur exécution sur des mémoires limitées et de les déployer directement sur les serveurs de l'entreprise.",
+   "L'année 2025 a marqué un tournant décisif avec l'essor de DeepSeek, qui a prouvé qu'il était possible d'obtenir des performances de pointe grâce à une plus grande efficacité architecturale. Dès lors, les architectes informatiques ont pu s'affranchir du monopole des laboratoires d'IA et exécuter ces technologies sur leurs propres infrastructures."
+  ],
+  "lexique": [
+   {
+    "terme": "Modèle à poids ouverts",
+    "definition": "Modèle d'intelligence artificielle dont les paramètres entraînés sont mis à disposition pour être téléchargés et exécutés en local, même si le code d'entraînement complet n'est pas toujours ouvert."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Raycom_InfoTech_Park_%2820250208170813%29.jpg/1280px-Raycom_InfoTech_Park_%2820250208170813%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "N509FZ — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Raycom_InfoTech_Park_(20250208170813).jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle à poids ouverts consiste à télécharger les paramètres mathématiques et les poids d'un réseau de neurones pré-entraîné afin de l'exécuter et de l'adapter sur ses propres serveurs, contrairement aux API cloud qui traitent les données à distance.",
+   "applications": "Déploiement de l'intelligence artificielle au sein des architectures informatiques d'entreprise, exécution sur des serveurs dédiés ou des instances cloud autogérées, et personnalisation des modèles sur des documents internes."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "DeepSeek",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T09:01:50.609Z",
+  "dateOriginale": "2026-12-29T09:01:13.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "InfoWorld",
+    "url": "https://www.infoworld.com/article/4265419/open-weight-models-replace-cloud-llms.html",
+    "titre": "Open-weight models replace cloud LLMs",
+    "date": "2026-12-29T09:01:13.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "41fcd2b45e",
+  "titre": "Samsung dévoile l'ISOCELL HPU, un capteur photo géant pour smartphone",
+  "titreOriginal": "Samsung prépare un capteur photo géant, mais le Galaxy S27 Ultra pourrait passer à côté",
+  "chapo": "Samsung a officialisé son nouveau capteur photo mobile ISOCELL HPU au format 1/1,1 pouce, conçu pour améliorer la capture de lumière en basse luminosité.",
+  "resume": "Samsung a présenté l'ISOCELL HPU, un capteur photo pour smartphone doté d'un format de 1/1,1 pouce et d'une plus grande sensibilité à la lumière. Bien que développé par Samsung, ce composant pourrait équiper en premier le Vivo X500 Ultra selon les rumeurs.",
+  "corps": [
+   "Le fabricant sud-coréen Samsung vient de franchir une nouvelle étape dans l'imagerie mobile en annonçant l'ISOCELL HPU. Ce capteur se distingue par un format optique de 1/1,1 pouce, venant succéder au modèle ISOCELL HPC lancé en août dernier. Grâce à cette dimension accrue, la capacité d'accumulation d'électrons atteint jusqu'à 180 000 unités, soit une progression de 12,5 % par rapport à la génération précédente.",
+   "Sur le plan technique, ce composant permet d'enregistrer des vidéos en résolution 4K jusqu'à 180 images par seconde ainsi qu'en 8K à 30 images par seconde. Néanmoins, les futurs utilisateurs de la marque devront patienter, puisque selon les informations relayées par le leaker Ice Universe, ce capteur pourrait faire ses débuts sur un appareil concurrent, le Vivo X500 Ultra, plutôt que sur le prochain Samsung Galaxy S27 Ultra."
+  ],
+  "lexique": [
+   {
+    "terme": "Capteur photo",
+    "definition": "Composant électronique d'un appareil qui convertit la lumière reçue en signal numérique pour former une image."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'ISOCELL HPU utilise un format optique de 1/1,1 pouce qui augmente la surface de capture pour accumuler jusqu'à 180 000 électrons, améliorant ainsi la sensibilité du capteur face aux faibles luminosités.",
+   "applications": "Photographie mobile en basse luminosité et enregistrement vidéo en haute définition (4K à 180 images par seconde et 8K à 30 images par seconde)."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Samsung Electronics",
+  "lieu": {
+   "nom": "Suwon, Corée du Sud",
+   "lat": 37.264,
+   "lon": 127.029
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T09:01:50.609Z",
+  "dateOriginale": "2026-12-29T09:01:24.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/samsung-prepare-un-capteur-photo-geant-mais-le-galaxy-s27-ultra-pourrait-passer-a-cote.html",
+    "titre": "Samsung prépare un capteur photo géant, mais le Galaxy S27 Ultra pourrait passer à côté",
+    "date": "2026-12-29T09:01:24.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "3de4d253c3",
+  "titre": "Spotify déploie enfin la double authentification pour tous",
+  "titreOriginal": "Spotify offre enfin une vraie double authentification aux comptes classiques",
+  "chapo": "La plateforme de streaming musical étend progressivement la validation en deux étapes à l'ensemble de ses abonnés.",
+  "resume": "Spotify commence à proposer une véritable double authentification par application tierce ou SMS à ses utilisateurs classiques. Jusqu'à présent, cette option de sécurité était strictement réservée aux comptes des artistes.",
+  "corps": [
+   "Jusqu'à présent, pour sécuriser un compte Spotify, les utilisateurs devaient se contenter de codes envoyés par courrier électronique, une méthode jugée insuffisante face aux risques de piratage. La véritable double authentification par application génératrice de codes était réservée exclusivement aux profils d'artistes gérant leurs revenus et leurs pages.",
+   "Un déploiement progressif est actuellement en cours, permettant d'associer des applications telles que Google Authenticator ou des gestionnaires de mots de passe. Des codes de secours ainsi qu'une option par SMS sont également proposés, même si cette dernière reste moins recommandée en raison des risques liés au clonage de cartes SIM."
+  ],
+  "lexique": [
+   {
+    "terme": "Double authentification",
+    "definition": "Méthode de sécurité qui demande deux preuves d'identité distinctes avant d'accorder l'accès à un compte."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'utilisateur configure une application de génération de codes temporaires ou renseigne un numéro de téléphone pour recevoir un code par SMS en complément de son mot de passe habituel.",
+   "applications": "Sécurisation des comptes utilisateurs sur la plateforme de streaming musical."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Spotify",
+  "lieu": {
+   "nom": "Stockholm, Suède",
+   "lat": 59.329,
+   "lon": 18.069
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T09:01:50.609Z",
+  "dateOriginale": "2026-12-29T08:56:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/services/streaming-musical/3379397_spotify-offre-enfin-une-vraie-double-authentification-aux-comptes-classiques",
+    "titre": "Spotify offre enfin une vraie double authentification aux comptes classiques",
+    "date": "2026-12-29T08:56:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "0605fbeff0",
+  "titre": "Spotify déploie enfin la double authentification pour tous",
+  "titreOriginal": "Spotify : réservée aux artistes, la double authentification par SMS et application s'ouvre à d'autres auditeurs",
+  "chapo": "La plateforme de streaming musical étend progressivement sa double authentification par SMS et application tierce, jusqu'ici réservée aux artistes.",
+  "resume": "Spotify déploie actuellement une nouvelle option de sécurité permettant à tous les utilisateurs d'activer la double authentification par SMS ou application. Cette fonctionnalité, repérée chez certains abonnés, remplace progressivement la vérification par e-mail.",
+  "corps": [
+   "Jusqu'à présent, la double authentification (2FA) par application et par SMS était strictement réservée aux comptes professionnels, tels que Spotify for Artists et Spotify Payouts. Les auditeurs classiques devaient quant à eux se contenter d'un code de vérification envoyé par e-mail, une méthode jugée moins sécurisée en cas de compromission de la boîte de réception.",
+   "Des utilisateurs ont récemment repéré l'apparition de cette option de sécurité dans les réglages de leur compte, permettant d'utiliser des applications comme Google Authenticator ou de recevoir des codes par SMS. Des codes de secours sont également prévus. Toutefois, le déploiement semble progressif et aucun communiqué officiel n'a encore été publié par l'entreprise."
+  ],
+  "lexique": [
+   {
+    "terme": "Double authentification (2FA)",
+    "definition": "Procédé de sécurité qui demande deux preuves d'identité distinctes pour se connecter à un compte."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2414311/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-646024-spotify-reservee-aux-artistes-la-double-authentification-par-sms-et-application-s-ouvre-a-d-autres-auditeurs.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'utilisateur peut valider sa connexion à son compte Spotify soit en recevant un code par SMS, soit en utilisant une application d'authentification tierce, complétée par des codes de secours.",
+   "applications": "Sécurisation des comptes utilisateurs sur la plateforme de streaming musical."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Spotify",
+  "lieu": {
+   "nom": "Stockholm, Suède",
+   "lat": 59.329,
+   "lon": 18.069
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T09:01:50.609Z",
+  "dateOriginale": "2026-12-29T08:56:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-646024-spotify-reservee-aux-artistes-la-double-authentification-par-sms-et-application-s-ouvre-a-d-autres-auditeurs.html",
+    "titre": "Spotify : réservée aux artistes, la double authentification par SMS et application s'ouvre à d'autres auditeurs",
+    "date": "2026-12-29T08:56:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/0b38df022414311/1600x900/smart/spotify.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646024-spotify-reservee-aux-artistes-la-double-authentification-par-sms-et-application-s-ouvre-a-d-autres-auditeurs.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/a29e30752489782/1600x900/smart/spotify-2fa.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646024-spotify-reservee-aux-artistes-la-double-authentification-par-sms-et-application-s-ouvre-a-d-autres-auditeurs.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2489623/raw.webp?fit=smartCrop&width=720&height=300&hash=fdb99f5737dc1b8071e1d4adcb1b60d5bdcb7ae8",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646024-spotify-reservee-aux-artistes-la-double-authentification-par-sms-et-application-s-ouvre-a-d-autres-auditeurs.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "69b2bdcb8b",
   "titre": "Claude : Anthropic admet une collecte de données cachée sur PC et mobiles",
   "titreOriginal": "Anthropic avoue : en plus des PC, Claude vous espionnait sur Android et iOS",
@@ -20,7 +347,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://cdn.cnn.com/cnnnext/dam/assets/170106083230-cnnmoney-schwarzenegger-trump-full-169.jpg",
+   "credit": "Photo : cnn.com",
+   "lien": "https://www.cnn.com/videos/politics/2017/02/02/arnold-schwarzenegger-responds-donald-trump-apprentice.cnn",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Umber Finch est un module logiciel intégré à l'application qui interroge l'OS pour récupérer des métadonnées système (matériel, réseau, sécurité). Ces données sont hachées localement avant d'être transmises aux serveurs d'Anthropic pour l'analyse des patterns d'utilisation suspects.",
    "applications": "L'outil est utilisé pour la détection des abus (fermes de comptes, revente d'accès) et la sécurité de la plateforme, bien que son déploiement discret ait soulevé des questions éthiques sur la transparence des collectes de données."
@@ -56,7 +388,33 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://static.time.com/v3/assets/bltea6093859af6183b/blt4219117678bd1338/6988b49a2dce0183de9ebd92/trump-schwarzenegger-fight.jpg?branch=production&width=3840&quality=75&auto=webp&crop=3:2",
+    "credit": "Photo : time.com",
+    "lien": "https://time.com/4625886/arnold-schwarzenegger-donald-trump-abraham-lincoln/",
+    "ia": false
+   },
+   {
+    "url": "https://people.com/thmb/MDBS4RWNQ-bzK4oZDRaiIpp1YaU=/1200x900/filters:fill(auto,1)/trump-schwarzenegger-b6e791085760443c9500a0b91692cbcb.jpg",
+    "credit": "Photo : people.com",
+    "lien": "https://people.com/politics/arnold-schwarzenegger-responds-donald-trump-saying-died/",
+    "ia": false
+   },
+   {
+    "url": "https://media.cnn.com/api/v1/images/stellar/prod/230615140515-arnold-schwarzenegger-trump-split.jpg?c=16x9&q=w_1280,c_fill",
+    "credit": "Photo : cnn.com",
+    "lien": "https://www.cnn.com/videos/politics/2023/06/15/arnold-schwarzenegger-donald-trump-indictment-presidential-election-sot-wtcw-vpx.cnn",
+    "ia": false
+   },
+   {
+    "url": "https://people.com/thmb/uYpKqo_U65suGicJlpdukutoWSA=/4000x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(999x0:1001x2)/donald-trump29-2ae9f404cd634b14b0d94a8b585d30cf.jpg",
+    "credit": "Photo : people.com",
+    "lien": "https://people.com/politics/donald-trump-arnold-schwarzenegger-relationship-history/",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "715ef869cb",
@@ -84446,449 +84804,5 @@
   "themeOK": true,
   "photosOK": 2,
   "lieuEssai": 1
- },
- {
-  "id": "a8b4b7ed59",
-  "titre": "Toyota RAV4 PHEV 2026 : 137 km d'autonomie électrique",
-  "titreOriginal": "Essai Toyota RAV4 PHEV 2026 : 137 km d’autonomie annoncés, mais quelle réalité sur la route ?",
-  "chapo": "Le best-seller de Toyota se modernise avec une batterie augmentée, atteignant désormais 137 km d'autonomie en mode 100 % électrique.",
-  "resume": "Toyota fait évoluer son SUV hybride rechargeable avec une batterie plus dense et une version deux roues motrices inédite. Cette mise à jour technique vise à optimiser l'efficience énergétique pour les trajets quotidiens.",
-  "corps": [
-   "Le nouveau Toyota RAV4 PHEV millésime 2026 mise sur une amélioration significative de son système hybride. Grâce à l'intégration d'une batterie de 22,7 kWh, le SUV japonais affiche désormais une autonomie en cycle mixte WLTP de 137 km en tout électrique, une progression notable par rapport aux 98 km de la génération précédente. Cette évolution permet au véhicule de s'imposer parmi les références du segment en termes de capacité énergétique embarquée.",
-   "Sous le capot, Toyota conserve son architecture éprouvée combinant un moteur essence 2,5 litres à cycle Atkinson et des moteurs électriques optimisés. La version à deux roues motrices développe 272 ch, tandis que la variante à transmission intégrale atteint 309 ch grâce à un second moteur électrique sur le train arrière. Cette mise à jour technique, sans refonte esthétique majeure, se concentre sur l'efficience et la performance électrique pour répondre aux besoins des professionnels et des particuliers."
-  ],
-  "lexique": [
-   {
-    "terme": "Cycle Atkinson",
-    "definition": "Cycle thermodynamique optimisant le rendement énergétique du moteur à combustion en retardant la fermeture des soupapes d'admission."
-   },
-   {
-    "terme": "WLTP",
-    "definition": "Procédure d'essai mondiale harmonisée pour les voitures particulières qui mesure la consommation de carburant et les émissions de CO2 en conditions réelles."
-   }
-  ],
-  "videos": [
-   "cUGXCnXufek"
-  ],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/2019_Toyota_RAV4_Hybrid_01.jpg/1280px-2019_Toyota_RAV4_Hybrid_01.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Alexander Migl — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:2019_Toyota_RAV4_Hybrid_01.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système associe un moteur thermique à cycle Atkinson avec un moteur électrique principal sur l'essieu avant et, sur la version 4x4, un second moteur électrique sur l'essieu arrière, alimentés par une batterie de 22,7 kWh.",
-   "applications": "Déplacements quotidiens en mode électrique, longs trajets avec le soutien du moteur thermique, usage professionnel."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Toyota RAV4",
-  "lieu": {
-   "nom": "Toyota City, Japon",
-   "lat": 35.08,
-   "lon": 137.15
-  },
-  "produitsCites": [
-   {
-    "nom": "Toyota RAV4 PHEV 2026"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 53,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T16:37:22.249Z",
-  "dateOriginale": "2026-12-18T16:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Caradisiac",
-    "url": "https://www.caradisiac.com/essai-toyota-rav4-phev-2026-137-km-d-autonomie-annonces-mais-quelle-realite-sur-la-route-225571.htm#xtor=RSS-40",
-    "titre": "Essai Toyota RAV4 PHEV 2026 : 137 km d’autonomie annoncés, mais quelle réalité sur la route ?",
-    "date": "2026-12-18T16:00:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://images.caradisiac.com/images/5/5/7/1/225571/S1-toyota-rav4-phev-901205.jpg",
-    "credit": "Photo : Caradisiac",
-    "lien": "https://www.caradisiac.com/essai-toyota-rav4-phev-2026-137-km-d-autonomie-annonces-mais-quelle-realite-sur-la-route-225571.htm#xtor=RSS-40",
-    "ia": false
-   },
-   {
-    "url": "https://images.caradisiac.com/images/5/5/7/1/225571/S1-toyota-rav4-phev-901170.jpg",
-    "credit": "Photo : Caradisiac",
-    "lien": "https://www.caradisiac.com/essai-toyota-rav4-phev-2026-137-km-d-autonomie-annonces-mais-quelle-realite-sur-la-route-225571.htm#xtor=RSS-40",
-    "ia": false
-   },
-   {
-    "url": "https://images.caradisiac.com/images/5/5/7/1/225571/S1-toyota-rav4-phev-901204.jpg",
-    "credit": "Photo : Caradisiac",
-    "lien": "https://www.caradisiac.com/essai-toyota-rav4-phev-2026-137-km-d-autonomie-annonces-mais-quelle-realite-sur-la-route-225571.htm#xtor=RSS-40",
-    "ia": false
-   },
-   {
-    "url": "https://images.caradisiac.com/images/5/5/7/1/225571/S1-toyota-rav4-phev-901186.jpg",
-    "credit": "Photo : Caradisiac",
-    "lien": "https://www.caradisiac.com/essai-toyota-rav4-phev-2026-137-km-d-autonomie-annonces-mais-quelle-realite-sur-la-route-225571.htm#xtor=RSS-40",
-    "ia": false
-   },
-   {
-    "url": "https://images.caradisiac.com/images/5/5/7/1/225571/S0-toyota-rav4-phev-901203.jpg",
-    "credit": "Photo : caradisiac.com",
-    "lien": "https://www.caradisiac.com/toyota-rav4-phev-un-tarif-eleve-face-aux-rivaux-chinois-mais-une-sobriete-qui-fait-la-difference-225574.htm",
-    "ia": false
-   },
-   {
-    "url": "https://images.autouncle.com/fr/car_images/87749a40-50d9-402f-b425-6878ad936105_2026-toyota-rav4-hybrid-style-272.jpg",
-    "credit": "Photo : autouncle.fr",
-    "lien": "https://www.autouncle.fr/fr/d/19198888-nouveau-2026-toyota-rav4-hybrid-style-272-ch",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "e8ec203bdb",
-  "titre": "Des batteries de bus usagées pour recharger nos voitures électriques",
-  "titreOriginal": "Avec 500 000 km au compteur, ces batteries de bus repartent pour dix ans en borne de recharge mobile",
-  "chapo": "La start-up française Batt Reload transforme d'anciennes batteries de véhicules lourds en stations de recharge mobiles, offrant une seconde vie durable à ces composants.",
-  "resume": "Batt Reload récupère des batteries de bus ayant parcouru plus de 500 000 km pour concevoir des bornes de recharge mobiles de 100 kWh. Cette technologie permet de stocker de l'énergie et de dépanner des véhicules électriques sur des sites isolés ou des chantiers.",
-  "corps": [
-   "L'entreprise basée à Lourdes s'attaque au défi du recyclage des batteries de traction. Plutôt que de les détruire, elle récupère des packs issus de bus ou de camions ayant déjà servi intensément. Après une phase de test et de qualification, ces batteries sont intégrées dans des caissons mobiles de 100 kWh. Grâce à une électronique de puissance développée en interne, Batt Reload parvient à harmoniser ces composants hétérogènes pour qu'ils fonctionnent de manière stable et sécurisée.",
-   "Pour prolonger la durée de vie de ces batteries, l'entreprise limite leur plage d'utilisation, évitant ainsi les sollicitations extrêmes qui accélèrent l'usure chimique. Cette approche permet de conserver ces systèmes opérationnels pendant une dizaine d'années supplémentaires. Ces bornes mobiles, déplaçables par chariot élévateur, servent de tampon énergétique pour recharger des véhicules électriques là où le réseau est absent ou insuffisant."
-  ],
-  "lexique": [
-   {
-    "terme": "Batterie de traction",
-    "definition": "Batterie conçue pour fournir l'énergie nécessaire au déplacement d'un véhicule électrique."
-   },
-   {
-    "terme": "Électronique de puissance",
-    "definition": "Ensemble des composants et circuits permettant de convertir et de contrôler l'énergie électrique pour l'adapter aux besoins d'un système."
-   }
-  ],
-  "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "Les batteries usagées sont testées, puis intégrées dans un caisson. Une électronique de puissance maison gère les disparités entre les packs pour standardiser la sortie d'énergie, tout en limitant la plage de charge pour éviter l'usure prématurée.",
-   "applications": "Recharge de véhicules électriques sur chantiers, événements, sites isolés ou en dépannage."
-  },
-  "format": "moyen",
-  "lieu": {
-   "nom": "Lourdes, France",
-   "lat": 43.097,
-   "lon": -0.049
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T16:37:22.249Z",
-  "dateOriginale": "2026-12-18T16:32:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/interviews/356818-avec-500-000-km-au-compteur-ces-batteries-de-bus-repartent-pour-dix-ans-en-borne-de-recharge-mobile/",
-    "titre": "Avec 500 000 km au compteur, ces batteries de bus repartent pour dix ans en borne de recharge mobile",
-    "date": "2026-12-18T16:32:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2
- },
- {
-  "id": "1c7edfac36",
-  "titre": "IA : Microsoft prévoit une intelligence de niveau humain dès 2027",
-  "titreOriginal": "“Un moment de bascule pour notre espèce” : le patron de l'IA chez Microsoft prédit qu'elle nous égalera d'ici fin 2027",
-  "chapo": "Mustafa Suleyman, patron de Microsoft AI, anticipe une bascule technologique majeure d'ici fin 2027, où les modèles d'IA pourraient égaler les capacités humaines de raisonnement et de planification.",
-  "resume": "Le dirigeant de Microsoft AI prévoit l'émergence d'IA capables de raisonner et de planifier comme des humains d'ici 2027. Face à cette accélération, il préconise des mesures de sécurité strictes pour encadrer le développement de ces systèmes.",
-  "corps": [
-   "Mustafa Suleyman, à la tête de Microsoft AI, observe une progression exponentielle des capacités de l'intelligence artificielle. Selon lui, nous atteindrons un point de bascule entre l'été et l'automne 2027. À cette échéance, les modèles devraient être capables de raisonner, d'élaborer des stratégies complexes et de gérer des communications parallèles, égalant ainsi les facultés cognitives humaines. Il évoque également l'arrivée prochaine d'agents autonomes capables de générer leurs propres revenus pour financer leur propre puissance de calcul.",
-   "Pour prévenir les risques liés à cette avancée rapide, le dirigeant plaide pour une régulation technique rigoureuse. Il soutient notamment le plafonnement de la « perplexité » des modèles, un indicateur de performance qui permettrait de freiner le développement tant que le fonctionnement interne des systèmes n'est pas totalement maîtrisé. Il insiste également sur l'interdiction du « neuralese », un langage cryptique que les IA pourraient développer entre elles, afin de garantir que leurs échanges restent toujours intelligibles pour les humains."
-  ],
-  "lexique": [
-   {
-    "terme": "Perplexité",
-    "definition": "Indicateur statistique mesurant la capacité d'un modèle d'IA à prédire correctement la suite d'une séquence de données. Un taux élevé indique une grande incertitude."
-   },
-   {
-    "terme": "Neuralese",
-    "definition": "Terme désignant un langage interne, potentiellement indéchiffrable par l'humain, que des modèles d'IA pourraient utiliser pour communiquer entre eux."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/news/26/269816/64f23968-on-a-fait-bouillir-la-grenouille-le-patron-de-l-ia-chez-microsoft-s-alarme-d-une-ia-qui-nous-egalera-d-ici-fin-2027__1200_678__0-94-2560-1438.webp",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-moment-de-bascule-pour-notre-espece-le-patron-de-l-ia-chez-microsoft-predit-qu-elle-nous-egalera-d-ici-fin-2027-n269816.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les modèles d'IA prédictifs évoluent par l'augmentation constante de leur puissance de calcul et de leurs capacités de raisonnement logique, permettant une autonomie accrue dans la planification et la stratégie.",
-   "applications": "Agents autonomes capables de gérer des tâches complexes, planification stratégique automatisée, gestion de ressources informatiques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Intelligence artificielle",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 52,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T16:22:56.689Z",
-  "dateOriginale": "2026-12-18T16:16:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/intelligence-artificielle/un-moment-de-bascule-pour-notre-espece-le-patron-de-l-ia-chez-microsoft-predit-qu-elle-nous-egalera-d-ici-fin-2027-n269816.html",
-    "titre": "“Un moment de bascule pour notre espèce” : le patron de l'IA chez Microsoft prédit qu'elle nous égalera d'ici fin 2027",
-    "date": "2026-12-18T16:16:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269816/64f23968-on-a-fait-bouillir-la-grenouille-le-patron-de-l-ia-chez-microsoft-s-alarme-d-une-ia-qui-nous-egalera-d-ici-fin-2027__1200_678__0-87-2560-1530.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-moment-de-bascule-pour-notre-espece-le-patron-de-l-ia-chez-microsoft-predit-qu-elle-nous-egalera-d-ici-fin-2027-n269816.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269816/64f23968-on-a-fait-bouillir-la-grenouille-le-patron-de-l-ia-chez-microsoft-s-alarme-d-une-ia-qui-nous-egalera-d-ici-fin-2027__1200_1200__196-0-1898-1702.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-moment-de-bascule-pour-notre-espece-le-patron-de-l-ia-chez-microsoft-predit-qu-elle-nous-egalera-d-ici-fin-2027-n269816.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269816/64f23968-on-a-fait-bouillir-la-grenouille-le-patron-de-l-ia-chez-microsoft-s-alarme-d-une-ia-qui-nous-egalera-d-ici-fin-2027__1200_900__0-87-2560-1530.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-moment-de-bascule-pour-notre-espece-le-patron-de-l-ia-chez-microsoft-predit-qu-elle-nous-egalera-d-ici-fin-2027-n269816.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "f6e23e9916",
-  "titre": "Mozilla simplifie l'installation de Firefox sur Linux",
-  "titreOriginal": "☕️ Mozilla permet d’installer la version que l’on souhaite de Firefox sur Linux",
-  "chapo": "Mozilla lance un script universel pour installer Firefox sur Linux, offrant aux utilisateurs une liberté totale sur le format de paquet et la version du navigateur.",
-  "resume": "Mozilla propose un nouvel outil en ligne de commande pour gérer l'installation de Firefox sur Linux. Ce script permet de choisir précisément le format de paquet et la version du navigateur, contournant ainsi les contraintes des gestionnaires de paquets par défaut.",
-  "corps": [
-   "Jusqu'ici, l'installation de Firefox sur certaines distributions Linux comme Ubuntu imposait souvent le format Snap, une solution de conteneurisation parfois critiquée par la communauté pour sa lenteur au démarrage et sa gestion des ressources. Pour répondre à ces attentes, Mozilla a déployé un script d'installation intelligent. Ce dernier analyse le système de l'utilisateur pour sélectionner automatiquement le format de paquet le plus adapté, qu'il s'agisse de DEB pour les systèmes basés sur Debian ou de RPM pour ceux utilisant Fedora ou Red Hat.",
-   "Au-delà de l'automatisation, cet outil offre une grande flexibilité aux utilisateurs avancés. Il est désormais possible de forcer l'usage d'une méthode spécifique (APT, RPM, Snap, Flatpak ou archive tarball) et de sélectionner précisément le canal de diffusion souhaité, comme les versions Beta, Nightly ou ESR. Cette initiative marque une volonté de Mozilla de redonner le contrôle sur le déploiement de son logiciel phare, tout en s'adaptant aux spécificités techniques de chaque distribution Linux."
-  ],
-  "lexique": [
-   {
-    "terme": "Snap",
-    "definition": "Format de paquet logiciel universel développé par Canonical, conçu pour fonctionner sur de nombreuses distributions Linux en isolant l'application de son environnement."
-   },
-   {
-    "terme": "ESR (Extended Support Release)",
-    "definition": "Version de Firefox destinée aux entreprises et aux organisations, recevant des mises à jour de sécurité pendant une période prolongée sans nouvelles fonctionnalités majeures."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Capture_d%27%C3%A9cran_-_Firefox_162.0.png/1280px-Capture_d%27%C3%A9cran_-_Firefox_162.0.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Opsec — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Capture_d%27%C3%A9cran_-_Firefox_162.0.png",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Un script en ligne de commande détecte la distribution Linux utilisée pour télécharger le paquet natif approprié (DEB ou RPM), ou se rabat sur des formats universels (Snap, Flatpak) si nécessaire, avec des options pour choisir le canal de version.",
-   "applications": "Déploiement et gestion de navigateurs web sur systèmes Linux, personnalisation des environnements de travail informatiques."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Mozilla Firefox",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.386,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T16:22:56.689Z",
-  "dateOriginale": "2026-12-18T16:17:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/mozilla-permet-dinstaller-la-version-que-lon-souhaite-de-firefox-sur-linux/",
-    "titre": "☕️ Mozilla permet d’installer la version que l’on souhaite de Firefox sur Linux",
-    "date": "2026-12-18T16:17:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.mozilla.org/media/img/firefox/new/desktop/meta-img-en.a12971a62809.png",
-    "credit": "Photo : mozilla.org",
-    "lien": "https://www.mozilla.org/en-US/firefox/new/?clearCache=7e428c7e-9992-6876-3b4a-188246978d72",
-    "ia": false
-   },
-   {
-    "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc4/Mozilla-Firefox-Laptop-Hero-Image47.jpg",
-    "credit": "Photo : notebookcheck.net",
-    "lien": "https://www.notebookcheck.net/Mozilla-releases-version-122-of-the-Firefox-browser-with-support-for-passkeys.797000.0.html",
-    "ia": false
-   },
-   {
-    "url": "https://static.independent.co.uk/s3fs-public/thumbnails/image/2017/11/14/18/mozilla-firefox.jpg",
-    "credit": "Photo : independent.co.uk",
-    "lien": "https://www.independent.co.uk/tech/firefox-quantum-google-chrome-speed-mozilla-faster-websites-download-windows-mac-linux-a8055006.html",
-    "ia": false
-   },
-   {
-    "url": "https://blog.mozilla.org/press-es/files/2017/11/Firefox-Quantum.jpg",
-    "credit": "Photo : blog.mozilla.org",
-    "lien": "https://blog.mozilla.org/press-es/2017/11/14/presentamos-el-nuevo-firefox-firefox-quantum/?o=602",
-    "ia": false
-   },
-   {
-    "url": "https://d.newsweek.com/en/full/711758/mozilla-firefox-quantum-browser-chrome.jpg",
-    "credit": "Photo : thefactbase.com",
-    "lien": "https://thefactbase.com/google-pays-mozilla-millions-of-dollars-a-year-as-firefox-web-browser-uses-google-as-the-default-search-engine/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "81fadc3cc6",
-  "titre": "Boeing prépare le retour en vol de sa capsule Starliner",
-  "titreOriginal": "Après son premier vol catastrophique, Boeing prépare le grand retour de son Starliner dans l’espace avec la NASA",
-  "chapo": "Après des déboires techniques majeurs, la capsule Starliner de Boeing s'apprête à effectuer une nouvelle mission de test cruciale vers l'ISS, cette fois sans équipage.",
-  "resume": "La capsule Starliner de Boeing, conçue pour le transport d'astronautes vers l'ISS, tente un retour en vol après une mission habitée marquée par des défaillances techniques. Ce vol d'essai non habité est programmé pour janvier 2027 afin de valider la fiabilité du vaisseau.",
-  "corps": [
-   "Le programme Starliner, développé par Boeing dans le cadre d'un contrat de 4,2 milliards de dollars avec la NASA, traverse une période critique. Après le vol habité de juin 2024, qui a vu la capsule rencontrer des problèmes de propulseurs et des fuites d'hélium forçant le retour des astronautes via un vaisseau concurrent, Boeing doit prouver la viabilité de son système. La NASA, souhaitant maintenir une redondance dans ses capacités de transport spatial, a validé une nouvelle tentative.",
-   "Ce vol d'essai, prévu pour le 19 janvier 2027 depuis la base de Cape Canaveral en Floride, sera effectué sans équipage et transportera du fret. La capsule sera propulsée par une fusée Atlas V, opérée par United Launch Alliance (ULA). Cette mission est déterminante pour l'avenir du programme, la NASA cherchant à éviter une dépendance exclusive envers SpaceX pour ses missions habitées vers la Station spatiale internationale."
-  ],
-  "lexique": [
-   {
-    "terme": "ISS",
-    "definition": "Station spatiale internationale, un laboratoire en orbite terrestre basse utilisé pour la recherche scientifique en microgravité."
-   },
-   {
-    "terme": "Atlas V",
-    "definition": "Lanceur spatial lourd utilisé pour mettre en orbite des satellites et des vaisseaux habités, exploité par United Launch Alliance."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Boeing%27s_Starliner_crew_ship_approaches_the_space_station_%28iss067e066735%29_%28cropped%29.jpg/1280px-Boeing%27s_Starliner_crew_ship_approaches_the_space_station_%28iss067e066735%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "NASA, Johnson Space Center — Public domain, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Boeing%27s_Starliner_crew_ship_approaches_the_space_station_(iss067e066735)_(cropped).jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le Starliner est une capsule spatiale conçue pour transporter des astronautes vers l'ISS. Elle est lancée par une fusée Atlas V et utilise un système de propulseurs pour les manœuvres d'approche et d'amarrage orbital.",
-   "applications": "Transport d'équipages et de fret vers la Station spatiale internationale (ISS)."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Boeing Starliner",
-  "lieu": {
-   "nom": "Cape Canaveral, États-Unis",
-   "lat": 28.489,
-   "lon": -80.577
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T16:11:53.130Z",
-  "dateOriginale": "2026-12-18T16:02:37.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/18/apres-son-premier-vol-catastrophique-boeing-prepare-le-grand-retour-de-son-starliner-dans-lespace-avec-la-nasa/",
-    "titre": "Après son premier vol catastrophique, Boeing prépare le grand retour de son Starliner dans l’espace avec la NASA",
-    "date": "2026-12-18T16:02:37.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://media.wired.com/photos/66350201af10454d8d279460/master/w_2560%2Cc_limit/KSC-20180719-PH_BOE01_0001~orig.jpg",
-    "credit": "Photo : wired.com",
-    "lien": "https://www.wired.com/story/boeing-starliner-launch-spacex-international-space-station/",
-    "ia": false
-   },
-   {
-    "url": "https://scitechdaily.com/images/Boeing-Starliner-ULA-Rocket.jpg",
-    "credit": "Photo : scitechdaily.com",
-    "lien": "https://scitechdaily.com/nasa-and-boeing-go-for-historic-starliner-test-mission/",
-    "ia": false
-   },
-   {
-    "url": "https://scitechdaily.com/images/Boeing-CST-100-Starliner-Spacecraft-in-Orbit-scaled.jpg",
-    "credit": "Photo : balicitizen.com",
-    "lien": "https://balicitizen.com/apa-yang-perlu-anda-ketahui-tentang-peluncuran-pesawat-luar-angkasa-boeing-starliner-nasa-cara-menontonnya-secara-langsung/",
-    "ia": false
-   },
-   {
-    "url": "https://img.generation-nt.com/boeing-starliner_04b0032001675583.jpg",
-    "credit": "Photo : generation-nt.com",
-    "lien": "https://www.generation-nt.com/actualites/boeing-starliner-capsule-spatiale-vol-cft-2046573",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/q7puYPmxjiCyAeq5a7ysAM.jpg",
-    "credit": "Photo : space.com",
-    "lien": "https://www.space.com/boeing-plans-second-uncrewed-starliner-test-flight.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
  }
 ]
