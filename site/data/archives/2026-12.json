@@ -142644,5 +142644,286 @@
     "ia": false
    }
   ]
+ },
+ {
+  "id": "87eecc20a4",
+  "titre": "Google lance EmbeddingGemma for Biomedicine, une IA pour l'imagerie médicale",
+  "titreOriginal": "☕️ Google lance un modèle à poids ouverts en biomédecine",
+  "chapo": "Google déploie un nouveau modèle d'intelligence artificielle à poids ouverts, conçu pour l'analyse spécialisée de données biomédicales et l'imagerie médicale, directement sur les appareils locaux.",
+  "resume": "Google a publié EmbeddingGemma for Biomedicine, une version spécialisée de son modèle multimodal Gemma 2. Ce système permet aux fabricants de matériel médical d'intégrer des capacités d'analyse avancée directement dans leurs équipements.",
+  "corps": [
+   "La firme de Mountain View enrichit son écosystème avec EmbeddingGemma for Biomedicine, un modèle d'IA de 740 millions de paramètres. Conçu pour être exécuté localement, sans nécessiter de connexion cloud constante, il est optimisé pour traiter des formats complexes tels que la radiologie, la mammographie, l'histopathologie ou encore la dermatologie. Cette approche permet une intégration facilitée dans des appareils portables ou des stations de travail médicales.",
+   "Au-delà de l'imagerie, ce modèle est capable d'analyser des dossiers cliniques, de la littérature scientifique et des données transcriptomiques. En rendant ce modèle à poids ouverts disponible sur la plateforme Hugging Face, Google offre aux développeurs et aux fabricants de dispositifs médicaux une base technologique pour concevoir des outils d'aide au diagnostic plus réactifs et respectueux de la confidentialité des données, puisque le traitement peut s'effectuer en local."
+  ],
+  "lexique": [
+   {
+    "terme": "Modèle à poids ouverts",
+    "definition": "Modèle d'IA dont les paramètres internes (les poids) sont accessibles au public, permettant aux développeurs de l'étudier, de l'adapter ou de l'intégrer dans leurs propres solutions."
+   },
+   {
+    "terme": "Transcriptomique",
+    "definition": "Étude de l'ensemble des ARN messagers produits lors de l'expression des gènes, permettant de comprendre l'état fonctionnel d'une cellule ou d'un tissu."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Gemma_icon.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Google DeepMind — Apache License 2.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Gemma_icon.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle s'appuie sur l'architecture EmbeddingGemma 2. Il utilise des techniques d'apprentissage automatique pour transformer des données médicales hétérogènes (images, textes, séquences génétiques) en représentations vectorielles exploitables pour des tâches de classification ou d'analyse.",
+   "applications": "Aide au diagnostic médical, analyse automatisée d'imagerie (radiologie, dermatologie), traitement de dossiers cliniques et recherche en transcriptomique."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google Gemma",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 56,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T16:01:02.411Z",
+  "dateOriginale": "2026-12-18T16:02:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/brief-article/google-lance-un-modele-a-poids-ouverts-en-biomedecine/",
+    "titre": "☕️ Google lance un modèle à poids ouverts en biomédecine",
+    "date": "2026-12-18T16:02:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "2a91b67558",
+  "titre": "Nvidia renforce le contrôle des utilisateurs de ses puces dans le cloud",
+  "titreOriginal": "Nvidia renforce la surveillance des utilisateurs de ses puces chez les fournisseurs cloud",
+  "chapo": "Pour se conformer aux restrictions d'exportation américaines, Nvidia impose désormais à ses partenaires cloud de surveiller l'identité réelle des clients finaux utilisant ses processeurs.",
+  "resume": "Face aux contournements des sanctions sur les semi-conducteurs, Nvidia exige de ses fournisseurs cloud une traçabilité accrue de leurs utilisateurs. Cette mesure vise à empêcher l'accès à distance à une puissance de calcul restreinte depuis des zones géographiques sous embargo.",
+  "corps": [
+   "La puissance de calcul des GPU Nvidia est devenue une ressource stratégique mondiale, soumise à des contrôles d'exportation stricts par le gouvernement américain, notamment vers la Chine. Jusqu'à présent, ces régulations se concentraient sur la vente physique des composants. Cependant, le modèle du cloud permet à des entreprises situées dans des pays sous embargo de louer à distance des serveurs équipés de ces puces, contournant ainsi les barrières douanières traditionnelles.",
+   "Pour pallier cette faille, Nvidia demande désormais aux fournisseurs de cloud, en particulier les opérateurs spécialisés (neoclouds), de mettre en place des procédures de vérification rigoureuses. Désormais, ces hébergeurs doivent identifier leurs utilisateurs finaux et garantir que les autorisations nécessaires auprès du département américain du Commerce ont été obtenues avant tout accès aux infrastructures. Cette stratégie de surveillance étendue, confirmée par la direction de l'entreprise, marque un tournant où le fabricant devient un acteur direct de la conformité internationale de ses produits."
+  ],
+  "lexique": [
+   {
+    "terme": "Neocloud",
+    "definition": "Opérateur de cloud spécialisé dans la location de ressources informatiques haute performance, souvent optimisées pour l'entraînement d'IA grâce à des GPU dédiés."
+   },
+   {
+    "terme": "GPU",
+    "definition": "Processeur graphique conçu pour effectuer des calculs parallèles massifs, indispensable au fonctionnement des modèles d'intelligence artificielle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/Jensne_Huang_e49fceef2d.webp",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nvidia-renforce-la-surveillance-des-utilisateurs-de-ses-puces-chez-les-fournisseurs-cloud",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les fournisseurs de cloud doivent désormais auditer l'identité de leurs clients et vérifier leurs autorisations d'exportation avant de leur accorder l'accès à des serveurs équipés de processeurs Nvidia, afin de bloquer les usages distants non autorisés.",
+   "applications": "Sécurisation des chaînes d'approvisionnement technologiques, respect des embargos sur les semi-conducteurs avancés et contrôle de l'usage de l'IA à haute performance."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Nvidia",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T16:01:02.411Z",
+  "dateOriginale": "2026-12-18T15:54:19.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nvidia-renforce-la-surveillance-des-utilisateurs-de-ses-puces-chez-les-fournisseurs-cloud",
+    "titre": "Nvidia renforce la surveillance des utilisateurs de ses puces chez les fournisseurs cloud",
+    "date": "2026-12-18T15:54:19.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/anssi_cisco_alerte_pare_feu_asa_ftd_ce6d1b62a5.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nvidia-renforce-la-surveillance-des-utilisateurs-de-ses-puces-chez-les-fournisseurs-cloud",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/000000108395_78d064ba93.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nvidia-renforce-la-surveillance-des-utilisateurs-de-ses-puces-chez-les-fournisseurs-cloud",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "c2e7e85c54",
+  "titre": "Des capteurs routiers pour traquer les camions en surcharge",
+  "titreOriginal": "Des capteurs dissimulés dans la chaussée vont permettre de repérer les camions en surcharge sans les arrêter",
+  "chapo": "Dès 2027, le périphérique de Bruxelles sera équipé de capteurs de pesage en marche pour détecter les camions trop lourds sans interrompre la circulation.",
+  "resume": "Bruxelles Mobilité va installer des capteurs de pesage dans la chaussée du ring près d'Anderlecht à l'horizon 2027. Cette technologie permet d'estimer le poids des poids lourds en mouvement afin de protéger les infrastructures et d'améliorer la sécurité routière.",
+  "corps": [
+   "Sur le ring de Bruxelles, un nouveau dispositif technologique permettra bientôt de peser les camions en marche. Des capteurs dissimulés directement dans le bitume mesureront la pression exercée par chaque essieu lors du passage des véhicules, évitant ainsi le recours à des stations de pesage traditionnelles et préservant la fluidité du trafic.",
+   "Fondée sur la technologie Weight-in-Motion, cette méthode analyse les données recueillies par les capteurs pour reconstituer le poids estimé du camion malgré les mouvements de la cargaison et les vibrations. Ce système servira de première étape de contrôle sur cet axe stratégique marqué par un trafic de fret important et des infractions régulières."
+  ],
+  "lexique": [
+   {
+    "terme": "Weight-in-Motion",
+    "definition": "Technologie de pesage en marche qui permet de mesurer le poids d'un véhicule en mouvement grâce à des capteurs installés dans la chaussée."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Des capteurs intégrés dans la surface de la route mesurent la pression exercée par chaque essieu des poids lourds en mouvement. Un ordinateur traite ensuite ces données pour reconstituer le poids estimé du véhicule.",
+   "applications": "Contrôle du respect des limites de poids pour les poids lourds, protection des infrastructures routières et des ponts, et amélioration de la sécurité sur les grands axes de circulation."
+  },
+  "format": "moyen",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automatisation",
+  "verifieWeb": false,
+  "score": 52,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T15:47:57.248Z",
+  "dateOriginale": "2026-12-18T12:45:15.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/insolite/des-capteurs-dissimules-dans-la-chaussee-vont-permettre-de-reperer-les-camions-en-surcharge-sans-les-arreter-1482049.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Des capteurs dissimulés dans la chaussée vont permettre de repérer les camions en surcharge sans les arrêter",
+    "date": "2026-12-18T12:45:15.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2
+ },
+ {
+  "id": "9b431dc08e",
+  "titre": "Polémique autour des preuves mathématiques générées par l'IA d'Anthropic",
+  "titreOriginal": "Anthropic : pourquoi plus de 300 signataires appellent au boycott de son mathématicien Levent Alpöge",
+  "chapo": "La communauté mathématique s'insurge contre les méthodes de diffusion du chercheur Levent Alpöge, qui utilise l'IA Claude pour résoudre des conjectures complexes.",
+  "resume": "Plus de 300 chercheurs appellent au boycott des travaux du mathématicien d'Anthropic, Levent Alpöge, accusé de ne pas respecter les standards de transparence scientifique. La controverse porte sur la publication de preuves générées par l'IA Claude, jugées illisibles pour les humains.",
+  "corps": [
+   "Le cœur du conflit réside dans la manière dont les résultats mathématiques, incluant des résolutions de conjectures célèbres comme celle de Vojta, sont communiqués. Au lieu de publications académiques classiques, le chercheur a diffusé des preuves sous forme de fichiers de code Lean — un langage de programmation permettant la vérification formelle par ordinateur — souvent accompagnés de noms de variables cryptiques et dépourvus d'explications textuelles accessibles aux experts.",
+   "Cette pratique, qualifiée d'« antiscientifique » par certains mathématiciens de renom, a culminé avec la publication de millions de lignes de code jugées difficilement exploitables. Si les démonstrations ont été validées techniquement par l'outil Claude Code, l'absence de documentation lisible par l'humain et la gestion chaotique des fichiers ont déclenché une lettre ouverte signée par plus de 300 universitaires, sommant Anthropic de revoir sa méthode de communication scientifique."
+  ],
+  "lexique": [
+   {
+    "terme": "Lean",
+    "definition": "Un langage de programmation et un assistant de preuve interactif permettant de vérifier mathématiquement la validité d'un raisonnement logique via un ordinateur."
+   },
+   {
+    "terme": "Conjecture",
+    "definition": "Une proposition mathématique qui semble vraie mais qui n'a pas encore été démontrée de manière formelle."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269815/f681d7d6-anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege__1200_678__0-0-6002-3151.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege-n269815.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'IA Claude utilise le langage de programmation Lean pour formaliser et vérifier des démonstrations mathématiques complexes, permettant à un ordinateur de confirmer la validité logique des résultats.",
+   "applications": "Résolution de conjectures mathématiques historiques et vérification automatisée de preuves complexes."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T15:47:57.248Z",
+  "dateOriginale": "2026-12-18T15:43:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege-n269815.html",
+    "titre": "Anthropic : pourquoi plus de 300 signataires appellent au boycott de son mathématicien Levent Alpöge",
+    "date": "2026-12-18T15:43:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269815/f681d7d6-anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege__1200_678__33-0-6000-3365.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege-n269815.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269815/f681d7d6-anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege__1200_1200__1561-0-4929-3368.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege-n269815.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269815/f681d7d6-anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege__1200_900__33-0-6000-3365.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/anthropic-pourquoi-plus-de-300-signataires-appellent-au-boycott-de-son-mathematicien-levent-alpoege-n269815.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
