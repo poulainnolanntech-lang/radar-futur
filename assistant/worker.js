@@ -600,8 +600,8 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","verdict":"3 à 4 phrases","g
   const lecture = choisir(base, question, coupe(precedente, 300)), choisis = lecture.articles;
   // produits du catalogue cites dans la question (notes, prix, caracteristiques)
   const index = await indexCatalogue(env);
-  const qn = norm(question);
-  const produits = index.filter(p => { const m = norm(p.nom).split(/\s+/).filter(x => x.length > 1); return m.length > 1 && m.slice(1).every(x => qn.includes(x)); }).slice(0, 3);
+  const motsQ = new Set(norm(question).split(/[^a-z0-9+]+/).filter(Boolean));
+  const produits = index.filter(p => { const m = norm(p.nom).split(/\s+/).filter(x => x.length > 1); return m.length > 1 && m.slice(1).every(x => motsQ.has(x)); }).slice(0, 3);   // mot entier : « ix » n'est pas dans « prix »
   const fichesProduits = (await Promise.all(produits.map(p => ficheCatalogue(env, p.id, p.categorie)))).filter(Boolean);
   const contexte = choisis.map(a => `[${a.id}] ${a.titre} (${(a.date || '').slice(0, 10)})\n${a.resume}\n${(a.corps || []).join('\n').slice(0, 900)}`).join('\n\n');
   const historique = (Array.isArray(corps.historique) ? corps.historique : []).filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').slice(-6).map(m => ({ role: m.role, content: m.content.slice(0, 1500) }));

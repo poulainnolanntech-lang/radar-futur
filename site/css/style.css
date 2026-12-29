@@ -2993,7 +2993,61 @@ button.mc:active { transform: scale(.985); }
 .menu-deroulant::before { content: ""; position: absolute; left: -30px; right: -30px; top: -34px; height: 36px; }
 .menu-deroulant:not(.ouvert)::before { display: none; }
 
-/* r49 : icônes météo dessinées, avec un souffle très léger sur la carte du jour */
-.xm-icone { object-fit: contain; max-width: none; }
-@media (prefers-reduced-motion: no-preference) { .mc-jours .xm-icone { animation: ciel-flotte 5s ease-in-out infinite alternate; } .mc-jours > span:nth-child(2n) .xm-icone { animation-delay: -2.2s; } }
-@keyframes ciel-flotte { to { transform: translateY(-3px); } }
+/* r51 : icônes météo vivantes. Chaque calque bouge seul ; seuls transform et opacity changent, donc c'est la puce graphique qui travaille. */
+.xm-icone { max-width: none; }
+.xi { position: relative; display: inline-block; flex: none; filter: none !important; }
+.xi > i { position: absolute !important; inset: 0; margin: 0 !important; background: url("../images-site/meteo/icones/calques.webp") 0 0 / 600% 400% no-repeat; }
+.xi-p { translate: -14.6% -9.4%; scale: .7; } .xi-q { translate: -19% -13.6%; scale: .635; }
+@media (prefers-reduced-motion: no-preference) {
+  .xi-r { animation: xi-rayons 14s linear infinite; }
+  .xi-c { animation: xi-coeur 3.2s ease-in-out infinite alternate; }
+  .xi-l { animation: xi-lune 4.5s ease-in-out infinite alternate; transform-origin: 45% 50%; }
+  .xi-n { animation: xi-nuage 3.6s ease-in-out infinite alternate; }
+  .xi-m { animation: xi-nuage 4.6s ease-in-out infinite alternate-reverse; }
+  .xi-g { animation: xi-goutte 1.25s cubic-bezier(.5, .1, .8, .6) infinite; }
+  .xi-f { animation: xi-flocon 3.2s linear infinite; transform-origin: 28.7% 82%; } .xi-f.xi-b { transform-origin: 71% 82%; animation-delay: -1.6s; }
+  .xi-g.xi-b { animation-delay: -.8s; } .xi-g.xi-a { animation-delay: -.42s; }
+  .xi-e { animation: xi-eclair 2.8s linear infinite; transform-origin: 52% 48%; }
+  .xi-b:not(.xi-g):not(.xi-f) { animation: xi-brume 3.4s ease-in-out infinite alternate; } .xi-b.xi-a:not(.xi-g) { animation-delay: -2.4s; }
+  .xi.pause > i { animation-play-state: paused; }
+}
+@keyframes xi-rayons { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(90deg) scale(1.06); } 50% { transform: rotate(180deg) scale(1); } 75% { transform: rotate(270deg) scale(1.06); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes xi-coeur { from { transform: scale(.95); } to { transform: scale(1.06); } }
+@keyframes xi-lune { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes xi-nuage { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@keyframes xi-goutte { 0% { transform: translateY(-26%) scaleY(.7); opacity: 0; } 16% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translateY(13%); opacity: 0; } }
+@keyframes xi-flocon { 0% { transform: translate(-3%, -24%) rotate(-40deg); opacity: 0; } 25% { opacity: 1; } 50% { transform: translate(4%, -5%) rotate(25deg); } 78% { opacity: 1; } 100% { transform: translate(-3%, 14%) rotate(95deg); opacity: 0; } }
+@keyframes xi-eclair { 0%, 38% { opacity: 1; transform: scale(1); } 41% { opacity: .1; transform: scale(.96); } 45% { opacity: 1; transform: scale(1.14); } 49% { opacity: .15; transform: scale(1); } 54% { opacity: 1; transform: scale(1.1); } 66%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes xi-brume { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+.xm-jours li { grid-template-columns: minmax(84px, 1fr) 42px 42px 32px minmax(60px, 1.3fr) 32px; min-height: 46px; }
+
+/* r51 : grande météo sur ordinateur, d'une seule pièce. La scène est entière (rien n'est coupé) et son décor se prolonge derrière des panneaux de verre. */
+.xm-cote { display: none; }
+@media (min-width: 900px) {
+  .xm-ciel, .xm-ciel.vivant { --h: min(900px, 93vh); --s: calc(var(--h) * .5625); width: min(1420px, 96vw, calc(var(--h) * 1.66)); height: var(--h); background: #0a1230; }
+  .xm-ciel .xm-decor { inset: 0 auto 0 0 !important; width: var(--s) !important; z-index: 1; -webkit-mask: linear-gradient(90deg, #000 89%, transparent 99.5%); mask: linear-gradient(90deg, #000 89%, transparent 99.5%); }
+  .xm-ciel .xm-illu, .xm-ciel .xm-video { object-fit: cover; object-position: 50% 50%; animation: none !important; transform: none !important; }
+  .xm-cote { display: block; position: absolute; z-index: 0; top: 0; left: calc(var(--s) * .88056); width: calc(var(--s) * 2.11944); max-width: none; height: 100%; }
+  .xm-cote ~ .xm-scene-texte, .xm-scene-texte { left: 0; right: auto; width: var(--s); bottom: auto; padding: 0; justify-items: start; background: none; z-index: 3; }
+  .xm-ciel.vivant .xm-scene-texte .xm-actuel { justify-items: start; text-align: left; padding: 30px 30px 0; gap: 3px; text-shadow: 0 1px 3px rgba(4, 12, 34, .35), 0 2px 26px rgba(4, 12, 34, .6); }
+  .xm-scene-texte .xm-gros { font-size: clamp(5rem, 14vh, 7.4rem); margin-left: -.04em; }
+  .xm-scene-texte .xm-resume { margin: 6px 0 0; max-width: 26ch; }
+  .xm-ciel.vivant .xm-decor::before { display: none; }
+  .xm-ciel.vivant::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(4, 12, 34, .42), rgba(4, 12, 34, .2) 26%, transparent 46%); }
+  .xm-carte .xm-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xm-contenu { left: calc(var(--s) - 6px); right: 0; padding: 74px 24px 22px 0; gap: 14px; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-content: start; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; z-index: 2; }
+  .xm-b-heures { grid-column: 1 / -1; } .xm-b-pluie, .xm-b-jours { grid-column: 1; }
+  .xm-details { grid-column: 2; grid-row: 2 / span 3; align-content: start; gap: 12px; }
+  .xm-credit { grid-column: 1 / -1; margin: 0; }
+  .xm-ciel.vivant .xm-bloc { padding: 13px 15px; border-radius: 24px; background: rgba(10, 20, 48, .36); border: 1px solid rgba(255, 255, 255, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 14px 34px -18px rgba(4, 10, 30, .6); }
+  .xm-ciel.vivant:is([data-ciel="neige"], [data-ciel="brouillard"], [data-ciel="nuages"]) .xm-bloc { background: rgba(14, 28, 58, .5); }
+  .xm-heures em, .xm-jours em { color: #c4e6ff; } .xm-bloc h3 { opacity: .92; }
+  .xm-contenu { -webkit-mask: linear-gradient(#000 calc(100% - 30px), transparent); mask: linear-gradient(#000 calc(100% - 30px), transparent); padding-bottom: 30px; }
+  .xm-jours { gap: 0; } .xm-jours li { min-height: 42px; } .xm-jours .xi { zoom: .9; } .xm-barres-pluie { height: 62px; }
+  .xm-carte:not(:has(.xm-boussole, .xm-arc)) { display: grid; grid-template-columns: auto 1fr; align-items: baseline; align-content: start; column-gap: 8px; } .xm-carte:not(:has(.xm-boussole, .xm-arc)) > :is(h3, .xm-jauge, .xm-note) { grid-column: 1 / -1; } .xm-carte .xm-jauge { margin-top: 8px; } .xm-carte > h3 { margin-bottom: 6px; }
+  .xm-arc { max-height: 66px; } .xm-air-detail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xm-carte { min-height: 0; } .xm-carte .xm-grand { font-size: 1.75rem; } .xm-boussole svg { width: 66px; height: 66px; } .xm-boussole { margin: 0 0 4px; gap: 10px; } .xm-boussole div b { font-size: 1.7rem; }
+  .xm-ciel .xm-haut { left: var(--s); right: 0; width: auto; padding: 18px 24px 0 0; }
+}
+@media (min-width: 900px) and (max-width: 1120px) { .xm-contenu { grid-template-columns: minmax(0, 1fr); } .xm-details, .xm-b-pluie, .xm-b-jours { grid-column: 1; grid-row: auto; } }
+.mc-decor :is(img, video)[src*="soleil-nuit"] { object-position: 50% 36% !important; }
