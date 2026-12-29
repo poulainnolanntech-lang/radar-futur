@@ -39,7 +39,11 @@ Réponds en JSON : {"titre":"titre court du jour","intro":"","sujets":[{"id":"id
 }
 
 // Notifications : les articles « majeurs » (et pas plus de maxParJour par jour), jamais deux fois le même.
-export async function notifier({ articles, etat, reglages, journal, maintenant = Date.now() }) {
+async function noterAlerte(dossier, a) {
+  const f = join(dossier, 'alertes.json'), l = await readFile(f, 'utf8').then(JSON.parse).catch(() => []);
+  if (!l.some(x => x.id === a.id)) await ecrire(f, [a, ...l].slice(0, 20));
+}
+export async function notifier({ articles, etat, reglages, journal, dossier, maintenant = Date.now() }) {
   const sujet = reglages.notifications?.sujet;
   if (!sujet || reglages.notifications?.actives === false) return 0;
   const jour = jourParis(new Date(maintenant));
@@ -53,6 +57,8 @@ export async function notifier({ articles, etat, reglages, journal, maintenant =
   for (const a of candidats) {
     if (etat.notifs.n >= max) break;
     const image = a.image?.url ? (/^https:/.test(a.image.url) ? `https://wsrv.nl/?url=${encodeURIComponent(a.image.url)}&w=800&output=jpg` : SITE + a.image.url) : '';
+    // Notifications de l'application installée : le service « alertes » vient lire ce fichier.
+    if (dossier) await noterAlerte(dossier, { id: a.id, titre: a.titre, resume: String(a.chapo || a.resume || '').slice(0, 300), le: new Date(maintenant).toISOString() }).catch(e => journal.push(`Alertes : ${e.message}`));
     try {
       // publication en JSON (accents et emojis sans souci), documentation ntfy « Publish as JSON »
       const rep = await fetch('https://ntfy.sh/', {

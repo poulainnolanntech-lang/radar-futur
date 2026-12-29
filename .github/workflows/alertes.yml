@@ -1,0 +1,38 @@
+# Installe les vraies notifications de l'application sur Cloudflare Workers (gratuit). Se lance quand le dossier alertes/ change, ou à la main.
+name: Installation des alertes
+on:
+  push:
+    paths: ["alertes/**", ".github/workflows/alertes.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: alertes
+  cancel-in-progress: false
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier le programme
+        run: node alertes/essai.mjs
+      - name: Installer sur Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        working-directory: alertes
+        run: |
+          lire() { npx --yes wrangler@4 kv namespace list 2>/dev/null | node -e 'let t="";process.stdin.on("data",d=>t+=d).on("end",()=>{const l=JSON.parse(t.slice(t.indexOf("[")));process.stdout.write(l.find(x=>x.title==="radar-futur-abonnes")?.id||"")})'; }
+          ID=$(lire || true)
+          if [ -z "$ID" ]; then npx --yes wrangler@4 kv namespace create radar-futur-abonnes; ID=$(lire); fi
+          test -n "$ID" || { echo "Espace de stockage introuvable : la clé Cloudflare n'a peut-être pas le droit KV"; exit 1; }
+          printf 'name = "radar-futur-alertes"\nmain = "worker.js"\ncompatibility_date = "2026-12-01"\nworkers_dev = true\n[vars]\nSITE = "https://poulainnolanntech-lang.github.io/radar-futur/"\n[[kv_namespaces]]\nbinding = "ABONNES"\nid = "%s"\n[triggers]\ncrons = ["*/10 * * * *"]\n' "$ID" > wrangler.toml
+          npx --yes wrangler@4 deploy
+      - name: Tester
+        run: |
+          sleep 15
+          curl -s --fail https://radar-futur-alertes.nolann-nxt.workers.dev/cle | grep -q '"cle"' && echo "Clé publique servie"

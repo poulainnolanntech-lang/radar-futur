@@ -1,0 +1,15 @@
+import { choisir, jeton, hoteAutorise } from './worker.js';
+import assert from 'node:assert/strict';
+const t = s => Date.parse(s);
+const brief = { jour: '2026-12-29', sujets: [{ titre: 'A' }, { titre: 'B' }] }, al = [{ id: 'x', titre: 'Grosse info', resume: 'r', le: '2026-12-29T09:00:00Z' }];
+assert.equal(choisir({ brief, alertes: al, etat: {}, maintenant: t('2026-12-29T04:00:00Z') }), null, 'jamais la nuit');
+const un = choisir({ brief, alertes: al, etat: {}, maintenant: t('2026-12-29T06:10:00Z') }); assert.equal(un.genre, 'brief'); assert.equal(un.note.corps, 'A · B');
+const deux = choisir({ brief, alertes: al, etat: un.etat, maintenant: t('2026-12-29T09:20:00Z') }); assert.equal(deux.note.id, 'x');
+assert.equal(choisir({ brief, alertes: al, etat: deux.etat, maintenant: t('2026-12-29T09:40:00Z') }), null, 'jamais deux fois');
+assert.equal(choisir({ brief, alertes: al, etat: { brief: '2026-12-29' }, maintenant: t('2026-12-29T16:00:00Z') }), null, 'trop ancienne');
+assert.ok(hoteAutorise('https://fcm.googleapis.com/fcm/send/x')); assert.ok(!hoteAutorise('https://fcm.googleapis.com.pirate.fr/x')); assert.ok(!hoteAutorise('http://fcm.googleapis.com/x'));
+const p = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+const j = await jeton({ prive: p.privateKey }, 'https://fcm.googleapis.com/fcm/send/abc', 'https://exemple.fr/'), [a, b, c] = j.split('.');
+assert.ok(await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, p.publicKey, Buffer.from(c, 'base64url'), new TextEncoder().encode(`${a}.${b}`)));
+assert.equal(JSON.parse(Buffer.from(b, 'base64url')).aud, 'https://fcm.googleapis.com');
+console.log('Alertes : tout est bon');

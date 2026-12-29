@@ -132,3 +132,6 @@ Cette commande utilise des flux d'exemple fournis dans `robot/tests/` et n'a pas
 
 ## Licence
 Code libre sous licence MIT : vous pouvez le réutiliser et le modifier.
+
+## Notifications de l'application
+Le dossier `alertes/` contient un petit service Cloudflare (gratuit) qui envoie de vraies notifications, même application fermée : le brief du matin et les grosses annonces choisies par le robot (`site/data/alertes.json`). Il est installé par `.github/workflows/alertes.yml`. Il ne garde que l'adresse d'envoi donnée par le navigateur, effacée dès que l'on coupe les notifications.

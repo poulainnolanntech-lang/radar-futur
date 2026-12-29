@@ -641,7 +641,7 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     const appelerExtra = (etage, systeme, utilisateur, max) => appelerEtage(reglages, etage, systeme, utilisateur, max);
     try { await majBrief({ dossier: DOSSIER, articles: garder, etat, appeler: appelerExtra, journal }); } catch (e) { journal.push(`Brief du matin : ${e.message}`); }
   }
-  try { const n = await notifier({ articles: garder, etat, reglages, journal }); if (n) journal.push(`Notifications envoyées : ${n}`); } catch (e) { journal.push(`Notifications : ${e.message}`); }
+  try { const n = await notifier({ articles: garder, etat, reglages, journal, dossier: DOSSIER }); if (n) journal.push(`Notifications envoyées : ${n}`); } catch (e) { journal.push(`Notifications : ${e.message}`); }
   await nettoyerImages(dossierImages, new Set([...garder, ...attente].map(a => a.id)));
   await ecrireJSON(join(DOSSIER, 'articles.json'), garder);
   await ecrireJSON(join(DOSSIER, 'produits.json'), catalogue.slice(-600));

@@ -1216,6 +1216,36 @@
     const cr = $('#choix-rubriques');
     if (cr) cr.innerHTML = etat.rubriques.map(r => `<button type="button" class="puce" data-rub="${esc(r.id)}" aria-pressed="${!masquees.has(r.id)}">${esc(r.court)}</button>`).join('');
   }
+  /* Couleur du jour : la teinte avance de 24° chaque jour. Même clarté perçue quelle que soit la teinte (OKLCH),
+     puis on ajuste jusqu'à un contraste d'au moins 4,6 : le texte reste lisible tous les jours. */
+  const oklch = (l, c, h) => {
+    const a = c * Math.cos(h * Math.PI / 180), b = c * Math.sin(h * Math.PI / 180);
+    const L = (l + .3963377774 * a + .2158037573 * b) ** 3, M = (l - .1055613458 * a - .0638541728 * b) ** 3, S = (l - .0894841775 * a - 1.291485548 * b) ** 3;
+    return [4.0767416621 * L - 3.3077115913 * M + .2309699292 * S, -1.2684380046 * L + 2.6097574011 * M - .3413193965 * S, -.0041960863 * L - .7034186147 * M + 1.707614701 * S];
+  };
+  const dansEcran = (l, c, h) => { let x = oklch(l, c, h); while (c > 0 && x.some(v => v < -.001 || v > 1.001)) { c -= .005; x = oklch(l, c, h); } return x.map(v => Math.max(0, Math.min(1, v))); };
+  const eclatOk = x => .2126 * x[0] + .7152 * x[1] + .0722 * x[2];
+  const contrasteOk = (x, y) => { const [a, b] = [eclatOk(x), eclatOk(y)].sort((p, q) => q - p); return (a + .05) / (b + .05); };
+  const rvbOk = x => x.map(v => Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055))).join(', ');
+  const FOND_CLAIR = [.84, .85, .86], FOND_SOMBRE = [.014, .016, .018];
+  function lisible(l, c, h, fond, sens) { let x = dansEcran(l, c, h); while (contrasteOk(x, fond) < 4.6 && l > .2 && l < .97) { l += sens * .01; x = dansEcran(l, c, h); } return x; }
+  function couleurDuJour(date = new Date()) {
+    const n = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2026, 0, 1)) / 864e5), x = (45 + n * 24) % 300, h = x < 68 ? x : x + 60;   // on saute les jaunes : foncés pour rester lisibles, ils virent au kaki
+   
+    const c = lisible(.55, .17, h, FOND_CLAIR, -1), s = lisible(.76, .15, h, FOND_SOMBRE, 1), v = d => rvbOk(dansEcran(.64, .19, h + d));
+    const clair = `--accent: rgb(${rvbOk(c)}); --accent-texte: rgb(${rvbOk(c)}); --sur-accent: #fff; --accent-voile: rgba(${rvbOk(c)}, .1)`, sombre = `--accent: rgb(${rvbOk(s)}); --accent-texte: rgb(${rvbOk(s)}); --sur-accent: #101214; --accent-voile: rgba(${rvbOk(s)}, .14)`;
+    const vives = `--c-cyan: ${v(-60)}; --c-violet: ${v(-25)}; --c-rose: ${v(25)}; --c-orange: ${v(0)}`;
+    return `:root[data-couleur="jour"] { ${clair}; ${vives} } @media (prefers-color-scheme: dark) { :root[data-couleur="jour"]:not([data-theme="clair"]) { ${sombre} } } :root[data-couleur="jour"][data-theme="sombre"] { ${sombre} }`;
+  }
+  function appliquerCouleur() {
+    let s = document.getElementById('couleur-jour');
+    if (racine.dataset.couleur !== 'jour') { s?.remove(); return; }
+    const css = couleurDuJour(); if (!s) { s = document.createElement('style'); s.id = 'couleur-jour'; document.head.appendChild(s); }
+    if (s.textContent !== css) s.textContent = css;
+    memoire.ecrire('couleur-css', css);
+  }
+  appliquerCouleur();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) appliquerCouleur(); });   // une appli laissée ouverte change aussi de couleur le lendemain
   function appliquerTheme() {
     const t = racine.dataset.theme, sombre = t === 'sombre' || (t !== 'clair' && matchMedia('(prefers-color-scheme: dark)').matches);
     $$('meta[name="theme-color"]').forEach(m => { m.setAttribute('content', sombre ? '#16181b' : '#f4f5f6'); m.removeAttribute('media'); });
@@ -1237,6 +1267,7 @@
     if (cle !== 'vitesse' && cle !== 'source-voix') racine.dataset[cle] = val;
     if (cle === 'source-voix') lecteur.arreter();
     if (cle === 'theme') appliquerTheme();
+    if (cle === 'couleur') appliquerCouleur();
     if (cle === 'verre' || cle === 'lecture') lentilles.actualiser();
     marquerReglages();
   });
@@ -1537,7 +1568,7 @@
   addEventListener('scroll', () => { clearTimeout(minuteriePosition); minuteriePosition = setTimeout(sauverPosition, 400); }, { passive: true });
   document.addEventListener('click', e => { if (e.target.closest?.('a[href^="#"]')) sauverPosition(); }, true);
   // Outils partagés avec site/js/produits.js (comparateur, fiches produits, Labo IA)
-  window.RF = { $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, arreterEtapes, prechargerVoix: a => { voixALaDemande(a).catch(() => {}); }, dateRelative, pluriel, questionnaire,
+  window.RF = { ouvrirFeuille, fermerFeuille, $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, arreterEtapes, prechargerVoix: a => { voixALaDemande(a).catch(() => {}); }, dateRelative, pluriel, questionnaire,
     etat, lecteur, voix: () => voixSite, rubrique, lienArticle, icone, mouvementReduit, revelerTexte, reflexionIA, sourcesWeb, imgPhoto, photo,
     ORBE: (t = 20) => ORBE(t), poserQuestion: q => { basculerAssistant(true); setTimeout(() => demander(q), 280); },
     partagerLien: async (titre, url) => { try { if (navigator.share) await navigator.share({ title: titre, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié'); } } catch { /* partage annulé */ } } };
@@ -1558,6 +1589,7 @@
     const section = { test: 'tests', comparatif: 'tests', comparatifs: 'tests', produit: 'comparateur', comparer: 'comparateur', rubrique: '', recherche: null, article: null }[page] ?? page;
     $$('#nav-principale a, #barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === section));
     if (['explorer', 'conseiller'].includes(page)) $$('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === 'labo'));
+    $('#barre-tout')?.toggleAttribute('aria-current', ['favoris', 'carte', 'actus', 'suivis', 'histoire', 'prix', 'brief', 'comparatifs', 'rubrique'].includes(page));
     document.body.classList.toggle('page-article', page === 'article');
     if (page === 'article' && !memo) setTimeout(() => proposerReprise(p), 1200);
     $('#entete').classList.remove('recherche-ouverte');

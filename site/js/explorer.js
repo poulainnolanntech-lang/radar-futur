@@ -912,6 +912,7 @@
   function pageExplorer(p) {
     const param = String(p || '').trim();
     if (!param) { ++generation; pageAccueilExplorer(); return; }
+    if (param === 'voyage') { ++generation; pageAccueilExplorer(); $('.ex-modes [data-mode="duel"]')?.click(); document.activeElement?.blur(); return; }   // entrée directe depuis le menu
     if (param.startsWith('duel/')) { pageDuel(param.slice(5)); return; }
     pageExploration(param);
   }

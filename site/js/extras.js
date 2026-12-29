@@ -3,12 +3,11 @@
    · Brief du matin (façon « Now Brief ») : bonjour, date, météo, point audio lu par la voix du site, actus clés, vos suivis ;
    · Suivi de produits : « Suivre » un produit, puis ses nouvelles actus arrivent dans « Vos suivis » (et une notification si l'appli est ouverte) ;
    · Le mot tech du jour ;
-   · Alertes sur le téléphone (ntfy, gratuit) ;
+   · Notifications de l'application, même fermée (service « alertes ») ;
    · Dictée vocale pour poser sa question à l'assistant. */
 (function () {
   'use strict';
   const R = () => window.RF;
-  const SUJET_NTFY = 'radar-futur-gpq8m9nf0ci0';
   const jour = (d = new Date()) => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(d);
   const lireJSON = async f => { try { const r = await fetch(`${f}?v=${Date.now() / 6e4 | 0}`); return r.ok ? await r.json() : null; } catch { return null; } };
   const donnees = { brief: null, chargees: false };
@@ -490,22 +489,70 @@
     R().memoire.ecrire('suivis-vus', Object.fromEntries(Object.entries(vus).slice(-1000)));
   }
 
-  /* =================== Alertes sur le téléphone (ntfy) =================== */
+  /* =================== Notifications de l'application (même fermée) =================== */
+  const ALERTES = 'https://radar-futur-alertes.nolann-nxt.workers.dev/';
+  const alertesPossibles = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const poster = async (chemin, corps) => { const r = await fetch(ALERTES + chemin, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.erreur || `Erreur ${r.status}`); return d; };
+  const octets = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - t.length % 4) % 4)), c => c.charCodeAt(0));
+  const choixAlertes = () => ({ brief: true, infos: true, ...R().memoire.lire('alertes', {}) });
+  async function abonner() {
+    const reg = await navigator.serviceWorker.ready, { cle } = await (await fetch(`${ALERTES}cle`)).json();
+    let a = await reg.pushManager.getSubscription();
+    // une ancienne clé ne marcherait plus : on recommence l'abonnement avec la bonne
+    if (a) { const k = a.options.applicationServerKey, n = octets(cle); if (!k || new Uint8Array(k).some((x, i) => x !== n[i])) { await a.unsubscribe(); a = null; } }
+    a = a || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(cle) });
+    await poster('abonner', { abonnement: a.toJSON(), ...choixAlertes() });
+    R().memoire.ecrire('alertes-le', new Date().toDateString());
+    return a;
+  }
+  const abonnement = async () => (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription() ?? null;
+  // Notifications déjà autorisées autrefois : l'abonnement manquait, on le crée tout seul (puis on le rafraîchit une fois par jour).
+  async function entretenirAlertes() {
+    if (!alertesPossibles() || Notification.permission !== 'granted' || R().memoire.lire('alertes-coupees', false)) return;
+    if (R().memoire.lire('alertes-le', '') === new Date().toDateString() && await abonnement()) return;
+    await abonner().catch(() => {});
+  }
   function reglagesAlertes() {
     const corps = document.querySelector('#reglages .feuille-corps'); if (!corps || document.getElementById('x-alertes')) return;
     const h = [...corps.querySelectorAll('h3')].find(x => /Mes données/.test(x.textContent));
-    const bloc = document.createElement('div'); bloc.id = 'x-alertes';
-    bloc.innerHTML = `<h3>Alertes sur le téléphone</h3>
-      <p class="aide">Recevez les très grosses annonces tech (5 par jour au plus, jamais la nuit) grâce à l’application gratuite ntfy, sans compte.
-      1. Installez ntfy (<a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> ou <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a>). 2. Touchez « + » et ajoutez le sujet ci-dessous.</p>
-      <div class="x-sujet"><code>${SUJET_NTFY}</code><button type="button" class="bouton discret" id="x-copier-sujet">Copier</button></div>
-      <a class="bouton" href="https://ntfy.sh/${SUJET_NTFY}" target="_blank" rel="noopener">Ou recevoir les alertes dans ce navigateur</a>
-      <div class="reglage" style="margin-top:12px"><span>Actus de vos produits suivis<small>Notification quand le site est ouvert</small></span><button type="button" class="bouton discret" id="x-notif-ok">Autoriser</button></div>`;
-    corps.insertBefore(bloc, h || null);
-    document.getElementById('x-copier-sujet').onclick = async () => { try { await navigator.clipboard.writeText(SUJET_NTFY); R().toast('Sujet copié : collez-le dans ntfy'); } catch { R().toast('Copie impossible'); } };
-    const b = document.getElementById('x-notif-ok');
-    const maj = () => { if (!('Notification' in window)) { b.disabled = true; b.textContent = 'Non disponible'; } else if (Notification.permission === 'granted') { b.disabled = true; b.textContent = 'Autorisées'; } };
-    maj(); b.onclick = () => Notification.requestPermission().then(maj);
+    const bloc = document.createElement('div'); bloc.id = 'x-alertes'; corps.insertBefore(bloc, h || null);
+    const oui = v => v ? 'true' : 'false';
+    async function dessiner(message) {
+      const actif = alertesPossibles() && Notification.permission === 'granted' && !!(await abonnement()), c = choixAlertes();
+      const refus = alertesPossibles() && Notification.permission === 'denied';
+      bloc.innerHTML = `<h3>Notifications</h3>
+        <p class="aide">${!alertesPossibles() ? 'Ce navigateur ne les permet pas. Sur iPhone, installez d’abord l’application sur l’écran d’accueil.' : refus ? 'Elles sont bloquées. Ouvrez les réglages de l’application Radar Futur sur votre téléphone, puis autorisez les notifications.' : 'Elles arrivent même quand l’application est fermée. Jamais la nuit, et 5 grosses annonces par jour au plus.'}</p>
+        ${alertesPossibles() && !refus ? (actif ? `
+        <div class="reglage"><span>Brief du matin<small>Quand il vient de paraître</small></span><div class="segments" data-alerte="brief"><button type="button" data-v="0" aria-pressed="${oui(!c.brief)}">Non</button><button type="button" data-v="1" aria-pressed="${oui(c.brief)}">Oui</button></div></div>
+        <div class="reglage"><span>Grosses annonces<small>Choisies par le robot</small></span><div class="segments" data-alerte="infos"><button type="button" data-v="0" aria-pressed="${oui(!c.infos)}">Non</button><button type="button" data-v="1" aria-pressed="${oui(c.infos)}">Oui</button></div></div>
+        <div class="x-alerte-etat"><button type="button" class="bouton" data-a="essai">M’envoyer un essai</button><button type="button" class="bouton discret" data-a="couper">Tout couper</button></div>` : '<button type="button" class="bouton plein" data-a="activer">Activer les notifications</button>') : ''}
+        <p class="aide" role="status">${message ? R().esc(message) : ''}</p>`;
+    }
+    bloc.addEventListener('click', async e => {
+      const s = e.target.closest('[data-alerte] button'), b = e.target.closest('[data-a]'); if (!s && !b) return;
+      try {
+        if (s) { R().memoire.ecrire('alertes', { ...choixAlertes(), [s.parentNode.dataset.alerte]: s.dataset.v === '1' }); await abonner(); await dessiner(); return; }
+        b.disabled = true;
+        if (b.dataset.a === 'activer') {
+          if (await Notification.requestPermission() !== 'granted') { await dessiner('Autorisation refusée.'); return; }
+          R().memoire.ecrire('alertes-coupees', false); await abonner(); await dessiner('C’est activé sur cet appareil.');
+        } else if (b.dataset.a === 'essai') { const a = await abonner(); await poster('essai', { endpoint: a.endpoint }); await dessiner('Envoyé : la notification arrive dans quelques secondes.'); }
+        else { const a = await abonnement(); R().memoire.ecrire('alertes-coupees', true); if (a) { await poster('desabonner', { endpoint: a.endpoint }).catch(() => {}); await a.unsubscribe(); } await dessiner('Notifications coupées sur cet appareil.'); }
+      } catch (x) { await dessiner(`Ça n’a pas marché : ${x.message}`); }
+    });
+    dessiner(); document.getElementById('bouton-reglages')?.addEventListener('click', () => dessiner());
+  }
+
+  /* =================== Menu « Tout » : sur téléphone, chaque outil du site =================== */
+  const TRAITS = { boussole: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>', temps: '<path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.5l3 1.8"/>', monde: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/>', liste: '<path d="M4 6h16M4 12h16M4 18h10"/>', son: '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/>', story: '<rect x="7" y="3.5" width="10" height="17" rx="3"/><path d="M3.5 7v10M20.5 7v10"/>', frise: '<path d="M3 12h18"/><circle cx="7" cy="12" r="2.2"/><circle cx="14" cy="12" r="2.2"/><path d="M7 9.800V5M14 14.200V19"/>', duel: '<path d="M8 4v16M16 4v16M4 8h8M12 16h8"/>', prix: '<path d="M4 7l6 6 4-4 6 7"/><path d="M20 11.500V16h-4.500"/>', conseil: '<path d="M5 5h14v10H10l-5 4z"/><path d="M9.500 9.800h5"/>', cloche: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/>', coeur: '<path d="M6 4h12v17l-6-4-6 4z"/>' };
+  const OUTILS = [['Explorer et comprendre', [['explorer', 'boussole', 'Explorer', 'Une marque ou un produit raconté de A à Z'], ['explorer/voyage', 'temps', 'Voyage dans le temps', 'Un produit d’hier face à celui d’aujourd’hui'], ['histoire', 'frise', 'Histoire d’une techno', 'De l’invention à maintenant'], ['carte', 'monde', 'Carte du monde', 'Où se passe l’actu']]],
+    ['Suivre l’actu', [['brief', 'son', 'Brief du matin', 'L’essentiel en 3 minutes'], ['stories', 'story', 'Stories', 'Les titres en images'], ['actus', 'liste', 'Toutes les actus', 'Avec les archives'], ['suivis', 'cloche', 'Mes suivis', 'Vos produits à la trace']]],
+    ['Choisir et acheter', [['conseiller', 'conseil', 'Conseiller d’achat', 'Quelques questions, un choix'], ['comparatifs', 'duel', 'Comparatifs', 'Face à face détaillés'], ['prix', 'prix', 'Baisses de prix', 'Repérées ces 14 jours'], ['favoris', 'coeur', 'Mes favoris', 'Lisibles hors connexion']]]];
+  function menuTout() {
+    const { esc, etat } = R(), f = R().ouvrirFeuille('Tout Radar Futur');
+    f.querySelector('.feuille-corps').innerHTML = OUTILS.map(([t, l]) => `<h3 class="mt-titre">${t}</h3><div class="mt-grille">${l.map(([p, i, n, d]) => `<a class="mt-tuile" href="#/${p}"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAITS[i]}</svg><b>${n}</b><small>${d}</small></a>`).join('')}</div>`).join('')
+      + `<h3 class="mt-titre">Rubriques</h3><div class="mt-rubs">${etat.rubriques.map(r => `<a class="puce" href="#/rubrique/${esc(r.id)}">${esc(r.nom)}</a>`).join('')}</div>`;
+    f.addEventListener('click', e => { const a = e.target.closest('a'); if (a) R().fermerFeuille(); });
   }
 
   /* =================== Dictée vocale pour l'assistant =================== */
@@ -712,7 +759,7 @@
     plus.onclick = e => { if (e.target.closest('button')) { n += 100; dessiner(); } };
   }
   window.RFExtras = { pages: { brief: pageBrief, actus: pageToutes, suivis: pageSuivis, carte: pageCarte, histoire: pageHistoire, prix: pagePrix, stories: () => { location.hash = '#/'; setTimeout(() => { const g = groupesStories(); if (g.length) ouvrirStories(g, 0); }, 300); } }, accueil, boutonSuivre, suivis, frise, blocPrix };
-  const demarrer = () => { reglagesAlertes(); dictee(); };
+  const demarrer = () => { reglagesAlertes(); dictee(); document.getElementById('barre-tout')?.addEventListener('click', menuTout); setTimeout(entretenirAlertes, 4000); };
   new MutationObserver(() => { if (document.getElementById('assistant-form') && !document.querySelector('.x-micro')) dictee(); }).observe(document.body, { childList: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
   if (document.getElementById('x-stories')) accueil();   // accueil déjà affiché avant le chargement de ce fichier

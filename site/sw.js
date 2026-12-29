@@ -2,7 +2,7 @@
 // Pages, styles et scripts : la version en mémoire tout de suite, mise à jour en arrière-plan.
 // Données (articles, tests...) : le réseau d'abord, la mémoire si pas de connexion.
 // V doit être la même que le « ?v= » des fichiers dans index.html : ainsi un ancien fichier ne se mélange jamais au nouveau.
-const V = '2026-12-29-r31';
+const V = '2026-12-29-r32';
 const VERSION = `rf-${V}`;
 const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/extras.js?v=${V}`, `js/explorer.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-2.webp', 'images-site/icone-assistant.webp',
@@ -69,6 +69,24 @@ async function memoireEtMiseAJour(req) {
   const frais = fetch(req).then(r => { if (r.ok) ranger(c, req, r.clone()); return r; }).catch(() => null);
   return m || (await frais) || fetch(req);
 }
+
+// Vraies notifications : le message arrive vide, on va lire ce qu'il faut afficher (voir alertes/worker.js)
+const ALERTES = 'https://radar-futur-alertes.nolann-nxt.workers.dev/';
+self.addEventListener('push', e => {
+  e.waitUntil((async () => {
+    let n = {}; try { const r = await delai(fetch(`${ALERTES}derniere`, { cache: 'no-store' }), 8000, null); if (r?.ok) n = await r.json(); } catch { /* pas de réseau : message simple */ }
+    await self.registration.showNotification(n.titre || 'Du nouveau sur Radar Futur', { body: n.corps || 'Touchez pour voir les dernières actus.', icon: 'icones/icone-192.png', badge: 'icones/badge-96.png', tag: n.id || 'radar-futur', lang: 'fr', data: { lien: n.lien || '#/' } });
+  })());
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const lien = String(e.notification.data?.lien || '#/'), url = new URL(lien.startsWith('#/') ? lien : '#/', self.registration.scope).href;
+  e.waitUntil((async () => {
+    const l = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of l) { try { await c.navigate(url); return await c.focus(); } catch { /* fenêtre d'un autre programme : on en ouvre une */ } }
+    return self.clients.openWindow(url);
+  })());
+});
 
 // Mise à jour en arrière-plan (navigateurs qui le permettent, application installée) : on récupère les nouveaux articles
 self.addEventListener('periodicsync', e => {
