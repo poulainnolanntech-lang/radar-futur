@@ -372,13 +372,19 @@
     if ((j.current.wind_gusts_10m ?? 0) >= 60) return `Rafales à ${Math.round(j.current.wind_gusts_10m)} km/h`;
     return 'Pas de pluie dans les 12 prochaines heures';
   }
+  // Sur ordinateur, la scène (filmée en hauteur) garde sa vraie taille à droite. Le paysage continue à gauche :
+  // la même image, retournée une fois sur deux, donne un horizon sans coupure au lieu d'un fond vide.
+  function horizon(type, jour) {
+    const c = choixIllu(type, jour); if (!c || !matchMedia('(min-width: 861px)').matches) return '';
+    return [3, 2, 1, 0].map(k => `<img alt="" decoding="async" src="${c.vide || c.url}"${k % 2 ? ' class="miroir"' : ''}>`).join('');
+  }
   async function meteoAccueil(zone) {
     if (!zone) return;
     const { esc, memoire } = R(), pos = memoire.lire('meteo-position', null);
     if (!pos) {
       if (memoire.lire('meteo-accueil-non', false)) { zone.innerHTML = ''; return; }
       await carteIllus; const jour = new Date().getHours() >= 7 && new Date().getHours() < 19;
-      zone.innerHTML = `<section class="mc mc-choix" aria-label="Météo"><div class="mc-decor" aria-hidden="true">${illu('nuages', jour)}</div>
+      zone.innerHTML = `<section class="mc mc-choix" aria-label="Météo"><div class="mc-horizon" aria-hidden="true">${horizon('nuages', jour)}</div><div class="mc-decor" aria-hidden="true">${illu('nuages', jour)}</div>
         <div class="mc-tete"><div><h2>La météo de chez vous</h2><p>Le ciel du moment, les prochaines heures et demain, dès l’accueil.</p></div></div>
         <div class="mc-actions"><button type="button" class="bouton plein mc-ville">Choisir ma ville</button><button type="button" class="bouton discret mc-non">Pas maintenant</button></div></section>`;
       zone.querySelector('.mc-ville').onclick = () => fenetreLieu(() => meteoAccueil(document.getElementById('x-ciel-accueil')));
@@ -393,6 +399,7 @@
       const heures = [1, 3, 5, 7, 9, 11].map(k => i0 + k).filter(k => k < h.time.length);
       const [txtD, typeD] = ciel(d.weather_code[1]);
       zone.innerHTML = `<button type="button" class="mc" data-ciel="${type}" data-jour="${jour ? 1 : 0}" aria-label="Météo à ${esc(ville || 'votre position')} : ${r(c.temperature_2m)} degrés, ${txt}. Voir toutes les prévisions">
+        <span class="mc-horizon" aria-hidden="true">${horizon(type, jour)}</span>
         <span class="mc-decor" aria-hidden="true">${illu(type, jour)}</span>
         <span class="mc-tete"><span class="mc-lieu">${esc(ville || 'Chez vous')}</span>
           <span class="mc-temp">${r(c.temperature_2m)}°</span><b>${txt}</b>

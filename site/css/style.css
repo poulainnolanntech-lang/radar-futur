@@ -2897,12 +2897,20 @@ button.mc:active { transform: scale(.985); }
 .mc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .mc-actions .discret { color: #fff !important; }
 .mc :is(span, b, h2, p, small) { text-shadow: 0 1px 10px rgba(0, 0, 0, .32); }
+.mc-horizon { display: none; }
 @media (min-width: 861px) {
-  .mc { grid-template-columns: minmax(230px, auto) 1fr; column-gap: 40px; align-items: end; padding: 22px 26px 18px; }
-  .mc-tete { grid-row: 1 / 3; } .mc-phrase { margin: 0; align-self: end; } .mc-heures { margin: 0 -10px; max-width: 640px; }
-  /* l'image est en hauteur : on la garde à droite, à sa vraie définition, fondue dans la couleur du ciel */
-  .mc-decor { left: auto; width: min(620px, 56%); -webkit-mask: linear-gradient(90deg, transparent, #000 42%); mask: linear-gradient(90deg, transparent, #000 42%); }
-  .mc-decor::after { background: linear-gradient(90deg, rgba(6, 14, 28, .35), transparent 75%), linear-gradient(0deg, rgba(6, 14, 28, .5), transparent 60%); }
+  .mc { --scene: clamp(480px, 50%, 620px); min-height: 400px; grid-template-columns: minmax(0, min(620px, 56%)); align-content: space-between; padding: 26px 30px 20px; }
+  .mc-temp { font-size: 5.4rem; } .mc-lieu { font-size: 1.1rem; } .mc-tete b { font-size: 1.3rem; } .mc-detail { font-size: 1rem; }
+  .mc-phrase { font-size: 1.08rem; margin-top: 26px; } .mc-heures { margin: 14px -10px 0; }
+  /* la scène entière, avec la promeneuse, à sa taille réelle : jamais agrandie, donc jamais floue */
+  .mc-decor { left: auto; width: var(--scene); border-radius: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 26%); mask: linear-gradient(90deg, transparent, #000 26%); }
+  .mc-decor .xm-illu, .mc-decor .xm-video { object-position: 50% 62%; animation: none !important; }
+  .mc-decor::after { background: linear-gradient(0deg, rgba(6, 14, 28, .28), transparent 40%); }
+  .mc-horizon { display: flex; justify-content: flex-end; position: absolute !important; inset: -8px 0 -8px -16px; z-index: -2; overflow: hidden; filter: blur(5px); }
+  .mc-horizon img { flex: none; width: var(--scene); height: 100%; max-width: none; object-fit: cover; object-position: 50% 62%; margin-left: -1px; }
+  .mc-horizon .miroir { transform: scaleX(-1); }
+  .mc-horizon::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 14, 28, .66), rgba(6, 14, 28, .44) 42%, transparent 74%); }
+  .mc-choix { min-height: 300px; }
 }
 
 .ia-origine { margin-top: 10px !important; font-size: .8rem; color: var(--doux); }
