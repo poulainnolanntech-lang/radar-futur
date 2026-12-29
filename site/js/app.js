@@ -1638,26 +1638,7 @@
   function surveillerNouveautes() {
     setInterval(verifierNouveautes, 4 * 60e3);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - derniereVerif > 60e3) verifierNouveautes(); });
-    // Appli installée : tirer la page vers le bas pour actualiser (comme dans les applis)
-    if (!racine.classList.contains('mode-app') || !matchMedia('(pointer: coarse)').matches) return;
-    const ind = document.createElement('div'); ind.className = 'tirer'; ind.setAttribute('aria-hidden', 'true'); ind.innerHTML = '<span class="roue"></span>'; document.body.appendChild(ind);
-    let depart = null, distance = 0;
-    addEventListener('touchstart', e => { depart = scrollY <= 0 && e.touches.length === 1 && !feuilleOuverte && $('#assistant')?.hidden !== false ? e.touches[0].clientY : null; distance = 0; }, { passive: true });
-    addEventListener('touchmove', e => {
-      if (depart === null) return;
-      distance = e.touches[0].clientY - depart;
-      if (scrollY > 0 || distance < 0) { depart = null; ind.style.cssText = ''; return; }
-      ind.style.transform = `translate(-50%, ${Math.min(distance, 140) * .55}px) rotate(${distance * 2}deg)`; ind.style.opacity = Math.min(1, distance / 90);
-      ind.classList.toggle('pret', distance > 90);
-    }, { passive: true });
-    addEventListener('touchend', () => {
-      if (depart === null) return;
-      const ok = distance > 90; depart = null; ind.classList.remove('pret');
-      if (!ok) { ind.style.cssText = ''; return; }
-      ind.classList.add('charge'); ind.style.transform = 'translate(-50%, 46px)';
-      navigator.vibrate?.(10);
-      actualiser(false).finally(() => { ind.classList.remove('charge'); ind.style.cssText = ''; });
-    }, { passive: true });
+    // Tirer pour actualiser : c'est le navigateur qui s'en charge, avec son propre indicateur. Le site n'ajoute rien.
   }
 
   /* ======================= Recherche (avec suggestions pendant la frappe) ======================= */
