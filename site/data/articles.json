@@ -1,5 +1,535 @@
 [
  {
+  "id": "3a59b06389",
+  "titre": "OpenAI : Codex Cloud permet de prototyper des apps iPhone sans Mac ni Xcode",
+  "titreOriginal": "Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode",
+  "chapo": "OpenAI intègre une prévisualisation interactive dans Codex Cloud pour créer et tester des ébauches d'applications iPhone ou iPad directement depuis un navigateur.",
+  "resume": "Les abonnés ChatGPT Plus, Pro et Business ayant accès à Codex Cloud peuvent désormais décrire une application iOS et en manipuler un aperçu en temps réel, sans ordinateur Apple. Pour offrir une telle rapidité, OpenAI compile le code Swift en WebAssembly directement dans le navigateur. En revanche, Xcode et un Mac restent indispensables pour compiler, signer et installer la véritable application native.",
+  "corps": [
+   "OpenAI a enrichi Codex Cloud, l'environnement d'exécution à distance de son agent de programmation Codex, avec une fonction de prévisualisation d'applications iPhone et iPad. Réservée aux abonnés ChatGPT Plus, Pro ou Business disposant d'un accès au service, cette nouveauté permet de décrire le fonctionnement attendu d'une application et d'en manipuler aussitôt un aperçu interactif dans un navigateur web ou dans le client ChatGPT, sans avoir besoin d'un Mac ni de Xcode.",
+   "Dans une démonstration publiée lundi 28 décembre au soir, un développeur montre un jeu de snowboard et demande simplement à Codex d'ajouter une nouvelle figure lors des sauts. En quelques secondes, l'aperçu se met à jour et lui permet de tester la modification. Comme tout fonctionne à distance, il est même possible d'esquisser une application depuis son propre iPhone : il suffit d'ouvrir sur le téléphone le lien privé fourni dans la conversation, en étant connecté au bon compte cloud.",
+   "Plutôt que d'héberger un Mac virtuel dans le cloud pour lancer un véritable environnement iOS, comme le propose Grok Build, OpenAI a opté pour une solution plus légère. Un membre de l'équipe Codex explique que le code Swift n'est pas lancé dans un simulateur : il est compilé directement en WebAssembly pour s'exécuter dans le navigateur de l'utilisateur, ce qui explique la quasi-instantanéité des mises à jour.",
+   "Ce raccourci technique s'accompagne toutefois de limites nettes. Pour le moment, seules les applications iPhone et iPad sont prises en charge, pas celles destinées à Android ni à l'Apple Watch. L'aperçu peut s'écarter du rendu final et se contente de simuler certaines fonctions propres à iOS, telles que la persistance locale, les notifications, les achats intégrés ou les bibliothèques tierces. OpenAI le souligne clairement : un Mac doté de Xcode demeure nécessaire pour compiler, signer et installer l'application définitive.",
+   "Malgré ces restrictions, la fonctionnalité abaisse la barrière d'entrée pour quiconque souhaite passer rapidement d'une idée à une démonstration concrète sur iOS, sans passer par la lourde installation de Xcode. OpenAI place ainsi Codex Cloud en concurrence directe avec d'autres solutions de création assistée ou hébergée, comme Claude Code (réservé à macOS), Grok Build ou des plateformes spécialisées telles que Replit."
+  ],
+  "lexique": [
+   {
+    "terme": "WebAssembly",
+    "definition": "Format de code binaire exécutable rapidement dans un navigateur web moderne, permettant de faire tourner des programmes compilés sans installer de logiciel."
+   },
+   {
+    "terme": "Swift",
+    "definition": "Langage de programmation créé par Apple pour développer des applications destinées à l'iPhone, l'iPad, le Mac et ses autres appareils."
+   },
+   {
+    "terme": "Xcode",
+    "definition": "Environnement de développement officiel d'Apple, disponible uniquement sur Mac, indispensable pour compiler, signer et publier des applications iOS natives."
+   },
+   {
+    "terme": "Prototypage",
+    "definition": "Création rapide d'une version préliminaire et interactive d'un logiciel afin de tester son concept et son ergonomie avant le développement complet."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.srihIME68jzi8LLVSxKG4Q&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : iGeneration via MSN",
+   "lien": "https://www.msn.com/fr-fr/technologie/logiciel/codex-cloud-permet-de-prototyper-des-apps-ios-sans-passer-par-xcode/ar-AA2kujVL",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Depuis une tâche cloud dans Codex, l'utilisateur décrit l'application souhaitée et demande un aperçu. OpenAI compile le code Swift généré en WebAssembly afin qu'il s'exécute directement dans le navigateur ou dans ChatGPT, avec un lien privé permettant d'ouvrir le prototype sur un iPhone.",
+   "innovation": "Éviter l'émulation d'un Mac ou d'un simulateur iOS dans le cloud en compilant le code Swift directement en WebAssembly pour un rendu interactif quasi instantané dans le navigateur.",
+   "applications": "Prototypage rapide d'applications iPhone et iPad à partir de simples descriptions textuelles, démonstration d'idées mobiles sans matériel Apple et itération rapide depuis un ordinateur ou un smartphone.",
+   "limites": "Le service se limite aux applications iPhone et iPad (ni Android ni Apple Watch). Le rendu peut différer de la version finale, les fonctions natives comme les notifications, la persistance locale, les achats in-app et les bibliothèques tierces ne sont que simulées, et un Mac avec Xcode reste obligatoire pour compiler, signer et installer une véritable application native."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-helium",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 73,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-29T09:20:16.269Z",
+  "dateOriginale": "2026-12-29T09:13:56.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/275873/avec-codex-cloud-openai-permet-de-prototyper-une-app-iphone-sans-xcode/",
+    "titre": "Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode",
+    "date": "2026-12-29T09:13:56.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPM3dtOTZSTmx1NEhsbVdnUjZTMDFhZEszS190QUhpclZBQ2R1cFZ3NE1DY0xWZFpTMEx3ZVVvN3ZyZy1KdUl0V3RNNzlTMTBfRmI2Wm1HY3NxeVVDRHY2VS1sQmhDbDNzV3dtajdFRjNibllKOFdndm0tQzhwbVJiOU51WmVjX09WV2pJdzJMLVljTndmd0hzbW9xQ3FRREVkSndpenRPbEl4Wl9jamRGaDVsV2JzNjNFNVJIVkdfejdhZjhidmxRQmMwbTJqU1pZTFNPbw?oc=5",
+    "titre": "Avec Codex Cloud, OpenAI permet de prototyper des applications iOS sans Xcode",
+    "date": "2026-12-29T09:18:14.000Z",
+    "langue": "fr",
+    "extrait": "Avec Codex Cloud, OpenAI permet de prototyper des applications iOS sans Xcode. Avec Codex Cloud, OpenAI permet de prototyper des applications iOS sans Xcode Le Monde Informatique",
+    "verification": true
+   },
+   {
+    "nom": "Next.ink",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdVBpWC1rRDdXNC1MMExleUExcUNzbXpiSUZiZGVNVkdneTBOV1JsV0lXVnhkaHoxMEpOcHZQWmF4eURTWHFSOE5fWHh6YnFkX1ZrSXd5TjBuOEZ4SXd4Mkc1Z2VMQVZrQXNPU3VNcGlFYTYwTXZzZmotZWZqS2w5Y3Q1d2RMVEowUmpxNnI1dmF5RUg2T01TaFRYQQ?oc=5",
+    "titre": "Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode",
+    "date": "2026-12-29T09:13:56.000Z",
+    "langue": "fr",
+    "extrait": "Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode. Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode Next.ink",
+    "verification": true
+   },
+   {
+    "nom": "iGeneration",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSDRUVlhod1I1LWxMS3pGTlVlSERCZ2xZd2tPSk1CbEFuN0N5dWx6UWdPWUl4N3JLLV9xMlg3Y1VGZVZmR0tYUEZjbDZfSloyRGp5QWV3R1NEbHF4MEdEMjJOemNnQTRKUTVLQXZTU3hZV3h0cW9aZ0k0MmZvVkpjZHBDaWgzZ2UzS1VRNndjc1NTeEJoRExmenludGc4S0pzZjFiT0VHUWxzZw?oc=5",
+    "titre": "Codex Cloud permet de prototyper des apps iOS sans passer par Xcode",
+    "date": "2026-12-28T20:21:00.000Z",
+    "langue": "fr",
+    "extrait": "Codex Cloud permet de prototyper des apps iOS sans passer par Xcode. Codex Cloud permet de prototyper des apps iOS sans passer par Xcode iGeneration",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-logiciel.webp",
+    "credit": "Photo : Next",
+    "lien": "https://next.ink/275873/avec-codex-cloud-openai-permet-de-prototyper-une-app-iphone-sans-xcode/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "15749e2dcd",
+  "titre": "Google renforce les garde-fous de Gemini face au chiffrement",
+  "titreOriginal": "Google renforce les garde-fous de Gemini face aux risques liés à la cryptographie",
+  "chapo": "Google déploie de nouvelles restrictions sur ses modèles Gemini pour empêcher leur utilisation dans le piratage cryptographique.",
+  "resume": "Google DeepMind a annoncé le déploiement de garde-fous sur ses modèles Gemini Carbon et Gemini Neon afin d'interdire leur exploitation pour casser des mécanismes cryptographiques. L'entreprise souhaite ainsi contrer les risques liés aux progrès de l'intelligence artificielle tout en préservant les usages défensifs en cybersécurité, comme l'adoption de la cryptographie post-quantique.",
+  "corps": [
+   "Le 27 décembre 2026, Google DeepMind a officialisé le déploiement progressif de nouveaux dispositifs de sécurité sur ses modèles d'intelligence artificielle Gemini Carbon et Gemini Neon. Cette mise à jour vise principalement à empêcher l'utilisation de ces outils pour fragiliser ou contourner les systèmes de chiffrement largement déployés dans l'industrie logicielle.",
+   "En parallèle, la politique d'utilisation acceptable de l'entreprise, la Generative AI Prohibited Use Policy, sera mise à jour pour interdire explicitement toute tentative d'affaiblissement de la sécurité informatique via ses IA. Toutefois, Google n'a pas encore communiqué sur la nature des sanctions prévues en cas de non-respect de ces règles.",
+   "Afin de ne pas pénaliser la recherche légitime, Google maintient l'autorisation des usages défensifs. Les experts en cybersécurité et les développeurs pourront continuer d'utiliser Gemini pour adapter leurs architectures aux normes de la cryptographie post-quantique et consolider leurs applications face aux menaces émergentes.",
+   "Cette décision fait suite à des consultations avec des experts en sécurité et des agences gouvernementales, dont la NSA qui a récemment souligné les risques potentiels des IA pour les données sensibles. D'autres acteurs majeurs du secteur, comme OpenAI et Anthropic, ont également pris des mesures similaires pour encadrer les recherches liées au chiffrement.",
+   "Pour les directions informatiques, cette évolution souligne l'urgence de cartographier leurs dépendances cryptographiques et d'accélérer la transition vers des solutions capables de résister aux capacités de calcul des futurs ordinateurs quantiques."
+  ],
+  "lexique": [
+   {
+    "terme": "Cryptographie post-quantique",
+    "definition": "Ensemble d'algorithmes cryptographiques conçus pour être résistants aux attaques menées par des ordinateurs quantiques."
+   },
+   {
+    "terme": "Chiffrement",
+    "definition": "Procédé cryptographique visant à rendre un message incompréhensible pour toute personne ne disposant pas de la clé de déchiffrement."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/images_7_df3a0e7d20.jpeg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-renforce-les-garde-fous-de-gemini-face-aux-risques-lies-a-la-cryptographie",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les modèles d'intelligence artificielle intègrent des filtres et des restrictions au niveau de leurs instructions et de leurs mécanismes de génération pour bloquer les requêtes visant à concevoir des attaques cryptographiques, tout en autorisant l'analyse de code défensive.",
+   "innovation": "L'intégration de garde-fous spécifiques ciblant la vulnérabilité des algorithmes de chiffrement au sein des modèles d'IA générative grand public et professionnels.",
+   "applications": "Renforcement de la sécurité des logiciels, migration vers la cryptographie post-quantique et sécurisation des infrastructures cloud contre les cybermenaces avancées.",
+   "limites": "Les sanctions en cas de contournement restent non précisées et l'efficacité exacte des filtres face à des usages détournés sophistiqués reste à démontrer."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Google DeepMind",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-29T09:20:16.269Z",
+  "dateOriginale": "2026-12-29T09:14:34.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-renforce-les-garde-fous-de-gemini-face-aux-risques-lies-a-la-cryptographie",
+    "titre": "Google renforce les garde-fous de Gemini face aux risques liés à la cryptographie",
+    "date": "2026-12-29T09:14:34.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Libnanews",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMHhCdFdjbE56eVllSzMzQzFhS3BGTUhKckdNdXBubDI5TDJvTmVfYlZDY2U4MUpyc1VrdEVnR29yYUNSUVhLQ0ppRDUyZER1bXJjeWo5WlhrWXVYUnNRVW51SUpUWk9Gd1llOGpELTNxMThRV0FJbVF4M1VmcnlFVVFRSnVETEhQb29wTkNod05wZGVTVC04Z25Fb0M4TTVZM2IxWnZiRQ?oc=5",
+    "titre": "Google renforce les garde-fous de Gemini face au risque de rupture du chiffrement",
+    "date": "2026-12-28T01:42:51.000Z",
+    "langue": "fr",
+    "extrait": "Google renforce les garde-fous de Gemini face au risque de rupture du chiffrement. Google renforce les garde-fous de Gemini face au risque de rupture du chiffrement Libnanews",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.cyUrqg7L7zmkKm8VhRwXUw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Fredzone",
+    "lien": "https://www.fredzone.org/google-ajoute-des-garde-fous-pour-empecher-gemini-daffaiblir-la-cryptographie/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.5NhhlFTXmkI6Q25bvMKtTw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Servicesmobiles.fr",
+    "lien": "https://www.servicesmobiles.fr/google-serre-gemini-sur-la-cryptographie-un-signal-pour-lia-117411",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.E3tFVm5BvyBFMG2vO2L2Jw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Libnanews",
+    "lien": "https://libnanews.com/google-renforce-les-garde-fous-de-gemini-face-au-risque-de-rupture-du-chiffrement/",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Google-Deep_Mind_headquarters_in_London%2C_6_Pancras_Square.jpg/1280px-Google-Deep_Mind_headquarters_in_London%2C_6_Pancras_Square.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Gciriani — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Google-Deep_Mind_headquarters_in_London,_6_Pancras_Square.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/satya_nadella_pdg_microsoft_agents_ia_3db5eefdf6.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-renforce-les-garde-fous-de-gemini-face-aux-risques-lies-a-la-cryptographie",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/images_6_f6e6524972.jpeg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-renforce-les-garde-fous-de-gemini-face-aux-risques-lies-a-la-cryptographie",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "cfd99c1cda",
+  "titre": "Smartphones et batteries : ce qui change avec les normes de l'UE",
+  "titreOriginal": "C'est officiel : l'UE change les normes et à partir de février les appareils mobiles devront incorporer une fonction pour allonger leur vie utile",
+  "chapo": "À partir de février, de nouvelles règles européennes encadrent la durabilité des batteries d'appareils électroniques, avec des exigences spécifiques pour les smartphones.",
+  "resume": "L'Union européenne impose de nouvelles normes pour allonger la durée de vie des batteries des appareils mobiles et électroniques. Les smartphones bénéficient d'un règlement d'écoconception spécifique qui laisse le choix entre des batteries remplaçables par l'utilisateur ou des modèles plus endurants réservés aux professionnels.",
+  "corps": [
+   "La nouvelle réglementation européenne qui s'applique à partir de février concerne de nombreux appareils équipés de batteries, obligeant à ce qu'elles puissent être retirées à l'aide d'outils du commerce sans solvant ni chauffage. Toutefois, les smartphones et les tablettes disposent d'un règlement spécifique sur l'écoconception qui l'emporte sur cette règle générale.",
+   "Ce cadre alternatif permet aux fabricants de conserver des boîtiers fermés à condition de respecter des critères stricts de longévité. Les batteries doivent ainsi conserver au moins 80 % de leur capacité après 800 cycles, ou 1000 cycles avec un contrôle intermédiaire de 83 % après 500 cycles si le remplacement est confié à des professionnels. De plus, les constructeurs ont l'obligation de fournir des batteries de rechange pendant sept ans après l'arrêt de la commercialisation du modèle et d'assurer cinq ans de mises à jour logicielles."
+  ],
+  "lexique": [
+   {
+    "terme": "Cycle de charge",
+    "definition": "Correspond à l'utilisation de 100 % de la capacité de la batterie, qu'elle soit consommée en une seule fois ou en plusieurs charges partielles."
+   },
+   {
+    "terme": "Indice de réparabilité",
+    "definition": "Note ou étiquette énergie renseignant sur la facilité à réparer un appareil et sur la longévité de sa batterie."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269907/e4b39da2-c-est-officiel-l-ue-change-les-normes-et-a-partir-de-fevrier-les-smartphones-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile__1200_678__204-897-6440-4171.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/batterie-externe/c-est-officiel-l-ue-change-les-normes-et-a-partir-de-fevrier-les-appareils-mobiles-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile-421-n269907.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les fabricants doivent garantir un certain nombre de cycles de charge sans perte excessive de capacité et proposer des fonctionnalités logicielles, comme une option limitant la charge à 80 % pour préserver l'accumulateur.",
+   "applications": "Conception et fabrication de smartphones vendus sur le marché européen, réparation et maintenance des appareils mobiles."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Directive européenne",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T09:20:16.269Z",
+  "dateOriginale": "2026-12-29T09:17:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/batterie-externe/c-est-officiel-l-ue-change-les-normes-et-a-partir-de-fevrier-les-appareils-mobiles-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile-421-n269907.html",
+    "titre": "C'est officiel : l'UE change les normes et à partir de février les appareils mobiles devront incorporer une fonction pour allonger leur vie utile",
+    "date": "2026-12-29T09:17:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269907/e4b39da2-c-est-officiel-l-ue-change-les-normes-et-a-partir-de-fevrier-les-smartphones-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile__1200_678__82-680-6288-4179.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/batterie-externe/c-est-officiel-l-ue-change-les-normes-et-a-partir-de-fevrier-les-appareils-mobiles-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile-421-n269907.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269907/e4b39da2-c-est-officiel-l-ue-change-les-normes-et-a-partir-de-fevrier-les-smartphones-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile__1200_1200__0-0-4035-4035.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/batterie-externe/c-est-officiel-l-ue-change-les-normes-et-a-partir-de-fevrier-les-appareils-mobiles-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile-421-n269907.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/26/269907/e4b39da2-c-est-officiel-l-ue-change-les-normes-et-a-partir-de-fevrier-les-smartphones-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile__1200_900__82-680-6288-4179.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/batterie-externe/c-est-officiel-l-ue-change-les-normes-et-a-partir-de-fevrier-les-appareils-mobiles-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile-421-n269907.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.wOFM32aeEEndPsPpD54OHg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Les Numériques via MSN",
+    "lien": "https://www.msn.com/fr-be/actualite/other/cest-officiel-lue-change-les-normes-et-%C3%A0-partir-de-f%C3%A9vrier-les-appareils-mobiles-devront-incorporer-une-fonction-pour-allonger-leur-vie-utile/ar-AA2k8zCq",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.XuVjLQIQs4NYr9p0v-vN7A&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : 20 Minutes via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/ce-qui-change-avec-les-normes-des-appareils-mobiles-et-leur-dur%C3%A9e-de-vie-%C3%A0-partir-de-f%C3%A9vrier-2027/ar-AA2khjSY",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.QchT5QEZGl4kePJCwULDMg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Socialmag via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/c-est-officiel-%C3%A0-partir-de-f%C3%A9vrier-l-ue-change-les-normes-les-appareils-mobiles-devront-inclure-une-fonction-pour-allonger-leur-dur%C3%A9e-de-vie/ar-AA2kbobO",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "9e1a303630",
+  "titre": "DJI Osmo Nano 2 : capteur LOFIC et nouveau design en vue",
+  "titreOriginal": "DJI Osmo Nano 2 confirmée pour le 7 janvier : six coloris, capteur LOFIC et champ de 150 degrés",
+  "chapo": "La future caméra miniature de DJI se dévoile à travers une affiche officielle fixant sa présentation au 7 janvier 2027.",
+  "resume": "DJI prépare le lancement de l'Osmo Nano 2, une caméra d'action minuscule attendue pour le 7 janvier 2027. Elle intègre un capteur LOFIC pour améliorer la gestion de la lumière et sera proposée en plusieurs coloris.",
+  "corps": [
+   "Attendue pour le 7 janvier 2027, l'Osmo Nano 2 de DJI succède au modèle lancé en septembre 2025. Cette caméra d'action ultra-compacte, conçue pour être aimantée sur un vêtement afin de filmer les mains libres, se montre sur une affiche officielle en six coloris : blanc, mauve, bleu, vert, jaune et rose.",
+   "L'évolution majeure de cette nouvelle version réside dans l'intégration d'un capteur doté de la technologie LOFIC. Ce système utilise un petit réservoir sur chaque photosite pour stocker le trop-plein de lumière, préservant ainsi les détails dans les zones très lumineuses tout en débouchant les ombres. Le module dispose également d'une ouverture à f/2,8 et d'un champ de vision élargi à 150 degrés.",
+   "Les informations détaillées concernant le prix, l'autonomie exacte et la date de commercialisation en France seront officialisées lors de la présentation complète. Les réservations sont pour l'instant ouvertes à Hong Kong et Macao."
+  ],
+  "lexique": [
+   {
+    "terme": "LOFIC",
+    "definition": "Technologie de capteur photoélectrique permettant de gérer les fortes variations de luminosité en stockant le surplus de lumière pour éviter la saturation."
+   }
+  ],
+  "videos": [
+   "hlr4XIcJckg"
+  ],
+  "image": {
+   "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc4/DJI-Osmo-Nano-FCC-details-kv.jpg",
+   "credit": "Photo : notebookcheck.net",
+   "lien": "https://www.notebookcheck.net/DJI-Osmo-Nano-revealed-as-new-pocket-sized-action-camera-ahead-of-schedule.1024151.0.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La technologie LOFIC intègre un condensateur ou réservoir sur chaque pixel du capteur pour stocker le surplus de charges électriques lors de fortes expositions, évitant ainsi la saturation des images (brûlures dans les hautes lumières).",
+   "applications": "Captation vidéo en vue subjective (POV) pour les sports, les vlogs et les activités en extérieur."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "DJI",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "produitsCites": [
+   {
+    "nom": "DJI Osmo Nano 2"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T09:20:16.269Z",
+  "dateOriginale": "2026-12-29T09:18:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/dji/3379427_dji-osmo-nano-2-confirmee-pour-le-7-janvier-six-coloris-capteur-lofic-et-champ-de-150-degres",
+    "titre": "DJI Osmo Nano 2 confirmée pour le 7 janvier : six coloris, capteur LOFIC et champ de 150 degrés",
+    "date": "2026-12-29T09:18:26.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://manofmany.com/_next/image?url=https:%2F%2Fapi.manofmany.com%2Fwp-content%2Fuploads%2F2025%2F09%2FDJI-Osmo-Nano-2-1.jpg&w=1024&q=75",
+    "credit": "Photo : manofmany.com",
+    "lien": "https://manofmany.com/tech/dji-osmo-nano-review",
+    "ia": false
+   },
+   {
+    "url": "https://www.krcsl.com/richcontents/Osmo Nano/nano-01.jpg",
+    "credit": "Photo : teknikfoto.com.tr",
+    "lien": "https://www.teknikfoto.com.tr/urun/dji-osmo-nano-128gb",
+    "ia": false
+   },
+   {
+    "url": "https://www.notebookcheck.pl/fileadmin/Notebooks/News/_nc4/dji-osmo-nano-leak-header.jpg",
+    "credit": "Photo : notebookcheck.pl",
+    "lien": "https://www.notebookcheck.pl/DJI-Osmo-Nano-powraca-jako-nowa-kieszonkowa-kamera-akcji-we-wczesnym-przecieku.945766.0.html",
+    "ia": false
+   },
+   {
+    "url": "https://m.media-amazon.com/images/I/6193+HvkasL._AC_SL1500_.jpg",
+    "credit": "Photo : tiendamia.com.uy",
+    "lien": "https://tiendamia.com.uy/p/amz/b0dyd56g2y/dji-osmo-nano-standard-combo-128gb-small-4k-60fps-vlogging",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "3087d450f4",
+  "titre": "Créer une app iOS depuis son smartphone avec ChatGPT Codex",
+  "titreOriginal": "Abonnés ChatGPT Plus, Pro ou Business : un smartphone suffit pour lancer votre projet d’application",
+  "chapo": "OpenAI permet à ses abonnés de concevoir et tester des applications pour iPhone ou iPad directement depuis un mobile, sans configurer d'environnement de développement local.",
+  "resume": "Grâce à Codex Cloud, les utilisateurs peuvent décrire l'application souhaitée via une requête pour obtenir un aperçu fonctionnel testable dans le navigateur. Bien qu'un Mac reste nécessaire pour l'installation finale, cette nouveauté s'affranchit des étapes de configuration initiale.",
+  "corps": [
+   "Habituellement, le développement d'une application pour iOS nécessite l'utilisation du logiciel Xcode sur un ordinateur Mac. OpenAI simplifie cette phase de conception en proposant de réaliser la construction directement sur des serveurs distants via Codex Cloud, accessible depuis l'application mobile ChatGPT pour les abonnés Plus, Pro et Business.",
+   "Le processus repose sur des échanges textuels où l'utilisateur formule sa demande, visualise un aperçu fonctionnel et demande des modifications en cas de besoin. Il est ainsi possible de partir d'une page blanche ou d'un dépôt GitHub existant pour concevoir son projet depuis n'importe quel smartphone, avant de finaliser l'intégration via un Mac."
+  ],
+  "lexique": [
+   {
+    "terme": "Xcode",
+    "definition": "L'environnement de développement officiel d'Apple destiné à la création d'applications pour ses différents systèmes d'exploitation."
+   },
+   {
+    "terme": "Cloud",
+    "definition": "Ensemble de serveurs distants accessibles via Internet permettant de stocker des données ou d'exécuter des calculs informatiques."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2489785/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-646033-abonnes-chatgpt-plus-pro-ou-business-un-smartphone-suffit-pour-lancer-votre-projet-d-application.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'utilisateur décrit son projet d'application par texte dans l'application mobile ChatGPT, le code est généré sur des serveurs distants via Codex Cloud, puis un aperçu interactif s'affiche dans le navigateur pour être testé et modifié.",
+   "applications": "Conception et prototypage rapide d'applications pour iPhone et iPad sans configuration locale."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-29T09:20:16.269Z",
+  "dateOriginale": "2026-12-29T09:16:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-646033-abonnes-chatgpt-plus-pro-ou-business-un-smartphone-suffit-pour-lancer-votre-projet-d-application.html",
+    "titre": "Abonnés ChatGPT Plus, Pro ou Business : un smartphone suffit pour lancer votre projet d’application",
+    "date": "2026-12-29T09:16:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX3ZBdmhsM3N3TG5DOVNwMFdiMjFQUEkzRzRiWXJCWlBLbkJkUHlrNjZxMEpmcmc1eXNCU3F0OG1WMmpjSFNWSVlLWUc4d1B2NTJWcDYzZHFsb18xdmNlTXYzRDhPOUlES1d3dTE4Rnd6QkNfNXBGNWgzT0VyWmlaN2ZqYjFfX3h4NlNHR3IyMVZIbDRfbXlaZ01YZm83b3BxU3VJR09pamViS3BJaTNRUzJ2b01uekpOemdOdDQwN1ZoSnBKS2RQaUFEYVRpX3QycEZFbFIwV0w?oc=5",
+    "titre": "Abonnés ChatGPT Plus, Pro ou Business : un smartphone suffit pour lancer votre projet d’application",
+    "date": "2026-12-29T09:16:00.000Z",
+    "langue": "fr",
+    "extrait": "Abonnés ChatGPT Plus, Pro ou Business : un smartphone suffit pour lancer votre projet d’application. Abonnés ChatGPT Plus, Pro ou Business : un smartphone suffit pour lancer votre projet d’application Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.ZRmAswAOduvLqGUBgVNjDA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Linformatique.org",
+    "lien": "https://www.linformatique.org/chatgpt-gratuit-go-plus-pro-business-choisir/",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/d547c63a2489785/1600x900/smart/codex-cloud.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646033-abonnes-chatgpt-plus-pro-ou-business-un-smartphone-suffit-pour-lancer-votre-projet-d-application.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/4225abd82489788/1418x826/smart/codex-cloud.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646033-abonnes-chatgpt-plus-pro-ou-business-un-smartphone-suffit-pour-lancer-votre-projet-d-application.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2484844/raw.webp?fit=smartCrop&width=720&height=300&hash=dd4399e10daa5cf90752f42c5b04786bfb3abfb0",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646033-abonnes-chatgpt-plus-pro-ou-business-un-smartphone-suffit-pour-lancer-votre-projet-d-application.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2408071/raw.webp?fit=smartCrop&width=720&height=300&hash=29de75eeb2aa2a43c888e6b8594e5daf4cfb75c6",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646033-abonnes-chatgpt-plus-pro-ou-business-un-smartphone-suffit-pour-lancer-votre-projet-d-application.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "e493aa61f8",
   "titre": "Artémis III : la Nasa teste sa fusée face aux fuites",
   "titreOriginal": "La Nasa vient de balader une fusée décapitée jusqu’à son pas de tir, et c’est crucial pour Artémis III",
@@ -77,7 +607,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://s.yimg.com/lo/mysterio/api/9dbc2938091edf00605468ac5d5f2753dd17ba73d740f669dd005d7bae1d489a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https://media.zenfs.com/fr/20minutes.fr/e1832167c3b73950734fd7cb2ff3597f.jpg_up.jpg",
+   "credit": "Photo : fr.news.yahoo.com",
+   "lien": "https://fr.news.yahoo.com/sport/samsung-assomme-march%C3%A9-montres-connect%C3%A9es-052236610.html",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "La Suggestion de cadrage analyse l'image capturée pour appliquer un nouveau cadrage suggéré en un clic. La Multi-sélection permet de cumuler plusieurs sélections de texte sur une image.",
    "applications": "Amélioration de la prise de vue photographique et simplification de l'extraction de texte sur les smartphones Samsung."
@@ -113,7 +648,33 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA22KghZ.img?w=1187&h=760&m=4&q=79",
+    "credit": "Photo : msn.com",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/samsung-assomme-le-march%C3%A9-des-smartphones-avec-cette-double-offre-sur-le-galaxy-s26/ar-AA2k1gHr",
+    "ia": false
+   },
+   {
+    "url": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2027/12/27/1798332106887_1-17982739382051011339446-56-0-1103-2000-crop-17982739678491045566713.jpeg",
+    "credit": "Photo : vietnam.vn",
+    "lien": "https://www.vietnam.vn/fr/samsung-co-nen-ngung-nang-cap-galaxy-s-tieu-chuan-hang-nam",
+    "ia": false
+   },
+   {
+    "url": "https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA2kl6cX.img?w=1200&h=800&m=4&q=81",
+    "credit": "Photo : msn.com",
+    "lien": "https://www.msn.com/fr-xl/actualite/other/samsung-d%C3%A9voilera-au-ces-2027-de-nouveaux-appareils-%C3%A9lectrom%C3%A9nagers-bespoke-ai/ar-AA2kkwKL",
+    "ia": false
+   },
+   {
+    "url": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyNTYyOGNlMzBiMzU0Njg5YmM3NmRhYzAwOWE5ODg3YzE?width=1260&height=708&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=da92c426a7775b90a7b9309108a036115cceab1c361b5f4a9b62e68bfeaf567f",
+    "credit": "Photo : ouest-france.fr",
+    "lien": "https://www.ouest-france.fr/shopping/marques/back-market/ce-smartphone-samsung-galaxy-reconditionne-nest-plus-qua-304-euros-chez-ce-specialiste-qui-liquide-ses-stocks-juste-apres-noel-858801da-feb5-11f1-941a-fad2d65d6924",
+    "ia": false
+   }
+  ]
  },
  {
   "id": "da4bea1611",
@@ -84411,408 +84972,5 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
- },
- {
-  "id": "a4f4cc48db",
-  "titre": "Cybersécurité automobile : les failles Bluetooth inquiètent",
-  "titreOriginal": "Pirater une voiture en Bluetooth, les failles qui inquiètent les experts",
-  "chapo": "Des chercheurs ont démontré qu'il est possible de pirater des véhicules via des vulnérabilités Bluetooth, soulevant des questions sur la réactivité des constructeurs.",
-  "resume": "Des failles de sécurité découvertes dans des systèmes Bluetooth automobiles permettent de prendre le contrôle de fonctions critiques à distance. Ces vulnérabilités mettent en lumière la lenteur du déploiement des correctifs logiciels par les constructeurs.",
-  "corps": [
-   "La voiture moderne, véritable ordinateur sur roues, multiplie les points d'entrée numériques. Des chercheurs de l'université de San Diego ont récemment mis en évidence une faille critique dans le système antivol KARR, utilisé par plusieurs constructeurs. En utilisant une clé cryptographique identique pour tous les boîtiers, il était possible, via une application dédiée, de déverrouiller les portes ou de désactiver l'antidémarrage en moins d'une minute.",
-   "Un second cas, baptisé « PerfektBlue », concerne la brique logicielle BlueSDK d'OpenSynergy, intégrée dans les systèmes multimédias de véhicules comme la Volkswagen ID.4 ou certains modèles Mercedes. Des experts ont réussi à localiser le véhicule, écouter l'habitacle et manipuler des équipements comme le chauffage ou les essuie-glaces. Au-delà de la faille technique, c'est le délai de correction qui préoccupe : il a fallu environ 18 mois pour que les correctifs soient déployés, une éternité dans le domaine de la cybersécurité."
-  ],
-  "lexique": [
-   {
-    "terme": "BlueSDK",
-    "definition": "Un ensemble de logiciels (stack Bluetooth) permettant aux systèmes embarqués de gérer les connexions sans fil Bluetooth."
-   },
-   {
-    "terme": "Clé cryptographique",
-    "definition": "Donnée numérique utilisée par un algorithme pour chiffrer ou déchiffrer des informations, assurant ici l'authentification sécurisée entre deux appareils."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Volkswagen_ID._Tiguan_01.jpg/1280px-Volkswagen_ID._Tiguan_01.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Y.Leclercq — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID._Tiguan_01.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les attaques exploitent des vulnérabilités dans les protocoles de communication Bluetooth (BlueSDK) ou des erreurs de conception (clés cryptographiques partagées) pour s'introduire dans le réseau interne du véhicule (CAN bus) et envoyer des commandes aux calculateurs.",
-   "applications": "Prise de contrôle à distance des fonctions du véhicule : ouverture des portes, démarrage, manipulation des systèmes de confort (chauffage, essuie-glaces) ou géolocalisation."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Cybersécurité des véhicules connectés",
-  "lieu": {
-   "nom": "Budapest, Hongrie",
-   "lat": 47.498,
-   "lon": 19.04
-  },
-  "produitsCites": [
-   {
-    "nom": "ID.4"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 59,
-  "niveau": "standard",
-  "meconnue": true,
-  "nbSources": 1,
-  "date": "2026-12-18T17:16:45.708Z",
-  "dateOriginale": "2026-12-18T17:00:47.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/pirater-une-voiture-en-bluetooth-les-failles-qui-inquietent-les-experts-1482085.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Pirater une voiture en Bluetooth, les failles qui inquiètent les experts",
-    "date": "2026-12-18T17:00:47.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "f72aecdd53",
-  "titre": "SpaceX : une double récupération historique pour le 16e vol de Starship",
-  "titreOriginal": "SpaceX va tenter d’attraper les 2 étages de la fusée Starship ce dimanche : voici comment suivre ce 16e vol en direct",
-  "chapo": "Pour son 16e vol d'essai, SpaceX ambitionne une manœuvre inédite : récupérer simultanément le propulseur Super Heavy et le vaisseau Starship via sa tour de lancement.",
-  "resume": "SpaceX prévoit de tenter la double récupération des étages de son lanceur Starship lors d'un vol programmé le 20 décembre 2026. Cette mission marque une étape cruciale vers la réutilisation totale et rapide des systèmes de lancement orbitaux.",
-  "corps": [
-   "Le 20 décembre 2026, SpaceX franchira un nouveau cap technologique depuis sa base de Starbase, au Texas. Après avoir réussi à capturer le propulseur Super Heavy lors de précédentes missions, l'entreprise vise désormais une manœuvre plus complexe : récupérer à la fois le premier étage et le vaisseau spatial Starship à l'aide des bras mécaniques de la tour de lancement. Aucune fusée orbitale n'a jamais accompli une telle prouesse technique, qui représente un défi majeur en matière de précision de guidage et de contrôle de vol.",
-   "Au-delà de cette démonstration de récupération, le vol servira également à des opérations logistiques concrètes. Le vaisseau, identifié comme le Ship 43, sera chargé de déployer 24 satellites Starlink V3 en orbite terrestre. La retransmission en direct, accessible via les canaux officiels de SpaceX, permettra de suivre ces manœuvres critiques, avec un retour vidéo continu assuré par la constellation Starlink, illustrant l'intégration croissante entre les capacités de lancement et l'infrastructure réseau de l'entreprise."
-  ],
-  "lexique": [
-   {
-    "terme": "Super Heavy",
-    "definition": "Le premier étage du lanceur Starship, un propulseur géant conçu pour être entièrement réutilisable."
-   },
-   {
-    "terme": "Starlink V3",
-    "definition": "Nouvelle génération de satellites de télécommunications en orbite basse développée par SpaceX pour fournir un accès internet mondial."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.pixabay.com/photo/2024/10/16/16/14/cat-9125207_1280.jpg",
-   "credit": "Photo : pixabay.com",
-   "lien": "https://pixabay.com/images/search/cats%20and%20kittens/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système Starship utilise des bras mécaniques, surnommés 'Chopsticks', installés sur la tour de lancement pour capturer les étages en vol stationnaire lors de leur retour au sol, évitant ainsi l'utilisation de pieds d'atterrissage lourds.",
-   "applications": "Réutilisation rapide et quasi immédiate des lanceurs spatiaux, réduction drastique des coûts d'accès à l'orbite, déploiement massif de constellations de satellites."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Starship (fusée)",
-  "lieu": {
-   "nom": "Starbase, Texas, États-Unis",
-   "lat": 25.997,
-   "lon": -97.156
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": false,
-  "score": 55,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T17:16:45.708Z",
-  "dateOriginale": "2026-12-18T17:05:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-ce-dimanche-voici-comment-suivre-ce-16e-vol-en-direct.html",
-    "titre": "SpaceX va tenter d’attraper les 2 étages de la fusée Starship ce dimanche : voici comment suivre ce 16e vol en direct",
-    "date": "2026-12-18T17:05:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.thesprucepets.com/thmb/0vKXtwRwIQxOAxQ0I27Fr6f72Pk=/2121x0/filters:no_upscale():strip_icc()/GingerTabbyShorthair-e3b45511a76a4b25a6fb421e60f04025.jpg",
-    "credit": "Photo : thesprucepets.com",
-    "lien": "https://www.thesprucepets.com/top-ways-to-train-your-cat-5525834",
-    "ia": false
-   },
-   {
-    "url": "https://static.vecteezy.com/system/resources/thumbnails/054/322/471/small_2x/curious-cats-forming-a-circle-and-looking-down-at-the-camera-under-a-blue-sky-photo.jpg",
-    "credit": "Photo : vecteezy.com",
-    "lien": "https://www.vecteezy.com/free-photos/cute-cat-selfie",
-    "ia": false
-   },
-   {
-    "url": "https://images.alphacoders.com/682/682991.jpg",
-    "credit": "Photo : wall.alphacoders.com",
-    "lien": "https://wall.alphacoders.com/big.php?i=682991",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "7b900f59ee",
-  "titre": "Allianz veut un « permis » européen pour les véhicules autonomes",
-  "titreOriginal": "Qui paie si une voiture autonome provoque un accident ? La réponse très claire de cet assureur va faire débat",
-  "chapo": "Pour sécuriser le déploiement de la conduite autonome, l'assureur Allianz propose une harmonisation des normes européennes, incluant une homologation commune et un accès partagé aux données de sécurité.",
-  "resume": "Allianz plaide pour la création d'un cadre réglementaire européen unifié pour les véhicules autonomes. Cette initiative vise à standardiser les tests d'homologation et à centraliser les données sur les situations critiques pour améliorer la sécurité routière.",
-  "corps": [
-   "Le déploiement des véhicules autonomes, déjà présents sur nos routes avec des systèmes de niveau 3 et des tests en niveau 4, nécessite une approche coordonnée. Lors du dernier Allianz Motor Day, l'assureur a souligné que la mobilité autonome n'est plus une hypothèse mais une réalité industrielle. Pour accompagner cette transition, Allianz préconise l'instauration d'un « permis » européen, garantissant des procédures d'homologation uniformes et une interopérabilité transfrontalière essentielle à la sécurité.",
-   "Au-delà de l'homologation, l'assureur insiste sur la gestion des données. Il propose un cadre européen commun pour l'accès aux informations de sécurité, en s'appuyant sur le Data Act, afin que les assureurs et les régulateurs puissent analyser les accidents et les « quasi-accidents ». L'objectif final est ambitieux : Allianz prévoit une réduction de 20 % des accidents de la route d'ici 2035 grâce à ces technologies automatisées."
-  ],
-  "lexique": [
-   {
-    "terme": "Niveau 3 d'automatisation",
-    "definition": "Degré d'automatisation où le véhicule prend en charge la conduite dans certaines conditions spécifiques, tout en exigeant que le conducteur reste prêt à reprendre le contrôle à tout moment."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.DJg1iDj_egmyqR8HZmSpsw&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Caradisiac",
-   "lien": "https://www.caradisiac.com/qui-paie-si-une-voiture-autonome-provoque-un-accident-la-reponse-tres-claire-de-cet-assureur-va-faire-debat-225623.htm",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le projet repose sur trois piliers : un cadre d'homologation européen standardisé, un accès réglementé aux données de sécurité des véhicules (conformément au Data Act) et la création d'une base de données commune recensant les incidents et quasi-accidents en mode autonome.",
-   "applications": "Déploiement sécurisé et harmonisé des véhicules autonomes de niveau 3 et 4 sur le territoire européen, amélioration de la prévention routière."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Véhicule autonome",
-  "lieu": {
-   "nom": "Munich, Allemagne",
-   "lat": 48.135,
-   "lon": 11.582
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 53,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T17:16:45.708Z",
-  "dateOriginale": "2026-12-18T16:30:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Caradisiac",
-    "url": "https://www.caradisiac.com/qui-paie-si-une-voiture-autonome-provoque-un-accident-la-reponse-tres-claire-de-cet-assureur-va-faire-debat-225623.htm#xtor=RSS-40",
-    "titre": "Qui paie si une voiture autonome provoque un accident ? La réponse très claire de cet assureur va faire débat",
-    "date": "2026-12-18T16:30:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "04a8ed861d",
-  "titre": "Superheat I2C : un chauffe-eau dopé aux RTX 4090 pour l'IA",
-  "titreOriginal": "Ce chauffe-eau d’un nouveau genre cache deux RTX 4090 pour chauffer votre douche grâce à l’IA",
-  "chapo": "L'entreprise américaine Superheat présente un chauffe-eau domestique intégrant un PC haute performance pour exploiter la chaleur dégagée par des calculs d'IA.",
-  "resume": "Ce cumulus de 189 litres utilise deux cartes graphiques RTX 4090 pour chauffer l'eau tout en effectuant des calculs d'intelligence artificielle. Le système récupère la chaleur dégagée par les composants informatiques pour assurer la montée en température du ballon.",
-  "corps": [
-   "Baptisé Superheat I2C, cet appareil hybride intègre sous son capot une configuration informatique musclée : deux cartes graphiques GeForce RTX 4090 refroidies par liquide, un processeur AMD Ryzen 9 9950X3D et 128 Go de mémoire vive. L'objectif est de transformer la chaleur fatale, générée par ces composants lorsqu'ils traitent des modèles d'intelligence artificielle, en énergie thermique pour chauffer l'eau du foyer jusqu'à 60 °C.",
-   "Le système, qui affiche une puissance totale de 4 200 W, dispose d'une résistance électrique classique en relais si les calculs informatiques sont interrompus ou en cas d'absence de connexion internet. Bien que le concept de récupération de chaleur informatique existe déjà, cette solution se distingue par son intégration directe dans un ballon d'eau chaude domestique, une innovation qui sera présentée lors du prochain CES de Las Vegas."
-  ],
-  "lexique": [
-   {
-    "terme": "Chaleur fatale",
-    "definition": "Énergie thermique produite par un procédé (ici, le fonctionnement de composants informatiques) qui n'est pas l'objectif premier de ce procédé et qui, sans récupération, serait perdue."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.opres-de-vous.fr/media/images/news/30.jpg",
-   "credit": "Photo : opres-de-vous.fr",
-   "lien": "https://www.opres-de-vous.fr/fr/la-maladie-a-corps-de-lewy",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les puces informatiques (GPU et CPU) effectuent des calculs d'IA. La chaleur dégagée par ces composants est captée par un système de refroidissement liquide, puis transmise via un échangeur thermique à l'eau contenue dans le ballon de 189 litres.",
-   "applications": "Chauffage de l'eau domestique et exécution de calculs pour des modèles d'intelligence artificielle."
-  },
-  "format": "moyen",
-  "lieu": {
-   "nom": "États-Unis",
-   "lat": 37.09,
-   "lon": -95.713
-  },
-  "produitsCites": [
-   {
-    "nom": "GeForce RTX 4090"
-   },
-   {
-    "nom": "Ryzen 9 9950X3D"
-   }
-  ],
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T17:16:45.708Z",
-  "dateOriginale": "2026-12-18T17:11:04.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/nvidia/3371965_ce-chauffe-eau-dun-nouveau-genre-cache-deux-rtx-4090-pour-chauffer-votre-douche-grace-a-lia",
-    "titre": "Ce chauffe-eau d’un nouveau genre cache deux RTX 4090 pour chauffer votre douche grâce à l’IA",
-    "date": "2026-12-18T17:11:04.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://img-3.journaldesfemmes.fr/tFqSL9IGP-kl2s1v3esOA7zRoEA=/600x/smart/dd0a22a52294413c8ca49f9074401fee/ccmcms-jdf/40076397.png",
-    "credit": "Photo : sante.journaldesfemmes.fr",
-    "lien": "https://sante.journaldesfemmes.fr/fiches-maladies/3263193-les-3-premiers-symptomes-de-la-maladie-a-corps-de-lewy/",
-    "ia": false
-   },
-   {
-    "url": "https://www.planetesante.ch/var/ezdemo_site/storage/images/demence_corps_lewy_infog/407367-1-fre-CH/demence_corps_lewy_infog_ng_responsive_half.jpg",
-    "credit": "Photo : sparkcharter.org",
-    "lien": "https://sparkcharter.org/la-maladie-a-corps-de-lewy-maladie-corps-de-lewy-symptomes/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn8.futura-sciences.com/a1080/images/diagnostic-maladie-a-corps-de-Lewy.jpg",
-    "credit": "Photo : futura-sciences.com",
-    "lien": "https://www.futura-sciences.com/sante/actualites/maladie-maladie-corps-lewy-cette-maladie-neurocognitive-frequente-mais-peu-connue-emporte-nathalie-baye-133875/",
-    "ia": false
-   },
-   {
-    "url": "https://th.bing.com/th?id=OCII.11DE3C3F2BA9C1C5FCCDF9AAE942F575080944E4E44D5A9D48089EC76C59AA35&w=612&p=0",
-    "credit": "Photo : msn.com",
-    "lien": "https://www.msn.com/fr-fr/sante/probleme-de-sante/démence-à-corps-de-lewy/hp-lewy-body-dementia",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "af08bb7599",
-  "titre": "Paradox Interactive impose l'IA générative à ses salariés",
-  "titreOriginal": "« Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l’IA",
-  "chapo": "L'éditeur de jeux vidéo suédois intègre désormais l'intelligence artificielle générative comme un outil obligatoire dans les processus de travail de ses équipes.",
-  "resume": "Paradox Interactive a officialisé l'IA générative comme une orientation stratégique incontournable pour l'ensemble de ses employés. Cette directive impose une intégration concrète de ces outils technologiques dans les tâches quotidiennes.",
-  "corps": [
-   "Lors d'une réunion interne, la direction de Paradox Interactive a clarifié sa position : l'usage de l'intelligence artificielle générative n'est plus une option, mais une exigence opérationnelle. L'entreprise considère cette technologie comme un levier stratégique majeur pour ses activités de développement et de création. Les collaborateurs sont désormais tenus d'intégrer ces outils dans leurs flux de travail et devront être en mesure de justifier leur utilisation lors d'entretiens de suivi.",
-   "Bien que l'éditeur ait nuancé la forme de sa communication face aux critiques internes concernant le ton employé, le fond de la stratégie reste inchangé. L'entreprise maintient que l'IA représente un outil précieux pour ses équipes et exige désormais un plan d'adoption clair de la part de chaque département. Cette décision marque un tournant dans l'industrie du jeu vidéo, où l'automatisation par l'IA devient un standard de production imposé par la hiérarchie."
-  ],
-  "lexique": [
-   {
-    "terme": "IA générative",
-    "definition": "Type d'intelligence artificielle capable de créer du contenu nouveau (texte, images, code, son) à partir de modèles entraînés sur de vastes ensembles de données."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://images.ctfassets.net/u73tyf0fa8v1/5LHry799CLlYtoM18hXOnU/477b2cf23c81a783411e35df70996c90/about-us-img.jpg?w=750&q=75",
-   "credit": "Photo : paradoxinteractive.com",
-   "lien": "https://www.paradoxinteractive.com/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'IA générative est utilisée comme un outil d'assistance et d'automatisation dans les processus de travail, nécessitant une intégration active dans les tâches quotidiennes des employés.",
-   "applications": "Développement de logiciels, création de contenu et automatisation des processus de production au sein de l'entreprise."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Paradox Interactive",
-  "lieu": {
-   "nom": "Stockholm, Suède",
-   "lat": 59.329,
-   "lon": 18.069
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 59,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-18T17:16:45.708Z",
-  "dateOriginale": "2026-12-18T17:00:57.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/tout-refus-aura-des-consequences-un-editeur-de-jeux-video-oblige-ses-salaries-a-utiliser-lia.html",
-    "titre": "« Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l’IA",
-    "date": "2026-12-18T17:00:57.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "01net.com",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZ3ZfUlM0WHJ4Y21NMUtrYWtuekJBY0xVcmpXUWJhYy1aUHhjYW1RVWE5ZnVlYlY3dkFuSHBaTVMzZzcwVkhJSERHSjZOQ1lEREFEYmpfYmdvUnpfTGdvQzZ0QnRKSkw5RW1yTXdvQTZ5ajJ2Y2s2SFRGYi1MWGhhODRMWGhxU2JxcWctOThPWjdFOFBFT0RuUnkzbHo0cXJDQkE2WE81YkVuS05nbzBZMWJrWERCVnh4ZFVWN0xyR0ZQYVZubmY4VnJB?oc=5",
-    "titre": "« Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l'IA",
-    "date": "2026-12-18T17:00:57.000Z",
-    "langue": "fr",
-    "extrait": "« Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l'IA. « Tout refus aura des conséquences » : un éditeur de jeux vidéo oblige ses salariés à utiliser l'IA 01net.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "photosOK": 2,
-  "galerie": [
-   {
-    "url": "https://images.ctfassets.net/u73tyf0fa8v1/3RlLkbnABL6Vg0CbJAmDs3/31126872f3963f54f166921a9b68c35a/game-lineup-img.png?w=1200&q=75",
-    "credit": "Photo : paradoxinteractive.com",
-    "lien": "https://www.paradoxinteractive.com/",
-    "ia": false
-   },
-   {
-    "url": "https://www.fanatical.com/api/image/eef0ed9c-ff32-48d7-8416-2c087feb54fb_jpg/4c00ef87-15a1-4bb1-8079-19619864869e_jpeg/0f0fa3f1-ad9c-4342-9102-381de4dad4ed_jpeg/baea1207-801f-4a52-bfa1-4181176c96de_jpeg/c59f5d02-04b5-44f5-84d8-bc19808eb528_jpg/e8f1778b-00fd-4cc8-ac8f-0263382fdfa0_jpeg/c8a37373-7b5f-4eb5-8c3a-59f31eabaa32_jpeg/dcb34e64-95ee-47a4-8f52-823c885a6ba9_jpeg",
-    "credit": "Photo : fanatical.com",
-    "lien": "https://www.fanatical.com/en/publishers/paradox-interactive",
-    "ia": false
-   },
-   {
-    "url": "https://images.ctfassets.net/u73tyf0fa8v1/3RlLkbnABL6Vg0CbJAmDs3/37eeca383e7479e2f0d2bf4e2bf8e487/Paradox-games.png?w=3840&q=75",
-    "credit": "Photo : paradoxinteractive.com",
-    "lien": "https://www.paradoxinteractive.com/our-games/on-sale",
-    "ia": false
-   },
-   {
-    "url": "https://images.ctfassets.net/u73tyf0fa8v1/124n10PtZbNDZjyPw5uBOr/042d667ea0f6b29aea6f8e8fe8d570f3/Web_Hub_Startpage_Headerimage-3__1_.jpg?w=750&q=75",
-    "credit": "Photo : paradoxinteractive.com",
-    "lien": "https://www.paradoxinteractive.com/",
-    "ia": false
-   }
-  ]
  }
 ]
