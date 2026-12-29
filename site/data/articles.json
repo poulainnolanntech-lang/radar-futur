@@ -1,5 +1,280 @@
 [
  {
+  "id": "441465a139",
+  "titre": "Faute de financements, Linux perd le mainteneur de ses pages man",
+  "titreOriginal": "Open source : pourquoi la documentation de référence de Linux perd à nouveau son mainteneur",
+  "chapo": "Alejandro Colomar met en pause pour une durée indéterminée l'entretien de la documentation officielle de Linux et des outils shadow, relançant le débat sur la viabilité de l'open source.",
+  "resume": "Le développeur Alejandro Colomar a annoncé sur les listes de diffusion qu'il suspendait ses travaux de maintenance faute de revenus suffisants. Deux ans après un premier appel à l'aide, le nombre de sponsors est passé de cinq à trois et Google a retiré son soutien lié à la sécurité de shadow. Si les serveurs existants ne sont pas immédiatement menacés, les relectures de code et les mises à jour de sécurité pourraient prendre du retard.",
+  "corps": [
+   "L'écosystème Linux vient de subir un nouveau revers discret mais lourd de conséquences potentielles. Alejandro Colomar, figure clé chargée de maintenir les pages de documentation du noyau (Linux man-pages) et co-mainteneur de la suite d'outils shadow, a annoncé l'arrêt temporaire de ses activités pour une durée indéterminée. Dans un message adressé aux développeurs, il explique ne plus pouvoir assumer financièrement ce travail essentiel au bon fonctionnement de milliers d'applications et de serveurs.",
+   "Concrètement, les pages man jouent le rôle de manuel technique de référence pour les programmeurs qui conçoivent des logiciels sous Linux. Elles détaillent la manière dont une application doit dialoguer avec le système d'exploitation pour lire un fichier, réserver de la mémoire ou interpréter un code d'erreur. De son côté, shadow fournit aux administrateurs système les utilitaires nécessaires pour créer ou supprimer des comptes utilisateurs et gérer le renouvellement des mots de passe.",
+   "Ce retrait ne constitue pas une première. En septembre 2024, après quatre années de travail bénévole, Alejandro Colomar avait déjà tiré la sonnette d'alarme. Cinq entreprises s'étaient alors engagées à le financer sur le bas de la fourchette tarifaire demandée, avec la perspective d'une revalorisation ultérieure. Deux ans plus tard, les montants n'ont pas évolué malgré la hausse des prix, deux sponsors se sont retirés, et les renouvellements annuels traînent sur plusieurs mois sans garantie de continuité.",
+   "Le maintien de la sécurité de shadow a également perdu un appui de poids : Google a mis fin à son soutien financier, estimant que ce projet ne correspondait plus aux critères de son programme de récompenses dédié à la sécurité open source. Parallèlement, les sollicitations envoyées à la Sovereign Tech Agency, l'organisme public allemand qui finance les logiciels libres critiques, sont restées sans réponse. La Fondation Linux a bien servi d'intermédiaire auprès des mécènes actuels, mais sans débloquer de fonds propres.",
+   "À court terme, cette mise en pause ne provoque aucune panne et ne menace pas directement la continuité des serveurs Linux déjà en production. Toutefois, les conséquences pourraient se faire sentir si l'absence se prolonge : la documentation doit évoluer au rythme de chaque nouveauté du système, et la sécurité de shadow dépend de relectures de code régulières. Alejandro Colomar laisse néanmoins la porte ouverte et se dit prêt à étudier toute proposition d'entreprise souhaitant pérenniser l'avenir de ces deux projets."
+  ],
+  "lexique": [
+   {
+    "terme": "Pages man",
+    "definition": "Documentation technique intégrée aux systèmes Linux qui explique aux développeurs comment utiliser les fonctions du système d'exploitation et interpréter les erreurs."
+   },
+   {
+    "terme": "Shadow",
+    "definition": "Suite d'outils open source utilisée par les administrateurs pour gérer les comptes utilisateurs, leur suppression et les règles de mots de passe sous Linux."
+   },
+   {
+    "terme": "Open source",
+    "definition": "Mode de développement logiciel dont le code source est librement accessible, modifiable et redistribuable, souvent maintenu par des contributeurs indépendants ou soutenus par des mécènes."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Ubuntu_22.04_LTS_Jammy_Jellyfish.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "credit": "Canonical Ltd — GPL, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Ubuntu_22.04_LTS_Jammy_Jellyfish.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les pages man documentent en continu les interfaces entre les logiciels et le système d'exploitation Linux, tandis que shadow regroupe des outils en ligne de commande permettant d'administrer les comptes utilisateurs et la politique des mots de passe sur les serveurs.",
+   "innovation": "non précisé",
+   "applications": "Développement de logiciels compatibles Linux, diagnostic d'erreurs système, administration des serveurs et sécurisation de la gestion des comptes utilisateurs.",
+   "limites": "Dépendance à un financement fragile assuré par seulement trois sponsors, délais de renouvellement annuels incertains, retrait de Google et absence de financement direct de la Fondation Linux."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Linux",
+  "modeleIA": "gemini-helium",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 74,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-29T07:09:50.170Z",
+  "dateOriginale": "2026-12-29T07:01:22.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/open-source-pourquoi-la-documentation-de-reference-de-linux-perd-a-nouveau-son-mainteneur-511040.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Open source : pourquoi la documentation de référence de Linux perd à nouveau son mainteneur",
+    "date": "2026-12-29T07:01:22.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNd1loV1R2S3dLTENaNEQ5dWs2TjZaX01mZm1KSjdETWFHWDZVT0t4TnBqYUdJVHExN05xcF93WnJmMzd2RFU4TTl5aHN3TFQ4blBtMUF6eFRkVnU3ZG10RHgxVG04bHVhT0lURm9DR19vd29DU1Z4dDNGUXdXSDMzU2R6dTM4QUhnenBpcGVDaEppYXNNTHh0SzdWZ2o2bjk0Q1JmQWRBV0M5czNrVjJFVnc4WWlJdm1jdUlMZGxOcnpQd1BJYlc2SU12Rm8?oc=5",
+    "titre": "Open source : pourquoi la documentation de référence de Linux perd à nouveau son mainteneur",
+    "date": "2026-12-29T07:01:22.000Z",
+    "langue": "fr",
+    "extrait": "Open source : pourquoi la documentation de référence de Linux perd à nouveau son mainteneur. Open source : pourquoi la documentation de référence de Linux perd à nouveau son mainteneur ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Madrid, Espagne",
+   "lat": 40.417,
+   "lon": -3.704
+  }
+ },
+ {
+  "id": "30a7ddb668",
+  "titre": "Sony peut utiliser les données des joueurs PlayStation pour entraîner son IA",
+  "titreOriginal": "Les données des joueurs PlayStation pourront servir à entraîner l’IA de Sony",
+  "chapo": "Sony met à jour sa charte de confidentialité pour s'autoriser l'exploitation des données des joueurs à des fins d'intelligence artificielle.",
+  "resume": "Les utilisateurs de la plateforme PlayStation ont découvert avec retard que Sony a modifié sa charte de confidentialité en septembre dernier. Le géant japonais peut désormais exploiter les informations personnelles et les habitudes de jeu pour entraîner ses modèles d'intelligence artificielle. Aucun paramètre direct ne permet de refuser cette utilisation, bien que le RGPD offre un droit d'opposition sous conditions.",
+  "corps": [
+   "Les joueurs PlayStation ont récemment pris connaissance, par le biais d'un courriel d'information envoyé avec plusieurs mois de retard, d'une modification majeure apportée à la charte de confidentialité de la plateforme. Entré en vigueur à la fin du mois de septembre, le texte mis à jour intègre une disposition explicite autorisant l'entreprise à utiliser les informations personnelles des utilisateurs.",
+   "Parmi les finalités affichées figure désormais le développement et l'entraînement de modèles d'intelligence artificielle et d'apprentissage automatique. Sony précise que ces données peuvent servir à optimiser les interfaces utilisateur, les performances de jeu ou encore à concevoir de nouvelles technologies, en s'appuyant sur un large éventail d'informations collectées au quotidien.",
+   "La politique actualisée mentionne également la possibilité de partager ces données avec divers prestataires et partenaires, englobant des éditeurs de jeux ou des acteurs de la lutte contre la fraude, bien qu'aucun grand nom spécialisé dans l'IA ne soit explicitement cité. L'entreprise assure toutefois qu'elle ne monétise pas ces transferts d'informations.",
+   "Cette pratique rapproche Sony de concurrents comme Microsoft, dont la politique de confidentialité intègre des dispositions similaires pour l'écosystème Xbox. À l'inverse, des acteurs comme Nintendo ou Valve ne font pas référence à l'entraînement d'intelligences artificielles dans leurs textes actuels.",
+   "Contrairement à d'autres services, Sony ne propose pas de bouton ou de réglage simple permettant de refuser (« opt-out ») l'utilisation des données pour l'IA. Les utilisateurs souhaitant s'y opposer doivent invoquer leurs droits en s'appuyant sur la législation européenne du RGPD, en contactant directement le service dédié de la plateforme."
+  ],
+  "lexique": [
+   {
+    "terme": "Charte de confidentialité",
+    "definition": "Document juridique par lequel une entreprise détaille les données personnelles qu'elle collecte auprès de ses utilisateurs et l'usage qu'elle compte en faire."
+   },
+   {
+    "terme": "Apprentissage automatique",
+    "definition": "Branche de l'intelligence artificielle qui permet à des systèmes d'apprendre à partir de données pour s'améliorer et accomplir des tâches complexes."
+   },
+   {
+    "terme": "RGPD",
+    "definition": "Règlement général sur la protection des données, texte européen qui encadre le traitement des données personnelles sur le territoire de l'Union européenne."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://images.ginjfo.com/2026/10/Prism-Collection_06.webp",
+   "credit": "Photo : GinjFo",
+   "lien": "https://www.ginjfo.com/actualites/multimedia/consoles/playstation-sony-donnees-personnelles-joueurs-entrainement-ia-20261228",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La collecte s'appuie sur l'analyse des habitudes de jeu, des interactions sociales, des données techniques et des informations de compte recueillies lors de l'utilisation des services PlayStation pour alimenter des algorithmes d'apprentissage automatique.",
+   "innovation": "L'intégration formelle de l'entraînement des intelligences artificielles basées sur le comportement des utilisateurs au sein d'une charte de services de jeux vidéo grand public.",
+   "applications": "Optimisation des interfaces utilisateur, amélioration des performances de jeu et développement de nouvelles technologies au sein de l'écosystème Sony.",
+   "limites": "Absence de paramètre de refus direct dans les options du compte et nécessité de passer par une démarche de recours individuel via le RGPD."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Sony",
+  "lieu": {
+   "nom": "Tokyo, Japon",
+   "lat": 35.676,
+   "lon": 139.65
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 69,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-29T07:09:50.170Z",
+  "dateOriginale": "2026-12-29T07:07:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/275863/les-donnees-des-joueurs-playstation-pourront-servir-a-entrainer-lia-de-sony/",
+    "titre": "Les données des joueurs PlayStation pourront servir à entraîner l’IA de Sony",
+    "date": "2026-12-29T07:07:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQenNpQXprcmtVaWplbFRudnVscE1jaG43MF9zYWxhNTN1OVpBTUFldlgtazQ0V3dLLUZXWXloNlZtTWJSVUNZYWtOdEZieDJPZkstXzNyVHNjSlBCLWx1LTNLM2VsTUc1MEJLQjlQZTFXUnlIZnpYRGZHZWhkSkJHNHJxOGttdGd6WVJPMU9rR0ZkTGdCR0hyQjV3QndUNlRuUGZEd09rczNPZ2R4NkE?oc=5",
+    "titre": "Sony peut entraîner des IA avec les données des joueurs PlayStation, sans proposer de réglage pour refuser",
+    "date": "2026-12-26T16:15:00.000Z",
+    "langue": "fr",
+    "extrait": "Sony peut entraîner des IA avec les données des joueurs PlayStation, sans proposer de réglage pour refuser. Sony peut entraîner des IA avec les données des joueurs PlayStation, sans proposer de réglage pour refuser Clubic.com",
+    "verification": true
+   },
+   {
+    "nom": "HardwareCooking",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5Ma0t5SE9IYVUyT1FHOUhMRkF0dzJ2UWZ6VmotaWhsOHJnVGwxVXFaQk1ud3FBUnRYQlJiZ09VMUR5T2VkM1lBcFNjVWl0THB2WkYwM0MzallNVnRUeTFYVEdwRURLd1haT3I4Yml0eFlOSml1QmZ1YkR3?oc=5",
+    "titre": "Données PlayStation et IA : comment s’opposer à Sony ?",
+    "date": "2026-12-27T12:34:14.000Z",
+    "langue": "fr",
+    "extrait": "Données PlayStation et IA : comment s’opposer à Sony ?. Données PlayStation et IA : comment s’opposer à Sony ? HardwareCooking",
+    "verification": true
+   },
+   {
+    "nom": "KarloBag.eu",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQakl6azVVYlp3Rk53dzRvT0ZaQUlUVWZucnk5YUJaTEY0UU01d29fdlhfcENhbzBia3VEYkZCQklXT3pNSUlEX01ubFVwSUlpeE5SeUxuUFFWMGJwRnF0WUVhUWhwM1prSlpSTVRwejFHZFAwOEpOOWhMZ0Zhamlsa1JPUDlIdXljQkxLTHhNa2htM1RreU02SFFIUlp4bFNDZUs4RW5EdjJQVEp5RmRLUFBxd0RRQk9XbDFsV1RLaw?oc=5",
+    "titre": "Sony utilise les données PlayStation pour entraîner l'IA",
+    "date": "2026-12-28T17:22:22.000Z",
+    "langue": "fr",
+    "extrait": "Sony utilise les données PlayStation pour entraîner l'IA. Sony utilise les données PlayStation pour entraîner l'IA KarloBag.eu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.cbWACK7iHEikahoN1veUJQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/technologie/entreprises-technologiques/sony-peut-entra%C3%AEner-des-ia-avec-les-donn%C3%A9es-des-joueurs-playstation-sans-proposer-de-r%C3%A9glage-pour-refuser/ar-AA2knvre",
+    "ia": false
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Sony_headquarters_%28crop%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Original version:Shuichi Aizawa, Cropped version:Koh-etsu — CC BY 2.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Sony_headquarters_(crop).jpg",
+    "ia": false
+   },
+   {
+    "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-societenumerique.webp",
+    "credit": "Photo : Next",
+    "lien": "https://next.ink/275863/les-donnees-des-joueurs-playstation-pourront-servir-a-entrainer-lia-de-sony/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "04a890762b",
+  "titre": "Gmail abandonne le protocole POP : quels impacts pour vos e-mails ?",
+  "titreOriginal": "Gmail ne relèvera plus vos mails Orange, Free et SFR",
+  "chapo": "Google annonce la fin de la relève automatique des e-mails via le protocole POP dans Gmail d'ici janvier 2027. Une évolution technique qui nécessite d'anticiper la gestion de vos comptes tiers.",
+  "resume": "Gmail va désactiver la récupération des e-mails externes via le protocole POP en janvier 2027. Les utilisateurs devront configurer des transferts automatiques ou utiliser l'IMAP pour continuer à centraliser leurs messages.",
+  "corps": [
+   "D'ici janvier 2027, la version web de Gmail cessera de supporter le protocole POP (Post Office Protocol) pour la relève des courriers électroniques provenant d'autres fournisseurs, tels qu'Orange, Free ou SFR. Cette fonctionnalité, qui permettait à Gmail d'aller « chercher » les messages sur les serveurs distants, sera définitivement désactivée. Google avait initialement prévu cette transition pour 2026, mais a accordé un délai supplémentaire aux utilisateurs existants.",
+   "Pour les utilisateurs concernés, cette modification technique impose de revoir la configuration de leur messagerie. Google recommande désormais de privilégier le transfert automatique, une méthode où c'est le serveur de l'opérateur qui redirige les messages vers Gmail, plutôt que l'inverse. Par ailleurs, l'application mobile Gmail continuera de fonctionner normalement pour ces comptes tiers, car elle utilise le protocole IMAP, une technologie différente qui permet une synchronisation bidirectionnelle entre le client et le serveur."
+  ],
+  "lexique": [
+   {
+    "terme": "POP (Post Office Protocol)",
+    "definition": "Protocole réseau ancien permettant de récupérer ses e-mails depuis un serveur distant vers un ordinateur ou une application."
+   },
+   {
+    "terme": "IMAP (Internet Message Access Protocol)",
+    "definition": "Protocole de messagerie moderne permettant de synchroniser l'état des messages (lu, supprimé, dossiers) entre le serveur et tous les appareils connectés."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/26/269780/41e4ad34-gmail-vos-mails-orange-free-et-sfr-n-arriveront-plus-en-janvier-google-sauve-une-seule-fonction__1200_678__0-167-3840-2183.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/appli-logiciel/gmail-vos-mails-orange-free-et-sfr-n-arriveront-plus-en-janvier-google-sauve-une-seule-fonction-n269780.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le protocole POP télécharge les messages depuis un serveur distant vers un client local (ici, Gmail), souvent en les supprimant du serveur source. À l'inverse, l'IMAP maintient les messages sur le serveur, permettant une synchronisation en temps réel entre plusieurs appareils.",
+   "applications": "Gestion centralisée de multiples adresses e-mail (opérateurs historiques, fournisseurs d'accès) au sein d'une interface unique comme Gmail."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Gmail",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T07:09:50.170Z",
+  "dateOriginale": "2026-12-29T07:03:08.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/gmail-ne-relevera-plus-vos-mails-orange-free-et-sfr.html",
+    "titre": "Gmail ne relèvera plus vos mails Orange, Free et SFR",
+    "date": "2026-12-29T07:03:08.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.woZwxc09L0WvMbWKmpkLGQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Tribunal Du Net",
+    "lien": "https://www.letribunaldunet.fr/hightech/gmail-janvier-2027-fonctions-supprimees.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "106f124a4b",
   "titre": "Alpine A390 : les défis techniques d'un SUV électrique",
   "titreOriginal": "« Les Chinois continuent leur expansion, malgré tout » - Le bilan 2026 Olivier Pagès",
@@ -84652,283 +84927,6 @@
     "url": "https://cdn-s-www.dna.fr/images/F79EB06A-583B-45C2-9116-191D13409C19/NW_raw/siege-du-parlement-europeen-strasbourg-n-accueille-que-quatre-jours-de-session-par-mois-photo-archives-dna-1599634978.jpg",
     "credit": "Photo : dna.fr",
     "lien": "https://www.dna.fr/economie/2013/02/22/de-luxembourg-a-strasbourg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "c7d44b2e22",
-  "titre": "UiPath : l'IA qui code rend les testeurs humains plus indispensables que jamais",
-  "titreOriginal": "Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables",
-  "chapo": "Alors que les agents d'IA génèrent de plus en plus de code, UiPath explique pourquoi la vérification humaine restera le maillon critique de la fiabilité logicielle d'ici 2027.",
-  "resume": "Ingo Philipp, VP Product Management chez UiPath, soutient que l'automatisation de la génération de code par l'IA ne supprime pas le besoin de testeurs, mais en augmente la valeur stratégique. S'appuyant sur un protocole théorique de 1985, il argue que la confiance dans le logiciel ne peut venir que d'une vérification humaine critique, car les IA partagent les mêmes biais que les modèles de génération.",
-  "corps": [
-   "Chez Google, plus d'un tiers du nouveau code est désormais écrit par des agents d'intelligence artificielle. Ces modèles sont capables de livrer une fonctionnalité en quelques minutes et de rédiger eux-mêmes les scénarios de test. Cependant, cette capacité à produire rapidement du code soulève une question fondamentale : comment s'assurer de la fiabilité d'un système conçu et vérifié par des machines similaires ?",
-   "Ingo Philipp, Vice President of Product Management chez UiPath, utilise une métaphore issue de la théorie informatique pour illustrer ce défi. Il fait référence au protocole de vérification imaginé en 1985 par le mathématicien László Babai, qui oppose Merlin (un magicien puissant mais suspect) à Arthur (un roi aux moyens limités). Dans ce contexte, Merlin représente l'agent d'IA qui génère le code, tandis qu'Arthur incarne le testeur humain. La leçon est que la puissance de calcul ne suffit pas à garantir la vérité ; c'est la capacité à poser les bonnes questions qui permet de détecter les erreurs.",
-   "Le problème principal réside dans le fait que les modèles d'IA de génération et de test sont souvent entraînés sur des corpus de données similaires. Ils héritent donc des mêmes biais, des mêmes réflexes et des mêmes angles morts. Un système capable de produire une solution brillante peut également commettre une erreur grossière avec un aplomb désarmant. Plus les modèles progressent, plus leurs erreurs deviennent subtiles et convaincantes, rendant la détection par une autre IA plus difficile.",
-   "L'avenir du test logiciel repose donc sur une hybridation plutôt que sur une opposition binaire entre machines et humains. Les outils automatisés assurent le passage à l'échelle en exécutant en continu des milliers de vérifications de routine. En revanche, le rôle du testeur humain devient celui du discernement : il doit appliquer la connaissance des règles métier, évaluer le risque financier réel d'une interruption de service et exercer un sens critique capable de douter d'une réponse en apparence irréprochable.",
-   "D'ici 2027, l'enjeu central de l'ingénierie logicielle ne sera plus la production de code, qui devient quasi gratuite, mais la capacité à faire confiance à ce code. La confiance ne naît pas du système qui génère l'information, mais de l'autorité capable d'en éprouver les failles. Les profils spécialisés en assurance qualité deviendront ainsi les plus rares et les plus stratégiques de l'entreprise, garantissant la pérennité des systèmes automatisés.",
-   "Ce constat remet en cause l'idée reçue selon laquelle l'IA rend les testeurs obsolètes. Au contraire, la vigilance humaine est le garant de la sécurité et de la fiabilité des systèmes complexes. Les organisations qui investiront dans cette compétence humaine augmentée par l'IA seront mieux positionnées pour gérer les risques liés à l'automatisation massive du développement logiciel."
-  ],
-  "lexique": [
-   {
-    "terme": "Protocole de vérification Merlin-Arthur",
-    "definition": "Un protocole théorique de la théorie de la complexité où un vérificateur aux ressources limitées (Arthur) peut vérifier la validité d'une affirmation faite par un adversaire puissant (Merlin) en posant des questions aléatoires."
-   },
-   {
-    "terme": "Biais de modèle",
-    "definition": "Tendance systématique d'un modèle d'IA à produire des résultats erronés ou partiaux en raison des biais présents dans les données utilisées pour son entraînement."
-   },
-   {
-    "terme": "Assurance qualité",
-    "definition": "Ensemble des méthodes et processus visant à garantir que les produits ou services respectent les exigences définies et les normes de qualité attendues."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://uipath.com/cdn-cgi/image/format=auto/https:////images.ctfassets.net/5965pury2lcm/4uS5zS7GJYkkh38Qdxjlho/6c8d33e4d9152f0584d24e1407c00af8/UiPath_Business_Automation_Platform_Diagram_JPG_-_Oct_2023.jpg",
-   "credit": "Photo : uipath.com",
-   "lien": "https://www.uipath.com/automation/enterprise-automation",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le processus repose sur une hybridation où les agents d'IA exécutent les tests de routine à grande échelle, tandis que les testeurs humains interviennent pour valider les cas complexes, les règles métier et les risques financiers, en posant des questions critiques que les modèles d'IA ne peuvent pas anticiper.",
-   "innovation": "L'innovation réside dans le repositionnement stratégique du test logiciel : passer d'une tâche de vérification de syntaxe à une fonction de gouvernance et de confiance, où l'humain agit comme un 'Arthur' critique face à la puissance générative de 'Merlin' (l'IA).",
-   "applications": "Cette approche est applicable à tous les secteurs utilisant intensivement le développement logiciel automatisé, notamment la finance, la santé et l'industrie, où les erreurs de code peuvent avoir des conséquences financières ou opérationnelles majeures.",
-   "limites": "La dépendance aux biais communs des modèles d'IA entraînés sur des données similaires limite l'efficacité des tests purement automatisés. De plus, la disponibilité de testeurs humains possédant à la fois l'expertise technique et le sens du risque métier reste un goulot d'étranglement."
-  },
-  "format": "complet",
-  "sujetWikipedia": "UiPath",
-  "lieu": {
-   "nom": "New York, États-Unis",
-   "lat": 40.713,
-   "lon": -74.006
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 61,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-18T15:38:56.615Z",
-  "dateOriginale": "2026-12-18T15:32:25.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/tribune/ingo-philipp-uipath-pourquoi-lia-qui-code-rend-les-testeurs-indispensables-509745.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables",
-    "date": "2026-12-18T15:32:25.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "ZDNET",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNEthcTYwWHA4eW9mcW41S0VZdW0yY3JnT1VTVmdlS0s0UnltOEpncDgxZW5iZlN2UWZfSkNJQXl3c3phVEg4a3Rfdjd0RVBHOHkxUk5EMjBCRWlHTjR1d2hYYWM5Q3haRkYyYkM2amNIbEdqRmo4T0J0SmlJSDBoX2swQ1JjMndFX0Z0cE1XbnVfYkktODk3cGlEdDNhZGViVHVrMlJSV2JPV0pQWXpVWnZWQkU?oc=5",
-    "titre": "Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables",
-    "date": "2026-12-18T15:32:25.000Z",
-    "langue": "fr",
-    "extrait": "Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables. Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables ZDNET",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://uipath.com/cdn-cgi/image/format=auto/https:////images.ctfassets.net/5965pury2lcm/6w04qyjwo0hbfORgRVXEJs/3e9c0d40a8afee0aaf763bef39db8223/Screen_Shot_2023-01-31_at_8.13.24_AM.png",
-    "credit": "Photo : uipath.com",
-    "lien": "https://www.uipath.com/blog/product-and-updates/february-2023-uipath-monthly-update",
-    "ia": false
-   },
-   {
-    "url": "https://uipath.com/cdn-cgi/image/format=auto/https:////images.ctfassets.net/5965pury2lcm/4FsgKeJFdSQSi7PiCl4FZ2/95d4a4f42881bbc6f377ae43d2ed66ec/UiPath.png",
-    "credit": "Photo : uipath.com",
-    "lien": "https://www.uipath.com/blog/product-and-updates/uipath-2018-release",
-    "ia": false
-   },
-   {
-    "url": "https://appsumo2-cdn.appsumo.com/media/selfsubmissions/images/6dc7701c-1d40-4753-8e8c-e719dc7e7e42.png",
-    "credit": "Photo : appsumo.com",
-    "lien": "https://appsumo.com/products/uipath/",
-    "ia": false
-   },
-   {
-    "url": "https://www.theknowledgeacademy.com/_files/images/Architecture_of_RPA_using_UiPath.png",
-    "credit": "Photo : wolfgangbientzle.de",
-    "lien": "https://wolfgangbientzle.de/uipath-architecture-automation-solution-architect-training/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "149ace135e",
-  "titre": "Fin de la 2G en France : 1,7 million d'appareils hors service",
-  "titreOriginal": "1,7 million d’appareils sont devenus inutilisables cette semaine, ce réseau qui les faisait marcher vient de s’éteindre en France",
-  "chapo": "Les opérateurs français ont achevé l'extinction des réseaux 2G, rendant inutilisables des millions d'appareils et d'équipements connectés.",
-  "resume": "SFR et Bouygues Telecom ont terminé l'extinction de leur réseau 2G, suivant Orange et Free qui avaient coupé le leur en octobre. Cette transition permet de libérer des fréquences pour les réseaux plus récents, mais touche 1,7 million de cartes SIM encore actives fin juin.",
-  "corps": [
-   "L'extinction définitive de la 2G en France métropolitaine s'est achevée ce mardi 15 décembre, après un calendrier progressif mené tout au long de l'année 2026 sous le contrôle de l'Arcep. Orange et Free ont arrêté leur service en octobre, suivis par Bouygues Telecom et SFR mi-décembre. Seule l'île de Mayotte fait exception, où un opérateur continue d'exploiter cette technologie.",
-   "D'après le décompte de l'Arcep arrêté à la fin juin 2026, environ 1,7 million de cartes SIM équipaient encore des appareils compatibles uniquement avec la 2G. Ce total comprenait un peu plus d'un million de téléphones et tablettes, ainsi que 620 000 cartes destinées à des machines telles que des alarmes, des boîtiers de téléassistance, des terminaux de paiement et des ascenseurs, dont le remplacement a nécessité des interventions en urgence."
-  ],
-  "lexique": [
-   {
-    "terme": "2G",
-    "definition": "Norme de téléphonie mobile de deuxième génération, successeur de la 1G analogique, introduisant le numérique pour les communications vocales et les SMS."
-   },
-   {
-    "terme": "Arcep",
-    "definition": "Autorité de régulation des communications électroniques, des postes et de la distribution de la presse, qui régule les télécoms en France."
-   }
-  ],
-  "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "La 2G (deuxième génération de téléphonie mobile), lancée en France en 1992, permettait les communications vocales et l'envoi de SMS en utilisant des ondes hertziennes sur des bandes de fréquences spécifiques.",
-   "applications": "Téléphones mobiles à touches, systèmes d'alarme, boîtiers de téléassistance pour personnes âgées, terminaux de paiement, ascenseurs et équipements connectés du monde agricole comme les robots de traite."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "2G",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 46,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T15:38:56.615Z",
-  "dateOriginale": "2026-12-18T15:27:35.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/18/17-million-dappareils-sont-devenus-inutilisables-cette-semaine-ce-reseau-qui-les-faisait-marcher-vient-de-seteindre-en-france/",
-    "titre": "1,7 million d’appareils sont devenus inutilisables cette semaine, ce réseau qui les faisait marcher vient de s’éteindre en France",
-    "date": "2026-12-18T15:27:35.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2
- },
- {
-  "id": "37488ebf75",
-  "titre": "Twingo E-Tech : deux étoiles Euro NCAP, Renault assume le compromis sécurité-prix",
-  "titreOriginal": "Deux étoiles seulement pour la Twingo E-Tech, et Renault assume",
-  "chapo": "La nouvelle citadine électrique de Renault déçoit au crash-test européen, mais le constructeur défend ses choix techniques pour maintenir un prix accessible.",
-  "resume": "La Renault Twingo E-Tech obtient seulement deux étoiles sur cinq lors des tests Euro NCAP, principalement à cause de l'absence de certaines aides à la conduite avancées. Renault justifie ce résultat par la nécessité de garder un prix bas, affirmant que l'ajout de ces équipements coûterait entre 2 000 et 3 000 euros supplémentaires. Malgré ce score global faible, la protection des occupants en cas de choc reste jugée correcte, avec des points faibles notés sur la structure des portes.",
-  "corps": [
-   "Le verdict est tombé le 16 décembre : la nouvelle Renault Twingo E-Tech ne récolte que deux étoiles sur cinq dans le protocole Euro NCAP. C'est le score le plus bas de sa fournée, où six autres véhicules électriques ont décroché cinq étoiles. Ce résultat s'explique par le nouveau système de notation qui plafonne la note globale au niveau du critère le plus faible. La Twingo obtient 33 % en conduite sûre et 43 % en évitement des collisions, des scores insuffisants qui pèsent lourdement sur la moyenne, tandis que la protection des occupants atteint 74 % et la sécurité post-accident 87 %.",
-   "Les faiblesses principales résident dans les aides à la conduite. Le véhicule testé n'embarque que les équipements imposés par la loi. Il ne possède ni alerte pour les cyclistes lors de l'ouverture des portières, ni freinage automatique à basse vitesse ou en marche arrière. Le détecteur d'angle mort et le régulateur adaptatif existent, mais seulement en option sur certaines finitions, et n'étaient pas présents sur l'exemplaire testé. Renault explique que l'intégration systématique de ces capteurs et algorithmes aurait alourdi la facture de 2 000 à 3 000 euros par unité.",
-   "Le constructeur assume ce positionnement, arguant que 96 % des trajets de ses clients s'effectuent hors autoroute, rendant certaines technologies complexes inutiles pour un usage urbain. Philippe Brunet, directeur technique, a confirmé que ce résultat était attendu et chiffré. L'objectif reste de proposer une voiture électrique accessible, démarrant à 19 490 euros, ce qui a d'ailleurs séduit 26 000 clients en Europe à la fin octobre, forçant Renault à accélérer sa production.",
-   "Cependant, le score de deux étoiles ne s'explique pas uniquement par l'absence d'électronique. Des défauts structurels ont été relevés lors des chocs. En impact latéral, une porte arrière s'est ouverte, exposant les passagers à un risque d'éjection. De plus, la protection du thorax du conducteur est jugée faible lors d'un choc frontal décalé, et l'absence d'airbag central a été pointée du doigt. Ces éléments relèvent de la conception mécanique et des matériaux, et ne peuvent pas être corrigés par de simples mises à jour logicielles ou des packs optionnels.",
-   "Pour les acheteurs potentiels, le calcul est simple : on échange une étoile de sécurité pour une économie de plusieurs milliers d'euros. Les familles transportant des enfants à l'arrière sont invitées à lire le rapport complet d'Euro NCAP, notamment la section sur les portes et les systèmes de retenue. Bien que Renault puisse parier sur la préférence de ses clients pour le prix, la correction de ces défauts structurels semble inévitable à terme pour préserver l'image de la marque, une modification qui coûterait moins cher que le préjudice commercial d'une voiture perçue comme dangereuse.",
-   "La Twingo E-Tech s'inscrit dans une tendance où les constructeurs doivent arbitrer entre l'accessibilité et la sophistication technologique. Alors que ses concurrentes directes intègrent des suites d'aides à la conduite complètes pour viser la perfection, Renault choisit la sobriété technique pour tenir son budget. Cette stratégie commerciale est risquée dans un contexte où la sécurité routière est un enjeu de plus en plus médiatisé et réglementé en Europe."
-  ],
-  "lexique": [
-   {
-    "terme": "Euro NCAP",
-    "definition": "Organisme européen indépendant qui évalue la sécurité des véhicules neufs via des crash-tests standardisés et attribue une note de 1 à 5 étoiles."
-   },
-   {
-    "terme": "Régulateur adaptatif",
-    "definition": "Système d'aide à la conduite qui ajuste automatiquement la vitesse du véhicule en fonction du trafic devant lui, en utilisant des capteurs (radar ou caméra)."
-   },
-   {
-    "terme": "Choc frontal décalé",
-    "definition": "Test de collision où le véhicule heurte un mur ou un autre objet sur une partie seulement de sa face avant (souvent 40 % de la largeur), simulant une collision avec un véhicule venant de face."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://revueautomobile.ch/api/media/file/Renault%20Twingo.jpg",
-   "credit": "Photo : revueautomobile.ch",
-   "lien": "https://revueautomobile.ch/actu/euro-ncap-seulement-deux-etoiles-pour-la-renault-twingo-au-crash-test",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La Twingo E-Tech repose sur une architecture électrique compacte. Ses aides à la conduite sont limitées aux exigences légales minimales : freinage d'urgence de base et alertes élémentaires. Les systèmes avancés comme le régulateur adaptatif ou la détection d'angle mort nécessitent des capteurs supplémentaires (radars, caméras) et une puissance de calcul accrue, ce qui augmente le coût de production. La structure de caisse a été optimisée pour le poids et le coût, ce qui se traduit par une rigidité moindre dans certains scénarios de choc spécifiques (latéral, frontal décalé) comparée à des véhicules plus chers.",
-   "innovation": "L'innovation ici est plutôt une contre-innovation ou un choix de simplification. Renault mise sur la réduction des coûts de conception en limitant la complexité électronique et mécanique pour offrir un prix de vente agressif. L'usage de commandes physiques et la présence d'un freinage automatique post-collision (pour éviter les suraccidents) sont conservés comme éléments de sécurité de base, tandis que les technologies « premium » sont écartées.",
-   "applications": "Ce modèle cible les citadins et les jeunes conducteurs sensibles au budget, pour qui la voiture est un outil de mobilité urbaine essentiel mais non luxueux. Il s'adresse à un marché de masse où le passage à l'électrique est freiné par le prix d'achat initial. La stratégie vise à démocratiser l'accès à la voiture électrique en France et en Europe, même au prix de compromis sur la sécurité active.",
-   "limites": "Les limites sont claires : une protection structurelle insuffisante dans certains chocs (ouverture de porte, thorax) et une absence de prévention des collisions dans les situations complexes (intersections, basse vitesse). Le score global de deux étoiles peut dissuader les acheteurs soucieux de la sécurité, notamment ceux ayant des enfants. De plus, la dépendance aux options pour les aides à la conduite crée une inégalité de sécurité selon la finition choisie."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Renault Twingo (quatrième génération)",
-  "lieu": {
-   "nom": "Boulogne-Billancourt, France",
-   "lat": 48.836,
-   "lon": 2.243
-  },
-  "produitsCites": [
-   {
-    "nom": "Twingo E-Tech"
-   }
-  ],
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": true,
-  "score": 67,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-18T15:30:21.259Z",
-  "dateOriginale": "2026-12-18T15:15:16.000Z",
-  "majLe": "2026-12-20T07:05:02.941Z",
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/environnement/voiture-electrique/deux-etoiles-seulement-pour-la-twingo-e-tech-et-renault-assume-1482052.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Deux étoiles seulement pour la Twingo E-Tech, et Renault assume",
-    "date": "2026-12-18T15:15:16.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Les Numériques",
-    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1k3VnlpbnZVdGhpV3ZLMHIwTGx5YXZGV2VTX2d0ZGpfZXFUY0laTHh0eERLdlZMb3RNdVF3akYwVkxiZmIwcnpQdS01MU1xWVlkZ1M0TkpnMFFjcGw5a3VsX2RMNjFQd1p1bkNfTFI4T1JmYU14a0pUUGJRZHpOOTFoM1Vtb282M3BzMGRpaEltcHVBczc5R3VQSi1WQUw0SnNsdngzSlBRQUJ2VkprWVM4QjRoOXFlYXRqeFBHTEt1QUtoUUROZUJpQzNYdzJTX3hwMzZIVkhhT1N0bEE?oc=5",
-    "titre": "Deux étoiles au crash-test pour la Twingo E-Tech : Renault réagit vite pour justifier ses choix",
-    "date": "2026-12-17T16:20:00.000Z",
-    "langue": "fr",
-    "extrait": "Deux étoiles au crash-test pour la Twingo E-Tech : Renault réagit vite pour justifier ses choix. Deux étoiles au crash-test pour la Twingo E-Tech : Renault réagit vite pour justifier ses choix Les Numériques",
-    "verification": true
-   },
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-644854-seulement-deux-etoiles-au-crash-test-pour-la-twingo-electrique-renault-pointe-du-doigt-les-exigences-d-euro-ncap.html",
-    "titre": "Seulement deux étoiles au crash-test pour la Twingo électrique : Renault pointe du doigt les exigences d'Euro NCAP",
-    "date": "2026-12-20T07:01:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.7yBIwYFJcQ-rYJZKuA8W4A&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Planète Renault via MSN",
-    "lien": "https://www.msn.com/fr-xl/actualite/other/seulement-deux-%C3%A9toiles-aux-crash-tests-la-renault-twingo-est-elle-une-voiture-dangereuse/ar-AA2jMLT6",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Renault_Twingo_2014_v_2008_v_1993_%282%29.jpg/1280px-Renault_Twingo_2014_v_2008_v_1993_%282%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Kārlis Dambrāns from Latvia — CC BY 2.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Renault_Twingo_2014_v_2008_v_1993_(2).jpg",
     "ia": false
    }
   ],

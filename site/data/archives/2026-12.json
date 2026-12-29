@@ -142191,5 +142191,282 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "c7d44b2e22",
+  "titre": "UiPath : l'IA qui code rend les testeurs humains plus indispensables que jamais",
+  "titreOriginal": "Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables",
+  "chapo": "Alors que les agents d'IA génèrent de plus en plus de code, UiPath explique pourquoi la vérification humaine restera le maillon critique de la fiabilité logicielle d'ici 2027.",
+  "resume": "Ingo Philipp, VP Product Management chez UiPath, soutient que l'automatisation de la génération de code par l'IA ne supprime pas le besoin de testeurs, mais en augmente la valeur stratégique. S'appuyant sur un protocole théorique de 1985, il argue que la confiance dans le logiciel ne peut venir que d'une vérification humaine critique, car les IA partagent les mêmes biais que les modèles de génération.",
+  "corps": [
+   "Chez Google, plus d'un tiers du nouveau code est désormais écrit par des agents d'intelligence artificielle. Ces modèles sont capables de livrer une fonctionnalité en quelques minutes et de rédiger eux-mêmes les scénarios de test. Cependant, cette capacité à produire rapidement du code soulève une question fondamentale : comment s'assurer de la fiabilité d'un système conçu et vérifié par des machines similaires ?",
+   "Ingo Philipp, Vice President of Product Management chez UiPath, utilise une métaphore issue de la théorie informatique pour illustrer ce défi. Il fait référence au protocole de vérification imaginé en 1985 par le mathématicien László Babai, qui oppose Merlin (un magicien puissant mais suspect) à Arthur (un roi aux moyens limités). Dans ce contexte, Merlin représente l'agent d'IA qui génère le code, tandis qu'Arthur incarne le testeur humain. La leçon est que la puissance de calcul ne suffit pas à garantir la vérité ; c'est la capacité à poser les bonnes questions qui permet de détecter les erreurs.",
+   "Le problème principal réside dans le fait que les modèles d'IA de génération et de test sont souvent entraînés sur des corpus de données similaires. Ils héritent donc des mêmes biais, des mêmes réflexes et des mêmes angles morts. Un système capable de produire une solution brillante peut également commettre une erreur grossière avec un aplomb désarmant. Plus les modèles progressent, plus leurs erreurs deviennent subtiles et convaincantes, rendant la détection par une autre IA plus difficile.",
+   "L'avenir du test logiciel repose donc sur une hybridation plutôt que sur une opposition binaire entre machines et humains. Les outils automatisés assurent le passage à l'échelle en exécutant en continu des milliers de vérifications de routine. En revanche, le rôle du testeur humain devient celui du discernement : il doit appliquer la connaissance des règles métier, évaluer le risque financier réel d'une interruption de service et exercer un sens critique capable de douter d'une réponse en apparence irréprochable.",
+   "D'ici 2027, l'enjeu central de l'ingénierie logicielle ne sera plus la production de code, qui devient quasi gratuite, mais la capacité à faire confiance à ce code. La confiance ne naît pas du système qui génère l'information, mais de l'autorité capable d'en éprouver les failles. Les profils spécialisés en assurance qualité deviendront ainsi les plus rares et les plus stratégiques de l'entreprise, garantissant la pérennité des systèmes automatisés.",
+   "Ce constat remet en cause l'idée reçue selon laquelle l'IA rend les testeurs obsolètes. Au contraire, la vigilance humaine est le garant de la sécurité et de la fiabilité des systèmes complexes. Les organisations qui investiront dans cette compétence humaine augmentée par l'IA seront mieux positionnées pour gérer les risques liés à l'automatisation massive du développement logiciel."
+  ],
+  "lexique": [
+   {
+    "terme": "Protocole de vérification Merlin-Arthur",
+    "definition": "Un protocole théorique de la théorie de la complexité où un vérificateur aux ressources limitées (Arthur) peut vérifier la validité d'une affirmation faite par un adversaire puissant (Merlin) en posant des questions aléatoires."
+   },
+   {
+    "terme": "Biais de modèle",
+    "definition": "Tendance systématique d'un modèle d'IA à produire des résultats erronés ou partiaux en raison des biais présents dans les données utilisées pour son entraînement."
+   },
+   {
+    "terme": "Assurance qualité",
+    "definition": "Ensemble des méthodes et processus visant à garantir que les produits ou services respectent les exigences définies et les normes de qualité attendues."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://uipath.com/cdn-cgi/image/format=auto/https:////images.ctfassets.net/5965pury2lcm/4uS5zS7GJYkkh38Qdxjlho/6c8d33e4d9152f0584d24e1407c00af8/UiPath_Business_Automation_Platform_Diagram_JPG_-_Oct_2023.jpg",
+   "credit": "Photo : uipath.com",
+   "lien": "https://www.uipath.com/automation/enterprise-automation",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le processus repose sur une hybridation où les agents d'IA exécutent les tests de routine à grande échelle, tandis que les testeurs humains interviennent pour valider les cas complexes, les règles métier et les risques financiers, en posant des questions critiques que les modèles d'IA ne peuvent pas anticiper.",
+   "innovation": "L'innovation réside dans le repositionnement stratégique du test logiciel : passer d'une tâche de vérification de syntaxe à une fonction de gouvernance et de confiance, où l'humain agit comme un 'Arthur' critique face à la puissance générative de 'Merlin' (l'IA).",
+   "applications": "Cette approche est applicable à tous les secteurs utilisant intensivement le développement logiciel automatisé, notamment la finance, la santé et l'industrie, où les erreurs de code peuvent avoir des conséquences financières ou opérationnelles majeures.",
+   "limites": "La dépendance aux biais communs des modèles d'IA entraînés sur des données similaires limite l'efficacité des tests purement automatisés. De plus, la disponibilité de testeurs humains possédant à la fois l'expertise technique et le sens du risque métier reste un goulot d'étranglement."
+  },
+  "format": "complet",
+  "sujetWikipedia": "UiPath",
+  "lieu": {
+   "nom": "New York, États-Unis",
+   "lat": 40.713,
+   "lon": -74.006
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-18T15:38:56.615Z",
+  "dateOriginale": "2026-12-18T15:32:25.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/tribune/ingo-philipp-uipath-pourquoi-lia-qui-code-rend-les-testeurs-indispensables-509745.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables",
+    "date": "2026-12-18T15:32:25.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNEthcTYwWHA4eW9mcW41S0VZdW0yY3JnT1VTVmdlS0s0UnltOEpncDgxZW5iZlN2UWZfSkNJQXl3c3phVEg4a3Rfdjd0RVBHOHkxUk5EMjBCRWlHTjR1d2hYYWM5Q3haRkYyYkM2amNIbEdqRmo4T0J0SmlJSDBoX2swQ1JjMndFX0Z0cE1XbnVfYkktODk3cGlEdDNhZGViVHVrMlJSV2JPV0pQWXpVWnZWQkU?oc=5",
+    "titre": "Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables",
+    "date": "2026-12-18T15:32:25.000Z",
+    "langue": "fr",
+    "extrait": "Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables. Ingo Philipp, UiPath : Pourquoi l’IA qui code rend les testeurs indispensables ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://uipath.com/cdn-cgi/image/format=auto/https:////images.ctfassets.net/5965pury2lcm/6w04qyjwo0hbfORgRVXEJs/3e9c0d40a8afee0aaf763bef39db8223/Screen_Shot_2023-01-31_at_8.13.24_AM.png",
+    "credit": "Photo : uipath.com",
+    "lien": "https://www.uipath.com/blog/product-and-updates/february-2023-uipath-monthly-update",
+    "ia": false
+   },
+   {
+    "url": "https://uipath.com/cdn-cgi/image/format=auto/https:////images.ctfassets.net/5965pury2lcm/4FsgKeJFdSQSi7PiCl4FZ2/95d4a4f42881bbc6f377ae43d2ed66ec/UiPath.png",
+    "credit": "Photo : uipath.com",
+    "lien": "https://www.uipath.com/blog/product-and-updates/uipath-2018-release",
+    "ia": false
+   },
+   {
+    "url": "https://appsumo2-cdn.appsumo.com/media/selfsubmissions/images/6dc7701c-1d40-4753-8e8c-e719dc7e7e42.png",
+    "credit": "Photo : appsumo.com",
+    "lien": "https://appsumo.com/products/uipath/",
+    "ia": false
+   },
+   {
+    "url": "https://www.theknowledgeacademy.com/_files/images/Architecture_of_RPA_using_UiPath.png",
+    "credit": "Photo : wolfgangbientzle.de",
+    "lien": "https://wolfgangbientzle.de/uipath-architecture-automation-solution-architect-training/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "149ace135e",
+  "titre": "Fin de la 2G en France : 1,7 million d'appareils hors service",
+  "titreOriginal": "1,7 million d’appareils sont devenus inutilisables cette semaine, ce réseau qui les faisait marcher vient de s’éteindre en France",
+  "chapo": "Les opérateurs français ont achevé l'extinction des réseaux 2G, rendant inutilisables des millions d'appareils et d'équipements connectés.",
+  "resume": "SFR et Bouygues Telecom ont terminé l'extinction de leur réseau 2G, suivant Orange et Free qui avaient coupé le leur en octobre. Cette transition permet de libérer des fréquences pour les réseaux plus récents, mais touche 1,7 million de cartes SIM encore actives fin juin.",
+  "corps": [
+   "L'extinction définitive de la 2G en France métropolitaine s'est achevée ce mardi 15 décembre, après un calendrier progressif mené tout au long de l'année 2026 sous le contrôle de l'Arcep. Orange et Free ont arrêté leur service en octobre, suivis par Bouygues Telecom et SFR mi-décembre. Seule l'île de Mayotte fait exception, où un opérateur continue d'exploiter cette technologie.",
+   "D'après le décompte de l'Arcep arrêté à la fin juin 2026, environ 1,7 million de cartes SIM équipaient encore des appareils compatibles uniquement avec la 2G. Ce total comprenait un peu plus d'un million de téléphones et tablettes, ainsi que 620 000 cartes destinées à des machines telles que des alarmes, des boîtiers de téléassistance, des terminaux de paiement et des ascenseurs, dont le remplacement a nécessité des interventions en urgence."
+  ],
+  "lexique": [
+   {
+    "terme": "2G",
+    "definition": "Norme de téléphonie mobile de deuxième génération, successeur de la 1G analogique, introduisant le numérique pour les communications vocales et les SMS."
+   },
+   {
+    "terme": "Arcep",
+    "definition": "Autorité de régulation des communications électroniques, des postes et de la distribution de la presse, qui régule les télécoms en France."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La 2G (deuxième génération de téléphonie mobile), lancée en France en 1992, permettait les communications vocales et l'envoi de SMS en utilisant des ondes hertziennes sur des bandes de fréquences spécifiques.",
+   "applications": "Téléphones mobiles à touches, systèmes d'alarme, boîtiers de téléassistance pour personnes âgées, terminaux de paiement, ascenseurs et équipements connectés du monde agricole comme les robots de traite."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "2G",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-18T15:38:56.615Z",
+  "dateOriginale": "2026-12-18T15:27:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/18/17-million-dappareils-sont-devenus-inutilisables-cette-semaine-ce-reseau-qui-les-faisait-marcher-vient-de-seteindre-en-france/",
+    "titre": "1,7 million d’appareils sont devenus inutilisables cette semaine, ce réseau qui les faisait marcher vient de s’éteindre en France",
+    "date": "2026-12-18T15:27:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2
+ },
+ {
+  "id": "37488ebf75",
+  "titre": "Twingo E-Tech : deux étoiles Euro NCAP, Renault assume le compromis sécurité-prix",
+  "titreOriginal": "Deux étoiles seulement pour la Twingo E-Tech, et Renault assume",
+  "chapo": "La nouvelle citadine électrique de Renault déçoit au crash-test européen, mais le constructeur défend ses choix techniques pour maintenir un prix accessible.",
+  "resume": "La Renault Twingo E-Tech obtient seulement deux étoiles sur cinq lors des tests Euro NCAP, principalement à cause de l'absence de certaines aides à la conduite avancées. Renault justifie ce résultat par la nécessité de garder un prix bas, affirmant que l'ajout de ces équipements coûterait entre 2 000 et 3 000 euros supplémentaires. Malgré ce score global faible, la protection des occupants en cas de choc reste jugée correcte, avec des points faibles notés sur la structure des portes.",
+  "corps": [
+   "Le verdict est tombé le 16 décembre : la nouvelle Renault Twingo E-Tech ne récolte que deux étoiles sur cinq dans le protocole Euro NCAP. C'est le score le plus bas de sa fournée, où six autres véhicules électriques ont décroché cinq étoiles. Ce résultat s'explique par le nouveau système de notation qui plafonne la note globale au niveau du critère le plus faible. La Twingo obtient 33 % en conduite sûre et 43 % en évitement des collisions, des scores insuffisants qui pèsent lourdement sur la moyenne, tandis que la protection des occupants atteint 74 % et la sécurité post-accident 87 %.",
+   "Les faiblesses principales résident dans les aides à la conduite. Le véhicule testé n'embarque que les équipements imposés par la loi. Il ne possède ni alerte pour les cyclistes lors de l'ouverture des portières, ni freinage automatique à basse vitesse ou en marche arrière. Le détecteur d'angle mort et le régulateur adaptatif existent, mais seulement en option sur certaines finitions, et n'étaient pas présents sur l'exemplaire testé. Renault explique que l'intégration systématique de ces capteurs et algorithmes aurait alourdi la facture de 2 000 à 3 000 euros par unité.",
+   "Le constructeur assume ce positionnement, arguant que 96 % des trajets de ses clients s'effectuent hors autoroute, rendant certaines technologies complexes inutiles pour un usage urbain. Philippe Brunet, directeur technique, a confirmé que ce résultat était attendu et chiffré. L'objectif reste de proposer une voiture électrique accessible, démarrant à 19 490 euros, ce qui a d'ailleurs séduit 26 000 clients en Europe à la fin octobre, forçant Renault à accélérer sa production.",
+   "Cependant, le score de deux étoiles ne s'explique pas uniquement par l'absence d'électronique. Des défauts structurels ont été relevés lors des chocs. En impact latéral, une porte arrière s'est ouverte, exposant les passagers à un risque d'éjection. De plus, la protection du thorax du conducteur est jugée faible lors d'un choc frontal décalé, et l'absence d'airbag central a été pointée du doigt. Ces éléments relèvent de la conception mécanique et des matériaux, et ne peuvent pas être corrigés par de simples mises à jour logicielles ou des packs optionnels.",
+   "Pour les acheteurs potentiels, le calcul est simple : on échange une étoile de sécurité pour une économie de plusieurs milliers d'euros. Les familles transportant des enfants à l'arrière sont invitées à lire le rapport complet d'Euro NCAP, notamment la section sur les portes et les systèmes de retenue. Bien que Renault puisse parier sur la préférence de ses clients pour le prix, la correction de ces défauts structurels semble inévitable à terme pour préserver l'image de la marque, une modification qui coûterait moins cher que le préjudice commercial d'une voiture perçue comme dangereuse.",
+   "La Twingo E-Tech s'inscrit dans une tendance où les constructeurs doivent arbitrer entre l'accessibilité et la sophistication technologique. Alors que ses concurrentes directes intègrent des suites d'aides à la conduite complètes pour viser la perfection, Renault choisit la sobriété technique pour tenir son budget. Cette stratégie commerciale est risquée dans un contexte où la sécurité routière est un enjeu de plus en plus médiatisé et réglementé en Europe."
+  ],
+  "lexique": [
+   {
+    "terme": "Euro NCAP",
+    "definition": "Organisme européen indépendant qui évalue la sécurité des véhicules neufs via des crash-tests standardisés et attribue une note de 1 à 5 étoiles."
+   },
+   {
+    "terme": "Régulateur adaptatif",
+    "definition": "Système d'aide à la conduite qui ajuste automatiquement la vitesse du véhicule en fonction du trafic devant lui, en utilisant des capteurs (radar ou caméra)."
+   },
+   {
+    "terme": "Choc frontal décalé",
+    "definition": "Test de collision où le véhicule heurte un mur ou un autre objet sur une partie seulement de sa face avant (souvent 40 % de la largeur), simulant une collision avec un véhicule venant de face."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://revueautomobile.ch/api/media/file/Renault%20Twingo.jpg",
+   "credit": "Photo : revueautomobile.ch",
+   "lien": "https://revueautomobile.ch/actu/euro-ncap-seulement-deux-etoiles-pour-la-renault-twingo-au-crash-test",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La Twingo E-Tech repose sur une architecture électrique compacte. Ses aides à la conduite sont limitées aux exigences légales minimales : freinage d'urgence de base et alertes élémentaires. Les systèmes avancés comme le régulateur adaptatif ou la détection d'angle mort nécessitent des capteurs supplémentaires (radars, caméras) et une puissance de calcul accrue, ce qui augmente le coût de production. La structure de caisse a été optimisée pour le poids et le coût, ce qui se traduit par une rigidité moindre dans certains scénarios de choc spécifiques (latéral, frontal décalé) comparée à des véhicules plus chers.",
+   "innovation": "L'innovation ici est plutôt une contre-innovation ou un choix de simplification. Renault mise sur la réduction des coûts de conception en limitant la complexité électronique et mécanique pour offrir un prix de vente agressif. L'usage de commandes physiques et la présence d'un freinage automatique post-collision (pour éviter les suraccidents) sont conservés comme éléments de sécurité de base, tandis que les technologies « premium » sont écartées.",
+   "applications": "Ce modèle cible les citadins et les jeunes conducteurs sensibles au budget, pour qui la voiture est un outil de mobilité urbaine essentiel mais non luxueux. Il s'adresse à un marché de masse où le passage à l'électrique est freiné par le prix d'achat initial. La stratégie vise à démocratiser l'accès à la voiture électrique en France et en Europe, même au prix de compromis sur la sécurité active.",
+   "limites": "Les limites sont claires : une protection structurelle insuffisante dans certains chocs (ouverture de porte, thorax) et une absence de prévention des collisions dans les situations complexes (intersections, basse vitesse). Le score global de deux étoiles peut dissuader les acheteurs soucieux de la sécurité, notamment ceux ayant des enfants. De plus, la dépendance aux options pour les aides à la conduite crée une inégalité de sécurité selon la finition choisie."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Renault Twingo (quatrième génération)",
+  "lieu": {
+   "nom": "Boulogne-Billancourt, France",
+   "lat": 48.836,
+   "lon": 2.243
+  },
+  "produitsCites": [
+   {
+    "nom": "Twingo E-Tech"
+   }
+  ],
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": true,
+  "score": 67,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-18T15:30:21.259Z",
+  "dateOriginale": "2026-12-18T15:15:16.000Z",
+  "majLe": "2026-12-20T07:05:02.941Z",
+  "sources": [
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/environnement/voiture-electrique/deux-etoiles-seulement-pour-la-twingo-e-tech-et-renault-assume-1482052.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Deux étoiles seulement pour la Twingo E-Tech, et Renault assume",
+    "date": "2026-12-18T15:15:16.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Les Numériques",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1k3VnlpbnZVdGhpV3ZLMHIwTGx5YXZGV2VTX2d0ZGpfZXFUY0laTHh0eERLdlZMb3RNdVF3akYwVkxiZmIwcnpQdS01MU1xWVlkZ1M0TkpnMFFjcGw5a3VsX2RMNjFQd1p1bkNfTFI4T1JmYU14a0pUUGJRZHpOOTFoM1Vtb282M3BzMGRpaEltcHVBczc5R3VQSi1WQUw0SnNsdngzSlBRQUJ2VkprWVM4QjRoOXFlYXRqeFBHTEt1QUtoUUROZUJpQzNYdzJTX3hwMzZIVkhhT1N0bEE?oc=5",
+    "titre": "Deux étoiles au crash-test pour la Twingo E-Tech : Renault réagit vite pour justifier ses choix",
+    "date": "2026-12-17T16:20:00.000Z",
+    "langue": "fr",
+    "extrait": "Deux étoiles au crash-test pour la Twingo E-Tech : Renault réagit vite pour justifier ses choix. Deux étoiles au crash-test pour la Twingo E-Tech : Renault réagit vite pour justifier ses choix Les Numériques",
+    "verification": true
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-644854-seulement-deux-etoiles-au-crash-test-pour-la-twingo-electrique-renault-pointe-du-doigt-les-exigences-d-euro-ncap.html",
+    "titre": "Seulement deux étoiles au crash-test pour la Twingo électrique : Renault pointe du doigt les exigences d'Euro NCAP",
+    "date": "2026-12-20T07:01:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.7yBIwYFJcQ-rYJZKuA8W4A&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Planète Renault via MSN",
+    "lien": "https://www.msn.com/fr-xl/actualite/other/seulement-deux-%C3%A9toiles-aux-crash-tests-la-renault-twingo-est-elle-une-voiture-dangereuse/ar-AA2jMLT6",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Renault_Twingo_2014_v_2008_v_1993_%282%29.jpg/1280px-Renault_Twingo_2014_v_2008_v_1993_%282%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Kārlis Dambrāns from Latvia — CC BY 2.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Renault_Twingo_2014_v_2008_v_1993_(2).jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
