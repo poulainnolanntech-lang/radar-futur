@@ -225,8 +225,9 @@
     const soleil = `<g class="xm-soleil"><circle cx="24" cy="24" r="9" fill="url(#xm-or)"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="24" y1="7" x2="24" y2="11" transform="rotate(${a} 24 24)" stroke="#ffc94d" stroke-width="2.6" stroke-linecap="round"/>`).join('')}</g>`;
     const lune = `<path class="xm-lune" d="M30 10a14 14 0 1 0 8 25 12 12 0 0 1-8-25z" fill="#dfe6ff"/>`;
     const nuage = (x = 0, y = 0, o = 1) => `<path class="xm-nuage" transform="translate(${x} ${y})" opacity="${o}" d="M14 36h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2A8 8 0 0 0 14 36z" fill="url(#xm-nuage)"/>`;
-    const gouttes = `<g class="xm-gouttes" stroke="#7cc8ff" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="38" x2="16" y2="44"/><line x1="25" y1="38" x2="23" y2="44"/><line x1="32" y1="38" x2="30" y2="44"/></g>`;
-    const flocons = `<g class="xm-gouttes" fill="#fff"><circle cx="18" cy="41" r="2"/><circle cx="25" cy="43" r="2"/><circle cx="32" cy="41" r="2"/></g>`;
+    const gouttes = `<g class="xm-gouttes" stroke="#4aa8ff" stroke-width="3.4" stroke-linecap="round"><line x1="17" y1="37" x2="15" y2="43"/><line x1="25" y1="37" x2="23" y2="43"/><line x1="33" y1="37" x2="31" y2="43"/></g>`;
+    const flocon = (x, y) => `<path d="M${x} ${y - 3.6}v7.2M${x - 3.1} ${y - 1.8}l6.2 3.6M${x + 3.1} ${y - 1.8}l-6.2 3.6"/>`;
+    const flocons = `<g class="xm-gouttes xm-flocons" stroke="#8fd0ff" stroke-width="1.9" stroke-linecap="round" fill="none">${flocon(15.5, 40)}${flocon(25, 42)}${flocon(34.5, 40)}</g>`;
     const eclair = `<path class="xm-eclair" d="M25 34l-5 8h4l-2 6 7-9h-4l3-5z" fill="#ffd34d"/>`;
     const brume = `<g stroke="#cfd8ea" stroke-width="2.6" stroke-linecap="round" class="xm-brume"><line x1="8" y1="30" x2="40" y2="30"/><line x1="12" y1="36" x2="36" y2="36"/><line x1="8" y1="42" x2="34" y2="42"/></g>`;
     const astre = jour ? soleil : lune;
@@ -381,8 +382,8 @@
     const min = Math.min(...d.temperature_2m_min.slice(0, 6)), max = Math.max(...d.temperature_2m_max.slice(0, 6)), pc = v => (v - min) / Math.max(1, max - min) * 100;
     return `<span class="mc-plus"><span class="mc-plus-titre">${phraseMeteo(j)}</span>
       <span class="mc-courbe" style="--n:${ks.length}"><svg viewBox="0 0 1200 42" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mc-trait"><stop offset="0" stop-color="#ffb347"/><stop offset=".5" stop-color="#ff5fa2"/><stop offset="1" stop-color="#7b6bff"/></linearGradient></defs><path d="${trace}" fill="none" stroke="url(#mc-trait)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        ${ks.map((k, n) => { const p = h.precipitation_probability?.[k] ?? 0; return `<span><b>${r(h.temperature_2m[k])}°</b>${iconeMeteo(ciel(h.weather_code[k])[1], !!h.is_day?.[k], 26)}<em>${p >= 20 ? `${p} %` : ''}</em><small>${n ? `${new Date(h.time[k]).getHours()} h` : 'Maint.'}</small></span>`; }).join('')}</span>
-      <span class="mc-jours">${d.time.slice(1, 6).map((t, n) => `<span><small>${n ? new Date(`${t}T12:00`).toLocaleDateString('fr-FR', { weekday: 'long' }) : 'demain'}</small>${iconeMeteo(ciel(d.weather_code[n + 1])[1], true, 26)}<i>${r(d.temperature_2m_min[n + 1])}°</i><u><s style="left:${pc(d.temperature_2m_min[n + 1])}%;right:${100 - pc(d.temperature_2m_max[n + 1])}%"></s></u><b>${r(d.temperature_2m_max[n + 1])}°</b></span>`).join('')}</span></span>`;
+        ${ks.map((k, n) => { const p = h.precipitation_probability?.[k] ?? 0; return `<span><b>${r(h.temperature_2m[k])}°</b>${iconeMeteo(ciel(h.weather_code[k])[1], !!h.is_day?.[k], 36)}<em>${p >= 20 ? `${p} %` : ''}</em><small>${n ? `${new Date(h.time[k]).getHours()} h` : 'Maint.'}</small></span>`; }).join('')}</span>
+      <span class="mc-jours">${d.time.slice(1, 6).map((t, n) => `<span><small>${n ? new Date(`${t}T12:00`).toLocaleDateString('fr-FR', { weekday: 'long' }) : 'demain'}</small>${iconeMeteo(ciel(d.weather_code[n + 1])[1], true, 58)}<i>${r(d.temperature_2m_min[n + 1])}°</i><u><s style="left:${pc(d.temperature_2m_min[n + 1])}%;right:${100 - pc(d.temperature_2m_max[n + 1])}%"></s></u><b>${r(d.temperature_2m_max[n + 1])}°</b></span>`).join('')}</span></span>`;
   }
   async function meteoAccueil(zone) {
     if (!zone) return;
@@ -410,8 +411,8 @@
           <span class="mc-temp">${r(c.temperature_2m)}°</span><b>${txt}</b>
           <span class="mc-detail">${r(d.temperature_2m_min[0])}° à ${r(d.temperature_2m_max[0])}°, ressenti ${r(c.apparent_temperature)}°</span></span>
         <span class="mc-phrase">${phraseMeteo(j)}</span>
-        <span class="mc-heures">${heures.map(k => { const p = h.precipitation_probability?.[k] ?? 0; return `<span><small>${new Date(h.time[k]).getHours()} h</small>${iconeMeteo(ciel(h.weather_code[k])[1], !!h.is_day?.[k], 28)}<b>${r(h.temperature_2m[k])}°</b><em>${p >= 20 ? `${p} %` : ''}</em></span>`; }).join('')}
-          <span class="mc-demain"><small>Demain</small>${iconeMeteo(typeD, true, 28)}<b>${r(d.temperature_2m_max[1])}°</b><em title="${txtD}">${r(d.temperature_2m_min[1])}°</em></span></span>${matchMedia('(min-width: 861px)').matches ? previsionsOrdi(j) : ''}</button>`;
+        <span class="mc-heures">${heures.map(k => { const p = h.precipitation_probability?.[k] ?? 0; return `<span><small>${new Date(h.time[k]).getHours()} h</small>${iconeMeteo(ciel(h.weather_code[k])[1], !!h.is_day?.[k], 32)}<b>${r(h.temperature_2m[k])}°</b><em>${p >= 20 ? `${p} %` : ''}</em></span>`; }).join('')}
+          <span class="mc-demain"><small>Demain</small>${iconeMeteo(typeD, true, 32)}<b>${r(d.temperature_2m_max[1])}°</b><em title="${txtD}">${r(d.temperature_2m_min[1])}°</em></span></span>${matchMedia('(min-width: 861px)').matches ? previsionsOrdi(j) : ''}</button>`;
       const carte = zone.querySelector('.mc'); carte.onclick = () => grandeMeteo(pos, j, ville);
       // Le décor bouge seulement en Wi-Fi ou sur ordinateur : sur le forfait, l'image suffit.
       if (navigator.connection?.type ? navigator.connection.type !== 'cellular' : matchMedia('(min-width: 861px)').matches) animerCiel(carte.querySelector('.mc-decor'), type, jour);

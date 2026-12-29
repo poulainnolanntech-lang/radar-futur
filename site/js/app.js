@@ -2086,11 +2086,12 @@
       menu.innerHTML = `<div class="md-grille">${etat.rubriques.map(r => { const d = recentsDabord(etat.articles.filter(a => a.rubrique === r.id))[0]; return `<a class="md-item" data-rub="${esc(r.id)}" href="#/rubrique/${esc(r.id)}">${icone(r.id)}<b>${esc(r.nom)}</b><small>${d ? esc(d.titre) : 'Bientôt'}</small></a>`; }).join('')}</div>
         ${cats.length ? `<div class="md-pied"><span>Comparateur : ${cats.slice(0, 6).map(c => `<a href="#/comparateur/${c.id}" style="font-weight:600;color:var(--texte)">${esc(c.nom)}</a>`).join(' · ')}</span><a class="lien-fleche" href="#/comparateur">Toutes les catégories</a></div>` : ''}`;
     };
-    let minuterie;
-    const ouvrir = v => { clearTimeout(minuterie); if (v) remplir(); menu.classList.toggle('ouvert', v); bouton.setAttribute('aria-expanded', String(v)); };
-    bouton.onclick = () => ouvrir(!menu.classList.contains('ouvert'));
+    let minuterie, ouvertA = 0;
+    const ouvrir = v => { clearTimeout(minuterie); if (v && !menu.classList.contains('ouvert')) { remplir(); ouvertA = performance.now(); } menu.classList.toggle('ouvert', v); bouton.setAttribute('aria-expanded', String(v)); };
+    // Avec la souris, le menu s'ouvre au survol : le clic qui suit ne doit pas le refermer.
+    bouton.onclick = () => ouvrir(!menu.classList.contains('ouvert') || performance.now() - ouvertA < 900);
     const zone = $('.nav-menu', nav);
-    if (matchMedia('(hover: hover)').matches) { zone.addEventListener('mouseenter', () => { minuterie = setTimeout(() => ouvrir(true), 120); }); zone.addEventListener('mouseleave', () => { clearTimeout(minuterie); minuterie = setTimeout(() => ouvrir(false), 220); }); }
+    if (matchMedia('(hover: hover)').matches) { zone.addEventListener('mouseenter', () => { clearTimeout(minuterie); minuterie = setTimeout(() => ouvrir(true), 90); }); zone.addEventListener('mouseleave', () => { clearTimeout(minuterie); minuterie = setTimeout(() => ouvrir(false), 480); }); }
     menu.addEventListener('click', e => { if (e.target.closest('a')) ouvrir(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') ouvrir(false); });
     document.addEventListener('click', e => { if (!zone.contains(e.target)) ouvrir(false); });
