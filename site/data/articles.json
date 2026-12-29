@@ -1,5 +1,243 @@
 [
  {
+  "id": "9f135b6fff",
+  "titre": "Tesla : sécuriser l'arrêt d'urgence en cas de défaillance informatique",
+  "titreOriginal": "Conduite autonome : comment Tesla prépare l’arrêt d’urgence en cas de panne de puce",
+  "chapo": "Le constructeur automobile explore de nouvelles méthodes pour garantir l'arrêt sécurisé de ses véhicules autonomes en cas de panne de leur calculateur principal.",
+  "resume": "Tesla a déposé deux brevets décrivant des systèmes de secours pour pallier une défaillance des puces de conduite. Ces technologies visent à assurer une trajectoire d'arrêt sûre même si l'ordinateur de bord cesse de fonctionner.",
+  "corps": [
+   "La complexité croissante des logiciels de conduite autonome impose une puissance de calcul telle que Tesla utilise désormais simultanément les deux puces de ses ordinateurs de bord. Cependant, cette configuration pose un défi technique : comment assurer la sécurité du véhicule si l'un de ces composants tombe en panne ? Pour répondre à cette problématique, Tesla a déposé deux demandes de brevet fin 2025 détaillant des mécanismes de basculement et de secours.",
+   "L'une des solutions envisagées repose sur un circuit matériel dédié qui surveille en continu l'état des deux puces pour déterminer laquelle doit piloter le véhicule. Parallèlement, Tesla propose que chaque puce calcule en amont une trajectoire d'arrêt d'urgence, enregistrée dans un système de sécurité indépendant. En cas de défaillance, ce système prendrait le relais pour immobiliser la voiture en toute sécurité, en suivant le parcours prédéfini."
+  ],
+  "lexique": [
+   {
+    "terme": "Redondance",
+    "definition": "Dans un système informatique, présence de composants en double pour assurer la continuité du service en cas de panne de l'un d'eux."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Un circuit matériel surveille deux puces de calcul simultanées et un système de sécurité indépendant exécute une trajectoire d'arrêt pré-calculée en cas de panne du processeur principal.",
+   "applications": "Sécurisation des systèmes de conduite autonome pour les véhicules Tesla."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Tesla",
+  "lieu": {
+   "nom": "Palo Alto, États-Unis",
+   "lat": 37.421,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T06:02:15.731Z",
+  "dateOriginale": "2026-12-29T06:00:59.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/conduite-autonome-comment-tesla-prepare-larret-durgence-en-cas-de-panne-de-puce-511038.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Conduite autonome : comment Tesla prépare l’arrêt d’urgence en cas de panne de puce",
+    "date": "2026-12-29T06:00:59.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "dafb4bc50a",
+  "titre": "Apple TV 4K (2026) : une mise à jour technique discrète",
+  "titreOriginal": "Test Apple TV 4K (2026) : un boîtier qui évolue par petites touches",
+  "chapo": "Apple renouvelle son boîtier multimédia avec une puce A19, le support du Wi-Fi 7 et une gestion audio enrichie, tout en conservant son design iconique.",
+  "resume": "Ce nouveau modèle mise sur des composants internes modernisés pour le décodage vidéo et la connectivité. Il intègre désormais le décodage matériel AV1 et une configuration audio surround à quatre enceintes.",
+  "corps": [
+   "Visuellement, l'Apple TV 4K (2026) est quasi identique à son prédécesseur, conservant ses dimensions compactes et une finition soignée. La seule modification esthétique notable est le déplacement de la diode lumineuse vers le centre de la façade. Sous le capot, en revanche, Apple a modernisé l'architecture avec l'intégration de la puce A19, qui permet notamment le décodage matériel du format AV1, ainsi que l'adoption des standards Wi-Fi 7 et Bluetooth 6.",
+   "L'appareil simplifie sa gamme en proposant une version unique dotée de 128 Go de stockage. Au-delà de la puissance de calcul, cette génération met l'accent sur l'intégration domotique avec le protocole Thread et une nouvelle fonctionnalité de son surround compatible avec quatre HomePod. Trois micros à champ lointain font également leur apparition sur le boîtier, renforçant ses capacités d'interaction."
+  ],
+  "lexique": [
+   {
+    "terme": "AV1",
+    "definition": "Un codec vidéo moderne et libre de droits, conçu pour offrir une compression très efficace, permettant de diffuser des vidéos de haute qualité avec une bande passante réduite."
+   },
+   {
+    "terme": "Thread",
+    "definition": "Un protocole de communication réseau sans fil à basse consommation, spécifiquement conçu pour les objets connectés de la maison (domotique), permettant une meilleure interopérabilité."
+   }
+  ],
+  "videos": [
+   "P-f8zDjHPhU"
+  ],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/product/79/79008/a3b1d114-tv-4k-2022-copie__1200_678__0-155-3558-2022.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/disque-dur-multimedia/apple-tv-4k-2026-p79008/test.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le boîtier se connecte au téléviseur via HDMI 2.1 et utilise la puce A19 pour traiter les flux vidéo (dont l'AV1) et gérer l'écosystème domotique via Thread, tout en permettant une configuration audio multi-enceintes.",
+   "applications": "Streaming vidéo haute définition, gestion de la maison connectée (domotique), système audio surround pour le salon."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Apple TV",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.332,
+   "lon": -122.031
+  },
+  "produitsCites": [
+   {
+    "nom": "Apple TV 4K (2026)"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T06:02:15.731Z",
+  "dateOriginale": "2026-12-29T06:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/disque-dur-multimedia/apple-tv-4k-2026-p79008/test.html",
+    "titre": "Test Apple TV 4K (2026) : un boîtier qui évolue par petites touches",
+    "date": "2026-12-29T06:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/product/79/79008/a3b1d114-tv-4k-2022-copie__1200_678__0-156-3558-2162.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/disque-dur-multimedia/apple-tv-4k-2026-p79008/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/product/79/79008/a3b1d114-tv-4k-2022-copie__1200_1200__428-0-3037-2609.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/disque-dur-multimedia/apple-tv-4k-2026-p79008/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/product/79/79008/a3b1d114-tv-4k-2022-copie__1200_900__0-156-3558-2162.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/disque-dur-multimedia/apple-tv-4k-2026-p79008/test.html",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Apple_TV_4K_%283rd_Generation%2C_2022%29_with_Siri_Remote_%28cropped%29.jpg/1280px-Apple_TV_4K_%283rd_Generation%2C_2022%29_with_Siri_Remote_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Dillan Payne — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Apple_TV_4K_(3rd_Generation,_2022)_with_Siri_Remote_(cropped).jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "8d93a3456b",
+  "titre": "BYD T5 : un camion électrique qui se recharge en 8 minutes",
+  "titreOriginal": "Après les voitures, BYD veut révolutionner les camions électriques avec une recharge éclair",
+  "chapo": "Le constructeur chinois BYD muscle son offre de poids lourds avec une nouvelle version du T5, équipée d'une architecture 1 000 volts capable de recharges ultra-rapides.",
+  "resume": "Le nouveau camion de livraison BYD T5 intègre la technologie \"Flash Charge\" permettant de récupérer 60 % de batterie en seulement huit minutes. Cette avancée technique s'appuie sur une architecture électrique haute tension inédite pour ce segment.",
+  "corps": [
+   "BYD intensifie sa présence sur le marché des véhicules utilitaires avec une mise à jour technique majeure de son modèle T5. Ce petit camion de livraison adopte désormais une architecture électrique de 1 000 volts, une tension élevée qui permet une gestion thermique et énergétique optimisée. Couplée à une motorisation portée à 252 kW (343 chevaux), cette configuration vise à réduire drastiquement les temps d'immobilisation des flottes logistiques.",
+   "La prouesse technique réside dans la vitesse de charge annoncée : le véhicule peut passer de 10 % à 70 % de charge en huit minutes seulement, et atteindre 97 % en un quart d'heure. Pour garantir la pérennité de ce système, BYD accompagne cette technologie d'une garantie constructeur de 10 ans ou 800 000 kilomètres, un point crucial pour les professionnels du transport soumis à des usages intensifs."
+  ],
+  "lexique": [
+   {
+    "terme": "Architecture 1 000 volts",
+    "definition": "Système électrique haute tension permettant de réduire l'intensité du courant pour une même puissance, ce qui limite la chauffe des composants et accélère la vitesse de recharge des batteries."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2489689/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645967-apres-les-voitures-byd-veut-revolutionner-les-camions-electriques-avec-une-recharge-eclair.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Utilisation d'une architecture électrique 1 000 volts permettant un transfert d'énergie très rapide vers la batterie, réduisant ainsi le temps de charge tout en limitant la chauffe des composants.",
+   "applications": "Logistique urbaine, livraison du dernier kilomètre, transport de marchandises léger."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "BYD Auto",
+  "lieu": {
+   "nom": "Shenzhen, Chine",
+   "lat": 22.543,
+   "lon": 114.058
+  },
+  "produitsCites": [
+   {
+    "nom": "BYD T5"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T06:02:15.731Z",
+  "dateOriginale": "2026-12-29T06:01:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645967-apres-les-voitures-byd-veut-revolutionner-les-camions-electriques-avec-une-recharge-eclair.html",
+    "titre": "Après les voitures, BYD veut révolutionner les camions électriques avec une recharge éclair",
+    "date": "2026-12-29T06:01:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/7dc027642489689/1878x1058/smart/byd-t5.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645967-apres-les-voitures-byd-veut-revolutionner-les-camions-electriques-avec-une-recharge-eclair.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2489353/raw.webp?fit=smartCrop&width=720&height=300&hash=782ead82144b182afa02c195caecfc2ab59e65df",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645967-apres-les-voitures-byd-veut-revolutionner-les-camions-electriques-avec-une-recharge-eclair.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2461768/raw.webp?fit=smartCrop&width=720&height=300&hash=8ad77795ae17373f75cc2030659ab7167654cf33",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645967-apres-les-voitures-byd-veut-revolutionner-les-camions-electriques-avec-une-recharge-eclair.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "c474197361",
   "titre": "Tesla déploie son système « FSD » en Suède",
   "titreOriginal": "« Aucune raison d’attendre » : la Suède valide le FSD de Tesla sans attendre la fin du processus de l’UE",
@@ -84647,219 +84885,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "f94aedae59",
-  "titre": "Facebook : l'IA de Meta bannit à tort des utilisateurs",
-  "titreOriginal": "Des utilisateurs de Facebook accusés de crimes graves : l’IA fait encore n’importe quoi",
-  "chapo": "De nombreux utilisateurs de Facebook voient leur compte suspendu ou supprimé à tort par les algorithmes de modération de Meta.",
-  "resume": "L'intelligence artificielle de Meta est accusée de bannir à tort des utilisateurs de Facebook pour de prétendus faits de sexualisation de mineurs. Les personnes concernées se retrouvent dans l'impossibilité de contacter le support pour contester cette décision.",
-  "corps": [
-   "Ces derniers jours, les témoignages se multiplient en ligne de la part d'utilisateurs de Facebook découvrant que leur compte a été suspendu pour violation des standards de la communauté. Les motifs invoqués par la plateforme concernent de graves accusations liées à la sexualisation d'enfants, que les personnes concernées n'ont pourtant jamais commises ni publiées.",
-   "L'intelligence artificielle, désormais employée massivement par Meta pour modérer les contenus sur Facebook et Instagram, est pointée du doigt. Ce système de filtrage automatisé semble bloquer certains comptes de manière mécanique et totalement abusive, plongeant les victimes dans l'angoisse d'autant plus qu'il apparaît impossible de joindre un service client pour obtenir un réexamen."
-  ],
-  "lexique": [
-   {
-    "terme": "Modération automatisée",
-    "definition": "Utilisation de programmes informatiques et d'intelligence artificielle pour surveiller, filtrer et supprimer des contenus sur internet sans intervention humaine directe."
-   }
-  ],
-  "videos": [],
-  "image": null,
-  "details": {
-   "fonctionnement": "Un système d'intelligence artificielle analyse et modère automatiquement les contenus publiés sur la plateforme, procédant à des suspensions de comptes en cas de signalement ou de détection supposée d'infractions graves.",
-   "applications": "Modération automatisée des réseaux sociaux pour détecter et supprimer les contenus illicites."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Meta",
-  "lieu": {
-   "nom": "Menlo Park, États-Unis",
-   "lat": 37.485,
-   "lon": -122.149
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 58,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-18T15:15:16.098Z",
-  "dateOriginale": "2026-12-18T15:05:14.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/des-utilisateurs-de-facebook-accuses-de-crimes-graves-lia-fait-encore-nimporte-quoi.html",
-    "titre": "Des utilisateurs de Facebook accusés de crimes graves : l’IA fait encore n’importe quoi",
-    "date": "2026-12-18T15:05:14.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "01net.com",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVC0yY1MwM3FpT2hMMzBhTEhoNldCa3VvYUlVbDMwVllPQlhhd08ydHZOWUVzQkdSQVNjLXpybzVsRGhZTE5fcy0yWkhKSEI0a2pPeDhEeE1fZVpuSVZfVTZwdXRRcEVHVE1BUmFacHVyUmVzZTFpMTVzZUNaRHpHT01hNFBHYkVEMlZUYm0tNnNJbHpwVkJHVi1RUXRDaFM4T1hINGVyODZmLUMxSXN6YUxGNjFJRGUtdnAwQVh3?oc=5",
-    "titre": "Des utilisateurs de Facebook accusés de crimes graves : l’IA fait encore n’importe quoi",
-    "date": "2026-12-18T15:05:14.000Z",
-    "langue": "fr",
-    "extrait": "Des utilisateurs de Facebook accusés de crimes graves : l’IA fait encore n’importe quoi. Des utilisateurs de Facebook accusés de crimes graves : l’IA fait encore n’importe quoi 01net.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "photosOK": 2
- },
- {
-  "id": "c3aa12a6e3",
-  "titre": "Anthropic veut connecter ses IA aux robots d'usine",
-  "titreOriginal": "Bientôt, des usines pilotées par Claude : Anthropic développe un protocole pour connecter son IA aux robots et aux équipements",
-  "chapo": "La start-up Anthropic développe un protocole nommé MHS pour permettre à ses modèles d'intelligence artificielle de piloter des équipements industriels et des robots.",
-  "resume": "Anthropic développe un nouveau protocole appelé MHS pour relier ses intelligences artificielles à des équipements physiques en usine ou en laboratoire. Grâce à des partenariats avec Arm, Infineon et Amazon, ce projet open source vise à standardiser le pilotage automatisé de flottes d'appareils par l'IA.",
-  "corps": [
-   "Après avoir conçu le protocole open source MCP pour connecter ses IA à des outils numériques de bureau, Anthropic s'attaque au monde physique avec le protocole MHS. Actuellement au stade de préversion de recherche, cette interface est pensée pour s'intégrer à des environnements industriels comme des usines ou des laboratoires.",
-   "Une collaboration avec l'entreprise Arm permet d'étendre l'utilisation du protocole à de vastes flottes d'appareils et de l'adapter à des équipements aux ressources matérielles limitées, tels que des capteurs de température. D'autres acteurs comme Infineon et Amazon intègrent ou prévoient d'intégrer cette technologie à leurs offres.",
-   "Par ailleurs, le fabricant de bras robotisés Universal Robots a testé MHS pour permettre à des agents conversationnels de programmer des robots tout en respectant leurs limites de sécurité. À terme, Anthropic prévoit de rendre ce protocole open source afin qu'il devienne une norme industrielle."
-  ],
-  "lexique": [
-   {
-    "terme": "Protocole MHS",
-    "definition": "Interface en cours de développement par Anthropic pour connecter des intelligences artificielles à des équipements physiques et des robots industriels."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.mos.cms.futurecdn.net/ym4JdN8tZyMYq4wNvoyNWJ.jpg",
-   "credit": "Photo : techradar.com",
-   "lien": "https://www.techradar.com/pro/security/a-new-frontier-model-trained-by-anthropic-that-we-believe-could-reshape-cybersecurity-project-glasswing-wants-to-use-ai-to-prevent-ai-cyberattacks-but-will-overeager-claude-mythos-do-more-damage-than-help",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le protocole MHS sert d'interface universelle permettant à des agents d'intelligence artificielle de communiquer avec des équipements physiques, des capteurs et des robots de différents fabricants au sein d'un même réseau.",
-   "applications": "Le pilotage et la coordination de robots industriels, la gestion de flottes d'appareils connectés en usine, et l'intégration de capteurs de température aux agents IA."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Anthropic",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automatisation",
-  "verifieWeb": false,
-  "score": 50,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T15:05:34.783Z",
-  "dateOriginale": "2026-12-18T15:00:22.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/18/bientot-des-usines-pilotees-par-claude-anthropic-developpe-un-protocole-pour-connecter-son-ia-aux-robots-et-aux-equipements/",
-    "titre": "Bientôt, des usines pilotées par Claude : Anthropic développe un protocole pour connecter son IA aux robots et aux équipements",
-    "date": "2026-12-18T15:00:22.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "32b1f82942",
-  "titre": "Excel : Microsoft permet d'annuler les actions de Copilot",
-  "titreOriginal": "Excel vous permet désormais d'annuler les modifications apportées individuellement par Copilot, mais avec des limites",
-  "chapo": "Une nouvelle fonction dans Excel permet de passer en revue et d'annuler individuellement les modifications apportées par l'assistant IA Copilot.",
-  "resume": "Microsoft introduit l'option « Vérifier les modifications » dans Excel pour isoler et annuler certaines actions réalisées par Copilot. Cette fonction de contrôle temporaire aide à sécuriser la gestion des données financières et informatiques.",
-  "corps": [
-   "Microsoft déploie une nouvelle fonctionnalité dans Excel, baptisée « Review Edits », qui permet de mieux contrôler le travail de son assistant IA Copilot. Lorsqu'un utilisateur formule une requête, l'outil décompose les modifications apportées aux cellules afin de pouvoir les identifier rapidement et, le cas échéant, les corriger ou les révoquer individuellement.",
-   "Cette option de révision s'adresse particulièrement aux directions informatiques et financières soucieuses de la gouvernance des données, en évitant que des modifications non souhaitées ne s'intègrent silencieusement dans des modèles budgétaires. Néanmoins, l'éditeur précise que l'historique d'annulation reste temporaire et disparaît dès que de nouvelles actions sont effectuées dans le document.",
-   "La fonctionnalité est actuellement en cours de déploiement pour la version web d'Excel ainsi que pour les testeurs de la version bêta sur ordinateur. Elle vient compléter les outils de gestion de versions existants sans toutefois les remplacer pour les fichiers hautement sensibles."
-  ],
-  "lexique": [
-   {
-    "terme": "Microsoft Copilot",
-    "definition": "Assistant virtuel basé sur l'intelligence artificielle générative, intégré aux logiciels de la suite Microsoft 365."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.neowin.com/news/images/uploaded/2023/11/1698851956_microsoft-copilot_story.jpg",
-   "credit": "Photo : neowin.net",
-   "lien": "https://www.neowin.net/news/microsoft-replaces-bing-chat-with-copilot-and-copilot-pro/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La fonction analyse les requêtes traitées par Copilot dans Excel, liste les modifications cellule par cellule dans le volet de l'assistant et permet à l'utilisateur de révoquer certaines actions de manière ciblée.",
-   "applications": "Audit et sécurisation des feuilles de calcul et des modèles budgétaires manipulés par l'intelligence artificielle dans un cadre professionnel."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Microsoft Copilot",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T15:05:34.783Z",
-  "dateOriginale": "2026-12-18T15:04:29.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/actualites/excel-vous-permet-desormais-dannuler-les-modifications-apportees-individuellement-par-copilot-mais-avec-des-limites-510558.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Excel vous permet désormais d'annuler les modifications apportées individuellement par Copilot, mais avec des limites",
-    "date": "2026-12-18T15:04:29.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://atlasiko.com/assets/images/articles/posters/ms-copilot-ai-desktop-assistant.jpg",
-    "credit": "Photo : atlasiko.com",
-    "lien": "https://atlasiko.com/news/ai/ms-copilot-ai-desktop-assistant/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/ZccKtfPAZUoTPzbzdDXBuS.jpg",
-    "credit": "Photo : techradar.com",
-    "lien": "https://www.techradar.com/computing/artificial-intelligence/microsoft-copilot-is-getting-a-huge-update-thatll-make-it-more-of-a-proactive-ai-companion",
-    "ia": false
-   },
-   {
-    "url": "https://assets-global.website-files.com/65d8ee5f025f02594c614c17/663a75f23992a97d4182a901_1.webp",
-    "credit": "Photo : dataforest.ai",
-    "lien": "https://dataforest.ai/blog/microsoft-ai-copilot-flying-high",
-    "ia": false
-   },
-   {
-    "url": "https://www.bleepstatic.com/images/news/u/1097497/Windows 11/Copilot.jpg",
-    "credit": "Photo : bleepingcomputer.com",
-    "lien": "https://www.bleepingcomputer.com/news/microsoft/windows-copilot-your-new-ai-assistant-for-windows-11/",
-    "ia": false
-   }
-  ],
   "photosOK": 2
  }
 ]
