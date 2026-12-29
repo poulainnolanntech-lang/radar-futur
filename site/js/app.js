@@ -404,7 +404,7 @@
       ${a.chapo ? `<p class="chapo">${esc(a.chapo)}</p>` : ''}
       <div class="meta"><span>${dateLongue(a.date)}</span>${a.majLe ? `<span>mis à jour ${dateRelative(a.majLe)}</span>` : ''}<span>${tempsLecture(a)} min de lecture</span><span class="${n > 1 ? 'recoupe' : ''}">${pluriel(n, 'source')}</span>${a.langueOrigine === 'en' ? '<span>traduit de l’anglais</span>' : ''}</div>
       <div class="barre-outils">
-        <button type="button" class="bouton" id="b-ecouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter${voixDispo(a) && voixSite[a.id].d ? ` <small class="duree">${Math.max(1, Math.round(voixSite[a.id].d / 60))} min</small>` : ''}</button>
+        <button type="button" class="bouton" id="b-ecouter" data-voix="${esc(a.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter${voixDispo(a) && voixSite[a.id].d ? ` <small class="duree">${Math.max(1, Math.round(voixSite[a.id].d / 60))} min</small>` : ''}</button>
         <button type="button" class="bouton bouton-ia" id="b-resumer">Résumer</button>
         <button type="button" class="bouton" id="b-favori" aria-pressed="${estFavori(a.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>${estFavori(a.id) ? 'Enregistré' : 'Enregistrer'}</span></button>
         <button type="button" class="bouton" id="b-partager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Partager</button>
@@ -456,7 +456,7 @@
     const bf = $('#b-favori');
     bf.onclick = () => { navigator.vibrate?.(8); basculerFavori(a); bf.setAttribute('aria-pressed', String(estFavori(a.id))); $('span', bf).textContent = estFavori(a.id) ? 'Enregistré' : 'Enregistrer'; toast(estFavori(a.id) ? 'Ajouté à vos favoris' : 'Retiré de vos favoris'); };
     $('#b-partager').onclick = () => partager(a.titre, `${a.id}.html`);
-    $('#b-ecouter').onclick = () => lecteur.basculer(a); $('#b-ecouter').addEventListener('pointerdown', () => preparerVoix(a, true), { passive: true }); preparerVoix(a);
+    $('#b-ecouter').onclick = () => lecteur.basculer(a); $('#b-ecouter').addEventListener('pointerdown', () => preparerVoix(a, true), { passive: true }); preparerVoix(a); majEcouter();
     $('#b-resumer').onclick = () => resumerArticle(a, true);
     $$('.video-facade').forEach(b => b.onclick = () => { b.parentNode.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1" title="Vidéo liée à l’article" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; });
     brancherOutilsIA(a);
@@ -714,12 +714,12 @@
       const d = audio.duration || voixSite[article.id]?.d || 0;
       $('.temps', barre).textContent = `${temps(audio.currentTime)} / ${temps(d)}`;
       const r = $('input[type=range]', barre); if (!r.matches(':active')) r.value = d ? Math.round(audio.currentTime / d * 1000) : 0;
-      $('[data-l=pause]', barre).innerHTML = audio.paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+      const bp = $('[data-l=pause]', barre), etatB = audio.paused ? 'arret' : 'joue'; if (bp.dataset.etat !== etatB) { bp.dataset.etat = etatB; bp.innerHTML = audio.paused ? ICONE_LECTURE : ICONE_PAUSE; }
       $('[data-l=pause]', barre).setAttribute('aria-label', audio.paused ? 'Lecture' : 'Pause');
     }
     function arreter() {
       if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); }
-      audio = null; barre?.remove(); barre = null; dernierP = null;
+      audio = null; barre?.remove(); barre = null; dernierP = null; majEcouter();
       $$('.texte p.lu-maintenant').forEach(p => p.classList.remove('lu-maintenant'));
       $('#b-ecouter')?.setAttribute('aria-pressed', 'false');
       if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
@@ -745,7 +745,7 @@
       });
       $('input[type=range]', barre).addEventListener('input', e => { if (audio?.duration) audio.currentTime = e.target.value / 1000 * audio.duration; });
       $('#l-vitesse', barre).onchange = e => { memoire.ecrire('vitesse', e.target.value); if (audio) audio.playbackRate = Number(e.target.value); };
-      ['timeupdate', 'play', 'pause', 'loadedmetadata'].forEach(t => audio.addEventListener(t, () => { majBarre(); surligner(); }));
+      ['timeupdate', 'play', 'pause', 'loadedmetadata'].forEach(t => audio.addEventListener(t, () => { majBarre(); surligner(); majEcouter(); }));
       audio.addEventListener('ended', async () => {
         const cet = audio, prochain = suite?.(++morceau); if (!prochain) return arreter();
         try { const u = await prochain; if (audio !== cet) return; cet.src = u; cet.playbackRate = Number(memoire.lire('vitesse', '1')) || 1; await cet.play(); } catch { if (audio === cet) arreter(); }
@@ -763,7 +763,8 @@
         act('seekforward', () => { if (audio) audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
       }
     }
-    return { basculer(a, source, suite) { if (audio && article?.id === a.id) arreter(); else lancer(a, source, suite); }, arreter, ouvert: () => !!barre, articleId: () => article?.id };
+    return { joue: id => !!audio && !audio.paused && article?.id === id,
+      basculer(a, source, suite) { if (audio && article?.id === a.id) { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); } else lancer(a, source, suite); }, arreter, ouvert: () => !!barre, articleId: () => article?.id };
   })();
 
   // Façade. 1. Le fichier préparé à l'avance : il part tout de suite. 2. Pas encore prêt (article qui vient de sortir ou très ancien) :
@@ -786,9 +787,19 @@
     if (!r.ok) { let m = 'La voix du site n’est pas disponible pour le moment.'; try { m = (await r.json()).erreur || m; } catch { /* réponse audio vide */ } throw new Error(m); }
     return URL.createObjectURL(await r.blob());
   }
+  // Les boutons « Écouter » de la page suivent toujours le son : triangle à l'arrêt, deux barres pendant la lecture.
+  const ICONE_LECTURE = '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M8 5v14l11-7z"/></svg>';
+  const ICONE_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><rect x="6" y="5" width="4.4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6"/></svg>';
+  function majEcouter() {
+    $$('[data-voix]').forEach(b => {
+      const joue = lecteurFichier.joue(b.dataset.voix), svg = $('svg', b); if ((b.dataset.joue === '1') === joue) return;
+      b.dataset.joue = joue ? '1' : ''; b.setAttribute('aria-pressed', joue); if (svg) svg.outerHTML = joue ? ICONE_PAUSE : ICONE_LECTURE;
+    });
+  }
   const lecteur = {
+    majEcouter,
     async basculer(a) {
-      if (lecteurFichier.ouvert() && lecteurFichier.articleId() === a.id) { lecteurFichier.arreter(); return; }
+      if (lecteurFichier.ouvert() && lecteurFichier.articleId() === a.id) { lecteurFichier.basculer(a); return; }
       if (voixDispo(a)) { lecteurFichier.basculer(a); return; }
       const b = $('#b-ecouter'); b?.classList.add('chargement');
       try {

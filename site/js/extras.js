@@ -449,7 +449,7 @@
     const tete = `<div class="xm-actuel"><span class="xm-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(ville || 'Chez vous')}</span><div class="xm-gros">${Math.round(c.temperature_2m)}°</div><b>${txt}</b><span>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · ressenti ${Math.round(c.apparent_temperature)}°</span><p class="xm-resume">${resume(heures, c)}</p></div>`;
     const carte = (titre, ic, corps, cls = '') => `<div class="xm-bloc xm-carte ${cls}"><h3><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${titre}</h3>${corps}</div>`;
     const fond = document.createElement('div'); fond.className = 'xm-fenetre'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', `Météo à ${ville || 'votre position'}`);
-    fond.innerHTML = `<div class="xm-ciel" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
+    fond.innerHTML = `<div class="xm-verre" aria-hidden="true"></div><div class="xm-ciel" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
       <div class="xm-decor" aria-hidden="true">${illu(type, !!c.is_day)}</div>${(x => x?.cote ? `<img class="xm-cote${x.nuit ? ' xm-nuit' : ''}" src="${x.cote}?v=2" alt="" aria-hidden="true" decoding="async">` : '')(choixIllu(type, !!c.is_day))}
       <div class="xm-scene-texte">${tete}</div>
       <div class="xm-haut"><button type="button" class="icone-bouton xm-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="bouton discret xm-changer">Changer de ville</button></div>
@@ -508,7 +508,7 @@
       <header class="x-brief-tete"><span class="x-etiquette">${esc(date)} · ${b && b.jour === jour() ? 'le brief du jour' : 'le dernier brief'}</span><h1>${salut()} !</h1><p>${b ? esc(b.titre) : 'Le brief arrive chaque matin vers 6 h.'}</p></header>
       <div class="x-brief-grille">
         <div class="x-tuile lentille x-tuile-meteo" id="x-meteo"></div>
-        ${b ? `<button type="button" class="x-tuile x-tuile-ecoute" id="x-ecouter"><span class="x-brief-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Écouter le brief</b><small>${R().voix()[b.id]?.d ? `${Math.max(1, Math.round(R().voix()[b.id].d / 60))} min, voix du site` : 'Voix du site'}</small></button>` : ''}
+        ${b ? `<button type="button" class="x-tuile x-tuile-ecoute" id="x-ecouter" data-voix="${esc(pseudoArticle(b).id)}"><span class="x-brief-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Écouter le brief</b><small>${R().voix()[b.id]?.d ? `${Math.max(1, Math.round(R().voix()[b.id].d / 60))} min, voix du site` : 'Voix du site'}</small></button>` : ''}
         ${n.length ? `<a class="x-tuile lentille" href="#/suivis"><span class="x-etiquette">Vos suivis</span><b>${n.reduce((s, x) => s + x.nouveaux.length, 0)} nouvelle(s) actu(s)</b><small>${esc(n.map(x => x.p.nom).slice(0, 3).join(', '))}</small></a>` : ''}
         ${m ? `<a class="x-tuile lentille" href="${lienArticle(m.article)}"><span class="x-etiquette">Le mot du jour</span><b>${esc(m.terme)}</b><small>${esc(m.definition.slice(0, 90))}${m.definition.length > 90 ? '…' : ''}</small></a>` : ''}
       </div>
@@ -518,7 +518,7 @@
       <p class="mention-ia">Brief écrit par l’IA à partir des articles du site, ${R().dateRelative(b.le)}.</p>` : ''}
     </div>`;
     meteo(document.getElementById('x-meteo'));
-    document.getElementById('x-ecouter')?.addEventListener('click', () => R().lecteur.basculer(pseudoArticle(b)));
+    document.getElementById('x-ecouter')?.addEventListener('click', () => R().lecteur.basculer(pseudoArticle(b))); R().lecteur.majEcouter?.();
     // la voix du brief se prépare en arrière-plan : elle démarre tout de suite au clic
     if (b && document.getElementById('x-ecouter') && !navigator.connection?.saveData) setTimeout(() => R().prechargerVoix?.(pseudoArticle(b)), 1500);
   }
