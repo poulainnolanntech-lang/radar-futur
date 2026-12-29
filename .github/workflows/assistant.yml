@@ -32,6 +32,8 @@ jobs:
           npx --yes wrangler@4 deploy assistant/worker.js --name radar-futur-assistant --compatibility-date 2026-12-01 --var SITE:https://poulainnolanntech-lang.github.io/radar-futur/ --var LIMITE_JOUR:300 --secrets-file /tmp/secrets.json
           rm -f /tmp/secrets.json
           npx --yes wrangler@4 secret list --name radar-futur-assistant
+      - name: Lire des fiches techniques sans clé
+        run: node robot/essais/fiches.mjs reseau
       - name: Tester l'assistant
         run: |
           sleep 15

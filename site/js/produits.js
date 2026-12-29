@@ -116,6 +116,9 @@
     return esc(v);
   }
   const barreNote = n => n === null || n === undefined ? '<span class="nc">—</span>' : `<span class="barre-note" style="--v:${n}"><i></i><b>${String(n).replace('.', ',')}</b></span>`;
+  const moisLisible = v => /^\d{4}-\d{2}/.test(v) ? new Date(`${v.slice(0, 7)}-15`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : String(v);
+  // prix et date : confirmés par au moins deux sites, sinon on le dit
+  const doute = (f, cle) => !f.confirme ? '' : f.confirme[cle] ? ` <small class="sur" title="Même valeur sur ${R().esc(f.confirme[cle].join(', '))}">confirmé</small>` : ' <small class="doute" title="Un seul site le dit, ou les sites ne sont pas d’accord">à confirmer</small>';
   const confiance = f => { if (!f.confiance) return ''; const t = f.trouvees ?? Object.keys(f.specs || {}).length, n = f.attendues;
     return `<span class="confiance ${f.confiance === 'élevée' ? 'haute' : f.confiance === 'faible' ? 'basse' : ''}" title="Caractéristiques trouvées dans les sources${f.manquants?.length ? `. Introuvables : ${R().esc(f.manquants.join(', '))}` : ''}">${n && t < n ? `${t} infos sur ${n}` : f.confiance === 'élevée' ? 'Fiche complète' : `${t} infos trouvées`}</span>`; };
   const boutonComparer = (f, s = lireSelection()) => `<button type="button" class="bouton-comparer" data-cmp="${R().esc(f.id)}" data-cat="${f.categorie}" aria-pressed="${s.cat === f.categorie && s.ids.includes(f.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg><span>Comparer</span></button>`;
@@ -243,7 +246,7 @@
       <nav class="fil" aria-label="Fil d’Ariane"><a href="#/comparateur">Comparateur</a><a href="#/comparateur/${catId}">${esc(c.nom)}</a><span>${esc(court(f.nom))}</span></nav>
       <header class="pp-tete lentille">${vignette(f, 168)}<div class="pp-titre"><p class="surtitre"><span class="rub">${esc(c.singulier)}</span>${f.gamme ? `<span class="marque">${esc(f.gamme)}</span>` : ''}${f.aLaDemande ? '<span class="marque">Analysé à la demande</span>' : ''}</p>
         <h1>${esc(f.nom)}</h1>${f.resume ? `<p class="pp-resume">${esc(f.resume)}</p>` : ''}
-        <div class="pp-chiffres">${f.specs?.prix ? `<span><b>${euro(f.specs.prix)}</b> au lancement</span>` : ''}${f.specs?.sortie ? `<span>Sorti en <b>${esc(f.specs.sortie)}</b></span>` : ''}${confiance(f)}</div>
+        <div class="pp-chiffres">${f.specs?.prix ? `<span><b>${euro(f.specs.prix)}</b> au lancement${doute(f, 'prix')}</span>` : ''}${f.specs?.sortie ? `<span>Sorti en <b>${esc(moisLisible(f.specs.sortie))}</b>${doute(f, 'sortie')}</span>` : ''}${confiance(f)}</div>
         <div class="pp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, catId, f.id) : ''}<a class="bouton" href="#/comparer/${catId}/${encodeURIComponent(f.id)}${sim[0] ? ',' + encodeURIComponent(sim[0].id) : ''}">Comparer avec ${sim[0] ? esc(court(sim[0].nom)) : 'un autre'}</a><button type="button" class="bouton discret" id="pp-partager">Partager</button></div></div>
         <div class="pp-note">${note(f.note, 92) || '<span class="note-vide">Note à venir</span>'}<small>${f.moyennePresse !== null && f.moyennePresse !== undefined ? `Presse ${String(f.moyennePresse).replace('.', ',')} · IA ${f.noteCriteres !== null && f.noteCriteres !== undefined ? String(f.noteCriteres).replace('.', ',') : '—'}` : 'Note de l’IA'}</small></div></header>
       <div id="x-prix"></div>

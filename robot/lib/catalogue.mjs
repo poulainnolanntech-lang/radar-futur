@@ -8,7 +8,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { CATEGORIES, categorie, devinerCategorie, categoriesPourSite } from '../../assistant/categories.mjs';
-import { ficheComplete, identifiantProduit, correspondance, presse, sansAccents } from '../../assistant/enquete.mjs';
+import { ficheComplete, mesurer, identifiantProduit, correspondance, presse, sansAccents } from '../../assistant/enquete.mjs';
 import { appelerEtage } from './ia.mjs';
 
 const lireJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
@@ -76,8 +76,9 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
   while (faites < R.parPassage && E.n < R.maxParJour && tempsRestant()) {
     let x = E.file.shift();
     if (!x) {
-      // file vide : on rafraichit la fiche la plus ancienne
-      const vieilles = CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => Date.now() - Date.parse(f.majLe || 0) > R.rafraichirApresJours * 864e5)
+      // file vide : d'abord les fiches jamais mesurées ou à trous, les mieux notées en premier, puis les plus anciennes
+      const trous = CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => !f.attendues && !(E.echecs[f.id] >= 1)).sort((a, b) => (a.f.confiance === 'élevée') - (b.f.confiance === 'élevée') || (b.f.note ?? 0) - (a.f.note ?? 0));
+      const vieilles = trous.length ? trous : CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => Date.now() - Date.parse(f.majLe || 0) > R.rafraichirApresJours * 864e5)
         .sort((a, b) => Date.parse(a.f.majLe || 0) - Date.parse(b.f.majLe || 0));
       if (!vieilles.length) break;
       x = { nom: vieilles[0].f.nom, cat: vieilles[0].cat, origine: 'rafraichissement' };
@@ -86,13 +87,18 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
       // une fiche ne doit jamais bloquer le robot (le travail GitHub est coupe a 30 minutes)
       const fiche = await Promise.race([
         ficheComplete(x.nom, x.cat, demander, { tavilyCle: E.tavily < R.tavilyParJour ? process.env.TAVILY_API_KEY : '' }),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('trop long (plus de 90 s), reessai plus tard')), 90000))
+        new Promise((_, rej) => setTimeout(() => rej(new Error('trop long (plus de 140 s), reessai plus tard')), 140000))
       ]);
       if (fiche.tavily) E.tavily++;
       fiche.origine = x.origine;
       const liste = fiches[x.cat];
       const i = liste.findIndex(f => f.id === fiche.id || f.id === identifiantProduit(x.nom));
-      if (i >= 0) { fiche.ajouteLe = liste[i].ajouteLe; liste[i] = fiche; } else { fiche.ajouteLe = fiche.majLe; liste.push(fiche); }
+      if (i >= 0) {
+        // une mise à jour complète la fiche, elle ne lui retire jamais une information
+        const cf = categorie(x.cat), avant = liste[i]; fiche.specs = { ...avant.specs, ...fiche.specs };
+        Object.assign(fiche, mesurer(cf, fiche.specs), { id: avant.id, nom: avant.nom, manquants: cf.specs.filter(k => fiche.specs[k.cle] === undefined).map(k => k.nom), ajouteLe: avant.ajouteLe }); if (!fiche.image && avant.image) fiche.image = avant.image;
+        liste[i] = fiche;
+      } else { fiche.ajouteLe = fiche.majLe; liste.push(fiche); }
       journal.push(`Catalogue : fiche ${x.origine === 'rafraichissement' ? 'mise à jour' : 'créée'} pour ${fiche.nom} (${categorie(x.cat).nom}, note ${fiche.note ?? '—'}, confiance ${fiche.confiance})`);
     } catch (e) {
       const id = identifiantProduit(x.nom);
