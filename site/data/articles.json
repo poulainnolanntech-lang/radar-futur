@@ -1,5 +1,210 @@
 [
  {
+  "id": "7faee50cc3",
+  "titre": "McKinsey optimise ses coûts IA grâce au routage intelligent des requêtes",
+  "titreOriginal": "Tokens IA : comment McKinsey tente de maîtriser ses coûts",
+  "chapo": "Face à l'explosion de la consommation de tokens, le cabinet de conseil déploie une passerelle interne pour router automatiquement ses requêtes vers les fournisseurs les moins chers.",
+  "resume": "McKinsey fait face à une hausse des dépenses en IA malgré la baisse du coût unitaire des tokens. Le cabinet utilise désormais une passerelle interne pour optimiser le routage des requêtes et contrôler la consommation de ses collaborateurs les plus gourmands.",
+  "corps": [
+   "Chez McKinsey, la facture d'intelligence artificielle augmente malgré la chute du prix des tokens, qui a diminué d'environ 80 % entre janvier et septembre. En mai 2026, le cabinet traitait environ 5 000 milliards de tokens par mois, un volume tel que 10 % des utilisateurs représentaient près de 65 % de la consommation totale. Pour maîtriser ces coûts sans freiner l'adoption de la technologie, McKinsey a écarté l'idée d'un plafond strict, préférant une approche pédagogique où les dirigeants s'entretiennent avec les 1 % d'utilisateurs les plus consommateurs.",
+   "Le levier technique principal est une passerelle IA interne déployée en juillet. Ce logiciel assure le routage des requêtes entre différents fournisseurs de grands modèles de langage (LLM). Comme un même modèle peut être commercialisé à des tarifs variables selon les prestataires, cette passerelle permet de sélectionner automatiquement l'option la plus économique. Chaque collaborateur dispose également d'un tableau de bord individuel pour suivre sa consommation et son coût, favorisant ainsi une utilisation plus efficace des modèles.",
+   "Le cabinet s'attend à un doublement de ses dépenses en tokens au cours des douze prochains mois. Cette stratégie de mutualisation et de routage intelligent vise à répondre aux besoins des équipes les plus consommatrices, notamment les ingénieurs logiciels et les consultants, tout en évitant de payer des capacités inutilisées sur des licences individuelles. La facturation a d'ailleurs évolué d'un modèle par licence vers une facturation à l'usage."
+  ],
+  "lexique": [
+   {
+    "terme": "Token",
+    "definition": "Unité de base utilisée par les modèles de langage pour mesurer la quantité de texte traitée (mots, caractères ou symboles). C'est l'unité de facturation principale des API d'IA."
+   },
+   {
+    "terme": "Routage de requêtes",
+    "definition": "Processus consistant à rediriger automatiquement les demandes d'API vers différents fournisseurs ou serveurs en fonction de critères tels que le coût, la latence ou la disponibilité."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/tokens_ia_mckinsey_couts_consultants_0436634ecd.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/tokens-ia-comment-mckinsey-tente-de-maitriser-ses-couts",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Une passerelle interne intercepte les requêtes des utilisateurs et les route automatiquement vers le fournisseur de LLM offrant le meilleur tarif pour le modèle demandé, mutualisant ainsi les coûts et évitant les surcoûts des licences individuelles.",
+   "applications": "Optimisation des coûts opérationnels pour les grandes entreprises utilisant intensivement l'IA générative, gestion des volumes de données massifs et suivi de l'efficacité des interactions homme-machine."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "McKinsey & Company",
+  "lieu": {
+   "nom": "New York, États-Unis",
+   "lat": 40.713,
+   "lon": -74.006
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T13:38:09.451Z",
+  "dateOriginale": "2026-12-29T13:24:53.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/tokens-ia-comment-mckinsey-tente-de-maitriser-ses-couts",
+    "titre": "Tokens IA : comment McKinsey tente de maîtriser ses coûts",
+    "date": "2026-12-29T13:24:53.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/3_World_Trade_Center_078.jpg/1280px-3_World_Trade_Center_078.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Kidfly182 — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:3_World_Trade_Center_078.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/Sans_titre_copie_d493d121e3.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/tokens-ia-comment-mckinsey-tente-de-maitriser-ses-couts",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/cohere_aleph_alpha_fusion_ia_souveraine_a19794c1b2.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/tokens-ia-comment-mckinsey-tente-de-maitriser-ses-couts",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/openai_eim1_agents_ia_reprise_tests_ee2620ccea.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/tokens-ia-comment-mckinsey-tente-de-maitriser-ses-couts",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/bfc6b3b7_099c_492d_b52d_40f15f072f6c_13c11eea48.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/tokens-ia-comment-mckinsey-tente-de-maitriser-ses-couts",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "8a0c2b2ccb",
+  "titre": "Un outil gratuit débride les puces de certaines cartes GeForce",
+  "titreOriginal": "Nvidia bride certaines GeForce RTX 40, ce logiciel gratuit permet de les débloquer",
+  "chapo": "Des utilisateurs ont mis au point un logiciel libre permettant de réactiver des cœurs de calcul désactivés en usine sur certaines cartes graphiques Nvidia de la série RTX 40.",
+  "resume": "Un logiciel gratuit baptisé nv-uefi-unlocker permet de réactiver des unités de calcul désactivées par Nvidia sur certaines cartes graphiques GeForce RTX 40. Les gains de performance constatés varient selon les modèles, mais la manipulation comporte des risques d'instabilité.",
+  "corps": [
+   "Dans l'industrie des cartes graphiques, il est fréquent que des modèles vendus à des tarifs différents partagent la même puce physique. Pour segmenter son offre, le fabricant désactive certaines zones en usine, privant l'acheteur de composants pourtant présents sur le silicium. C'est le cas des cœurs CUDA, ces unités de calcul indispensables pour les jeux vidéo et l'intelligence artificielle. Un outil libre nommé nv-uefi-unlocker a toutefois été détourné pour contourner ces limitations sur plusieurs cartes de la génération GeForce RTX 40.",
+   "Les premiers retours d'utilisateurs montrent des résultats variables selon les références. Sur une GeForce RTX 4080, certains parviennent à grapiller quelques pourcents de cœurs supplémentaires, tandis qu'une RTX 4050 pour ordinateur portable enregistre une hausse de 20 % de ses unités actives, se traduisant par un gain de 13 % dans les tests graphiques. Toutefois, la manipulation n'est pas sans risque : les zones physiquement endommagées ou coupées restent inaccessibles, des plantages peuvent survenir et la stabilité à long terme n'est pas garantie.",
+   "Utiliser cet outil demande également quelques manipulations contraignantes, comme le démarrage depuis une clé USB et la désactivation potentielle du Secure Boot, une sécurité requise par certains jeux en ligne. Ces modifications ne sont heureusement pas définitives, un simple redémarrage complet de l'ordinateur suffisant à retrouver les paramètres d'origine définis par le fabricant."
+  ],
+  "lexique": [
+   {
+    "terme": "Cœurs CUDA",
+    "definition": "Unités de traitement parallèle développées par Nvidia, utilisées pour accélérer les calculs graphiques et les tâches liées à l'intelligence artificielle."
+   },
+   {
+    "terme": "Secure Boot",
+    "definition": "Fonctionnalité de sécurité des cartes mères UEFI conçue pour empêcher le chargement de logiciels non autorisés lors du démarrage du système."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Leistungsanalyse_NVIDIA_GeForce_RTX_4090_%28Geekerwan%29_02_cropped.jpg/1280px-Leistungsanalyse_NVIDIA_GeForce_RTX_4090_%28Geekerwan%29_02_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "极客湾Geekerwan — CC BY 3.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Leistungsanalyse_NVIDIA_GeForce_RTX_4090_(Geekerwan)_02_cropped.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le logiciel nv-uefi-unlocker modifie le microprogramme de la carte graphique pour réactiver des zones de calcul désactivées en usine, à condition que les composants concernés ne soient pas physiquement endommagés.",
+   "applications": "Augmentation des performances de calcul et d'affichage sur certaines cartes graphiques de la série GeForce RTX 40."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "GeForce RTX serie 40",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "produitsCites": [
+   {
+    "nom": "GeForce RTX 4080"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T13:38:09.451Z",
+  "dateOriginale": "2026-12-29T13:37:50.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/nvidia-bride-certaines-geforce-rtx-40-ce-logiciel-gratuit-permet-de-les-debloquer.html",
+    "titre": "Nvidia bride certaines GeForce RTX 40, ce logiciel gratuit permet de les débloquer",
+    "date": "2026-12-29T13:37:50.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/One_Astor_Plaza_%2855283615616%29.jpg/1280px-One_Astor_Plaza_%2855283615616%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Ajay Suresh — CC BY 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:One_Astor_Plaza_(55283615616).jpg",
+    "ia": false
+   },
+   {
+    "url": "https://www.gpu-monkey.com/gpu/msi_geforce_rtx_4080_16gb_gaming_trio_white.jpg",
+    "credit": "Photo : gpu-monkey.com",
+    "lien": "https://www.gpu-monkey.com/fr/compare_gpu-msi_geforce_rtx_4080_16gb_gaming_trio_white-vs-asus_proart_geforce_rtx_4070_ti_12gb_oc_edition",
+    "ia": false
+   },
+   {
+    "url": "https://www.gpu-monkey.com/gpu/asus_tuf_gaming_geforce_rtx_4080_16gb_oc_edition.jpg",
+    "credit": "Photo : gpu-monkey.com",
+    "lien": "https://www.gpu-monkey.com/fr/compare_gpu-gainward_geforce_rtx_4060_ti_8gb_pegasus_oc-vs-asus_tuf_gaming_geforce_rtx_4080_16gb_oc_edition",
+    "ia": false
+   },
+   {
+    "url": "https://www.gpu-monkey.com/gpu/zotac_gaming_geforce_rtx_4080_16gb_amp_extreme_airo_white_edition.jpg",
+    "credit": "Photo : gpu-monkey.com",
+    "lien": "https://www.gpu-monkey.com/fr/compare_gpu-zotac_gaming_geforce_rtx_4080_16gb_amp_extreme_airo_white_edition-vs-galax_geforce_rtx_5060_ti_8gb_1_click_oc",
+    "ia": false
+   },
+   {
+    "url": "https://www.gpu-monkey.com/gpu/zotac_gaming_geforce_rtx_4080_16gb_amp_extreme_airo.jpg",
+    "credit": "Photo : gpu-monkey.com",
+    "lien": "https://www.gpu-monkey.com/fr/compare_gpu-zotac_gaming_geforce_rtx_4080_16gb_amp_extreme_airo-vs-galax_geforce_rtx_4070_ti_st_1_click_oc",
+    "ia": false
+   },
+   {
+    "url": "https://www.gpu-monkey.com/gpu/galax_geforce_rtx_4070_ti_st_1_click_oc.jpg",
+    "credit": "Photo : gpu-monkey.com",
+    "lien": "https://www.gpu-monkey.com/fr/compare_gpu-zotac_gaming_geforce_rtx_4080_16gb_amp_extreme_airo-vs-galax_geforce_rtx_4070_ti_st_1_click_oc",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "1531a152f5",
   "titre": "Cyberattaque sur amendes.gouv.fr : le paiement en ligne suspendu",
   "titreOriginal": "Panne Amendes.gouv.fr : un sursis accordé pour le paiement des contraventions, pas pour leur contestation",
@@ -84779,172 +84984,6 @@
     "ia": false
    }
   ],
-  "photosOK": 2
- },
- {
-  "id": "9c073e2021",
-  "titre": "Seattle publie le bilan de l'IA de Google pour ses feux",
-  "titreOriginal": "Laisseriez-vous Google gérer vos feux de signalisation ? Cette ville l’a fait et publie les résultats",
-  "chapo": "Quatre ans après le début de l'expérimentation, Seattle dévoile les résultats chiffrés de l'utilisation du programme Green Light de Google pour fluidifier sa circulation.",
-  "resume": "La ville de Seattle a publié le bilan de l'utilisation de l'intelligence artificielle Green Light de Google pour optimiser ses feux de circulation. Le programme, qui couvre 44 carrefours, permet de réduire les arrêts et les émissions de CO2 grâce aux données de Google Maps.",
-  "corps": [
-   "Expérimenté depuis fin 2022 à Seattle, le programme Green Light de Google utilise l'intelligence artificielle pour modéliser la circulation à partir des données anonymisées de Google Maps. Les recommandations sont ensuite transmises aux ingénieurs municipaux via un tableau de bord, permettant d'ajuster les feux de signalisation en quelques minutes sans installation matérielle supplémentaire.",
-   "Selon le bilan publié par la ville et l'entreprise, le dispositif couvre désormais 44 carrefours et réduit les arrêts d'environ 10 %. Cela représente une économie estimée à 86 000 heures d'attente, 163 000 litres de carburant et 474 tonnes de CO2 évités par an. Le projet Green Light est aujourd'hui déployé dans plus de 100 villes à travers le monde."
-  ],
-  "lexique": [
-   {
-    "terme": "Vague verte",
-    "definition": "Système de synchronisation des feux de circulation successifs permettant à un convoi de véhicules de traverser plusieurs carrefours sans s'arrêter à un feu rouge."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/1280px-Googleplex_HQ_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "credit": "Asoundd — CC BY-SA 4.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Googleplex_HQ_(cropped).jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'intelligence artificielle modélise le trafic routier grâce aux données agrégées et anonymisées de Google Maps pour générer des suggestions de réglage des feux, appliquées ensuite par les ingénieurs municipaux.",
-   "applications": "Optimisation des flux de circulation urbaine, réduction des temps d'attente aux feux tricolores et diminution des émissions de CO2 des véhicules en ville."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Google Green Light",
-  "lieu": {
-   "nom": "Seattle, États-Unis",
-   "lat": 47.606,
-   "lon": -122.332
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 58,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-19T14:21:28.889Z",
-  "dateOriginale": "2026-12-19T14:13:34.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/laisseriez-vous-google-gerer-vos-feux-de-signalisation-cette-ville-la-fait-et-publie-les-resultats.html",
-    "titre": "Laisseriez-vous Google gérer vos feux de signalisation ? Cette ville l’a fait et publie les résultats",
-    "date": "2026-12-19T14:13:34.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "01net.com",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOLU5sb0xmcGpPUC1jUFFDN0hIbFA4eU9NTEJzel9HOG1PbUZRblg1RmlzcEZTNEY4SG12Ti1SYWoxWHNQeDZsbDlmejJiSlNlaEU1cDFNQ0ZFa2JhMkZXVHVKcC00Vy1JaHJ5c20zdEo3akRuU0p3MEFFQnQyczBuRjJQVExlbFFSSW1xbXJoVHRuLXNpQ2dyZjZhVy1PbDg5LW1OY3F4YTFaM205UTdNdVJZTGNVenRYZXhTYU9sbFdTUkVFaXVCZFNnUV9lVGljekE?oc=5",
-    "titre": "Laisseriez-vous Google gérer vos feux de signalisation ? Cette ville l'a fait et publie les résultats",
-    "date": "2026-12-19T14:13:34.000Z",
-    "langue": "fr",
-    "extrait": "Laisseriez-vous Google gérer vos feux de signalisation ? Cette ville l'a fait et publie les résultats. Laisseriez-vous Google gérer vos feux de signalisation ? Cette ville l'a fait et publie les résultats 01net.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://i.gzn.jp/img/2023/10/20/google-ai-reduce-stops-red-traffic-lights/04.jpg",
-    "credit": "Photo : gigazine.net",
-    "lien": "https://gigazine.net/gsc_news/en/20231020-google-ai-reduce-stops-red-traffic-lights",
-    "ia": false
-   },
-   {
-    "url": "https://www.m2i-services.com/images/gestion-trafic-routier-google.jpg",
-    "credit": "Photo : m2i-services.com",
-    "lien": "https://www.m2i-services.com/index.php/fr/actualites/google-lance-project-green-light-pour-reduire-les-embouteillages-grace-a-l-ia",
-    "ia": false
-   },
-   {
-    "url": "https://r.testifier.nl/Acbs8526SDKI/resizing_type:fill/width:1200/height:630/plain/https://s3-newsifier.ams3.digitaloceanspaces.com/gizchina.com/images/2025-06/imagem-2024-07-31-124354579.png",
-    "credit": "Photo : gizchina.com",
-    "lien": "https://www.gizchina.com/google-2/meet-googles-project-green-light-using-ai-to-tackle-traffic",
-    "ia": false
-   },
-   {
-    "url": "https://pics.computerbase.de/1/1/3/4/4/7-f027da241c7f7233/article-1280x720.54735524.jpg",
-    "credit": "Photo : computerbase.de",
-    "lien": "https://www.computerbase.de/news/mobilitaet/google-project-green-light-ai-soll-stop-and-go-an-kreuzungen-um-30-prozent-reduzieren.89043/",
-    "ia": false
-   },
-   {
-    "url": "https://i.gzn.jp/img/2024/06/11/google-green-light-traffic-light-optimization/00.jpg",
-    "credit": "Photo : news.livedoor.com",
-    "lien": "https://news.livedoor.com/article/detail/26576240/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "fa12c6daf3",
-  "titre": "Mémoire d'IA : vers des assistants personnels interopérables",
-  "titreOriginal": "Mémoire des IA : comment j'ai rendu mes souvenirs indépendants de mes assistants",
-  "chapo": "Pour s'affranchir des géants de la tech, des utilisateurs expérimentent des systèmes de mémoire indépendants et souverains pour leurs assistants IA.",
-  "resume": "Des initiatives émergent pour permettre aux utilisateurs de conserver la maîtrise de leurs données personnelles face aux assistants IA. En combinant des outils comme Obsidian et Hindsight, il devient possible de créer un contexte unifié exploitable par plusieurs intelligences artificielles.",
-  "corps": [
-   "Les assistants personnels intelligents ont vocation à nous accompagner durablement au quotidien, ce qui implique qu'ils emmagasinent une quantité importante de données sur nos habitudes et notre environnement. Cette centralisation pose toutefois la question de la souveraineté numérique et de la dépendance envers un unique fournisseur d'intelligence artificielle, chaque nouvel assistant nécessitant généralement de réapprendre à nous connaître à partir de zéro.",
-   "Pour répondre à cette problématique, des projets et des manifestes tels qu'Interoperable Context et Interoperable.md voient le jour dans l'industrie numérique. L'objectif est de garantir l'interopérabilité et la portabilité du contexte personnel, afin de permettre à différents logiciels de partager une même base de connaissances tout en laissant le contrôle total des informations à l'utilisateur."
-  ],
-  "lexique": [
-   {
-    "terme": "Interopérabilité",
-    "definition": "Capacité que possèdent des systèmes informatiques ou des logiciels différents à fonctionner ensemble et à échanger des données."
-   },
-   {
-    "terme": "Jumeau numérique",
-    "definition": "Représentation virtuelle et dynamique d'un système, d'un individu ou d'un processus, regroupant ses caractéristiques et ses données."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.Qb5E0B8bOsx6l1-H6FNDBQ&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Numerama via MSN",
-   "lien": "https://www.msn.com/fr-fr/actualite/other/m%C3%A9moire-des-ia-comment-jai-rendu-mes-souvenirs-ind%C3%A9pendants-de-mes-assistants/ar-AA2jVkg8",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système repose sur la centralisation des données personnelles de l'utilisateur dans un outil de prise de notes ou de gestion documentaire, qui sert ensuite de base de connaissances interfaçable avec différents assistants d'intelligence artificielle.",
-   "applications": "Création d'un jumeau numérique et utilisation d'un contexte utilisateur partagé entre plusieurs assistants personnels sans perte d'historique."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Obsidian (logiciel)",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-19T14:12:37.836Z",
-  "dateOriginale": "2026-12-19T14:03:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Numerama",
-    "url": "https://www.numerama.com/tech/2404417-memoire-des-ia-comment-jai-rendu-mes-souvenirs-independants-de-mes-assistants.html",
-    "titre": "Mémoire des IA : comment j'ai rendu mes souvenirs indépendants de mes assistants",
-    "date": "2026-12-19T14:03:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
   "photosOK": 2
  }
 ]
