@@ -450,7 +450,7 @@
     const carte = (titre, ic, corps, cls = '') => `<div class="xm-bloc xm-carte ${cls}"><h3><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${titre}</h3>${corps}</div>`;
     const fond = document.createElement('div'); fond.className = 'xm-fenetre'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', `Météo à ${ville || 'votre position'}`);
     fond.innerHTML = `<div class="xm-ciel" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
-      <div class="xm-decor" aria-hidden="true">${illu(type, !!c.is_day)}</div>${(x => x?.cote ? `<img class="xm-cote${x.nuit ? ' xm-nuit' : ''}" src="${x.cote}" alt="" aria-hidden="true" decoding="async">` : '')(choixIllu(type, !!c.is_day))}
+      <div class="xm-decor" aria-hidden="true">${illu(type, !!c.is_day)}</div>${(x => x?.cote ? `<img class="xm-cote${x.nuit ? ' xm-nuit' : ''}" src="${x.cote}?v=2" alt="" aria-hidden="true" decoding="async">` : '')(choixIllu(type, !!c.is_day))}
       <div class="xm-scene-texte">${tete}</div>
       <div class="xm-haut"><button type="button" class="icone-bouton xm-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="bouton discret xm-changer">Changer de ville</button></div>
       <div class="xm-contenu">

@@ -3024,30 +3024,31 @@ button.mc:active { transform: scale(.985); }
 /* r51 : grande météo sur ordinateur, d'une seule pièce. La scène est entière (rien n'est coupé) et son décor se prolonge derrière des panneaux de verre. */
 .xm-cote { display: none; }
 @media (min-width: 900px) {
-  .xm-ciel, .xm-ciel.vivant { --h: min(900px, 93vh); --s: calc(var(--h) * .5625); width: min(1420px, 96vw, calc(var(--h) * 1.66)); height: var(--h); background: #0a1230; }
-  .xm-ciel .xm-decor { inset: 0 auto 0 0 !important; width: var(--s) !important; z-index: 1; -webkit-mask: linear-gradient(90deg, #000 89%, transparent 99.5%); mask: linear-gradient(90deg, #000 89%, transparent 99.5%); }
+  .xm-ciel, .xm-ciel.vivant { --h: min(900px, 93vh); --s: calc((var(--h) - 32px) * .5625); width: min(1420px, 96vw, calc(var(--h) * 1.7)); height: var(--h); background: #0a1230; }
+  /* fluidité : la page derrière est figée et le flou plein écran est remplacé par un voile */
+  .xm-fenetre { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 8, 22, .84); }
+  .x-sans-defilement:has(.xm-fenetre) > *:not(.xm-fenetre), .x-sans-defilement:has(.xm-fenetre) > *:not(.xm-fenetre) *, .x-sans-defilement:has(.xm-fenetre) > *:not(.xm-fenetre) *::before { animation-play-state: paused !important; }
+  .xm-ciel .xm-decor { inset: 16px auto 16px 16px !important; width: var(--s) !important; z-index: 1; overflow: hidden; border-radius: 26px; box-shadow: 0 24px 60px -24px rgba(2, 6, 20, .7); }
   .xm-ciel .xm-illu, .xm-ciel .xm-video { object-fit: cover; object-position: 50% 50%; animation: none !important; transform: none !important; }
-  .xm-cote { display: block; position: absolute; z-index: 0; top: 0; left: calc(var(--s) * .88056); width: calc(var(--s) * 2.11944); max-width: none; height: 100%; }
-  .xm-cote ~ .xm-scene-texte, .xm-scene-texte { left: 0; right: auto; width: var(--s); bottom: auto; padding: 0; justify-items: start; background: none; z-index: 3; }
+  .xm-cote { display: block; position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; }
+  .xm-cote ~ .xm-scene-texte, .xm-scene-texte { left: 16px; top: 12px; right: auto; width: var(--s); bottom: auto; padding: 0; justify-items: start; background: none; z-index: 3; }
   .xm-ciel.vivant .xm-scene-texte .xm-actuel { justify-items: start; text-align: left; padding: 30px 30px 0; gap: 3px; text-shadow: 0 1px 3px rgba(4, 12, 34, .35), 0 2px 26px rgba(4, 12, 34, .6); }
   .xm-scene-texte .xm-gros { font-size: clamp(5rem, 14vh, 7.4rem); margin-left: -.04em; }
   .xm-scene-texte .xm-resume { margin: 6px 0 0; max-width: 26ch; }
-  .xm-ciel.vivant .xm-decor::before { display: none; }
-  .xm-ciel.vivant::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(4, 12, 34, .42), rgba(4, 12, 34, .2) 26%, transparent 46%); }
+  .xm-ciel.vivant .xm-decor::before { display: block; background: linear-gradient(180deg, rgba(4, 12, 34, .46), rgba(4, 12, 34, .2) 28%, transparent 46%) !important; }
   .xm-carte .xm-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .xm-contenu { left: calc(var(--s) - 6px); right: 0; padding: 74px 24px 22px 0; gap: 14px; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-content: start; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; z-index: 2; }
+  .xm-contenu { left: calc(var(--s) + 32px); right: 0; padding: 74px 20px 20px 0; gap: 14px; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-content: start; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; z-index: 2; }
   .xm-b-heures { grid-column: 1 / -1; } .xm-b-pluie, .xm-b-jours { grid-column: 1; }
   .xm-details { grid-column: 2; grid-row: 2 / span 3; align-content: start; gap: 12px; }
   .xm-credit { grid-column: 1 / -1; margin: 0; }
-  .xm-ciel.vivant .xm-bloc { padding: 13px 15px; border-radius: 24px; background: rgba(10, 20, 48, .36); border: 1px solid rgba(255, 255, 255, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 14px 34px -18px rgba(4, 10, 30, .6); }
-  .xm-ciel.vivant:is([data-ciel="neige"], [data-ciel="brouillard"], [data-ciel="nuages"]) .xm-bloc { background: rgba(14, 28, 58, .5); }
+  .xm-ciel.vivant .xm-bloc { padding: 13px 15px; border-radius: 24px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 14px 34px -18px rgba(4, 10, 30, .6); }
+  
   .xm-heures em, .xm-jours em { color: #c4e6ff; } .xm-bloc h3 { opacity: .92; }
-  .xm-contenu { -webkit-mask: linear-gradient(#000 calc(100% - 30px), transparent); mask: linear-gradient(#000 calc(100% - 30px), transparent); padding-bottom: 30px; }
   .xm-jours { gap: 0; } .xm-jours li { min-height: 42px; } .xm-jours .xi { zoom: .9; } .xm-barres-pluie { height: 62px; }
   .xm-carte:not(:has(.xm-boussole, .xm-arc)) { display: grid; grid-template-columns: auto 1fr; align-items: baseline; align-content: start; column-gap: 8px; } .xm-carte:not(:has(.xm-boussole, .xm-arc)) > :is(h3, .xm-jauge, .xm-note) { grid-column: 1 / -1; } .xm-carte .xm-jauge { margin-top: 8px; } .xm-carte > h3 { margin-bottom: 6px; }
   .xm-arc { max-height: 66px; } .xm-air-detail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .xm-carte { min-height: 0; } .xm-carte .xm-grand { font-size: 1.75rem; } .xm-boussole svg { width: 66px; height: 66px; } .xm-boussole { margin: 0 0 4px; gap: 10px; } .xm-boussole div b { font-size: 1.7rem; }
-  .xm-ciel .xm-haut { left: var(--s); right: 0; width: auto; padding: 18px 24px 0 0; }
+  .xm-ciel .xm-haut { left: calc(var(--s) + 32px); right: 0; width: auto; padding: 18px 20px 0 0; }
 }
 @media (min-width: 900px) and (max-width: 1120px) { .xm-contenu { grid-template-columns: minmax(0, 1fr); } .xm-details, .xm-b-pluie, .xm-b-jours { grid-column: 1; grid-row: auto; } }
 .mc-decor :is(img, video)[src*="soleil-nuit"] { object-position: 50% 36% !important; }
