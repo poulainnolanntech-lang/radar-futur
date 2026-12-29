@@ -225,7 +225,7 @@
   const ICONES_CIEL = { soleil: ['soleil', 'lune'], 'nuages-soleil': ['soleil-nuage', 'lune-nuage'], nuages: ['nuages', 'nuages'], pluie: ['pluie', 'pluie'], neige: ['neige', 'neige'], orage: ['orage', 'orage'], brouillard: ['brouillard', 'brouillard'] };
   function iconeMeteo(type, jour = true, taille = 44) {
     const n = (ICONES_CIEL[type] || ['nuage', 'nuage'])[jour ? 0 : 1];
-    return `<img class="xm-icone" src="images-site/meteo/icones/${n}.webp" width="${taille}" height="${taille}" alt="" decoding="async" draggable="false">`;
+    return `<img class="xm-icone" src="images-site/meteo/icones/${n}.webp?v=2" width="${taille}" height="${taille}" alt="" decoding="async" draggable="false">`;
   }
   // illustrations de ciel (scènes générées avec Google Flow) : on essaie la version jour/nuit, puis la version unique
   // carte.json (écrite par l'installation) relie chaque ciel au fichier image correspondant
