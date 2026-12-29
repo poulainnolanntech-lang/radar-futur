@@ -185,7 +185,6 @@
         <div class="x-apercu-scene">${sujets.map((s, i) => { const u = img(s), r = R().rubrique(s.rubrique); return `<figure class="${i === 0 ? 'actif' : ''}"${i ? ' aria-hidden="true"' : ''}><span class="x-apercu-img${u ? '' : ' vide'}">${u ? R().imgPhoto(u, 480, i < 2 ? '' : 'loading="lazy"') : ''}</span><figcaption><small>${i + 1} / ${sujets.length}${r?.court ? ` · ${esc(r.court)}` : ''}</small><b>${esc(s.titre)}</b></figcaption></figure>`; }).join('')}</div>
       </div></a>`;
     apercuVivant(z.querySelector('.x-brief-carte'));
-    puceMeteo(z.querySelector('.x-brief-carte'));
   }
   // Aperçu des sujets du brief, un par un (comme des stories) : 6 s par sujet, pause au survol ou hors de l'écran
   function apercuVivant(carte) {
@@ -213,17 +212,6 @@
     carte.addEventListener('pointerleave', () => { pause = false; });
     new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(carte);
     montrer(0); requestAnimationFrame(boucle);
-  }
-  // petite pastille météo sur la carte du brief (seulement si la ville est déjà connue)
-  async function puceMeteo(carte) {
-    const pos = R().memoire.lire('meteo-position', null); if (!carte || !pos) return;
-    try {
-      const [j, ville] = await Promise.all([donneesMeteo(pos), nomVille(pos)]), c = j.current, [txt, type] = ciel(c.weather_code);
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'x-puce-meteo'; b.setAttribute('aria-label', `Météo : ${Math.round(c.temperature_2m)} degrés, ${txt}. Voir les prévisions`);
-      b.innerHTML = `${iconeMeteo(type, !!c.is_day, 24)}<b>${Math.round(c.temperature_2m)}°</b>`;
-      b.onclick = e => { e.preventDefault(); e.stopPropagation(); grandeMeteo(pos, j, ville); };
-      carte.querySelector('.x-brief-gauche .x-etiquette')?.after(b);
-    } catch { /* pas de météo : la carte reste telle quelle */ }
   }
   /* =================== Météo (façon Samsung) : tuile + grande fenêtre animée =================== */
   // Open-Meteo (gratuit, sans clé) pour les prévisions, OpenStreetMap pour le nom de la ville.
@@ -371,6 +359,52 @@
       animerCiel(tuile, type, !!c.is_day);
     } catch { zone.innerHTML = '<p class="aide">Météo indisponible pour le moment.</p>'; }
   }
+  /* ---------- Carte météo de l'accueil : le ciel du moment, ce qui va changer, les prochaines heures et demain ---------- */
+  function phraseMeteo(j) {
+    const h = j.hourly, i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= Date.now() - 36e5)), a = t => `${new Date(t).getHours()} h`;
+    const mouille = k => (h.precipitation_probability?.[k] ?? 0) >= 50 && (h.precipitation?.[k] ?? 0) >= .1, neige = k => [71, 73, 75, 77, 85, 86].includes(h.weather_code[k]);
+    const pleut = j.current.precipitation > 0 || j.current.weather_code >= 51;
+    for (let k = i0 + 1; k < i0 + 13 && k < h.time.length; k++) {
+      if (pleut && !mouille(k) && !mouille(k + 1)) return `${neige(i0) ? 'La neige' : 'La pluie'} s’arrête vers ${a(h.time[k])}`;
+      if (!pleut && mouille(k)) return `${neige(k) ? 'Neige' : 'Pluie'} vers ${a(h.time[k])}, ${h.precipitation_probability[k]} % de risque`;
+    }
+    if (pleut) return 'Ça continue pendant les 12 prochaines heures';
+    if ((j.current.wind_gusts_10m ?? 0) >= 60) return `Rafales à ${Math.round(j.current.wind_gusts_10m)} km/h`;
+    return 'Pas de pluie dans les 12 prochaines heures';
+  }
+  async function meteoAccueil(zone) {
+    if (!zone) return;
+    const { esc, memoire } = R(), pos = memoire.lire('meteo-position', null);
+    if (!pos) {
+      if (memoire.lire('meteo-accueil-non', false)) { zone.innerHTML = ''; return; }
+      await carteIllus; const jour = new Date().getHours() >= 7 && new Date().getHours() < 19;
+      zone.innerHTML = `<section class="mc mc-choix" aria-label="Météo"><div class="mc-decor" aria-hidden="true">${illu('nuages', jour)}</div>
+        <div class="mc-tete"><div><h2>La météo de chez vous</h2><p>Le ciel du moment, les prochaines heures et demain, dès l’accueil.</p></div></div>
+        <div class="mc-actions"><button type="button" class="bouton plein mc-ville">Choisir ma ville</button><button type="button" class="bouton discret mc-non">Pas maintenant</button></div></section>`;
+      zone.querySelector('.mc-ville').onclick = () => fenetreLieu(() => meteoAccueil(document.getElementById('x-ciel-accueil')));
+      zone.querySelector('.mc-non').onclick = () => { memoire.ecrire('meteo-accueil-non', true); zone.innerHTML = ''; };
+      return;
+    }
+    try {
+      const [j, ville] = await Promise.all([donneesMeteo(pos), nomVille(pos), carteIllus]);
+      if (!zone.isConnected) return;
+      const c = j.current, d = j.daily, h = j.hourly, jour = !!c.is_day, [txt, type] = ciel(c.weather_code, jour), r = Math.round;
+      const i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= Date.now() - 36e5));
+      const heures = [1, 3, 5, 7, 9, 11].map(k => i0 + k).filter(k => k < h.time.length);
+      const [txtD, typeD] = ciel(d.weather_code[1]);
+      zone.innerHTML = `<button type="button" class="mc" data-ciel="${type}" data-jour="${jour ? 1 : 0}" aria-label="Météo à ${esc(ville || 'votre position')} : ${r(c.temperature_2m)} degrés, ${txt}. Voir toutes les prévisions">
+        <span class="mc-decor" aria-hidden="true">${illu(type, jour)}</span>
+        <span class="mc-tete"><span class="mc-lieu">${esc(ville || 'Chez vous')}</span>
+          <span class="mc-temp">${r(c.temperature_2m)}°</span><b>${txt}</b>
+          <span class="mc-detail">${r(d.temperature_2m_min[0])}° à ${r(d.temperature_2m_max[0])}°, ressenti ${r(c.apparent_temperature)}°</span></span>
+        <span class="mc-phrase">${phraseMeteo(j)}</span>
+        <span class="mc-heures">${heures.map(k => { const p = h.precipitation_probability?.[k] ?? 0; return `<span><small>${new Date(h.time[k]).getHours()} h</small>${iconeMeteo(ciel(h.weather_code[k])[1], !!h.is_day?.[k], 28)}<b>${r(h.temperature_2m[k])}°</b><em>${p >= 20 ? `${p} %` : ''}</em></span>`; }).join('')}
+          <span class="mc-demain"><small>Demain</small>${iconeMeteo(typeD, true, 28)}<b>${r(d.temperature_2m_max[1])}°</b><em title="${txtD}">${r(d.temperature_2m_min[1])}°</em></span></span></button>`;
+      const carte = zone.querySelector('.mc'); carte.onclick = () => grandeMeteo(pos, j, ville);
+      // Le décor bouge seulement en Wi-Fi ou sur ordinateur : sur le forfait, l'image suffit.
+      if (navigator.connection?.type ? navigator.connection.type !== 'cellular' : matchMedia('(min-width: 861px)').matches) animerCiel(carte.querySelector('.mc-decor'), type, jour);
+    } catch { zone.innerHTML = ''; }
+  }
   // la grande fenêtre : fond animé selon le ciel et l'heure, prochaines heures, 7 jours, détails
   // qualité de l'air (Open-Meteo, gratuit, sans clé)
   async function qualiteAir(pos) {
@@ -447,7 +481,7 @@
     addEventListener('keydown', cl);
     fond.querySelector('.xm-fermer').onclick = fermer;
     fond.addEventListener('click', e => { if (e.target === fond) fermer(); });
-    fond.querySelector('.xm-changer').onclick = () => { fermer(); fenetreLieu(() => meteo(document.getElementById('x-meteo'))); };
+    fond.querySelector('.xm-changer').onclick = () => { fermer(); fenetreLieu(() => { meteo(document.getElementById('x-meteo')); meteoAccueil(document.getElementById('x-ciel-accueil')); }); };
     fond.querySelector('.xm-fermer').focus({ preventScroll: true });
   }
   async function pageBrief() {
@@ -705,6 +739,7 @@
   async function accueil() {
     bulles(document.getElementById('x-stories'));
     blocSuivis(document.getElementById('x-suivis'));
+    meteoAccueil(document.getElementById('x-ciel-accueil'));
     await charger();
     carteBrief(document.getElementById('x-brief'));
     blocJeux(document.getElementById('x-jeux'));

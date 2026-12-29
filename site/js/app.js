@@ -306,6 +306,7 @@
     const liste = filtrer(arts);
     const tests = etat.tests.slice(0, 8), comps = etat.comparatifs.slice(0, 6).map(normComparatif);
     main.innerHTML = `${banniereDemo()}${bienvenue()}${filDirect()}<div id="x-stories"></div>${puceRubriques('')}
+      <div id="x-ciel-accueil"></div>
       <div id="x-brief"></div>
       <section class="une" aria-label="À la une">
         <a class="une-principale${lus[principal.id] ? ' lu' : ''}" href="${lienArticle(principal)}">${visuel(principal.image, principal.id, principal.rubrique, { prioritaire: true })}
@@ -1213,6 +1214,12 @@
   const valeurReglage = cle => cle === 'source-voix' ? memoire.lire('source-voix', 'site') : cle === 'vitesse' ? String(memoire.lire('vitesse', '1')) : (racine.dataset[cle] || { theme: 'auto', taille: 'normal', verre: 'oui', lecture: 'non', police: 'classique' }[cle]);
   function marquerReglages() {
     $$('.segments[data-reglage]', panneauReglages).forEach(s => $$('button', s).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.valeur === valeurReglage(s.dataset.reglage)))));
+    const cc = $('#choix-couleur'), c = racine.dataset.couleur, demain = new Date(Date.now() + 864e5);
+    if (cc) {
+      cc.innerHTML = [['signal', 'D’origine', 'conic-gradient(from 210deg, #ff7a30, #ff3d9a, #7b52ff, #ff7a30)'], ['jour', 'Chaque jour', `conic-gradient(${[0, 45, 90, 135, 180, 225, 270, 315, 360].map(pastille).join(',')})`], ...COULEURS_SITE.map(([id, nom, h]) => [id, nom, pastille(h)])]
+        .map(([id, nom, fond]) => `<button type="button" role="radio" data-couleur="${id}" aria-checked="${c === id}"><i style="background:${fond}"></i><span>${nom}</span></button>`).join('');
+      $('#aide-couleur').innerHTML = c === 'jour' ? `Le site prend une nouvelle couleur chaque matin. <span class="jour-couleur"><i style="background:${pastille(teinteDuJour())}"></i>aujourd’hui</span> <span class="jour-couleur"><i style="background:${pastille(teinteDuJour(demain))}"></i>demain</span>` : c === 'signal' ? 'Les couleurs du logo : orange, rose et violet.' : 'Cette couleur reste jusqu’à ce que vous en changiez.';
+    }
     const cr = $('#choix-rubriques');
     if (cr) cr.innerHTML = etat.rubriques.map(r => `<button type="button" class="puce" data-rub="${esc(r.id)}" aria-pressed="${!masquees.has(r.id)}">${esc(r.court)}</button>`).join('');
   }
@@ -1229,18 +1236,24 @@
   const rvbOk = x => x.map(v => Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055))).join(', ');
   const FOND_CLAIR = [.84, .85, .86], FOND_SOMBRE = [.014, .016, .018];
   function lisible(l, c, h, fond, sens) { let x = dansEcran(l, c, h); while (contrasteOk(x, fond) < 4.6 && l > .2 && l < .97) { l += sens * .01; x = dansEcran(l, c, h); } return x; }
-  function couleurDuJour(date = new Date()) {
-    const n = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2026, 0, 1)) / 864e5), x = (45 + n * 24) % 300, h = x < 68 ? x : x + 60;   // on saute les jaunes : foncés pour rester lisibles, ils virent au kaki
-   
+  function teinteDuJour(date = new Date()) {
+    const n = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2026, 0, 1)) / 864e5), x = (45 + n * 24) % 300;
+    return x < 68 ? x : x + 60;   // on saute les jaunes : foncés pour rester lisibles, ils virent au kaki
+  }
+  // Couleurs au choix : nom affiché et teinte
+  const COULEURS_SITE = [['rouge', 'Rouge', 25], ['orange', 'Orange', 50], ['vert', 'Vert', 150], ['turquoise', 'Turquoise', 190], ['bleu', 'Bleu', 255], ['violet', 'Violet', 298], ['rose', 'Rose', 352]];
+  const pastille = h => `rgb(${rvbOk(dansEcran(.68, .18, h))})`;
+  function stylesCouleur(h) {
     const c = lisible(.55, .17, h, FOND_CLAIR, -1), s = lisible(.76, .15, h, FOND_SOMBRE, 1), v = d => rvbOk(dansEcran(.64, .19, h + d));
     const clair = `--accent: rgb(${rvbOk(c)}); --accent-texte: rgb(${rvbOk(c)}); --sur-accent: #fff; --accent-voile: rgba(${rvbOk(c)}, .1)`, sombre = `--accent: rgb(${rvbOk(s)}); --accent-texte: rgb(${rvbOk(s)}); --sur-accent: #101214; --accent-voile: rgba(${rvbOk(s)}, .14)`;
     const vives = `--c-cyan: ${v(-60)}; --c-violet: ${v(-25)}; --c-rose: ${v(25)}; --c-orange: ${v(0)}`;
-    return `:root[data-couleur="jour"] { ${clair}; ${vives} } @media (prefers-color-scheme: dark) { :root[data-couleur="jour"]:not([data-theme="clair"]) { ${sombre} } } :root[data-couleur="jour"][data-theme="sombre"] { ${sombre} }`;
+    return `:root:not([data-couleur="signal"]) { ${clair}; ${vives} } @media (prefers-color-scheme: dark) { :root:not([data-couleur="signal"]):not([data-theme="clair"]) { ${sombre} } } :root:not([data-couleur="signal"])[data-theme="sombre"] { ${sombre} }`;
   }
   function appliquerCouleur() {
     let s = document.getElementById('couleur-jour');
-    if (racine.dataset.couleur !== 'jour') { s?.remove(); return; }
-    const css = couleurDuJour(); if (!s) { s = document.createElement('style'); s.id = 'couleur-jour'; document.head.appendChild(s); }
+    const c = racine.dataset.couleur, fixe = COULEURS_SITE.find(x => x[0] === c);
+    if (c !== 'jour' && !fixe) { racine.dataset.couleur = 'signal'; s?.remove(); return; }
+    const css = stylesCouleur(fixe ? fixe[2] : teinteDuJour()); if (!s) { s = document.createElement('style'); s.id = 'couleur-jour'; document.head.appendChild(s); }
     if (s.textContent !== css) s.textContent = css;
     memoire.ecrire('couleur-css', css);
   }
@@ -1261,13 +1274,14 @@
       accueilARefaire = true;   // l'accueil sera remis à jour à la fermeture des réglages (pas pendant : la page sous le panneau disparaissait)
       return;
     }
+    const teinte = e.target.closest('#choix-couleur button');
+    if (teinte) { racine.dataset.couleur = teinte.dataset.couleur; memoire.ecrire('couleur', teinte.dataset.couleur); appliquerCouleur(); marquerReglages(); $(`#choix-couleur [data-couleur="${teinte.dataset.couleur}"]`)?.focus({ preventScroll: true }); return; }
     const b = e.target.closest('.segments button'); if (!b) return;
     const cle = b.closest('.segments').dataset.reglage, val = b.dataset.valeur;
     memoire.ecrire(cle, val);
     if (cle !== 'vitesse' && cle !== 'source-voix') racine.dataset[cle] = val;
     if (cle === 'source-voix') lecteur.arreter();
     if (cle === 'theme') appliquerTheme();
-    if (cle === 'couleur') appliquerCouleur();
     if (cle === 'verre' || cle === 'lecture') lentilles.actualiser();
     marquerReglages();
   });
@@ -1419,7 +1433,23 @@
     setTimeout(() => el.classList.add('revelee'), i * pas + 900);
   }
 
+  /* L'article répond déjà à la question ? On compare les mots importants de la question au titre et au résumé.
+     Les questions larges (« quoi de neuf », comparer, résumer l'article ouvert…) restent dans la conversation. */
+  const VIDES = new Set('les des une est que qui quoi pour par avec dans sur pas plus mais son ses leur cette ces etre avoir fait faire tout tous toute comme aussi bien tres peu moi toi lui nous vous ils elles mon ton mes tes notre votre quel quelle quels quelles quand comment pourquoi combien nouveau nouveaux nouvelle nouvelles nouveaute nouveautes dire dis parle parler explique expliquer raconte savoir sais sait info infos actu actus article articles site veux peux peut donne donner derniere dernieres dernier derniers sorti sortie sortir sort date prix annonce annonces'.split(' '));
+  const LARGE = /quoi de neuf|derni[eè]res? (annonces?|nouvelles?|infos?|actus?)|que retenir|cette semaine|aujourd|r[ée]sum|compar|\bvs\b|versus|lequel|laquelle|conseill|acheter|choisir/i;
+  function articleQuiRepond(q, lies) {
+    if (!lies.length || LARGE.test(q)) return null;
+    const mots = [...new Set(norm(q).split(/[^a-z0-9+]+/).filter(m => (m.length > 2 || /\d/.test(m)) && !VIDES.has(m)))]; if (!mots.length) return null;
+    const entiers = t => new Set(norm(t).split(/[^a-z0-9+]+/));
+    const notes = lies.map(a => { const t = entiers(a.titre), c = entiers(`${a.titre} ${a.chapo || ''} ${a.resume || ''}`); return { a, titre: mots.filter(m => t.has(m)).length, tout: mots.filter(m => c.has(m)).length / mots.length }; })
+      // un modèle précis (S27, 17…) doit être celui de l'article, pas son voisin
+      .filter(x => x.titre && x.tout >= .6 && mots.filter(m => /\d/.test(m)).every(m => entiers(`${x.a.titre} ${x.a.chapo || ''} ${x.a.resume || ''}`).has(m)));
+    notes.sort((x, y) => y.tout - x.tout || y.titre - x.titre || Date.parse(y.a.date) - Date.parse(x.a.date));
+    return notes[0]?.a || null;
+  }
+  let demandeNo = 0;
   async function demander(q) {
+    const no = ++demandeNo;
     bulle('moi', esc(q));
     const attente = bulle('ia', '');
     const finReflexion = reflexionIA(attente, ['Recherche dans les articles du site…', 'Lecture des sources…', 'Vérification sur Internet si besoin…', 'Rédaction de la réponse…']);
@@ -1461,6 +1491,17 @@
       attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + liensArticles(lies.length ? lies : trouves.slice(0, 3)) + versLabo;
       if (!direct) revelerTexte($('.corps-ia', attente), { suivre: $('#assistant-messages') });
       historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
+      const cible = articleQuiRepond(q, lies);
+      if (cible && !location.hash.includes(encodeURIComponent(cible.id))) {
+        attente.insertAdjacentHTML('beforeend', '<p class="ia-ouvre-article" role="status">J’ouvre l’article qui en parle…</p>');
+        // une seconde pour voir la réponse arriver ; si l'on écrit déjà autre chose, on ne coupe rien
+        setTimeout(() => {
+          $('.ia-ouvre-article', attente)?.remove();
+          if (no !== demandeNo || $('#assistant').hidden || $('#assistant-question').value.trim()) return;
+          sauverPosition(); location.hash = lienArticle(cible);
+          if (petitEcran()) ranger('Une autre question ?');
+        }, 1300);
+      }
     } catch (e) {
       finReflexion();
       attente.innerHTML = (trouves.length ? `<p>${esc(e.message)} Voici les articles du site qui en parlent :</p>` : `<p>${esc(e.message)}</p><p>Je n’ai pas trouvé d’article sur ce sujet. Essayez un autre mot.</p>`) + liensArticles(trouves) + versLabo;
@@ -1491,8 +1532,70 @@
     if (top && sug.length < 3) sug.push(`Les dernières annonces : ${top.toLowerCase()}`);
     z.innerHTML = `<p>${salut} ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, de vous expliquer un sujet ou de comparer des produits.</p><div class="suggestions">${sug.slice(0, 3).map(t => `<button type="button">${esc(t)}</button>`).join('')}</div>`;
   }
+  const petitEcran = () => matchMedia('(max-width: 860px)').matches;
+  /* Téléphone : le panneau se replie dans l'orbe, qui part se ranger toute seule sur le côté.
+     La conversation reste intacte : on touche l'orbe pour y revenir, et on peut la déplacer au doigt. */
+  function ranger(mot = 'Reprendre') {
+    const p = $('#assistant'), o = $('#assistant-ouvrir'); if (!p || p.hidden) return;
+    const depart = p.getBoundingClientRect();
+    $('#assistant-question').blur(); basculerAssistant(false);
+    document.body.classList.add('conversation-rangee');
+    const bas = Math.round(innerHeight * .30); placerOrbe(0, -bas);
+    const etiquette = $('.etiquette-orbe', o); etiquette.textContent = mot; o.classList.add('parle');
+    clearTimeout(ranger.fin); ranger.fin = setTimeout(() => o.classList.remove('parle'), 5200);
+    if (mouvementReduit()) return;
+    const f = o.getBoundingClientRect(), x = depart.left + 34 - (f.left + f.width / 2), y = depart.top + 40 - (f.top + f.height / 2), t = `${orbeX}px`, u = orbeY;
+    o.animate([
+      { translate: `${orbeX + x}px ${u + y}px`, scale: '.5', opacity: 0, offset: 0 },
+      { translate: `${orbeX + x * .92}px ${u + y - 26}px`, scale: '1.12', opacity: 1, offset: .22, easing: 'cubic-bezier(.45, 0, .3, 1)' },
+      { translate: `${orbeX + x * .30}px ${u + y * .45 - 70}px`, scale: '.96', offset: .62, easing: 'cubic-bezier(.3, 0, .3, 1)' },
+      { translate: `calc(${t} + 5px) ${u}px`, scale: '1.06', offset: .86, easing: 'ease-out' },
+      { translate: `${t} ${u}px`, scale: '1', offset: 1 }
+    ], { duration: 950, easing: 'cubic-bezier(.2, .8, .3, 1)' });
+  }
+  let orbeX = 0, orbeY = 0;
+  function placerOrbe(x, y) { orbeX = Math.round(x); orbeY = Math.round(y); $('#assistant-ouvrir').style.translate = x || y ? `${orbeX}px ${orbeY}px` : ''; $('#assistant-ouvrir').classList.toggle('a-gauche', x < -innerWidth / 3); }
+  // Au téléphone, l'orbe se pose où l'on veut : elle rejoint seule le bord le plus proche.
+  function orbeDeplacable(o) {
+    let d = null;
+    o.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') d = { x: e.clientX, y: e.clientY, ox: orbeX, oy: orbeY, bouge: false }; });
+    addEventListener('pointermove', e => {
+      if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.bouge && Math.hypot(dx, dy) < 9) return;
+      if (!d.bouge) { d.bouge = true; o.classList.add('tenue'); o.classList.remove('parle'); }
+      placerOrbe(d.ox + dx, d.oy + dy);
+    }, { passive: true });
+    const lacher = () => {
+      if (!d) return; const b = d.bouge; d = null; o.classList.remove('tenue'); if (!b) return;
+      lacher.vient = Date.now(); const r = o.getBoundingClientRect(), course = innerWidth - r.width - 28, gauche = r.left + r.width / 2 < innerWidth / 2;
+      const base = r.top - orbeY; placerOrbe(gauche ? -course : 0, Math.min(0, Math.max(80 - base, orbeY)));
+    };
+    addEventListener('pointerup', lacher); addEventListener('pointercancel', lacher);
+    o.addEventListener('click', e => { if (Date.now() - (lacher.vient || 0) < 350) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  }
+  // La poignée du panneau : vers le haut il grandit, vers le bas il se range.
+  function poigneePanneau(p) {
+    let d = null; const z = $('.assistant-tete', p);
+    z.addEventListener('pointerdown', e => { if (!petitEcran() || e.target.closest('button')) return; d = { y: e.clientY, h: p.offsetHeight }; p.classList.add('tenu'); z.setPointerCapture(e.pointerId); });
+    z.addEventListener('pointermove', e => { if (d) p.style.setProperty('--h-ia', `${Math.max(150, Math.min(innerHeight * .8, d.h + d.y - e.clientY))}px`); });
+    const fin = e => {
+      if (!d) return; const dy = e.clientY - d.y, h = d.h; d = null; p.classList.remove('tenu');
+      if (h - dy < 215) { p.style.removeProperty('--h-ia'); ranger(); return; }
+      if (Math.abs(dy) < 6) { p.classList.toggle('grand'); p.style.removeProperty('--h-ia'); return; }
+      p.classList.toggle('grand', h - dy > innerHeight * .58); p.style.removeProperty('--h-ia');
+    };
+    z.addEventListener('pointerup', fin); z.addEventListener('pointercancel', fin);
+  }
+  // Clavier ouvert : le panneau se pose juste au-dessus, sans jamais passer derrière.
+  function suivreClavier(p) {
+    const v = window.visualViewport; if (!v) return;
+    const maj = () => { const k = Math.max(0, innerHeight - v.height - v.offsetTop); document.body.classList.toggle('clavier-ouvert', k > 120); p.style.setProperty('--clavier', `${Math.round(k)}px`); p.style.setProperty('--vue', `${Math.round(v.height)}px`); };
+    v.addEventListener('resize', maj); v.addEventListener('scroll', maj); maj();
+  }
   function basculerAssistant(vis) {
     const p = $('#assistant'), o = $('#assistant-ouvrir'); if (!p) return;
+    if (vis) { document.body.classList.remove('conversation-rangee'); o.classList.remove('parle'); $('.etiquette-orbe', o).textContent = 'Une question sur l’actu ?'; if (petitEcran()) placerOrbe(0, 0); }
+    else document.body.classList.remove('assistant-ouvert');
     if (vis) accueilAssistant();
     // l'assistant jaillit de l'orbe : point de départ de l'animation = centre de l'orbe
     const r = o.getBoundingClientRect(), pr = p.hidden ? null : p.getBoundingClientRect();
@@ -1523,7 +1626,7 @@
       <button class="orbe" id="assistant-ouvrir" type="button" aria-expanded="false" aria-controls="assistant" aria-label="Ouvrir l’assistant">
         <img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="128" height="128"><img class="orbe-img orbe-img-2" src="images-site/orbe-ia-2.webp" alt="" width="128" height="128"><span class="etiquette-orbe">Une question sur l’actu ?</span></button>
       <section class="assistant" id="assistant" hidden aria-label="Assistant Radar Futur">
-        <div class="assistant-tete"><span class="icone-ia" aria-hidden="true"></span><div><strong>Assistant</strong><small>Questions, notes de produits, comparatifs et conseils d’achat</small></div>
+        <div class="assistant-tete"><i class="assistant-poignee" aria-hidden="true"></i><span class="icone-ia" aria-hidden="true"></span><div><strong>Assistant</strong><small>Questions, notes de produits, comparatifs et conseils d’achat</small></div>
           <button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
           <div class="bulle ia" id="assistant-accueil"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
@@ -1550,9 +1653,10 @@
     }
     bouton.onclick = () => basculerAssistant($('#assistant').hidden);
     $('#assistant-fermer').onclick = () => basculerAssistant(false);
+    orbeDeplacable(bouton); poigneePanneau($('#assistant')); suivreClavier($('#assistant'));
     $('#assistant-messages').addEventListener('click', e => {
       const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent);
-      if (e.target.closest('a') && matchMedia('(max-width: 860px)').matches) basculerAssistant(false);
+      if (e.target.closest('a[href^="#"]') && petitEcran()) ranger();
     });
     const champ = $('#assistant-question');
     $('#assistant-form').addEventListener('submit', e => { e.preventDefault(); const q = champ.value.trim(); if (!q) return; champ.value = ''; champ.style.height = ''; demander(q); });
