@@ -11,7 +11,7 @@
 //  - verdict     : avis de l'IA sur une comparaison de produits d'une MEME categorie (le tableau est calcule par le site)
 //  - outil       : outils IA des articles (points cles, impact, pour/contre, quiz, contexte, FAQ, traduction, explication)
 import { categorie, CATEGORIES } from './categories.mjs';
-import { organiser, modelesParDefaut } from './ia-modeles.mjs';
+import { organiser, modelesParDefaut, estimer, hautDeGamme, coherence, PAS_TEXTE } from './ia-modeles.mjs';
 import { ficheComplete, mesurer, trouverCategorie, correspondance, identifiantProduit, tavily, wikipedia, rechercheWeb } from './enquete.mjs';
 import { consigneExploration, dossierExploration, texteExploration, nettoyerExploration, consigneDuel, nettoyerDuel, consigneQuestions, nettoyerQuestions, consigneResultat, nettoyerResultat, jsonPartiel, slugExploration } from './explorer.mjs';
 const MODELES = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
@@ -107,30 +107,28 @@ async function quotaDepasse(env) {
 let organisationCache = { quand: 0, org: null };
 async function organisationIA(env) {
   if (organisationCache.org && Date.now() - organisationCache.quand < 3600e3) return organisationCache.org;
-  let org = null;
-  try { const r = await fetch(new URL('data/ia-modeles.json', env.SITE), { cf: { cacheTtl: 3600 } }); if (r.ok) org = (await r.json()).organisation; } catch { /* fichier pas encore créé */ }
+  let org = null, notes = null, payants = [];
+  try { const r = await fetch(new URL('data/ia-modeles.json', env.SITE), { cf: { cacheTtl: 3600 } }); if (r.ok) { const d = await r.json(); notes = Object.fromEntries(coherence((d.modeles || []).map(m => ({ ...m }))).map(m => [m.id, m.note])); payants = d.payants || []; org = d.modeles?.length ? organiser(d.modeles) : d.organisation; } } catch { /* fichier pas encore créé */ }
   if (!org?.premium?.length || !org?.assistant?.length) org = organiser(modelesParDefaut());
   const enListe = l => (l || []).filter(x => !(x.rpd && x.garde >= x.rpd)).map(x => { const [f, ...id] = x.cle.split(':'); return [f, id.join(':')]; });
-  organisationCache = { quand: Date.now(), org: { fort: (org.assistant || org.premium || []).map(x => { const [f, ...id] = x.cle.split(':'); return [f, id.join(':')]; }), moyen: enListe(org.fort), leger: enListe(org.outil) } };
+  organisationCache = { quand: Date.now(), notes: notes || Object.fromEntries(modelesParDefaut().map(m => [m.id, m.note])), payants, org: { fort: (org.assistant || org.premium || []).map(x => { const [f, ...id] = x.cle.split(':'); return [f, id.join(':')]; }), moyen: enListe(org.fort), leger: enListe(org.outil) } };
   return organisationCache.org;
 }
 // Les meilleurs modèles Gemini du moment, lus directement chez Google (toutes les 6 h) : un nouveau modèle
 // (Gemini 4 Helium, Hydrogen…) est utilisé dès sa sortie, sans attendre la mise à jour hebdomadaire du robot.
+// Le classement suit les notes du fichier du robot. Un haut de gamme encore inconnu passe en tête : s'il est payant,
+// Google le refuse une fois, et il est mis de côté jusqu'au lendemain.
 let geminiCache = { quand: 0, liste: [] };
-function rangGemini(id) {
-  // « gemini-helium » n'a pas de numéro : c'est la suite de Gemini 4 Hydrogène (18 décembre 2026), la meilleure de la famille gratuite.
-  const m = /^gemini-(\d+)(?:\.(\d+))?-([a-z]+)(?:-([a-z]+))?/.exec(/^gemini-[a-z]+(-|$)/.test(id) ? id.replace('gemini-', 'gemini-4-') : id); if (!m) return -1;
-  if (/tts|image|live|audio|embed|robotics|computer|lite|latest/.test(id)) return -1;
-  const palier = { argon: 9, neon: 8, pro: 8, carbon: 7, helium: 6.5, hydrogen: 6, flash: 4 }[m[3]] ?? 3;
-  return Number(m[1]) * 100 + Number(m[2] || 0) * 10 + palier - (/preview|exp/.test(id) ? 0.5 : 0);
-}
 async function meilleursGemini(env) {
-  if (geminiCache.liste.length && Date.now() - geminiCache.quand < 6 * 3600e3) return geminiCache.liste;
+  if (geminiCache.liste.length && Date.now() - geminiCache.quand < 3 * 3600e3) return geminiCache.liste;
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key=${encodeURIComponent(env.GEMINI_API_KEY)}`, { signal: AbortSignal.timeout(4000) });
+    await organisationIA(env); const notes = organisationCache.notes || {}, payants = new Set(organisationCache.payants || []), top = Math.max(50, ...Object.values(notes));
     const ids = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => String(m.name).replace(/^models\//, ''));
-    geminiCache = { quand: Date.now(), liste: ids.filter(id => rangGemini(id) > 0).sort((a, b) => rangGemini(b) - rangGemini(a)).slice(0, 6) };
-  } catch { geminiCache.quand = Date.now() - 5 * 3600e3; }
+    const note = id => notes[id] ?? (hautDeGamme(id) ? top + 1 : estimer('gemini', id).note);
+    const l = ids.filter(id => /^gemini-/.test(id) && !PAS_TEXTE.test(id) && !/lite|latest$|-\d{3,}$|exp/.test(id) && !payants.has(id)).sort((a, b) => note(b) - note(a)).slice(0, 7);
+    if (l.length) geminiCache = { quand: Date.now(), liste: l };
+  } catch { geminiCache.quand = Date.now() - 2.5 * 3600e3; }
   return geminiCache.liste;
 }
 // Un modèle dont le quota du jour est atteint n'est plus essayé avant minuit chez Google (heure de Californie).

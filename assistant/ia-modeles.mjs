@@ -11,6 +11,7 @@
 
 // Modèles connus (décembre 2026). note = Intelligence Index ; rpd = requêtes gratuites par jour (projet entier).
 export const CONNUS = {
+  'gemini:gemini-helium': { note: 55, rpd: 20, tpm: 250000 },
   'gemini:gemini-4-hydrogen': { note: 51, rpd: 20, tpm: 250000 },
   'gemini:gemini-3.8-flash': { note: 31, rpd: 20, tpm: 250000 },
   'gemini:gemini-3.6-flash': { note: 27, rpd: 20, tpm: 250000 },
@@ -36,8 +37,8 @@ export function estimer(fournisseur, id) {
     if (/gemma/.test(n)) { const taille = Number((n.match(/(\d+)b/) || [])[1]) || 8; const v = Number((n.match(/gemma-(\d+)/) || [])[1]) || 4; return { note: Math.round(Math.min(26, taille * .45 + (v - 4) * 5 + 2)), rpd: 14400, tpm: 16000 }; }
     if (/flash-lite|lite/.test(n)) return { note: Math.round(Math.max(6, 22 + (version - 3.5) * 6)), rpd: 500, tpm: 250000 };
     if (/flash/.test(n)) return { note: Math.round(Math.max(10, 31 + (version - 3.8) * 8)), rpd: 20, tpm: 250000 };
-    if (version >= 4 || /pro|ultra|hydrogen|carbon|argon|neon/.test(n)) return { note: Math.round(45 + (version - 4) * 8), rpd: 20, tpm: 250000 };
-    return { note: 15, rpd: 20, tpm: 250000 };
+    // ni « flash » ni « lite » : un modèle haut de gamme, même s'il n'a pas de numéro (Helium) ou porte un nom jamais vu
+    return { note: Math.round(52 + Math.max(0, version - 4) * 8 - (version && version < 4 ? (4 - version) * 14 : 0)), rpd: 20, tpm: 250000 };
   }
   // Groq : la taille du modèle donne une bonne idée
   const taille = Number((n.match(/(\d+)b\b/) || [])[1]) || 0;
@@ -47,10 +48,25 @@ export function estimer(fournisseur, id) {
   return { note, rpd: 1000, tpd: 200000, tpm: 8000 };
 }
 
+// Le haut de gamme de Google : tout ce qui n'est ni « flash », ni « lite », ni Gemma
+export const hautDeGamme = id => /^gemini-/.test(id) && !/flash|lite/.test(id);
+// Dans une même famille, une version plus ancienne ne peut pas être mieux notée qu'une plus récente :
+// une note trouvée sur Internet sur une autre échelle (« 3.5 Flash : 55 ») ne peut plus fausser le classement.
+export function coherence(modeles) {
+  for (const famille of [/^gemini-[\d.]+-flash(-preview)?$/, /^gemini-[\d.]+-flash-lite(-preview)?$/]) {
+    const v = m => Number((m.id.match(/gemini-(\d+(?:\.\d+)?)/) || [])[1]) || 0;
+    const l = modeles.filter(m => m.fournisseur === 'gemini' && famille.test(m.id)).sort((a, b) => v(b) - v(a));
+    // la note de référence vient des modèles connus, sinon de l'estimation d'après la version
+    for (const m of l) { const e = CONNUS[m.cle]?.note ?? estimer('gemini', m.id).note; if (!CONNUS[m.cle] && Math.abs(m.note - e) > 12) m.note = e; }
+    for (let i = 1; i < l.length; i++) if (v(l[i]) < v(l[i - 1]) && l[i].note >= l[i - 1].note) l[i].note = Math.max(1, l[i - 1].note - 1);
+  }
+  return modeles;
+}
+
 // Range les modèles par tâche. modeles : [{ cle, fournisseur, id, note, rpd, tpd?, tpm }]
 // Renvoie { premium, fort, moyen, bref, outil } : listes ordonnées de { cle, garde }
 export function organiser(modeles) {
-  const ok = modeles.filter(m => m && m.rpd > 0 && !m.indisponible);
+  const ok = coherence(modeles.filter(m => m && m.rpd > 0 && !m.indisponible).map(m => ({ ...m })));
   const parNote = [...ok].sort((a, b) => b.note - a.note || b.rpd - a.rpd);
   const rare = m => m.rpd <= 50, courant = m => m.rpd >= 200, abondant = m => m.rpd >= 2000;
   const ajouterSecours = (liste) => { for (const m of parNote) if (!liste.some(x => x.cle === m.cle)) liste.push({ cle: m.cle, garde: 0 }); return liste; };

@@ -616,9 +616,9 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
   }
   attente = attente.filter(x => MAINTENANT - Date.parse(x.recuLe) < 14 * 864e5);
 
-  // 9 quinquies. Chaque semaine : nouveaux modèles d'IA gratuits (Google AI Studio, Groq), modèles retirés, réorganisation
-  if (avecIA && tempsRestant() && (!etat.modelesMaj || Date.now() - etat.modelesMaj > 7 * 864e5)) {
-    etat.modelesMaj = Date.now();
+  // 9 quinquies. Chaque jour : nouveaux modèles d'IA gratuits (Google AI Studio, Groq), modèles retirés, réorganisation
+  if (avecIA && tempsRestant() && (!etat.modelesMaj || Date.now() - etat.modelesMaj > 20 * 36e5 || etat.modelesVersion !== 2)) {
+    etat.modelesMaj = Date.now(); etat.modelesVersion = 2;
     try {
       const r = await decouvrirModeles({ dossier: DOSSIER, journal, quotasAppris, tavilyCle: process.env.TAVILY_API_KEY,
         appeler: (systeme, utilisateur) => appelerEtage(reglages, 'fort', systeme, utilisateur, 400) });

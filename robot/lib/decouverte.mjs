@@ -1,7 +1,7 @@
-// Découverte automatique des modèles d'IA gratuits (une fois par semaine) : voir assistant/ia-modeles.mjs.
+// Découverte automatique des modèles d'IA gratuits (chaque jour) : voir assistant/ia-modeles.mjs.
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { CONNUS, PAS_TEXTE, estimer, organiser, modelesParDefaut } from '../../assistant/ia-modeles.mjs';
+import { CONNUS, PAS_TEXTE, estimer, organiser, modelesParDefaut, hautDeGamme, coherence } from '../../assistant/ia-modeles.mjs';
 import { rechercheWeb } from '../../assistant/enquete.mjs';
 
 const lire = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
@@ -40,12 +40,17 @@ async function essayer(fournisseur, id, cle) {
 // note d'un nouveau modèle : cherchée sur Internet, comparée aux notes connues (même échelle)
 async function noteDepuisInternet(id, connus, appeler, tavilyCle) {
   try {
-    const res = await rechercheWeb([`${id} Artificial Analysis Intelligence Index`, `${id} benchmark intelligence`], { tavilyCle, n: 6 });
+    // d'abord la source elle-même : la page du modèle et sa comparaison avec Helium
+    const pages = [];
+    for (const u of [`https://artificialanalysis.ai/articles/${id.replace(/-preview$/, '')}`, `https://artificialanalysis.ai/models/comparisons/${id.replace(/-preview$/, '')}-vs-gemini-helium`]) {
+      try { const p = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 (RadarFutur)' }, signal: AbortSignal.timeout(12000) }); if (p.ok) pages.push({ titre: u, contenu: (await p.text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 2500), long: true }); } catch { /* page absente */ }
+    }
+    const res = [...pages, ...await rechercheWeb([`${id} Artificial Analysis Intelligence Index`, `${id} benchmark intelligence`], { tavilyCle, n: 6 })];
     if (!res.length) return null;
     const r = await appeler(`On te donne des résultats de recherche sur le modèle d'IA « ${id} » et un tableau de notes de référence (Artificial Analysis Intelligence Index, version actuelle).
 Estime la note de « ${id} » SUR LA MÊME ÉCHELLE que le tableau, en t'appuyant sur les comparaisons trouvées (ex. « 20 points de plus que tel modèle »). Si les résultats ne permettent pas de l'estimer, réponds null.
 Réponds en JSON : {"note": nombre ou null, "justification": "une phrase"}`,
-      JSON.stringify({ references: connus.map(m => ({ modele: m.id, note: m.note })), resultats: res.map(x => ({ titre: x.titre, texte: String(x.contenu).slice(0, 700) })) }));
+      JSON.stringify({ references: connus.map(m => ({ modele: m.id, note: m.note })), resultats: res.map(x => ({ titre: x.titre, texte: String(x.contenu).slice(0, x.long ? 2500 : 700) })) }));
     const n = Number(r?.note);
     return Number.isFinite(n) && n > 0 && n < 100 ? Math.round(n) : null;
   } catch { return null; }
@@ -63,7 +68,7 @@ export async function decouvrirModeles({ dossier, appeler, journal, quotasAppris
   // un fournisseur injoignable : on garde ses modèles d'avant
   const fournisseursLus = new Set();
   for (const r of resultats) if (r) { for (const [f, id] of r) { trouves.push([f, id]); fournisseursLus.add(f); } }
-  const nouveaux = [], retires = [];
+  const nouveaux = [], retires = [], payants = [];
   const liste = [];
   for (const m of avant) if (!fournisseursLus.has(m.fournisseur)) liste.push(m);
   const references = avant.filter(m => !m.estime);
@@ -74,16 +79,21 @@ export async function decouvrirModeles({ dossier, appeler, journal, quotasAppris
     const connu = CONNUS[cle];
     const cleApi = fournisseur === 'gemini' ? process.env.GEMINI_API_KEY : process.env.GROQ_API_KEY;
     const essai = await essayer(fournisseur, id, cleApi);
-    if (!essai.ok) continue;                                    // payant ou inutilisable : ignoré
+    if (!essai.ok) { if (fournisseur === 'gemini' && /gratuite/.test(essai.raison)) payants.push(id); continue; }   // payant : retenu à part, réessayé demain
     let m = { cle, fournisseur, id, ...(connu || estimer(fournisseur, id)), ...(connu ? {} : { estime: true }) };
+    // un nouveau haut de gamme passe devant tout de suite ; sa vraie note le range dès qu'elle est connue
+    if (!connu && hautDeGamme(id)) m.note = Math.max(m.note, ...liste.map(x => x.note), ...references.map(x => x.note)) + 1;
     if (!connu) { const n = await noteDepuisInternet(id, references, appeler, tavilyCle); if (n) { m.note = n; m.estime = false; m.noteInternet = true; } }
     if (quotasAppris[cle]) m.rpd = quotasAppris[cle];
     liste.push(m); nouveaux.push(`${id} (note ${m.note})`);
   }
   for (const m of avant) if (fournisseursLus.has(m.fournisseur) && !trouves.some(([f, id]) => `${f}:${id}` === m.cle)) retires.push(m.id);
   if (!liste.length) return null;
+  // une note encore estimée est recherchée de nouveau (deux par jour au plus)
+  for (const m of liste.filter(x => x.estime && !nouveaux.some(n => n.startsWith(x.id + ' '))).slice(0, 2)) { const n = await noteDepuisInternet(m.id, references, appeler, tavilyCle); if (n) { m.note = n; m.estime = false; m.noteInternet = true; } }
+  coherence(liste);
   const organisation = organiser(liste);
-  await writeFile(fichierModeles(dossier), JSON.stringify({ maj: new Date().toISOString(), modeles: liste.sort((a, b) => b.note - a.note), organisation }, null, 1));
+  await writeFile(fichierModeles(dossier), JSON.stringify({ maj: new Date().toISOString(), modeles: liste.sort((a, b) => b.note - a.note), payants, organisation }, null, 1));
   journal.push(`Modèles IA : ${liste.length} utilisables${nouveaux.length ? `, nouveaux : ${nouveaux.join(', ')}` : ''}${retires.length ? `, retirés : ${retires.join(', ')}` : ''}`);
   return { nouveaux, retires };
 }
