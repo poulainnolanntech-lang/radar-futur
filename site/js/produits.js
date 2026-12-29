@@ -445,8 +445,9 @@
     const top = idx.filter(p => p.note !== null && p.confiance !== 'faible').sort((a, b) => b.note - a.note);
     const principales = ['smartphone', 'pc-portable', 'tv', 'ecouteurs', 'voiture-electrique', 'montre', 'console', 'aspirateur-robot'];
     zone.innerHTML = `<div class="tete-section"><h2>Le comparateur</h2><a class="lien-fleche" href="#/comparateur">${idx.length} produits fichés</a></div>
-      <div class="accueil-comparateur"><div class="ac-cats">${principales.map(id => cats.find(c => c.id === id)).filter(Boolean).map(c => `<a class="tuile-cat mini" data-fam="${esc(c.famille)}" href="#/comparateur/${c.id}">${iconeCat(c.id)}<span class="tc-nom">${esc(c.nom)}</span></a>`).join('')}<a class="tuile-cat mini plus" href="#/comparateur"><span class="tc-nom">Toutes les catégories</span></a></div>
-      <div class="ac-top">${principales.slice(0, 4).map(id => { const p = top.find(x => x.categorie === id); const c = cats.find(x => x.id === id); return p ? `<a class="ac-meilleur" href="#/produit/${id}/${encodeURIComponent(p.id)}"><small>Meilleur ${esc(c?.singulier || '')}</small>${vignette(p, 44)}<b>${esc(court(p.nom))}</b>${R().note(p.note, 36)}</a>` : ''; }).join('')}</div></div>`;
+      <div class="ac"><nav class="ac-cats" aria-label="Catégories">${principales.map(id => cats.find(c => c.id === id)).filter(Boolean).map(c => `<a data-fam="${esc(c.famille)}" href="#/comparateur/${c.id}">${iconeCat(c.id)}<span>${esc({ 'pc-portable': 'PC', 'voiture-electrique': 'Voitures', montre: 'Montres', ecouteurs: 'Écouteurs', console: 'Consoles', 'aspirateur-robot': 'Robots', tv: 'Télés' }[c.id] || c.nom)}</span></a>`).join('')}</nav>
+      <div class="ac-top">${principales.map(id => { const p = top.find(x => x.categorie === id), c = cats.find(x => x.id === id); return p ? `<a class="ac-meilleur" data-fam="${esc(c?.famille || '')}" href="#/produit/${id}/${encodeURIComponent(p.id)}">${R().note(p.note, 46)}<span><small>Meilleur${/^(paire|montre|voiture|console|télé$)/i.test(c?.singulier || '') ? 'e' : ''} ${esc(c?.singulier || '')}</small><b>${esc(court(p.nom))}</b></span></a>` : ''; }).join('')}</div>
+      <a class="ac-tout" href="#/comparateur">Toutes les catégories</a></div>`;
   }
 
   window.RFProduits = { pageComparateur, pageProduit, pageComparer, pageLabo, blocAccueil, majBarre, index, categories, fichesDe, carteProduit, iconeCat };

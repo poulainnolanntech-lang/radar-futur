@@ -372,11 +372,17 @@
     if ((j.current.wind_gusts_10m ?? 0) >= 60) return `Rafales à ${Math.round(j.current.wind_gusts_10m)} km/h`;
     return 'Pas de pluie dans les 12 prochaines heures';
   }
-  // Sur ordinateur, la scène (filmée en hauteur) garde sa vraie taille à droite. Le paysage continue à gauche :
-  // la même image, retournée une fois sur deux, donne un horizon sans coupure au lieu d'un fond vide.
-  function horizon(type, jour) {
-    const c = choixIllu(type, jour); if (!c || !matchMedia('(min-width: 861px)').matches) return '';
-    return [3, 2, 1, 0].map(k => `<img alt="" decoding="async" src="${c.vide || c.url}"${k % 2 ? ' class="miroir"' : ''}>`).join('');
+  // Sur ordinateur : la scène garde son cadre à gauche (jamais agrandie ni coupée), les prévisions sont à côté.
+  function previsionsOrdi(j) {
+    const h = j.hourly, d = j.daily, r = Math.round, i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= Date.now() - 36e5));
+    const ks = Array.from({ length: 12 }, (_, k) => i0 + k * 2).filter(k => k < h.time.length), ts = ks.map(k => h.temperature_2m[k]);
+    const bas = Math.min(...ts), ecart = Math.max(4, Math.max(...ts) - bas), y = t => 34 - (t - bas) / ecart * 26, x = n => (n + .5) / ks.length * 1200;
+    const pts = ts.map((t, n) => [x(n), y(t)]), trace = pts.reduce((a, [px, py], n) => { if (!n) return `M0 ${py} L${px} ${py}`; const [ax, ay] = pts[n - 1], m = (ax + px) / 2; return `${a} C${m} ${ay} ${m} ${py} ${px} ${py}`; }, '') + ` L1200 ${pts.at(-1)[1]}`;
+    const min = Math.min(...d.temperature_2m_min.slice(0, 6)), max = Math.max(...d.temperature_2m_max.slice(0, 6)), pc = v => (v - min) / Math.max(1, max - min) * 100;
+    return `<span class="mc-plus"><span class="mc-plus-titre">${phraseMeteo(j)}</span>
+      <span class="mc-courbe" style="--n:${ks.length}"><svg viewBox="0 0 1200 42" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mc-trait"><stop offset="0" stop-color="#ffb347"/><stop offset=".5" stop-color="#ff5fa2"/><stop offset="1" stop-color="#7b6bff"/></linearGradient></defs><path d="${trace}" fill="none" stroke="url(#mc-trait)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        ${ks.map((k, n) => { const p = h.precipitation_probability?.[k] ?? 0; return `<span><b>${r(h.temperature_2m[k])}°</b>${iconeMeteo(ciel(h.weather_code[k])[1], !!h.is_day?.[k], 26)}<em>${p >= 20 ? `${p} %` : ''}</em><small>${n ? `${new Date(h.time[k]).getHours()} h` : 'Maint.'}</small></span>`; }).join('')}</span>
+      <span class="mc-jours">${d.time.slice(1, 6).map((t, n) => `<span><small>${n ? new Date(`${t}T12:00`).toLocaleDateString('fr-FR', { weekday: 'long' }) : 'demain'}</small>${iconeMeteo(ciel(d.weather_code[n + 1])[1], true, 26)}<i>${r(d.temperature_2m_min[n + 1])}°</i><u><s style="left:${pc(d.temperature_2m_min[n + 1])}%;right:${100 - pc(d.temperature_2m_max[n + 1])}%"></s></u><b>${r(d.temperature_2m_max[n + 1])}°</b></span>`).join('')}</span></span>`;
   }
   async function meteoAccueil(zone) {
     if (!zone) return;
@@ -384,7 +390,7 @@
     if (!pos) {
       if (memoire.lire('meteo-accueil-non', false)) { zone.innerHTML = ''; return; }
       await carteIllus; const jour = new Date().getHours() >= 7 && new Date().getHours() < 19;
-      zone.innerHTML = `<section class="mc mc-choix" aria-label="Météo"><div class="mc-horizon" aria-hidden="true">${horizon('nuages', jour)}</div><div class="mc-decor" aria-hidden="true">${illu('nuages', jour)}</div>
+      zone.innerHTML = `<section class="mc mc-choix" aria-label="Météo"><div class="mc-decor" aria-hidden="true">${illu('nuages', jour)}</div>
         <div class="mc-tete"><div><h2>La météo de chez vous</h2><p>Le ciel du moment, les prochaines heures et demain, dès l’accueil.</p></div></div>
         <div class="mc-actions"><button type="button" class="bouton plein mc-ville">Choisir ma ville</button><button type="button" class="bouton discret mc-non">Pas maintenant</button></div></section>`;
       zone.querySelector('.mc-ville').onclick = () => fenetreLieu(() => meteoAccueil(document.getElementById('x-ciel-accueil')));
@@ -399,14 +405,13 @@
       const heures = [1, 3, 5, 7, 9, 11].map(k => i0 + k).filter(k => k < h.time.length);
       const [txtD, typeD] = ciel(d.weather_code[1]);
       zone.innerHTML = `<button type="button" class="mc" data-ciel="${type}" data-jour="${jour ? 1 : 0}" aria-label="Météo à ${esc(ville || 'votre position')} : ${r(c.temperature_2m)} degrés, ${txt}. Voir toutes les prévisions">
-        <span class="mc-horizon" aria-hidden="true">${horizon(type, jour)}</span>
         <span class="mc-decor" aria-hidden="true">${illu(type, jour)}</span>
         <span class="mc-tete"><span class="mc-lieu">${esc(ville || 'Chez vous')}</span>
           <span class="mc-temp">${r(c.temperature_2m)}°</span><b>${txt}</b>
           <span class="mc-detail">${r(d.temperature_2m_min[0])}° à ${r(d.temperature_2m_max[0])}°, ressenti ${r(c.apparent_temperature)}°</span></span>
         <span class="mc-phrase">${phraseMeteo(j)}</span>
         <span class="mc-heures">${heures.map(k => { const p = h.precipitation_probability?.[k] ?? 0; return `<span><small>${new Date(h.time[k]).getHours()} h</small>${iconeMeteo(ciel(h.weather_code[k])[1], !!h.is_day?.[k], 28)}<b>${r(h.temperature_2m[k])}°</b><em>${p >= 20 ? `${p} %` : ''}</em></span>`; }).join('')}
-          <span class="mc-demain"><small>Demain</small>${iconeMeteo(typeD, true, 28)}<b>${r(d.temperature_2m_max[1])}°</b><em title="${txtD}">${r(d.temperature_2m_min[1])}°</em></span></span></button>`;
+          <span class="mc-demain"><small>Demain</small>${iconeMeteo(typeD, true, 28)}<b>${r(d.temperature_2m_max[1])}°</b><em title="${txtD}">${r(d.temperature_2m_min[1])}°</em></span></span>${matchMedia('(min-width: 861px)').matches ? previsionsOrdi(j) : ''}</button>`;
       const carte = zone.querySelector('.mc'); carte.onclick = () => grandeMeteo(pos, j, ville);
       // Le décor bouge seulement en Wi-Fi ou sur ordinateur : sur le forfait, l'image suffit.
       if (navigator.connection?.type ? navigator.connection.type !== 'cellular' : matchMedia('(min-width: 861px)').matches) animerCiel(carte.querySelector('.mc-decor'), type, jour);
@@ -649,46 +654,57 @@
   }
 
   /* =================== Carte du monde des actus =================== */
-  let leaflet = null;
-  const chargerLeaflet = () => leaflet || (leaflet = new Promise((ok, ko) => {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l);
-    const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = () => ok(window.L); sc.onerror = ko; document.head.appendChild(sc);
-  }));
   const COULEURS = { ia: '#ff3d9a', robotique: '#13b5a6', informatique: '#3b82f6', electronique: '#f59e0b', automobile: '#ef4444', automatisation: '#8b5cf6', spatial: '#6366f1', emergentes: '#22c55e', telecom: '#06b6d4' };
   async function pageCarte(p) {
     const { main, esc, lienArticle, etat, rubrique, dateRelative } = R();
     document.title = 'La carte des actus — Radar Futur';
-    const periodes = { '24h': 24, semaine: 168, mois: 720 };
-    let periode = periodes[p] ? p : 'semaine';
-    main.innerHTML = `<header class="tete-page x-carte-tete"><h1>La carte des actus</h1><p>Où se passe l’actualité tech dans le monde. Touchez un point pour lire les articles.</p>
-      <div class="segments" id="x-carte-periode">${Object.keys(periodes).map(k => `<button type="button" data-p="${k}" aria-pressed="${k === periode}">${k === '24h' ? '24 h' : k === 'semaine' ? '7 jours' : '30 jours'}</button>`).join('')}</div></header>
-      <div class="x-carte lentille"><div id="x-carte-map"></div><div class="x-carte-liste" id="x-carte-liste"><p class="aide">Touchez un point sur la carte.</p></div></div>`;
-    let L;
-    try { L = await chargerLeaflet(); } catch { document.getElementById('x-carte-map').innerHTML = '<p class="aide" style="padding:20px">La carte n’a pas pu se charger. Vérifiez la connexion.</p>'; return; }
-    const sombre = document.documentElement.dataset.theme === 'sombre' || (document.documentElement.dataset.theme !== 'clair' && matchMedia('(prefers-color-scheme: dark)').matches);
-    const carte = L.map('x-carte-map', { worldCopyJump: true, zoomControl: true, attributionControl: true, minZoom: 2 }).setView([30, 10], 2);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 12, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', className: sombre ? 'x-tuiles-sombres' : 'x-tuiles-claires' }).addTo(carte);
-    const couche = L.layerGroup().addTo(carte);
-    const liste = document.getElementById('x-carte-liste');
-    const afficher = () => {
-      couche.clearLayers();
-      const arts = etat.articles.filter(a => a.lieu && (Date.now() - Date.parse(a.date)) / 36e5 < periodes[periode]);
-      const lieux = new Map();
-      for (const a of arts) { const k = `${a.lieu.lat.toFixed(1)},${a.lieu.lon.toFixed(1)}`; if (!lieux.has(k)) lieux.set(k, { lieu: a.lieu, arts: [] }); lieux.get(k).arts.push(a); }
-      for (const { lieu, arts: l } of lieux.values()) {
-        const c = COULEURS[l[0].rubrique] || '#7b52ff', taille = Math.min(46, 22 + l.length * 4);
-        const icone = L.divIcon({ className: '', iconSize: [taille, taille], html: `<span class="x-point" style="--c:${c};--t:${taille}px">${l.length > 1 ? l.length : ''}</span>` });
-        L.marker([lieu.lat, lieu.lon], { icon: icone, title: lieu.nom }).addTo(couche).on('click', () => {
-          liste.innerHTML = `<h2>${esc(lieu.nom)}</h2>${l.sort((x, y) => Date.parse(y.date) - Date.parse(x.date)).map(a => `<a class="x-carte-art" href="${lienArticle(a)}">${a.image?.url ? R().imgPhoto(a.image.url, 200, 'loading="lazy"') : ''}<span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court)} · ${dateRelative(a.date)}</small></span></a>`).join('')}`;
-          liste.scrollTop = 0; if (matchMedia('(max-width: 760px)').matches) liste.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+    const periodes = { '24h': 24, semaine: 168, mois: 720 }, noms = { '24h': '24 h', semaine: '7 jours', mois: '30 jours' };
+    let periode = periodes[p] ? p : 'semaine', rub = '', lieux = [], choisi = null, globe = null;
+    main.innerHTML = `<div class="gl"><header class="tete-page gl-tete"><h1>La carte des actus</h1><p>Tournez la Terre, touchez un lieu.</p>
+        <div class="segments" id="gl-periode">${Object.keys(periodes).map(k => `<button type="button" data-p="${k}" aria-pressed="${k === periode}">${noms[k]}</button>`).join('')}</div></header>
+      <div class="gl-scene" id="gl-scene"><div class="gl-zoom"><button type="button" data-z="1.7" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-z=".59" aria-label="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div></div>
+      <div class="gl-rubs" id="gl-rubs" role="group" aria-label="Filtrer par rubrique"></div>
+      <section class="gl-liste" id="gl-liste" aria-live="polite"></section>
+      <p class="gl-credit">Jour et nuit en temps réel. Images de la Terre : NASA. Frontières : Natural Earth.</p></div>`;
+    const el = i => document.getElementById(i), liste = el('gl-liste');
+    const ligne = (a, lieu) => `<a class="gl-art" href="${lienArticle(a)}">${a.image?.url ? R().imgPhoto(a.image.url, 240, 'loading="lazy"') : `<i style="--c:${COULEURS[a.rubrique] || '#7b52ff'}"></i>`}<span><b>${esc(a.titre)}</b><small>${lieu ? `${esc(a.lieu.nom.split(',')[0])} · ` : `${esc(rubrique(a.rubrique).court)} · `}${dateRelative(a.date)}</small></span></a>`;
+    const recents = l => [...l].sort((x, y) => Date.parse(y.date) - Date.parse(x.date));
+    function dessinerListe() {
+      if (choisi) {
+        const arts = recents(choisi.flatMap(l => l.arts)), nom = choisi.length > 1 ? `Autour de ${choisi[0].nom.split(',')[0]}` : choisi[0].nom;
+        liste.innerHTML = `<header><button type="button" class="gl-retour" aria-label="Tous les lieux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${esc(nom)}</h2><span>${arts.length} actu${arts.length > 1 ? 's' : ''}</span></header>${arts.slice(0, 40).map(a => ligne(a, choisi.length > 1)).join('')}`;
+        liste.querySelector('.gl-retour').onclick = () => { choisi = null; dessinerListe(); globe?.choisir(null); };
+        return;
       }
-      if (!lieux.size) liste.innerHTML = '<p class="aide">Aucune actu située pour cette période : le robot place les articles sur la carte petit à petit.</p>';
-      else liste.innerHTML = `<p class="aide">${arts.length} actu${arts.length > 1 ? 's' : ''} dans ${lieux.size} lieu${lieux.size > 1 ? 'x' : ''}. Touchez un point sur la carte.</p>`;
-    };
-    document.getElementById('x-carte-periode').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; periode = b.dataset.p; document.querySelectorAll('#x-carte-periode button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); afficher(); };
-    afficher();
-    setTimeout(() => carte.invalidateSize(), 200);
+      const tous = recents(lieux.flatMap(l => l.arts));
+      if (!tous.length) { liste.innerHTML = '<p class="aide">Aucune actu située pour ce choix. Essayez une période plus longue.</p>'; return; }
+      liste.innerHTML = `<header><h2>Là où ça bouge</h2><span>${lieux.length} lieu${lieux.length > 1 ? 'x' : ''}</span></header>
+        <div class="gl-villes">${lieux.slice(0, 10).map((l, i) => `<button type="button" data-l="${i}"><b>${esc(l.nom.split(',')[0])}</b><span>${l.arts.length}</span></button>`).join('')}</div>${tous.slice(0, 8).map(a => ligne(a, true)).join('')}`;
+    }
+    function ouvrir(groupe, aller = true) {
+      choisi = groupe; dessinerListe(); if (aller) globe?.aller(groupe);
+      if (matchMedia('(max-width: 900px)').matches) { const haut = el('gl-scene').getBoundingClientRect().top + scrollY - 78; window.scrollTo({ top: haut, behavior: R().mouvementReduit() ? 'auto' : 'smooth' }); }
+      liste.scrollTop = 0;
+    }
+    function calculer() {
+      const dans = etat.articles.filter(a => a.lieu && (Date.now() - Date.parse(a.date)) / 36e5 < periodes[periode]), m = new Map();
+      const rubs = etat.rubriques.filter(r => dans.some(a => a.rubrique === r.id)); if (rub && !rubs.some(r => r.id === rub)) rub = '';
+      el('gl-rubs').innerHTML = [{ id: '', court: 'Tout' }, ...rubs].map(r => `<button type="button" data-r="${esc(r.id)}" aria-pressed="${r.id === rub}" style="--c:${COULEURS[r.id] || 'var(--texte)'}">${esc(r.court || r.nom)}</button>`).join('');
+      for (const a of dans) { if (rub && a.rubrique !== rub) continue; const k = `${a.lieu.lat.toFixed(1)},${a.lieu.lon.toFixed(1)}`; if (!m.has(k)) m.set(k, { nom: a.lieu.nom, lat: a.lieu.lat, lon: a.lieu.lon, arts: [] }); m.get(k).arts.push(a); }
+      lieux = [...m.values()].sort((a, b) => b.arts.length - a.arts.length);
+      for (const l of lieux) { const n = {}; for (const a of l.arts) n[a.rubrique] = (n[a.rubrique] || 0) + 1; l.couleur = COULEURS[Object.keys(n).sort((a, b) => n[b] - n[a])[0]] || '#7b52ff'; l.n = l.arts.length; }
+      choisi = null; dessinerListe(); globe?.donner(lieux);
+    }
+    liste.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) ouvrir([lieux[b.dataset.l]]); });
+    el('gl-periode').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; periode = b.dataset.p; el('gl-periode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); calculer(); };
+    el('gl-rubs').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; const x = el('gl-rubs').scrollLeft; rub = b.dataset.r; calculer(); el('gl-rubs').scrollLeft = x; };
+    main.querySelector('.gl-zoom').onclick = e => { const b = e.target.closest('[data-z]'); if (b) globe?.zoomer(Number(b.dataset.z)); };
+    calculer();
+    try {
+      if (!window.RFGlobe) await new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = `js/globe.js${document.querySelector('script[src*="extras.js"]')?.src.match(/\?.*$/)?.[0] || ''}`; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+      const scene = el('gl-scene'); if (!scene) return;
+      globe = window.RFGlobe(scene, { choix: g => ouvrir(g, false), calme: R().mouvementReduit() }); globe.donner(lieux);
+    } catch { el('gl-scene')?.classList.add('sans-globe'); }
   }
 
   /* =================== Prix vus dans les bons plans =================== */
