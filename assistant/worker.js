@@ -132,10 +132,31 @@ async function meilleursGemini(env) {
   } catch { geminiCache.quand = Date.now() - 5 * 3600e3; }
   return geminiCache.liste;
 }
-// un modèle dont le quota du jour est atteint n'est plus essayé pendant une heure (réponse plus rapide)
+// Un modèle dont le quota du jour est atteint n'est plus essayé avant minuit chez Google (heure de Californie).
+// Cette mémoire est partagée (Cloudflare KV) : avant, chaque copie de l'assistant l'oubliait et redemandait pour rien.
 const enPause = new Map();
+let memoireLue = 0;
+function minuitGoogle() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date()).map(x => [x.type, Number(x.value)]));
+  return Date.now() + (86400 - ((p.hour % 24) * 3600 + p.minute * 60 + p.second)) * 1000 + 60e3;
+}
+async function lirePauses(env) {
+  if (!env.MEMOIRE || Date.now() - memoireLue < 60e3) return;
+  memoireLue = Date.now();
+  try { for (const [m, t] of Object.entries(await env.MEMOIRE.get('pauses', 'json') || {})) if (t > Date.now() && t > (enPause.get(m) || 0)) enPause.set(m, t); } catch { /* mémoire indisponible : on continue sans */ }
+}
+async function noterPause(env, fournisseur, modele, texte) {
+  const jour = /PerDay|per day|limit:\s*0\b/i.test(texte);
+  enPause.set(modele, jour ? (fournisseur === 'gemini' ? minuitGoogle() : Date.now() + 3600e3) : Date.now() + 60e3);
+  if (!jour || !env.MEMOIRE) return;
+  try {
+    const l = Object.fromEntries(Object.entries(await env.MEMOIRE.get('pauses', 'json') || {}).filter(([, t]) => t > Date.now()));
+    if (l[modele] >= enPause.get(modele) - 120e3) return;
+    l[modele] = enPause.get(modele); await env.MEMOIRE.put('pauses', JSON.stringify(l), { expirationTtl: 90000 });
+  } catch { /* tant pis : la pause reste en mémoire vive */ }
+}
 async function demanderIA(env, messages, { json = false, max = 900, niveau = 'moyen' } = {}) {
-  const niveaux = await organisationIA(env);
+  const niveaux = await organisationIA(env); await lirePauses(env);
   const essais = (await listeModeles(env, niveaux, niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
   if (!essais.length) throw new Error('IA saturée pour le moment');
   // Un seul modèle à la fois, mais s'il tarde, le suivant est lancé en parallèle : la première bonne réponse gagne.
@@ -159,7 +180,7 @@ async function demanderIA(env, messages, { json = false, max = 900, niveau = 'mo
     catch (e) { if (!arret.aborted) { derniere = `${modele} : ${trop ? 'trop lent' : 'réseau'}`; enPause.set(modele, Date.now() + 120e3); } return null; }
     if (!rep.ok) {
       derniere = `${modele} : ${rep.status}`;
-      if (rep.status === 429) { const t = await rep.text().catch(() => ''); enPause.set(modele, Date.now() + (/PerDay|per day|tokens per day|limit:\s*0\b/i.test(t) ? 3600e3 : 60e3)); }
+      if (rep.status === 429) await noterPause(env, fournisseur, modele, await rep.text().catch(() => ''));
       if (rep.status === 404) enPause.set(modele, Date.now() + 6 * 3600e3);
       return null;
     }
@@ -203,11 +224,12 @@ async function listeModeles(env, niveaux, niveau) {
 // Réponse écrite en direct (mot par mot, comme dans l'application Gemini) : le meilleur modèle disponible,
 // le suivant si le premier est saturé ou ne commence pas à écrire assez vite.
 async function diffuserIA(env, messages, { max = 900, niveau = 'fort' } = {}, surTexte) {
+  await lirePauses(env);
   const essais = (await listeModeles(env, await organisationIA(env), niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
   if (!essais.length) throw new Error('IA saturée pour le moment');
   essais.sort((x, y) => (x[0] === 'gemini' ? 0 : 1) - (y[0] === 'gemini' ? 0 : 1));   // Gemini d'abord, les autres seulement en secours
   const gem = () => essais[i]?.[0] === 'gemini';
-  // Les deux meilleurs modèles partent ensemble ; si aucun n'écrit au bout de 3 s, le suivant part aussi.
+  // Le meilleur modèle part seul. S'il n'écrit rien au bout de 2 s, le suivant part aussi : une question ne coûte plus deux demandes.
   // Le premier qui écrit gagne (les autres sont arrêtés) : on garde le modèle le plus intelligent qui répond vite.
   let derniere = '', gagnant = null, fini = false;
   const controles = [];
@@ -224,7 +246,7 @@ async function diffuserIA(env, messages, { max = 900, niveau = 'fort' } = {}, su
     if (!rep.ok) {
       derniere = `${modele} : ${rep.status}`;
       const t = await rep.text().catch(() => '');
-      if (rep.status === 429) enPause.set(modele, Date.now() + (/PerDay|per day|limit:\s*0\b/i.test(t) ? 3600e3 : 60e3));
+      if (rep.status === 429) await noterPause(env, fournisseur, modele, t);
       if (rep.status === 404 || rep.status === 400) enPause.set(modele, Date.now() + 6 * 3600e3);
       return null;
     }
@@ -270,9 +292,9 @@ async function diffuserIA(env, messages, { max = 900, niveau = 'fort' } = {}, su
         else if (gagnant === c) { fini = true; ko(new Error('Réponse interrompue')); }
         else if (!gagnant) lancer();
       });
-      minuterie = setTimeout(() => { if (gem()) lancer(); }, 3000);   // en parallèle : seulement un autre Gemini
+      minuterie = setTimeout(() => { if (gem()) lancer(); }, i === 1 ? 2000 : 3000);   // en parallèle : seulement un autre Gemini
     };
-    lancer(); setTimeout(() => { if (gem()) lancer(); }, 0);   // les deux meilleurs modèles partent ensemble
+    lancer();
   });
 }
 
@@ -612,6 +634,7 @@ async function voixDuSite(env, texte, h) {
   const cle = new Request(`https://voix.radar-futur.invalid/${encodeURIComponent(norm(texte).slice(0, 180))}/${texte.length}`);
   const cache = caches.default, deja = await cache.match(cle);
   if (deja) return new Response(deja.body, { headers: { ...h, 'Content-Type': 'audio/wav' } });
+  await lirePauses(env);
   for (const modele of await listeVoix(env)) {
     if (enPause.get(modele) > Date.now()) continue;
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
@@ -620,7 +643,7 @@ async function voixDuSite(env, texte, h) {
         generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } } } }),
       signal: AbortSignal.timeout(60000)
     }).catch(() => null);
-    if (!r || !r.ok) { if (r && (r.status === 429 || r.status === 404)) enPause.set(modele, Date.now() + 3600e3); continue; }
+    if (!r || !r.ok) { if (r?.status === 429) await noterPause(env, 'gemini', modele, await r.text().catch(() => '')); else if (r?.status === 404) enPause.set(modele, Date.now() + 3600e3); continue; }
     const b64 = (await r.json())?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
     if (!b64) continue;
     const bin = atob(b64), pcm = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) pcm[i] = bin.charCodeAt(i);

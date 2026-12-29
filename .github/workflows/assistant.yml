@@ -29,7 +29,14 @@ jobs:
         run: |
           test -n "$GROQ_API_KEY" || { echo "Secret GROQ_API_KEY vide"; exit 1; }
           node -e 'require("fs").writeFileSync("/tmp/secrets.json", JSON.stringify({ GROQ_API_KEY: process.env.GROQ_API_KEY, ...(process.env.TAVILY_API_KEY ? { TAVILY_API_KEY: process.env.TAVILY_API_KEY } : {}), ...(process.env.GEMINI_API_KEY ? { GEMINI_API_KEY: process.env.GEMINI_API_KEY } : {}) }))'
-          npx --yes wrangler@4 deploy assistant/worker.js --name radar-futur-assistant --compatibility-date 2026-12-01 --var SITE:https://poulainnolanntech-lang.github.io/radar-futur/ --var LIMITE_JOUR:300 --secrets-file /tmp/secrets.json
+          # mémoire partagée : les modèles épuisés ne sont plus redemandés avant le lendemain
+          lire() { npx --yes wrangler@4 kv namespace list 2>/dev/null | node -e 'let t="";process.stdin.on("data",d=>t+=d).on("end",()=>{const l=JSON.parse(t.slice(t.indexOf("[")));process.stdout.write(l.find(x=>x.title==="radar-futur-memoire")?.id||"")})'; }
+          ID=$(lire || true)
+          if [ -z "$ID" ]; then npx --yes wrangler@4 kv namespace create radar-futur-memoire || true; ID=$(lire || true); fi
+          printf 'name = "radar-futur-assistant"\nmain = "assistant/worker.js"\ncompatibility_date = "2026-12-01"\nworkers_dev = true\n[vars]\nSITE = "https://poulainnolanntech-lang.github.io/radar-futur/"\nLIMITE_JOUR = "300"\n' > /tmp/w.toml
+          if [ -n "$ID" ]; then printf '[[kv_namespaces]]\nbinding = "MEMOIRE"\nid = "%s"\n' "$ID" >> /tmp/w.toml; else echo "Mémoire partagée indisponible"; fi
+          cp /tmp/w.toml wrangler.toml
+          npx --yes wrangler@4 deploy --config wrangler.toml --secrets-file /tmp/secrets.json
           rm -f /tmp/secrets.json
           npx --yes wrangler@4 secret list --name radar-futur-assistant
       - name: Vérifier le vote des sources
@@ -38,11 +45,11 @@ jobs:
         run: |
           sleep 15
           # mêmes demandes que le site : on voit les vraies étapes, puis la réponse
-          for Q in 'Quelles sont les dernieres actualites ?' 'C est quoi le Tesla Cybercab ?' 'Comment fonctionne un trou noir ?'; do
+          for Q in 'Comment fonctionne un trou noir ?'; do   # une seule question : chaque essai consomme le quota du site
             echo "== $Q"
             curl -s -X POST https://radar-futur-assistant.nolann-nxt.workers.dev/ -H 'Content-Type: application/json' -H 'Origin: https://poulainnolanntech-lang.github.io' -d "{\"action\":\"question\",\"flux\":true,\"question\":\"$Q\"}" | grep -E '"(etape|fin|erreur)"' | cut -c1-700
           done
-          for P in 'Nothing Phone 3' 'Dyson V15 Detect' 'Sony WH-1000XM6'; do
+          for P in ${{ github.event_name == 'workflow_dispatch' && '"Nothing Phone 3"' || '' }}; do
             echo "== fiche $P"
             curl -s -X POST https://radar-futur-assistant.nolann-nxt.workers.dev/ -H 'Content-Type: application/json' -H 'Origin: https://poulainnolanntech-lang.github.io' -d "{\"action\":\"fiche\",\"flux\":true,\"actualiser\":true,\"produit\":\"$P\"}" | grep -E '"(etape|fin|erreur)"' | cut -c1-2600
           done
