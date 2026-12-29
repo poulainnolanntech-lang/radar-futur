@@ -1287,8 +1287,19 @@
   });
   const choixVoix = $('#choix-voix'); if (choixVoix) choixVoix.onchange = e => { memoire.ecrire('voix', e.target.value); lecteur.essai(); };
   $('#essai-voix')?.addEventListener('click', () => lecteur.essai());
+  /* La fenêtre de partage d'Android montre l'icône que le téléphone a retenue pour l'adresse EXACTE du site.
+     On se place un instant à cette adresse et on redéclare l'icône : il remplace alors l'ancienne. */
+  const poserIcone = v => { document.querySelectorAll('link[rel="icon"]').forEach(l => l.remove()); for (const [f, t] of [['icone-192', '192x192'], ['favicon-64', '64x64']]) { const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png'; l.sizes = t; l.href = `icones/${f}.png?v=${v}`; document.head.appendChild(l); } };
+  async function rafraichirIcone() {
+    const avant = location.href, etatAvant = history.state;
+    try { history.replaceState(etatAvant, '', baseSite()); poserIcone(`planete-${Date.now()}`); await new Promise(ok => setTimeout(ok, 900)); } catch { /* sans gravité : seule l'icône du partage en dépend */ }
+    finally { try { history.replaceState(etatAvant, '', avant.replace(/\?source=application/, '')); } catch { /* idem */ } }
+  }
+  // une seule fois par appareil, dès l'ouverture : l'icône est déjà bonne quand on partage
+  addEventListener('load', () => { if (memoire.lire('icone-planete', 0) === 2 || (location.hash && location.hash !== '#/')) return; setTimeout(() => rafraichirIcone().then(() => memoire.ecrire('icone-planete', 2)), 2500); });
   $('#partager-site')?.addEventListener('click', async () => {
     const url = baseSite();
+    await rafraichirIcone();
     try { if (navigator.share) await navigator.share({ title: 'Radar Futur', text: 'L’actualité high-tech expliquée par l’IA, avec des tests et un Labo pour comparer les produits.', url }); else { await navigator.clipboard.writeText(url); toast('Lien du site copié'); } } catch { /* partage annulé */ }
   });
   $('#effacer-historique').onclick = () => { lus = {}; memoire.ecrire('lus', {}); toast('Historique effacé'); };
