@@ -116,7 +116,8 @@
     return esc(v);
   }
   const barreNote = n => n === null || n === undefined ? '<span class="nc">—</span>' : `<span class="barre-note" style="--v:${n}"><i></i><b>${String(n).replace('.', ',')}</b></span>`;
-  const confiance = f => f.confiance ? `<span class="confiance ${f.confiance === 'élevée' ? 'haute' : f.confiance === 'faible' ? 'basse' : ''}" title="Fiabilité des informations trouvées">${f.confiance === 'élevée' ? 'Données complètes' : f.confiance === 'faible' ? 'Peu de données' : 'Données partielles'}</span>` : '';
+  const confiance = f => { if (!f.confiance) return ''; const t = f.trouvees ?? Object.keys(f.specs || {}).length, n = f.attendues;
+    return `<span class="confiance ${f.confiance === 'élevée' ? 'haute' : f.confiance === 'faible' ? 'basse' : ''}" title="Caractéristiques trouvées dans les sources${f.manquants?.length ? `. Introuvables : ${R().esc(f.manquants.join(', '))}` : ''}">${n && t < n ? `${t} infos sur ${n}` : f.confiance === 'élevée' ? 'Fiche complète' : `${t} infos trouvées`}</span>`; };
   const boutonComparer = (f, s = lireSelection()) => `<button type="button" class="bouton-comparer" data-cmp="${R().esc(f.id)}" data-cat="${f.categorie}" aria-pressed="${s.cat === f.categorie && s.ids.includes(f.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg><span>Comparer</span></button>`;
   document.addEventListener('click', async e => {
     const b = e.target.closest('[data-cmp][data-cat]'); if (!b) return;

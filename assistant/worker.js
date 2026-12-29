@@ -12,7 +12,7 @@
 //  - outil       : outils IA des articles (points cles, impact, pour/contre, quiz, contexte, FAQ, traduction, explication)
 import { categorie, CATEGORIES } from './categories.mjs';
 import { organiser, modelesParDefaut } from './ia-modeles.mjs';
-import { ficheComplete, trouverCategorie, correspondance, identifiantProduit, tavily, wikipedia, rechercheWeb } from './enquete.mjs';
+import { ficheComplete, mesurer, trouverCategorie, correspondance, identifiantProduit, tavily, wikipedia, rechercheWeb } from './enquete.mjs';
 import { consigneExploration, dossierExploration, texteExploration, nettoyerExploration, consigneDuel, nettoyerDuel, consigneQuestions, nettoyerQuestions, consigneResultat, nettoyerResultat, jsonPartiel, slugExploration } from './explorer.mjs';
 const MODELES = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 let cacheArticles = { quand: 0, liste: [] };
@@ -489,7 +489,17 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
     const connu = chercherDansCatalogue(index, nom, catDemandee);
     if (connu) {
       const f = await ficheCatalogue(env, connu.id, connu.categorie);
-      if (f) { etape('Fiche trouvée dans le catalogue'); return { fiche: f, depuisCatalogue: true, similaires: similaires(index, f) }; }
+      if (f) {
+        const cf = categorie(f.categorie), m = mesurer(cf, f.specs || {}), dejaC = lireCache(`complete:${f.id}`); if (dejaC) return dejaC;
+        // Une fiche complète sort tout de suite. Une fiche à trous est complétée maintenant, au lieu d'être montrée telle quelle.
+        if (m.confiance === 'élevée' || !env.TAVILY_API_KEY) { etape('Fiche complète trouvée dans le catalogue'); return { fiche: { ...f, ...m }, depuisCatalogue: true, similaires: similaires(index, f) }; }
+        etape(`Fiche du catalogue incomplète (${m.trouvees} infos sur ${m.attendues}) : je la complète sur Internet`);
+        const dem = (systeme, utilisateur, max) => demanderIA(env, [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }], { json: true, max, niveau: 'fort' });
+        const n = await ficheComplete(f.nom, f.categorie, dem, { tavilyCle: env.TAVILY_API_KEY, max: 16000, etape }).catch(() => null);
+        if (!n) return { fiche: { ...f, ...m }, depuisCatalogue: true, similaires: similaires(index, f) };
+        const specs = { ...f.specs, ...n.specs }, fiche = { ...f, ...n, id: f.id, nom: f.nom, image: f.image || n.image, specs, ...mesurer(cf, specs), manquants: cf.specs.filter(x => specs[x.cle] === undefined).map(x => x.nom) };
+        return ecrireCache(`complete:${f.id}`, { fiche, depuisCatalogue: true, similaires: similaires(index, fiche) });
+      }
     }
     const cle = `fiche:${catDemandee}:${norm(nom)}`, deja = lireCache(cle); if (deja) return deja;
     const demander = (systeme, utilisateur, max) => demanderIA(env, [{ role: 'system', content: systeme }, { role: 'user', content: utilisateur }], { json: true, max, niveau: 'fort' });
@@ -497,7 +507,7 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
     const cat = catDemandee || await trouverCategorie(nom, demander);
     if (!cat) throw new Error(`« ${nom} » ne correspond à aucune catégorie high-tech prise en charge (smartphones, PC, TV, audio, voitures électriques…). Précisez le modèle.`);
     // 3. enquete sur Internet + fiche par l'IA
-    const fiche = await ficheComplete(nom, cat, demander, { tavilyCle: env.TAVILY_API_KEY, max: 8000, etape });
+    const fiche = await ficheComplete(nom, cat, demander, { tavilyCle: env.TAVILY_API_KEY, max: 16000, etape });
     fiche.aLaDemande = true;
     return ecrireCache(cle, { fiche, depuisCatalogue: false, similaires: similaires(index, fiche) });
   }

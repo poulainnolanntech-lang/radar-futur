@@ -120,16 +120,16 @@ export async function presse(nom) {
 }
 
 /* ---------- 4. Recherche web Tavily (facultative) ---------- */
-export async function tavily(cle, requete, n = 6) {
+export async function tavily(cle, requete, n = 6, { pages = false } = {}) {
   if (!cle) return [];
   try {
     const r = await fetch('https://api.tavily.com/search', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cle}` },
-      body: JSON.stringify({ query: requete, search_depth: 'basic', max_results: n, include_answer: false }), signal: AbortSignal.timeout(20000)
+      body: JSON.stringify({ query: requete, search_depth: 'basic', max_results: n, include_answer: false, ...(pages ? { include_raw_content: 'text' } : {}) }), signal: AbortSignal.timeout(20000)
     });
     if (!r.ok) return [];
     const j = await r.json();
-    return (j.results || []).map(x => ({ titre: decoder(x.title), url: x.url, contenu: coupe(decoder(x.content), 700) })).filter(x => x.url && x.contenu);
+    return (j.results || []).map(x => ({ titre: decoder(x.title), url: x.url, contenu: coupe(decoder(x.content), pages ? 1500 : 700), page: pages && typeof x.raw_content === 'string' ? x.raw_content : '' })).filter(x => x.url && x.contenu);
   } catch { return []; }
 }
 
@@ -183,6 +183,37 @@ export async function rechercheWeb(requetes, { tavilyCle = '', n = 8 } = {}) {
   return res.filter((x, i, t) => x.contenu && t.findIndex(y => y.url === x.url) === i).slice(0, n);
 }
 
+/* ---------- Lecture d'une page entière ---------- */
+// Une fiche technique tient souvent sur une seule page, mais noyée dans les menus, les avis et la publicité.
+// On garde les passages où les caractéristiques cherchées et les valeurs chiffrées sont les plus serrées.
+const UNITES = /\d[\d\s.,]*\s?(mah|wh|hz|go|gb|to|tb|mpx|mp|megapixels?|pouces|inch|mm|cm|kg|g|w|kw|kwh|km|h|heures|nits|cd|db|lumens?|ghz|mhz|nm|l|litres?|ans|€|eur|px|pa|bar|%|"|″)(?![a-z])/gi;
+export function passagesUtiles(page, specs, nom, max = 3600) {
+  const lignes = String(page || '').replace(/\r/g, '').split(/\n+|(?<=[.!?])\s+(?=[A-ZÉÈ])/).map(l => l.replace(/\s+/g, ' ').trim()).filter((l, i, t) => l.length > 1 && l !== t[i - 1]);
+  if (!lignes.length) return '';
+  const cles = [...new Set(specs.flatMap(x => mots(x.nom)).filter(m => m.length > 3 && !['jour', 'mises', 'promises', 'taille', 'type', 'nombre', 'annoncee', 'annonce', 'date', 'maximale'].includes(m)))], modele = mots(nom).filter(m => /\d/.test(m));
+  const points = lignes.map(l => { const t = sansAccents(l); return Math.min(6, (t.match(UNITES) || []).length * 1.5 + cles.filter(c => t.includes(c)).length) + (modele.length && modele.every(m => t.includes(m)) ? 1 : 0); });
+  // fenêtre glissante : une valeur est souvent sur la ligne qui suit son nom
+  const lisse = points.map((_, i) => points.slice(Math.max(0, i - 2), i + 3).reduce((a, b) => a + b, 0));
+  const pris = new Set(); let n = 0;
+  for (const i of lisse.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]).filter(x => x[0] > 1.5).map(x => x[1])) {
+    for (let k = Math.max(0, i - 1); k <= Math.min(lignes.length - 1, i + 1); k++) if (!pris.has(k)) { const t = Math.min(lignes[k].length, 400); if (n + t > max) return ranger(); pris.add(k); n += t + 1; }
+  }
+  return ranger();
+  function ranger() { return [...pris].sort((a, b) => a - b).map(k => lignes[k].slice(0, 400)).join('\n'); }
+}
+const hote = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'Web'; } };
+// Cherche des fiches techniques, lit les pages en entier, et garde celles qui parlent du bon modèle
+async function pagesTechniques(cle, requete, nom, specs, n = 5) {
+  const l = await tavily(cle, requete, n + 2, { pages: true });
+  const bonnes = l.filter(x => correspondance(nom, `${x.titre} ${x.url.replace(/[-_/]+/g, ' ')}`) >= 0.6 || correspondance(nom, x.contenu) >= 0.99).slice(0, n);
+  const res = await Promise.all(bonnes.map(async (x, i) => {
+    const page = x.page.length > 600 ? x.page : i < 3 ? await lirePageTexte(x.url, 40000) : '';
+    const utile = passagesUtiles(page, specs, nom);
+    return { titre: x.titre, url: x.url, contenu: utile.length > x.contenu.length ? utile : x.contenu };
+  }));
+  return res.sort((a, b) => (b.contenu.match(UNITES) || []).length - (a.contenu.match(UNITES) || []).length);
+}
+
 /* ---------- Dossier complet ---------- */
 export async function enqueter(nom, idCategorie, { tavilyCle = '', avecTavily = true, etape = () => {} } = {}) {
   const cat = categorie(idCategorie);
@@ -190,12 +221,12 @@ export async function enqueter(nom, idCategorie, { tavilyCle = '', avecTavily = 
   etape(`Recherche de « ${nom} » : ${mobile ? 'GSMArena, ' : ''}Wikipédia et tests de la presse…`);
   const [wiki, gsm, articles] = await Promise.all([wikipedia(nom), mobile ? gsmarena(nom) : null, presse(nom)]);
   etape(`Trouvé : ${[gsm && 'fiche technique GSMArena', wiki && 'Wikipédia', articles.length && `${articles.length} article${articles.length > 1 ? 's' : ''} de presse`].filter(Boolean).join(', ') || 'peu de choses'}`);
-  // La recherche web (quota limite) ne sert que si les sources gratuites sont maigres
-  const maigre = !gsm && (!wiki || wiki.infobox.length < 300);
-  const veutWeb = avecTavily && tavilyCle && (maigre || articles.length < 3);
-  if (veutWeb) etape('Recherche complémentaire sur Internet (fiche technique, prix, tests)…');
+  // Sans fiche GSMArena, on va lire de vraies fiches techniques en entier (une seule bonne page suffit souvent).
+  const veutWeb = avecTavily && tavilyCle && (!gsm || articles.length < 3);
+  if (veutWeb) etape('Lecture des fiches techniques sur Internet…');
   const web = veutWeb
-    ? await tavily(tavilyCle, `${nom} ${cat ? cat.singulier : ''} fiche technique caractéristiques prix test note`) : [];
+    ? await pagesTechniques(tavilyCle, `${nom} ${cat ? cat.singulier : ''} fiche technique complète caractéristiques prix`, nom, cat?.specs || []) : [];
+  if (web.length) etape(`Fiches lues : ${[...new Set(web.map(w => hote(w.url)))].slice(0, 4).join(', ')}`);
   const sources = [
     ...(gsm ? [{ nom: 'GSMArena', titre: gsm.titre, url: gsm.lien }] : []),
     ...(wiki ? [{ nom: 'Wikipédia', titre: wiki.titre, url: wiki.lien }] : []),
@@ -217,19 +248,19 @@ RÈGLES :
 - "notes" : une note sur 10 (une décimale) par critère, justifiée par les caractéristiques et l'avis de la presse, en comparant aux produits actuels
   de la même catégorie. Note null si les sources ne permettent pas de juger ce critère. Sois exigeant : 9+ = parmi les meilleurs du marché.
 - "notesPresse" : seulement les notes EXPLICITES trouvées dans les sources (ex. « 8/10 », « 4,5/5 », « 17/20 »), avec le média.
-- "confiance" : "élevée" si fiche technique complète et plusieurs tests, "moyenne" si partiel, "faible" si très peu d'informations.
+- Lis TOUTES les pages fournies : une valeur absente d'une source est souvent dans une autre. Ne laisse null que ce qui n'est écrit nulle part.
 - Si le dossier parle d'un AUTRE modèle (génération différente, autre taille), ne reprends pas ses caractéristiques.
 Caractéristiques attendues (clé : nom [type, unité]) :
 ${cat.specs.map(s => `${s.cle} : ${s.nom} [${s.type}${s.unite ? ', ' + s.unite : ''}]`).join('\n')}
 Critères à noter (clé : nom) : ${cat.criteres.map(c => `${c.cle} : ${c.nom}`).join(' ; ')}
-Réponds en JSON : {"nom":"nom commercial exact","marque":"","gamme":"entrée de gamme|milieu de gamme|haut de gamme","resume":"2 phrases","specs":{},"notes":{},"notesPresse":[{"media":"","note":"8/10"}],"pointsForts":["3 à 5"],"pointsFaibles":["2 à 4"],"pourQui":"une phrase","verdict":"2 phrases","confiance":"","manquants":["caractéristiques importantes introuvables"]}`;
+Réponds en JSON : {"nom":"nom commercial exact","marque":"","gamme":"entrée de gamme|milieu de gamme|haut de gamme","resume":"2 phrases","specs":{},"notes":{},"notesPresse":[{"media":"","note":"8/10"}],"pointsForts":["3 à 5"],"pointsFaibles":["2 à 4"],"pourQui":"une phrase","verdict":"2 phrases"}`;
 }
 
 export function texteDossier(d, max = 9000) {
   const parts = [`PRODUIT CHERCHÉ : ${d.nom}`];
   if (d.gsmarena) parts.push(`FICHE TECHNIQUE (GSMArena, ${d.gsmarena.titre}) :\n${d.gsmarena.specs}`);
-  if (d.wikipedia) parts.push(`WIKIPÉDIA (${d.wikipedia.titre}) :\n${d.wikipedia.infobox ? 'Infobox :\n' + d.wikipedia.infobox + '\n' : ''}${coupe(d.wikipedia.texte, 2200)}`);
-  if (d.web?.length) parts.push(`EXTRAITS DU WEB :\n${d.web.map(w => `- ${w.titre} (${w.url}) : ${w.contenu}`).join('\n')}`);
+  if (d.web?.length) parts.push(`FICHES ET PAGES WEB :\n${d.web.map(w => `- ${w.titre} (${w.url}) : ${w.contenu}`).join('\n')}`);
+  if (d.wikipedia) parts.push(`WIKIPÉDIA (${d.wikipedia.titre}) :\n${d.wikipedia.infobox ? 'Infobox :\n' + d.wikipedia.infobox + '\n' : ''}${coupe(d.wikipedia.texte, d.web?.length ? 1200 : 2200)}`);
   if (d.presse?.length) parts.push(`TITRES DE TESTS DE LA PRESSE :\n${d.presse.map(p => `- ${p.source ? p.source + ' : ' : ''}${p.titre}${p.date ? ' (' + p.date + ')' : ''}`).join('\n')}`);
   return coupe(parts.join('\n\n'), max);
 }
@@ -243,6 +274,12 @@ export function noteSur10(texte) {
   if (m && +m[2] > 0 && +m[1] <= +m[2]) return Math.round(+m[1] / +m[2] * 100) / 10;
   m = t.match(/(\d+(?:\.\d+)?)\s*%/);
   return m && +m[1] <= 100 ? Math.round(+m[1]) / 10 : null;
+}
+
+// Fiabilité mesurée, pas déclarée par l'IA : la part des caractéristiques réellement trouvées
+export function mesurer(cat, specs) {
+  const total = cat.specs.length, trouvees = cat.specs.filter(x => specs[x.cle] !== undefined).length, part = trouvees / total;
+  return { trouvees, attendues: total, confiance: part >= .75 ? 'élevée' : part >= .45 ? 'moyenne' : 'faible' };
 }
 
 export function nettoyerFicheProduit(r, cat, dossier) {
@@ -270,7 +307,7 @@ export function nettoyerFicheProduit(r, cat, dossier) {
     gamme: /entr/i.test(r?.gamme) ? 'entrée de gamme' : /haut/i.test(r?.gamme) ? 'haut de gamme' : /milieu|moyen/i.test(r?.gamme) ? 'milieu de gamme' : '',
     resume: enTexte(r?.resume).slice(0, 400), specs, notes, note, noteCriteres, notesPresse, moyennePresse,
     pointsForts: liste(r?.pointsForts), pointsFaibles: liste(r?.pointsFaibles), pourQui: enTexte(r?.pourQui).slice(0, 300), verdict: enTexte(r?.verdict).slice(0, 500),
-    confiance: /lev/i.test(r?.confiance) ? 'élevée' : /faible/i.test(r?.confiance) ? 'faible' : 'moyenne', manquants: liste(r?.manquants),
+    ...mesurer(cat, specs), manquants: cat.specs.filter(x => specs[x.cle] === undefined).map(x => x.nom),
     sources: dossier.sources.slice(0, 12), majLe: new Date().toISOString()
   };
 }
@@ -285,20 +322,25 @@ export async function ficheComplete(nom, idCategorie, demander, options = {}) {
   etape('L’IA lit les sources et note chaque critère…');
   let r = await demander(consigneFiche(cat), texteDossier(dossier, options.max || 9000), 1800);
   let fiche = nettoyerFicheProduit(r, cat, dossier);
-  // Trop de caractéristiques manquantes : une recherche ciblée sur ce qui manque, puis la fiche est complétée
-  const manque = cat.specs.filter(x => fiche.specs[x.cle] === undefined);
-  if (options.tavilyCle && manque.length > cat.specs.length * 0.35) {
-    etape(`${manque.length} caractéristiques manquantes : recherche ciblée sur Internet…`);
-    const plus = await tavily(options.tavilyCle, `${nom} ${manque.slice(0, 6).map(x => x.nom).join(' ')} caractéristiques techniques`, 6).catch(() => []);
+  // Il reste des cases vides : on cherche précisément celles-là, dans d'autres pages, et on complète sans rien effacer
+  const vides = () => cat.specs.filter(x => fiche.specs[x.cle] === undefined);
+  if (options.tavilyCle && vides().length > Math.max(1, cat.specs.length * 0.12)) {
+    const manque = vides();
+    etape(`Il manque ${manque.length} caractéristiques (${manque.slice(0, 3).map(x => x.nom.toLowerCase()).join(', ')}${manque.length > 3 ? '…' : ''}) : je les cherche ailleurs`);
+    const vues = new Set((dossier.web || []).map(w => w.url));
+    const plus = (await pagesTechniques(options.tavilyCle, `${nom} ${manque.slice(0, 7).map(x => x.nom).join(' ')} specifications`, nom, manque, 5).catch(() => [])).filter(w => !vues.has(w.url));
     if (plus.length) {
-      dossier.web = [...(dossier.web || []), ...plus]; dossier.tavilyUtilise = true;
-      dossier.sources.push(...plus.map(w => ({ nom: (() => { try { return new URL(w.url).hostname.replace(/^www\./, ''); } catch { return 'Web'; } })(), titre: w.titre, url: w.url })).filter(x => x.url && !dossier.sources.some(y => y.url === x.url)));
-      etape('L’IA complète la fiche avec ces nouvelles sources…');
-      const r2 = await demander(consigneFiche(cat), texteDossier(dossier, options.max || 9000), 1800).catch(() => null);
-      const f2 = r2 && nettoyerFicheProduit(r2, cat, dossier);
-      if (f2 && Object.keys(f2.specs).length >= Object.keys(fiche.specs).length) fiche = f2;
+      dossier.tavilyUtilise = true;
+      dossier.sources.unshift(...plus.map(w => ({ nom: hote(w.url), titre: w.titre, url: w.url })).filter(x => !dossier.sources.some(y => y.url === x.url)));
+      const consigne = `Tu complètes la fiche technique de « ${nom} » (${cat.singulier}) à partir de pages web. Ne donne QUE les valeurs écrites dans ces pages pour CE modèle exact, sinon null. N'invente rien.
+Caractéristiques cherchées (clé : nom [type, unité]) :\n${manque.map(x => `${x.cle} : ${x.nom} [${x.type}${x.unite ? ', ' + x.unite : ''}]`).join('\n')}
+Valeurs "nombre" : un nombre seul dans l'unité demandée. "prix" : prix de lancement en France en euros. "sortie" : "AAAA-MM".
+Réponds en JSON : {"specs":{}}`;
+      const r2 = await demander(consigne, texteDossier({ nom, web: plus }, options.max || 9000), 700).catch(() => null);
+      if (r2) { const f2 = nettoyerFicheProduit({ specs: r2.specs || r2 }, cat, dossier); fiche.specs = { ...f2.specs, ...fiche.specs }; }
     }
   }
+  Object.assign(fiche, mesurer(cat, fiche.specs), { manquants: vides().map(x => x.nom), sources: dossier.sources.slice(0, 12) });
   // Photo libre de droits de Wikipedia (avec son credit)
   if (dossier.wikipedia?.image && correspondance(nom, dossier.wikipedia.titre) >= 0.75) {
     const c = await creditCommons(dossier.wikipedia.image.fichier).catch(() => null);
