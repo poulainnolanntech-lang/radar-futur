@@ -2948,3 +2948,15 @@ button.mc:active { transform: scale(.985); }
 }
 
 .pp-chiffres small.sur { color: var(--bon); font-weight: 600; } .pp-chiffres small.doute { color: var(--moyen); font-weight: 600; }
+
+/* ---------- r45 : la barre de recherche se lit, partout ---------- */
+#champ-recherche { background: var(--surface) !important; color: var(--texte) !important; border: 1px solid var(--ligne-forte) !important; box-shadow: none !important; }
+#champ-recherche:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-voile) !important; }
+#champ-recherche::placeholder { color: var(--doux); opacity: 1; }
+.recherche > svg { z-index: 1; color: var(--doux); }
+@media (max-width: 860px) {
+  /* ouverte, elle prend toute la barre : le logo et les boutons lui laissent la place */
+  .entete.recherche-ouverte > *:not(.recherche) { visibility: hidden; }
+  .entete.recherche-ouverte .recherche { z-index: 3; }
+  .entete.recherche-ouverte #champ-recherche { height: 42px; font-weight: 500; }
+}
