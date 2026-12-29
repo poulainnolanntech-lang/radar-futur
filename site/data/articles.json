@@ -1,5 +1,64 @@
 [
  {
+  "id": "69b2bdcb8b",
+  "titre": "Claude : Anthropic admet une collecte de données cachée sur PC et mobiles",
+  "titreOriginal": "Anthropic avoue : en plus des PC, Claude vous espionnait sur Android et iOS",
+  "chapo": "L'outil d'IA Claude intègre un module de diagnostic non annoncé qui collecte des métadonnées système sur les appareils des utilisateurs, y compris sur Android et iOS.",
+  "resume": "Anthropic a révélé l'existence d'Umber Finch, un outil intégré à son application Claude pour détecter les fermes de comptes. Ce module collectait des informations techniques sur les appareils sans consentement explicite, avant d'être retiré dans les dernières mises à jour.",
+  "corps": [
+   "Depuis le 28 décembre 2026, la communauté technique s'indigne de la découverte d'Umber Finch, un programme d'analyse intégré en cachette dans l'application Claude d'Anthropic. Initialement identifié sur les versions bureau, l'outil s'avère également présent sur les applications mobiles Android et iOS. Selon l'entreprise, ce module servait à repérer les « fermes de comptes » et les reventes d'accès, une pratique interdite par les conditions d'utilisation. Cependant, les données collectées dépassaient le strict nécessaire pour cette identification, ce qui a provoqué une vive réaction des utilisateurs soucieux de leur vie privée.",
+   "La liste des informations recueillies par Umber Finch est détaillée : identifiants matériels hachés, type de processeur, mémoire, carte graphique, version du système d'exploitation, état du chiffrement et présence d'un VPN. L'outil ne lisait pas le contenu des conversations ni les frappes au clavier, mais il cartographiait la configuration technique de l'appareil. Anthropic précise que ce test concernait moins de 10 % des comptes individuels (Free, Pro, Max, Ultra), excluant les offres Team et Enterprise. L'entreprise assure que les données sont en cours de suppression et que la mise à jour de l'application supprime définitivement le module, bien que la vérification de cette suppression repose sur la confiance accordée à l'éditeur."
+  ],
+  "lexique": [
+   {
+    "terme": "Fermes de comptes",
+    "definition": "Ensemble de comptes utilisateurs créés ou gérés de manière automatisée, souvent pour contourner les limites d'utilisation ou revendre l'accès à un service."
+   },
+   {
+    "terme": "Hachage",
+    "definition": "Procédé cryptographique qui transforme une donnée en une chaîne de caractères unique et irréversible, permettant de vérifier l'identité sans exposer l'information brute."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Umber Finch est un module logiciel intégré à l'application qui interroge l'OS pour récupérer des métadonnées système (matériel, réseau, sécurité). Ces données sont hachées localement avant d'être transmises aux serveurs d'Anthropic pour l'analyse des patterns d'utilisation suspects.",
+   "applications": "L'outil est utilisé pour la détection des abus (fermes de comptes, revente d'accès) et la sécurité de la plateforme, bien que son déploiement discret ait soulevé des questions éthiques sur la transparence des collectes de données."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Claude (IA)",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T08:54:09.940Z",
+  "dateOriginale": "2026-12-29T08:52:46.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/anthropic-avoue-en-plus-des-pc-claude-vous-espionnait-sur-android-et-ios.html",
+    "titre": "Anthropic avoue : en plus des PC, Claude vous espionnait sur Android et iOS",
+    "date": "2026-12-29T08:52:46.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
   "id": "715ef869cb",
   "titre": "AirPods Pro 3 : un bug iOS fait exploser le stockage de l'iPhone",
   "titreOriginal": "Bug AirPods Pro 3 : jusqu’à 137 Go avalés sur certains iPhone",
@@ -84827,96 +84886,6 @@
     "url": "https://cdn.mos.cms.futurecdn.net/q7puYPmxjiCyAeq5a7ysAM.jpg",
     "credit": "Photo : space.com",
     "lien": "https://www.space.com/boeing-plans-second-uncrewed-starliner-test-flight.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "4a90bbfd98",
-  "titre": "Orange décale la fin de l’ADSL dans plus de 1 800 communes",
-  "titreOriginal": "Orange repousse la fin de l’ADSL dans plus de 1 800 communes, dont plusieurs métropoles françaises",
-  "chapo": "L'opérateur historique ajuste son calendrier de transition vers la fibre optique, accordant un sursis à de nombreuses municipalités françaises.",
-  "resume": "Orange repousse la fermeture commerciale de ses offres ADSL pour 1 807 communes initialement concernées par l'échéance de 2027. Ce report est lié au taux de raccordement à la fibre, jugé insuffisant dans ces zones pour couper le réseau cuivre.",
-  "corps": [
-   "Le processus de démantèlement du réseau cuivre, initié par Orange pour laisser place à la fibre optique (FTTH), subit un ajustement technique. Alors que la fermeture commerciale de l'ADSL devait s'étendre massivement au 1er janvier 2027, l'opérateur a décidé de maintenir ses offres dans 1 807 communes supplémentaires. Ce délai concerne 90 départements, avec des zones particulièrement touchées comme la Haute-Savoie, l'Ardèche et la Moselle.",
-   "Cette décision repose sur des critères de déploiement : les communes conservant l'ADSL présentent un taux médian de raccordement à la fibre de 93 %, contre 98 % pour celles où la fermeture est maintenue. Malgré ce sursis, l'objectif final d'Orange reste inchangé : l'extinction définitive du réseau ADSL est toujours programmée pour novembre 2030 sur l'ensemble du territoire."
-  ],
-  "lexique": [
-   {
-    "terme": "ADSL",
-    "definition": "Asymmetric Digital Subscriber Line, technologie permettant de transmettre des données numériques via les lignes téléphoniques en cuivre."
-   },
-   {
-    "terme": "FTTH",
-    "definition": "Fiber to the Home, technologie de raccordement à la fibre optique directement jusqu'au domicile de l'abonné."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2390251/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-645136-orange-repousse-la-fin-de-l-adsl-dans-plus-de-1-800-communes-dont-plusieurs-metropoles-francaises.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le réseau ADSL utilise les lignes téléphoniques en cuivre pour transmettre des données numériques. Orange procède à sa fermeture progressive, dite fermeture commerciale, pour migrer les abonnés vers la fibre optique (FTTH), qui offre des débits nettement supérieurs.",
-   "applications": "Accès à Internet haut débit et services de téléphonie fixe pour les particuliers et les entreprises."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Orange (entreprise)",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-18T16:11:53.130Z",
-  "dateOriginale": "2026-12-18T16:09:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-645136-orange-repousse-la-fin-de-l-adsl-dans-plus-de-1-800-communes-dont-plusieurs-metropoles-francaises.html",
-    "titre": "Orange repousse la fin de l’ADSL dans plus de 1 800 communes, dont plusieurs métropoles françaises",
-    "date": "2026-12-18T16:09:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/94c0f7032390251/2500x1882/smart/orange-boulevard-des-capucines.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645136-orange-repousse-la-fin-de-l-adsl-dans-plus-de-1-800-communes-dont-plusieurs-metropoles-francaises.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2472643/raw.webp?fit=smartCrop&width=720&height=300&hash=04eecbb601ef44d9ad956a310e9db5453905b442",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645136-orange-repousse-la-fin-de-l-adsl-dans-plus-de-1-800-communes-dont-plusieurs-metropoles-francaises.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2462524/raw.webp?fit=smartCrop&width=720&height=300&hash=5144491eafb1520ac48f908a550edad6e8b532cd",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645136-orange-repousse-la-fin-de-l-adsl-dans-plus-de-1-800-communes-dont-plusieurs-metropoles-francaises.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2406238/raw.webp?fit=smartCrop&width=720&height=300&hash=455fbbda07e6714d475fc4ff278b4cc2de09cee0",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645136-orange-repousse-la-fin-de-l-adsl-dans-plus-de-1-800-communes-dont-plusieurs-metropoles-francaises.html",
     "ia": false
    }
   ],
