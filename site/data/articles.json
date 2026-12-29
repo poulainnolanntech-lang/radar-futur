@@ -1,5 +1,183 @@
 [
  {
+  "id": "40eed8a17b",
+  "titre": "Gmail abandonne Gmailify et la récupération POP",
+  "titreOriginal": "☕️ Gmail fait une croix sur Gmailify et la récupération des courriels par POP",
+  "chapo": "Google simplifie sa messagerie en supprimant deux fonctionnalités historiques de gestion des comptes tiers.",
+  "resume": "Google retire les fonctions Gmailify et la consultation des e-mails par protocole POP pour les comptes tiers dans Gmail. Les utilisateurs devront configurer des transferts automatiques ou utiliser le protocole IMAP.",
+  "corps": [
+   "C'est une cure de minceur que s'apprête à subir Gmail pour la nouvelle année. Dès janvier, la fonction Gmailify, qui permettait d'apporter les fonctionnalités de Google (filtrage antispam, classement automatique, recherche avancée) à des adresses de messagerie tierces sans changer d'adresse, va disparaître. Google retire également la possibilité de consulter les messages provenant de comptes tiers via le protocole POP depuis l'interface web.",
+   "Pour continuer à centraliser leurs e-mails, les utilisateurs devront configurer un transfert automatique auprès des fournisseurs concernés ou se tourner vers le protocole IMAP sur l'application mobile. En revanche, la fonction permettant d'envoyer des courriels depuis Gmail en utilisant une adresse tierce est finalement conservée suite aux retours des utilisateurs.",
+   "Les e-mails déjà importés par le passé resteront accessibles dans la boîte de réception. De même, l'utilisation de logiciels de messagerie tiers comme Thunderbird, Outlook ou Apple Mail ne subit aucun changement, que ce soit en POP ou en IMAP."
+  ],
+  "lexique": [
+   {
+    "terme": "POP",
+    "definition": "Post Office Protocol, un protocole informatique utilisé pour récupérer les courriers électroniques situés sur un serveur de messagerie."
+   },
+   {
+    "terme": "IMAP",
+    "definition": "Internet Message Access Protocol, un protocole qui permet de synchroniser les courriels directement sur le serveur, offrant une consultation multi-appareil."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.Wyb8V0mJ9NRcC6rko-EGSA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Next",
+   "lien": "https://next.ink/briefs/le-brief-du-29-decembre-2026/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Gmailify intégrait les fonctionnalités de filtrage et de classement de Google à des adresses externes, tandis que le protocole POP permettait de rapatrier les messages d'autres boîtes aux lettres.",
+   "applications": "Gestion et centralisation des courriels sur la plateforme web et mobile de Gmail."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Gmail",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 53,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-29T14:20:55.587Z",
+  "dateOriginale": "2026-12-29T14:15:46.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/brief-article/gmail-fait-une-croix-sur-gmailify-et-la-recuperation-des-courriels-par-pop/",
+    "titre": "☕️ Gmail fait une croix sur Gmailify et la récupération des courriels par POP",
+    "date": "2026-12-29T14:15:46.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "1777013a63",
+  "titre": "Un robot du MIT se repère en forêt sans GPS grâce à une vue aérienne",
+  "titreOriginal": "Ce bluffant robot du MIT retrouve sa position en pleine forêt sans GPS, juste à partir d'une vue aérienne",
+  "chapo": "Des chercheurs du MIT ont développé Meridian, une méthode de géolocalisation pour robots qui s'affranchit du GPS en comparant le terrain à des images aériennes.",
+  "resume": "Baptisé Meridian, ce système développé par des ingénieurs du MIT permet aux robots de se localiser dans des zones sans GPS, comme des forêts ou des parcs. En convertissant la vue du sol et la vue aérienne en croquis simplifiés de points et de lignes, le robot parvient à se repérer avec une précision de quelques mètres.",
+  "corps": [
+   "Les robots livreurs ou agricoles dépendent traditionnellement du GPS pour se repérer, une technologie défaillante dans les environnements denses ou isolés. Pour répondre à ce problème, des chercheurs du MIT ont conçu Meridian, un système permettant à un robot de se positionner en confrontant son environnement immédiat à une vue aérienne par satellite ou par drone.",
+   "Pour surmonter la différence visuelle entre le sol et le ciel, Meridian transforme les deux perspectives en croquis épurés. Les éléments isolés tels que les arbres ou les bancs deviennent des points, tandis que les sentiers et les lisières se transforment en lignes. L'intelligence artificielle Segment Anything de Meta est utilisée pour détrousser les éléments de l'image aérienne sans entraînement préalable sur les lieux.",
+   "Le robot combine ensuite ces données visuelles avec la mesure de ses propres déplacements enregistrés par ses capteurs. En recoupant les informations et en attendant un nombre suffisant de concordances, le système détermine sa position avec une erreur moyenne de 2,5 mètres sur de longs trajets, et d'environ 3,7 mètres en milieu boisé.",
+   "Testé sur des engins à roues ainsi que sur le quadrupède Spot de Boston Dynamics, Meridian a démontré sa robustesse face aux changements saisonniers et aux modifications de la végétation. Financé notamment par le laboratoire de recherche de l'armée américaine et l'agence singapourienne DSTA, le système nécessite actuellement la puissance d'une carte graphique haut de gamme pour ses calculs, que les chercheurs espèrent réduire à l'avenir."
+  ],
+  "lexique": [
+   {
+    "terme": "GPS",
+    "definition": "Système de géolocalisation par satellites permettant de déterminer la position précise d'un récepteur à la surface de la terre."
+   },
+   {
+    "terme": "Intelligence artificielle",
+    "definition": "Ensemble de techniques permettant à des machines d'imiter l'intelligence humaine pour accomplir des tâches complexes."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2489947/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-646090-ce-bluffant-robot-du-mit-retrouve-sa-position-en-pleine-foret-sans-gps-juste-a-partir-d-une-vue-aerienne.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Meridian convertit la vue de la caméra du robot et une image aérienne en croquis simplifiés composés de points (arbres, bancs) et de lignes (sentiers). Le robot croise ces données visuelles avec la distance qu'il a parcourue pour estimer sa position avec précision.",
+   "innovation": "Une méthode de localisation robotique sans GPS qui fonctionne en milieu naturel (forêts, parcs) en comparant des croquis simplifiés générés à partir d'une vue aérienne et de la vision embarquée.",
+   "applications": [
+    "Navigation de robots agricoles sur de vastes terrains extérieurs",
+    "Déplacement de robots livreurs en zones dépourvues de signal GPS",
+    "Exploration de parcs, campus et zones forestières par des robots mobiles"
+   ],
+   "limites": [
+    "Ne gère ni l'itinéraire ni les obstacles",
+    "Moins performant sur de très grandes surfaces de recherche",
+    "Nécessite une puissance de calcul importante (carte graphique puissante)",
+    "Pourrait être dérouté par une étendue désertique sans repères"
+   ]
+  },
+  "format": "complet",
+  "sujetWikipedia": "Massachusetts Institute of Technology",
+  "lieu": {
+   "nom": "Cambridge, États-Unis",
+   "lat": 42.36,
+   "lon": -71.094
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "robotique",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-29T14:20:55.587Z",
+  "dateOriginale": "2026-12-29T14:14:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-646090-ce-bluffant-robot-du-mit-retrouve-sa-position-en-pleine-foret-sans-gps-juste-a-partir-d-une-vue-aerienne.html",
+    "titre": "Ce bluffant robot du MIT retrouve sa position en pleine forêt sans GPS, juste à partir d'une vue aérienne",
+    "date": "2026-12-29T14:14:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPRzhuTVVGZkFKN1JFeWVYOVVOTzJVZmRQOUNZQU5tektXS2lKZFBoMjVYWFgzVlRJWVl4Q2lOSTA4TGRqRDF3WjMza2ZyQzBERUhwTGJiemFRU0FNSnJka2E3UGlJaF9SNS1zQ0pyYl9WTURETUV1c2lUemZXU1V5U3lrU3V4bDExZ1lVTnBZYUFIVFFOSWhrd0J0SGUtU0dwdzNfS0xuXzVHSGhPbVhlSDY1RHJKazhWa29DYmc2TEZyVUpZRDBiLU9MV1M1YXRKU0ZGd1daMXVEVTduODFXVWpXcw?oc=5",
+    "titre": "Ce bluffant robot du MIT retrouve sa position en pleine forêt sans GPS, juste à partir d'une vue aérienne",
+    "date": "2026-12-29T14:14:00.000Z",
+    "langue": "fr",
+    "extrait": "Ce bluffant robot du MIT retrouve sa position en pleine forêt sans GPS, juste à partir d'une vue aérienne. Ce bluffant robot du MIT retrouve sa position en pleine forêt sans GPS, juste à partir d'une vue aérienne Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pic.clubic.com/bd4504be2489947/1920x1080/smart/meridian-robot.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646090-ce-bluffant-robot-du-mit-retrouve-sa-position-en-pleine-foret-sans-gps-juste-a-partir-d-une-vue-aerienne.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/9121773f2441167/1600x900/smart/perseverance-mars-parcours.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646090-ce-bluffant-robot-du-mit-retrouve-sa-position-en-pleine-foret-sans-gps-juste-a-partir-d-une-vue-aerienne.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2489386/raw.webp?fit=smartCrop&width=720&height=300&hash=9eb0b8b4b7aa2767a7c42b403997d7b1b14596fe",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646090-ce-bluffant-robot-du-mit-retrouve-sa-position-en-pleine-foret-sans-gps-juste-a-partir-d-une-vue-aerienne.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2488936/raw.webp?fit=smartCrop&width=720&height=300&hash=96b0c5e72e5d86cce5ed01a28d114e6b31361b08",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646090-ce-bluffant-robot-du-mit-retrouve-sa-position-en-pleine-foret-sans-gps-juste-a-partir-d-une-vue-aerienne.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "8a5a231582",
   "titre": "Cybersécurité : l'IA agentique industrialise les attaques et bouscule les RSSI",
   "titreOriginal": "Cybersécurité : comment les RSSI s'organisent face à l'accélération des attaques par IA",
@@ -84857,137 +85035,6 @@
   "sourcesRedigees": 1,
   "themeOK": true,
   "galerie": [],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "a5404f6d8b",
-  "titre": "Anthropic bloque Claude Opus pour le préentraînement des IA",
-  "titreOriginal": "Sécurité ou monopole ? Anthropic bloque l’usage de Claude Opus pour la recherche en IA et déclenche un tollé",
-  "chapo": "La décision d'Anthropic de restreindre l'usage de son prochain modèle Claude Opus pour le préentraînement des intelligences artificielles suscite de vives réactions dans le secteur.",
-  "resume": "Anthropic a décidé de bloquer l'utilisation de son futur modèle Claude Opus pour le préentraînement des grands modèles de langage, invoquant des risques liés à la sécurité et aux technologies sensibles. Cette mesure unilatérale provoque un tollé parmi les développeurs et les acteurs de l'IA ouverte.",
-  "corps": [
-   "Sam McCandlish, cofondateur d'Anthropic, a annoncé que le prochain Claude Opus refusera de participer au préentraînement des modèles de langage, étape cruciale où l'IA ingère de grandes quantités de données. Ce blocage s'applique à tous, des étudiants aux laboratoires de recherche, avec un basculement automatique vers des versions plus anciennes en cas de refus.",
-   "Pour justifier cette décision, l'entreprise met en avant les risques de prolifération de technologies non sécurisées, notamment en matière de cybersécurité et de conception d'armes biologiques. Elle pointe également le besoin de contrer les multiplicateurs de puissance de calcul et de freiner la concurrence, en particulier face aux laboratoires chinois confrontés à des pénuries de puces."
-  ],
-  "lexique": [
-   {
-    "terme": "Préentraînement",
-    "definition": "Première étape de fabrication d'un modèle de langage où l'IA ingère d'importants volumes de données textuelles pour apprendre les structures de la langue."
-   },
-   {
-    "terme": "Grand modèle de langage",
-    "definition": "Modèle d'intelligence artificielle entraîné sur un volume massif de textes pour comprendre et générer du langage naturel."
-   }
-  ],
-  "videos": [
-   "n-jlJphlj-4"
-  ],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.sZbFdY5w8FHBPdOfhDvJQA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/intelligence-artificielle/s%C3%A9curit%C3%A9-ou-monopole-anthropic-bloque-l-usage-de-claude-opus-pour-la-recherche-en-ia-et-d%C3%A9clenche-un-toll%C3%A9/ar-AA2jVHUt",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système analyse les requêtes liées au préentraînement des modèles de langage et refuse d'exécuter celles impliquant cette étape clé, basculant si besoin vers une version logicielle antérieure.",
-   "applications": "Développement de grands modèles de langage, recherche en intelligence artificielle et cybersécurité."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Anthropic",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 51,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-19T15:59:51.724Z",
-  "dateOriginale": "2026-12-19T15:55:05.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3372291_securite-ou-monopole-anthropic-bloque-lusage-de-claude-opus-pour-la-recherche-en-ia-et-declenche-un-tolle",
-    "titre": "Sécurité ou monopole ? Anthropic bloque l’usage de Claude Opus pour la recherche en IA et déclenche un tollé",
-    "date": "2026-12-19T15:55:05.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "videoFr": true,
-  "galerie": []
- },
- {
-  "id": "e55d896a75",
-  "titre": "BYD prépare un SUV électrique surpuissant pour 2027",
-  "titreOriginal": "Calendrier secret de BYD : toutes les nouveautés que le constructeur chinois prépare pour 2027",
-  "chapo": "Le constructeur chinois BYD poursuit son offensive en Europe avec l'arrivée prévue pour 2027 d'un nouveau grand SUV électrique doté d'une technologie de recharge ultra-rapide.",
-  "resume": "BYD va lancer son SUV Atto 8 en Europe au premier trimestre 2027, proposant jusqu'à 775 ch et une autonomie atteignant 653 km. Ce modèle étrennera la technologie Flash Charging, permettant une recharge quasi-totale en quelques minutes.",
-  "corps": [
-   "Le constructeur chinois BYD continue de développer sa présence sur le marché français et européen avec l'annonce de son calendrier pour 2027. Parmi les nouveautés phares, le SUV électrique Atto 8 s'installera au sommet de la gamme dès le premier trimestre 2027. Mesurant 5,04 mètres de long et disposant de sept places, ce véhicule propose deux motorisations, dont une version Excellence affichant 775 ch grâce à deux moteurs électriques.",
-   "Au-delà de ses performances avec un 0 à 100 km/h abattu en 4,6 secondes, l'Atto 8 se distingue par l'intégration de la technologie Flash Charging. Sur une borne compatible, cette innovation permet de faire passer la batterie de 10 à 97 % en seulement neuf minutes selon les données constructeur."
-  ],
-  "lexique": [
-   {
-    "terme": "Flash Charging",
-    "definition": "Technologie de recharge rapide permettant de restaurer une grande partie de l'autonomie d'une batterie en un temps très court."
-   }
-  ],
-  "videos": [
-   "kTO6bpVD4Nk"
-  ],
-  "image": null,
-  "details": {
-   "fonctionnement": "Le SUV utilise une motorisation électrique et une batterie de 115 kWh associée à un système de recharge rapide baptisé Flash Charging.",
-   "applications": "Transport familial et routier en véhicule électrique avec des temps de recharge réduits."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "BYD",
-  "lieu": {
-   "nom": "Shenzhen, Chine",
-   "lat": 22.543,
-   "lon": 114.058
-  },
-  "produitsCites": [
-   {
-    "nom": "BYD Atto 8"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 58,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-19T15:36:13.053Z",
-  "dateOriginale": "2026-12-19T15:30:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Auto Plus",
-    "url": "https://www.autoplus.fr/actualite/calendrier-secret-de-byd-toutes-les-nouveautes-que-le-constructeur-chinois-prepare-pour-2027-1482021.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Calendrier secret de BYD : toutes les nouveautés que le constructeur chinois prépare pour 2027",
-    "date": "2026-12-19T15:30:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
   "photosOK": 2,
   "videoFr": true
  }
