@@ -3066,3 +3066,5 @@ button.mc:active { transform: scale(.985); }
   .xm-bloc { text-shadow: 0 1px 6px rgba(4, 8, 24, .35); }
 }
 @media (min-width: 900px) { .xm-ciel .xm-decor { min-height: 0 !important; height: auto !important; } .xm-verre { -webkit-backdrop-filter: blur(20px) saturate(2.3) brightness(.58); backdrop-filter: blur(20px) saturate(2.3) brightness(.58); } }
+/* r54 : l'orbe se met en veille pendant que la météo est ouverte (sinon le verre est recalculé à chaque image) */
+.x-sans-defilement:has(.xm-fenetre) #assistant-ouvrir, .x-sans-defilement:has(.xm-fenetre) .orbe-vivante { visibility: hidden !important; }
