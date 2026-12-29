@@ -1555,25 +1555,53 @@
     const mini = $('#ia-mini'); Object.assign(mini.style, { left: `${m.x}px`, top: `${m.y}px`, width: `${m.l}px` });
     $('.ia-mini-ouvrir', mini).onclick = () => rouvrir(); $('.ia-mini-non', mini).onclick = () => { mini.remove(); document.body.classList.remove('conversation-rangee'); };
     if (mouvementReduit()) return;
-    mini.classList.add('attend'); const g = goutteIA(), b = 58, h = m.y + m.h / 2;
-    g.animate([
-      { ...etat4(d.left, d.top, d.width, d.height, 26), easing: 'cubic-bezier(.5, 0, .2, 1)' },
-      // il se ramasse en bulle, un peu plus bas : l'élan
-      { ...etat4(cx - b * .62, d.top + d.height * .46, b * 1.24, b * .9, 40), offset: .34, easing: 'cubic-bezier(.55, 0, .85, .4)' },
-      // aspiré vers le haut, il s'étire
-      { ...etat4(cx - b * .36, h + (d.top - h) * .35, b * .72, b * 1.55, 40), offset: .52, easing: 'cubic-bezier(.2, .5, .4, 1)' },
-      // il tape en haut et s'écrase
-      { ...etat4(cx - b * .72, m.y - 12, b * 1.44, b * .62, 40), offset: .64, easing: 'cubic-bezier(.3, 0, .4, 1)' },
-      { ...etat4(cx - b * .46, m.y + 20, b * .92, b * 1.06, 40), offset: .76, easing: 'cubic-bezier(.3, 0, .3, 1)' },
-      // il s'ouvre en petite fenêtre
-      { ...etat4(m.x - 6, m.y - 1, m.l + 12, m.h, 27), offset: .92, easing: 'ease-out' }, etat4(m.x, m.y, m.l, m.h, 27)
-    ], { duration: 980 }).onfinish = () => { mini.classList.remove('attend'); g.remove(); };
+    mini.classList.add('attend'); envol(d, m, () => mini.classList.remove('attend'));
+  }
+  /* L'envol, calculé comme un vrai objet : il s'étire avec sa vitesse, s'écrase au choc, et chaque rebond est plus petit.
+     Le plafond est le bas de la barre du site : elle encaisse le coup, s'allume et projette des gouttes. */
+  function envol(d, m, fin) {
+    const barre = $('#entete'), plafond = barre.getBoundingClientRect().bottom + 2, R = 29, cx = innerWidth / 2, dx = d.left + d.width / 2 - cx;
+    const T = { boule: 150, vol: 150, un: 200, deux: 120, ouvre: 190 }, total = Object.values(T).reduce((a, b) => a + b, 0);
+    const y0 = Math.min(innerHeight - 90, d.top + d.height * .5), haut = plafond + R, doux = x => x * x * (3 - 2 * x), mel = (a, b, k) => a + (b - a) * k;
+    const pose = t => {   // centre x, centre y, demi-largeur, demi-hauteur, rayon
+      if (t < T.boule) { const k = doux(t / T.boule), e = Math.sin(k * Math.PI) * 10; return [cx + dx * (1 - k), mel(d.top + d.height / 2, y0 + 22, k), mel(d.width / 2, R * 1.12, k), mel(d.height / 2, R * .86, k) - e * .2, mel(26, R, k)]; }
+      t -= T.boule;
+      if (t < T.vol) { const k = t / T.vol, a = Math.pow(k, 2.1), v = Math.min(1, k * 1.5); return [cx, mel(y0 + 22, haut, a), R * (1 - .34 * v), R * (1 + .75 * v), R]; }
+      t -= T.vol;
+      const rebond = (t, duree, saut, ecrase) => { const k = t / duree, y = 4 * saut * k * (1 - k), c = Math.exp(-k * 9) + .75 * Math.exp(-(1 - k) * 11), v = Math.abs(1 - 2 * k) * (1 - Math.min(1, c)); const rx = R * (1 + ecrase * c - .16 * v), ry = R * (1 - ecrase * .72 * c + .22 * v); return [cx, plafond + ry + y, rx, ry, R]; };
+      if (t < T.un) return rebond(t, T.un, 74, .62); t -= T.un;
+      if (t < T.deux) return rebond(t, T.deux, 24, .34); t -= T.deux;
+      const k = Math.min(1, t / T.ouvre), o = 1 - Math.exp(-6.2 * k) * Math.cos(8.6 * k), u = k >= 1 ? 1 : o; return [cx, mel(haut - 4, m.y + m.h / 2, Math.min(1, k * 1.6)), mel(R, m.l / 2, u), mel(R, m.h / 2, Math.min(1.06, u)), 27];
+    };
+    const images = []; for (let t = 0; t <= total; t += 1000 / 90) images.push(pose(t)); images.push([cx, m.y + m.h / 2, m.l / 2, m.h / 2, 27]);
+    const cles = images.map(([x, y, a, b, r]) => etat4(x - a, y - b, a * 2, b * 2, r)), couleurs = getComputedStyle(document.documentElement);
+    // la traînée : la même course, un peu en retard, de plus en plus fine
+    const vol = images.slice(Math.floor(T.boule * .09), Math.floor((T.boule + T.vol + T.un + T.deux) * .09));
+    for (let n = 1; n <= 5; n++) {
+      const f = document.createElement('i'); f.className = 'ia-trainee'; f.style.background = `rgb(${couleurs.getPropertyValue(['--c-rose', '--c-violet', '--c-cyan', '--c-orange', '--c-violet'][n - 1])})`; document.body.appendChild(f);
+      const e = 1 - n * .13; f.animate(vol.map(([x, y, a, b], i) => ({ ...etat4(x - a * e, y - b * e, a * 2 * e, b * 2 * e, R), opacity: Math.min(1, i / 4) * Math.max(0, 1 - i / vol.length) * (.55 - n * .07) })), { duration: vol.length * 1000 / 90, delay: T.boule + n * 17, fill: 'both' }).onfinish = () => f.remove();
+    }
+    const g = goutteIA();
+    g.animate(cles, { duration: total, fill: 'forwards' }).onfinish = () => { fin(); g.remove(); };
+    const choc = (quand, force) => setTimeout(() => {
+      navigator.vibrate?.(Math.round(12 * force));
+      barre.animate([{ translate: '0 0', scale: '1 1' }, { translate: `0 ${-7 * force}px`, scale: `${1 + .012 * force} ${1 - .10 * force}`, offset: .22 }, { translate: `0 ${3 * force}px`, scale: `1 ${1 + .035 * force}`, offset: .55 }, { translate: '0 0', scale: '1 1' }], { duration: 380, easing: 'ease-out' });
+      const o = document.createElement('i'); o.className = 'ia-choc'; o.style.top = `${plafond - 2}px`; document.body.appendChild(o);
+      o.animate([{ transform: 'translateX(-50%) scaleX(.06)', opacity: force }, { transform: 'translateX(-50%) scaleX(1)', opacity: 0 }], { duration: 460, easing: 'cubic-bezier(.1, .7, .3, 1)' }).onfinish = () => o.remove();
+      const nb = Math.round(12 * force);
+      for (let k = 0; k < nb; k++) {
+        const c = document.createElement('i'), a = (k + .5) / nb * Math.PI, p = (34 + (k * 37 % 40)) * force, t = 3 + k % 4; c.className = 'ia-eclat'; Object.assign(c.style, { left: `${cx}px`, top: `${plafond + 3}px`, width: `${t}px`, height: `${t}px`, background: `rgb(${couleurs.getPropertyValue(['--c-rose', '--c-violet', '--c-cyan', '--c-orange'][k % 4])})` }); document.body.appendChild(c);
+        const x = Math.cos(a) * p * 1.9, y = Math.sin(a) * p * .55;
+        c.animate([{ transform: 'translate(0, 0) scale(1.3)', opacity: 1 }, { transform: `translate(${x * .75}px, ${y}px) scale(1)`, opacity: 1, offset: .45, easing: 'ease-in' }, { transform: `translate(${x}px, ${y + 46 * force}px) scale(.2)`, opacity: 0 }], { duration: 430 + k % 3 * 60, easing: 'cubic-bezier(.1, .7, .4, 1)' }).onfinish = () => c.remove();
+      }
+    }, quand);
+    choc(T.boule + T.vol, 1); choc(T.boule + T.vol + T.un, .45);
   }
   function rouvrir() {
     const mini = $('#ia-mini'), p = $('#assistant'); if (!mini) return basculerAssistant(true);
     const m = mini.getBoundingClientRect(); mini.remove(); basculerAssistant(true); if (mouvementReduit()) return;
     p.classList.remove('ouvre'); const d = p.getBoundingClientRect(), g = goutteIA(), b = 58, cx = innerWidth / 2; p.style.visibility = 'hidden';
-    g.animate([{ ...etat4(m.left, m.top, m.width, m.height, 27), easing: 'cubic-bezier(.4, 0, .3, 1)' }, { ...etat4(cx - b / 2, m.top + 6, b, b, 40), offset: .28, easing: 'cubic-bezier(.5, 0, .8, .5)' }, { ...etat4(cx - b * .38, d.top - 40, b * .76, b * 1.5, 40), offset: .55, easing: 'cubic-bezier(.2, .7, .2, 1)' }, etat4(d.left, d.top, d.width, d.height, 26)], { duration: 560 })
+    g.animate([{ ...etat4(m.left, m.top, m.width, m.height, 27), easing: 'cubic-bezier(.4, 0, .3, 1)' }, { ...etat4(cx - b / 2, m.top + 6, b, b, 40), offset: .28, easing: 'cubic-bezier(.5, 0, .8, .5)' }, { ...etat4(cx - b * .38, d.top - 40, b * .76, b * 1.5, 40), offset: .55, easing: 'cubic-bezier(.2, .7, .2, 1)' }, etat4(d.left, d.top, d.width, d.height, 26)], { duration: 400 })
       .onfinish = () => { p.style.visibility = ''; g.remove(); const z = $('#assistant-messages'); z.scrollTop = 1e9; };
   }
   const miniPrete = () => { const t = $('#ia-mini small'); if (t) { t.textContent = 'Réponse prête'; $('#ia-mini').classList.add('prete'); } };
