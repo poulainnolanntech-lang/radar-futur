@@ -16,6 +16,15 @@ const lireJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'ut
 const ecrireJSON = async (f, x) => { await writeFile(f, JSON.stringify(x) + '\n'); };
 const jour = () => new Date().toISOString().slice(0, 10);
 
+// Une fiche n'a rien a faire dans un rayon qui n'est pas le sien : voiture « hybride » chez les appareils photo, voiture thermique chez les electriques, boitier multimedia chez les televiseurs.
+export const trieur = () => (cat, f) => {
+  const t = `${f.nom} ${f.specs?.type || ''} ${f.resume || ''}`;
+  if (cat === 'appareil-photo') return !/\b(suv|citadine|berline|crossover|phev|hybride rechargeable)\b/i.test(t) && !/^(smartphone|photophone|phablet)/i.test(f.specs?.type || '');
+  if (cat === 'voiture-electrique') return /[ée]lectrique/i.test(t) || !/hybrid|thermique|essence|gpl|\bv[68]\b/i.test(t);
+  if (cat === 'tv') return !/cl[ée] hdmi|\b(apple tv|tv stick|tv box|chromecast)\b/i.test(t);
+  return true;
+};
+
 export async function majCatalogue({ racine, dossierDonnees, etat, reglages, journal, tempsRestant, produitsArticles = [] }) {
   const R = { parPassage: 4, maxParJour: 140, tavilyParJour: 12, rafraichirApresJours: 45, ...(reglages.catalogue || {}) };
   const dossier = join(dossierDonnees, 'catalogue');
@@ -138,10 +147,12 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
   }
 
   // 5. Ecriture : fichiers par categorie + index leger + categories pour le site
-  const index = [];
+  const index = [], ranger = trieur();
   for (const c of CATEGORIES) {
-    const liste = fiches[c.id].sort((a, b) => (b.note ?? -1) - (a.note ?? -1));
+    const liste = fiches[c.id].filter(f => ranger(c.id, f)).sort((a, b) => (b.note ?? -1) - (a.note ?? -1));
     await ecrireJSON(join(dossier, `${c.id}.json`), liste);
+    // photos d'un autre sujet, reperees a la main (config/reglages.json, images.refusees)
+    for (const f of liste) if ((reglages.images?.refusees || []).some(x => (f.image?.url || '').includes(x))) delete f.image;
     for (const f of liste) index.push({ id: f.id, nom: f.nom, marque: f.marque, categorie: c.id, gamme: f.gamme, note: f.note, prix: typeof f.specs?.prix === 'number' ? f.specs.prix : null, sortie: f.specs?.sortie || '', image: f.image?.url || '', confiance: f.confiance, majLe: f.majLe, ...(f.aVenir ? { aVenir: true } : {}) });
   }
   await ecrireJSON(join(dossier, 'index.json'), index);

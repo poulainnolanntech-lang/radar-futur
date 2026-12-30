@@ -20,7 +20,7 @@ import { chargerModeles, decouvrirModeles } from './lib/decouverte.mjs';
 import { corroborer } from './lib/verif.mjs';
 import { HORS_SUJET, testUtile, comparatifsUtiles, memeObjet, ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
 import { lirePage, lireHtml } from './lib/page.mjs';
-import { photosArticle, analyserPhoto } from './lib/photos.mjs';
+import { photosArticle, analyserPhoto, retirerPhotosHorsSujet } from './lib/photos.mjs';
 import { majBrief, notifier } from './lib/extras.mjs';
 import { majPrix } from './lib/prix.mjs';
 import { chercherVideo } from './lib/videos.mjs';
@@ -447,6 +447,12 @@ async function principal() {
     journal.push(`Photos : capture de texte ${a.image.texte ? 'gardée faute de mieux' : 'remplacée'} pour « ${a.titre} »`);
   }));
   etat.photosLues = Object.fromEntries(Object.entries(etat.photosLues).slice(-1500));
+
+  // Photos sans rapport venues de la recherche d'images : retirees ; l'article sans photo repasse au rattrapage
+  {
+    let n = 0; for (const a of publies) { const k = retirerPhotosHorsSujet(a); if (k) { n += k; if (!a.image) a.photosOK = 0; } }
+    if (n) journal.push(`Photos : ${n} photo(s) sans rapport retirée(s)`);
+  }
 
   // Rattrapage : les articles deja en ligne sans photo, avec une image IA ou sans galerie recoivent de vraies photos
   {
