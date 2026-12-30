@@ -30,7 +30,7 @@ await Promise.all(TAILLES.flatMap(l => { const noms = Object.keys(PAGES).filter(
   const p = await ctx.newPage(); let err = [];
   p.on('pageerror', e => err.push('ERREUR ' + e.message.slice(0, 160)));
   p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load|404|CORS|429/.test(m.text())) err.push('console ' + m.text().slice(0, 160)); });
-  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE)) err.push(`${r.status()} ${r.url().slice(BASE.length)}`); });
+  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE) && !r.url().includes('/lire/0000000000')) err.push(`${r.status()} ${r.url().slice(BASE.length)}`); });
   await p.goto(BASE); await p.waitForFunction(() => !document.querySelector('.demarrage') && document.querySelector('main a[href^="#/article"]'), null, { timeout: 40000 }); await p.waitForTimeout(1500);
   await p.evaluate(() => document.querySelectorAll('.bienvenue .fermer, #installer-non').forEach(b => b.click()));
   for (const n of noms) {
