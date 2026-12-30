@@ -158893,5 +158893,66 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "3eeb089203",
+  "titre": "Bug de lecture vidéo : évitez le nouveau pilote AMD",
+  "titreOriginal": "N’installez pas le dernier pilote AMD Adrenalin si vous avez une Radeon RX 6000 ou RX 7000",
+  "chapo": "Le dernier pilote graphique AMD Adrenalin provoque des saccades lors de la lecture vidéo sur les cartes Radeon RX 6000 et RX 7000.",
+  "resume": "La mise à jour de décembre du pilote AMD Adrenalin engendre des bugs de lecture vidéo avec l'accélération matérielle. AMD recommande de revenir à une version précédente en attendant un correctif.",
+  "corps": [
+   "Déployée le 16 décembre, la version 26.12.1 du pilote Adrenalin d'AMD devait initialement corriger des soucis de lecture sur YouTube. Cependant, elle génère des boucles d'images et des saccades sur de nombreuses cartes graphiques des séries Radeon RX 6000 et RX 7000. Le problème concerne l'accélération matérielle, affectant aussi bien les navigateurs web que des applications comme Discord, Microsoft Teams, WhatsApp Web et Steam.",
+   "Face à ces difficultés, les utilisateurs concernés doivent soit désactiver l'accélération matérielle, soit rétrograder vers la version 26.11.2 du pilote. Pour effectuer ce retour en arrière, AMD préconise d'utiliser son utilitaire Cleanup Utility afin de nettoyer proprement l'ancienne installation. L'entreprise indique enquêter sur le dysmfonctionnement, sans toutefois avancer de date pour la diffusion d'un correctif."
+  ],
+  "lexique": [
+   {
+    "terme": "Accélération matérielle",
+    "definition": "Technologie permettant de confier certaines tâches, comme le décodage vidéo, au processeur graphique (GPU) plutôt qu'au processeur central (CPU) pour de meilleures performances."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.xhTQrVQA75K5B_gqku8bGw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : MSN",
+   "lien": "https://www.msn.com/fr-fr/technologie/mat%C3%A9riel-et-appareils/n-installez-pas-le-dernier-pilote-amd-adrenalin-si-vous-avez-une-radeon-rx-6000-ou-rx-7000/ar-AA2k2095",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le pilote graphique gère la communication entre le système d'exploitation, les applications et la carte graphique, notamment en déléguant le décodage vidéo au processeur graphique (GPU) grâce à l'accélération matérielle.",
+   "applications": "Affichage de vidéos sur les navigateurs web et les applications de communication ou de jeu."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "AMD Radeon",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T10:03:36.798Z",
+  "dateOriginale": "2026-12-21T09:56:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/amd/3372635_ninstallez-pas-le-dernier-pilote-amd-adrenalin-si-vous-avez-une-radeon-rx-6000-ou-rx-7000",
+    "titre": "N’installez pas le dernier pilote AMD Adrenalin si vous avez une Radeon RX 6000 ou RX 7000",
+    "date": "2026-12-21T09:56:28.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
  }
 ]
