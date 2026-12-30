@@ -8,7 +8,7 @@
 in vec2 p; out vec2 v; void main(){ v=p; gl_Position=vec4(p,0.,1.); }`;
   const TERRE = `#version 300 es
 precision highp float; in vec2 v; out vec4 sortie;
-uniform vec2 taille, centre; uniform float R, zoom, temps, nuages, clair, monde, voile, finA, finL, finB; uniform vec3 E, N, C, S; uniform vec4 cadre; uniform sampler2D jour, nuit, ciel, fin; uniform float largeur;
+uniform vec2 taille, centre; uniform float R, zoom, temps, nuages, clair, monde, voile, finA, finL, finB; uniform vec3 E, N, C, S; uniform vec4 cadre; uniform sampler2D jour, nuit, ciel, fin, finN; uniform float largeur, finNA;
 const float PI=3.14159265;
 vec2 carte(vec3 n){ return vec2(atan(n.y,n.x)/(2.*PI)+.5, .5-asin(clamp(n.z,-1.,1.))/PI); }
 void main(){
@@ -21,10 +21,10 @@ void main(){
   if(r>=1.){ sortie=air; return; }
   float z=sqrt(1.-r*r); vec3 n=q.x*E+q.y*N+z*C; vec2 uv=carte(n);
   float lod=max(0.,log2(largeur/(2.*PI*R)))+min(2.,-log2(max(z,.2))*.55);
-  vec3 j=textureLod(jour,uv,lod).rgb;
+  vec3 j=textureLod(jour,uv,lod).rgb; float lampes=0., kl=0.;
   if(finA>.002){                                               // de près : le relief vient de l'image détaillée, les couleurs restent celles du globe
     float dl=mod(uv.x*360.-180.-cadre.x+540.,360.)-180., la=90.-uv.y*180.; vec2 f=vec2(dl/cadre.z+.5,(cadre.y-la)/cadre.w), m=min(f,1.-f);
-    float k=finA*smoothstep(0.,.05,min(m.x,m.y)); if(k>0.){ float t=min(2.,-log2(max(z,.2))*.55); vec4 d=textureLod(fin,f,finL+t), b=textureLod(fin,f,finB); k*=smoothstep(.6,1.,b.a);
+    float k=finA*smoothstep(0.,.05,min(m.x,m.y)); if(k>0.){ float t=min(2.,-log2(max(z,.2))*.55); vec4 d=textureLod(fin,f,finL+t), b=textureLod(fin,f,finB); k*=smoothstep(.6,1.,b.a); if(terre){ lampes=smoothstep(.17,.95,textureLod(finN,f,finL+t).r); kl=k*finNA; }
       vec3 g=clamp((d.rgb+.03)/(b.rgb+.03),.25,3.2); j=mix(j,clamp(terre?mix(j*g,d.rgb,.45):j*vec3(dot(g,vec3(.34))),0.,1.),k); } }
   float eau=terre?smoothstep(.02,.16,j.b-max(j.r,j.g)*.92):0.;
   if(lune) j=clamp((j-.55)*1.55+.60,0.,1.)*vec3(1.,.985,.955); else if(terre) j=pow(j,vec3(.80))*1.22; else j=pow(j,vec3(.92))*1.16; float g=dot(j,vec3(.3,.59,.11)); j=mix(vec3(g),j,lune?1.:1.22);
@@ -33,7 +33,7 @@ void main(){
   if(!terre){                                                  // pas d'air (Lune) ou presque (Mars) : la nuit tombe net, à peine éclairée par le ciel
     float relief=.30+.86*pow(clamp(l,0.,1.),.62); vec3 c=mix(j*vec3(.17,.19,.25)+vec3(.006,.009,.018),j*relief,lum); if(!lune){ c+=vec3(.62,.30,.18)*smoothstep(.16,.0,abs(l-.02))*.10; c=mix(c,mix(vec3(.10,.05,.05),vec3(.92,.60,.42),lum),pow(1.-z,3.2)*.5); }
     float al=smoothstep(0.,1.6/R,1.-r)*voile; sortie=vec4(c*al,al)+air*(1.-al); return; }
-  float ville=textureLod(nuit,uv,max(0.,lod-1.)).r; ville=clamp(ville*1.7,0.,1.); ville*=ville*(3.-2.*ville)*smoothstep(.0,-.11,l);   // allumées seulement une fois le soleil couché là-bas
+  float ville=textureLod(nuit,uv,max(0.,lod-1.)).r; ville=mix(clamp(ville*1.7,0.,1.),lampes,kl); ville*=ville*(3.-2.*ville)*smoothstep(.0,-.11,l);   // allumées seulement une fois le soleil couché là-bas
   vec3 sombre=j*vec3(.36,.44,.66)+vec3(.014,.026,.062)+ville*vec3(1.,.74,.40)*1.25;
   float eclat=.42+.72*clamp(l*1.25,0.,1.);
   vec3 h=normalize(sol+vec3(0.,0.,1.)); float spec=pow(max(dot(vec3(q,z),h),0.),60.)*eau*lum;
@@ -77,7 +77,7 @@ precision highp float; in float z; uniform vec4 c; out vec4 o; void main(){ if(z
   }
   // Images détaillées de la NASA, en carreaux : S = largeur en degrés d'un carreau au niveau 0, P = sa taille en pixels
   const CARREAUX = {
-    terre: { S: 288, P: 512, max: 7, px: 4096 / 360, u: (z, x, y) => `https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_NextGeneration/default/500m/${z}/${y}/${x}.jpeg` },
+    terre: { S: 288, P: 512, max: 7, px: 4096 / 360, nuit: (z, x, y) => `https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_Black_Marble/default/2016-01-01/500m/${z}/${y}/${x}.png`, u: (z, x, y) => `https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_NextGeneration/default/500m/${z}/${y}/${x}.jpeg` },
     lune: { S: 180, P: 256, max: 7, px: 2048 / 360, u: (z, x, y) => `https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/${z}/${y}/${x}.jpg` },
     mars: { S: 180, P: 256, max: 7, px: 2048 / 360, u: (z, x, y) => `https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/${z}/${y}/${x}.jpg` }
   };
@@ -88,20 +88,20 @@ precision highp float; in float z; uniform vec4 c; out vec4 o; void main(){ if(z
     const toile = document.createElement('canvas'), dessus = document.createElement('canvas'); toile.setAttribute('role', 'img'); toile.setAttribute('aria-label', 'Globe terrestre avec les lieux de l’actualité. La liste des lieux est aussi écrite à côté.');
     const gl = toile.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'low-power' }); if (!gl) throw new Error('WebGL2 absent');
     scene.prepend(toile, dessus); const x = dessus.getContext('2d');
-    let L = 0, H = 0, dpr = 1, lon = 12, lat = 26, zoom = 1, vLon = 0, vLat = 0, vol = null, lieux = [], groupes = [], pays = [], astre = 'terre', voyage = null, fin4 = null, finA = 0, finEnCours = '', finAttente = 0, actif = null, visible = true, prete = false, touche = false, sale = true, dernier = 0, image1 = 0, zGroupes = 0, sol = soleil(), solT = 0, traits = null, largeur = 1024, fin = false, naissance = 0;
+    let L = 0, H = 0, dpr = 1, lon = 12, lat = 26, zoom = 1, vLon = 0, vLat = 0, vol = null, lieux = [], groupes = [], pays = [], astre = 'terre', voyage = null, fin4 = null, finA = 0, finEnCours = '', finAttente = 0, lampesPretes = false, actif = null, visible = true, prete = false, touche = false, sale = true, dernier = 0, image1 = 0, zGroupes = 0, sol = soleil(), solT = 0, traits = null, largeur = 1024, fin = false, naissance = 0;
     const base = () => min(L * .435, H * .455), Rayon = () => base() * zoom, ZMAX = 14;
 
     const prog = (a, b) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
     const T = prog(SOMMET, TERRE), F = prog(SV, SF), Q = prog(SE, SEF), MONDE = { terre: 0, lune: 1, mars: 2 }, vues = { terre: null, lune: null, mars: null };
     const NE = 2600, vaE = gl.createVertexArray(); { let g = 7; const h = () => (g = (g * 16807) % 2147483647) / 2147483647, v = []; for (let i = 0; i < NE; i++) { const z = h() * 2 - 1, a = h() * 2 * PI, c = sqrt(1 - z * z); v.push(c * cos(a), c * sin(a), z, h() ** 3.2); } gl.bindVertexArray(vaE); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); const a = gl.getAttribLocation(Q.p, 'e'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 4, gl.FLOAT, false, 0, 0); }
     const vaT = gl.createVertexArray(); gl.bindVertexArray(vaT); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); { const a = gl.getAttribLocation(T.p, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); }
-    const textures = [0, 1, 2, 3, 4, 5].map(() => gl.createTexture());
+    const textures = /* jour, nuit, nuages, détail, Lune, Mars, lumières de près */ [0, 1, 2, 3, 4, 5, 6].map(() => gl.createTexture());
     function poser(n, img) {
       gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, textures[n]);
       if (img) { gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); } else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
       gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); sale = true;
     }
-    [0, 1, 2, 3, 4, 5].forEach(n => poser(n)); let ciel = 0, cielPret = 0;
+    [0, 1, 2, 3, 4, 5, 6].forEach(n => poser(n)); let ciel = 0, cielPret = 0;
     const chargees = { terre: Promise.resolve() }, preparer = a => chargees[a] || (chargees[a] = image(`${a}.webp`).then(async i => { await i.decode?.().catch(() => {}); if (!fin) poser(a === 'lune' ? 4 : 5, i); }).catch(e => { delete chargees[a]; throw e; }));
     const soleilDe = a => a === 'lune' ? soleilLune() : a === 'mars' ? soleilMars() : soleil();
 
@@ -118,10 +118,10 @@ precision highp float; in float z; uniform vec4 c; out vec4 o; void main(){ if(z
     }
     async function detailler() {
       if (zoom < 1.75 || voyage || navigator.connection?.saveData) return; const w = cadreVoulu(); if (!w || w.cle === finEnCours) return; finEnCours = w.cle; const moi = w.cle, tour = 360 / w.d, l = [];
-      for (let y = 0; y < w.ny; y++) for (let x = 0; x < w.nx; x++) { const xx = ((w.x0 + x) % tour + tour) % tour; l.push(Number.isInteger(tour) || xx < tour ? carreau(w.c.u(w.z, Math.floor(xx), w.y0 + y)) : null); }
-      const im = await Promise.all(l); if (fin || finEnCours !== moi || !im.some(Boolean)) return;
-      const t = document.createElement('canvas'); t.width = w.nx * w.c.P; t.height = w.ny * w.c.P; const y = t.getContext('2d'); im.forEach((i, k) => { if (i) y.drawImage(i, k % w.nx * w.c.P, Math.floor(k / w.nx) * w.c.P); });
-      poser(3, t); gl.activeTexture(gl.TEXTURE3); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      for (let y = 0; y < w.ny; y++) for (let x = 0; x < w.nx; x++) l.push(((w.x0 + x) % tour + tour) % tour);
+      const prendre = u => Promise.all(l.map((xx, k) => xx < tour ? carreau(u(w.z, Math.floor(xx), w.y0 + Math.floor(k / w.nx))) : null)), nuit = w.c.nuit && dot(vec(lat, lon), sol) < .35 ? prendre(w.c.nuit) : null, im = await prendre(w.c.u); if (fin || finEnCours !== moi || !im.some(Boolean)) return;
+      const coller = (n, l) => { const t = document.createElement('canvas'); t.width = w.nx * w.c.P; t.height = w.ny * w.c.P; const y = t.getContext('2d'); l.forEach((i, k) => { if (i) y.drawImage(i, k % w.nx * w.c.P, Math.floor(k / w.nx) * w.c.P); }); poser(n, t); gl.activeTexture(gl.TEXTURE0 + n); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); };
+      const noires = nuit && await nuit; if (fin || finEnCours !== moi) return; coller(3, im); lampesPretes = !!noires?.every(Boolean); if (lampesPretes) coller(6, noires);
       if (!fin4 || fin4.astre !== astre) finA = 0; fin4 = { astre, cadre: [(w.x0 + w.nx / 2) * w.d - 180, 90 - w.y0 * w.d, w.nx * w.d, w.ny * w.d], ppd: w.c.P / w.d, px: w.c.px }; sale = true; reveiller();
     }
     const demanderDetail = () => { clearTimeout(finAttente); finAttente = setTimeout(detailler, 140); };
@@ -147,7 +147,7 @@ precision highp float; in float z; uniform vec4 c; out vec4 o; void main(){ if(z
       gl.useProgram(T.p); const u = T.u, m = MONDE[nom], f = fin4 && fin4.astre === nom && !voyage ? fin4 : null; gl.uniform2f(u.taille, toile.width, toile.height); gl.uniform2f(u.centre, cx * dpr, 0); gl.uniform1f(u.R, R * dpr); gl.uniform1f(u.temps, calme ? 0 : t / 1000);
       gl.uniform1f(u.monde, m); gl.uniform1f(u.voile, voile); gl.uniform1f(u.nuages, cielPret * max(0, min(1, (2.6 - zoom) / 1.2))); gl.uniform1f(u.clair, clair() ? 1 : 0);
       gl.uniform1f(u.finA, f ? finA * max(0, min(1, (zoom - 1.6) / .8)) : 0); if (f) { gl.uniform4fv(u.cadre, f.cadre); gl.uniform1f(u.finL, max(0, Math.log2(f.ppd / (R * dpr * RAD)))); gl.uniform1f(u.finB, max(0, Math.log2(f.ppd / f.px))); }
-      gl.uniform3fv(u.E, E); gl.uniform3fv(u.N, N); gl.uniform3fv(u.C, C); gl.uniform3fv(u.S, nom === astre ? sol : soleilDe(nom)); gl.uniform1i(u.jour, m ? m + 3 : 0); gl.uniform1i(u.nuit, 1); gl.uniform1i(u.ciel, 2); gl.uniform1i(u.fin, 3); gl.uniform1f(u.largeur, m ? 2048 : largeur);
+      gl.uniform3fv(u.E, E); gl.uniform3fv(u.N, N); gl.uniform3fv(u.C, C); gl.uniform3fv(u.S, nom === astre ? sol : soleilDe(nom)); gl.uniform1i(u.jour, m ? m + 3 : 0); gl.uniform1i(u.nuit, 1); gl.uniform1i(u.ciel, 2); gl.uniform1i(u.fin, 3); gl.uniform1i(u.finN, 6); gl.uniform1f(u.finNA, lampesPretes ? 1 : 0); gl.uniform1f(u.largeur, m ? 2048 : largeur);
       gl.bindVertexArray(vaT); gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!m && traits) { gl.useProgram(F.p); const f = F.u; gl.uniform2f(f.taille, toile.width, toile.height); gl.uniform1f(f.R, R * dpr); gl.uniform1f(f.cx, cx * dpr); gl.uniform3fv(f.E, E); gl.uniform3fv(f.N, N); gl.uniform3fv(f.C, C);
         const k = max(0, min(1, (zoom - .9) / 2)); [[traits[0], .20 + .38 * k], [traits[1], .16 + .40 * k]].forEach(([g, a]) => { gl.uniform4f(f.c, .86, .93, 1, a * voile); gl.bindVertexArray(g.va); gl.drawArrays(gl.LINES, 0, g.n); }); }

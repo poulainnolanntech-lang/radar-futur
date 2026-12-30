@@ -1580,7 +1580,8 @@
     return notes[0]?.a || null;
   }
   // D'où vient vraiment la réponse : seulement les articles que l'IA dit avoir utilisés
-  const origineReponse = (lies, web) => lies.length ? `<p class="ia-origine">D’après ${lies.length === 1 ? 'cet article du site' : `ces ${lies.length} articles du site`}</p>` : web?.length ? '' : '<p class="ia-origine">Réponse de l’IA, sans article du site</p>';
+  const nomIA = id => id ? id.replace(/^gemini-(4-)?(helium|hydrogen|carbon|neon)$/, (_, v, n) => `Gemini ${n[0].toUpperCase()}${n.slice(1)}`).replace(/^gemini-/, 'Gemini ').replace(/^(qwen|openai)\//, '').replace(/^gpt-oss-(\d+)b$/, 'GPT-OSS $1B').replace(/^qwen([\d.]+).*$/, 'Qwen $1').replace(/^gemma-(\d+).*$/, 'Gemma $1').replace(/-/g, ' ').replace(/\b(flash|lite)\b/g, m => m[0].toUpperCase() + m.slice(1)) : '';
+  const origineReponse = (lies, web, modele) => `<p class="ia-origine">${lies.length ? `D’après ${lies.length === 1 ? 'cet article du site' : `ces ${lies.length} articles du site`}` : web?.length ? 'Avec une recherche sur Internet' : 'Réponse de l’IA, sans article du site'}${modele ? ` · ${esc(nomIA(modele))}` : ''}</p>`;
   // Un article du site répond déjà : on le donne tout de suite, sans faire réfléchir l'IA pour rien. Rien ne s'ouvre tout seul, on lit d'abord.
   const carteArticle = a => `<a class="ia-carte" href="${lienArticle(a)}">${a.image?.url ? `<img src="${esc(photo(a.image.url, 160))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court)} · ${dateRelative(a.date)}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`;
   const enPhrases = (t, n) => (String(t || '').match(/[^.!?…]+[.!?…]+["»)]*\s*|[^.!?…]+$/g) || []).slice(0, n).join('').trim();
@@ -1593,8 +1594,27 @@
     attente.innerHTML = `<div class="corps-ia"><p>${esc(titre)}</p></div>${l.map(a => carteArticle(a)).join('')}`;
     historique.push({ role: 'user', content: q }, { role: 'assistant', content: `${titre}\n${l.map(a => `• ${a.titre} : ${enPhrases(a.chapo || a.resume, 1)}`).join('\n')}` });
   }
-  // « Explique-moi… », « parle-moi de… », ou seulement le sujet : l'article suffit. Une question précise (quand, combien, pourquoi…) va à l'IA.
-  const SUJET_SEUL = q => /^\s*(explique|raconte|parle|r[ée]sum|dis[- ]m['’]en|c['’]est quoi (cette|l['’])|que sait[- ]on|qu['’]en est[- ]il|des nouvelles)/i.test(q) || !/\?|\b(quand|combien|pourquoi|comment|o[uù]|qui|que|quoi|quels?|quelles?|est[- ]ce|dois|peut|peux|faut|vaut|meilleure?s?|entre|donne|aide|trouve|cherche|calcule|traduis|[ée]cris)\b/i.test(q);
+  // Ce qu'on demande au chat et qui a sa propre page
+  function ouAller(q) {
+    const n = norm(q).replace(/[?!.]+/g, ' ').trim(), court = n.split(/\s+/).length <= 12, vers = (lien, dit, la = 'C’est ici') => ({ lien, dit, la }); if (!court) return null;
+    const reste = (m, garde) => { const i = garde.search(m); return i < 0 ? '' : garde.slice(i).replace(m, '').replace(/^\s*(moi|un|une|le|la|les|l['’]|ce|cet|cette|des|du|produits?|appareils?|deux|plusieurs|autres?|entre eux)\b\s*/gi, '').replace(/^\s*(moi|un|une|le|la|les|l['’]|ce|cet|cette|des|du|produits?|appareils?|deux|plusieurs)\b\s*/gi, '').replace(/[?!.]+$/, '').trim(); };
+    if (/\b(comparer|compare|comparaison|comparatif)\b/.test(n)) { const l = reste(/\b(comparer|compare[rz]?|comparaison|comparatif)\b( de| entre)?/i, q).split(/\s+(?:et|avec|contre|vs|ou)\s+|\s*,\s*/i).map(x => x.trim()).filter(x => x.length > 2 && /[A-Z0-9]/.test(x)); return vers(`#/labo/comparer/${l.length > 1 ? l.slice(0, 4).map(encodeURIComponent).join('|') : ''}`, l.length > 1 ? 'Je lance la comparaison dans le Labo.' : 'Le Labo IA compare tout ce que vous voulez. Donnez-lui les produits.', 'Écrivez vos produits ici'); }
+    if (/^(peux tu |tu peux |je veux |je voudrais |j aimerais )?(noter?|notez|teste[rz]?|evalue[rz]?)\b/.test(n)) { const x = reste(/\b(noter?|notez|teste[rz]?|[ée]value[rz]?)\b/i, q); return vers(`#/labo/noter/${x.length > 2 ? encodeURIComponent(x) : ''}`, x.length > 2 ? `Je fais noter ${x} dans le Labo.` : 'Le Labo IA note n’importe quel produit.', 'La note arrive ici'); }
+    if (/\b(quel(le)?s?|aide|conseil\w*|choisir|acheter|recommand\w*)\b/.test(n) && /\b(choisir|acheter|prendre|conseil\w*|recommand\w*)\b/.test(n) && !/\bpourquoi\b/.test(n)) return vers('#/conseiller', 'Quelques questions sur vos besoins, et le conseiller trouve le bon produit.', 'Répondez ici');
+    if (/\b(carte|globe|planete|dans le monde)\b/.test(n) && /\b(montre|ouvre|voir|va|ou|carte|globe)\b/.test(n)) return vers('#/carte', 'Voici la carte des actus.', 'Tournez la Terre');
+    if (/\b(mes )?favoris\b/.test(n)) return vers('#/favoris', 'Voici vos articles enregistrés.');
+    if (/\b(le |mon )?brief\b/.test(n)) return vers('#/brief', 'Voici le brief du jour.');
+    if (/comment (ca|tu|le site|radar futur) (marche|fonctionne)|qui (es tu|ecrit)|d ou viennent/.test(n)) return vers('#/comment', 'Tout est expliqué sur cette page.');
+    return null;
+  }
+  // Il se range en goutte dans la barre, la page s'ouvre au moment où elle la touche, puis une étiquette sort de la perle : « C'est ici ».
+  function guider(lien, la, no) {
+    setTimeout(() => {
+      if (no !== demandeNo || $('#assistant').hidden) return; sauverPosition(); let parti = false; const partir = () => { if (parti) return; parti = true; location.hash = lien; };
+      ranger(partir); setTimeout(partir, 900);
+      setTimeout(() => { const b = perle(); if (!b) return; $('.ia-etiquette')?.remove(); const e = document.createElement('div'); e.className = 'ia-etiquette'; e.setAttribute('role', 'status'); e.textContent = la; const q = b.getBoundingClientRect(), g = $('#entete').getBoundingClientRect(); document.body.append(e); const l = e.offsetWidth, x = Math.max(12, Math.min(innerWidth - l - 12, q.left + q.width / 2 - l / 2)); e.style.left = `${x}px`; e.style.top = `${g.bottom + 10}px`; e.style.setProperty('--px', `${q.left + q.width / 2 - x}px`); e.classList.add('la'); const fin = () => { e.classList.remove('la'); setTimeout(() => e.remove(), 300); }; setTimeout(fin, 3600); e.onclick = fin; }, mouvementReduit() ? 100 : 1500);
+    }, 1050);
+  }
   let demandeNo = 0;
   async function demander(q, { article = '', liste = '', ia = false } = {}) {
     const no = ++demandeNo;
@@ -1605,19 +1625,15 @@
       const [quoi, r] = liste.split(':'), jours = quoi === 'jour' ? 26 : 96, l = etat.articles.filter(a => age(a) < jours && (!r || a.rubrique === r)); l.sort((a, b) => quoi === 'jour' ? importance(b) - importance(a) : Date.parse(b.date) - Date.parse(a.date));
       if (l.length >= 3) { repondreAvecListe(q, l.slice(0, 4), quoi === 'jour' ? 'Voici ce qui a le plus compté ces dernières 24 heures.' : `Les dernières actus ${rubrique(r).nom ? `en ${rubrique(r).nom.toLowerCase()}` : ''}, de la plus récente à la plus ancienne.`, attente); ancrer(); return; }
     }
-    const connu = !ia && (etat.articles.find(a => a.id === article) || (SUJET_SEUL(q) && !/\bvs\b|versus/i.test(q) && articleQuiRepond(q, rechercheLocale(q))));
+    const connu = !ia && article && etat.articles.find(a => a.id === article);   // seulement quand on a touché la suggestion de cet article
     if (connu && (connu.chapo || connu.resume)) { repondreAvecArticle(q, connu, attente); ancrer(); return; }
     // La page du site qui répond déjà (fiche, comparaison, dernier modèle, dossier d'une marque) s'ouvre sans attendre l'IA.
-    const page = await Promise.resolve(P()?.index?.()).then(index => window.RFTrouver?.(q, { index: index || [] })).catch(() => null);
-    const allerVers = (lien, nom, delai) => {
-      attente.insertAdjacentHTML('afterend', `<p class="ia-ouvre-article" role="status">J’ouvre ${esc(nom)}…</p>`);
-      setTimeout(() => {
-        $$('.ia-ouvre-article').forEach(x => x.remove());
-        if (no !== demandeNo || $('#assistant').hidden || $('#assistant-question').value.trim() || location.hash === lien) return;
-        sauverPosition(); location.hash = lien; if (petitEcran()) ranger();
-      }, delai);
-    };
-    const ouverte = !!page?.direct; if (ouverte) allerVers(page.lien, page.genre === 'comparaison' ? `la comparaison ${page.nom}` : page.genre === 'classement' ? page.nom : page.genre === 'dossier' ? `le dossier ${page.nom}` : `la page ${page.nom}`, 900);
+    let marques = null; const page = await Promise.resolve(P()?.index?.()).then(index => { marques = new Set((index || []).map(p => norm(p.marque)).filter(Boolean)); return window.RFTrouver?.(q, { index: index || [] }); }).catch(() => null);
+    // un nom de produit tout seul, que le site n'a pas encore fiché : le Labo s'en occupe
+    const motsQ = norm(q).split(/\s+/).filter(Boolean), inconnu = !page && marques && motsQ.length > 1 && motsQ.length < 7 && marques.has(motsQ[0]) && !/[?]/.test(q) && (/\d/.test(q) || /^[A-Z]/.test(q.trim().split(/\s+/)[1] || '')) && !/\b(actu|news|prix|quand|sortie|rumeur|bourse|usine|pdg)\w*\b/.test(norm(q));
+    // Une page du site fait mieux que le chat : il le dit en une phrase, se range dans la barre et montre la page. Jamais une réponse ET une page.
+    const guide = ia ? null : page?.direct ? { lien: page.lien, dit: page.genre === 'comparaison' ? `Je vous montre ${page.nom} côte à côte.` : page.genre === 'classement' ? 'Voici le classement, du meilleur au moins bon.' : page.genre === 'dossier' ? `Voici tout ce que le site sait sur ${page.nom}.` : `Voici la fiche complète : ${page.nom}.`, la: page.genre === 'comparaison' ? 'La comparaison est ici' : 'C’est ici' } : inconnu ? { lien: `#/labo/noter/${encodeURIComponent(q.trim())}`, dit: `Je n’ai pas encore de fiche sur ${q.trim()} : le Labo la prépare.`, la: 'La fiche arrive ici' } : ouAller(q);
+    if (guide && guide.lien !== location.hash) { attente.innerHTML = `<div class="corps-ia"><p>${esc(guide.dit)}</p></div>`; historique.push({ role: 'user', content: q }, { role: 'assistant', content: guide.dit }); guider(guide.lien, guide.la, no); return; }
     const finReflexion = reflexionIA(attente, ['Je lis votre question…']);
     document.body.classList.add('ia-reflechit');
     const trouves = rechercheLocale(q);
@@ -1654,11 +1670,11 @@
       const json = await appelIA('question', { question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) }).finally(() => suiviTexte.delete(recevoir));
       const lies = (json.articles || []).map(id => etat.articles.find(a => a.id === id)).filter(Boolean);
       await rattrape(); finReflexion(); cancelAnimationFrame(image);
-      attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + origineReponse(lies, json.sourcesWeb) + lies.slice(0, 3).map(a => carteArticle(a)).join('') + versLabo;
+      attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + origineReponse(lies, json.sourcesWeb, json.modele) + lies.slice(0, 3).map(a => carteArticle(a)).join('') + versLabo;
       if (!direct) revelerTexte($('.corps-ia', attente), { suivre: $('#assistant-messages') });
       historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
       // La réponse reste sous les yeux : la page qui en dit plus est proposée, jamais ouverte de force.
-      if (page && !ouverte) attente.insertAdjacentHTML('beforeend', `<div class="ia-actions"><a href="${esc(page.lien)}">Ouvrir ${esc(page.nom)}</a></div>`);
+      if (page) attente.insertAdjacentHTML('beforeend', `<div class="ia-actions"><a href="${esc(page.lien)}">Ouvrir ${esc(page.nom)}</a></div>`);
       miniPrete();
     } catch (e) {
       finReflexion();
@@ -1672,23 +1688,45 @@
     const haut = zone.scrollTop + er.top - zr.top - 12, bas = zone.scrollTop + er.bottom - zr.bottom + 12;
     return Math.max(0, Math.min(haut, bas));
   }
-  // Accueil de l'assistant : salutation selon l'heure et suggestions tirées de l'actualité du moment (jamais figées)
+  /* Accueil de l'assistant. Les idées viennent de ce qui se passe maintenant et de la page ouverte ; elles changent à chaque ouverture, et un appui en donne d'autres.
+     Chacune sait déjà quoi faire : lire un article, ouvrir une page, ou poser une vraie question à l'IA. */
+  const DESSINS = { jour: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.400M5.6 18.4 7 17M17 7l1.4-1.4"/>', comparer: '<path d="M8 4v16M16 4v16M4 8h8M12 16h8"/>', choisir: '<path d="M5.5 8.500h13l1 11.500h-15z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/>', labo: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>', carte: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c3 2.5 3.5 5.5 3.5 8.500s-.5 6-3.5 8.500c-3-2.5-3.5-5.5-3.5-8.500s.5-6 3.5-8.500z"/>', mot: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/>', question: '<path d="M9 9a3 3 0 1 1 4 2.800c-.7.3-1 .9-1 1.700v.5"/><path d="M12 17.500v.1"/><circle cx="12" cy="12" r="9"/>' };
+  let idees = [], tourIdees = 0;
+  const melanger = l => { const m = [...l]; for (let i = m.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [m[i], m[j]] = [m[j], m[i]]; } return m; };
+  function preparerIdees() {
+    const h = new Date().getHours(), recents = etat.articles.filter(a => age(a) < 40), forts = [...recents].sort((a, b) => importance(b) - importance(a)).slice(0, 14), [, page = '', id = ''] = location.hash.match(/^#\/([^/]*)\/?([^/]*)/) || [], ici = page === 'article' && etat.articles.find(a => a.id === decodeURIComponent(id)), l = [];
+    const art = a => ({ t: a.titre, s: `${rubrique(a.rubrique).court} · ${dateRelative(a.date)}`, img: a.image?.url && !a.image.texte ? photo(a.image.url, 160) : '', d: 'question', article: a.id, q: `Explique-moi : ${a.titre}` });
+    if (ici) {
+      const sujet = `(à propos de l’article « ${ici.titre} »)`;
+      l.push({ t: 'Pourquoi c’est important ?', s: 'Sur l’article ouvert', d: 'question', q: `Pourquoi c’est important ? ${sujet}`, ia: 1 }, { t: 'Qu’est-ce que ça change pour moi ?', s: 'Sur l’article ouvert', d: 'question', q: `Qu’est-ce que ça change concrètement pour moi en France ? ${sujet}`, ia: 1 }, { t: 'Que va-t-il se passer ensuite ?', s: 'Sur l’article ouvert', d: 'question', q: `Quelle est la suite probable ? ${sujet}`, ia: 1 });
+      const mot = melanger(ici.lexique || [])[0]; if (mot) l.push({ t: `C’est quoi, ${mot.terme} ?`, s: 'Un mot de l’article', d: 'mot', q: `C’est quoi, ${mot.terme} ? ${sujet}`, ia: 1 });
+      return l;
+    }
+    const produitIci = ['produit', 'test'].includes(page) && ($('main h1')?.textContent || '').trim();
+    if (produitIci) l.push({ t: `${produitIci} est-il fait pour moi ?`, s: 'Dites-lui votre usage', d: 'question', q: `Le ${produitIci} est-il fait pour moi ? Pose-moi deux questions sur mon usage, puis tranche.`, ia: 1 }, { t: 'Quel est son vrai rival ?', s: produitIci, d: 'comparer', q: `Quel est le meilleur rival du ${produitIci}, et lequel prendre ?`, ia: 1 }, { t: 'L’acheter maintenant ou attendre ?', s: produitIci, d: 'choisir', q: `Faut-il acheter le ${produitIci} maintenant ou attendre ?`, ia: 1 });
+    l.push({ t: h >= 18 || h < 5 ? 'Que retenir de la journée ?' : h < 12 ? 'Quoi de neuf ce matin ?' : 'Quoi de neuf aujourd’hui ?', s: `${recents.filter(a => age(a) < 24).length} actus en 24 h`, d: 'jour', liste: 'jour' });
+    l.push(...melanger(forts).slice(0, 5).map(art));
+    const duel = melanger(etat.comparatifs.filter(c => c.produitA && c.produitB)).slice(0, 2); duel.forEach(c => l.push({ t: `${c.produitA} ou ${c.produitB} ?`, s: 'Comparatif du site', d: 'comparer', lien: `#/comparatif/${encodeURIComponent(c.id)}`, dit: 'Voici le match, critère par critère.' }));
+    const besoin = melanger([['un téléphone', 'Trois questions, un choix'], ['un ordinateur portable', 'Selon ce que vous en faites'], ['un casque', 'Confort, son, silence'], ['une voiture électrique', 'Selon vos trajets'], ['une télé', 'Selon votre pièce']])[0]; l.push({ t: `Aide-moi à choisir ${besoin[0]}`, s: besoin[1], d: 'choisir', lien: '#/conseiller', dit: 'Quelques questions sur vos besoins, et le conseiller trouve le bon produit.' });
+    const mots = forts.flatMap(a => (a.lexique || []).map(x => ({ ...x, a }))), mot = melanger(mots)[0]; if (mot) l.push({ t: `C’est quoi, ${mot.terme} ?`, s: 'Un mot de l’actu', d: 'mot', q: `C’est quoi, ${mot.terme} ? Explique avec un exemple de tous les jours.`, ia: 1 });
+    const lieux = new Set(recents.filter(a => a.lieu).map(a => a.lieu.nom)); if (lieux.size > 4) l.push({ t: 'Où ça bouge dans le monde ?', s: `${lieux.size} lieux ces deux derniers jours`, d: 'carte', lien: '#/carte', dit: 'Voici la carte des actus.' });
+    const compte = {}; recents.forEach(a => { compte[a.rubrique] = (compte[a.rubrique] || 0) + 1; }); const top = melanger(Object.entries(compte).filter(([k, n]) => n > 5 && rubrique(k).nom))[0]; if (top) l.push({ t: `Les dernières annonces : ${rubrique(top[0]).nom.toLowerCase()}`, s: `${top[1]} actus récentes`, d: 'jour', liste: `rubrique:${top[0]}` });
+    // les idées de la page d'abord, puis un mélange où deux idées du même genre ne se suivent pas
+    const n = produitIci ? 3 : 1, suite = melanger(l.slice(n)), rang = l.slice(0, n); while (suite.length) { const i = Math.max(0, suite.findIndex(x => x.d !== rang.at(-1).d)); rang.push(...suite.splice(i, 1)); } return rang;
+  }
+  function montrerIdees() {
+    const z = $('#assistant-accueil .idees'); if (!z) return; if (!idees.length || tourIdees * 4 >= idees.length) { idees = preparerIdees(); tourIdees = 0; }
+    const l = idees.slice(tourIdees * 4, tourIdees * 4 + 4); tourIdees++;
+    z.innerHTML = l.map((x, i) => `<button type="button" class="idee" data-idee="${idees.indexOf(x)}" style="--i:${i}">${x.img ? `<img src="${esc(x.img)}" alt="" onerror="this.remove()">` : `<i class="idee-${x.d}"><svg viewBox="0 0 24 24" aria-hidden="true">${DESSINS[x.d]}</svg></i>`}<span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join('');
+  }
+  function suivreIdee(x) {
+    if (x.lien) { const no = ++demandeNo; bulle('moi', esc(x.t)); const b = bulle('ia', `<div class="corps-ia"><p>${esc(x.dit)}</p></div>`); $('#assistant-messages').scrollTop = cibleAncrage($('#assistant-messages'), b); guider(x.lien, 'C’est ici', no); return; }
+    demander(x.q || x.t, { article: x.article, liste: x.liste, ia: !!x.ia });
+  }
   function accueilAssistant() {
-    const z = $('#assistant-accueil'); if (!z || z.dataset.fait === location.hash + new Date().getHours()) return;
-    z.dataset.fait = location.hash + new Date().getHours();
-    const h = new Date().getHours(), salut = h < 5 || h >= 18 ? 'Bonsoir' : h < 12 ? 'Bonjour' : 'Bon après-midi';
-    const recents = etat.articles.filter(a => Date.now() - Date.parse(a.date) < 48 * 3600e3);
-    const court = t => t.length > 40 ? t.slice(0, 38).replace(/\s+\S*$/, '') + '…' : t;
-    const sug = [];
-    const ouvert = location.hash.startsWith('#/article/') && etat.articles.find(a => location.hash.includes(a.id));
-    if (ouvert) sug.push([`Résume-moi « ${court(ouvert.titre)} »`, `data-article="${esc(ouvert.id)}"`]);
-    sug.push([h >= 18 || h < 5 ? 'Que retenir de la journée ?' : h < 12 ? 'Quoi de neuf ce matin ?' : 'Quoi de neuf aujourd’hui ?', 'data-liste="jour"']);
-    const majeur = [...recents].sort((a, b) => (b.score || 0) - (a.score || 0)).find(a => a !== ouvert);
-    if (majeur) sug.push([`Explique-moi : ${court(majeur.titre)}`, `data-article="${esc(majeur.id)}"`]);
-    const compte = {}; recents.forEach(a => { compte[a.rubrique] = (compte[a.rubrique] || 0) + 1; });
-    const top = Object.entries(compte).sort((a, b) => b[1] - a[1]).map(([r]) => r).find(r => rubrique(r).nom);
-    if (top && sug.length < 3) sug.push([`Les dernières annonces : ${rubrique(top).nom.toLowerCase()}`, `data-liste="rubrique:${esc(top)}"`]);
-    z.innerHTML = `<p>${salut} ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, de vous expliquer un sujet ou de comparer des produits.</p><div class="suggestions">${sug.slice(0, 3).map(([t, d]) => `<button type="button" ${d}>${esc(t)}</button>`).join('')}</div>`;
+    const z = $('#assistant-accueil'); if (!z) return; const h = new Date().getHours(), salut = h < 5 || h >= 18 ? 'Bonsoir' : h < 12 ? 'Bonjour' : 'Bon après-midi';
+    if (!$('.idees', z)) z.innerHTML = '<p class="idees-salut"></p><div class="idees"></div><button type="button" class="idees-autres" data-autres><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg>D’autres idées</button>';
+    $('.idees-salut', z).textContent = `${salut} ! Posez votre question, ou partez d’ici.`; idees = []; montrerIdees();
   }
   const petitEcran = () => matchMedia('(max-width: 860px)').matches;
   /* L'eau de l'IA (liquide.js) : l'orbe se verse dans la fenêtre, la fenêtre repart en goutte. La page ne fait que montrer et cacher au bon moment. */
@@ -1701,7 +1739,7 @@
   const montrerContenu = e => ({ debut: () => {}, texte: () => e.classList.add('eau-texte'), fin: () => { e.classList.remove('eau', 'eau-texte'); e.classList.add('eau-fin'); }, vide: () => e.classList.remove('eau-fin') });
   // Ranger : la goutte tape la barre du site, la barre la boit et elle devient une perle, à côté des boutons. À l'ordinateur elle vise directement cette place. Un appui la fait retomber en fenêtre.
   const perle = () => $('#ia-perle');
-  function ranger() {
+  function ranger(auChoc) {
     const p = $('#assistant'), barre = $('#entete'); if (!p || p.hidden) return;
     const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p));
     $('#assistant-question').blur(); $('#assistant-ouvrir').setAttribute('aria-expanded', 'false');
@@ -1711,7 +1749,7 @@
     const q = barre.getBoundingClientRect(), but = q.left + q.width / 2, c = centre(b), naitre = () => { b.style.opacity = ''; if (!mouvementReduit()) sourdre($('.icone-ia', b), q.bottom - c.y); };
     if (!deja) placePerle(b, true);   // la barre lui fait de la place en douceur, pendant que la goutte arrive
     b.style.opacity = 0; p.classList.add('avant-eau');
-    if (eau('envol', { d, i0, but, plafond: q.bottom - 1, px: c.x, py: c.y, droit: !petitEcran() }, { debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => navigator.vibrate?.(10), perle: naitre })) return;
+    if (eau('envol', { d, i0, but, plafond: q.bottom - 1, px: c.x, py: c.y, droit: !petitEcran() }, { debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => { navigator.vibrate?.(10); if (typeof auChoc === 'function') auChoc(); }, perle: naitre })) return;
     p.hidden = true; p.classList.remove('avant-eau'); p.style.translate = ''; naitre();
   }
   // la goutte arrive lancée : au moment du choc, la vraie orbe prend sa place et encaisse. Tout bouge encore, on ne voit pas d'échange
@@ -1813,7 +1851,7 @@
         <div class="assistant-tete"><i class="assistant-poignee" aria-hidden="true"></i><span class="icone-ia" aria-hidden="true"></span><div><strong>Assistant</strong><small>Questions, notes de produits, comparatifs et conseils d’achat</small></div>
           <button class="icone-bouton" id="assistant-ranger" type="button" aria-label="Ranger la fenêtre en haut" title="Ranger en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 20V10M7.5 14.5 12 10l4.5 4.5"/></svg></button><button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
-          <div class="bulle ia" id="assistant-accueil"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
+          <div class="bulle ia" id="assistant-accueil">
           <div class="suggestions"></div></div>
         </div>
         <form class="assistant-saisie" id="assistant-form"><label class="cache" for="assistant-question">Votre question</label>
@@ -1841,9 +1879,10 @@
     $('#assistant-fermer').onclick = () => petitEcran() && historique.length ? ranger() : basculerAssistant(false);
     orbeDeplacable(bouton); poigneePanneau($('#assistant')); suivreClavier($('#assistant'));
     $('#assistant-messages').addEventListener('click', e => {
-      const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent, { article: b.dataset.article, liste: b.dataset.liste });
+      const idee = e.target.closest('[data-idee]'); if (idee) return suivreIdee(idees[idee.dataset.idee]);
+      const autres = e.target.closest('[data-autres]'); if (autres) { $('svg', autres).animate([{ rotate: '0deg' }, { rotate: '180deg' }], { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)' }); return montrerIdees(); }
       const plus = e.target.closest('[data-approfondir]'); if (plus) { const a = etat.articles.find(x => x.id === plus.dataset.approfondir); plus.remove(); if (a) demander(`Aide-moi à aller plus loin sur « ${a.titre} » : le contexte, ce que ça change et la suite probable.`, { ia: true }); }
-      if (e.target.closest('a[href^="#"]') && petitEcran()) ranger();
+      const versPage = e.target.closest('a[href^="#"]'); if (versPage) { if (petitEcran()) ranger(); else if (versPage.classList.contains('ia-carte')) { e.preventDefault(); sauverPosition(); const h = versPage.getAttribute('href'); let fait = false; const go = () => { if (!fait) { fait = true; location.hash = h; } }; ranger(go); setTimeout(go, 900); } }
     });
     const champ = $('#assistant-question');
     $('#assistant-form').addEventListener('submit', e => { e.preventDefault(); const q = champ.value.trim(); if (!q) return; champ.value = ''; champ.style.height = ''; demander(q); });
@@ -1865,7 +1904,8 @@
     partagerLien: async (titre, url) => { try { if (navigator.share) await navigator.share({ title: titre, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié'); } } catch { /* partage annulé */ } } };
   const P = () => window.RFProduits;
 
-  // Changer de page : l'ancienne s'efface, la nouvelle glisse du côté où l'on va. Seul le contenu bouge : l'en-tête et la barre du bas restent en place, nets.
+  /* Changer de page. L'ancienne page n'est pas effacée : elle recule derrière pendant que la nouvelle se prépare, donc jamais d'écran vide.
+     La nouvelle arrive du côté où l'on va, ses blocs l'un après l'autre. Et la photo qu'on a touchée devient celle de l'article. L'en-tête et la barre du bas ne bougent pas. */
   const rangPage = p => { const l = [...document.querySelectorAll(petitEcran() ? '#barre-app a' : '#nav-principale > a')].map(a => a.dataset.page), i = l.indexOf(petitEcran() && ['comparateur', 'comparatifs'].includes(p) ? 'tests' : p === 'comparatifs' ? 'tests' : p); return i < 0 ? l.length + 1 : i; };   // l'ordre est celui des onglets que l'on voit
   const DETAIL = ['article', 'test', 'comparatif', 'produit', 'comparer', 'recherche'];
   const pageDe = h => (h.replace(/^#\/?/, '').split('/')[0] || '');
@@ -1873,19 +1913,52 @@
   async function router(garder) {
     const ici = pageDe(location.hash), avant = pageAvant; pageAvant = ici;
     if (garder || !router.pret || mouvementReduit() || !main.animate) return routerSansTransition(garder);
-    const moi = ++enRoute, entre = DETAIL.includes(ici) && !DETAIL.includes(avant), sort = DETAIL.includes(avant) && !DETAIL.includes(ici), a = rangPage(avant), b = rangPage(ici);
-    const sens = entre ? 1 : sort ? -1 : Math.sign(b - a), l = Math.min(56, innerWidth * .09);
-    main.getAnimations().forEach(x => x.id === 'rf-page' && x.cancel());
-    const part = main.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: sens ? `translate3d(${-sens * l * .45}px, 0, 0)` : 'scale(.988)' }], { duration: 110, easing: 'cubic-bezier(.4, 0, 1, .8)', fill: 'forwards', id: 'rf-page' });
-    await part.finished.catch(() => {}); if (moi !== enRoute) return;   // on a déjà touché un autre onglet
-    try { routerSansTransition(garder); } finally {
-      // la nouvelle page se pose d'abord sans être vue ; le mouvement ne part qu'ensuite, donc aucune image n'est perdue au départ
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (moi !== enRoute) return;
-        const vient = main.animate([{ opacity: 0, transform: sens ? `translate3d(${sens * l}px, 0, 0)` : 'translate3d(0, 14px, 0)' }, { opacity: 1, offset: .45 }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)', id: 'rf-page' });
-        part.cancel(); vient.finished.catch(() => {});
-      }));
-    }
+    const moi = ++enRoute, entre = DETAIL.includes(ici) && !DETAIL.includes(avant), sort = DETAIL.includes(avant) && !DETAIL.includes(ici), sens = entre || sort ? 0 : Math.sign(rangPage(ici) - rangPage(avant));
+    const lien = hashAvant; hashAvant = location.hash; const photoDe = entre ? touchee?.h === location.hash && touchee.i?.isConnected ? touchee.i : null : sort ? grandePhoto() : null, depart = photoDe && lieuPhoto(photoDe); touchee = null;
+    majOnglets(ici);   // la goutte du menu part tout de suite, avant même que la page soit prête
+    const partante = retirerPage(sens, entre, sort);
+    requestAnimationFrame(() => {
+      if (moi !== enRoute) return;
+      try { routerSansTransition(garder); } finally {
+        main.style.minHeight = '';
+        const arrivee = depart && (entre ? grandePhoto() : [...main.querySelectorAll(`a[href="${CSS.escape ? lien.replace(/"/g, '') : lien}"] img`)].find(i => lieuPhoto(i)));
+        if (depart && arrivee && lieuPhoto(arrivee)) porterPhoto(photoDe.currentSrc || photoDe.src, depart, arrivee, lieuPhoto(arrivee));
+        // les premiers blocs visibles arrivent en cascade ; ce qui est plus bas est déjà en place
+        let blocs = [...main.children]; while (blocs.length === 1 && blocs[0].children.length > 1) blocs = [...blocs[0].children];
+        blocs.filter(e => { const q = e.getBoundingClientRect(); return q.height && q.top < innerHeight && q.bottom > 0 && getComputedStyle(e).position !== 'sticky'; }).slice(0, 8).forEach((e, i) => {
+          const de = sens ? `translate3d(${sens * (Math.min(64, innerWidth * .11) + i * 10)}px, 0, 0)` : entre ? `translate3d(0, ${20 + i * 8}px, 0)` : 'scale(.975)';
+          e.animate([{ opacity: 0, transform: de }, { opacity: 1, offset: .5 }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 120 + i * 30, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards', id: 'rf-page' });
+        });
+      }
+    });
+    setTimeout(() => partante.remove(), 260);
+  }
+  let touchee = null, hashAvant = location.hash;
+  document.addEventListener('click', e => { const l = e.target.closest?.('a[href^="#/article/"], a[href^="#/test/"], a[href^="#/produit/"], a[href^="#/comparatif/"]'); touchee = l ? { h: l.getAttribute('href'), i: l.querySelector('img') } : null; }, true);
+  const lieuPhoto = i => { const q = i.getBoundingClientRect(); return q.width > 40 && q.bottom > 70 && q.top < innerHeight - 40 && i.naturalWidth ? { x: q.left, y: q.top, l: q.width, h: q.height, r: parseFloat(getComputedStyle(i.closest('.visuel') || i).borderTopLeftRadius) || 14 } : null; };
+  const grandePhoto = () => [...main.querySelectorAll('img')].slice(0, 6).find(i => { const q = i.getBoundingClientRect(); return q.width > Math.min(280, innerWidth * .7) && q.top < innerHeight; }) || null;
+  function retirerPage(sens, entre, sort) {
+    document.querySelectorAll('.page-qui-part').forEach(x => x.remove());
+    const q = main.getBoundingClientRect(), s = getComputedStyle(main), o = document.createElement('div'), m = document.createElement('main'), glisses = [...main.querySelectorAll('*')].filter(e => e.scrollLeft).map(e => [e, e.scrollLeft]);
+    o.className = 'page-qui-part'; o.inert = true; o.setAttribute('aria-hidden', 'true'); m.style.cssText = `position: absolute; left: ${q.left}px; top: ${q.top}px; width: ${q.width}px; margin: 0; padding: ${s.padding};`;
+    main.style.minHeight = `${q.height}px`; m.append(...main.childNodes); m.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); o.append(m); main.after(o); glisses.forEach(([e, x]) => { e.scrollLeft = x; });
+    o.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: sens ? `translate3d(${-sens * Math.min(40, innerWidth * .07)}px, 0, 0)` : entre ? 'scale(.97)' : 'scale(1.015)' }], { duration: 150, easing: 'cubic-bezier(.4, 0, .8, .6)', fill: 'forwards' });   // deux textes l'un sur l'autre ne se lisent pas : elle est partie avant que la suivante paraisse
+    return o;
+  }
+  // La photo voyage d'un endroit à l'autre sans se déformer : on l'agrandit d'un bloc et son cadre s'ouvre en même temps
+  function porterPhoto(src, a, arrivee, b) {
+    const e = document.createElement('img'); e.src = src; e.alt = ''; e.className = 'photo-voyage'; e.style.cssText = `left: ${b.x}px; top: ${b.y}px; width: ${b.l}px; height: ${b.h}px;`; document.body.append(e);
+    const s = Math.max(a.l / b.l, a.h / b.h), dx = a.x + a.l / 2 - b.x - b.l / 2, dy = a.y + a.h / 2 - b.y - b.h / 2, cache = arrivee.closest('.visuel') || arrivee; cache.style.opacity = 0;
+    e.animate([{ transform: `translate3d(${dx}px, ${dy}px, 0) scale(${s})`, clipPath: `inset(${Math.max(0, (b.h - a.h / s) / 2)}px ${Math.max(0, (b.l - a.l / s) / 2)}px round ${a.r / s}px)` }, { transform: 'none', clipPath: `inset(0px 0px round ${b.r}px)` }], { duration: 460, easing: 'cubic-bezier(.2, .9, .2, 1)', fill: 'both' }).finished.catch(() => {}).then(() => { cache.style.opacity = ''; e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' }).finished.catch(() => {}).then(() => e.remove()); });
+  }
+  const SECTIONS = { test: 'tests', comparatif: 'tests', comparatifs: 'tests', produit: 'comparateur', comparer: 'comparateur', rubrique: '', recherche: null, article: null };
+  function majOnglets(page) {
+    const section = SECTIONS[page] === undefined ? page : SECTIONS[page]; $$('#nav-principale a, #barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === section));
+    if (['actus', 'rubrique', 'article', 'recherche'].includes(page)) $('#barre-app a[data-page=""]')?.toggleAttribute('aria-current', true);
+    if (['comparateur', 'produit', 'comparer'].includes(page)) $('#barre-app a[data-page="tests"]')?.toggleAttribute('aria-current', true);   // au téléphone, le comparateur vit dans l'onglet Tests
+    if (page === 'explorer') $$('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === 'labo'));
+    $('#barre-tout')?.toggleAttribute('aria-current', ['favoris', 'carte', 'suivis', 'histoire', 'prix', 'brief', 'comment'].includes(page));
+    majIndicateur(); majPastille();
   }
   function routerSansTransition(garder) {
     const memo = !garder && history.state && typeof history.state.y === 'number' ? history.state : null;   // retour arrière ou rechargement
@@ -1894,12 +1967,7 @@
     let p = param; try { p = decodeURIComponent(param); } catch { /* lien mal formé : on garde le texte tel quel */ }
     if (lecteur.ouvert() && !(page === 'article' && p === lecteur.articleId())) lecteur.arreter();
     fermerFeuille();
-    const section = { test: 'tests', comparatif: 'tests', comparatifs: 'tests', produit: 'comparateur', comparer: 'comparateur', rubrique: '', recherche: null, article: null }[page] ?? page;
-    $$('#nav-principale a, #barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === section));
-    if (['actus', 'rubrique', 'article', 'recherche'].includes(page)) $('#barre-app a[data-page=""]')?.toggleAttribute('aria-current', true);
-    if (['comparateur', 'produit', 'comparer'].includes(page)) $('#barre-app a[data-page="tests"]')?.toggleAttribute('aria-current', true);   // au téléphone, le comparateur vit dans l'onglet Tests
-    if (page === 'explorer') $$('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === 'labo'));
-    $('#barre-tout')?.toggleAttribute('aria-current', ['favoris', 'carte', 'suivis', 'histoire', 'prix', 'brief'].includes(page));
+    majOnglets(page);
     if (page !== 'recherche' && document.activeElement !== $('#champ-recherche')) $('#champ-recherche').value = '';
     document.body.classList.toggle('page-article', page === 'article');
     if (page === 'article' && !memo) setTimeout(() => proposerReprise(p), 1200);
@@ -2006,7 +2074,7 @@
   /* ======================= Recherche (avec suggestions pendant la frappe) ======================= */
   const champRecherche = $('#champ-recherche'), boiteSugg = document.createElement('div');
   // Le texte d'aide tient toujours en entier dans le champ
-  const textesRecherche = () => { const l = champRecherche.clientWidth || 340, t = l < 205 ? 'Rechercher' : l < 300 ? 'Rechercher un article' : 'Rechercher un article, un produit…'; if (champRecherche.placeholder !== t) champRecherche.placeholder = t; };
+  const textesRecherche = () => { const l = champRecherche.clientWidth || 340, t = l < 215 ? 'Rechercher' : l < 330 ? 'Actu, produit, test…' : 'Chercher une actu, un produit, un test…'; if (champRecherche.placeholder !== t) champRecherche.placeholder = t; };
   textesRecherche(); new ResizeObserver(textesRecherche).observe(champRecherche);
   boiteSugg.className = 'suggestions-recherche'; boiteSugg.id = 'suggestions-recherche'; boiteSugg.setAttribute('role', 'listbox'); boiteSugg.hidden = true;
   $('#form-recherche').appendChild(boiteSugg);
@@ -2254,26 +2322,26 @@
     fond.addEventListener('click', ev => { if (ev.target === fond || ev.target.closest('button')) fond.remove(); });
     document.body.appendChild(fond);
   });
-  // Indicateur en verre qui glisse sous l'onglet actif de la barre du haut
-  function majIndicateur() {
-    const nav = $('#nav-principale'); if (!nav) return;
-    let ind = $('.indicateur', nav); if (!ind) { ind = document.createElement('span'); ind.className = 'indicateur'; nav.prepend(ind); }
-    const actif = $('a[aria-current]', nav);
-    if (!actif || !actif.offsetWidth) { ind.style.opacity = '0'; return; }
-    ind.style.opacity = '1'; ind.style.left = `${actif.offsetLeft}px`; ind.style.width = `${actif.offsetWidth}px`;
+  // L'onglet actif : une goutte de verre. Son bord avant file vers le nouvel onglet, son bord arrière le rattrape : elle s'étire, s'amincit, puis se repose.
+  const gouttes = new WeakMap(), LG = 260;
+  function goutteMenu(nav, actif, haut, ecart) {
+    if (!nav?.offsetWidth) return;
+    let g = gouttes.get(nav); if (!g) { const e = document.createElement('i'); e.className = 'goutte-menu'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<i></i>'; nav.prepend(e); gouttes.set(nav, g = { e, a: null, b: null, va: 0, vb: 0, film: null }); }
+    if (!actif) { g.e.classList.remove('la'); g.a = null; return; }
+    const A = actif.offsetLeft + ecart, B = actif.offsetLeft + actif.offsetWidth - ecart, H = nav.offsetHeight;
+    const image = (a, b, v) => { const mince = Math.min(haut * .2, Math.abs(v) * .0052), y = (H - haut) / 2 + mince, x = Math.max(0, (LG - (b - a)) / 2); return { transform: `translate3d(${(a + b) / 2 - LG / 2}px, 0, 0)`, clipPath: `inset(${y}px ${x}px ${y}px ${x}px round ${haut}px)` }; };
+    const poser = () => { Object.assign(g, { a: A, b: B, va: 0, vb: 0, film: null }); Object.assign(g.e.style, image(A, B, 0)); g.e.classList.add('la'); };
+    if (g.a === null || mouvementReduit()) { g.e.getAnimations().forEach(x => x.cancel()); return poser(); }
+    if (g.film) { const k = g.film[Math.min(g.film.length - 1, Math.round((performance.now() - g.t0) / 1000 * 60))]; [g.a, g.b, g.va, g.vb] = k; }   // reprise en plein mouvement, sans saut
+    if (Math.abs(g.a - A) < .5 && Math.abs(g.b - B) < .5) return poser();
+    const droite = (A + B) > (g.a + g.b), dur = [430, 34], mou = [190, 25.5], ra = droite ? mou : dur, rb = droite ? dur : mou, film = []; let { a, b, va, vb } = g;
+    for (let i = 0; i < 90; i++) { film.push([a, b, va, vb]); for (let k = 0; k < 4; k++) { const d = 1 / 240; va += ((A - a) * ra[0] - va * ra[1]) * d; vb += ((B - b) * rb[0] - vb * rb[1]) * d; a += va * d; b += vb * d; } if (i > 12 && Math.abs(a - A) + Math.abs(b - B) < .3 && Math.abs(va) + Math.abs(vb) < 6) break; }
+    film.push([A, B, 0, 0]); g.film = film; g.t0 = performance.now(); g.e.getAnimations().forEach(x => x.cancel()); Object.assign(g.e.style, image(A, B, 0));
+    const f = g.e.animate(film.map(([x, y, u, w]) => image(x, y, (u + w) / 2)), { duration: (film.length - 1) * 1000 / 60, easing: 'linear' }); f.finished.then(() => { if (g.film === film) poser(); }, () => {});
   }
-  // Au téléphone : une pastille glisse et s'étire d'un onglet à l'autre
-  let xPastille = null;
-  function majPastille() {
-    const nav = $('#barre-app'); if (!nav?.offsetWidth) return;
-    let p = $('.barre-pastille', nav); if (!p) { p = document.createElement('i'); p.className = 'barre-pastille'; p.setAttribute('aria-hidden', 'true'); nav.prepend(p); }
-    const actif = $('[aria-current]', nav), l = 54; if (!actif || actif.classList.contains('barre-labo')) { p.style.opacity = '0'; xPastille = null; return; }
-    const x = actif.offsetLeft + actif.offsetWidth / 2 - l / 2, avant = xPastille; xPastille = x; p.style.opacity = '1'; p.style.transform = `translate3d(${x}px, 0, 0)`;
-    if (avant === null) { if (!mouvementReduit()) p.animate([{ opacity: 0, transform: `translate3d(${x}px, 0, 0) scale(.6)` }, { opacity: 1, transform: `translate3d(${x}px, 0, 0)` }], { duration: 260, easing: 'cubic-bezier(.2, 1.3, .4, 1)' }); return; }
-    if (avant === x || mouvementReduit()) return; const m = (avant + x) / 2, e = 1 + Math.min(1.1, Math.abs(x - avant) / 170);
-    p.animate([{ transform: `translate3d(${avant}px, 0, 0) scale(1, 1)` }, { transform: `translate3d(${m}px, 0, 0) scale(${e}, .8)`, offset: .42 }, { transform: `translate3d(${x}px, 0, 0) scale(.95, 1.05)`, offset: .78 }, { transform: `translate3d(${x}px, 0, 0) scale(1, 1)` }], { duration: 430, easing: 'cubic-bezier(.3, .7, .3, 1)' });
-  }
-  addEventListener('resize', () => { majIndicateur(); xPastille = null; majPastille(); });
+  const majIndicateur = () => { const n = $('#nav-principale'); goutteMenu(n, $(':scope > a[aria-current]', n), 38, 0); };
+  const majPastille = () => { const n = $('#barre-app'), a = $('[aria-current]', n); goutteMenu(n, a?.classList.contains('barre-labo') ? null : a, 50, Math.max(0, ((a?.offsetWidth || 0) - 64) / 2)); };
+  addEventListener('resize', () => { for (const n of [$('#nav-principale'), $('#barre-app')]) { const g = gouttes.get(n); if (g) g.a = null; } majIndicateur(); majPastille(); });
   // Menus déroulants : rubriques et catégories du comparateur
   function installerMenus() {
     const nav = $('#nav-principale'); if (!nav || $('.nav-menu', nav)) return;

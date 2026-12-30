@@ -239,7 +239,7 @@ function enCourse(l) {
 // le suivant si le premier est saturé ou ne commence pas à écrire assez vite.
 // reflexion « medium » : réservée aux questions difficiles. Le modèle réfléchit avant d'écrire son premier mot : on l'attend
 // donc plus longtemps avant de lancer le suivant, sinon chaque question difficile coûterait deux demandes.
-async function diffuserIA(env, messages, { max = 900, niveau = 'fort', reflexion = 'low' } = {}, surTexte) {
+async function diffuserIA(env, messages, { max = 900, niveau = 'fort', reflexion = 'low', infos = null } = {}, surTexte) {
   const pose = reflexion !== 'low';
   await lirePauses(env);
   let essais = (await listeModeles(env, await organisationIA(env), niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
@@ -247,7 +247,7 @@ async function diffuserIA(env, messages, { max = 900, niveau = 'fort', reflexion
   essais.sort((x, y) => (x[0] === 'gemini' ? 0 : 1) - (y[0] === 'gemini' ? 0 : 1));   // Gemini d'abord, les autres seulement en secours
   essais = enCourse(essais);
   const gem = () => essais[i]?.[0] === 'gemini';
-  // Le meilleur modèle part seul. S'il n'écrit rien au bout de 1,8 s, le suivant part aussi : une question ne coûte plus deux demandes.
+  // Le meilleur modèle part seul. S'il n'écrit rien au bout de 2,2 s, le deuxième meilleur part aussi, et un léger seulement après 4,8 s : une question ne coûte plus deux demandes.
   // Une question difficile laisse 9 s de réflexion avant ce relais. Le premier qui écrit gagne (les autres sont arrêtés) : on garde le modèle le plus intelligent qui répond vite.
   let derniere = '', gagnant = null, fini = false;
   const controles = [];
@@ -284,7 +284,7 @@ async function diffuserIA(env, messages, { max = 900, niveau = 'fort', reflexion
             let o; try { o = JSON.parse(d); } catch { continue; }
             const morceau = o.choices?.[0]?.delta?.content || '';
             if (!morceau) continue;
-            if (!gagnant) { gagnant = c; controles.forEach(x => x !== c && x.abort()); }
+            if (!gagnant) { gagnant = c; if (infos) infos.modele = modele; controles.forEach(x => x !== c && x.abort()); }
             if (gagnant !== c) return null;
             texte += morceau; await surTexte(morceau);
           }
@@ -312,7 +312,7 @@ async function diffuserIA(env, messages, { max = 900, niveau = 'fort', reflexion
         else if (gagnant === c) { fini = true; ko(new Error('Réponse interrompue')); }
         else if (!gagnant) lancer();
       });
-      minuterie = setTimeout(() => { if (gem()) lancer(); }, pose ? (i === 1 ? 9000 : 4000) : i === 1 ? 1800 : 1200);   // en parallèle : seulement un autre Gemini
+      minuterie = setTimeout(() => { if (gem()) lancer(); }, pose ? (i === 1 ? 9000 : 4000) : i === 1 ? 2200 : 2600);   // en parallèle : seulement un autre Gemini
     };
     lancer();
   });
@@ -389,7 +389,7 @@ function similaires(index, f) {
 // Quand l'article ne donne pas la réponse, l'IA cherche sur Internet (Tavily, sinon Wikipédia) puis complète, sources à l'appui.
 const MANQUE = /RECHERCHE\s*:|n['’](en )?(parle|évoque|aborde|donne|explique) pas|ne (donne|fournit|détaille|précise|indique|mentionne) (pas|aucun)|pas de (détails?|précisions?|chiffres?|données)|rien n['’]est (dit|précisé|indiqué)|non mentionn|on ne sait pas|n['’]est pas (encore )?connu|reste (flou|inconnu)|ne (le )?pr[ée]cise pas|pas pr[ée]cis[ée]|non pr[ée]cis[ée]|ne mentionne pas|n['’]indique pas|ne dit pas|aucune information|pas d['’]information|je ne sais pas|n['’]est pas (mentionn|indiqu|pr[ée]cis)|ne permet pas de (le )?(dire|savoir)|inconnu[es]? à ce jour/i;
 const SI_MANQUE = `Si une information utile n'est PAS dans l'article, n'écris jamais « l'article ne précise pas » : réponds avec ce que tu as, puis ajoute à la toute fin une ligne « RECHERCHE: requête web courte | autre requête » décrivant ce qu'il faudrait chercher sur Internet.`;
-async function completerParLeWeb(env, { titre, question, brouillon, consigne }, etape = () => {}, surTexte = null) {
+async function completerParLeWeb(env, { titre, question, brouillon, consigne, suite = false }, etape = () => {}, surTexte = null) {
   if (!MANQUE.test(brouillon)) return null;
   etape('Il manque des informations : recherche sur Internet…');
   const marquees = (brouillon.match(/RECHERCHE\s*:\s*(.+)$/m) || [])[1];
@@ -407,11 +407,11 @@ async function completerParLeWeb(env, { titre, question, brouillon, consigne }, 
   if (!resultats.length) return { reponse: brouillon };
   etape(`Je lis ${sitesLus(resultats)} et je complète ma réponse…`);
   const messagesWeb = [{ role: 'system', content: `${STYLE}\n${consigne}
-Ta première réponse laissait des points sans réponse. Voici des résultats de recherche sur Internet : réécris la réponse COMPLÈTE en comblant ces manques grâce à eux.
+${suite ? `Ta première réponse est déjà affichée au lecteur et le reste. Voici des résultats de recherche sur Internet : écris SEULEMENT le complément, 2 ou 3 phrases qui donnent ce qui manquait, sans rien répéter ni contredire de la première réponse, sans titre ni introduction.` : `Ta première réponse laissait des points sans réponse. Voici des résultats de recherche sur Internet : réécris la réponse COMPLÈTE en comblant ces manques grâce à eux.`}
 N'écris JAMAIS « l'article ne précise pas » ni « l'article ne dit pas » : utilise les résultats web et indique la source entre parenthèses (nom du site). Si même Internet ne permet pas de répondre sur un point, dis simplement que l'information n'est pas encore connue publiquement. N'ajoute pas de ligne RECHERCHE.` },
     { role: 'user', content: `${question ? 'Question : ' + question + '\n\n' : ''}Première réponse :\n${coupe(brouillon, 2500)}\n\nRésultats web :\n${resultats.map((x, i) => `[${i + 1}] ${x.titre} (${(() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })()}) : ${coupe(x.contenu, 700)}`).join('\n')}` }];
-  const texte = surTexte ? (await surTexte(null), await diffuserIA(env, messagesWeb, { max: 900 }, surTexte)) : await demanderIA(env, messagesWeb, { max: 900, niveau: 'fort' });
-  return { reponse: texte, sourcesWeb: resultats.map(x => ({ titre: x.titre, url: x.url, nom: (() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })() })) };
+  const texte = surTexte ? (suite ? await surTexte('\n\n') : await surTexte(null), await diffuserIA(env, messagesWeb, { max: 900 }, surTexte)) : await demanderIA(env, messagesWeb, { max: 900, niveau: 'fort' });
+  return { reponse: suite ? `${brouillon}\n\n${texte}` : texte, sourcesWeb: resultats.map(x => ({ titre: x.titre, url: x.url, nom: (() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })() })) };
 }
 
 // Retient la fin du texte tant qu'elle peut être le début d'une ligne « RECHERCHE: »
@@ -459,7 +459,7 @@ Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"
     // En direct : les premiers mots s'affichent dès qu'ils existent. La ligne « RECHERCHE: … » de la fin est pour nous, jamais montrée.
     const texte = surTexte ? await diffuserIA(env, messagesOutil, { max: court ? 340 : 800, niveau: 'moyen' }, sansRecherche(surTexte)) : await demanderIA(env, messagesOutil, { max: court ? 340 : 800, niveau: ['tweet', 'anglais', 'expliquer'].includes(type) ? 'leger' : 'moyen' });
     if (avecWeb) {
-      const web = await completerParLeWeb(env, { titre: a.titre || '', question: type === 'expliquer' ? corps.passage : '', brouillon: texte, consigne: consignes[type] }, etape, surTexte).catch(() => null);
+      const web = await completerParLeWeb(env, { titre: a.titre || '', question: type === 'expliquer' ? corps.passage : '', brouillon: texte, consigne: consignes[type], suite: !!surTexte }, etape, surTexte).catch(() => null);
       if (web) return web;
     }
     return { reponse: texte.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim() };
@@ -654,7 +654,7 @@ ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site
     // la réponse est transmise mot par mot ; si l'IA demande une recherche (« WEB: … »), rien n'est affiché :
     // la recherche est faite, puis la réponse complète s'écrit une seule fois
     let tampon = '', decide = false, recherche = false;
-    texte = await diffuserIA(env, msgs, { max: 700, reflexion, niveau }, async m => {
+    const infos = {}; texte = await diffuserIA(env, msgs, { max: 700, reflexion, niveau, infos }, async m => {
       if (decide) { if (!recherche) await surTexte(m); return; }
       tampon += m; const debut = tampon.replace(/^[\s*_`]+/, '');
       if (debut.length < 5 && !/\n/.test(debut)) return;
@@ -662,7 +662,8 @@ ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site
       if (!recherche) await surTexte(tampon);
     });
     if (!decide && tampon && !/^\s*WEB\s*:/i.test(tampon)) await surTexte(tampon);   // réponse très courte
-    const req = (texte.replace(/^[\s*_`]+/, '').match(/^WEB\s*:\s*(.+)$/im) || [])[1];
+    // Une recherche ne se fait que si rien n'a encore été affiché : ce que le lecteur a commencé à lire ne disparaît jamais.
+    const req = recherche || !decide ? (texte.replace(/^[\s*_`]+/, '').match(/^WEB\s*:\s*(.+)$/im) || [])[1] : '';
     if (req) {
       const web = await completerParLeWeb(env, { titre: choisis[0]?.titre || question, question, brouillon: `RECHERCHE: ${req}`, consigne: 'Réponds de façon chaleureuse et concise (5 phrases maximum sauf si on te demande plus).' }, etape, surTexte).catch(() => null);
       if (web?.reponse) return { ...web, articles: [] };
@@ -672,7 +673,7 @@ ${contexte}${fichesProduits.length ? `\n\nFiches produits du comparateur du site
       return { reponse: sansWeb.replace(/ARTICLES:.*$/m, '').replace(/^.*(RECHERCHE|WEB)\s*:.*$/gm, '').trim(), articles: [] };
     }
     const ligneA = texte.match(/ARTICLES:\s*(.*)$/m);
-    return { reponse: texte.replace(/ARTICLES:.*$/m, '').replace(/^.*(RECHERCHE|WEB)\s*:.*$/gm, '').trim(), articles: ligneA ? ligneA[1].split(/[,\s]+/).filter(id => choisis.some(a => a.id === id)) : [] };
+    return { reponse: texte.replace(/ARTICLES:.*$/m, '').replace(/^.*(RECHERCHE|WEB)\s*:.*$/gm, '').trim(), articles: ligneA ? ligneA[1].split(/[,\s]+/).filter(id => choisis.some(a => a.id === id)) : [], modele: infos.modele };
   }
   texte = await demanderIA(env, msgs, { max: 700, niveau: 'fort' });
   const ligne = texte.match(/ARTICLES:\s*(.*)$/m);
