@@ -20,7 +20,7 @@ import { chargerModeles, decouvrirModeles } from './lib/decouverte.mjs';
 import { corroborer } from './lib/verif.mjs';
 import { HORS_SUJET, testUtile, comparatifsUtiles, memeObjet, ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
 import { lirePage, lireHtml } from './lib/page.mjs';
-import { photosArticle } from './lib/photos.mjs';
+import { photosArticle, analyserPhoto } from './lib/photos.mjs';
 import { majBrief, notifier } from './lib/extras.mjs';
 import { majPrix } from './lib/prix.mjs';
 import { chercherVideo } from './lib/videos.mjs';
@@ -433,6 +433,21 @@ async function principal() {
       catch (e) { journal.push(`Images IA : ${e.message}`); generation = false; }
     }
   }
+  // Les articles récents déjà en ligne : une photo principale qui n'est qu'une page de texte laisse sa place à une vraie photo de la galerie
+  etat.photosLues = etat.photosLues || {};
+  const aRelire = [...publies].filter(a => /^https:/.test(a.image?.url || '') && !etat.photosLues[a.image.url] && Date.now() - Date.parse(a.date) < 4 * 864e5).sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 24);
+  for (let i = 0; i < aRelire.length && tempsRestant(); i += 6) await Promise.all(aRelire.slice(i, i + 6).map(async a => {
+    const inf = await analyserPhoto(a.image.url); etat.photosLues[a.image.url] = Date.now();
+    if (!inf?.texte) return;
+    a.image.texte = true;
+    for (const [k, g] of (a.galerie || []).entries()) {
+      const x = await analyserPhoto(g.url); if (!x || x.texte) continue;
+      a.galerie[k] = a.image; a.image = g; etat.photosLues[g.url] = Date.now(); break;
+    }
+    journal.push(`Photos : capture de texte ${a.image.texte ? 'gardée faute de mieux' : 'remplacée'} pour « ${a.titre} »`);
+  }));
+  etat.photosLues = Object.fromEntries(Object.entries(etat.photosLues).slice(-1500));
+
   // Rattrapage : les articles deja en ligne sans photo, avec une image IA ou sans galerie recoivent de vraies photos
   {
     const aReprendre = publies.filter(a => (a.photosOK || 0) < 2 && (a.sources || []).some(x => !x.verification && x.url))
@@ -681,7 +696,7 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     photos: nbPhotos,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues, photosVues: etat.photosVues, briefEssai: etat.briefEssai, notifs: etat.notifs, modelesMaj: etat.modelesMaj, quotasAppris });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues, photosVues: etat.photosVues, photosLues: etat.photosLues, briefEssai: etat.briefEssai, notifs: etat.notifs, modelesMaj: etat.modelesMaj, quotasAppris });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);

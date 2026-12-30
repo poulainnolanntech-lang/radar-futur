@@ -136,8 +136,20 @@ async function dimensionsEtEmpreinte(octets) {
     const gris = await lancer(['-[0]', '-colorspace', 'gray', '-resize', '9x8!', '-depth', '8', 'gray:-']);
     let bits = '';
     for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits += gris[y * 9 + x] > gris[y * 9 + x + 1] ? '1' : '0';
-    return { largeur: dims[0], hauteur: dims[1], empreinte: bits };
+    const mire = await lancer(['-[0]', '-background', 'white', '-flatten', '-colorspace', 'gray', '-resize', '320x180!', '-depth', '8', 'gray:-']);
+    return { largeur: dims[0], hauteur: dims[1], empreinte: bits, ...(pageDeTexte(mire) ? { texte: true } : {}) };
   } catch { return null; }
+}
+// Capture d'écran d'une page de texte : un fond uni sur plus de la moitié de l'image, et des lignes entières de petits contrastes.
+// (mesuré : pages de texte fond 59-85 %, lignes 33-62 % ; vraies photos fond 10-43 % ; dessins de produits lignes 0-13 %)
+export function pageDeTexte(g, L = 320, H = 180) {
+  if (g.length !== L * H) return false;
+  const h = new Array(256).fill(0); for (const v of g) h[v]++;
+  let fond = 0; for (let i = 0; i < 256; i++) { let n = 0; for (let k = Math.max(0, i - 6); k <= Math.min(255, i + 6); k++) n += h[k]; fond = Math.max(fond, n); }
+  if (fond / g.length < 0.5) return false;
+  let lignes = 0, traits = 0;
+  for (let y = 0; y < H; y++) { let n = 0; for (let x = 0; x < L - 1; x++) if (Math.abs(g[y * L + x] - g[y * L + x + 1]) > 28) n++; traits += n; if (n >= 24) lignes++; }
+  return lignes / H >= 0.3 && traits / g.length >= 0.08;
 }
 const distance = (a, b) => { if (!a || !b || a.length !== b.length) return 64; let d = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) d++; return d; };
 
@@ -178,8 +190,9 @@ export async function photosArticle({ titre, sourcesLues = [], sujets = [], lang
       const inf = infos[k];
       if (!inf || gardees.length >= max) return;
       if (inf.empreinte && gardees.some(g => distance(g.empreinte, inf.empreinte) <= 10)) return;
-      gardees.push({ ...c, empreinte: inf.empreinte, largeur: inf.largeur, hauteur: inf.hauteur });
+      gardees.push({ ...c, empreinte: inf.empreinte, largeur: inf.largeur, hauteur: inf.hauteur, texte: inf.texte });
     });
   }
-  return gardees.map(({ url, credit, lien, largeur, hauteur, empreinte }) => ({ url, credit, lien, ia: false, ...(largeur ? { largeur, hauteur } : {}), empreinte }));
+  gardees.sort((a, b) => !!a.texte - !!b.texte);   // une capture de texte ne passe devant que s'il n'y a rien d'autre
+  return gardees.map(({ url, credit, lien, largeur, hauteur, empreinte, texte }) => ({ url, credit, lien, ia: false, ...(largeur ? { largeur, hauteur } : {}), ...(texte ? { texte: true } : {}), empreinte }));
 }

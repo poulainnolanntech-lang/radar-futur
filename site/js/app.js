@@ -320,7 +320,7 @@
     const arts = visibles(etat.articles).length ? visibles(etat.articles) : etat.articles;
     const pool = arts.filter(a => age(a) < 72);
     const classes = [...(pool.length >= 4 ? pool : arts)].sort((a, b) => importance(b) - importance(a));
-    const principal = classes.find(a => a.image) || classes[0];
+    const principal = classes.slice(0, 8).find(a => a.image && !a.image.texte) || classes.find(a => a.image) || classes[0];
     const secondaires = classes.filter(a => a !== principal).slice(0, 3);
     const pris = new Set([principal, ...secondaires].map(a => a.id));
     const derniers = recentsDabord(arts).filter(a => !pris.has(a.id)).slice(0, 6);
