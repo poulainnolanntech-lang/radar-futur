@@ -6,6 +6,7 @@ Site d'actualité high-tech en HTML, CSS et JavaScript simples, sans compilation
 - `robot/` : lit les flux, écrit les articles avec l'IA, prépare `site/data/`. `une.mjs` fabrique le petit fichier de l'accueil.
 - `.github/workflows/publier.yml` : la seule mise en ligne. Robot, voix, décisions et installations la demandent (`gh workflow run publier.yml`) ; ne jamais publier ailleurs. `robot/enregistrer.sh` envoie le travail du robot (sa version gagne sur les fichiers fabriqués : ne pas corriger `site/data/` à la main).
 - `config/prix-lancement.json` : prix de lancement français vérifiés, chacun avec l'adresse de sa source ; ils passent devant ceux du robot (`robot/lib/prix-lancement.mjs`). Sans source, un prix reste vide.
+- `config/fiches-verifiees.json` : caractéristiques vérifiées (site de la marque ou presse, avec adresses) qui passent devant celles du robot ; même outil que les prix.
 - `.github/workflows/controle-site.yml` : ouvre toutes les pages du vrai site (téléphone et ordinateur) chaque jour ou à la demande ; `robot/essais/controle-site.mjs` fait pareil en local.
 - `assistant/`, `alertes/` : programmes Cloudflare (assistant, notifications).
 

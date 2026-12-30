@@ -29,14 +29,33 @@ export function appliquerPrix(cat, liste, table) {
   return n;
 }
 
+// FICHES VERIFIEES (config/fiches-verifiees.json) : caracteristiques relevees chez la marque ou dans la presse, avec leurs adresses.
+// Elles passent devant ce que l'IA a compris. Meme cle que les prix ; `seulesSources` remplace les sources, `refuserImage` ecarte la photo d'un autre modele.
+export const lireFiches = async racine => { try { return JSON.parse(await readFile(join(racine, 'config/fiches-verifiees.json'), 'utf8')); } catch { return {}; } };
+
+export function appliquerFiches(cat, liste, table) {
+  let n = 0; const c = categorie(cat);
+  for (const f of liste) {
+    const v = table[`${cat}/${f.id}`]; if (!c || !v?.sources?.length) continue;
+    f.specs = { ...f.specs, ...v.specs };
+    for (const k of ['resume', 'pointsForts', 'pointsFaibles', 'pourQui', 'verdict']) if (v[k]) f[k] = v[k];
+    const deja = new Set(v.sources.map(s => s.url)); f.sources = [...v.sources, ...(v.seulesSources ? [] : (f.sources || []).filter(s => !deja.has(s.url)))];
+    if (v.refuserImage && new RegExp(v.refuserImage, 'i').test(`${f.image?.url || ''} ${f.image?.lien || ''}`)) delete f.image;
+    Object.assign(f, mesurer(c, f.specs), { manquants: c.specs.filter(s => f.specs[s.cle] === undefined).map(s => s.nom) });
+    n++;
+  }
+  return n;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const racine = join(dirname(fileURLToPath(import.meta.url)), '../..'), dossier = join(racine, 'site/data/catalogue'), table = await lirePrix(racine);
-  const index = JSON.parse(await readFile(join(dossier, 'index.json'), 'utf8')); let n = 0; const vus = new Set();
-  for (const cat of new Set(Object.keys(table).map(k => k.split('/')[0]))) {
-    const f = join(dossier, `${cat}.json`), liste = JSON.parse(await readFile(f, 'utf8')); n += appliquerPrix(cat, liste, table);
+  const racine = join(dirname(fileURLToPath(import.meta.url)), '../..'), dossier = join(racine, 'site/data/catalogue'), table = await lirePrix(racine), verifiees = await lireFiches(racine);
+  const index = JSON.parse(await readFile(join(dossier, 'index.json'), 'utf8')); let n = 0, m = 0; const vus = new Set();
+  for (const cat of new Set([...Object.keys(table), ...Object.keys(verifiees)].map(k => k.split('/')[0]))) {
+    const f = join(dossier, `${cat}.json`), liste = JSON.parse(await readFile(f, 'utf8')); m += appliquerFiches(cat, liste, verifiees); n += appliquerPrix(cat, liste, table);
     for (const x of liste) if (table[`${cat}/${x.id}`]) { vus.add(`${cat}/${x.id}`); const i = index.find(y => y.id === x.id && y.categorie === cat); if (i) { i.prix = x.specs.prix; i.sortie = x.specs.sortie || ''; } }
+    for (const x of liste) if (verifiees[`${cat}/${x.id}`]) { const i = index.find(y => y.id === x.id && y.categorie === cat); if (i) Object.assign(i, { sortie: x.specs.sortie || '', confiance: x.confiance, image: x.image?.url || '' }); }
     await writeFile(f, JSON.stringify(liste) + '\n');
   }
   await writeFile(join(dossier, 'index.json'), JSON.stringify(index) + '\n');
-  console.log(`${n} prix appliqués sur ${Object.keys(table).length}`); for (const k of Object.keys(table)) if (!vus.has(k)) console.log('fiche absente :', k);
+  console.log(`${n} prix appliqués sur ${Object.keys(table).length}, ${m} fiches vérifiées sur ${Object.keys(verifiees).length}`); for (const k of Object.keys(table)) if (!vus.has(k)) console.log('fiche absente :', k);
 }
