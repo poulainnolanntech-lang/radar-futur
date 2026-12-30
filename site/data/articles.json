@@ -1,5 +1,87 @@
 [
  {
+  "id": "dea8d3860f",
+  "titre": "ASUS abandonne 239 PC portables à cause d'une faille critique dans le pavé tactile",
+  "titreOriginal": "Faille dans le pavé tactile : ASUS conseille d’arrêter d’utiliser 239 PC portables plutôt que de les corriger",
+  "chapo": "Une faille de sécurité dans l'ancien pilote Smart Gesture d'ASUS expose des centaines de modèles à un risque d'élévation de privilèges. Le constructeur taïwanais recommande d'arrêter leur utilisation plutôt que de publier un correctif.",
+  "resume": "ASUS a identifié une faille de sécurité (CVE-2026-137719) dans son pilote de pavé tactile Smart Gesture, qui n'est plus maintenu. Le constructeur conseille de cesser d'utiliser les 239 modèles concernés, datant principalement des années 2010, car aucun correctif ne sera publié.",
+  "corps": [
+   "La faille, référencée CVE-2026-137719, se situe dans le composant ASGCoInstaller du pilote Smart Gesture. Elle permet à un utilisateur aux droits limités de déposer un fichier malveillant dans un dossier accessible, qui sera ensuite exécuté avec les privilèges SYSTEM (le niveau le plus élevé de Windows). ASUS évalue la gravité de cette vulnérabilité à 7,3 sur 10 selon la norme CVSS 4.0. Bien que l'exploitation nécessite un accès physique ou un compte existant sur la machine, le risque est significatif sur les ordinateurs partagés en entreprise ou à l'école, où un compte restreint pourrait prendre le contrôle total du système.",
+   "Face à cette situation, ASUS a décidé de ne pas corriger le pilote, arrivé en fin de vie. Le constructeur propose à la place un utilitaire, ASGCoInstallerRemodiation, qui supprime les fichiers vulnérables, mais cela laisse le pavé tactile inopérant sous Windows. Les utilisateurs doivent alors se rabattre sur une souris externe ou basculer vers un système d'exploitation comme Linux, où le pilote en cause n'est pas utilisé. Cette décision concerne des machines comme les ROG G752 ou GX700, lancées en 2015, qui ne sont plus officiellement prises en charge par Windows 11."
+  ],
+  "lexique": [
+   {
+    "terme": "Élévation de privilèges",
+    "definition": "Technique d'attaque permettant à un utilisateur ou un processus de passer d'un niveau de droits restreint à un niveau supérieur (comme administrateur ou SYSTEM) pour contrôler le système."
+   },
+   {
+    "terme": "CVSS",
+    "definition": "Common Vulnerability Scoring System : norme internationale utilisée pour évaluer et classer la gravité des vulnérabilités de sécurité sur une échelle de 0 à 10."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.2svdPqDIgBa7FI3QWead7w&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/actualite/other/faille-dans-le-pav%C3%A9-tactile-asus-conseille-d-arr%C3%AAter-d-utiliser-239-pc-portables-plut%C3%B4t-que-de-les-corriger/ar-AA2kB4kI",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite un défaut de gestion des droits d'accès dans le dossier d'installation du pilote. Un utilisateur local peut y écrire un fichier piégé qui sera exécuté avec les privilèges administrateur système lors de l'installation ou de la mise à jour du composant.",
+   "applications": "Cette faille affecte la sécurité des systèmes d'exploitation Windows sur les PC portables ASUS équipés du pilote Smart Gesture. Elle est particulièrement critique pour les environnements multi-utilisateurs où des comptes à privilèges réduits coexistent."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "ASUS",
+  "lieu": {
+   "nom": "Taipei, Taïwan",
+   "lat": 25.033,
+   "lon": 121.565
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 57,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-30T09:44:16.804Z",
+  "dateOriginale": "2026-12-30T09:24:30.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/asus/3380423_faille-dans-le-pave-tactile-asus-conseille-darreter-dutiliser-239-pc-portables-plutot-que-de-les-corriger",
+    "titre": "Faille dans le pavé tactile : ASUS conseille d’arrêter d’utiliser 239 PC portables plutôt que de les corriger",
+    "date": "2026-12-30T09:24:30.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Head Topics",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONG9EMWF1dUl0aVR6YjVMUThQU05iWnA3S2tsaDdFdGNKSUx3NjNIQmxjQllkS2JKNWlTcUxKVXh4N2VEbDJtY3Zxc2JhVlp3aEEtR3A3VWxqSUlsWWtkRlBmOFdHck8yS2ZvM3QzeUJhZGJkM3h4ckpGdWRtOEdLTDdPUnRHOVdBeENIQnRfX0VCeE5oS2lB?oc=5",
+    "titre": "Faille dans le pavé tactile : ASUS conseille d'arrêter d'utiliser 239 PC portables plutôt que de les corriger — Frandroid",
+    "date": "2026-12-30T09:38:00.000Z",
+    "langue": "fr",
+    "extrait": "Faille dans le pavé tactile : ASUS conseille d'arrêter d'utiliser 239 PC portables plutôt que de les corriger — Frandroid. Faille dans le pavé tactile : ASUS conseille d'arrêter d'utiliser 239 PC portables plutôt que de les corriger — Frandroid Head Topics",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.vJTTZWaVJEH6_V1NaEUCRQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Notebookcheck",
+    "lien": "https://www.notebookcheck.biz/Asus-conseille-aux-proprietaires-de-239-anciens-modeles-d-ordinateurs-portables-de-ne-plus-les-utiliser-en-raison-d-une-faille-dans-le-pilote-du-pave-tactile.1491554.0.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "ba19421e7b",
   "titre": "Programmation : l'IA a-t-elle définitivement battu les humains ?",
   "titreOriginal": "« Il m’est désormais difficile de suivre » : il avait battu l’IA d’OpenAI en 2025, ce champion de code raconte comment elle l’a dépassé",
@@ -84843,97 +84925,6 @@
     "url": "https://images.universal-music.de/img/assets/993/99365/4/2048/tchaikovsky-1812-overture-capriccio-italien-romeo-juliet-francesca-da-rimini-0028944552320.jpg",
     "credit": "Photo : deutschegrammophon.com",
     "lien": "https://www.deutschegrammophon.com/en/catalogue/products/tchaikovsky-1812-overture-barenboim-2868",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "c235c90482",
-  "titre": "Le Réseau Radio du Futur équipe massivement les secours",
-  "titreOriginal": "La police nationale et la gendarmerie basculent sur le Réseau Radio du Futur, le réseau 4G des secours",
-  "chapo": "Le Réseau Radio du Futur, réseau mobile sécurisé destiné aux forces de l'ordre et aux services d'urgence, connaît une adoption rapide avec près de 85 000 utilisateurs recensés.",
-  "resume": "Les services de police, de gendarmerie, les pompiers et le SAMU abandonnent progressivement leurs anciennes radios pour adopter le Réseau Radio du Futur, un réseau 4G et 5G sécurisé. Développé pour moderniser les communications d'urgence, ce système s'appuie sur les infrastructures des opérateurs télécoms et des équipements mobiles adaptés.",
-  "corps": [
-   "Initié par le ministère de l'Intérieur et opéré par l'agence publique ACMOSS, le Réseau Radio du Futur (RRF) a vu ses abonnés croître de façon spectaculaire, passant d'un peu plus de 6 000 en février à près de 85 000 en décembre. Ce dispositif remplace les liaisons radio à bas débit par des smartphones et des tablettes équipés de l'application SYRIUS, qui gère la géolocalisation et les conférences de groupe.",
-   "Pour assurer une couverture optimale y compris dans les zones blanches ou souterraines, le réseau utilise les antennes d'Orange et de Bouygues Telecom, complété par des solutions mobiles comme des véhicules relais dotés de liaisons Wi-Fi et satellites. L'objectif affiché par l'agence est de rassembler 300 000 utilisateurs d'ici 2028 sur l'ensemble du territoire français."
-  ],
-  "lexique": [
-   {
-    "terme": "Zone blanche",
-    "definition": "Zone géographique qui n'est couverte par aucun réseau de téléphonie mobile."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2488543/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-645256-reseau-radio-du-futur-85-000-abonnes-police-gendarmerie-pompiers-2026.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le réseau s'appuie sur les infrastructures 4G et 5G d'opérateurs partenaires ainsi que sur des équipements mobiles spécifiques (véhicules relais, antennes-relais mobiles) pour garantir les communications et la transmission de données des services de secours.",
-   "applications": "Communications sécurisées, coordination des interventions de police, de gendarmerie, des sapeurs-pompiers et du SAMU, gestion des interventions en zone blanche ou lors de catastrophes naturelles."
-  },
-  "format": "moyen",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-21T06:15:40.586Z",
-  "dateOriginale": "2026-12-21T06:15:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-645256-reseau-radio-du-futur-85-000-abonnes-police-gendarmerie-pompiers-2026.html",
-    "titre": "La police nationale et la gendarmerie basculent sur le Réseau Radio du Futur, le réseau 4G des secours",
-    "date": "2026-12-21T06:15:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/e48aef942488543/1600x900/smart/re-seau-radio-du-futur-rrf-acmoss.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645256-reseau-radio-du-futur-85-000-abonnes-police-gendarmerie-pompiers-2026.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2403631/raw.webp?fit=smartCrop&width=720&height=300&hash=d2520b966b5b035d75e378e3830fb939ff8ecf1d",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645256-reseau-radio-du-futur-85-000-abonnes-police-gendarmerie-pompiers-2026.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2485954/raw.webp?fit=smartCrop&width=720&height=300&hash=c5147fc0832ebcc099d4119f0c7e2f3175a6a286",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645256-reseau-radio-du-futur-85-000-abonnes-police-gendarmerie-pompiers-2026.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2485825/raw.webp?fit=smartCrop&width=720&height=300&hash=50c9b337e4f17a14f7cb59148986c907556d631b",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645256-reseau-radio-du-futur-85-000-abonnes-police-gendarmerie-pompiers-2026.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2487979/raw.webp?fit=smartCrop&width=720&height=300&hash=4c7b763588f1030b0825bcf1f6cea9bf102d0fd4",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645256-reseau-radio-du-futur-85-000-abonnes-police-gendarmerie-pompiers-2026.html",
     "ia": false
    }
   ],
