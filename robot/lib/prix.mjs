@@ -5,7 +5,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { lireFlux } from './rss.mjs';
-import { correspondance, identifiantProduit, sansAccents } from '../../assistant/enquete.mjs';
+import { identifiantProduit, sansAccents } from '../../assistant/enquete.mjs';
 
 const FLUX = [
   { nom: 'Dealabs', url: 'https://www.dealabs.com/rss/hot.xml' },
@@ -18,28 +18,44 @@ const VARIANTES = ['ultra', 'pro', 'plus', 'max', 'mini', 'lite', 'fe', 'edge', 
 const ACCESSOIRES = /\b(coque|etui|housse|protection|protege|verre trempe|film|chargeur|cable|adaptateur|support|bracelet|station|dock|stylet|clavier pour|sacoche|batterie externe|reconditionne|occasion|location)\b/;
 const lire = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
 
-// prix en euros dans un texte : « 899 € », « 1 099,99€ », « 899€ au lieu de 1 199 € » (on garde le premier prix)
+// prix en euros dans un texte : « 899 € », « 1 099,99€ », « 899€ au lieu de 1 199 € » (on garde le premier vrai prix).
+// Un montant remboursé, une remise, un bon d'achat ou un prix par mois n'est pas un prix.
 export function extrairePrix(t) {
-  const m = String(t).replace(/ /g, ' ').match(/(\d{1,3}(?:[ .]\d{3})*|\d+)(?:[,.](\d{1,2}))?\s?(?:€|euros?\b)/i);
-  if (!m) return null;
-  const v = Number(m[1].replace(/[ .]/g, '')) + (m[2] ? Number(m[2].padEnd(2, '0')) / 100 : 0);
-  return v >= 5 && v < 20000 ? Math.round(v * 100) / 100 : null;
+  const s = String(t).replace(/[\u00a0\u202f]/g, ' '), re = /(\d{1,3}(?:[ .]\d{3})+|\d+)(?:[,.](\d{1,2}))?\s?(?:€|euros?\b)/gi;
+  for (let m; (m = re.exec(s));) {
+    const avant = s.slice(Math.max(0, m.index - 34), m.index).toLowerCase(), apres = s.slice(re.lastIndex, re.lastIndex + 26).toLowerCase();
+    if (/(-|−|–|odr de|remises? de|r[ée]ductions? de|rabais de|baisse de|baisse son prix de|[ée]conomis\w*|jusqu['’][àa]|au lieu de|rembours\w*|cagnott\w*|bons? d['’]achat de|bonus de|offerts?|d[èe]s|plus de|moins de|sous les|sous la barre des|gagne\w*|perd)\s*(les |de |ses )?$/.test(avant)) continue;
+    if (/^\s*(\/|par )\s*mois|^\s*(de (r[ée]duction|remise|rabais|moins|bon|cash)|offerts?|rembours|en bon|d['’][ée]conomie|sur la|cagnott)/.test(apres)) continue;
+    const v = Number(m[1].replace(/[ .]/g, '')) + (m[2] ? Number(m[2].padEnd(2, '0')) / 100 : 0);
+    if (v >= 5 && v < 20000) return Math.round(v * 100) / 100;
+  }
+  return null;
 }
 function marchand(t) {
   const m = String(t).match(/\b(?:chez|sur|via)\s+(Amazon|Cdiscount|Fnac|Darty|Boulanger|Rakuten|Carrefour|Leclerc|Auchan|Ldlc|LDLC|Rue du Commerce|Materiel\.net|Back Market|AliExpress|Free|Bouygues|Orange|SFR|Samsung|Apple|Xiaomi|Google Store|Electro Dépôt|Electro Depot|Darty|Bol|Ubaldi|Grosbill|Topachat|Top Achat|E\.Leclerc|Lidl|Ikea|Decathlon|Son-Vidéo|Cobra)\b/i);
   return m ? m[1] : '';
 }
-// le bon plan parle-t-il exactement de ce produit ?
+// le bon plan parle-t-il exactement de ce produit ? Le nom du modèle doit être écrit tel quel, mots à la suite, avec la marque
+// (ou une gamme connue de tous : Galaxy, iPhone…), et rien qui en fasse un autre produit juste après.
+const GAMMES = ['galaxy', 'iphone', 'ipad', 'macbook', 'airpods', 'pixel', 'playstation', 'xbox', 'switch', 'thinkpad', 'zenbook', 'surface', 'redmi', 'poco', 'roomba', 'kindle', 'bravia', 'geforce', 'radeon', 'ryzen', 'soundcore', 'dyson'];
 export function memeProduit(nom, titre) {
-  const t = sansAccents(titre).replace(/[^a-z0-9+ ]+/g, ' ');
-  if (ACCESSOIRES.test(t)) return false;
-  if (correspondance(nom, titre) < 0.85) return false;
-  const motsNom = new Set(sansAccents(nom).replace(/[^a-z0-9+ ]+/g, ' ').split(/\s+/));
-  const motsTitre = t.split(/\s+/);
-  // une variante présente dans le titre mais pas dans le nom (ex. « S26 Ultra » pour « S26 ») : autre produit
-  return !VARIANTES.some(v => motsTitre.includes(v) && !motsNom.has(v));
+  const propre = x => sansAccents(x).replace(/\+/g, ' plus ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const t = ` ${propre(titre)} `;
+  if (ACCESSOIRES.test(t) || /\b(lot de|pack de|compatible|pour (iphone|galaxy|samsung|apple|pixel))\b/.test(t)) return false;
+  const l = propre(nom).split(' '), marque = l[0], modele = (GAMMES.includes(l[0]) ? l : l.slice(1)).filter(m => !['5g', '4g', 'edition'].includes(m));
+  if (!modele.length || !(t.includes(` ${marque} `) || GAMMES.includes(marque) || modele.some(m => GAMMES.includes(m)))) return false;
+  const suite = t.match(new RegExp(` ${modele.join('(?: (?:5g|4g|ultrabook|smartphone|[0-9]{4}))? ')}( .*)$`)); if (!suite) return false;
+  const apres = suite[1].trim().split(' ').slice(0, 3);
+  // une variante écrite juste après (« S26 Ultra » pour « S26 ») : autre produit
+  return !apres.some((m, i) => VARIANTES.includes(m) && !modele.includes(m) && (i === 0 || VARIANTES.includes(apres[0]) || /^(5g|4g)$/.test(apres[0]))) && !/^[0-9]{1,2}$/.test(apres[0] || '');
 }
+// sous ce prix, ce n'est pas le produit (accessoire, acompte, erreur de lecture)
+const MINIMUM = { smartphone: 70, tablette: 70, 'pc-portable': 180, 'mini-pc': 90, montre: 25, tv: 110, console: 90, drone: 40, 'carte-graphique': 90, processeur: 45, 'appareil-photo': 90, videoprojecteur: 50, 'aspirateur-robot': 70, 'aspirateur-balai': 40, trottinette: 130, 'velo-electrique': 350, 'voiture-electrique': 6000, 'robot-tondeuse': 200, liseuse: 50, 'ecran-pc': 60 };
+// une puce citée dans la fiche d'un PC n'est pas vendue seule ; un jeu « sur Switch 2 » n'est pas la console
+const autreObjet = (p, titre) => { const t = sansAccents(titre); return ['carte-graphique', 'processeur', 'ssd'].includes(p.cat) && /\b(pc|portable|ordinateur|laptop|tour|gamer)\b/.test(t) || p.cat === 'console' && /\b(sur|jeux?|manette|precommande|edition (day|collector|integrale)|dematerialise)\b/.test(t) && !/\b(console|pack|bundle)\b/.test(t); };
+const credible = (p, prix) => prix >= (MINIMUM[p.cat] || 8) && !(p.lancement && (prix < p.lancement * 0.35 || prix > p.lancement * 1.35));
 
+export const nettoyer = base => { for (const [id, e] of Object.entries(base)) { e.obs = e.obs.filter(x => memeProduit(e.nom, x.titre) && !autreObjet(e, x.titre) && credible(e, x.prix) && (extrairePrix(x.titre) ?? x.prix) === x.prix); if (!e.obs.length) delete base[id]; } return base; };
 export async function majPrix({ racine, dossierDonnees, journal, maintenant = Date.now() }) {
   // produits suivis : ceux du catalogue (avec prix de lancement) + la liste de départ
   const index = await lire(join(dossierDonnees, 'catalogue', 'index.json'), []);
@@ -69,9 +85,8 @@ export async function majPrix({ racine, dossierDonnees, journal, maintenant = Da
   }));
   for (const o of offres) {
     for (const p of produits.values()) {
-      if (!memeProduit(p.nom, o.titre)) continue;
-      // garde-fou : un prix 4 fois plus bas que le prix de lancement est sûrement un accessoire ou une erreur
-      if (p.lancement && (o.prix < p.lancement * 0.25 || o.prix > p.lancement * 1.6)) continue;
+      if (!memeProduit(p.nom, o.titre) || autreObjet(p, o.titre)) continue;
+      if (!credible(p, o.prix)) continue;
       const e = base[p.id] ||= { nom: p.nom, cat: p.cat, lancement: p.lancement, obs: [] };
       e.nom = p.nom; e.cat = p.cat || e.cat; if (p.lancement) e.lancement = p.lancement;
       if (e.obs.some(x => x.lien === o.lien)) continue;
@@ -81,7 +96,8 @@ export async function majPrix({ racine, dossierDonnees, journal, maintenant = Da
   }
   // on garde 90 jours d'historique par produit
   for (const [id, e] of Object.entries(base)) {
-    e.obs = e.obs.filter(x => maintenant - Date.parse(x.date) < 90 * 864e5).sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).slice(-80);
+    // tout ce qui est déjà noté repasse les mêmes contrôles : les anciennes erreurs disparaissent
+    e.obs = e.obs.filter(x => memeProduit(e.nom, x.titre) && !autreObjet(e, x.titre) && credible(e, x.prix) && (extrairePrix(x.titre) ?? x.prix) === x.prix).filter(x => maintenant - Date.parse(x.date) < 90 * 864e5).sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).slice(-80);
     if (!e.obs.length) delete base[id];
   }
   await writeFile(fichier, JSON.stringify(base));

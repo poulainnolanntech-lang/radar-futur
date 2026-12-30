@@ -19,12 +19,16 @@ export const identifiantProduit = nom => mots(nom).join('-').slice(0, 80);
 // Le titre trouve correspond-il au produit cherche ? Tous les mots contenant un chiffre (S26, 990, M5...)
 // doivent y etre, et la majorite des autres aussi : on ne confond pas un Galaxy S25 avec un S26.
 export function correspondance(nom, titre) {
-  const a = mots(nom).filter(m => !['de', 'la', 'le', 'the', 'pouces', 'go', 'to', 'edition'].includes(m)), b = new Set(mots(titre));
+  // « go » et « to » ne sont des unités qu'après un nombre (256 Go) : le « Go » de « JBL Go 4 » fait partie du nom
+  const a = mots(nom).filter((m, i, l) => !['de', 'la', 'le', 'the', 'pouces', 'edition'].includes(m) && !(['go', 'to'].includes(m) && /^\d+$/.test(l[i - 1] || ''))), b = new Set(mots(titre));
   if (!a.length) return 0;
   const chiffres = a.filter(m => /\d/.test(m));
   if (chiffres.some(m => !b.has(m) && ![...b].some(x => x.replace(/[^0-9a-z]/g, '') === m.replace(/[^0-9a-z]/g, '')))) return 0;
   // la marque (premier mot) est souvent absente des titres (« Galaxy S26 » sur GSMArena) : on ne la compte pas
-  const base = !b.has(a[0]) && a.length > 1 ? a.slice(1) : a;
+  // … sauf si ce qui reste ne veut rien dire tout seul (« 4 », « go 4 ») : là, sans la marque, ce n'est pas le même produit
+  const reste = a.slice(1), parlant = reste.some(m => /^[a-z]{4,}$/.test(m)) && reste.length > 1 || reste.some(m => /\d/.test(m) && /[a-z]/.test(m) && m.length >= 3);
+  if (!b.has(a[0]) && a.length > 1 && !parlant) return 0;
+  const base = !b.has(a[0]) && a.length > 1 ? reste : a;
   return base.filter(m => b.has(m)).length / base.length;
 }
 

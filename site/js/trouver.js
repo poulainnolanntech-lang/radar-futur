@@ -9,20 +9,25 @@
   const VIDES = new Set('le la les l un une des de du d et ou a au aux en dans sur pour par avec sans ce cet cette ces c est qu que qui quoi quel quelle quels quelles sont ai as avez me moi je tu il elle on nous vous ils mon ton son ma ta sa mes tes ses dit dis dire donne donner montre montrer parle parler explique expliquer ouvre ouvrir page fiche voir va sais savoir peux peut veux veut voudrais aimerais s il te plait stp svp ah ouais oui ok et tout truc trucs info infos information informations tout tous toutes sur propos ete a t y'.split(' '));
   // ce qu'une fiche contient : ces mots ne changent pas de sujet
   const DANS_FICHE = new Set('prix coute cout combien caracteristique caracteristiques technique techniques specs note notes avis test autonomie batterie ecran photo appareil camera poids taille puissance processeur puce memoire stockage charge sortie date vaut bien bon mieux dernier derniere derniers dernieres nouveau nouvelle recent recente plus modele version'.split(' '));
-  const COMPARER = /\b(vs|versus|contre|compar\w*|difference|entre|ou bien|lequel|laquelle)\b/, DERNIER = /\b(derniers?|dernieres?|nouveau|nouvelle|plus recente?|tout recent)\b/, MEILLEUR = /\b(meilleurs?|meilleures?|top|classement)\b/;
+  const COMPARER = /\b(vs|versus|contre|compar\w*|difference|entre|ou bien|lequel|laquelle|(?:mieux|meilleure?|moins bien|plus \w+) que|ou (?:un |une |le |la |l )?\w+)\b/, DERNIER = /\b(derniers?|dernieres?|nouveau|nouvelle|plus recente?|tout recent)\b/, MEILLEUR = /\b(meilleurs?|meilleures?|top|classement)\b/;
 
   // « Pro », « Ultra »… changent le modèle : un iPhone 17 n'est pas la réponse à « iPhone 17 Pro »
   const VARIANTES = ['pro', 'max', 'ultra', 'plus', 'fe', 'mini', 'lite', 'air', 'fold', 'flip', 'xl', 'slim', 'se'], SUFFIXES = ['e', 'tech', 'electrique', 'electric', '5g', '4g', 'ev', 'edition', 'sans', 'fil'];
   const SEULS = ['iphone', 'galaxy', 'pixel', 'macbook', 'ipad', 'watch', 'model', 'phone', 'switch', 'xbox', 'playstation'];
   function produits(q, index) {
-    const t = mots(norm(q).replace(/\bps ?([45])\b/g, 'playstation $1')), a = new Set(t), l = [], voulues = VARIANTES.filter(v => a.has(v) && !(v === 'plus' && /\bplus (recent|beau|cher|rapide|grand|puissant)/.test(norm(q))));
+    const t = mots(norm(q).replace(/\bps ?([45])\b/g, 'playstation $1')), a = new Set(t), l = [], plusMot = /\bplus (recent|beau|cher|rapide|grand|puissant)/.test(norm(q));
+    // les mots du modèle doivent se suivre dans la question ; « Pro » n'exclut un modèle que s'il est écrit juste après lui
+    // (avant : « le Pixel 11 est mieux que l'iPhone 18 Pro ? » oubliait le Pixel et ouvrait l'iPhone)
+    const place = base => { let mieux = null; t.forEach((x, i) => { if (!base.includes(x)) return; const vus = new Set(); for (let j = i; j < t.length && j < i + base.length + 2; j++) { if (base.includes(t[j])) vus.add(t[j]); if (vus.size === new Set(base).size) { if (!mieux || j - i < mieux[1] - mieux[0]) mieux = [i, j]; break; } } }); return mieux; };
     for (const p of index) {
       const nom = mots(p.nom), marque = mots(p.marque), sans = nom.filter(m => !marque.includes(m)), long = sans.length ? sans : nom, noyau = long.filter(m => !SUFFIXES.includes(m)), base = noyau.length ? noyau : long;
-      if (base.length === 1 && SEULS.includes(base[0]) || voulues.some(v => !nom.includes(v))) continue;
+      if (base.length === 1 && SEULS.includes(base[0])) continue;
       const chiffres = base.filter(m => /\d/.test(m)), code = chiffres.find(m => /[a-z]/.test(m) && m.length >= 3 && a.has(m));
       const complet = base.every(m => a.has(m)) && (base.length > 1 || chiffres.length && marque.some(m => a.has(m)) || base[0].length > 4 || code);
       // « S26 » tout seul suffit à reconnaître le modèle, si rien d'autre ne manque que le nom de la gamme
       const court = !complet && code && chiffres.every(m => a.has(m)) && base.filter(m => !a.has(m)).length === 1 && base.indexOf(code) > 0 && base.indexOf(code) === base.length - 1;
+      const ici = complet ? place(base) : court ? [t.indexOf(code), t.indexOf(code)] : null; if (!ici) continue;
+      if (t.slice(ici[1] + 1, ici[1] + 3).some((v, k, s) => VARIANTES.includes(v) && (k === 0 || VARIANTES.includes(s[0]) || SUFFIXES.includes(s[0])) && !nom.includes(v) && !(v === 'plus' && plusMot))) continue;
       if (complet || court) l.push({ p, base, poids: base.length + (marque.some(m => a.has(m)) ? .5 : 0) - (court ? .6 : 0) });
     }
     // « Galaxy S26 Ultra » contient « Galaxy S26 » : on garde le plus précis
@@ -36,7 +41,7 @@
       const m = l.filter(x => x.p.categorie === l[0].p.categorie).slice(0, 3).map(x => x.p);
       return { genre: 'comparaison', nom: m.map(p => p.nom).join(' et '), lien: `#/comparer/${m[0].categorie}/${m.map(p => encodeURIComponent(p.id)).join(',')}`, direct: true };
     }
-    if (l.length) { const p = l[0].p; return { genre: 'produit', nom: p.nom, lien: lienP(p), direct: !/nouveaut|rumeur|fuite|annonce|actu|news|quand/.test(n) && reste(mots(p.nom), mots(p.marque), ['ps5', 'ps4']) < 2 }; }
+    if (l.length) { const p = l[0].p; return { genre: 'produit', nom: p.nom, lien: lienP(p), direct: !(COMPARER.test(n) && /\b(vs|versus|contre|compar\w*|entre|que|ou)\b/.test(n) && !/\b(compare|comparer) (le|la|les|mon|ma)? ?prix/.test(n)) && !/nouveaut|rumeur|fuite|annonce|actu|news|quand/.test(n) && reste(mots(p.nom), mots(p.marque), ['ps5', 'ps4']) < 2 }; }
     const marques = new Map(index.filter(p => p.marque).map(p => [norm(p.marque), p.marque])), marque = [...marques.keys()].filter(m => m.length > 1 && (m.includes(' ') || m.includes('-') ? n.includes(m) : a.has(m))).sort((x, y) => y.length - x.length)[0];
     let cat = Object.keys(FAMILLES).find(c => FAMILLES[c].split(' ').some(m => a.has(m)) && index.some(p => p.categorie === c));
     if (cat === 'smartphone' && /ordinateur|\bpc\b/.test(n)) cat = 'pc-portable';

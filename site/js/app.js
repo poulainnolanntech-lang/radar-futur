@@ -578,12 +578,16 @@
       // (avant : « Model » était trouvé dans « modèle », et des voitures s'affichaient sous des articles sans rapport)
       const mot = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const present = (txt, mots) => new RegExp(`(^|[^a-z0-9])${mots.map(mot).join('[\\s-]*')}($|[^a-z0-9])`).test(txt);
-      const cites = idx.filter(p => {
+      const titreN = norm(a.titre), SUITE = '(?![\\s-]*(?:pro|max|ultra|plus|fe|mini|lite|air|fold|flip|xl|slim|se)(?![a-z0-9]))';
+      const fois = (txt, mots) => (txt.match(new RegExp(`(?<![a-z0-9])${mots.map(mot).join('[\\s-]*')}(?![a-z0-9])${SUITE}`, 'g')) || []).length;
+      const cites = idx.map(p => {
         const m = norm(p.nom).split(/[\s-]+/).filter(Boolean);
-        if (m.length < 2) return false;
+        if (m.length < 2) return null;
         const reste = m.slice(1), distinctif = reste.join('').length >= 4 || reste.some(x => /\d/.test(x));
-        return distinctif && present(t, reste) && (present(t, [m[0]]) || reste.some(x => /\d/.test(x)) && reste.join('').length >= 3);
-      }).slice(0, 4);
+        if (!distinctif || !present(t, reste) || !(present(t, [m[0]]) || reste.some(x => /\d/.test(x)) && reste.join('').length >= 3)) return null;
+        // le sujet de l'article d'abord ; un produit juste évoqué une fois (« face à l'iPhone 18 ») n'est pas le sujet
+        const dansTitre = fois(titreN, reste), n = fois(t, reste); return n && (dansTitre || n >= 3) ? { p, rang: dansTitre * 10 + n } : null;
+      }).filter(Boolean).sort((x, y) => y.rang - x.rang).slice(0, 3).map(x => x.p);
       const z = $('#produits-cites'); if (!z || !cites.length) return;
       z.innerHTML = `<h2 class="titre-bloc">Les produits de l’article dans le comparateur</h2><div class="liste-produits compacte">${cites.map(P().carteProduit).join('')}</div>`;
     });
