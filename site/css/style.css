@@ -2926,7 +2926,8 @@ button.mc:active { transform: scale(.985); }
 .ia-mini.prete small { color: var(--accent-texte); font-weight: 600; }
 .ia-mini:active { transform: scale(.98); }
 .ia-mini-non { width: 44px; height: 44px; margin-right: 4px; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--doux); }
-@media (min-width: 861px) { .ia-mini { display: none; } }
+@media (min-width: 861px) { .ia-mini { transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); } .ia-mini:hover { transform: translateY(2px) scale(1.015); } .assistant-tete { cursor: grab; touch-action: none; user-select: none; } .assistant-tete:active { cursor: grabbing; } }
+@media (max-width: 860px) { #assistant-ranger { display: none; } }
 
 .eau-ia { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 56; pointer-events: none; } 
 .ia-filet { position: fixed; z-index: 57; width: 120px; height: 3px; border-radius: 9px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(var(--c-violet), .9), #fff, rgba(var(--c-rose), .9), transparent); }
@@ -3261,6 +3262,7 @@ main { padding-bottom: 48px; }
 /* L'eau de l'IA : pendant le mouvement, la goutte dessine le fond ; la page n'apporte que le texte, qui arrive en douceur par-dessus */
 .assistant.eau, .assistant.eau:not(.apparition), .ia-mini.eau { z-index: 57 !important; background: none !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: none !important; }
 .assistant.eau-fin, .ia-mini.eau-fin { z-index: 57 !important; }   /* tant que la goutte s'efface, la vraie fenêtre reste au-dessus */
+.assistant.avant-eau, .ia-mini.avant-eau { z-index: 57 !important; }   /* la goutte se dessine d'abord dessous : le texte ne clignote pas */
 .eau > * { opacity: 0; }
 .eau.eau-texte > * { opacity: 1; transition: opacity .22s ease-out !important; }
 .eau.eau-texte > :nth-child(2) { transition-delay: .05s !important; }
@@ -3356,3 +3358,21 @@ html.mode-app { --sous-entete: calc(8px + max(env(safe-area-inset-top, 0px), var
 .x-piste .x-barres b { width: 100%; transform: scaleX(0); transform-origin: 0 50%; }
 @media (min-width: 600px) { .x-piste { height: min(92vh, 860px); width: calc(min(92vh, 860px) * 9 / 16); } .x-piste .x-story:not(.active) { opacity: .45; } .x-piste .x-story { transition: opacity .3s; } }
 @media (max-width: 599px) { .x-stories { -webkit-backdrop-filter: none; backdrop-filter: none; background: #05070f; } }
+@media (min-width: 861px) and (max-width: 1500px) { .nav-principale a { padding: 0 11px; } .nav-menu > button { padding: 0 9px; } }
+@media (min-width: 861px) and (max-width: 1180px) { .nav-principale a { padding: 0 9px; font-size: .9rem; } }
+/* ordinateur de petite largeur : la recherche devient une loupe, le menu garde sa place */
+.nav-principale :is(a, button) { white-space: nowrap; }
+@media (min-width: 861px) and (max-width: 1260px) {
+  .entete .logo { margin-right: auto; } .entete .recherche { display: none; } #bouton-chercher { display: grid; }
+  .entete.recherche-ouverte .recherche { display: block; position: absolute; left: 12px; right: 12px; top: 50%; translate: 0 -50%; max-width: none; z-index: 3; }
+  .entete.recherche-ouverte > *:not(.recherche) { visibility: hidden; }
+}
+@media (min-width: 861px) and (max-width: 1120px) { .nav-principale > .nav-menu { display: none; } }
+@media (min-width: 861px) and (max-width: 960px) { .nav-principale a:is([data-page="actus"], [data-page="carte"]) { display: none; } }
+
+/* Météo sur ordinateur : la carte devient le plein écran d'un seul mouvement de caméra (comme au téléphone), les plaques arrivent par-dessus */
+.cam-grand .cam-voile { background: linear-gradient(180deg, rgba(6, 14, 28, .5), rgba(6, 14, 28, .12) 52%, transparent 70%); }
+.cam-grand .cam-ombre { background: linear-gradient(115deg, rgba(3, 9, 28, .5), rgba(3, 9, 28, .1) 32%, transparent 48%); }
+.xm-vol.immersive .xm-ciel::after { display: none; }
+.immersive .xm-illu.ok, .mc-decor .xm-illu.xm-paysage.ok { animation: none; }
+@media (min-width: 900px) { .immersive :is(.xm-scene-texte, .xm-haut) { animation: xm-plaque .56s .3s cubic-bezier(.2, .85, .25, 1) both; } }

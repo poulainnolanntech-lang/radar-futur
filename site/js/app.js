@@ -1655,12 +1655,13 @@
   const lieuOrbe = () => { const o = $('#assistant-ouvrir'), c = centre(o); return { x: c.x, y: c.y, r: o.offsetWidth * .666 * (petitEcran() && document.body.classList.contains('barre-rangee') ? .84 : 1) }; };
   const eau = (nom, donnees, gestes) => !mouvementReduit() && !!window.RFEau?.jouer(nom, donnees, gestes);
   // ce qui est écrit s'efface en même temps que la fenêtre devient goutte
-  const effacerContenu = (e, apres) => { e.classList.add('eau'); const l = [...e.children].map(x => x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 95, easing: 'ease-out', fill: 'forwards' })); setTimeout(() => { apres(); l.forEach(x => x.cancel()); e.classList.remove('eau'); }, 110); };
+  const effacerContenu = (e, apres) => { e.classList.add('eau'); e.classList.remove('avant-eau'); const l = [...e.children].map(x => x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 95, easing: 'ease-out', fill: 'forwards' })); setTimeout(() => { apres(); l.forEach(x => x.cancel()); e.classList.remove('eau'); }, 110); };
   const montrerContenu = e => ({ debut: () => {}, texte: () => e.classList.add('eau-texte'), fin: () => { e.classList.remove('eau', 'eau-texte'); e.classList.add('eau-fin'); }, vide: () => e.classList.remove('eau-fin') });
-  const rectMini = () => { const l = Math.min(innerWidth - 24, 286), b = $('#entete').getBoundingClientRect().bottom; return { x: (innerWidth - l) / 2, y: Math.max(12, b) + 10, l, h: 54, r: 27 }; };
+  // au téléphone : au milieu, sous la barre ; à l'ordinateur : à l'aplomb de la fenêtre, pour que la goutte monte droit
+  const rectMini = d => { const q = $('#entete').getBoundingClientRect(), grand = !petitEcran(), l = grand ? 312 : Math.min(innerWidth - 24, 286), x = grand ? Math.max(q.left + 8, Math.min(q.right - l - 8, d ? d.x + d.l / 2 - l / 2 : q.right)) : (innerWidth - l) / 2; return { x, y: Math.max(12, q.bottom) + 10, l, h: 54, r: 27 }; };
   function ranger(mot = '') {
     const p = $('#assistant'); if (!p || p.hidden) return;
-    const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p)), m = rectMini();
+    const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p)), m = rectMini(d);
     $('#assistant-question').blur(); $('#assistant-ouvrir').setAttribute('aria-expanded', 'false');
     document.body.classList.remove('assistant-ouvert'); document.body.classList.add('conversation-rangee'); orbes.forEach(x => x.eveil(false));
     const derniere = mot || [...historique].reverse().find(x => x.role === 'user')?.content || 'Votre conversation';
@@ -1668,30 +1669,30 @@
     document.body.insertAdjacentHTML('beforeend', `<div class="ia-mini" id="ia-mini"><button type="button" class="ia-mini-ouvrir" aria-label="Revenir à la conversation"><span class="icone-ia" aria-hidden="true"></span><span><b>${esc(derniere)}</b><small>${document.body.classList.contains('ia-reflechit') ? 'Réponse en cours…' : 'Toucher pour continuer'}</small></span></button><button type="button" class="icone-bouton ia-mini-non" aria-label="Fermer la conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>`);
     const mini = $('#ia-mini'); Object.assign(mini.style, { left: `${m.x}px`, top: `${m.y}px`, width: `${m.l}px` });
     $('.ia-mini-ouvrir', mini).onclick = () => rouvrir(); $('.ia-mini-non', mini).onclick = () => jeterMini(mini);
-    const montre = montrerContenu(mini); mini.classList.add('eau');
-    if (eau('envol', { d, m, i0, i1: centre($('.icone-ia', mini)), plafond: $('#entete').getBoundingClientRect().bottom + 2 }, { ...montre, debut: () => effacerContenu(p, () => { p.hidden = true; }), choc: chocBarre })) return;
-    p.hidden = true; montre.fin(); montre.vide(); if (!mouvementReduit()) mini.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    const montre = montrerContenu(mini); mini.classList.add('eau'); p.classList.add('avant-eau');
+    if (eau('envol', { d, m, i0, i1: centre($('.icone-ia', mini)), plafond: $('#entete').getBoundingClientRect().bottom + 2 }, { ...montre, debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => chocBarre(m.x + m.l / 2) })) return;
+    p.hidden = true; p.classList.remove('avant-eau'); p.style.translate = ''; montre.fin(); montre.vide(); if (!mouvementReduit()) mini.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
   }
   // fermée pour de bon : la petite fenêtre retombe en goutte dans l'orbe
   // sous la goutte qui s'efface, la vraie orbe est déjà là : elle prend sa lumière petit à petit
   const reveilOrbe = () => { if (petitEcran() && !mouvementReduit()) $('#assistant-ouvrir').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.3, 0, .3, 1)' }); };
   function jeterMini(mini) {
     const d = cadre(mini, 27), i0 = centre($('.icone-ia', mini)), o = lieuOrbe(), fin = () => { document.body.classList.remove('orbe-eau'); reveilOrbe(); };
-    mini.removeAttribute('id'); document.body.classList.add('orbe-eau'); document.body.classList.remove('conversation-rangee');
+    mini.removeAttribute('id'); mini.classList.add('avant-eau'); document.body.classList.add('orbe-eau'); document.body.classList.remove('conversation-rangee');
     if (!eau('fermer', { d, i0, o }, { debut: () => effacerContenu(mini, () => mini.remove()), choc: () => { navigator.vibrate?.(8); orbes.forEach(x => x.pression()); }, fin })) { mini.remove(); fin(); }
   }
   // la goutte tape la barre du site : elle encaisse, et la lumière file d'un bout à l'autre
-  function chocBarre() {
+  function chocBarre(x = innerWidth / 2) {
     const barre = $('#entete'); navigator.vibrate?.(10);
     barre.animate([{ translate: '0 0', scale: '1 1' }, { translate: '0 -7px', scale: '1.014 .9', offset: .2 }, { translate: '0 3px', scale: '.996 1.035', offset: .5 }, { translate: '0 -1px', scale: '1 .995', offset: .76 }, { translate: '0 0', scale: '1 1' }], { duration: 460, easing: 'ease-out' });
     for (const sens of [-1, 1]) {
-      const o = document.createElement('i'), r = barre.getBoundingClientRect(); o.className = 'ia-filet'; Object.assign(o.style, { left: `${innerWidth / 2 - 60}px`, top: `${r.bottom - 2}px` }); document.body.appendChild(o);
-      o.animate([{ transform: 'scaleX(.1)', opacity: 1 }, { transform: `translateX(${sens * (r.width / 2 - 70)}px) scaleX(1)`, opacity: .9, offset: .6 }, { transform: `translateX(${sens * (r.width / 2 - 34)}px) scaleX(.3)`, opacity: 0 }], { duration: 430, easing: 'cubic-bezier(.15, .7, .3, 1)' }).onfinish = () => o.remove();
+      const o = document.createElement('i'), r = barre.getBoundingClientRect(); o.className = 'ia-filet'; const course = sens < 0 ? x - r.left : r.right - x; Object.assign(o.style, { left: `${x - 60}px`, top: `${r.bottom - 2}px` }); document.body.appendChild(o);
+      o.animate([{ transform: 'scaleX(.1)', opacity: 1 }, { transform: `translateX(${sens * Math.max(10, course - 70)}px) scaleX(1)`, opacity: .9, offset: .6 }, { transform: `translateX(${sens * Math.max(14, course - 34)}px) scaleX(.3)`, opacity: 0 }], { duration: 430, easing: 'cubic-bezier(.15, .7, .3, 1)' }).onfinish = () => o.remove();
     }
   }
   function rouvrir() {
     const mini = $('#ia-mini'), p = $('#assistant'); if (!mini) return basculerAssistant(true);
-    const m = cadre(mini, 27), i1 = centre($('.icone-ia', mini)); mini.removeAttribute('id');
+    const m = cadre(mini, 27), i1 = centre($('.icone-ia', mini)); mini.removeAttribute('id'); mini.classList.add('avant-eau');
     basculerAssistant(true, (d, i0, montre) => eau('chute', { m, d, i1, i0 }, { ...montre, debut: () => effacerContenu(mini, () => mini.remove()), choc: () => navigator.vibrate?.(8) }) || (mini.remove(), false));
     const z = $('#assistant-messages'); z.scrollTop = 1e9;
   }
@@ -1719,6 +1720,16 @@
   // La poignée du panneau : vers le haut il grandit, vers le bas il se range.
   function poigneePanneau(p) {
     let d = null; const z = $('.assistant-tete', p);
+    // À l'ordinateur, on tire la fenêtre vers le bas par son en-tête : elle suit la souris, puis file se ranger sous la barre du haut.
+    let g = null;
+    z.addEventListener('pointerdown', e => { if (petitEcran() || e.button || e.target.closest('button')) return; g = { y: e.clientY, x: e.clientX, py: e.clientY, t: performance.now(), v: 0 }; z.setPointerCapture(e.pointerId); });
+    z.addEventListener('pointermove', e => { if (!g) return; const dy = e.clientY - g.y, dx = e.clientX - g.x, t = performance.now(); g.v = g.v * .6 + (e.clientY - g.py) / Math.max(4, t - g.t) * .4; g.py = e.clientY; g.t = t; if (Math.hypot(dx, dy) < 4 && !g.tire) return; g.tire = true; const mou = v => Math.sign(v) * 46 * (1 - Math.exp(-Math.abs(v) / 120)); p.style.translate = `${mou(dx)}px ${dy > 0 ? dy * .82 : mou(dy)}px`; });
+    const lacher = e => {
+      if (!g) return; const dy = e.clientY - g.y, { v, tire } = g; g = null; if (!tire) return;
+      if (dy > 80 || v > .55 && dy > 16) return ranger();
+      const t0 = p.style.translate; p.style.translate = ''; if (!mouvementReduit()) p.animate([{ translate: t0 }, { translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.2, 1.5, .4, 1)' });
+    };
+    z.addEventListener('pointerup', lacher); z.addEventListener('pointercancel', lacher);
     z.addEventListener('pointerdown', e => { if (!petitEcran() || e.target.closest('button')) return; d = { y: e.clientY, h: p.offsetHeight }; p.classList.add('tenu'); z.setPointerCapture(e.pointerId); });
     z.addEventListener('pointermove', e => { if (d) p.style.setProperty('--h-ia', `${Math.max(150, Math.min(innerHeight * .8, d.h + d.y - e.clientY))}px`); });
     const fin = e => {
@@ -1741,7 +1752,7 @@
     const libre = () => document.body.classList.remove('orbe-eau'), revenir = () => { libre(); reveilOrbe(); };
     if (!vis) {
       const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p)); document.body.classList.add('orbe-eau'); document.body.classList.remove('assistant-ouvert');
-      if (eau('fermer', { d, i0, o: lieuOrbe() }, { debut: () => effacerContenu(p, () => { p.hidden = true; }), choc: () => { navigator.vibrate?.(8); orbes.forEach(x => x.pression()); }, fin: revenir })) return;
+      p.classList.add('avant-eau'); if (eau('fermer', { d, i0, o: lieuOrbe() }, { debut: () => effacerContenu(p, () => { p.hidden = true; }), choc: () => { navigator.vibrate?.(8); orbes.forEach(x => x.pression()); }, fin: revenir })) return;
       libre(); if (mouvementReduit()) { p.hidden = true; return; }
       p.classList.add('se-ferme'); setTimeout(() => { p.hidden = true; p.classList.remove('se-ferme'); }, 200); return;
     }
@@ -1761,7 +1772,7 @@
         <img class="orbe-img" src="images-site/orbe-ia.webp" alt="" width="128" height="128"><img class="orbe-img orbe-img-2" src="images-site/orbe-ia-2.webp" alt="" width="128" height="128"><span class="etiquette-orbe">Une question sur l’actu ?</span></button>
       <section class="assistant" id="assistant" hidden aria-label="Assistant Radar Futur">
         <div class="assistant-tete"><i class="assistant-poignee" aria-hidden="true"></i><span class="icone-ia" aria-hidden="true"></span><div><strong>Assistant</strong><small>Questions, notes de produits, comparatifs et conseils d’achat</small></div>
-          <button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+          <button class="icone-bouton" id="assistant-ranger" type="button" aria-label="Ranger la fenêtre en haut" title="Ranger en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 20V10M7.5 14.5 12 10l4.5 4.5"/></svg></button><button class="icone-bouton" id="assistant-fermer" type="button" aria-label="Fermer l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
           <div class="bulle ia" id="assistant-accueil"><p>Bonjour ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, ou de vous expliquer un sujet.</p>
           <div class="suggestions"></div></div>
@@ -1787,6 +1798,8 @@
     }
     if (!mouvementReduit()) setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => window.RFEau?.preparer()), 2500);
     bouton.onclick = () => basculerAssistant($('#assistant').hidden);
+    $('#assistant-ranger').onclick = () => ranger();
+    addEventListener('resize', () => { const m = $('#ia-mini'); if (!m) return; const r = rectMini({ x: innerWidth - 464, l: 440 }); Object.assign(m.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.l}px` }); });
     $('#assistant-fermer').onclick = () => petitEcran() && historique.length ? ranger() : basculerAssistant(false);
     orbeDeplacable(bouton); poigneePanneau($('#assistant')); suivreClavier($('#assistant'));
     $('#assistant-messages').addEventListener('click', e => {

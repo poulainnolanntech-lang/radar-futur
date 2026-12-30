@@ -84,8 +84,8 @@ void main(){
   const SCENES = {
     /* La fenêtre se rassemble en goutte, file vers la barre du site, s'y écrase, s'étale, pend, se détache et devient petite fenêtre. */
     envol({ d, m, i0, i1, plafond, vl }) {
-      const R = RG, cx = vl / 2, A = d.l / 2, B = d.h / 2, cy = d.y + B, lm = m.l / 2, hm = m.h / 2, ym = m.y + hm, xm = m.x + lm, yg = d.y + d.h * .56, y2 = plafond + R * .72;
-      const t1 = 255, vol = duree(yg - y2, .56, 230, 350), t2 = t1 + vol, tf = t2 + 650, mi = t1 + vol * .5, vit = 1.75, large = Math.min(vl / 2 - 12, lm + 34);
+      const R = RG, A = d.l / 2, B = d.h / 2, cy = d.y + B, lm = m.l / 2, hm = m.h / 2, ym = m.y + hm, xm = m.x + lm, cx = xm, yg = d.y + d.h * .56, y2 = plafond + R * .72;
+      const t1 = 255, vol = duree(yg - y2, .56, 230, 350), t2 = t1 + vol, tf = t2 + 650, mi = t1 + vol * .5, vit = 1.75, large = Math.min(cx - 12, vl - cx - 12, lm + 34);
       const x = piste([0, d.x + A], [t1 - 30, cx], [t2 + 150, cx], [tf, xm]);
       const b = piste([0, B], [55, B * .985], [t1 - 45, R * .9], [t1 + 30, R * .95], [mi, R * 1.12], [t2 - 22, R * 1.16], [t2, R * .72, -.62], [t2 + 60, 10.5], [t2 + 130, 9.5], [t2 + 330, hm * 1.1], [t2 + 440, hm * .965], [t2 + 545, hm * 1.008], [tf, hm]);
       const a = piste([0, A], [55, A * .985], [t1 - 45, R * 1.1], [t1 + 30, R], [mi, R * .95], [t2 - 22, R * .96], [t2, R * 1.4, 1.1], [t2 + 120, large], [t2 + 285, lm * .84], [t2 + 415, lm * 1.024], [t2 + 535, lm * .995], [tf, lm]);
