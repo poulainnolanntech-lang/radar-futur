@@ -1294,7 +1294,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) appliquerCouleur(); });   // une appli laissée ouverte change aussi de couleur le lendemain
   function appliquerTheme() {
     const t = racine.dataset.theme, sombre = t === 'sombre' || (t !== 'clair' && matchMedia('(prefers-color-scheme: dark)').matches);
-    $$('meta[name="theme-color"]').forEach(m => { m.setAttribute('content', sombre ? '#16181b' : '#f4f5f6'); m.removeAttribute('media'); });
+    $$('meta[name="theme-color"]').forEach(m => { m.setAttribute('content', sombre ? '#050918' : '#eef1fa'); m.removeAttribute('media'); });
   }
   appliquerTheme();
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', appliquerTheme);
@@ -2028,6 +2028,8 @@
     setTimeout(() => { d.remove(); document.body.classList.remove('entree'); }, 1000);
   }
   function finirDemarrage() {
+    // appli installée : deux images de marge pour que tout soit peint, puis un simple fondu. Rien ne bouge.
+    if (racine.classList.contains('attend')) setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => racine.classList.remove('attend'))), 60);
     const d = $('#demarrage'); if (!d) return;
     if (racine.classList.contains('sans-demarrage')) { d.remove(); return; }
     setTimeout(sortieDemarrage, Math.max(0, 1650 - (performance.now() - debut)));
@@ -2041,7 +2043,15 @@
     if (b && voixSite[id]?.d && !$('.duree', b)) b.insertAdjacentHTML('beforeend', ` <small class="duree">${Math.max(1, Math.round(voixSite[id].d / 60))} min</small>`);
   }
   async function charger(f, defaut) {
-    try { const r = await fetch(`data/${f}?v=${Date.now() / 6e4 | 0}`); return r.ok ? await r.json() : defaut; } catch { return defaut; }
+    const reseau = fetch(`data/${f}?v=${Date.now() / 6e4 | 0}`).then(r => r.ok ? r.json() : defaut).catch(() => defaut);
+    // ouverture de l'appli : si Internet traîne, la dernière version gardée en mémoire s'affiche tout de suite et la nouvelle suit
+    if (racine.classList.contains('attend') && 'caches' in window) {
+      const garde = new Promise(ok => setTimeout(() => ok(null), 900)).then(() => caches.match(new URL(`data/${f}`, location.href).href)).then(r => r?.ok ? r.json() : null).catch(() => null);
+      const v = await Promise.race([reseau.then(d => ({ d })), garde.then(d => d ? { d, vieux: true } : reseau.then(x => ({ d: x })))]);
+      if (v.vieux && f === 'articles.json') reseau.then(() => setTimeout(() => { if (etat.meta) etat.meta = { ...etat.meta, derniereMiseAJour: '' }; verifierNouveautes(); }, 1200));
+      return v.d;
+    }
+    return reseau;
   }
   function horsLigne() {
     const maj = () => document.body.classList.toggle('hors-ligne', !navigator.onLine);
@@ -2144,8 +2154,9 @@
   if (revelation) document.documentElement.classList.add('js-revele');
   function preparerRevelations() {
     if (!revelation) return;
+    const calme = racine.classList.contains('attend');   // première page de l'appli : ce qui est déjà à l'écran ne glisse pas
     $$('main .section, main .point-jour, main .une-secondaires, main .labo-bandeau, main .pp-bloc, main .famille, main .liste-produits, main .accueil-comparateur, main .tableau-defilant, main .verdict-ia, main .encadres, main .outils-ia, main .galerie')
-      .forEach(el => { if (el.classList.contains('revele')) return; el.classList.add('revele'); revelation.observe(el); });
+      .forEach(el => { if (el.classList.contains('revele')) return; if (calme && el.getBoundingClientRect().top < innerHeight) { el.classList.add('revele', 'vu', 'calme'); return; } el.classList.add('revele'); revelation.observe(el); });
     $$('main .note, main .barre-note').forEach(n => { if (!n.dataset.anime) { n.dataset.anime = '1'; n.classList.add('a-remplir'); } });
     $$('main .point-jour b').forEach(b => { if (!b.dataset.compte && /^\d+$/.test(b.textContent)) { b.dataset.compte = b.textContent; b.textContent = '0'; } });
   }
