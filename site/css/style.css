@@ -118,33 +118,10 @@ body:not(.page-article) .progression { display: none; }
 /* ---------- Ouverture : le radar s'allume, le logo apparaît, puis s'envole vers l'en-tête ----------
    Uniquement des animations de position, de taille et d'opacité : elles sont calculées par la carte graphique
    et restent fluides même pendant que le site se charge. */
-.demarrage { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; color: #fff; pointer-events: none; }
 html.sans-demarrage .demarrage { display: none; }
-.dm-fond { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 42%, #0b1c52 0%, #020a2a 60%, #000417 100%); will-change: opacity; transition: opacity .6s cubic-bezier(.4, 0, .2, 1) .15s; }
-.dm-scene { position: relative; width: min(44vw, 200px); aspect-ratio: 1; display: grid; place-items: center; }
-.dm-radar { position: absolute; inset: -40%; }
-.dm-anneau { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(120, 220, 255, .25); will-change: transform, opacity; animation: dm-anneau 1.2s cubic-bezier(.16, 1, .3, 1) both; }
-.dm-anneau:nth-child(2) { inset: 17%; animation-delay: .1s; border-color: rgba(190, 140, 255, .25); }
-.dm-anneau:nth-child(3) { inset: 34%; animation-delay: .2s; border-color: rgba(255, 120, 190, .22); }
-.dm-balayage { position: absolute; inset: 0; border-radius: 50%; will-change: transform;
-  background: conic-gradient(from 0deg, transparent 0deg 300deg, rgba(110, 160, 255, .16) 330deg, rgba(255, 110, 200, .5) 359deg, transparent 360deg);
-  animation: dm-balaie 1.6s linear infinite, dm-apparait .6s .1s both; }
-.dm-point { position: absolute; left: calc(50% + var(--x)); top: calc(50% + var(--y)); width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #7ff3ff; box-shadow: 0 0 12px 3px rgba(127, 243, 255, .7); opacity: 0; will-change: transform, opacity; animation: dm-point 1.4s var(--d) cubic-bezier(.16, 1, .3, 1) both; }
-.dm-point:nth-of-type(2n) { background: #ff8ad0; box-shadow: 0 0 12px 3px rgba(255, 138, 208, .7); }
-.dm-logo { position: relative; width: 100%; height: 100%; border-radius: 28%; object-fit: cover; will-change: transform, opacity;
-  box-shadow: 0 30px 80px -20px rgba(123, 82, 255, .7), 0 0 0 1px rgba(255, 255, 255, .12); animation: dm-logo 1s .1s cubic-bezier(.16, 1, .3, 1) both; }
-.dm-nom { position: relative; margin-top: 26px; display: flex; overflow: hidden; padding: 0 4px 4px; font-weight: 800; font-size: clamp(2rem, 8vw, 3rem); letter-spacing: -.035em; line-height: 1.05; }
-.dm-nom span { display: inline-block; will-change: transform, opacity; animation: dm-lettre .8s calc(.35s + var(--i) * .03s) cubic-bezier(.16, 1, .3, 1) both; }
-.dm-nom::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(160, 240, 255, .55) 48%, rgba(255, 170, 225, .55) 52%, transparent 70%); mix-blend-mode: overlay; transform: translateX(-120%); will-change: transform; animation: dm-reflet 1.2s .95s cubic-bezier(.4, 0, .2, 1) both; }
-.dm-espace { width: .28em; }
-.dm-ligne { margin-top: 10px; font-size: .95rem; color: rgba(214, 226, 255, .75); will-change: transform, opacity; animation: dm-lettre .8s .8s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes dm-anneau { from { opacity: 0; transform: scale(.5); } }
 @keyframes dm-apparait { from { opacity: 0; } }
 @keyframes dm-balaie { to { transform: rotate(360deg); } }
-@keyframes dm-point { 0% { opacity: 0; transform: scale(.2); } 20% { opacity: 1; transform: scale(1.6); } 45% { transform: scale(1); } 100% { opacity: .6; transform: scale(1); } }
-@keyframes dm-logo { from { opacity: 0; transform: scale(.7) translateY(10px); } }
 @keyframes dm-lettre { from { opacity: 0; transform: translateY(.6em); } }
-@keyframes dm-reflet { to { transform: translateX(120%); } }
 /* le site arrive juste derrière l'ouverture */
 body.entree .entete { animation: entree-entete .8s cubic-bezier(.16, 1, .3, 1) both; }
 body.entree main > :first-child { animation: entree-page .9s .08s cubic-bezier(.16, 1, .3, 1) both; }
@@ -617,40 +594,8 @@ html.mode-app .texte, html.mode-app .reponse-ia, html.mode-app .resume-ia, html.
 html.mode-app .entete { top: calc(8px + max(env(safe-area-inset-top, 0px), var(--marge-haut, 0px))); }
 /* ouverture de l'appli : le logo est posé au même endroit et à la même taille que sur l'écran d'Android, et n'en bouge plus.
    Le radar tourne autour, les étoiles s'allument, puis tout s'efface sur place pendant que la page, déjà prête, apparaît. */
-.demarrage { height: 100lvh; display: block; overflow: hidden; contain: strict; }
 /* la nuit : deux moitiés d'écran qui tournent autour du logo. Le radar les emporte et découvre le site. */
-.dm-nuit { position: absolute; top: 0; bottom: 0; left: 0; width: calc(50% + .5px); overflow: hidden; }
-.dm-nuit.dm-d { left: 50%; width: 50%; }
-.dm-nuit i { position: absolute; top: calc(50dvh - 150vmax); width: 150vmax; height: 300vmax; background: #000722; will-change: transform; }
-.dm-g i { right: 0; transform-origin: 100% 50%; } .dm-d i { left: 0; transform-origin: 0 50%; }
-.demarrage .dm-scene { position: absolute; left: 50%; top: 50dvh; width: 192px; height: 192px; margin: -96px 0 0 -96px; display: block; }
-.demarrage .dm-logo { position: absolute; inset: 0; animation: dm-apparait .2s linear both; border-radius: 0; box-shadow: none; }
-html.natif .demarrage .dm-logo { inset: 12px; width: 168px; height: 168px; animation: none; opacity: 1; }   /* l'appli Android affiche déjà ce logo, au même endroit */
-.demarrage .dm-radar { inset: -46%; -webkit-mask: radial-gradient(circle, transparent 0 39%, #000 42%); mask: radial-gradient(circle, transparent 0 39%, #000 42%); animation: dm-apparait .28s linear both; }
-.demarrage .dm-balayage { animation: dm-balaie .9s linear infinite; }
-.demarrage .dm-nom { position: absolute; left: 0; right: 0; top: calc(50dvh + 176px); margin: 0; justify-content: center; }
-.demarrage .dm-nom span { animation: dm-apparait .22s calc(.08s + var(--i) * .016s) linear both; }
-.demarrage .dm-ligne { display: none; }
-.dm-etoiles { position: absolute; inset: 0; animation: dm-apparait .3s linear both; }
-.dm-etoiles i { position: absolute; inset: 0; animation: dm-scintille 1.6s ease-in-out infinite alternate; }
-.dm-etoiles i:nth-child(1) { background-size: 210px 260px; background-image: radial-gradient(1.4px 1.4px at 24px 40px, #fff, transparent), radial-gradient(1.1px 1.1px at 150px 92px, #bfe6ff, transparent), radial-gradient(1px 1px at 88px 170px, #fff, transparent), radial-gradient(1.6px 1.6px at 186px 226px, #ffd6ef, transparent); }
-.dm-etoiles i:nth-child(2) { background-size: 270px 310px; animation-delay: -.8s; background-image: radial-gradient(1.2px 1.2px at 60px 22px, #fff, transparent), radial-gradient(1.8px 1.8px at 210px 140px, #a9d8ff, transparent), radial-gradient(1px 1px at 120px 250px, #fff, transparent), radial-gradient(1.2px 1.2px at 20px 200px, #d9c6ff, transparent); }
-@keyframes dm-scintille { from { opacity: .3; } to { opacity: 1; } }
-.dm-rayon { position: absolute; left: 50%; top: 50dvh; width: 42vmax; height: 42vmax; margin: -21vmax; border-radius: 50%; opacity: 0; transform: scale(3); will-change: transform, opacity;
-  background: conic-gradient(transparent 0 215deg, rgba(70, 90, 255, .10) 240deg, rgba(123, 82, 255, .38) 305deg, rgba(255, 84, 190, .62) 343deg, rgba(150, 236, 255, .92) 358deg, #fff 359.6deg, transparent 360deg); }
-.dm-onde { position: absolute; left: 50%; top: 50dvh; width: 192px; height: 192px; margin: -96px; border-radius: 50%; opacity: 0; will-change: transform, opacity; box-shadow: inset 0 0 0 1.5px rgba(160, 230, 255, .8), inset 0 0 26px rgba(123, 82, 255, .75), 0 0 26px rgba(255, 84, 190, .45); }
 /* le tour de radar : une accélération, un ralenti, et le site est là */
-.demarrage.fini { --tour: .54s; }
-.demarrage.fini .dm-d i { animation: dm-moitie calc(var(--tour) / 2) cubic-bezier(.45, 0, .75, .55) both; }
-.demarrage.fini .dm-g i { animation: dm-moitie calc(var(--tour) / 2) calc(var(--tour) / 2) cubic-bezier(.25, .45, .55, 1) both; }
-.demarrage.fini .dm-rayon { animation: dm-tour var(--tour) both; }
-.demarrage.fini .dm-onde { animation: dm-onde .62s cubic-bezier(.15, .7, .3, 1) both; }
-.demarrage.fini :is(.dm-etoiles, .dm-nom, .dm-radar) { animation: dm-part .2s linear both; }
-.demarrage.fini .dm-logo { animation: dm-part .2s .24s linear both !important; }
-@keyframes dm-moitie { from { transform: rotate(0deg); } to { transform: rotate(180deg); } }
-@keyframes dm-tour { 0% { opacity: 0; transform: scale(3) rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .75, .55); } 12% { opacity: 1; } 50% { opacity: 1; transform: scale(3) rotate(180deg); animation-timing-function: cubic-bezier(.25, .45, .55, 1); } 82% { opacity: 1; } 100% { opacity: 0; transform: scale(3) rotate(360deg); } }
-@keyframes dm-onde { from { opacity: 1; transform: scale(.9); } to { opacity: 0; transform: scale(7); } }
-@keyframes dm-part { from { opacity: 1; } to { opacity: 0; } }
 html.js-revele .revele.calme { transition: none; }
 /* le fond du site continue derrière l'heure et derrière la barre des gestes dès que Chrome l'autorise */
 html.mode-app, html.mode-app body { min-height: 100lvh; }
@@ -1136,7 +1081,7 @@ body.avec-barre-comparer main { padding-bottom: 130px; }
 @media (max-width: 900px) {
   .ac-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 4px; } .ac-cats a { padding: 4px 0; font-size: .84rem; }
   /* les meilleurs produits défilent du doigt et vont jusqu'au bord de l'écran */
-  .ac-top { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74%, 300px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: -20px; padding: 2px 20px 16px; scroll-padding-left: 20px; }
+  .ac-top { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74%, 300px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(var(--gouttiere, 16px) * -1); padding: 2px var(--gouttiere, 16px) 16px; scroll-padding-left: var(--gouttiere, 16px); }
   .ac-top::-webkit-scrollbar { display: none; } .ac-meilleur { scroll-snap-align: start; }
 }
 
@@ -1936,13 +1881,6 @@ html.refraction .entete, html.refraction .barre-app, html.refraction .assistant 
 .xm-contenu > :nth-child(3) { animation-delay: .06s; } .xm-contenu > :nth-child(4) { animation-delay: .12s; } .xm-contenu > :nth-child(5) { animation-delay: .18s; }
 .xm-astre { top: 66px; right: 7%; width: 84px; height: 84px; }
 /* v13c — ouverture : le radar ne passe plus sur le nom ni sur le logo */
-.dm-scene { width: min(36vw, 168px); margin-bottom: calc(min(36vw, 168px) * .4); }
-.dm-radar { z-index: 0; -webkit-mask: radial-gradient(circle, transparent 0 34%, #000 37%); mask: radial-gradient(circle, transparent 0 34%, #000 37%); }
-.dm-logo { z-index: 1; }
-.dm-nom { margin-top: 22px; z-index: 2; }
-.dm-ligne { z-index: 2; position: relative; }
-.dm-nom::after { content: none; }
-.dm-nom { text-shadow: 0 0 28px rgba(150, 200, 255, .35); }
 /* illustrations météo (facultatives : affichées seulement si le fichier existe) */
 .xm-illu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0; transition: opacity .8s; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
 .xm-illu.ok { opacity: 1; }
@@ -3119,3 +3057,12 @@ button.mc:active { transform: scale(.985); }
 .vt-meteo .x-sans-defilement > * { visibility: visible !important; }
 /* la carte d'accueil montre la même scène que la grande fenêtre, cadrée sur la promeneuse et les tours */
 .mc-decor :is(img, video).xm-paysage { object-position: 13% 50% !important; }
+
+/* ===== Ouverture : une seule toile, dessinée par la carte graphique (js/ouverture.js) ===== */
+.demarrage { position: fixed; inset: 0; z-index: 100; background: #000722; pointer-events: none; overflow: hidden; contain: strict; }
+.demarrage.vit { background: none; }
+.demarrage canvas { display: block; width: 100%; height: 100%; }
+.demarrage.fini { opacity: 0; transition: opacity .4s ease; }
+/* La page ne glisse jamais de gauche à droite : rien ne dépasse, et le doigt ne peut la déplacer que de haut en bas */
+html { overflow-x: clip; overscroll-behavior-x: none; }
+.carte-comp, .carte-comp > * { min-width: 0; max-width: 100%; }

@@ -2032,18 +2032,21 @@
   { let enCours = false; addEventListener('scroll', () => { if (enCours) return; enCours = true; requestAnimationFrame(() => { document.body.classList.toggle('defile', scrollY > 40); enCours = false; }); }, { passive: true }); }
   /* ======================= Démarrage ======================= */
   const debut = performance.now();
-  // Fin de l'ouverture : le radar fait un tour d'écran et découvre la page, déjà prête derrière.
+  // Fin de l'ouverture (js/ouverture.js) : quand la page est peinte derrière, on traverse la planète et on y est.
+  // Dans l'appli Android, c'est le téléphone lui-même qui dessine l'ouverture : on lui dit seulement que la page est prête.
   function sortieDemarrage() {
-    const d = $('#demarrage'); if (!d || d.classList.contains('fini')) return;
-    d.classList.add('fini'); racine.classList.remove('attend'); setTimeout(() => window.RadarNatif?.postMessage('{"a":"pret"}'), 260);
-    setTimeout(() => d.remove(), 600);
+    if (sortieDemarrage.fait) return; sortieDemarrage.fait = true;
+    const d = $('#demarrage'), o = window.RFOuverture, reveler = () => racine.classList.remove('attend');
+    const pret = () => window.RadarNatif?.postMessage('{"a":"pret"}');
+    if (!d) { reveler(); pret(); return; }
+    const fondu = () => { reveler(); d.classList.add('fini'); setTimeout(() => { d.remove(); pret(); }, 420); };
+    const suivre = x => { if (x === 'sort') reveler(); else if (x === 'fini') { reveler(); d.remove(); pret(); } else if (x === 'panne') fondu(); };
+    if (o?.etat === 'panne' || !o?.finir) return fondu();
+    o.dire = suivre; o.finir();
+    setTimeout(() => { if (o.etat === 'attente') { o.dire = null; fondu(); } }, 2500);   // carte graphique qui ne répond pas : simple fondu
   }
-  function finirDemarrage() {
-    const d = $('#demarrage');
-    if (!d || racine.classList.contains('sans-demarrage')) { d?.remove(); setTimeout(() => racine.classList.remove('attend'), 60); return; }
-    // deux images de marge : la page est entièrement peinte avant que le radar parte
-    requestAnimationFrame(() => requestAnimationFrame(sortieDemarrage));
-  }
+  // deux images de marge : la page est entièrement peinte avant que l'ouverture se termine
+  const finirDemarrage = () => requestAnimationFrame(() => requestAnimationFrame(sortieDemarrage));
   setTimeout(sortieDemarrage, 9000);
   async function chargerVoix() {
     try { const r = await fetch(`audio/index.json?v=${Date.now() / 6e4 | 0}`); if (r.ok) voixSite = await r.json() || {}; } catch { /* pas encore de voix */ }
