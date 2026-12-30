@@ -2024,15 +2024,14 @@
       }
     }
     d.classList.add('fini');
+    if (racine.classList.contains('mode-app')) { setTimeout(() => { d.remove(); racine.classList.remove('attend'); }, 560); return; }   // appli : tout s'efface sur place, rien ne glisse
     document.body.classList.add('entree');
     setTimeout(() => { d.remove(); document.body.classList.remove('entree'); }, 1000);
   }
   function finirDemarrage() {
-    // appli installée : deux images de marge pour que tout soit peint, puis un simple fondu. Rien ne bouge.
-    if (racine.classList.contains('attend')) setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => racine.classList.remove('attend'))), 60);
     const d = $('#demarrage'); if (!d) return;
     if (racine.classList.contains('sans-demarrage')) { d.remove(); return; }
-    setTimeout(sortieDemarrage, Math.max(0, 1650 - (performance.now() - debut)));
+    setTimeout(sortieDemarrage, Math.max(80, (racine.classList.contains('mode-app') ? 2100 : 1650) - (performance.now() - debut)));
   }
   setTimeout(sortieDemarrage, 4200);
   async function chargerVoix() {
