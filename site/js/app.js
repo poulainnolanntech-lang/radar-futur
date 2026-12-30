@@ -106,7 +106,7 @@
     try { return await appelIABrut(action, donnees, options); }
     finally { if (--appelsEnCours <= 0) { appelsEnCours = 0; document.body.classList.remove('ia-reflechit'); } }
   }
-  async function appelIABrut(action, donnees, { surMorceau = null, surEtape = null } = {}) {
+  async function appelIABrut(action, donnees, { surMorceau = null, surEtape = null, surTexte = null } = {}) {
     if (!assistantURL) throw new Error('L’IA n’est pas branchée sur cette version du site.');
     let rep;
     try {
@@ -116,7 +116,7 @@
     if (rep.ok && /ndjson/.test(rep.headers.get('Content-Type') || '') && rep.body) {
       const lecteurFlux = rep.body.getReader(), dec = new TextDecoder(); let reste = '', fin = null;
       const traiterLigne = l => { if (!l.trim()) return; let o; try { o = JSON.parse(l); } catch { return; }
-        if (o.etape) { suiviIA.forEach(f => f(o.etape)); surEtape?.(o.etape); } if (o.texte !== undefined || o.nouveau) suiviTexte.forEach(f => f(o.nouveau ? null : o.texte));
+        if (o.etape) { suiviIA.forEach(f => f(o.etape)); surEtape?.(o.etape); } if (o.texte !== undefined || o.nouveau) { const m = o.nouveau ? null : o.texte; if (surTexte) surTexte(m); else suiviTexte.forEach(f => f(m)); }
         if (o.morceau && surMorceau) surMorceau(o.morceau, o.t || '');
         if (o.erreur) throw new Error(o.erreur); if (o.fin) fin = o.fin; };
       for (;;) {
@@ -144,6 +144,17 @@
       else { if (liste) { html += '</ul>'; liste = false; } html += `<p>${enrichir(l)}</p>`; }
     }
     return html + (liste ? '</ul>' : '');
+  }
+  // Réponse qui s'écrit sous les yeux, à vitesse régulière même si l'IA envoie de gros morceaux. zone() rend l'élément où écrire, au premier mot.
+  function plumeIA(zone) {
+    let brut = '', montre = 0, el = null, image = 0, neuf = false;
+    const propre = t => t.replace(/\n?\s*(ARTICLES|RECHERCHE|WEB)\s*:?[^\n]*$/i, '');
+    const dessiner = () => { image = 0; if (!el?.isConnected) return; const reste = brut.length - montre; if (reste > 0) montre += Math.max(2, Math.ceil(reste / 14)); el.innerHTML = texteIA(propre(brut.slice(0, montre))) + '<span class="curseur-ia" aria-hidden="true"></span>'; if (montre < brut.length) image = requestAnimationFrame(dessiner); };
+    return {
+      recevoir(m) { if (m === null) { neuf = true; return; } if (neuf) { neuf = false; brut = ''; montre = 0; } if (!el) { el = zone(); el.classList.add('en-direct'); } brut += m; if (!image) image = requestAnimationFrame(dessiner); },   // l'ancien texte reste affiché tant que le nouveau n'a pas commencé
+      get ecrit() { return !!el; },
+      fini: () => new Promise(ok => { const v = () => !el?.isConnected || montre >= brut.length ? (cancelAnimationFrame(image), ok()) : setTimeout(v, 40); v(); })
+    };
   }
   const ORBE = (t = 20) => `<img src="images-site/orbe-ia.webp" alt="" width="${t}" height="${t}">`;
 
@@ -500,20 +511,26 @@
     if (defiler) texte.scrollIntoView({ behavior: mouvementReduit() ? 'auto' : 'smooth', block: 'start' });
     texte.dataset.etat = 'attente';
     if (!mouvementReduit()) { texte.classList.add('vague'); setTimeout(() => texte.classList.add('floute'), 250); }
-    let html, mention = 'Résumé généré par IA à partir de l’article.';
+    let html, mention = 'Résumé généré par IA à partir de l’article.', bloc = null;
+    const vague = pause(mouvementReduit() ? 0 : 650);
+    const poser = () => {   // le résumé prend la place de l'article dès le premier mot
+      if (bloc) return bloc; texte.classList.remove('vague', 'floute'); $('.texte-original', texte).hidden = true;
+      texte.insertAdjacentHTML('beforeend', `<div class="resume-ia"><h3>${ORBE(20)}L’essentiel en bref</h3><div class="corps-ia"></div><button type="button" class="bouton" id="lire-tout">Lire l’article complet</button><p class="mention-ia"></p></div>`);
+      bloc = $('.resume-ia', texte); texte.dataset.etat = 'resume'; $('#b-resumer')?.setAttribute('aria-pressed', 'true');
+      $('#lire-tout').onclick = () => { bloc.remove(); $('.texte-original', texte).hidden = false; texte.dataset.etat = ''; $('#b-resumer')?.setAttribute('aria-pressed', 'false'); };
+      return bloc;
+    };
+    const plume = plumeIA(() => $('.corps-ia', poser())), retenus = []; let ouvert = false;
+    vague.then(() => { ouvert = true; retenus.splice(0).forEach(plume.recevoir); });
     try {
-      const [r] = await Promise.all([appelIA('resume', { article: articlePourIA(a) }), pause(mouvementReduit() ? 0 : 1100)]);
-      html = texteIA(r.reponse);
+      const [r] = await Promise.all([appelIA('resume', { article: articlePourIA(a) }, { surTexte: m => ouvert ? plume.recevoir(m) : retenus.push(m) }), vague]);
+      await plume.fini(); html = texteIA(r.reponse);
     } catch (e) {
       html = `<p>${esc(a.resume)}</p>`; mention = `${e.message} Voici le résumé déjà rédigé pour cet article.`;
     }
-    texte.classList.remove('vague', 'floute');
-    $('.texte-original', texte).hidden = true;
-    texte.insertAdjacentHTML('beforeend', `<div class="resume-ia"><h3>${ORBE(20)}L’essentiel en bref</h3><div class="corps-ia">${html}</div><button type="button" class="bouton" id="lire-tout">Lire l’article complet</button><p class="mention-ia">${esc(mention)}</p></div>`);
-    texte.dataset.etat = 'resume';
-    revelerTexte($('.resume-ia .corps-ia', texte));
-    $('#b-resumer')?.setAttribute('aria-pressed', 'true');
-    $('#lire-tout').onclick = () => { $('.resume-ia', texte).remove(); $('.texte-original', texte).hidden = false; texte.dataset.etat = ''; $('#b-resumer')?.setAttribute('aria-pressed', 'false'); };
+    if (bloc && !bloc.isConnected) return;   // il est déjà retourné à l'article complet
+    const deja = plume.ecrit; poser(); $('.corps-ia', bloc).innerHTML = html; $('.corps-ia', bloc).classList.remove('en-direct'); $('.mention-ia', bloc).textContent = mention;
+    if (!deja) revelerTexte($('.corps-ia', bloc));
   }
   const articlePourIA = a => ({ titre: a.titre, chapo: a.chapo, resume: a.resume, corps: a.corps });
   function brancherOutilsIA(a) {
@@ -528,10 +545,13 @@
       zone.innerHTML = '<div class="reponse-ia"></div>';
       const finR = reflexionIA($('.reponse-ia', zone), [attente[type] || 'L’IA réfléchit…', 'Lecture de l’article et de ses sources…', 'Recherche sur Internet de ce qui manque…', 'Mise en forme…']);
       try {
-        const r = await appelIA('outil', { type, article: articlePourIA(a), ...extra }).finally(finR);
+        const cite = extra.passage ? `<p class="passage-cite">« ${esc(extra.passage)} »</p>` : '';
+        const plume = plumeIA(() => { finR(); zone.innerHTML = `<div class="reponse-ia">${cite}<div class="corps-ia"></div></div>`; return $('.corps-ia', zone); });
+        const r = await appelIA('outil', { type, article: articlePourIA(a), ...extra }, { surTexte: plume.recevoir }).finally(finR);
+        await plume.fini();
         if (type === 'quiz') return afficherQuiz(r.quiz || []);
-        zone.innerHTML = `<div class="reponse-ia">${extra.passage ? `<p class="passage-cite">« ${esc(extra.passage)} »</p>` : ''}<div class="corps-ia">${texteIA(r.reponse)}</div>${sourcesWeb(r.sourcesWeb)}</div>${type === 'tweet' ? '<button type="button" class="bouton" id="copier-ia">Copier le message</button>' : ''}<p class="mention-ia">Généré par IA à partir de l’article : vérifiez les points importants dans les sources.</p>`;
-        revelerTexte($('.corps-ia', zone));
+        zone.innerHTML = `<div class="reponse-ia">${cite}<div class="corps-ia">${texteIA(r.reponse)}</div>${sourcesWeb(r.sourcesWeb)}</div>${type === 'tweet' ? '<button type="button" class="bouton" id="copier-ia">Copier le message</button>' : ''}<p class="mention-ia">Généré par IA à partir de l’article : vérifiez les points importants dans les sources.</p>`;
+        if (!plume.ecrit) revelerTexte($('.corps-ia', zone));
         $('#copier-ia')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(`${r.reponse.trim()} ${baseSite()}a/${a.id}.html`); toast('Message copié'); } catch { toast('Copie impossible'); } });
       } catch (err) { zone.innerHTML = `<div class="reponse-ia erreur">${esc(err.message)}</div>`; }
     };
@@ -568,9 +588,11 @@
           rep.innerHTML = '<div class="reponse-ia"></div>';
           const finQ = reflexionIA($('.reponse-ia', rep), ['L’IA lit l’article…', 'Recherche sur Internet si l’article ne suffit pas…', 'Rédaction de la réponse…']);
           try {
-            const r = await appelIA('question', { question: `${q} (à propos de l’article « ${a.titre} »)`, articles: [a.id] }).finally(finQ);
+            const plume = plumeIA(() => { finQ(); rep.innerHTML = '<div class="reponse-ia"><div class="corps-ia"></div></div>'; return $('.corps-ia', rep); });
+            const r = await appelIA('question', { question: `${q} (à propos de l’article « ${a.titre} »)`, articles: [a.id] }, { surTexte: plume.recevoir }).finally(finQ);
+            await plume.fini();
             rep.innerHTML = `<div class="reponse-ia"><div class="corps-ia">${texteIA(r.reponse)}</div>${sourcesWeb(r.sourcesWeb)}</div>`;
-            revelerTexte($('.corps-ia', rep));
+            if (!plume.ecrit) revelerTexte($('.corps-ia', rep));
           } catch (err) { rep.innerHTML = `<div class="reponse-ia erreur">${esc(err.message)}</div>`; }
         };
         return;

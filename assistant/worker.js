@@ -161,11 +161,12 @@ async function noterPause(env, fournisseur, modele, texte) {
 }
 async function demanderIA(env, messages, { json = false, max = 900, niveau = 'moyen' } = {}) {
   const niveaux = await organisationIA(env); await lirePauses(env);
-  const essais = (await listeModeles(env, niveaux, niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
+  let essais = (await listeModeles(env, niveaux, niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
   if (!essais.length) throw new Error('IA saturée pour le moment');
+  essais = enCourse(essais);
   // Un seul modèle à la fois, mais s'il tarde, le suivant est lancé en parallèle : la première bonne réponse gagne.
   // Ainsi un modèle lent ou saturé ne fait plus attendre le lecteur une minute.
-  const relance = max > 1200 ? 8000 : 4000;
+  const relance = max > 1200 ? 6000 : 2500;
   let derniere = '', secours = '';
   const unEssai = async ([fournisseur, modele], arret) => {
     const corps = { model: modele, temperature: 0.3, max_tokens: max, messages };
@@ -225,6 +226,15 @@ async function listeModeles(env, niveaux, niveau) {
   const tete = (await meilleursGemini(env)).map(id => ['gemini', id]);
   return [...tete, ...base.filter(([f, m]) => !tete.some(t => t[1] === m))];
 }
+// L'ordre de départ d'une course : le meilleur part toujours seul et en premier (Helium), puis le deuxième meilleur (Hydrogen),
+// puis un modèle léger qui répond en une demi-seconde. Aux heures où Google est engorgé, le lecteur n'attend plus que les sept
+// grands modèles se taisent l'un après l'autre. « gemini-helium » et « gemini-4-helium » sont le même modèle : engorgés ensemble.
+const famille = id => String(id).replace(/^gemini-(4-)?/, ''), leger = m => /flash-lite/.test(m);
+function enCourse(l) {
+  const [premier] = l; if (!premier || leger(premier[1])) return l;
+  const second = l.find(x => x[0] === 'gemini' && !leger(x[1]) && !/gemma/.test(x[1]) && famille(x[1]) !== famille(premier[1])), rapide = l.find(x => leger(x[1]));
+  return [premier, second, rapide, ...l].filter((x, i, t) => x && t.findIndex(y => y && y[1] === x[1]) === i);
+}
 // Réponse écrite en direct (mot par mot, comme dans l'application Gemini) : le meilleur modèle disponible,
 // le suivant si le premier est saturé ou ne commence pas à écrire assez vite.
 // reflexion « medium » : réservée aux questions difficiles. Le modèle réfléchit avant d'écrire son premier mot : on l'attend
@@ -232,12 +242,13 @@ async function listeModeles(env, niveaux, niveau) {
 async function diffuserIA(env, messages, { max = 900, niveau = 'fort', reflexion = 'low' } = {}, surTexte) {
   const pose = reflexion !== 'low';
   await lirePauses(env);
-  const essais = (await listeModeles(env, await organisationIA(env), niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
+  let essais = (await listeModeles(env, await organisationIA(env), niveau)).filter(([f, m]) => (f === 'groq' ? env.GROQ_API_KEY : env.GEMINI_API_KEY) && !/allam/.test(m) && !(enPause.get(m) > Date.now()));
   if (!essais.length) throw new Error('IA saturée pour le moment');
   essais.sort((x, y) => (x[0] === 'gemini' ? 0 : 1) - (y[0] === 'gemini' ? 0 : 1));   // Gemini d'abord, les autres seulement en secours
+  essais = enCourse(essais);
   const gem = () => essais[i]?.[0] === 'gemini';
-  // Le meilleur modèle part seul. S'il n'écrit rien au bout de 2 s, le suivant part aussi : une question ne coûte plus deux demandes.
-  // Une question difficile laisse 12 s de réflexion avant ce relais. Le premier qui écrit gagne (les autres sont arrêtés) : on garde le modèle le plus intelligent qui répond vite.
+  // Le meilleur modèle part seul. S'il n'écrit rien au bout de 1,8 s, le suivant part aussi : une question ne coûte plus deux demandes.
+  // Une question difficile laisse 9 s de réflexion avant ce relais. Le premier qui écrit gagne (les autres sont arrêtés) : on garde le modèle le plus intelligent qui répond vite.
   let derniere = '', gagnant = null, fini = false;
   const controles = [];
   const unEssai = async ([fournisseur, modele], c, force = '') => {
@@ -301,7 +312,7 @@ async function diffuserIA(env, messages, { max = 900, niveau = 'fort', reflexion
         else if (gagnant === c) { fini = true; ko(new Error('Réponse interrompue')); }
         else if (!gagnant) lancer();
       });
-      minuterie = setTimeout(() => { if (gem()) lancer(); }, pose ? (i === 1 ? 12000 : 5000) : i === 1 ? 2000 : 3000);   // en parallèle : seulement un autre Gemini
+      minuterie = setTimeout(() => { if (gem()) lancer(); }, pose ? (i === 1 ? 9000 : 4000) : i === 1 ? 1800 : 1200);   // en parallèle : seulement un autre Gemini
     };
     lancer();
   });
@@ -403,6 +414,19 @@ N'écris JAMAIS « l'article ne précise pas » ni « l'article ne dit pas » : 
   return { reponse: texte, sourcesWeb: resultats.map(x => ({ titre: x.titre, url: x.url, nom: (() => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return 'web'; } })() })) };
 }
 
+// Retient la fin du texte tant qu'elle peut être le début d'une ligne « RECHERCHE: »
+function sansRecherche(surTexte) {
+  let attente = '', coupe = false;
+  return async m => {
+    if (coupe) return; attente += m;
+    const i = attente.search(/(^|\n)[\s*_`]*RECHERCHE/i);
+    if (i >= 0) { coupe = true; const reste = attente.slice(0, i); attente = ''; if (reste) await surTexte(reste); return; }
+    const n = attente.lastIndexOf('\n') + 1, fin = attente.slice(n).replace(/^[\s*_`]+/, '').toUpperCase(), douteux = fin === '' || 'RECHERCHE'.startsWith(fin.slice(0, 9));
+    const pret = douteux ? attente.slice(0, Math.max(0, n - 1)) : attente; attente = douteux ? attente.slice(Math.max(0, n - 1)) : '';
+    if (pret) await surTexte(pret);
+  };
+}
+
 async function traiter(env, corps, etape = () => {}, surTexte = null) {
   const action = corps.action || 'question';
   if (action === 'outil' || action === 'resume' || action === 'simplifier' || action === 'approfondir') {
@@ -430,9 +454,12 @@ Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"
     if (!consignes[type]) throw new Error('Outil inconnu');
     etape('L’IA lit l’article…');
     const avecWeb = type !== 'tweet' && type !== 'anglais' && type !== 'resume';   // un résumé s'en tient à l'article
-    const texte = await demanderIA(env, [{ role: 'system', content: `${STYLE}\n${consignes[type]}${avecWeb ? '\n' + SI_MANQUE : ''}` }, { role: 'user', content: texteArticle(a) }], { max: type === 'expliquer' || type === 'tweet' || type === 'resume' ? 340 : 800, niveau: ['tweet', 'anglais', 'expliquer'].includes(type) ? 'leger' : 'moyen' });
+    const messagesOutil = [{ role: 'system', content: `${STYLE}\n${consignes[type]}${avecWeb ? '\n' + SI_MANQUE : ''}` }, { role: 'user', content: texteArticle(a) }];
+    const court = type === 'expliquer' || type === 'tweet' || type === 'resume';
+    // En direct : les premiers mots s'affichent dès qu'ils existent. La ligne « RECHERCHE: … » de la fin est pour nous, jamais montrée.
+    const texte = surTexte ? await diffuserIA(env, messagesOutil, { max: court ? 340 : 800, niveau: 'moyen' }, sansRecherche(surTexte)) : await demanderIA(env, messagesOutil, { max: court ? 340 : 800, niveau: ['tweet', 'anglais', 'expliquer'].includes(type) ? 'leger' : 'moyen' });
     if (avecWeb) {
-      const web = await completerParLeWeb(env, { titre: a.titre || '', question: type === 'expliquer' ? corps.passage : '', brouillon: texte, consigne: consignes[type] }, etape).catch(() => null);
+      const web = await completerParLeWeb(env, { titre: a.titre || '', question: type === 'expliquer' ? corps.passage : '', brouillon: texte, consigne: consignes[type] }, etape, surTexte).catch(() => null);
       if (web) return web;
     }
     return { reponse: texte.replace(/^.*RECHERCHE\s*:.*$/gm, '').trim() };
