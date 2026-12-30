@@ -104,7 +104,7 @@ precision highp float; in float z; uniform vec4 c; out vec4 o; void main(){ if(z
       // noms de villes, puis de pays, seulement là où il y a la place
       x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = '600 13px Inter, system-ui, sans-serif'; x.fillStyle = '#fff'; const noms = [];
       for (const g of vus) { const s = g.cle.split(',')[0].replace('Vatican City', 'Vatican'), l = x.measureText(s).width, r = pastille(g.n), op = min(1, (g.p.z - .2) * 3); if (op <= .05) continue;
-        for (const [a, b] of [[g.p.x + r + 7, g.p.y], [g.p.x - r - 7 - l, g.p.y], [g.p.x - l / 2, g.p.y + r + 12]]) if (a > 6 && a + l < L - 6 && libre(a - 3, b - 9, l + 6, 18)) { noms.push([s, a, b, op]); break; } }
+        for (const [a, b] of [[g.p.x + r + 7, g.p.y], [g.p.x - r - 7 - l, g.p.y], [g.p.x - l / 2, g.p.y + r + 12]]) if (a > 6 && a + l < L - 6 && Math.hypot(a - cx, b - cy) < R + 3 && Math.hypot(a + l - cx, b - cy) < R + 3 && libre(a - 3, b - 9, l + 6, 18)) { noms.push([s, a, b, op]); break; } }
       if (zoom > 1.5) { x.font = '600 11px Inter, system-ui, sans-serif'; x.fillStyle = 'rgba(214,230,255,.86)'; for (const [n, lo, la, tl, v] of pays) { if (tl * zoom < 26) break; const p = proj(v); if (p.z < .3 || p.x < 0 || p.x > L || p.y < 0 || p.y > H) continue; const l = x.measureText(n).width; if (l > tl * zoom * R / zoom / 45 && tl * zoom < 90) continue; if (libre(p.x - l / 2 - 4, p.y - 8, l + 8, 16)) ecrire(n, p.x - l / 2, p.y, min(.9, (zoom - 1.5) * 1.6) * min(1, (p.z - .3) * 4)); } }
       for (const g of vus.reverse()) {
         const { p } = g, op = min(1, (p.z - .06) * 5), cible = pastille(g.n) * (actif && g.l.some(l => actif.includes(l)) ? 1.28 : 1), age = max(0, min(1, (t - g.ne) / 520)), e = calme ? 1 : 1 - (1 - age) ** 3; g.r += (cible - g.r) * (calme ? 1 : .22); if (abs(cible - g.r) > .1) sale = true; const r = g.r * e;
@@ -113,7 +113,7 @@ precision highp float; in float z; uniform vec4 c; out vec4 o; void main(){ if(z
         if (g.n > 2 && !calme) { x.globalAlpha = op * (1 - o) * .8; x.strokeStyle = g.couleur; x.lineWidth = 1.6; x.beginPath(); x.arc(p.x, p.y, r + o * 15, 0, 7); x.stroke(); x.globalAlpha = op; }
         const b = x.createRadialGradient(p.x - r * .35, p.y - r * .45, r * .1, p.x, p.y, r); b.addColorStop(0, '#fff'); b.addColorStop(.28, g.couleur); b.addColorStop(1, g.couleur); x.fillStyle = b; x.beginPath(); x.arc(p.x, p.y, r, 0, 7); x.fill();
         x.strokeStyle = 'rgba(255,255,255,.92)'; x.lineWidth = actif && g.l.some(l => actif.includes(l)) ? 2.6 : 1.5; x.stroke();
-        if (g.n > 1 && r > 7) { x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = `700 ${Math.round(max(10, r * .86))}px Inter, system-ui, sans-serif`; x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 4; x.fillText(g.n, p.x, p.y + .5); x.shadowBlur = 0; x.textAlign = 'left'; }
+        if (g.n > 1 && r > 7) { x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = `700 ${Math.round(max(10, r * (g.n > 99 ? .7 : .86)))}px Inter, system-ui, sans-serif`; x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 4; x.fillText(g.n, p.x, p.y + .5); x.shadowBlur = 0; x.textAlign = 'left'; }
       }
       x.globalAlpha = 1; x.font = '600 13px Inter, system-ui, sans-serif'; x.fillStyle = '#fff'; for (const [s, a, b, op] of noms) ecrire(s, a, b, op);
     }

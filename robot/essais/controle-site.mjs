@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const require = createRequire(import.meta.url), { chromium } = require('playwright');
 const BASE = (process.argv[2] || 'http://localhost:8811/').replace(/\/?$/, '/'), DOSSIER = process.argv[3] || '', local = /localhost/.test(BASE);
 const TAILLES = (process.argv[4] || '360,384,412,1366').split(',').map(Number), HAUTEUR = { 360: 780, 384: 832, 412: 915, 1366: 768, 1920: 1080 };
+const ECHELLE = Number(process.env.ECHELLE) || 1, SEULES = (process.env.PAGES || '').split(',').filter(Boolean);   // PAGES=accueil,article : seulement celles-là
 if (DOSSIER) mkdirSync(DOSSIER, { recursive: true });
 const lire = async f => (await fetch(`${BASE}data/${f}?v=${Date.now()}`)).json();
 const [articles, tests, comparatifs, index] = await Promise.all(['articles.json', 'tests.json', 'comparatifs.json', 'catalogue/index.json'].map(lire));
@@ -22,8 +23,8 @@ const DEPASSE = `() => { const W = innerWidth, o = []; for (const x of document.
   return { large: document.scrollingElement.scrollWidth > W + 1, o: o.slice(0, 6), c: c.slice(0, 4), h: document.documentElement.scrollHeight, texte: document.querySelector('main').innerText.trim().length, mots: (document.body.innerText.match(/\\b(undefined|NaN|null|\\[object)\\b/g) || []).length }; }`;
 const nav = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const bilan = [];
-await Promise.all(TAILLES.flatMap(l => { const noms = Object.keys(PAGES), m = Math.ceil(noms.length / 2); return [[l, noms.slice(0, m)], [l, noms.slice(m)]]; }).map(async ([l, noms]) => {
-  const mob = l < 900, ctx = await nav.newContext({ viewport: { width: l, height: HAUTEUR[l] || 800 }, isMobile: mob, hasTouch: mob, deviceScaleFactor: 1, locale: 'fr-FR', timezoneId: 'Europe/Paris', colorScheme: process.env.THEME || 'dark', serviceWorkers: 'block' });
+await Promise.all(TAILLES.flatMap(l => { const noms = Object.keys(PAGES).filter(n => !SEULES.length || SEULES.includes(n)), m = Math.ceil(noms.length / 2); return [[l, noms.slice(0, m)], [l, noms.slice(m)]]; }).map(async ([l, noms]) => {
+  const mob = l < 900, ctx = await nav.newContext({ viewport: { width: l, height: HAUTEUR[l] || 800 }, isMobile: mob, hasTouch: mob, deviceScaleFactor: mob ? ECHELLE : 1, locale: 'fr-FR', timezoneId: 'Europe/Paris', colorScheme: process.env.THEME || 'dark', serviceWorkers: 'block' });
   await ctx.addInitScript(() => { sessionStorage.setItem('rf-vu', '1'); });
   if (local) await ctx.route('**/*', r => /localhost|^data:|^blob:/.test(r.request().url()) ? r.continue() : r.abort());
   const p = await ctx.newPage(); let err = [];
@@ -40,7 +41,7 @@ await Promise.all(TAILLES.flatMap(l => { const noms = Object.keys(PAGES), m = Ma
     const r = await p.evaluate(`(${DEPASSE})()`);
     if (r.mots) err.push(`${r.mots} valeur(s) « undefined/null » affichée(s)`);
     if (r.large) err.push('la page glisse sur le côté'); if (r.o.length && mob) err.push('dépasse : ' + r.o.join(' ; ')); if (r.c.length) err.push('texte coupé : ' + r.c.join(' ; ')); if (r.texte < 40) err.push('page vide');
-    if (DOSSIER) { if (h[0] !== '!') { for (let y = 0; y < Math.min(r.h, 9000); y += 700) { await p.evaluate(v => scrollTo(0, v), y); await p.waitForTimeout(60); } await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(250); } await p.screenshot({ path: `${DOSSIER}/${l}-${n}.jpg`, type: 'jpeg', quality: 80, fullPage: h[0] !== '!', ...(h[0] !== '!' ? { clip: { x: 0, y: 0, width: l, height: Math.min(r.h, mob ? 7000 : 5000) } } : {}) }).catch(e => err.push('capture ' + e.message.slice(0, 80))); }
+    if (DOSSIER) { if (h[0] !== '!') { for (let y = 0; y < Math.min(r.h, 9000); y += 700) { await p.evaluate(v => scrollTo(0, v), y); await p.waitForTimeout(60); } await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(250); } await p.screenshot({ path: `${DOSSIER}/${l}-${n}.jpg`, type: 'jpeg', quality: 70, fullPage: h[0] !== '!', ...(h[0] !== '!' ? { clip: { x: 0, y: 0, width: l, height: Math.min(r.h, mob ? 7000 : 5000) } } : {}) }).catch(e => err.push('capture ' + e.message.slice(0, 80))); }
     if (h[0] === '!') await p.reload().then(() => p.waitForTimeout(1500));
     bilan.push({ l, n, h: r.h, err: [...new Set(err)] }); err = [];
   }

@@ -112,7 +112,7 @@
 
   /* ---------- Petits morceaux ---------- */
   const court = nom => String(nom || '').replace(/\s+\(.*?\)\s*$/, '').slice(0, 34);
-  const euro = v => typeof v === 'number' ? `${v.toLocaleString('fr-FR', { maximumFractionDigits: 0 })} €` : '';
+  const euro = v => typeof v === 'number' ? `${v.toLocaleString('fr-FR', { maximumFractionDigits: 0 }).replace(/\u202f/g, '\u00a0')}\u00a0€` : '';
   function vignette(f, t = 64) {
     const { esc } = R();
     return f.image ? `<span class="vignette" style="--t:${t}px"><img src="${esc((window.RFphoto || (x => x))(typeof f.image === 'string' ? f.image : f.image.url, 480))}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.parentNode.innerHTML='${iconeCat(f.categorie).replace(/"/g, '&quot;')}'"></span>`
@@ -157,12 +157,12 @@
     if (cat) return pageCategorie(cat);
     document.title = 'Comparateur — Radar Futur';
     main.innerHTML = `<div class="page-comparateur"><header class="tete-page hero-comparateur"><h1>Comparateur</h1><p>Choisissez une catégorie, cochez jusqu’à ${MAX()} produits et comparez leurs caractéristiques côte à côte. Les fiches sont construites à partir des fiches techniques et des tests de la presse.</p>
-      <form class="recherche-produit lentille" id="rp-form" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="rp-champ" type="search" placeholder="Chercher un produit (ex. Pixel 11, LG C5, Kia EV3)" autocomplete="off" aria-label="Chercher un produit"><div class="rp-suggestions" id="rp-sugg" role="listbox"></div></form></header>
+      <form class="recherche-produit lentille" id="rp-form" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="rp-champ" type="search" placeholder="Pixel 11, LG C5, Kia EV3…" autocomplete="off" aria-label="Chercher un produit"><div class="rp-suggestions" id="rp-sugg" role="listbox"></div></form></header>
       <div class="grille-categories" id="grille-cat">${'<div class="squelette tuile-cat"></div>'.repeat(12)}</div>
       <section class="section"><div class="tete-section"><h2>Les mieux notés en ce moment</h2></div><div class="rangee" id="top-produits"></div></section></div>`;
     const [cats, idx] = await Promise.all([categories(), index()]);
     const familles = [...new Set(cats.map(c => c.famille))];
-    document.getElementById('grille-cat').innerHTML = familles.map(fam => `<div class="famille"><h2>${esc(fam)}</h2><div class="tuiles">${cats.filter(c => c.famille === fam).map(c => {
+    document.getElementById('grille-cat').innerHTML = familles.map(fam => `<div class="famille" style="--n:${cats.filter(c => c.famille === fam).length}"><h2>${esc(fam)}</h2><div class="tuiles">${cats.filter(c => c.famille === fam).map(c => {
       const n = idx.filter(p => p.categorie === c.id).length;
       return `<a class="tuile-cat" data-fam="${esc(c.famille)}" href="#/comparateur/${c.id}">${iconeCat(c.id)}<span class="tc-nom">${esc(c.nom)}</span><span class="tc-n">${n ? `${n} produit${n > 1 ? 's' : ''}` : 'Bientôt'}</span></a>`;
     }).join('')}</div></div>`).join('') || '<p class="vide">Le catalogue se remplit : revenez dans quelques heures.</p>';
@@ -264,7 +264,7 @@
       <header class="pp-tete lentille">${vignette(f, 168)}<div class="pp-titre"><p class="surtitre"><span class="rub">${esc(c.singulier)}</span>${f.gamme ? `<span class="marque">${esc(f.gamme)}</span>` : ''}${f.aLaDemande ? '<span class="marque">Analysé à la demande</span>' : ''}</p>
         <h1>${esc(f.nom)}</h1>${f.resume ? `<p class="pp-resume">${esc(f.resume)}</p>` : ''}
         <div class="pp-chiffres">${f.specs?.prix ? `<span><b>${euro(f.specs.prix)}</b> au lancement${sourcePrix(f) || doute(f, 'prix')}</span>` : ''}${f.specs?.sortie ? `<span>Sorti en <b>${esc(moisLisible(f.specs.sortie))}</b>${doute(f, 'sortie')}</span>` : ''}${confiance(f)}</div>
-        <div class="pp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, catId, f.id) : ''}<a class="bouton" href="#/comparer/${catId}/${encodeURIComponent(f.id)}${sim[0] ? ',' + encodeURIComponent(sim[0].id) : ''}">Comparer avec ${sim[0] ? esc(court(sim[0].nom)) : 'un autre'}</a><button type="button" class="bouton discret" id="pp-partager">Partager</button></div></div>
+        <div class="pp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, catId, f.id) : ''}<a class="bouton pp-rival" href="#/comparer/${catId}/${encodeURIComponent(f.id)}${sim[0] ? ',' + encodeURIComponent(sim[0].id) : ''}">Comparer avec ${sim[0] ? esc(court(sim[0].nom)) : 'un autre'}</a><button type="button" class="bouton discret" id="pp-partager">Partager</button></div></div>
         <div class="pp-note">${note(f.note, 92) || `<span class="note-vide">${f.aVenir ? 'Pas encore sorti' : 'Note à venir'}</span>`}<small>${f.moyennePresse !== null && f.moyennePresse !== undefined ? `Presse ${String(f.moyennePresse).replace('.', ',')} · IA ${f.noteCriteres !== null && f.noteCriteres !== undefined ? String(f.noteCriteres).replace('.', ',') : '—'}` : 'Note de l’IA'}</small></div></header>
       <div id="x-prix"></div>
       <div class="pp-grille">
@@ -280,7 +280,7 @@
         return `<div class="ft-groupe"><h3>${esc(g)}</h3><dl>${lignes.map(s => `<div><dt>${esc(s.nom)}</dt><dd>${valeur(s, f.specs?.[s.cle])}</dd></div>`).join('')}</dl></div>`;
       }).join('')}</div>${f.manquants?.length ? `<p class="avertissement">Pas encore trouvé dans les sources : ${esc(f.manquants.map(m => c.specs.find(s => s.cle === m || s.nom === m)?.nom || m).filter((m, i, l) => l.indexOf(m) === i).join(', ').toLowerCase())}.</p>` : ''}</section>
       ${sim.length ? `<section class="section"><div class="tete-section"><h2>À comparer avec</h2><a class="lien-fleche" href="#/comparateur/${catId}">Tous les ${esc(c.nom.toLowerCase())}</a></div><div class="rangee">${sim.map(carteProduit).join('')}</div></section>` : ''}
-      <section class="pp-bloc sources-produit"><h2>Sources</h2><ul>${(f.sources || []).map(s => `<li><a href="${esc(R().lienSur(s.url))}" target="_blank" rel="noopener">${esc(s.nom)}</a> — ${esc(s.titre || '')}</li>`).join('') || '<li>Aucune source</li>'}</ul>
+      <section class="pp-bloc sources-produit"><h2>Sources</h2><ul>${(f.sources || []).map(s => `<li><a href="${esc(R().lienSur(s.url))}" target="_blank" rel="noopener">${esc(String(s.nom || '').replace(/^www\./, ''))}</a>${s.titre ? ` : ${esc(s.titre)}` : ''}</li>`).join('') || '<li>Aucune source</li>'}</ul>
         <p class="avertissement">Fiche établie par l’IA à partir des sources ci-dessus${f.majLe ? `, mise à jour ${R().dateRelative(f.majLe)}` : ''}. Le produit n’a pas été eu en main par Radar Futur. ${f.image?.credit ? `Photo : ${esc(f.image.credit)}.` : ''}</p></section>
     </article>`;
     document.getElementById('pp-partager').onclick = () => R().partagerLien(f.nom, location.href);
@@ -400,10 +400,10 @@
       <section class="section" id="labo-fiches"></section></div>`;
     const idx = await index(), cats = await categories();
     const fraiches = idx.filter(p => p.note !== null && !p.aVenir && p.confiance !== 'faible').sort((a, b) => String(b.majLe || '').localeCompare(String(a.majLe || ''))).slice(0, 8);
-    if (fraiches.length) document.getElementById('labo-fiches').innerHTML = `<div class="tete-section"><h2>Fiches mises à jour récemment</h2><a class="lien-fleche" href="#/comparateur">Tout voir</a></div><div class="rangee">${fraiches.map(carteProduit).join('')}</div>`;
+    if (fraiches.length) document.getElementById('labo-fiches').innerHTML = `<div class="tete-section"><h2>Fiches récentes</h2><a class="lien-fleche" href="#/comparateur">Tout voir</a></div><div class="rangee">${fraiches.map(carteProduit).join('')}</div>`;
     let modeActuel = mode;
     const champs = document.getElementById('labo-champs');
-    const ligne = (v, i) => `<div class="ligne-produit rp-zone"><input class="champ" data-i="${i}" value="${esc(v)}" placeholder="${i ? 'Autre produit de la même catégorie' : 'Nom du produit'}" autocomplete="off" aria-label="Produit ${i + 1}">${i > 1 ? `<button type="button" class="icone-bouton" data-retirer aria-label="Retirer">×</button>` : ''}<div class="rp-suggestions" hidden></div></div>`;
+    const ligne = (v, i) => `<div class="ligne-produit rp-zone"><input class="champ" data-i="${i}" value="${esc(v)}" placeholder="${i ? 'Un autre, de la même catégorie' : 'Nom du produit'}" autocomplete="off" aria-label="Produit ${i + 1}">${i > 1 ? `<button type="button" class="icone-bouton" data-retirer aria-label="Retirer">×</button>` : ''}<div class="rp-suggestions" hidden></div></div>`;
     const valeurs = () => [...champs.querySelectorAll('input')].map(x => x.value.trim());
     const dessiner = vals => {
       champs.innerHTML = vals.map(ligne).join('');
