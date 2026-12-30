@@ -894,13 +894,20 @@
     const { main, esc, lienArticle, etat, rubrique, dateRelative } = R();
     document.title = 'La carte des actus — Radar Futur';
     const periodes = { '24h': 24, semaine: 168, mois: 720 }, noms = { '24h': '24 h', semaine: '7 jours', mois: '30 jours' };
-    let periode = periodes[p] ? p : 'semaine', rub = '', lieux = [], choisi = null, globe = null;
-    main.innerHTML = `<div class="gl"><header class="tete-page gl-tete"><h1>La carte des actus</h1><p>Tournez la Terre, touchez un lieu.</p>
+    let periode = periodes[p] ? p : 'semaine', rub = '', lieux = [], choisi = null, globe = null, astre = 'terre';
+    // Lune et Mars : l'article est posé là où il parle (le cratère de Curiosity, le pôle Sud…), sinon sur l'astre lui-même
+    const SITES = {
+      lune: [[/p[ôo]le sud|artemis (3|4|iii|iv)|shackleton/i, 'Pôle Sud de la Lune', -84, 5], [/chang.?e.?6/i, 'Bassin Apollo (Chang’e 6)', -41.6, -153.9], [/chang.?e.?5/i, 'Océan des Tempêtes (Chang’e 5)', 43.1, -51.9], [/chandrayaan/i, 'Chandrayaan-3', -69.4, 32.3], [/blue ghost/i, 'Mer des Crises (Blue Ghost)', 18.6, 61.8], [/apollo ?11/i, 'Apollo 11', .67, 23.5], [/satellite|orbite|orbital|lunarlink|r[ée]seau internet|connecter la lune|autour de la lune|survol|artemis (2|ii)\b/i, 'En orbite autour de la Lune', 24, -8], [/./, 'La Lune', 2, 12]],
+      mars: [[/curiosity/i, 'Cratère Gale (Curiosity)', -5.4, 137.8], [/perseverance|jezero/i, 'Cratère Jezero (Perseverance)', 18.4, 77.5], [/zhurong|utopia/i, 'Utopia Planitia (Zhurong)', 25.1, 109.9], [/insight/i, 'Elysium Planitia (InSight)', 4.5, 135.6], [/olympus/i, 'Olympus Mons', 18.65, -133.8], [/opportunity/i, 'Meridiani Planum (Opportunity)', -1.9, -5.5], [/./, 'Mars', -6, -38]]
+    };
+    const texteDe = a => `${a.titre} ${a.chapo || ''} ${a.resume || ''}`, parle = { lune: a => /\b(Lune|lunaires?|Artemis|LunarLink)\b/.test(texteDe(a)) && (a.rubrique === 'spatial' || /\b(Lune|lunaires?|Artemis)\b/.test(a.titre)), mars: a => /martien|plan[èe]te rouge|Perseverance|Curiosity/i.test(texteDe(a)) || a.rubrique === 'spatial' && /\b(sur|vers|de|pour|autour de|planète) Mars\b(?! 20)|^Mars\b/.test(texteDe(a)) };
+    const situer = a => astre === 'terre' ? a.lieu : (([, nom, lat, lon]) => ({ nom, lat, lon }))(SITES[astre].find(([m]) => m.test(texteDe(a))));
+    main.innerHTML = `<div class="gl"><header class="tete-page gl-tete"><h1>La carte des actus</h1><p id="gl-aide">Tournez la Terre, touchez un lieu.</p>
         <div class="segments" id="gl-periode">${Object.keys(periodes).map(k => `<button type="button" data-p="${k}" aria-pressed="${k === periode}">${noms[k]}</button>`).join('')}</div></header>
-      <div class="gl-scene" id="gl-scene"><div class="gl-zoom"><button type="button" data-z="1.7" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-z=".59" aria-label="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div></div>
+      <div class="gl-scene" id="gl-scene"><div class="gl-astres" id="gl-astres" role="group" aria-label="Choisir l’astre">${[['terre', 'Terre'], ['lune', 'Lune'], ['mars', 'Mars']].map(([k, n]) => `<button type="button" data-a="${k}" aria-pressed="${k === 'terre'}"><img src="images-site/terre/boule-${k}.webp" alt="" width="44" height="44"><span>${n}</span><b></b></button>`).join('')}</div><div class="gl-zoom"><button type="button" data-z="1.7" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-z=".59" aria-label="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div></div>
       <div class="gl-rubs" id="gl-rubs" role="group" aria-label="Filtrer par rubrique"></div>
       <section class="gl-liste" id="gl-liste" aria-live="polite"></section>
-      <p class="gl-credit">Jour et nuit en temps réel. Images de la Terre : NASA. Frontières : Natural Earth.</p></div>`;
+      <p class="gl-credit">Jour et nuit en temps réel. Images de la Terre, de la Lune et de Mars : NASA. Frontières : Natural Earth.</p></div>`;
     const el = i => document.getElementById(i), liste = el('gl-liste');
     const ligne = (a, lieu) => `<a class="gl-art" href="${lienArticle(a)}">${a.image?.url ? R().imgPhoto(a.image.url, 240, 'loading="lazy"') : `<i style="--c:${COULEURS[a.rubrique] || '#7b52ff'}"></i>`}<span><b>${esc(a.titre)}</b><small>${lieu ? `${esc(a.lieu.nom.split(',')[0])} · ` : `${esc(rubrique(a.rubrique).court)} · `}${dateRelative(a.date)}</small></span></a>`;
     const recents = l => [...l].sort((x, y) => Date.parse(y.date) - Date.parse(x.date));
@@ -922,7 +929,8 @@
       liste.scrollTop = 0;
     }
     function calculer() {
-      const dans = etat.articles.filter(a => a.lieu && (Date.now() - Date.parse(a.date)) / 36e5 < periodes[periode]), m = new Map();
+      const recent = a => (Date.now() - Date.parse(a.date)) / 36e5 < periodes[periode]; for (const k of ['lune', 'mars']) el('gl-astres').querySelector(`[data-a="${k}"] b`).textContent = etat.articles.filter(a => recent(a) && parle[k](a)).length || '';
+      const dans = etat.articles.filter(a => recent(a) && (astre === 'terre' ? a.lieu : parle[astre](a))).map(a => astre === 'terre' ? a : { ...a, lieu: situer(a) }), m = new Map();
       const rubs = etat.rubriques.filter(r => dans.some(a => a.rubrique === r.id)); if (rub && !rubs.some(r => r.id === rub)) rub = '';
       el('gl-rubs').innerHTML = [{ id: '', court: 'Tout' }, ...rubs].map(r => `<button type="button" data-r="${esc(r.id)}" aria-pressed="${r.id === rub}" style="--c:${COULEURS[r.id] || 'var(--texte)'}">${esc(r.court || r.nom)}</button>`).join('');
       for (const a of dans) { if (rub && a.rubrique !== rub) continue; const k = `${a.lieu.lat.toFixed(1)},${a.lieu.lon.toFixed(1)}`; if (!m.has(k)) m.set(k, { nom: a.lieu.nom, lat: a.lieu.lat, lon: a.lieu.lon, arts: [] }); m.get(k).arts.push(a); }
@@ -933,12 +941,20 @@
     liste.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) ouvrir([lieux[b.dataset.l]]); });
     el('gl-periode').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; periode = b.dataset.p; el('gl-periode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); calculer(); };
     el('gl-rubs').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; const x = el('gl-rubs').scrollLeft; rub = b.dataset.r; calculer(); el('gl-rubs').scrollLeft = x; };
+    // Changer d'astre : les listes changent pendant le voyage, les actus se posent à l'arrivée
+    el('gl-astres').onclick = async e => {
+      const b = e.target.closest('[data-a]'); if (!b || b.dataset.a === astre || !globe) return; const vers = b.dataset.a; b.classList.add('charge');
+      const arrive = globe.voyager(vers); el('gl-astres').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      astre = vers; el('gl-aide').textContent = { terre: 'Tournez la Terre, touchez un lieu.', lune: 'La Lune telle qu’elle est éclairée en ce moment.', mars: 'Mars à l’heure qu’il y est vraiment.' }[astre]; rub = '';
+      if (astre !== 'terre' && !etat.articles.some(a => (Date.now() - Date.parse(a.date)) / 36e5 < periodes[periode] && parle[astre](a))) { periode = 'mois'; el('gl-periode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === periode))); }
+      calculer(); globe.donner([]); try { await arrive; } catch { R().toast('Image de l’astre indisponible, réessayez'); } b.classList.remove('charge'); if (el('gl-scene')) globe.donner(lieux);
+    };
     main.querySelector('.gl-zoom').onclick = e => { const b = e.target.closest('[data-z]'); if (b) globe?.zoomer(Number(b.dataset.z)); };
     calculer();
     try {
       if (!window.RFGlobe) await new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = `js/globe.js${document.querySelector('script[src*="extras.js"]')?.src.match(/\?.*$/)?.[0] || ''}`; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
       const scene = el('gl-scene'); if (!scene) return;
-      globe = window.RFGlobe(scene, { choix: g => ouvrir(g, false), calme: R().mouvementReduit() }); globe.donner(lieux);
+      globe = window.RFGlobe(scene, { choix: g => ouvrir(g, false), calme: R().mouvementReduit() }); globe.donner(lieux); setTimeout(() => ['lune', 'mars'].forEach(a => globe?.preparer(a).catch(() => {})), 2500);
     } catch { el('gl-scene')?.classList.add('sans-globe'); }
   }
 
