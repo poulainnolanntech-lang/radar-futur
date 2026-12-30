@@ -113,7 +113,12 @@
    }
   ],
   "videos": [],
-  "image": null,
+  "image": {
+   "url": "https://cdn.mos.cms.futurecdn.net/ym4JdN8tZyMYq4wNvoyNWJ.jpg",
+   "credit": "Photo : techradar.com",
+   "lien": "https://www.techradar.com/pro/security/a-new-frontier-model-trained-by-anthropic-that-we-believe-could-reshape-cybersecurity-project-glasswing-wants-to-use-ai-to-prevent-ai-cyberattacks-but-will-overeager-claude-mythos-do-more-damage-than-help",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Un module chiffré téléchargé depuis les serveurs interrogeait le système d'exploitation pour dresser un rapport technique sur la machine de l'utilisateur.",
    "applications": "Détection des fraudes et identification des machines pour lutter contre la création de comptes en série."
@@ -150,7 +155,8 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2,
+  "galerie": []
  },
  {
   "id": "b00985c66f",
@@ -2124,37 +2130,36 @@
  },
  {
   "id": "174c946712",
-  "titre": "Cybersécurité : Canal+ et Monoprix touchés par des fuites de données",
+  "titre": "Cyberattaques : Monoprix et Canal+ touchés par des fuites de données",
   "titreOriginal": "Canal+ et Monoprix touchés par des cyberattaques",
-  "chapo": "Le groupe audiovisuel Canal+ et l'enseigne Monoprix ont subi des cyberattaques entraînant la compromission de données personnelles de leurs clients.",
-  "resume": "Monoprix et Canal+ ont signalé des fuites de données en décembre. L'incident chez Canal+ provient d'une intrusion chez son prestataire Isoskèle, filiale de La Poste. Les données bancaires et mots de passe sont épargnés, mais les coordonnées personnelles sont compromises.",
+  "chapo": "Les entreprises Monoprix et le prestataire Isoskèle, qui gère des données pour Canal+, ont subi des cyberattaques en décembre entraînant des fuites d'informations personnelles.",
+  "resume": "En décembre, des cyberattaques ont ciblé l'enseigne Monoprix ainsi qu'Isoskèle, un prestataire du groupe Canal+. Si les mots de passe et coordonnées bancaires sont épargnés, des noms, adresses et numéros de téléphone ont été exposés, entraînant des notifications aux autorités compétentes.",
   "corps": [
-   "En décembre, les enseignes Monoprix et Canal+ ont informé leurs clients d'un risque de compromission de leurs données personnelles. Pour Monoprix, qui appartient au groupe Plesio (ex-Casino), l'attaque a potentiellement exposé les noms, prénoms, adresses postales, e-mails, numéros de téléphone, dates de naissance et données de fidélité des consommateurs. L'enseigne a signalé l'incident à la Cnil le 29 décembre et assure que la situation est désormais maîtrisée, bien que le nombre exact de clients touchés ne puisse pas encore être évalué.",
-   "Le cas de Canal+ est légèrement différent : la fuite est la conséquence d'un incident de sécurité survenu chez Isoskèle, un prestataire de services spécialisé dans le traitement de données clients. Isoskèle, qui est une filiale de La Poste, est chargée notamment de la mise à jour des coordonnées des abonnés de Canal+. Une intrusion a été revendiquée par le groupe de pirates Brain Cipher, exposant ainsi les coordonnées postales, électroniques et téléphoniques des abonnés du groupe audiovisuel.",
-   "Cette attaque contre Isoskèle n'a pas seulement affecté Canal+. Selon les informations disponibles, des données appartenant à d'autres grandes entreprises clientes du prestataire, telles que La Poste, Carrefour, Desjardins, EDF, Dior et Axa, auraient également été compromises. Cette interdépendance met en lumière la vulnérabilité des chaînes d'approvisionnement numériques, où une faille chez un sous-traitant peut avoir des répercussions en cascade sur de nombreux acteurs majeurs de l'économie.",
-   "Les deux entreprises ont tenu à rassurer leurs utilisateurs en précisant que les informations les plus sensibles, à savoir les coordonnées bancaires et les mots de passe, n'ont pas été volées. Cependant, elles mettent en garde contre les risques de phishing (hameçonnage) qui pourraient exploiter ces fuites pour tenter d'obtenir ces informations sensibles par la ruse. Conformément au RGPD, la notification des personnes concernées s'impose lorsque le risque pour la vie privée est jugé élevé, ce qui explique la communication directe vers les clients.",
-   "Ces incidents s'inscrivent dans une période agitée pour la cybersécurité en France, où les services de l'administration et les grandes entreprises sont régulièrement ciblés. Les attaquants exploitent souvent les périodes de fêtes, comme Noël, en pariant sur une baisse de vigilance des équipes de défense. Ces événements soulignent l'importance cruciale de la sécurisation des sous-traitants et de la rapidité de détection des intrusions pour protéger les données des citoyens européens."
+   "La période de Noël a été marquée par une recrudescence d'incidents de cybersécurité en France. L'enseigne de distribution Monoprix a ainsi prévenu ses clients par courriel d'une fuite de données personnelles consécutive à une attaque informatique. Les informations compromises incluent les noms, prénoms, adresses postales, emails, numéros de téléphone, dates de naissance ainsi que des données relatives aux comptes de fidélité.",
+   "Du côté du groupe audiovisuel Canal+, la fuite trouve sa source chez un prestataire externe, la société Isoskèle, filiale de La Poste spécialisée dans le traitement de données clients. Cette structure, qui met notamment à jour les coordonnées des abonnés, a fait l'objet d'une intrusion revendiquée par le groupe de pirates Brain Cipher. D'autres grands noms pourraient également être concernés par cette compromission d'envergure.",
+   "Heureusement, dans les deux cas, les informations les plus sensibles ont été épargnées. Monoprix et les représentants de Canal+ ont assuré à leurs clients respectifs que les coordonnées bancaires, les mots de passe et les identifiants n'avaient pas été touchés par ces intrusions.",
+   "Face à ces violations, les entreprises ont activé les procédures légales requises. Monoprix a ainsi notifié l'incident à la Cnil conformément au RGPD, qui impose une déclaration sous 72 heures en cas de risque élevé pour la vie privée. Les clients ont quant à eux été invités à la plus grande vigilance, notamment face aux risques de campagnes de phishing."
   ],
   "lexique": [
    {
-    "terme": "Prestataire",
-    "definition": "Entreprise externe qui fournit un service spécifique (ici le traitement de données) pour le compte d'une autre entreprise."
+    "terme": "Cyberattaque",
+    "definition": "Action malveillante menée dans le cyberespace contre des systèmes informatiques, des réseaux ou des données."
    },
    {
     "terme": "Phishing",
-    "definition": "Technique d'ingénierie sociale visant à tromper les utilisateurs pour qu'ils divulguent des informations sensibles, souvent via de faux e-mails ou sites web."
+    "definition": "Technique de frauduleuse utilisée par des pirates pour leurrer un utilisateur afin qu'il communique des informations sensibles."
    },
    {
     "terme": "RGPD",
-    "definition": "Règlement Général sur la Protection des Données, loi européenne qui encadre le traitement des données personnelles et impose la notification des violations."
+    "definition": "Règlement général sur la protection des données, encadrant le traitement des données sur le territoire de l'Union européenne."
    }
   ],
   "videos": [],
   "details": {
-   "fonctionnement": "L'attaque a débuté par une intrusion dans les systèmes d'Isoskèle, prestataire de La Poste. Les pirates ont accédé aux bases de données clients hébergées par Isoskèle, qui contient les coordonnées de nombreux grands comptes, dont Canal+. Cette exposition a permis l'exfiltration des données personnelles des abonnés de ces entreprises.",
-   "innovation": "",
-   "applications": "",
-   "limites": "La difficulté principale réside dans la traçabilité précise du nombre de victimes et dans la prévention des attaques de suivi (phishing) qui exploitent les données déjà fuitées."
+   "fonctionnement": "Une cyberattaque par intrusion permet à des pirates informatiques de s'introduire dans les systèmes d'information d'une entreprise ou d'un prestataire pour accéder à des bases de données stockant des informations personnelles.",
+   "innovation": "non précisé",
+   "applications": "non précisé",
+   "limites": "non précisé"
   },
   "format": "complet",
   "sujetWikipedia": "Isoskèle",
@@ -2163,7 +2168,7 @@
    "lat": 48.857,
    "lon": 2.352
   },
-  "modeleIA": "qwen/qwen3.8-27b",
+  "modeleIA": "gemini-3.5-flash-lite",
   "sujet": "incident",
   "maturite": "non précisé",
   "redaction": "ia",
@@ -2173,10 +2178,10 @@
   "score": 69,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 3,
+  "nbSources": 4,
   "date": "2026-12-30T10:56:12.695Z",
   "dateOriginale": "2026-12-30T10:46:07.000Z",
-  "majLe": null,
+  "majLe": "2026-12-30T13:43:02.911Z",
   "sources": [
    {
     "nom": "ZDNet France",
@@ -2202,9 +2207,16 @@
     "langue": "fr",
     "extrait": "Cyberattaques : encore des fuites de données, cette fois pour Monoprix et Canal+. Cyberattaques : encore des fuites de données, cette fois pour Monoprix et Canal+ Courrier picard",
     "verification": true
+   },
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees",
+    "titre": "Cyberattaques : Canal+ et Monoprix rejoignent la liste des entreprises victimes de fuites de données",
+    "date": "2026-12-30T13:35:16.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 3,
+  "sourcesRedigees": 4,
   "themeOK": true,
   "galerie": [],
   "photosOK": 2,
