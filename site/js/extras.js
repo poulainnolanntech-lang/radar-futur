@@ -791,7 +791,7 @@
     if (!z) return;
     const e = (await chargerPrix())[f.id];
     const { esc, lienSur, dateRelative } = R();
-    if (!e || !e.obs.length) { z.innerHTML = `<section class="pp-bloc x-prix lentille"><h2>Prix</h2><p class="aide">Aucun bon plan repéré pour l’instant. Le robot surveille Dealabs, Les Numériques, Frandroid, Numerama et Clubic${f.specs?.prix ? ` (prix de lancement : ${euro(f.specs.prix)})` : ''}.</p></section>`; return; }
+    if (!e || !e.obs.length) { z.innerHTML = `<section class="pp-bloc x-prix lentille"><div class="x-prix-vide"><h2>Prix</h2>${f.specs?.prix ? `<b>${euro(f.specs.prix)}</b><span>au lancement</span>` : `<span>${f.aVenir ? 'Pas encore annoncé dans nos sources' : 'Prix de lancement non trouvé dans une source fiable'}</span>`}</div><p class="aide">Aucun bon plan repéré pour l’instant (Dealabs, Les Numériques, Frandroid, Numerama, Clubic).</p></section>`; return; }
     const { meilleur, plusBas, baisse, recent } = resumePrix(e);
     z.innerHTML = `<section class="pp-bloc x-prix lentille"><div class="x-prix-tete"><div><span class="x-etiquette">${recent ? 'Meilleur prix repéré ces 14 jours' : 'Dernier bon plan repéré'}</span>
       <div class="x-prix-gros">${euro(meilleur.prix)}${baisse > 0 ? `<span class="x-baisse">−${baisse} %</span>` : ''}</div>
@@ -836,8 +836,8 @@
     const ajouter = l => { for (const a of l || []) if (a?.id && !vus.has(a.id)) { vus.add(a.id); liste.push(a); } };
     ajouter(etat.articles);
     // archives : un fichier par mois (les plus anciens articles quittent le fichier principal)
-    const d = new Date(), mois = [];
-    for (let i = 0; i < 12; i++) { const m = new Date(d.getFullYear(), d.getMonth() - i, 1); mois.push(`${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`); }
+    const d = new Date(), mois = etat.meta?.archives ? [...etat.meta.archives] : [];
+    if (!mois.length) for (let i = 0; i < 2; i++) { const m = new Date(d.getFullYear(), d.getMonth() - i, 1); mois.push(`${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`); }
     const res = await Promise.all(mois.map(m => fetch(`data/archives/${m}.json`).then(r => r.ok ? r.json() : []).catch(() => [])));
     res.forEach(ajouter);
     liste.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));

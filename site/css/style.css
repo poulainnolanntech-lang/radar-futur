@@ -3108,3 +3108,41 @@ html { overflow-x: clip; overscroll-behavior-x: none; }
   .mc-decor .xm-illu.xm-paysage.ok { animation: none; }
   .mc-decor::after { background: linear-gradient(90deg, rgba(6, 14, 28, .55), rgba(6, 14, 28, .16) 52%, transparent 74%), linear-gradient(0deg, rgba(6, 14, 28, .82) 0%, rgba(6, 14, 28, .58) 34%, rgba(6, 14, 28, .12) 50%, transparent 60%); }
 }
+
+/* ---------- Passage au crible (r71) ---------- */
+/* une carte ne peut plus élargir sa colonne : sur téléphone, la grille des tests dépassait de l'écran */
+.grille > * { min-width: 0; }
+@media (max-width: 760px) { .grille { grid-template-columns: minmax(0, 1fr); } }
+/* cartes produit : « Comparer » et « Suivre » alignés, même taille, dans la carte */
+.carte-produit .x-cp-actions { padding: 0 14px 14px; margin-top: auto; }
+.carte-produit .x-cp-actions > .bouton-comparer, .carte-produit .x-cp-actions > .bouton.suivre { flex: 1 1 0; min-width: 0; margin: 0; height: 38px; min-height: 38px; padding: 0 8px; border-radius: 12px; font-size: .86rem; justify-content: center; white-space: nowrap; }
+.cp-meta span { white-space: nowrap; }
+.rangee .carte-produit .vignette { --t: 60px !important; }
+.rangee .carte-produit .cp-lien { gap: 12px; align-items: flex-start; }
+.rangee .carte-produit .cp-lien > .note, .rangee .carte-produit .cp-lien > .note-vide { flex: none; }
+/* prix sans bon plan : une ligne, pas un grand bloc vide */
+.x-prix:has(.x-prix-vide) { gap: 6px; padding: 16px 20px; }
+.x-prix-vide { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.x-prix-vide h2 { margin: 0 6px 0 0; } .x-prix-vide b { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; } .x-prix-vide span { color: var(--doux); font-size: .92rem; }
+.x-prix:has(.x-prix-vide) .aide { margin: 0; }
+.x-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pp-chiffres small.sur a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* comparaisons à deux : les deux colonnes tiennent à l'écran */
+.pour-qui-liste { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+@media (max-width: 600px) {
+  .table-comp.a-deux { table-layout: fixed; width: 100%; font-size: .87rem; }
+  .table-comp.a-deux th, .table-comp.a-deux td { min-width: 0; padding: 10px; overflow-wrap: break-word; hyphens: auto; }
+  .table-comp.a-deux thead th:first-child { width: 32%; }
+}
+@media (max-width: 760px) {
+  .table-comparer tbody th, .table-comparer thead th.coin { width: 104px; min-width: 104px; max-width: 104px; hyphens: auto; overflow-wrap: break-word; }
+  .tc-produit .confiance { height: auto; padding: 4px 8px; font-size: .7rem; line-height: 1.2; }
+  .ajout-produit input { padding: 0 9px; font-size: 16px; }
+  /* deux produits : les deux colonnes tiennent exactement à côté des critères */
+  .table-comparer td:not(.vide-col), .table-comparer thead th:not(.coin):not(.ajout-col) { min-width: max(108px, calc((100vw - 138px) / 2)); }
+  .table-comparer td.vide-col, .table-comparer th.ajout-col { min-width: 156px; }
+  .cs-rayons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cs-rayon { min-height: 118px; padding: 14px; } .cs-rayon b { font-size: 1.18rem; }
+}
+.notes-presse li { align-items: center; } .notes-presse li b { line-height: 1.2; }
+.rangee .cp-texte h3 { -webkit-line-clamp: 3; }

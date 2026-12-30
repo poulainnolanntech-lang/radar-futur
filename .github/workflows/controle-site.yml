@@ -1,0 +1,51 @@
+name: Contrôle du vrai site
+
+# Ouvre chaque page du site public sur téléphone et ordinateur : erreurs, fichiers absents, débordements, textes coupés.
+# Aucune clé, aucune écriture : le bilan est dans le journal, les captures dans « captures ».
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controle-site
+  cancel-in-progress: true
+
+jobs:
+  controler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            robot/essais
+            site/data
+            site/index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Navigateur
+        run: |
+          cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Version en ligne
+        run: |
+          curl -s "$ADRESSE" | grep -o '20[0-9-]*-r[0-9]*' | sort -u
+          echo "attendue : $(grep -o '20[0-9-]*-r[0-9]*' site/index.html | sort -u)"
+        env:
+          ADRESSE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - name: Pages
+        run: NODE_PATH="$RUNNER_TEMP/node_modules" node robot/essais/controle-site.mjs "$ADRESSE" captures 384,1366
+        env:
+          ADRESSE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures
+          path: captures
+          retention-days: 3

@@ -121,6 +121,7 @@
   function valeur(spec, v) {
     if (v === undefined || v === null || v === '') return '<span class="nc">—</span>';
     const { esc } = R();
+    if (spec.cle === 'sortie') return esc(moisLisible(String(v)));
     if (spec.type === 'oui') return v === true ? '<span class="oui">Oui</span>' : v === false ? '<span class="non">Non</span>' : esc(v);
     if (spec.type === 'nombre' && typeof v === 'number') return spec.cle === 'prix' ? euro(v) : `${v.toLocaleString('fr-FR', { maximumFractionDigits: 2 })}${spec.unite ? (/^[a-z%]/i.test(spec.unite) && spec.unite.length < 4 ? ' ' : ' ') + esc(spec.unite) : ''}`;
     return esc(v);
@@ -129,6 +130,7 @@
   const moisLisible = v => /^\d{4}-\d{2}/.test(v) ? new Date(`${v.slice(0, 7)}-15`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : String(v);
   // prix et date : confirmés par au moins deux sites, sinon on le dit
   const doute = (f, cle) => !f.confirme ? '' : f.confirme[cle] ? ` <small class="sur" title="Même valeur sur ${R().esc(f.confirme[cle].join(', '))}">confirmé</small>` : ' <small class="doute" title="Un seul site le dit, ou les sites ne sont pas d’accord">à confirmer</small>';
+  const sourcePrix = f => f.prixSource?.url ? ` <small class="sur"><a href="${R().esc(R().lienSur(f.prixSource.url))}" target="_blank" rel="noopener noreferrer">source : ${R().esc(f.prixSource.nom)}</a></small>` : '';
   const confiance = f => { if (!f.confiance) return ''; const t = f.trouvees ?? Object.keys(f.specs || {}).length, n = f.attendues;
     return `<span class="confiance ${f.confiance === 'élevée' ? 'haute' : f.confiance === 'faible' ? 'basse' : ''}" title="Caractéristiques trouvées dans les sources${f.manquants?.length ? `. Introuvables : ${R().esc(f.manquants.join(', '))}` : ''}">${n && t < n ? `${t} infos sur ${n}` : f.confiance === 'élevée' ? 'Fiche complète' : `${t} infos trouvées`}</span>`; };
   const boutonComparer = (f, s = lireSelection()) => `<button type="button" class="bouton-comparer" data-cmp="${R().esc(f.id)}" data-cat="${f.categorie}" aria-pressed="${s.cat === f.categorie && s.ids.includes(f.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg><span>Comparer</span></button>`;
@@ -261,12 +263,12 @@
       <nav class="fil" aria-label="Fil d’Ariane"><a href="#/comparateur">Comparateur</a><a href="#/comparateur/${catId}">${esc(c.nom)}</a><span>${esc(court(f.nom))}</span></nav>
       <header class="pp-tete lentille">${vignette(f, 168)}<div class="pp-titre"><p class="surtitre"><span class="rub">${esc(c.singulier)}</span>${f.gamme ? `<span class="marque">${esc(f.gamme)}</span>` : ''}${f.aLaDemande ? '<span class="marque">Analysé à la demande</span>' : ''}</p>
         <h1>${esc(f.nom)}</h1>${f.resume ? `<p class="pp-resume">${esc(f.resume)}</p>` : ''}
-        <div class="pp-chiffres">${f.specs?.prix ? `<span><b>${euro(f.specs.prix)}</b> au lancement${doute(f, 'prix')}</span>` : ''}${f.specs?.sortie ? `<span>Sorti en <b>${esc(moisLisible(f.specs.sortie))}</b>${doute(f, 'sortie')}</span>` : ''}${confiance(f)}</div>
+        <div class="pp-chiffres">${f.specs?.prix ? `<span><b>${euro(f.specs.prix)}</b> au lancement${sourcePrix(f) || doute(f, 'prix')}</span>` : ''}${f.specs?.sortie ? `<span>Sorti en <b>${esc(moisLisible(f.specs.sortie))}</b>${doute(f, 'sortie')}</span>` : ''}${confiance(f)}</div>
         <div class="pp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, catId, f.id) : ''}<a class="bouton" href="#/comparer/${catId}/${encodeURIComponent(f.id)}${sim[0] ? ',' + encodeURIComponent(sim[0].id) : ''}">Comparer avec ${sim[0] ? esc(court(sim[0].nom)) : 'un autre'}</a><button type="button" class="bouton discret" id="pp-partager">Partager</button></div></div>
         <div class="pp-note">${note(f.note, 92) || `<span class="note-vide">${f.aVenir ? 'Pas encore sorti' : 'Note à venir'}</span>`}<small>${f.moyennePresse !== null && f.moyennePresse !== undefined ? `Presse ${String(f.moyennePresse).replace('.', ',')} · IA ${f.noteCriteres !== null && f.noteCriteres !== undefined ? String(f.noteCriteres).replace('.', ',') : '—'}` : 'Note de l’IA'}</small></div></header>
       <div id="x-prix"></div>
       <div class="pp-grille">
-        <section class="pp-bloc"><h2>Notes par critère</h2><ul class="notes-criteres">${c.criteres.map(k => `<li><span>${esc(k.nom)}</span>${barreNote(f.notes?.[k.cle])}</li>`).join('')}</ul>
+        <section class="pp-bloc"><h2>Notes par critère</h2><ul class="notes-criteres">${c.criteres.filter(k => f.notes?.[k.cle] != null).map(k => `<li><span>${esc(k.nom)}</span>${barreNote(f.notes[k.cle])}</li>`).join('') || '<li class="nc">Pas encore assez de tests pour noter ce produit.</li>'}</ul>
           ${f.notesPresse?.length ? `<h3>Ce qu’en dit la presse</h3><ul class="notes-presse">${f.notesPresse.map(n => `<li><b>${esc(n.media)}</b><span>${esc(n.note)}</span></li>`).join('')}</ul>` : ''}</section>
         <section class="pp-bloc"><h2>En bref</h2>${f.pourQui ? `<p class="pour-qui"><b>Pour qui ?</b> ${esc(f.pourQui)}</p>` : ''}
           <div class="forts-faibles"><div><h3>Points forts</h3><ul>${(f.pointsForts || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li class="nc">Non précisés</li>'}</ul></div><div><h3>Points faibles</h3><ul>${(f.pointsFaibles || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li class="nc">Non précisés</li>'}</ul></div></div>
@@ -318,6 +320,7 @@
         const rangs = specs.map(s => { const vals = choisis.map(f => f.specs?.[s.cle]); if (vals.every(v => v === undefined || v === null)) return ''; const b = meilleurs(s, vals); return ligne(esc(s.nom), vals.map((v, i) => `<td class="${b.includes(i) ? 'meilleur' : ''}">${valeur(s, v)}</td>`), '', memeVal(s, vals)); }).join('');
         if (rangs) h += `<tr class="groupe"><th colspan="${choisis.length + 2}">${esc(g)}</th></tr>${rangs}`;
       }
+      h += `<tr class="groupe"><th colspan="${choisis.length + 2}">En bref</th></tr>`;
       h += ligne('Points forts', choisis.map(f => `<td class="liste">${(f.pointsForts || []).slice(0, 3).map(x => `<span>+ ${esc(x)}</span>`).join('')}</td>`));
       h += ligne('Points faibles', choisis.map(f => `<td class="liste">${(f.pointsFaibles || []).slice(0, 3).map(x => `<span>− ${esc(x)}</span>`).join('')}</td>`));
       return h;
@@ -386,15 +389,18 @@
     main.innerHTML = `<div class="labo">
       <header class="tete-page hero-labo"><img src="images-site/orbe-ia-grande.webp" alt="" width="72" height="72"><h1>Labo IA</h1><p>Notez n’importe quel produit high-tech, ou comparez plusieurs modèles d’une même catégorie. L’IA consulte les fiches techniques, Wikipédia et les tests de la presse, puis établit une fiche notée critère par critère.</p></header>
       <form class="labo-carte lentille" id="labo-form">
-        <div class="segments" role="group" aria-label="Que voulez-vous faire ?"><button type="button" data-mode="noter" aria-pressed="${mode === 'noter'}">Noter un produit</button><button type="button" data-mode="comparer" aria-pressed="${mode === 'comparer'}">Comparer des produits</button></div>
+        <div class="segments" role="group" aria-label="Que voulez-vous faire ?"><button type="button" data-mode="noter" aria-pressed="${mode === 'noter'}">Noter un produit</button><button type="button" data-mode="comparer" aria-pressed="${mode === 'comparer'}">Comparer</button></div>
         <div id="labo-champs"></div>
         <div class="labo-actions"><button type="button" class="bouton discret" id="labo-ajouter" hidden>+ Ajouter un produit</button><button class="bouton plein" type="submit" id="labo-lancer">Lancer l’analyse</button></div>
         <p class="labo-aide">Écrivez le nom complet (marque et modèle), par exemple « Sony WH-1000XM6 ». Les ${(await index()).length} produits déjà fichés s’affichent instantanément ; les autres sont analysés en direct (environ 20 secondes chacun).</p>
       </form>
       <div id="labo-resultat" aria-live="polite"></div>
       ${historique.length ? `<section class="labo-historique"><div class="tete-section"><h2>Vos dernières analyses</h2></div><ul>${historique.map(x => `<li><a href="#/produit/${x.cat}/${encodeURIComponent(x.id)}">${esc(x.titre)}</a><small>${R().dateRelative(new Date(x.quand).toISOString())}</small></li>`).join('')}</ul></section>` : ''}
-      <section class="labo-exemples"><h2>Idées d’analyses</h2><div class="puces">${['Google Pixel 11', 'Apple MacBook Air 13 pouces M5', 'Sony WH-1000XM6', 'Renault 5 E-Tech électrique', 'Nintendo Switch 2', 'Roborock Saros 10'].map(x => `<a class="puce" href="#/labo/noter/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}<a class="puce" href="#/labo/comparer/${encodeURIComponent('Samsung Galaxy S26')}|${encodeURIComponent('Google Pixel 11')}">Galaxy S26 contre Pixel 11</a></div></section></div>`;
+      <section class="labo-exemples"><h2>Idées d’analyses</h2><div class="puces">${['Google Pixel 11', 'Apple MacBook Air 13 pouces M5', 'Sony WH-1000XM6', 'Renault 5 E-Tech électrique', 'Nintendo Switch 2', 'Roborock Saros 10'].map(x => `<a class="puce" href="#/labo/noter/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}<a class="puce" href="#/labo/comparer/${encodeURIComponent('Samsung Galaxy S26')}|${encodeURIComponent('Google Pixel 11')}">Galaxy S26 contre Pixel 11</a></div></section>
+      <section class="section" id="labo-fiches"></section></div>`;
     const idx = await index(), cats = await categories();
+    const fraiches = idx.filter(p => p.note !== null && !p.aVenir && p.confiance !== 'faible').sort((a, b) => String(b.majLe || '').localeCompare(String(a.majLe || ''))).slice(0, 8);
+    if (fraiches.length) document.getElementById('labo-fiches').innerHTML = `<div class="tete-section"><h2>Fiches mises à jour récemment</h2><a class="lien-fleche" href="#/comparateur">Tout voir</a></div><div class="rangee">${fraiches.map(carteProduit).join('')}</div>`;
     let modeActuel = mode;
     const champs = document.getElementById('labo-champs');
     const ligne = (v, i) => `<div class="ligne-produit rp-zone"><input class="champ" data-i="${i}" value="${esc(v)}" placeholder="${i ? 'Autre produit de la même catégorie' : 'Nom du produit'}" autocomplete="off" aria-label="Produit ${i + 1}">${i > 1 ? `<button type="button" class="icone-bouton" data-retirer aria-label="Retirer">×</button>` : ''}<div class="rp-suggestions" hidden></div></div>`;

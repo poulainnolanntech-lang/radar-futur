@@ -35,7 +35,9 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const main = $('#contenu'), racine = document.documentElement;
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // « mot : », « 5 000 » : espaces insécables, un signe ne part jamais seul à la ligne
+  const typo = s => s.replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(^|[^\w.,-])(\d{1,3}) (\d{3})(?!\w)/g, '$1$2\u00a0$3');
+  const esc = s => typo(String(s ?? '')).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lienSur = u => (/^https?:\/\//i.test(u || '') ? u : '#');
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const rubrique = id => etat.rubriques.find(r => r.id === id) || { id, nom: id || 'Actualité', court: id || 'Actu' };
@@ -163,7 +165,7 @@
     if (image && image.url && /^(https:\/\/|images\/)/.test(image.url)) {
       return `<div class="visuel">${imgPhoto(image.url, opts.prioritaire ? 1280 : 720, `${opts.prioritaire ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`)}${image.ia && opts.badge ? '<span class="badge-ia">Image générée par IA</span>' : ''}</div>`;
     }
-    return `<div class="visuel"><div class="sans-image" data-rub="${esc(rub)}">${icone(rub)}</div></div>`;
+    return `<div class="visuel"><div class="sans-image" data-rub="${esc(rub)}">${opts.dessin || icone(rub)}</div></div>`;
   }
   const formatTexte = { complet: 'Dossier', breve: 'Brève' };
   const nbSources = a => a.nb ?? ((a.sources || []).filter(s => !s.verification).length || (a.sources || []).length);
@@ -228,14 +230,29 @@
   }
   function listeAvecPlus(liste) {
     if (!liste.length) return vide('Aucun article pour ces filtres', 'Essayez une autre période ou un autre type.');
-    const montre = liste.slice(0, etat.affiches);
-    return `<div class="grille">${montre.map(carte).join('')}</div>` + (liste.length > montre.length ? `<div class="centre"><button class="bouton" id="plus" type="button">Afficher plus d’articles</button></div>` : '');
+    return listePlus(liste, carte, 'd’articles');
+  }
+  // Longues listes : une douzaine de cartes, puis « Afficher plus » en ajoute à la suite sans toucher aux autres
+  let listeEnCours = null;
+  function listePlus(liste, dessin, nom) {
+    listeEnCours = { liste, dessin };
+    return `<div class="grille" id="liste-plus">${liste.slice(0, etat.affiches).map(dessin).join('')}</div>` + (liste.length > etat.affiches ? `<div class="centre"><button class="bouton" id="plus" type="button">Afficher plus ${nom}</button></div>` : '');
+  }
+  function brancherPlus() {
+    const plus = $('#plus'); if (!plus || !listeEnCours) return;
+    const { liste, dessin } = listeEnCours;
+    plus.onclick = () => {
+      const de = etat.affiches; etat.affiches += PAR_PAGE;
+      $('#liste-plus').insertAdjacentHTML('beforeend', liste.slice(de, etat.affiches).map(dessin).join(''));
+      if (etat.affiches >= liste.length) plus.parentNode.remove();
+      brancherSelection();
+    };
   }
   function brancherFiltres(rerendre) {
     for (const [id, cle] of [['f-periode', 'periode'], ['f-tri', 'tri'], ['f-format', 'format']]) {
       const el = $('#' + id); if (el) el.onchange = () => { etat.filtres[cle] = el.value; etat.affiches = PAR_PAGE; rerendre(true); };
     }
-    const plus = $('#plus'); if (plus) plus.onclick = () => { etat.affiches += PAR_PAGE; rerendre(true); };
+    brancherPlus();
   }
   const puceRubriques = courante => `<nav class="puces rubriques" aria-label="Rubriques"><a class="puce" href="#/"${!courante ? ' aria-current="true"' : ''}>Tout</a>${etat.rubriques.map(r => { const n = etat.articles.filter(a => a.rubrique === r.id).length; return n ? `<a class="puce" data-rub="${esc(r.id)}" href="#/rubrique/${esc(r.id)}"${courante === r.id ? ' aria-current="true"' : ''}>${esc(r.court)} <b>${n}</b></a>` : ''; }).join('')}</nav>`;
   const banniereDemo = () => window.RADAR_DEMO ? '<p class="vide" style="padding:12px;margin-bottom:16px">Aperçu de démonstration : articles fictifs.</p>' : '';
@@ -365,17 +382,18 @@
     const comps = etat.comparatifs.map(normComparatif).filter(c => trouve([c.titre, ...c.produits.map(p => p.nom)].join(' ')));
     main.innerHTML = `<header class="tete-page"><h1>« ${esc(q)} »</h1><p>${pluriel(arts.length, 'article')}, ${pluriel(tests.length, 'test')}, ${pluriel(comps.length, 'comparatif')}</p></header>
       ${tests.length || comps.length ? `<div class="rangee" style="margin-bottom:32px">${tests.map(carteTest).join('')}${comps.map(carteComp).join('')}</div>` : ''}
-      ${arts.length ? `<div class="grille">${arts.map(carte).join('')}</div>` : vide('Aucun article trouvé', 'Essayez un autre mot, ou demandez au Labo IA de noter ce produit.')}
+      ${arts.length ? listePlus(arts, carte, 'd’articles') : vide('Aucun article trouvé', 'Essayez un autre mot, ou demandez au Labo IA de noter ce produit.')}
       <div class="centre"><a class="bouton" href="#/labo/noter/${encodeURIComponent(q)}">${ORBE(18)}Faire analyser « ${esc(q)} » par le Labo IA</a></div>`;
-    brancherSelection();
+    brancherSelection(); brancherPlus();
   }
 
   /* ======================= Article ======================= */
   const archivesLues = new Map(), archivesVues = new Map();
   async function chercherArchive(id) {
     const d = new Date();
-    for (let k = 0; k < 4; k++) {
-      const mois = new Date(d.getFullYear(), d.getMonth() - k, 1), cle = `${mois.getFullYear()}-${String(mois.getMonth() + 1).padStart(2, '0')}`;
+    // le robot donne la liste des mois archivés ; sans elle, on essaie les deux derniers
+    const moisConnus = etat.meta?.archives || [0, 1].map(k => { const m = new Date(d.getFullYear(), d.getMonth() - k, 1); return `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`; });
+    for (const cle of [...moisConnus].sort().reverse()) {
       if (!archivesLues.has(cle)) archivesLues.set(cle, await charger(`archives/${cle}.json`, []));
       const a = (archivesLues.get(cle) || []).find(x => x.id === id); if (a) return a;
     }
@@ -429,7 +447,7 @@
       <section class="outils-ia" aria-labelledby="t-outils">
         <div class="outils-ia-tete">${ORBE(36)}<div><h2 id="t-outils">Aller plus loin avec l’IA</h2><p>À partir de l’article, complété par une recherche sur Internet si besoin.</p></div></div>
         <div class="onglets-ia" role="tablist" aria-label="Familles d’outils">
-          <button type="button" role="tab" data-groupe="comprendre" aria-selected="true">Comprendre</button><button type="button" role="tab" data-groupe="analyser" aria-selected="false">Analyser</button><button type="button" role="tab" data-groupe="jouer" aria-selected="false">S’entraîner et partager</button>
+          <button type="button" role="tab" data-groupe="comprendre" aria-selected="true">Comprendre</button><button type="button" role="tab" data-groupe="analyser" aria-selected="false">Analyser</button><button type="button" role="tab" data-groupe="jouer" aria-selected="false">S’entraîner</button>
         </div>
         <div class="choix-ia" data-groupe="comprendre">
           <button type="button" data-ia="resume">Résumer<small>L’essentiel en quelques points</small></button>
@@ -456,7 +474,7 @@
       ${a.archive ? '<p class="avertissement">Cet article est archivé : il n’est plus mis à jour.</p>' : ''}
       <p class="avertissement">${a.redaction === 'ia' ? 'Article rédigé par l’IA de Radar Futur à partir des sources ci-dessus, sans ajout d’informations. En cas de doute, les sources font foi.' : 'Extrait de la source originale, en attendant un article rédigé en français.'} <a class="lien-discret" href="https://github.com/poulainnolanntech-lang/radar-futur/issues/new?title=${encodeURIComponent('Erreur dans l’article : ' + a.titre.slice(0, 80))}&body=${encodeURIComponent('Article : ' + baseSite() + '#/article/' + a.id + '\n\nCe qui est faux ou à corriger :\n')}" target="_blank" rel="noopener noreferrer">Signaler une erreur</a></p>
     </article>
-    ${(() => { const autres = recommandations(a); return autres.length ? `<section class="section"><div class="tete-section"><h2>À lire ensuite</h2></div><div class="grille">${autres.map(carte).join('')}</div></section>` : ''; })()}`;
+    ${(() => { const autres = recommandations(a, 4); return autres.length ? `<section class="section"><div class="tete-section"><h2>À lire ensuite</h2></div><div class="grille">${autres.map(carte).join('')}</div></section>` : ''; })()}`;
 
     const bf = $('#b-favori');
     bf.onclick = () => { navigator.vibrate?.(8); basculerFavori(a); bf.setAttribute('aria-pressed', String(estFavori(a.id))); $('span', bf).textContent = estFavori(a.id) ? 'Enregistré' : 'Enregistrer'; toast(estFavori(a.id) ? 'Ajouté à vos favoris' : 'Retiré de vos favoris'); };
@@ -837,9 +855,18 @@
       pourQui: [c.pourA, c.pourB], gagnant: g[c.gagnant] ?? -1 };
   }
   const origineTest = t => t.aLaDemande ? 'Analyse du Labo IA' : t.origineNote === 'testeurs' ? 'Moyenne des testeurs' : 'Avis de l’IA';
+  // sans photo : le dessin de la famille du produit (une voiture n'est plus illustrée par un téléphone)
+  const FAMILLES = [[/robot.*tondeuse|tondeuse.*robot/, 'robot-tondeuse'], [/robot.*aspirateur|aspirateur.*robot/, 'aspirateur-robot'], [/aspirateur|d[ée]froisseur|balai/, 'aspirateur-balai'], [/vélo/, 'velo-electrique'], [/trottinette/, 'trottinette'],
+    [/voiture|suv|pick-up|camion|utilitaire|citadine|berline/, 'voiture-electrique'], [/montre|bracelet/, 'montre'], [/smartphone|téléphone/, 'smartphone'], [/tablette/, 'tablette'], [/liseuse/, 'liseuse'], [/portable.*console|console|manette/, 'console'],
+    [/mini-pc/, 'mini-pc'], [/ordinateur|pc portable/, 'pc-portable'], [/écouteur/, 'ecouteurs'], [/casque/, 'casque'], [/enceinte|barre de son/, 'enceinte'], [/projecteur/, 'videoprojecteur'], [/tv|télévis/, 'tv'], [/écran|moniteur/, 'ecran-pc'],
+    [/photo|objectif|caméra/, 'appareil-photo'], [/drone/, 'drone'], [/ssd|disque/, 'ssd'], [/carte graphique/, 'carte-graphique'], [/processeur/, 'processeur'], [/routeur|wi-?fi|passerelle/, 'routeur-wifi']];
+  function dessinTest(cat) {
+    const c = String(cat || '').toLowerCase(), f = FAMILLES.find(([re]) => re.test(c));
+    return f && window.RFProduits ? window.RFProduits.iconeCat(f[1]) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
+  }
   function carteTest(t) {
     const choisi = selection.has(t.id);
-    return `<article class="carte-test"><a class="carte-test-lien" href="#/test/${esc(t.id)}">${visuel(t.image, t.id, 'electronique')}<span class="note-coin">${note(t.noteGlobale, 50)}</span>
+    return `<article class="carte-test"><a class="carte-test-lien" href="#/test/${esc(t.id)}">${visuel(t.image, t.id, 'electronique', { dessin: dessinTest(t.categorie) })}<span class="note-coin">${note(t.noteGlobale, 50)}</span>
       <div class="surtitre"><span class="rub">${esc(t.categorie || 'Produit')}</span><span>${origineTest(t)}</span></div><h3>${esc(t.produit)}</h3><p>${esc(t.verdict || t.resume)}</p></a>
       <div class="pied-carte"><span>${dateRelative(t.date)}</span><button type="button" class="bouton-comparer" data-comparer="${esc(t.id)}" aria-pressed="${choisi}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg>${choisi ? 'Sélectionné' : 'Comparer'}</button></div></article>`;
   }
@@ -872,10 +899,10 @@
       ${cat ? '' : '<section class="section" id="bloc-comparateur" style="margin-top:0"></section><div class="tete-section"><h2>Tests issus de l’actualité</h2><a class="lien-fleche" href="#/comparatifs">Nos comparatifs</a></div>'}
       ${puceCategories(etat.tests, 'tests', cat)}
       ${liste.length > 1 ? `<div class="filtres"><label class="cache" for="tri-tests">Trier les tests</label><select id="tri-tests"><option value="date"${tri === 'date' ? ' selected' : ''}>Plus récents</option><option value="note"${tri === 'note' ? ' selected' : ''}>Mieux notés</option><option value="testeurs"${tri === 'testeurs' ? ' selected' : ''}>Notés par la presse d’abord</option></select><span class="compteur">${pluriel(liste.length, 'produit')}</span></div>` : ''}
-      ${liste.length ? `<div class="grille">${liste.map(carteTest).join('')}</div>` : vide('Les premiers tests arrivent', 'Dès qu’un nouveau produit apparaît dans l’actualité, sa fiche notée est publiée ici.')}
+      ${liste.length ? listePlus(liste, carteTest, 'de tests') : vide('Les premiers tests arrivent', 'Dès qu’un nouveau produit apparaît dans l’actualité, sa fiche notée est publiée ici.')}
       ${blocLabo('Un produit manque ?', 'Le Labo IA peut noter n’importe quel produit high-tech en quelques secondes, à partir des tests de la presse et de sa fiche technique.')}`;
-    brancherBlocLabo(); brancherSelection(); P()?.blocAccueil($('#bloc-comparateur'));
-    const st = $('#tri-tests'); if (st) st.onchange = () => { etat.triTests = st.value; pageTests(cat); };
+    brancherBlocLabo(); brancherSelection(); brancherPlus(); P()?.blocAccueil($('#bloc-comparateur'));
+    const st = $('#tri-tests'); if (st) st.onchange = () => { etat.triTests = st.value; etat.affiches = PAR_PAGE; pageTests(cat); };
   }
   function pageComparatifs(cat) {
     document.title = 'Comparatifs — Radar Futur';
@@ -883,18 +910,19 @@
     const liste = etat.comparatifs.map(normComparatif).filter(c => !cat || c.categorie === cat);
     main.innerHTML = `<header class="tete-page"><h1>Comparatifs</h1><p>Des produits de la même gamme comparés critère par critère, avec un verdict clair et un questionnaire pour savoir lequel est fait pour vous.</p></header>
       ${puceCategories(etat.comparatifs, 'comparatifs', cat)}
-      ${liste.length ? `<div class="grille">${liste.map(carteComp).join('')}</div>` : vide('Les premiers comparatifs arrivent', 'Ils sont écrits dès que plusieurs produits de la même gamme ont leur fiche notée.')}
+      ${liste.length ? listePlus(liste, carteComp, 'de comparatifs') : vide('Les premiers comparatifs arrivent', 'Ils sont écrits dès que plusieurs produits de la même gamme ont leur fiche notée.')}
       ${blocLabo('Comparer vos propres produits', 'Indiquez deux produits ou plus, séparés par « vs » : le Labo IA les compare, même s’ils ne sont pas sur le site.')}`;
-    brancherBlocLabo();
+    brancherBlocLabo(); brancherPlus();
   }
 
   // Contenu d'une fiche notée (pages Test et résultats du Labo)
-  function contenuFiche(t) {
+  function contenuFiche(t, actions = '') {
     const nbPresse = (t.notesPresse || []).length;
     const sources = (t.sources || []).filter(s => s && s.url);
     return `<div class="fiche-tete"><div><div class="surtitre"><span class="rub">${esc(t.categorie || 'Produit')}</span>${t.gamme ? `<span>${esc(t.gamme)}</span>` : ''}<span class="etiquette-origine">${origineTest(t)}</span></div>
         <h1>${esc(t.titre || t.produit)}</h1>${t.resume ? `<p class="chapo">${esc(t.resume)}</p>` : ''}</div>
       <div class="note-bloc">${note(t.noteGlobale, 118)}<small>${t.origineNote === 'testeurs' ? `Moyenne de ${pluriel(nbPresse, 'test')} de la presse` : 'Note de l’IA, d’après les tests et la fiche technique'}${t.origineNote === 'testeurs' && t.noteIA ? `<br>Avis de l’IA : ${nombre(t.noteIA)}/10` : ''}</small></div></div>
+      ${actions}
       ${t.image?.url ? `<figure class="fiche-photo">${imgPhoto(t.image.url, 900, 'loading="lazy" onload="this.parentNode.classList.add(\'ok\')"').replace(/onerror="[^"]*"/, 'onerror="if(!this.dataset.d&amp;&amp;this.dataset.o){this.dataset.d=1;this.src=this.dataset.o}else{this.parentNode.remove()}"')}${t.image.auteur ? `<figcaption>${esc(t.image.auteur)}${t.image.licence ? ` · ${esc(t.image.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
       ${(t.criteres || []).length ? `<h2 class="titre-bloc">Les notes, critère par critère</h2><div class="criteres">${t.criteres.map(c => { const v = Math.max(0, Math.min(10, num(c.note) ?? 0)); return `<div class="critere"><div class="critere-ligne"><span>${esc(c.nom)}</span><span style="color:${couleurNote(v)}">${nombre(v)}/10</span></div><div class="jauge"><i style="width:${v * 10}%;background:${couleurNote(v)}"></i></div>${c.commentaire ? `<p>${esc(c.commentaire)}</p>` : ''}</div>`; }).join('')}</div>` : ''}
       ${(t.pointsForts || []).length || (t.pointsFaibles || []).length ? `<div class="pour-contre"><div class="pour"><h2>Points forts</h2><ul>${(t.pointsForts || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="contre"><h2>Points faibles</h2><ul>${(t.pointsFaibles || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
@@ -912,13 +940,12 @@
     const arts = etat.articles.filter(a => (t.articles || []).includes(a.id));
     main.innerHTML = `<article class="article" style="width:min(820px,100%)">
       <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="#/tests">Tests</a><span aria-hidden="true">/</span><a class="rub" href="#/tests/${encodeURIComponent(t.categorie || '')}">${esc(t.categorie || '')}</a></nav>
-      ${contenuFiche(t)}
-      <div class="actions-fiche">
+      ${contenuFiche(t, `<div class="actions-fiche">
         <button type="button" class="bouton" data-comparer="${esc(t.id)}" aria-pressed="${selection.has(t.id)}">${selection.has(t.id) ? 'Dans le comparateur' : 'Ajouter au comparateur'}</button>
         <button type="button" class="bouton" id="b-garder-produit" aria-pressed="${produitsFavoris.has(t.id)}">${produitsFavoris.has(t.id) ? 'Enregistré' : 'Enregistrer'}</button>
         <a class="bouton" href="#/labo/comparer/${encodeURIComponent(t.produit)}|">Comparer avec un autre produit</a>
         <button type="button" class="bouton" id="b-partager">Partager</button>
-      </div>
+      </div>`)}
       ${comps.length ? `<h2 class="titre-bloc">Dans nos comparatifs</h2><div class="grille">${comps.map(carteComp).join('')}</div>` : ''}
       ${arts.length ? `<h2 class="titre-bloc">Dans l’actualité</h2><div class="grille">${arts.slice(0, 3).map(carte).join('')}</div>` : ''}
       <p class="avertissement">${METHODE}</p></article>`;
@@ -931,13 +958,16 @@
   // Comparaison (comparatifs publiés, comparateur en direct, Labo IA)
   function contenuComparaison(c) {
     const n = c.produits.length;
+    // pas de gagnant quand on ne connaît qu'une seule des valeurs ; « 8.5 » s'écrit « 8,5 »
+    const compte = l => (l.valeurs || []).filter(v => precise(v) && v !== '—').length > 1, virgule = v => String(v).replace(/^(\d+)\.(\d+)(?=$|\s|\/)/, '$1,$2');
+    const vuesS = new Set(), sourcesUniques = (c.sources || []).filter(s => { const k = norm(s.titre).replace(/[^a-z0-9]+/g, ' ').slice(0, 45); if (!s.url || vuesS.has(k)) return false; vuesS.add(k); return true; });
     const lienP = p => p.id && etat.tests.some(t => t.id === p.id) ? `href="#/test/${esc(p.id)}"` : '';
     return `<div class="podium" style="--n:${n}">${c.produits.map((p, i) => `<${lienP(p) ? 'a' : 'div'} ${lienP(p)} class="produit${i === c.gagnant ? ' gagne' : ''}">${i === c.gagnant ? '<span class="choix">Notre choix</span>' : ''}${note(p.note, 68)}<b>${esc(p.nom)}</b></${lienP(p) ? 'a' : 'div'}>`).join('')}</div>
-      ${(c.tableau || []).length ? `<div class="table-defile"><table class="table-comp"><thead><tr><th scope="col">Critère</th>${c.produits.map(p => `<th scope="col">${esc(p.nom)}</th>`).join('')}</tr></thead><tbody>
-        ${c.tableau.map(l => `<tr><th scope="row">${esc(l.critere)}</th>${c.produits.map((_, i) => `<td class="${l.meilleur === i ? 'mieux' : ''}">${esc((l.valeurs || [])[i] ?? '—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+      ${(c.tableau || []).length ? `<div class="table-defile"><table class="table-comp${n < 3 ? ' a-deux' : ''}"><thead><tr><th scope="col">Critère</th>${c.produits.map(p => `<th scope="col">${esc(p.nom)}</th>`).join('')}</tr></thead><tbody>
+        ${c.tableau.map(l => `<tr><th scope="row">${esc(l.critere)}</th>${c.produits.map((_, i) => `<td class="${l.meilleur === i && compte(l) ? 'mieux' : ''}">${esc(virgule((l.valeurs || [])[i] ?? '—'))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
       ${(c.pourQui || []).some(Boolean) ? `<h2 class="titre-bloc">Lequel pour qui ?</h2><div class="pour-qui-liste">${c.produits.map((p, i) => c.pourQui[i] ? `<div><b>${esc(p.nom)}</b>${esc(c.pourQui[i])}</div>` : '').join('')}</div>` : ''}
       ${c.verdict ? `<div class="verdict"><h2>Verdict${c.gagnant >= 0 && c.produits[c.gagnant] ? ` : ${esc(c.produits[c.gagnant].nom)}` : ''}</h2><p>${esc(c.verdict)}</p></div>` : ''}
-      ${(c.sources || []).length ? `<h2 class="titre-bloc">Sources</h2><ul class="sources">${c.sources.filter(s => s.url).map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)}</small></a></li>`).join('')}</ul>` : ''}`;
+      ${sourcesUniques.length ? `<h2 class="titre-bloc">Sources</h2><ul class="sources">${sourcesUniques.map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)}</small></a></li>`).join('')}</ul>` : ''}`;
   }
   function fichesDe(c) { return c.produits.map(p => etat.tests.find(t => t.id === p.id) || { produit: p.nom, noteGlobale: p.note }); }
   function pageComparatif(id) {
