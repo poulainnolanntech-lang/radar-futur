@@ -255,7 +255,7 @@
   }
   function illu(type, jour, j = null, large = false, vide = false) {   // vide : le paysage sans la promeneuse
     const c = choixIllu(type, jour, j), l = large && c?.large;
-    return c ? `<img class="xm-illu${l ? ' xm-paysage' : c.nuit ? ' xm-nuit' : ''}" alt="" decoding="async" src="${l || (vide ? c.vide : c.url)}" onload="this.classList.add('ok')" onerror="this.remove()">` : '';
+    return c ? `<img class="xm-illu${l ? ' xm-paysage' : c.nuit ? ' xm-nuit' : ''}" alt="" decoding="async" src="${l ? vide && c.largeVide || l : vide ? c.vide : c.url}" onload="this.classList.add('ok')" onerror="this.remove()">` : '';
   }
   // ciel vivant, façon Samsung : la promeneuse arrive (vidéo d'arrivée, une fois), puis la scène vit en boucle.
   // Les vidéos sont décodées par la puce du téléphone ou de l'ordinateur : fluides même sur un appareil modeste.
@@ -416,7 +416,7 @@
       const heures = [1, 3, 5, 7, 9, 11].map(k => i0 + k).filter(k => k < h.time.length);
       const [txtD, typeD] = ciel(d.weather_code[1]);
       zone.innerHTML = `<button type="button" class="mc" data-ciel="${type}" data-jour="${jour ? 1 : 0}" aria-label="Météo à ${esc(ville || 'votre position')} : ${r(c.temperature_2m)} degrés, ${txt}. Voir toutes les prévisions">
-        <span class="mc-decor" aria-hidden="true">${illu(type, jour, j, ordi, !ordi)}</span>
+        <span class="mc-decor" aria-hidden="true">${illu(type, jour, j, true, !ordi)}</span>
         <span class="mc-tete"><span class="mc-lieu">${esc(ville || 'Chez vous')}</span>
           <span class="mc-temp">${r(c.temperature_2m)}°</span><b>${txt}</b>
           <span class="mc-detail">${r(d.temperature_2m_min[0])}° à ${r(d.temperature_2m_max[0])}°, ressenti ${r(c.apparent_temperature)}°</span></span>

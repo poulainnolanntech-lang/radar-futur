@@ -3095,3 +3095,16 @@ html { overflow-x: clip; overscroll-behavior-x: none; }
 .visite li b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .95rem; line-height: 1.28; }
 .visite li small { display: block; margin-top: 4px; font-size: .78rem; color: var(--tres-doux); }
 @media (max-width: 760px) { .visite { padding: 16px; } .visite h2 { font-size: 1.12rem; } .visite h2 small { display: block; margin-top: 2px; } .visite header .lien-fleche { flex: none; white-space: nowrap; } .visite ol { grid-template-columns: minmax(0, 1fr); gap: 12px; } .visite li img { width: 58px; height: 58px; } }
+/* Météo du téléphone : scènes calculées exprès en 1080 × 2340 (aucun agrandissement), calées sur la promenade */
+@media (max-width: 899px) {
+  .xm-ciel .xm-illu, .xm-ciel .xm-video { object-position: 50% 92%; }
+  .xm-ciel .xm-illu.ok { animation: none; }
+  .x-meteo .xm-illu, .x-meteo .xm-video { object-position: 50% 70%; }
+}
+@media (max-width: 599px) { .xm-ciel.vivant .xm-actuel { min-height: calc(min(100dvh, 900px) - 128px); } }
+/* Carte météo de l'accueil (téléphone) : le paysage en largeur, la ville visible à droite, au-dessus des heures */
+@media (max-width: 899px) {
+  .mc-decor img.xm-illu.xm-paysage { inset: -17% 0 auto 0; height: 124%; object-position: 0 0 !important; }
+  .mc-decor .xm-illu.xm-paysage.ok { animation: none; }
+  .mc-decor::after { background: linear-gradient(90deg, rgba(6, 14, 28, .55), rgba(6, 14, 28, .16) 52%, transparent 74%), linear-gradient(0deg, rgba(6, 14, 28, .82) 0%, rgba(6, 14, 28, .58) 34%, rgba(6, 14, 28, .12) 50%, transparent 60%); }
+}
