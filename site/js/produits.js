@@ -47,12 +47,22 @@
     if (!cache.categories) cache.categories = await json('data/categories.json', []);
     return cache.categories;
   }
+  // prix réellement vu en magasin ces 30 derniers jours (le plus bas) : c'est lui qu'on montre, avant le prix de lancement
+  async function prixVus() {
+    if (!cache.vus) { const b = await json('data/prix.json', {}), v = {}, limite = Date.now() - 30 * 864e5;
+      for (const [id, e] of Object.entries(b)) { const l = (e.obs || []).filter(o => Date.parse(o.date) > limite); if (l.length) v[id] = Math.min(...l.map(o => o.prix)); } cache.vus = v; }
+    return cache.vus;
+  }
+  // « 899 € » : prix du moment ; « 1 419 € au lancement » : prix d'origine d'un modèle qui n'est plus tout neuf
+  const textePrix = f => { const p = f.prix ?? f.specs?.prix, s = String(f.sortie ?? f.specs?.sortie ?? ''), d = new Date(); d.setMonth(d.getMonth() - 6);
+    return f.vu ? `dès ${euro(f.vu)}` : !p ? '' : f.aVenir ? `${euro(p)} attendu` : s && s >= d.toISOString().slice(0, 7) ? euro(p) : `${euro(p)} au lancement`; };
+  const prixDe = f => f.vu ?? (typeof f.specs?.prix === 'number' ? f.specs.prix : null);
   async function index() {
-    if (!cache.index) cache.index = await json('data/catalogue/index.json', []);
+    if (!cache.index) { const [l, vus] = await Promise.all([json('data/catalogue/index.json', []), prixVus()]); for (const p of l) if (vus[p.id]) p.vu = vus[p.id]; cache.index = l; }
     return cache.index;
   }
   async function fichesDe(cat) {
-    if (!cache.fiches[cat]) cache.fiches[cat] = await json(`data/catalogue/${cat}.json`, []);
+    if (!cache.fiches[cat]) { const [l, vus] = await Promise.all([json(`data/catalogue/${cat}.json`, []), prixVus()]); for (const p of l) if (vus[p.id]) p.vu = vus[p.id]; cache.fiches[cat] = l; }
     return [...cache.fiches[cat], ...Object.values(fichesLabo()).filter(f => f.categorie === cat && !cache.fiches[cat].some(x => x.id === f.id))];
   }
   const catDe = async id => (await categories()).find(c => c.id === id) || null;
@@ -135,7 +145,7 @@
     const bons = l.filter(p => p.note !== null && !p.aVenir && p.confiance !== 'faible').sort((x, y) => y.note - x.note), r = bons.filter(p => { const s = String(p.sortie || ''); return s && (s.length === 4 ? s >= a.slice(0, 4) && s <= z : s >= a && s <= z); }); return [...r, ...bons.filter(p => !r.includes(p))]; };
   function carteProduit(f) {
     const { esc, note } = R();
-    return `<article class="carte-produit"><a class="cp-lien" href="#/produit/${f.categorie}/${encodeURIComponent(f.id)}">${vignette(f, 84)}<div class="cp-texte"><h3>${esc(f.nom)}</h3><div class="cp-meta">${f.gamme ? `<span>${esc(f.gamme)}</span>` : ''}${f.prix || f.specs?.prix ? `<span>${euro(f.prix ?? f.specs.prix)}</span>` : ''}${f.sortie || f.specs?.sortie ? `<span>${esc(String(f.sortie || f.specs.sortie).slice(0, 4))}</span>` : ''}</div></div>${note(f.note, 46) || `<span class="note-vide">${f.aVenir ? 'Bientôt' : 'Note à venir'}</span>`}</a><div class="x-cp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, f.categorie, f.id) : ''}</div></article>`;
+    return `<article class="carte-produit"><a class="cp-lien" href="#/produit/${f.categorie}/${encodeURIComponent(f.id)}">${vignette(f, 84)}<div class="cp-texte"><h3>${esc(f.nom)}</h3><div class="cp-meta">${f.gamme ? `<span>${esc(f.gamme)}</span>` : ''}${textePrix(f) ? `<span>${textePrix(f)}</span>` : ''}${f.sortie || f.specs?.sortie ? `<span>${esc(String(f.sortie || f.specs.sortie).slice(0, 4))}</span>` : ''}</div></div>${note(f.note, 46) || `<span class="note-vide">${f.aVenir ? 'Bientôt' : 'Note à venir'}</span>`}</a><div class="x-cp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, f.categorie, f.id) : ''}</div></article>`;
   }
 
   /* ---------- #/comparateur : les catégories ---------- */
@@ -200,8 +210,8 @@
     filtres.querySelectorAll('[data-f]').forEach(s => { s.value = etatF[s.dataset.f] || ''; });
     const dessiner = () => {
       const t = R().norm(document.getElementById('f-texte').value);
-      let l = fiches.filter(f => (!etatF.gamme || f.gamme === etatF.gamme) && (!etatF.marque || f.marque === etatF.marque) && (!etatF.prixMax || (typeof f.specs?.prix === 'number' && f.specs.prix <= +etatF.prixMax)) && (!t || R().norm(f.nom).includes(t)));
-      const prix = f => typeof f.specs?.prix === 'number' ? f.specs.prix : null;
+      let l = fiches.filter(f => (!etatF.gamme || f.gamme === etatF.gamme) && (!etatF.marque || f.marque === etatF.marque) && (!etatF.prixMax || (prixDe(f) !== null && prixDe(f) <= +etatF.prixMax)) && (!t || R().norm(f.nom).includes(t)));
+      const prix = prixDe;
       const tris = { note: (a, b) => (b.note ?? -1) - (a.note ?? -1), prix: (a, b) => (prix(a) ?? 1e9) - (prix(b) ?? 1e9), 'prix-desc': (a, b) => (prix(b) ?? -1) - (prix(a) ?? -1), recent: (a, b) => String(b.specs?.sortie || '').localeCompare(String(a.specs?.sortie || '')), nom: (a, b) => a.nom.localeCompare(b.nom) };
       if (etatF.tri && etatF.tri !== 'moment') l.sort(tris[etatF.tri] || tris.note); else { const r = recents(l.map(f => f.sortie !== undefined ? f : Object.assign(f, { sortie: f.specs?.sortie || '' }))); l = [...r, ...l.filter(f => !r.includes(f))]; }
       document.getElementById('cat-resume').textContent = `${l.length} produit${l.length > 1 ? 's' : ''}${l.length !== fiches.length ? ` sur ${fiches.length}` : ''} · cochez « Comparer » sur ${MAX() > 3 ? '2 à 4' : '2 ou 3'} produits`;

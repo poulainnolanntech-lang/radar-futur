@@ -78,10 +78,14 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
     if (!x) {
       // file vide : d'abord les fiches jamais mesurées ou à trous, les mieux notées en premier, puis les plus anciennes
       // (seulement tant qu'il reste des recherches web aujourd'hui : sans elles, la fiche ne serait pas mieux remplie)
-      const trous = E.tavily >= R.tavilyParJour || !process.env.TAVILY_API_KEY ? [] : CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => !f.attendues && !(E.echecs[f.id] >= 1)).sort((a, b) => (a.f.confiance === 'élevée') - (b.f.confiance === 'élevée') || (b.f.note ?? 0) - (a.f.note ?? 0));
+      // un produit récent sans prix passe avant tout le reste (deux essais au plus)
+      E.prixEssais = E.prixEssais || {}; const ilYaDeuxAns = `${new Date().getFullYear() - 1}`;
+      const sansPrix = f => !f.aVenir && typeof f.specs?.prix !== 'number' && String(f.specs?.sortie || '') >= ilYaDeuxAns && (E.prixEssais[f.id] || 0) < 2;
+      const trous = E.tavily >= R.tavilyParJour || !process.env.TAVILY_API_KEY ? [] : CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => (!f.attendues || sansPrix(f)) && !(E.echecs[f.id] >= 1)).sort((a, b) => sansPrix(b.f) - sansPrix(a.f) || (a.f.confiance === 'élevée') - (b.f.confiance === 'élevée') || (b.f.note ?? 0) - (a.f.note ?? 0));
       const vieilles = trous.length ? trous : CATEGORIES.flatMap(c => fiches[c.id].map(f => ({ f, cat: c.id }))).filter(({ f }) => Date.now() - Date.parse(f.majLe || 0) > R.rafraichirApresJours * 864e5)
         .sort((a, b) => Date.parse(a.f.majLe || 0) - Date.parse(b.f.majLe || 0));
       if (!vieilles.length) break;
+      E.prixEssais[vieilles[0].f.id] = (E.prixEssais[vieilles[0].f.id] || 0) + 1;
       x = { nom: vieilles[0].f.nom, cat: vieilles[0].cat, origine: 'rafraichissement' };
     }
     try {
