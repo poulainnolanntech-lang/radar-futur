@@ -1,5 +1,305 @@
 [
  {
+  "id": "c157dc052e",
+  "titre": "WinDroid : Windows 10 Mobile refait surface sur Android grâce à l'IA",
+  "titreOriginal": "Windows 10 Mobile renaît dans une application Android grâce à Claude, parfait pour les nostalgiques",
+  "chapo": "Un développeur a réussi à faire tourner le système d'exploitation mobile de Microsoft sur un smartphone Android moderne, sans machine virtuelle.",
+  "resume": "Le projet WinDroid exploite la compatibilité ARM64 entre Windows 10 Mobile et Android pour exécuter le noyau de Microsoft directement sur le processeur du téléphone. L'IA de Claude a joué un rôle clé dans la réalisation de ce portage technique.",
+  "corps": [
+   "Le développeur indépendant WindySha a publié sur GitHub le projet WinDroid, qui permet d'exécuter la version ARM64 de Windows 10 Mobile dans une application Android standard. Contrairement aux émulateurs classiques, cette solution ne nécessite ni root ni machine virtuelle, car les deux systèmes partagent la même architecture de processeur. Le développeur a simplement remplacé le noyau Android par celui de Windows, permettant aux Live Tiles et aux applications natives comme Cortana ou Word de s'afficher sur un écran moderne.",
+   "Cette prouesse technique doit beaucoup à l'intelligence artificielle, notamment à Claude d'Anthropic, qui figure parmi les principaux contributeurs du code. Ce projet illustre la capacité croissante des LLM à aider des particuliers à réaliser des portages complexes. Cependant, WinDroid reste une expérience d'étude : les services Microsoft (compte, OneDrive, Store) sont inaccessibles, et les fonctions téléphoniques comme les appels, le SMS ou le NFC sont absentes. De plus, l'absence de mises à jour de sécurité depuis 2020 rend l'usage sur des données sensibles déconseillé."
+  ],
+  "lexique": [
+   {
+    "terme": "ARM64",
+    "definition": "Architecture de processeur utilisée dans la plupart des smartphones modernes, permettant une exécution efficace des logiciels sur puces basse consommation."
+   },
+   {
+    "terme": "Noyau",
+    "definition": "Le cœur du système d'exploitation qui gère la communication entre le logiciel et le matériel physique de l'appareil."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Windows10abstract_new.png/1280px-Windows10abstract_new.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "MikoSushi000 — Public domain, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Windows10abstract_new.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le logiciel remplace le noyau du système Android par celui de Windows 10 Mobile, exploitant la compatibilité native de l'architecture ARM64 des puces modernes pour exécuter le code de Microsoft directement sur le matériel.",
+   "applications": "Usage rétro et expérimental pour les nostalgiques de Windows Phone, permettant de tester l'interface Live Tiles et des applications d'époque sur un appareil récent."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 10 Mobile",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "technologie",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T11:44:00.591Z",
+  "dateOriginale": "2026-12-30T11:34:43.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/microsoft/3380691_windows-10-mobile-renait-dans-une-application-android-grace-a-claude-parfait-pour-les-nostalgiques",
+    "titre": "Windows 10 Mobile renaît dans une application Android grâce à Claude, parfait pour les nostalgiques",
+    "date": "2026-12-30T11:34:43.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  }
+ },
+ {
+  "id": "5a28cded9d",
+  "titre": "Bornes d'autoroute : la carte bancaire devient obligatoire",
+  "titreOriginal": "Recharger sa voiture électrique sur autoroute devient enfin plus simple, mais attention au prix si vous payez par carte",
+  "chapo": "Dès ce 1er janvier 2027, les anciennes bornes de recharge rapide sur les grands axes européens doivent accepter le paiement par carte bancaire.",
+  "resume": "Le règlement européen AFIR impose désormais un terminal de paiement par carte sur toutes les bornes de recharge rapide des grands axes, même les plus anciennes. Cette évolution simplifie l'accès à la recharge électrique, bien que les tarifs puissent varier selon le mode de paiement choisi.",
+  "corps": [
+   "Arriver sur une aire d'autoroute avec une batterie presque vide et se voir réclamer une application mobile spécifique sera bientôt de l'histoire ancienne. Grâce au règlement européen AFIR, les bornes de recharge rapide de plus de 50 kW situées sur les grands axes doivent obligatoirement intégrer un lecteur de carte ou un terminal sans contact. Si les installations récentes y étaient déjà soumises, cette obligation s'étend désormais aux modèles plus anciens installés avant avril 2024.",
+   "Toutefois, quelques subtilités subsistent pour les automobilistes. Le terminal de paiement ne se trouve pas nécessairement sur chaque borne individuelle, un seul appareil pouvant parfois desservir plusieurs points de charge d'une même station. De plus, cette obligation se concentre principalement sur le réseau transeuropéen de transport et les parkings sécurisés. Les tarifs peuvent également varier : si le paiement direct par carte est garanti sans abonnement, il se révèle souvent légèrement plus coûteux que l'utilisation d'une application dédiée ou d'une formule payante.",
+   "Enfin, toutes les bornes du territoire ne sont pas concernées par cette mesure stricte. Les infrastructures de moins de 50 kW ou celles situées hors des grands axes peuvent se contenter d'un paiement en ligne sécurisé par QR code. Les automobilistes peuvent consulter les cartes interactives européennes pour identifier les stations conformes avant de prendre la route des vacances."
+  ],
+  "lexique": [
+   {
+    "terme": "Règlement AFIR",
+    "definition": "Cadre juridique européen (Alternative Fuels Infrastructure Regulation) qui fixe les obligations d'équipement en infrastructures de carburants alternatifs, notamment pour la recharge électrique."
+   },
+   {
+    "terme": "RTE-T",
+    "definition": "Réseau transeuropéen de transport, désignant les grands axes routiers et autoroutiers prioritaires définis par l'Union européenne."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Le règlement européen AFIR impose l'installation de terminaux de paiement par carte bancaire ou sans contact sur les bornes de recharge rapide de plus de 50 kW situées le long des grands axes routiers.",
+   "applications": "Recharge des véhicules électriques sur les autoroutes et les grands axes routiers européens sans obligation de souscrire à un abonnement ou de télécharger une application mobile."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Station de recharge",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "loi",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T11:44:00.591Z",
+  "dateOriginale": "2026-12-30T11:35:18.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/survoltes/voitures-electriques/3380505_recharger-sa-voiture-electrique-sur-autoroute-devient-enfin-plus-simple-mais-attention-au-prix-si-vous-payez-par-carte",
+    "titre": "Recharger sa voiture électrique sur autoroute devient enfin plus simple, mais attention au prix si vous payez par carte",
+    "date": "2026-12-30T11:35:18.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1
+ },
+ {
+  "id": "2840e6e5aa",
+  "titre": "TCL dévoile la deuxième génération de sa technologie SQD-MiniLED",
+  "titreOriginal": "TCL C8M et X11M : ce que change la deuxième génération de SQD-MiniLED",
+  "chapo": "TCL fait évoluer ses téléviseurs haut de gamme avec une nouvelle génération de dalles SQD-MiniLED, attendue en France pour 2027.",
+  "resume": "TCL renouvelle sa technologie SQD-MiniLED en améliorant le rétroéclairage, les filtres de couleurs et les dalles LCD. Cette évolution équipera notamment le futur modèle C8M et le téléviseur géant X11M de 115 pouces.",
+  "corps": [
+   "Le fabricant TCL a présenté en Chine les évolutions de sa technologie SQD-MiniLED, qui associe un rétroéclairage à LED bleues à des Quantum Dots optimisés. Pour cette deuxième génération, la marque intègre de nouvelles microlentilles et augmente le nombre de zones de gradation, le pilotage passant à 38 bits sur le modèle X11M pour affiner la gestion de la lumière dans les scènes sombres.",
+   "L'intégration d'un film spécifique permet d'améliorer le rendement lumineux et la pureté spectrale, tout en réduisant la consommation énergétique. Ces nouveautés arriveront sur le marché français en 2027 avec le lancement du téléviseur C8M, successeur du C8L, ainsi qu'avec le X11M de 115 pouces."
+  ],
+  "lexique": [
+   {
+    "terme": "MiniLED",
+    "definition": "Technologie de rétroéclairage utilisant des diodes électroluminescentes de très petite taille pour diviser l'écran en un grand nombre de zones contrôlables indépendamment."
+   },
+   {
+    "terme": "Quantum Dots",
+    "definition": "Nanocristaux semi-conducteurs qui émettent une lumière colorée précise lorsqu'ils sont excités par une source lumineuse, améliorant ainsi la palette de couleurs."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2490088/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-646198-tcl-c8m-et-x11m-ce-que-change-la-deuxieme-generation-de-sqd-miniled.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La technologie SQD-MiniLED utilise un rétroéclairage à LED bleues combiné à des Quantum Dots et à des filtres de couleurs pour un affichage précis. Le système ajuste la luminosité par zones grâce à un pilotage électronique et des microlentilles.",
+   "applications": "Ces innovations sont destinées aux téléviseurs grand format pour améliorer la qualité d'image, le pic lumineux HDR et la fidélité des couleurs."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "TCL Technology",
+  "lieu": {
+   "nom": "Huizhou, Chine",
+   "lat": 23.114,
+   "lon": 114.415
+  },
+  "produitsCites": [
+   {
+    "nom": "TCL C8M"
+   },
+   {
+    "nom": "TCL X11M"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "produit",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T11:44:00.591Z",
+  "dateOriginale": "2026-12-30T11:30:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-646198-tcl-c8m-et-x11m-ce-que-change-la-deuxieme-generation-de-sqd-miniled.html",
+    "titre": "TCL C8M et X11M : ce que change la deuxième génération de SQD-MiniLED",
+    "date": "2026-12-30T11:30:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.0jDDueidfxZ6HMLf0zS8VQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/technologie/%C3%A9lectronique-grand-public/tcl-c8m-et-x11m-ce-que-change-la-deuxi%C3%A8me-g%C3%A9n%C3%A9ration-de-sqd-miniled/ar-AA2kBEe7",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/59cc414b2490088/3344x1882/smart/tcl-x11m.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646198-tcl-c8m-et-x11m-ce-que-change-la-deuxieme-generation-de-sqd-miniled.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/426cc3d22490040/1920x1080/smart/tcl-sqd-miniled-2e-ge-ne-ration.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646198-tcl-c8m-et-x11m-ce-que-change-la-deuxieme-generation-de-sqd-miniled.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/d80d514b2490043/1920x1080/smart/tcl-sqd-miniled-lancement-chine-2027.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646198-tcl-c8m-et-x11m-ce-que-change-la-deuxieme-generation-de-sqd-miniled.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2471743/raw.webp?fit=smartCrop&width=720&height=300&hash=a75d51f9a27d2009f40c624443a2e51b5772b84a",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646198-tcl-c8m-et-x11m-ce-que-change-la-deuxieme-generation-de-sqd-miniled.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2438935/raw.webp?fit=smartCrop&width=720&height=300&hash=12a5b8845822d84dae160b8276975310c4d0497a",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-646198-tcl-c8m-et-x11m-ce-que-change-la-deuxieme-generation-de-sqd-miniled.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "e63f447087",
+  "titre": "Lenovo imagine un PC portable à double écran modulable",
+  "titreOriginal": "Lenovo a trouvé le moyen de caser deux moniteurs de bureau dans un PC portable",
+  "chapo": "Lenovo dévoile un concept de PC portable doté de deux écrans, le ThinkBook 6-in-1 AI PC Concept, qui offre plusieurs configurations d'affichage.",
+  "resume": "Lenovo a conçu un prototype de PC portable original intégrant deux écrans que l'on peut positionner de différentes manières. Cet ordinateur léger intègre des composants Intel et sera présenté lors du CES.",
+  "corps": [
+   "À l'occasion du CES de Las Vegas, le constructeur Lenovo s'apprête à présenter un prototype intrigant : le ThinkBook 6-in-1 AI PC Concept. Derrière son apparence de PC portable classique se cache un second écran dissimulé sous le clavier amovible. L'utilisateur peut ainsi détacher le clavier pour exploiter les deux dalles d'affichage.",
+   "Grâce à un système de double charnière inédit, le châssis autorise plusieurs configurations, permettant notamment de superposer les écrans ou de les placer côte à côte en mode paysage. Pesant environ 1,3 kg pour une épaisseur de 13,9 mm, la machine intègre un processeur Intel Core Ultra 7 de série 3 ainsi qu'une connectique USB-C, bien que ses fonctions liées à l'intelligence artificielle restent pour l'instant mystérieuses."
+  ],
+  "lexique": [
+   {
+    "terme": "CES",
+    "definition": "Consumer Electronics Show, l'un des plus grands salons mondiaux consacrés à l'innovation technologique grand public, qui se tient chaque année à Las Vegas."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Lenovo_western_headquarters_%2820170707113944%29.jpg/1280px-Lenovo_western_headquarters_%2820170707113944%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "N509FZ — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Lenovo_western_headquarters_(20170707113944).jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le PC utilise un clavier amovible et un mécanisme de double charnière permettant de retourner et d'ajuster les deux écrans selon plusieurs positions différentes.",
+   "applications": "Offrir un poste de travail nomade à double écran pour les professionnels et les utilisateurs recherchant un espace d'affichage élargi en déplacement."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Lenovo",
+  "lieu": {
+   "nom": "Pékin, Chine",
+   "lat": 39.904,
+   "lon": 116.407
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "produit",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 43,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T11:44:00.591Z",
+  "dateOriginale": "2026-12-30T11:29:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/30/lenovo-a-trouve-le-moyen-de-caser-deux-moniteurs-de-bureau-dans-un-pc-portable/",
+    "titre": "Lenovo a trouvé le moyen de caser deux moniteurs de bureau dans un PC portable",
+    "date": "2026-12-30T11:29:01.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "6fcc02ddfe",
   "titre": "IA générative : plus de 100 000 fausses références détectées dans la science",
   "titreOriginal": "Avec l’IA générative, une littérature scientifique envahie par les citations hallucinées",
@@ -84493,365 +84793,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "6c128dae68",
-  "titre": "Une liste cachée de mots bloqués découverte dans le clavier de l'iPhone",
-  "titreOriginal": "Le clavier de votre iPhone cache une liste de mots qu’il refuse de vous suggérer",
-  "chapo": "Un chercheur indépendant a mis au jour une liste de près de 100 000 expressions volontairement écartées des suggestions automatiques par Apple dans son système.",
-  "resume": "Un chercheur a découvert qu'Apple intègre dans son système une liste de près de 100 000 expressions bloquées par la saisie prédictive. Ces mots, incluant des termes sensibles ou politiques, peuvent toutefois être saisis manuellement.",
-  "corps": [
-   "Le clavier virtuel de l'iPhone intègre un système de suggestions et de saisie gestuelle conçu pour accélérer l'écriture. Cependant, un chercheur indépendant, Derik Kauffman, a mis en évidence l'existence d'une liste logicielle secrète développée par Apple. Cette base de données écarte des milliers d'expressions des suggestions automatiques pour l'ensemble des grandes langues.",
-   "Environ 100 000 entrées seraient ainsi filtrées, incluant des termes liés à la violence, à la sexualité, mais aussi des sujets politiques en français et en anglais. Apple justifie ce dispositif par la volonté d'éviter des suggestions inappropriées, tout en rappelant que les utilisateurs restent libres de taper l'ensemble de ces mots manuellement."
-  ],
-  "lexique": [
-   {
-    "terme": "Saisie prédictive",
-    "definition": "Fonction logicielle qui devine et propose le mot suivant lors de la frappe sur un clavier virtuel."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.apple.com/newsroom/images/2025/06/apple-elevates-the-iphone-experience-with-ios-26/article/Apple-WWDC25-iOS-26-Live-Activities-250609_inline.jpg.large_2x.jpg",
-   "credit": "Photo : apple.com",
-   "lien": "https://www.apple.com/fr/newsroom/2025/06/apple-elevates-the-iphone-experience-with-ios-26/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Un système de filtrage logiciel intégré au dictionnaire du clavier iOS qui empêche certaines expressions d'apparaître dans la saisie prédictive et le glissement de doigt.",
-   "applications": "Clavier virtuel des smartphones iPhone sous iOS."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "iOS",
-  "lieu": {
-   "nom": "Cupertino, États-Unis",
-   "lat": 37.323,
-   "lon": -122.032
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 47,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-21T09:23:53.117Z",
-  "dateOriginale": "2026-12-21T09:08:38.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/le-clavier-de-votre-iphone-cacherait-une-liste-de-mots-quil-refuse-de-vous-suggerer.html",
-    "titre": "Le clavier de votre iPhone cache une liste de mots qu’il refuse de vous suggérer",
-    "date": "2026-12-21T09:08:38.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.apple.com/newsroom/images/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/article/Apple-WWDC24-iOS-18-Home-Screen-dark-effect-tinted-green-240610_inline.jpg.large_2x.jpg",
-    "credit": "Photo : apple.com",
-    "lien": "https://www.apple.com/newsroom/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/P2rvPQfWzpc8EByBgBQfFY.jpg",
-    "credit": "Photo : global.techradar.com",
-    "lien": "https://global.techradar.com/fr-fr/news/ios-17-date-de-sortie-nouveautes-tout-ce-quil-faut-savoir",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "5b5a4796ef",
-  "titre": "Carrefour réussit son premier virement international en stablecoin",
-  "titreOriginal": "Carrefour teste avec succès le stablecoin pour échapper aux délais des virements internationaux",
-  "chapo": "Le groupe de distribution français a réalisé un paiement transfrontalier en s'appuyant sur l'USDC et la technologie blockchain.",
-  "resume": "Carrefour a effectué un virement international entre la France et l'Asie en utilisant un stablecoin pour s'affranchir des délais bancaires traditionnels. Cette opération a été réalisée avec l'aide de la fintech française Fipto, dans le respect de la réglementation européenne.",
-  "corps": [
-   "Pour accélérer ses transactions internationales et s'affranchir des contraintes des circuits bancaires traditionnels, Carrefour a mené avec succès un test de paiement en stablecoin. L'opération a permis de transférer des fonds depuis le siège français du distributeur vers une filiale en Asie. Le processus, surnommé « stablecoin sandwich » par la fintech Fipto qui a géré l'opération, consiste à convertir des dollars émis depuis un logiciel de trésorerie en USDC le temps du voyage sur la blockchain, avant de les reconvertir en dollars à l'arrivée.",
-   "L'avantage majeur de cette méthode réside dans son accessibilité continue, fonctionnant jour et nuit sans les interruptions liées aux fermetures bancaires. Carrefour n'a pas eu besoin de détenir directement des cryptomonnaies lors de cette transaction. L'ensemble s'inscrit dans un cadre strict de conformité avec la réglementation européenne MiCA, grâce aux agréments de Fipto et de l'émetteur de l'USDC auprès des autorités financières françaises."
-  ],
-  "lexique": [
-   {
-    "terme": "Stablecoin",
-    "definition": "Cryptomonnaie dont la valeur est indexée sur une monnaie fiduciaire stable, le plus souvent le dollar."
-   },
-   {
-    "terme": "Blockchain",
-    "definition": "Technologie de stockage et de transmission de informations, décentralisée et sécurisée sous forme de registre partagé."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2488585/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-645283-carrefour-teste-avec-succes-le-stablecoin-pour-echapper-aux-delais-des-virements-internationaux.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les fonds partent d'un logiciel de trésorerie classique, sont convertis temporairement en stablecoin USDC pour transiter 24h/24 via la blockchain, puis sont reconvertis dans la devise d'origine à l'arrivée.",
-   "applications": "Paiements et virements internationaux pour les entreprises, gestion de trésorerie transfrontalière."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Carrefour",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.857,
-   "lon": 2.352
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "emergentes",
-  "verifieWeb": true,
-  "score": 59,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-21T09:23:53.117Z",
-  "dateOriginale": "2026-12-21T09:21:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-645283-carrefour-teste-avec-succes-le-stablecoin-pour-echapper-aux-delais-des-virements-internationaux.html",
-    "titre": "Carrefour teste avec succès le stablecoin pour échapper aux délais des virements internationaux",
-    "date": "2026-12-21T09:21:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic.com",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQdWhPbGNEellYZXVwbjdSWml6TllhTjhuMmdBNGZUR0hmc3BUY2pXS2ozcV84Ul95NXh6cHFZcXFRY0drQU00SUVNR0ZTTjBRNE4tRFVqTGFaeEQ4c0E2XzR6US1LMGxjLVFFSGxqUkE5dWpjOHV1MmV0aHFIaXRMOGk0bnRwcDhkT0lvcWozdkZVa01VbDQtdFk0cmR2Y2JtM1hyWHVUbGZFTUw3NHhBMWVfaEVwdERWOEt1SEh0ZDhrV2tZZmZVZ050RUNmaldvSXRJSVNhRQ?oc=5",
-    "titre": "Carrefour teste avec succès le stablecoin pour échapper aux délais des virements internationaux",
-    "date": "2026-12-21T09:21:00.000Z",
-    "langue": "fr",
-    "extrait": "Carrefour teste avec succès le stablecoin pour échapper aux délais des virements internationaux. Carrefour teste avec succès le stablecoin pour échapper aux délais des virements internationaux Clubic.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/03c16b252488585/1920x1080/smart/carrefour-magasin.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645283-carrefour-teste-avec-succes-le-stablecoin-pour-echapper-aux-delais-des-virements-internationaux.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/acfcfd092488591/1920x1080/smart/stablecoin-adosse-au-dollar.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645283-carrefour-teste-avec-succes-le-stablecoin-pour-echapper-aux-delais-des-virements-internationaux.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2488366/raw.webp?fit=smartCrop&width=720&height=300&hash=5c6eba2d202bb53c662ce1e4ea1bef37cef9c893",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645283-carrefour-teste-avec-succes-le-stablecoin-pour-echapper-aux-delais-des-virements-internationaux.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2265605/raw.webp?fit=smartCrop&width=720&height=300&hash=1abfc8f292fcdc80ba9185497c16660c43b8d7ba",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645283-carrefour-teste-avec-succes-le-stablecoin-pour-echapper-aux-delais-des-virements-internationaux.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2486734/raw.webp?fit=smartCrop&width=720&height=300&hash=8f546b8b21c3c8b95901276f396cf7b516328860",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645283-carrefour-teste-avec-succes-le-stablecoin-pour-echapper-aux-delais-des-virements-internationaux.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2271137/raw.webp?fit=smartCrop&width=720&height=300&hash=21616a76258a9c3ee0e4a4f663bae3ffef88de40",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645283-carrefour-teste-avec-succes-le-stablecoin-pour-echapper-aux-delais-des-virements-internationaux.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "5e84e26d18",
-  "titre": "Windows 11 optimisé pour tourner avec seulement 8 Go de RAM",
-  "titreOriginal": "8 Go de RAM suffisent : Microsoft peine à convaincre et pourrait encore mettre Windows 11 au régime",
-  "chapo": "Face à la pénurie de mémoire vive, Microsoft adapte son système d'exploitation pour maintenir de bonnes performances sur les ordinateurs modestes.",
-  "resume": "Microsoft intensifie l'optimisation de Windows 11 pour réduire sa consommation de mémoire vive. Ces efforts permettent d'améliorer la fluidité sur les ordinateurs équipés de 8 Go de RAM.",
-  "corps": [
-   "La pénurie actuelle de mémoire, en grande partie liée au développement de l'intelligence artificielle, pousse les fabricants à proposer des ordinateurs dotés de 8 Go de RAM pour rester abordables. Pour s'adapter à cette nouvelle norme, Microsoft travaille activement sur l'optimisation de son système d'exploitation Windows 11 afin qu'il reste performant sur ces configurations modestes.",
-   "Grâce à des réécritures de code et à une meilleure gestion des applications natives comme le navigateur Edge ou la suite bureautique, l'entreprise annonce des gains notables. Les tests montrent une réduction de la consommation de mémoire, avec notamment l'économie de près de 900 Mo de RAM sur les logiciels maison et une meilleure réactivité générale du système."
-  ],
-  "lexique": [
-   {
-    "terme": "RAM",
-    "definition": "Mémoire vive d'un ordinateur utilisée pour stocker temporairement les données des programmes en cours d'exécution."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://assets.entrepreneur.com/content/3x2/2000/1707428083-ENT-MicrosoftWindows11Pro.jpeg",
-   "credit": "Photo : utpaqp.edu.pe",
-   "lien": "https://utpaqp.edu.pe/post/windows-11-operating-system-kufuzi/windows-11-operating-system",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système d'exploitation a été modifié pour réduire l'empreinte mémorielle des applications natives et désactiver le lancement automatique de certains composants en arrière-plan sur les machines limitées.",
-   "applications": "Utilisation sur des ordinateurs portables et de bureau d'entrée de gamme ou de milieu de gamme équipés de 8 Go de mémoire vive."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Windows 11",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 58,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-21T09:23:53.117Z",
-  "dateOriginale": "2026-12-21T09:15:39.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/8-go-de-ram-suffisent-microsoft-peine-a-convaincre-et-pourrait-encore-mettre-windows-11-au-regime.html",
-    "titre": "8 Go de RAM suffisent : Microsoft peine à convaincre et pourrait encore mettre Windows 11 au régime",
-    "date": "2026-12-21T09:15:39.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "01net.com",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdGhpQml4ZnMyTVJhV1NEaWFOcF9zRmVXdmlFczNHWG91YjZLQk1hc21MNGtCZ19oRDVnSm1vRnJaVnU4UlctTlBsYXdnRG4wV1NoaGNCeF9Dbnp1V3I0X0FCQUFhUnMwWFJRMzdmUVVwZkRWRno4TGNHbDlwSlVFOWd5U0d4UnBXUzdnQndGRnFyQUpoWUI2NzllX05jcWdrMm9RbVJ2bVBrM0F3UmphZmhpemd3bXNtWEhVNmxXdUtyUVdHSDdDaS1oT3gtNlF6?oc=5",
-    "titre": "8 Go de RAM suffisent : Microsoft peine à convaincre et pourrait encore mettre Windows 11 au régime",
-    "date": "2026-12-21T09:15:39.000Z",
-    "langue": "fr",
-    "extrait": "8 Go de RAM suffisent : Microsoft peine à convaincre et pourrait encore mettre Windows 11 au régime. 8 Go de RAM suffisent : Microsoft peine à convaincre et pourrait encore mettre Windows 11 au régime 01net.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://fallback2.jam-software.com/sites/default/files/2021-10/Blog-Content-Image_Win-11-Desktop_2021-10-19_EN.png",
-    "credit": "Photo : spectralrecords.com",
-    "lien": "https://spectralrecords.com/windows-11-wikipedia-lich-su-phien-ban-windows-11/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bleepstatic.com/content/hl-images/2023/02/13/0_Windows_11.jpg",
-    "credit": "Photo : bleepingcomputer.com",
-    "lien": "https://www.bleepingcomputer.com/news/microsoft/windows-11-kb5072033-and-kb5071417-cumulative-updates-released/",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/iSfZLRtdr9rYXFF8StFJcN.jpg",
-    "credit": "Photo : windowscentral.com",
-    "lien": "https://www.windowscentral.com/microsoft/windows-11/microsoft-confirms-windows-11-version-26h1",
-    "ia": false
-   },
-   {
-    "url": "https://media.product.which.co.uk/prod/images/ar_2to1_1500x750/95a8319bdf8b-windows-11-desktop.jpg",
-    "credit": "Photo : which.co.uk",
-    "lien": "https://www.which.co.uk/news/article/windows-11-22h2-update-whats-new-for-windows-11-and-should-you-upgrade-atPEL8Q8bPru",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "78a9543681",
-  "titre": "Efficacité des GPU : mesurer l'énergie par token en IA",
-  "titreOriginal": "Your monitoring measures what AI infrastructure consumes, never what it produces",
-  "chapo": "Une étude récente montre que l'utilisation des GPU reste constante tandis que l'efficacité énergétique varie considérablement selon la charge.",
-  "resume": "Des tests menés sur un processeur NVIDIA H200 révèlent que l'énergie consommée par token généré chute fortement à mesure que la charge augmente. Cette variation importante échappe pourtant aux tableaux de bord de surveillance actuels.",
-  "corps": [
-   "Lors de tests réalisés sur un processeur NVIDIA H200 exécutant un modèle de 27 milliards de paramètres, l'utilisation du GPU est restée comprise entre 95 % et 100 % quelle que soit la charge. Cependant, l'énergie nécessaire pour générer un token a été divisée par vingt, passant de 7,91 joules pour une requête simultanée à 0,39 joule pour 128 requêtes. Ce phénomène s'explique par le regroupement des requêtes qui permet d'exploiter plus efficacement la lecture des poids du modèle en mémoire.",
-   "Ces résultats soulignent les limites des outils de télémétrie traditionnels, qui mesurent la consommation brute de l'infrastructure sans quantifier la quantité réelle de travail utile produite. Des acteurs du secteur, comme l'entreprise Unconventional AI, estiment ainsi que l'optimisation de l'énergie par token, plutôt que le simple nombre de puces disponibles, constitue le véritable défi économique et technique pour l'avenir de l'intelligence artificielle."
-  ],
-  "lexique": [
-   {
-    "terme": "Token",
-    "definition": "Unité de texte de base (mot, partie de mot ou caractère) manipulée par les modèles de langage en intelligence artificielle."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.mos.cms.futurecdn.net/rMEtrL4LyKa5zyZtuiwKpP.jpg",
-   "credit": "Photo : tomshardware.com",
-   "lien": "https://www.tomshardware.com/tech-industry/artificial-intelligence/sohu-ai-chip-claimed-to-run-models-20x-faster-and-cheaper-than-nvidia-h100-gpus",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système mesure l'énergie consommée par le processeur graphique en fonction du nombre de requêtes simultanées traitées pour générer des tokens textuels.",
-   "applications": "Optimisation de l'efficacité énergétique des centres de données et des infrastructures exécutant des modèles de langage de grande taille."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "NVIDIA",
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-21T09:03:45.793Z",
-  "dateOriginale": "2026-12-21T09:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Network World",
-    "url": "https://www.networkworld.com/article/4263154/your-monitoring-measures-what-ai-infrastructure-consumes-never-what-it-produces.html",
-    "titre": "Your monitoring measures what AI infrastructure consumes, never what it produces",
-    "date": "2026-12-21T09:00:00.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Sainte-Claire, États-Unis",
-   "lat": 37.354,
-   "lon": -121.955
-  },
-  "galerie": [
-   {
-    "url": "https://cloudfront-us-east-1.images.arcpublishing.com/morningstar/WNDMJY2I2JAJPBIEPF2ECDN5UQ.jpg",
-    "credit": "Photo : morningstar.com.au",
-    "lien": "https://www.morningstar.com.au/stocks/ahead-earnings-is-nvidia-buy-sell-or-fairly-valued-2",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/ToDkPta3jPL7gbx73qqjsK.png",
-    "credit": "Photo : tomshardware.com",
-    "lien": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-spectrum-x-ethernet-to-enable-the-worlds-largest-ai-supercomputer-200-000-hopper-gpus",
-    "ia": false
-   },
-   {
-    "url": "https://marketplace.nvidia.com/assets/images/dgx-spark.jpg",
-    "credit": "Photo : marketplace.nvidia.com",
-    "lien": "https://marketplace.nvidia.com/en-eu/",
-    "ia": false
-   }
-  ]
  }
 ]
