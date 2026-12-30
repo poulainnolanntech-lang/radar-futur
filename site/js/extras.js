@@ -237,31 +237,59 @@
     const pos = R().memoire.lire('meteo-position', null);
     if (pos) Promise.all([donneesMeteo(pos), carteIllus]).then(([j]) => { const p = carte.querySelector('.ev-ciel'), c = j?.current; if (!p || !c) return; p.innerHTML = `${iconeMeteo(ciel(c.weather_code, !!c.is_day)[1], !!c.is_day, 26)}${Math.round(c.temperature_2m)}°`; p.hidden = false; }).catch(() => {});
   }
+  // Comme les applis récentes de Samsung : la carte suit le doigt au millimètre, celle de droite glisse par-dessus, celle de gauche se range dessous.
+  // L'ordre d'empilement ne change jamais : rien ne passe d'un coup devant. Tout suit UNE position continue, poussée par un ressort qui garde l'élan du doigt.
   function eventail(zone, b, sujets) {
     const scene = zone.querySelector('.ev-scene'), cartes = [...scene.querySelectorAll('.ev-carte')], n = cartes.length, lueur = scene.querySelector('.ev-lueur'), anneau = zone.querySelectorAll('.ev-anneau circle')[1], reduit = R().mouvementReduit();
-    let ici = 0, vu = true, arret = false, avant = performance.now(), g = null, bouge = false;
-    const ecart = (i, p) => { let d = (i - p) % n; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
-    const poser = p => cartes.forEach((c, i) => { const d = ecart(i, p), a = Math.abs(d), s = Math.sign(d), k = Math.min(a, 1), au = Math.max(0, a - 1); c.style.transform = `translate(-50%, 0) translate3d(${s * (k * 58 + au * 26)}%, ${k * 10 + au * 8}px, ${-k * 130 - au * 90}px) rotateY(${-s * (k * 26 + au * 6)}deg)`; c.style.zIndex = 20 - Math.round(a * 4); c.style.opacity = a > 2.4 ? 0 : 1; c.style.setProperty('--ombre', Math.min(.62, a * .34)); c.style.pointerEvents = a > 2.4 ? 'none' : ''; });
-    const aller = i => { ici = (i + n) % n; avant = performance.now(); poser(ici); cartes.forEach((c, k) => { c.classList.toggle('devant', k === ici); c.tabIndex = k === ici ? 0 : -1; }); lueur.dataset.rub = cartes[ici].dataset.rub; };
-    aller(0); requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add('prete')));
+    const ombres = cartes.map(c => { const o = document.createElement('i'); o.className = 'ev-ombre'; o.setAttribute('aria-hidden', 'true'); c.append(o); return o; }), rangs = [], vues = [];
+    let pos = 0, but = 0, vit = 0, ici = 0, pas = 300, vu = true, arret = false, avant = performance.now(), g = null, bouge = false, image = 0, tAvant = 0;
+    const ecart = (i, p) => { let d = (i - p) % n; if (d > n / 2) d -= n; if (d <= -n / 2) d += n; return d; };
+    const mesurer = () => { pas = cartes[0].offsetWidth + 12; poser(); };
+    const poser = () => cartes.forEach((c, i) => {
+      const d = ecart(i, pos), g_ = -Math.min(d, 0), x = d >= 0 ? d * pas : -pas * (.205 * Math.min(g_, 1) + .06 * Math.max(0, g_ - 1)), k = d >= 0 ? 1 : 1 - .065 * Math.min(g_, 1) - .04 * Math.max(0, g_ - 1);
+      const visible = d < 2.4 && d > -2.15; if (vues[i] !== visible) { vues[i] = visible; c.style.visibility = visible ? 'visible' : 'hidden'; } if (!visible) return;
+      c.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), 0, 0) scale(${k.toFixed(4)})`; const z = 10 + Math.round(d); if (rangs[i] !== z) { rangs[i] = z; c.style.zIndex = z; }
+      ombres[i].style.opacity = Math.min(.62, .46 * g_).toFixed(3);
+    });
+    const devant = () => { const k = ((Math.round(pos) % n) + n) % n; if (k === ici) return; ici = k; marquer(); };
+    const marquer = () => { cartes.forEach((c, k) => { c.classList.toggle('devant', k === ici); c.tabIndex = k === ici ? 0 : -1; }); lueur.dataset.rub = cartes[ici].dataset.rub; };
+    // un ressort à peine amorti, calculé par petits pas : même allure à 60 ou à 120 images par seconde
+    const avancer = t => {
+      image = 0; if (!zone.isConnected) return; let reste = Math.min(48, t - (tAvant || t - 16)) / 1000; tAvant = t;
+      while (reste > 0) { const h = Math.min(reste, .004); vit += (-210 * (pos - but) - 25.5 * vit) * h; pos += vit * h; reste -= h; }
+      if (Math.abs(pos - but) < .0006 && Math.abs(vit) < .004) { pos = but; vit = 0; tAvant = 0; poser(); devant(); return; }
+      poser(); devant(); image = requestAnimationFrame(avancer);
+    };
+    const aller = p => { but = p; avant = performance.now(); if (reduit) { pos = but; vit = 0; poser(); devant(); return; } if (!image) { tAvant = 0; image = requestAnimationFrame(avancer); } };
+    const vers = k => aller(Math.round(but) + ecart(k, Math.round(but)));
+    mesurer(); marquer(); new ResizeObserver(mesurer).observe(scene); requestAnimationFrame(() => scene.classList.add('prete'));
     // où en est la lecture : chaque sujet occupe une part du son proportionnelle à son texte
     const long = [b.intro || '', ...b.sujets.map(s => s.texte || ''), b.conclusion || ''].map(t => t.length), total = long.reduce((x, y) => x + y, 0) || 1; let cumul = 0; const fins = long.map(l => (cumul += l) / total);
     const tic = setInterval(() => {
       if (!zone.isConnected) return clearInterval(tic);
       const part = R().lecteur.part?.(b.id) ?? -1; if (part >= 0) anneau.style.strokeDashoffset = 100 - part * 100; zone.classList.toggle('ecoute', part >= 0);
       if (g || !vu || document.hidden) return;
-      if (part >= 0 && R().lecteur.joue?.(b.id)) { const k = Math.max(0, Math.min(sujets.length - 1, fins.findIndex(f => part <= f) - 1)); if (k !== ici) aller(k); }
-      else if (!reduit && !arret && performance.now() - avant > 4800) aller(ici + 1);
+      if (part >= 0 && R().lecteur.joue?.(b.id)) { const k = Math.max(0, Math.min(sujets.length - 1, fins.findIndex(f => part <= f) - 1)); if (k !== ici && !image) vers(k); }
+      else if (!reduit && !arret && performance.now() - avant > 5200) aller(Math.round(but) + 1);
     }, 400);
     new IntersectionObserver(e => { vu = e[0].isIntersecting; }).observe(scene);
     scene.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') arret = true; }); scene.addEventListener('pointerleave', () => { arret = false; avant = performance.now(); });
-    // au doigt ou à la souris : l'éventail tourne avec la main
-    scene.addEventListener('pointerdown', e => { if (e.button) return; g = { x: e.clientX, px: e.clientX, t: performance.now(), v: 0, l: cartes[0].offsetWidth * .62 }; bouge = false; });
-    scene.addEventListener('pointermove', e => { if (!g) return; const dx = e.clientX - g.x, t = performance.now(); g.v = g.v * .5 + (e.clientX - g.px) / Math.max(4, t - g.t) * .5; g.px = e.clientX; g.t = t; if (!bouge && Math.abs(dx) < 6) return; if (!bouge) { bouge = true; scene.setPointerCapture(e.pointerId); scene.classList.add('main'); } poser(ici - dx / g.l); });
-    const fin = () => { if (!g) return; const { v, l } = g, dx = g.px - g.x; g = null; scene.classList.remove('main'); if (bouge) aller(Math.round(ici - dx / l - Math.max(-1, Math.min(1, v * 160 / l)))); };
+    // au doigt ou à la souris : on attrape la carte là où elle est, même en plein mouvement
+    scene.addEventListener('pointerdown', e => { if (e.button || g) return; cancelAnimationFrame(image); image = 0; g = { id: e.pointerId, x: e.clientX, p: pos, l: [[performance.now(), e.clientX]], glisse: Math.abs(vit) > .4 }; bouge = false; });
+    scene.addEventListener('pointermove', e => {
+      if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x; g.l.push([performance.now(), e.clientX]); while (g.l.length > 2 && g.l[g.l.length - 1][0] - g.l[0][0] > 90) g.l.shift();
+      if (!bouge) { if (Math.abs(dx) < 7) return; bouge = true; g.x += Math.sign(dx) * 7; scene.setPointerCapture(e.pointerId); scene.classList.add('main'); }
+      pos = g.p - (e.clientX - g.x) / pas; if (!g.image) g.image = requestAnimationFrame(() => { if (g) g.image = 0; poser(); devant(); });
+    });
+    const fin = e => {
+      if (!g || e.pointerId !== g.id) return; const l = g.l, a = l[0], z = l[l.length - 1], dt = z[0] - a[0], frais = performance.now() - z[0] < 70; const v = bouge && frais && dt > 8 ? -(z[1] - a[1]) / dt * 1000 / pas : 0, depart = Math.round(g.p); cancelAnimationFrame(g.image); g = null; scene.classList.remove('main');
+      // là où l'élan emmènerait la carte, ramené à la plus proche ; un petit coup sec suffit pour passer à la suivante
+      let c = Math.round(pos + v * .16); if (c === depart && Math.abs(v) > .9) c = depart + Math.sign(v); c = Math.max(depart - 3, Math.min(depart + 3, c)); vit = Math.max(-14, Math.min(14, v)); if (e.type === 'pointercancel') { c = Math.round(pos); vit = 0; } aller(c);
+    };
     scene.addEventListener('pointerup', fin); scene.addEventListener('pointercancel', fin);
-    scene.addEventListener('click', e => { if (bouge) { e.preventDefault(); bouge = false; return; } const k = cartes.indexOf(e.target.closest('.ev-carte')); if (k >= 0 && k !== ici) { e.preventDefault(); aller(k); } }, true);
-    scene.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); aller(ici + (e.key === 'ArrowRight' ? 1 : -1)); cartes[ici].focus(); } });
+    scene.addEventListener('click', e => { if (bouge) { e.preventDefault(); e.stopPropagation(); bouge = false; return; } const k = cartes.indexOf(e.target.closest('.ev-carte')); if (k >= 0 && k !== ici) { e.preventDefault(); e.stopPropagation(); vers(k); } }, true);
+    scene.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); aller(Math.round(but) + (e.key === 'ArrowRight' ? 1 : -1)); cartes[((Math.round(but) % n) + n) % n].focus({ preventScroll: true }); } });
+    scene.addEventListener('dragstart', e => e.preventDefault());
   }
   /* =================== Météo (façon Samsung) : tuile + grande fenêtre animée =================== */
   // Open-Meteo (gratuit, sans clé) pour les prévisions, OpenStreetMap pour le nom de la ville.
@@ -549,7 +577,7 @@
   // la ville reste exactement à sa place, rien ne se dédouble, et la puce graphique fait tout (seulement des transform et des opacity).
   const CAMERA = { zoom: 2.3, x: 155.2, y: 684, visee: [320, 420], duree: 620, retour: 500 };   // place du film (1280 × 720) dans l'image verticale (1080 × 2340), voir atelier/meteo/vertical.py
   // Ordinateur (grand) : la carte et le plein écran montrent la même image 16:9, cadrée autrement ; le mouvement est le même.
-  function camera(decor, { vide, scene, givre = 0, nuit, versCarte, grand = false }) {
+  function camera(decor, { vide, scene, givre = 0, nuit, versCarte, grand = false, fond = false }) {
     const carte = decor.closest('.mc'), img = decor.querySelector('img.xm-paysage'); if (!img || !Element.prototype.animate) return null;
     const c = decor.getBoundingClientRect(), q = img.getBoundingClientRect(), W = innerWidth, H = grand ? innerHeight : document.documentElement.clientHeight || innerHeight;
     const k = Math.max(q.width / 1280, q.height / 720), f = Math.max(W / 1080, H / 2340), m = grand ? Math.max(W / 1280, H / 720) : CAMERA.zoom * f, tx = (W - 1080 * f) / 2, ty = (H - 2340 * f) * .92, fx = grand ? (W - 1280 * m) * CADRE[0] : tx - CAMERA.x * f * CAMERA.zoom, fy = grand ? (H - 720 * m) * CADRE[1] : ty + CAMERA.y * f;
@@ -558,8 +586,8 @@
     const plan = document.createElement('div'); plan.className = 'xm-camera-plan'; plan.setAttribute('aria-hidden', 'true');
     const place = (x, y, l, h) => `left:${x}px;top:${y}px;width:${l}px;height:${h}px`;
     const plein = grand ? place(fx, fy, 1280 * m, 720 * m) : place(tx, ty, 1080 * f, 2340 * f);
-    plan.innerHTML = `<div class="cam-cadre${grand ? ' cam-grand' : ''}" style="width:${W}px;height:${H}px"><div class="cam-monde${nuit ? ' xm-nuit' : ''}">${grand ? '' : `<img class="cam-ciel" src="${vide}" alt="" style="${place(tx - 756 * f, ty, 2592 * f, 2340 * f)}">`}<img src="${img.currentSrc || img.src}" alt="" style="${place(fx, fy, 1280 * m, 720 * m)}">${grand ? '' : `<img class="cam-scene" src="${vide}" alt="" style="${plein}">`}</div><i class="cam-voile"></i><i class="cam-ombre"></i></div>`;
-    const cadre = plan.firstChild, monde = cadre.firstChild, dessus = grand ? null : monde.lastChild;
+    plan.innerHTML = `<div class="cam-cadre${grand ? ' cam-grand' : ''}" style="width:${W}px;height:${H}px"><div class="cam-monde${nuit ? ' xm-nuit' : ''}">${grand ? '' : `<img class="cam-ciel" src="${vide}" alt="" style="${place(tx - 756 * f, ty, 2592 * f, 2340 * f)}">`}<img src="${img.currentSrc || img.src}" alt="" style="${place(fx, fy, 1280 * m, 720 * m)}">${grand && !fond ? '' : `<img class="cam-scene" src="${vide}" alt="" style="${plein}">`}</div><i class="cam-voile"></i><i class="cam-ombre"></i></div>`;
+    const cadre = plan.firstChild, monde = cadre.firstChild, dessus = grand && !fond ? null : monde.lastChild;
     if (scene) { scene.className = 'cam-scene'; scene.style.cssText = plein; monde.appendChild(scene); }
     if (givre > .01) { const g = document.createElement('i'); g.className = 'cam-givre'; g.style.opacity = givre; cadre.appendChild(g); }
     // le texte de la carte, par-dessus le mouvement
@@ -581,7 +609,7 @@
         const g = cadre.querySelector('.cam-givre'); if (g) a(g, [{ opacity: givre }, { opacity: 0 }], { duration: D * .5 });
       } else {
         a(voile, [{ opacity: 1 }, { opacity: 0 }], { duration: D * .6 }); a(ombre, [{ opacity: 0 }, { opacity: 1 }]); a(texte, [{ opacity: 1 }, { opacity: 0 }], { duration: D * .22 });
-        if (dessus) a(dessus, [{ opacity: 0 }, { opacity: 1 }], { duration: D * .3 });
+        if (dessus) a(dessus, [{ opacity: 0 }, { opacity: 1 }], { duration: D * (grand ? .45 : .3), easing: 'ease-out' });
       }
       return Promise.all(tout.map(x => x.finished)).catch(() => {});
     };
@@ -589,9 +617,13 @@
   }
   async function grandeMeteo(pos, j, ville) {
     if (document.querySelector('.xm-fenetre') || document.documentElement.classList.contains('vt-meteo')) return;
-    const vueEntree = choixIllu(ciel(j.current.weather_code, !!j.current.is_day)[1], !!j.current.is_day, j), vue = matchMedia('(min-width: 900px)').matches ? vueEntree?.large : '', vueDepart = vue;
+    const vueEntree = choixIllu(ciel(j.current.weather_code, !!j.current.is_day)[1], !!j.current.is_day, j), vue = matchMedia('(min-width: 900px)').matches ? vueEntree?.large : '';
+    // À l'ouverture, le paysage est vide et la promeneuse arrive à pied. Sans vidéo (mouvements réduits, économie de données), elle est déjà là.
+    const fixe = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData, arrive = !fixe && !!(vue ? vueEntree?.largeEntree && vueEntree.largeVide : vueEntree?.entree && vueEntree.vide);
+    const vueDepart = arrive ? (vue ? vueEntree.largeVide : vueEntree.vide) : vue || vueEntree?.url;
+    if (arrive) fetch(vue ? vueEntree.largeEntree : vueEntree.entree).catch(() => {});   // le film se prépare pendant que la caméra avance
     // le paysage est décodé avant de partir : la transition ne montre jamais un trou
-    await Promise.race([Promise.all((vue ? [vueDepart, vue.replace('.webp', '-flou.webp')] : [vueEntree?.url]).filter(Boolean).map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })), new Promise(f => setTimeout(f, 700))]);
+    await Promise.race([Promise.all((vue ? [vueDepart, vue.replace('.webp', '-flou.webp')] : [vueDepart]).filter(Boolean).map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })), new Promise(f => setTimeout(f, 700))]);
     const c = j.current, d = j.daily, h = j.hourly, [txt, type] = ciel(c.weather_code, !!c.is_day), { esc } = R();
     const maintenant = Date.now(), i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= maintenant - 36e5));
     const heures = h.time.slice(i0, i0 + 25).map((t, k) => ({ t, temp: h.temperature_2m[i0 + k], code: h.weather_code[i0 + k], pluie: h.precipitation_probability?.[i0 + k], mm: h.precipitation?.[i0 + k] || 0, jour: h.is_day?.[i0 + k] }));
@@ -634,10 +666,10 @@
       </div></div>`;
     const carteAccueil = () => { const e = document.querySelector('.mc-decor'); if (!e) return null; const q = e.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight && q.width ? e : null; };
     if (vue) fond.classList.add('immersive'); else fond.classList.add('xm-plein');
-    const illuFixe = fond.querySelector('.xm-decor .xm-illu'); if (illuFixe && !vue && vueEntree) illuFixe.src = vueEntree.url;
+    const illuFixe = fond.querySelector('.xm-decor .xm-illu'); if (illuFixe && !vue && vueEntree) illuFixe.src = vueDepart;
     let retirerVerre = () => {};
     const large = matchMedia('(min-width: 900px)').matches;
-    const vole = !matchMedia('(prefers-reduced-motion: reduce)').matches && (vue || vueEntree?.url) && carteAccueil() ? camera(carteAccueil(), { vide: vueEntree.url, nuit: !vue && vueEntree.nuit, versCarte: false, grand: !!vue }) : null;
+    const vole = !matchMedia('(prefers-reduced-motion: reduce)').matches && (vue || vueEntree?.url) && carteAccueil() ? camera(carteAccueil(), { vide: vueDepart, nuit: !vue && vueEntree.nuit, versCarte: false, grand: !!vue, fond: arrive }) : null;
     const videoCarte = () => [...(carteAccueil()?.querySelectorAll('video') || [])].find(v => v.readyState > 1), instant = videoCarte()?.currentTime || 0;   // le plein écran reprend la vidéo de la carte à la même image
     const envol = async () => {   // la caméra avance ; les prévisions arrivent par-dessus, puis la vraie scène prend la place
       fond.classList.add('xm-vol'); document.body.append(vole.plan, fond); fond.querySelector('.xm-decor .xm-illu')?.classList.add('ok', 'vite'); if (vue) retirerVerre = poserVerre(fond, vue, !!c.is_day);
@@ -646,7 +678,7 @@
       await fond.querySelector('.xm-decor .xm-illu')?.decode().catch(() => {}); fond.classList.remove('xm-vol'); fond.classList.add('posee'); document.body.classList.add('x-sans-defilement'); requestAnimationFrame(() => requestAnimationFrame(() => vole.plan.remove()));
     };
     const ouverte = vole ? envol() : metamorphose(carteAccueil(), () => fond.isConnected ? fond.querySelector('.xm-decor') : null, () => { fond.querySelector('.xm-illu')?.classList.add('ok', 'vite'); document.body.appendChild(fond); document.body.classList.add('x-sans-defilement'); if (vue) retirerVerre = poserVerre(fond, vue, !!c.is_day); });
-    let scene = null, partie = false; ouverte.then(() => { if (!partie) scene = animerCiel(fond.querySelector('.xm-decor'), type, !!c.is_day, j, false, !!vue, instant); });
+    let scene = null, partie = false; ouverte.then(() => { if (!partie) scene = animerCiel(fond.querySelector('.xm-decor'), type, !!c.is_day, j, arrive, !!vue, arrive ? 0 : instant); });
     // les cartes apparaissent l'une après l'autre
     fond.querySelectorAll('.xm-apparait, .xm-carte').forEach((el, i) => el.style.animationDelay = `${(vole ? vue ? .36 : .24 : .08) + i * 0.045}s`);
     // l'heure actuelle au début de la bande horaire

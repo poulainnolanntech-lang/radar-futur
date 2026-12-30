@@ -1666,21 +1666,18 @@
     document.body.classList.remove('assistant-ouvert'); document.body.classList.add('conversation-rangee'); orbes.forEach(x => x.eveil(false));
     perle()?.remove(); $('#bouton-chercher').insertAdjacentHTML('beforebegin', '<button type="button" class="ia-perle" id="ia-perle" aria-label="Reprendre la conversation" title="Reprendre la conversation"><span class="icone-ia" aria-hidden="true"></span></button>');
     const b = perle(); b.onclick = () => rouvrir(); b.classList.toggle('reflechit', document.body.classList.contains('ia-reflechit'));
-    const q = barre.getBoundingClientRect(), but = q.left + q.width / 2, naitre = () => { b.style.opacity = ''; if (!mouvementReduit()) b.animate([{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1.22)', offset: .45 }, { transform: 'scale(.94)', offset: .72 }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'ease-out' }); };
+    const q = barre.getBoundingClientRect(), but = q.left + q.width / 2, c = centre(b), naitre = () => { b.style.opacity = ''; if (!mouvementReduit()) sourdre($('.icone-ia', b), q.bottom - c.y); };
     b.style.opacity = 0; p.classList.add('avant-eau');
-    if (eau('envol', { d, i0, but, plafond: q.bottom - 1 }, { debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => courantBarre(but, centre(b).x, naitre) })) return;
+    if (eau('envol', { d, i0, but, plafond: q.bottom - 1, px: c.x, py: c.y }, { debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => navigator.vibrate?.(10), perle: naitre })) return;
     p.hidden = true; p.classList.remove('avant-eau'); p.style.translate = ''; naitre();
   }
   // la goutte arrive lancée : au moment du choc, la vraie orbe prend sa place et encaisse. Tout bouge encore, on ne voit pas d'échange
   const reveilOrbe = () => { document.body.classList.remove('orbe-eau'); if (!mouvementReduit()) $('#assistant-ouvrir').animate([{ transform: 'translateY(5px) scale(1.13, .85)' }, { transform: 'translateY(-4px) scale(.94, 1.07)', offset: .3 }, { transform: 'translateY(1px) scale(1.03, .975)', offset: .58 }, { transform: 'scale(.995, 1.005)', offset: .8 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' }); };
-  // la lumière de la goutte court à l'intérieur de la barre, du point d'impact jusqu'à la perle
-  function courantBarre(x, but, arrive) {
-    const barre = $('#entete'), q = barre.getBoundingClientRect(); navigator.vibrate?.(10);
-    const lit = document.createElement('span'); lit.className = 'ia-courant'; lit.setAttribute('aria-hidden', 'true'); lit.innerHTML = '<i></i><i></i>'; barre.prepend(lit);
-    const [onde, trait] = lit.children, de = x - q.left, a = but - q.left; onde.style.left = trait.style.left = `${de}px`;
-    onde.animate([{ transform: 'translate(-50%, 0) scale(.2, .5)', opacity: 0 }, { transform: 'translate(-50%, 0) scale(1.1, 1)', opacity: 1, offset: .25 }, { transform: 'translate(-50%, 0) scale(3.4, 1)', opacity: 0 }], { duration: 720, easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
-    trait.animate([{ transform: 'translate(-50%, 0) scaleX(.4)', opacity: 0 }, { transform: 'translate(-50%, 0) scaleX(1)', opacity: 1, offset: .22 }, { transform: `translate(calc(-50% + ${(a - de) * .55}px), 0) scaleX(1.8)`, opacity: 1, offset: .6 }, { transform: `translate(calc(-50% + ${a - de}px), 0) scaleX(.35)`, opacity: .9 }], { duration: 560, delay: 90, easing: 'cubic-bezier(.45, 0, .35, 1)', fill: 'both' });
-    setTimeout(arrive, 570); setTimeout(() => lit.remove(), 900);
+  // La perle sort de l'eau : elle perce le bas de la barre, aplatie comme une bulle qui affleure, puis se redresse et se pose avec le ressort d'une vraie goutte.
+  function sourdre(e, fond) {
+    const n = 34, l = [], b = e.parentElement; b.style.clipPath = `inset(-40px -40px ${-(fond - b.offsetHeight / 2)}px -40px)`;
+    for (let i = 0; i <= n; i++) { const t = i / n, s = 1 - Math.exp(-6.2 * t) * (Math.cos(11.5 * t) + .54 * Math.sin(11.5 * t)), r = 1 - s; l.push({ transform: `translateY(${(fond + 5) * r}px) scale(${1 + .34 * r}, ${1 - .66 * Math.min(r, 1)})`, opacity: Math.min(1, t * 9) }); }
+    e.animate(l, { duration: 640, easing: 'linear' }).finished.catch(() => {}).then(() => { b.style.clipPath = ''; });
   }
   function rouvrir() {
     const b = perle(); if (!b) return basculerAssistant(true);

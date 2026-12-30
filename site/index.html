@@ -22,16 +22,16 @@
   <meta name="twitter:image" content="https://poulainnolanntech-lang.github.io/radar-futur/images-site/partage.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Radar Futur","url":"https://poulainnolanntech-lang.github.io/radar-futur/","inLanguage":"fr","description":"Actualité high-tech, tests et comparatifs expliqués en français."}</script>
   <link rel="icon" href="icones/icone-192.png?v=planete" type="image/png" sizes="192x192">
-  <link rel="icon" href="icones/favicon-64.png?v=2026-12-30-r91" type="image/png">
+  <link rel="icon" href="icones/favicon-64.png?v=2026-12-30-r92" type="image/png">
   <link rel="manifest" href="manifest.webmanifest?v=planete">
-  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png?v=2026-12-30-r91">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png?v=2026-12-30-r92">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Radar Futur">
   <link rel="alternate" type="application/rss+xml" title="Radar Futur" href="rss.xml">
   <link rel="preload" as="font" type="font/woff2" href="fontes/titre.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2026-12-30-r91">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-30-r92">
   <script>try { const r = document.documentElement, l = k => JSON.parse(localStorage.getItem('rf-' + k));
     const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || /RadarFuturApp/.test(navigator.userAgent);
     r.classList.add('attend');   /* jusqu'à ce que la page soit prête derrière l'ouverture */
@@ -54,7 +54,7 @@
       const dire = x => { o.etat = x; if (x === 'vit') { d.classList.add('vit'); r.classList.add('derriere'); } else r.classList.remove('derriere'); o.dire?.(x); };
       if (r.classList.contains('natif') || r.classList.contains('sans-demarrage')) { d.remove(); o.etat = 'aucune'; return; }
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dire('panne'); return; }
-      const l = innerWidth, h = innerHeight, reglages = { l, h, dpr: Math.min(devicePixelRatio || 1, l < 900 ? 2.5 : 1.25), base: new URL('images-site/', location.href).href }, src = 'js/ouverture.js?v=2026-12-30-r91';
+      const l = innerWidth, h = innerHeight, reglages = { l, h, dpr: Math.min(devicePixelRatio || 1, l < 900 ? 2.5 : 1.25), base: new URL('images-site/', location.href).href }, src = 'js/ouverture.js?v=2026-12-30-r92';
       try {
         if (!toile.transferControlToOffscreen || !window.Worker) throw 0;
         const w = new Worker(src), t = toile.transferControlToOffscreen(); w.onmessage = e => { dire(e.data); if (e.data === 'fini' || e.data === 'panne') setTimeout(() => w.terminate(), 100); }; w.onerror = () => dire('panne');
@@ -66,7 +66,7 @@
   <header class="entete lentille" id="entete">
     <button class="icone-bouton" id="bouton-retour" type="button" aria-label="Retour" title="Retour" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <a class="logo" href="#/" aria-label="Radar Futur, accueil">
-      <img class="logo-img" src="images-site/logo-site.webp?v=2026-12-30-r91" width="42" height="42" alt="">
+      <img class="logo-img" src="images-site/logo-site.webp?v=2026-12-30-r92" width="42" height="42" alt="">
       <span class="logo-nom">Radar Futur</span>
     </a>
     <nav class="nav-principale" id="nav-principale" aria-label="Sections">
@@ -148,13 +148,13 @@
     <button type="button" class="icone-bouton" id="installer-non" aria-label="Plus tard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 
-  <script src="js/config.js?v=2026-12-30-r91"></script>
-  <script src="js/orbe.js?v=2026-12-30-r91"></script>
-  <script src="js/liquide.js?v=2026-12-30-r91"></script>
-  <script src="js/produits.js?v=2026-12-30-r91"></script>
-  <script src="js/trouver.js?v=2026-12-30-r91"></script>
-  <script src="js/app.js?v=2026-12-30-r91"></script>
-  <script src="js/extras.js?v=2026-12-30-r91"></script>
-  <script src="js/explorer.js?v=2026-12-30-r91"></script>
+  <script src="js/config.js?v=2026-12-30-r92"></script>
+  <script src="js/orbe.js?v=2026-12-30-r92"></script>
+  <script src="js/liquide.js?v=2026-12-30-r92"></script>
+  <script src="js/produits.js?v=2026-12-30-r92"></script>
+  <script src="js/trouver.js?v=2026-12-30-r92"></script>
+  <script src="js/app.js?v=2026-12-30-r92"></script>
+  <script src="js/extras.js?v=2026-12-30-r92"></script>
+  <script src="js/explorer.js?v=2026-12-30-r92"></script>
 </body>
 </html>
