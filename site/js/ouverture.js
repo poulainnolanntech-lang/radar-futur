@@ -52,35 +52,41 @@ vec4 ouverture(vec2 p, float t, float e, float coin) {
   float passe = mod(tour - ang, 2.0 * PI), chaud = exp(-passe * 1.55) * doux(2.0 * PI, 2.0 * PI - 0.05, passe);
   float presence = doux(0.12, 0.45, t) * (1.0 - doux(1.12, 1.66, t)),
     vu = clamp(doux(0.34, 1.16, t) * (0.35 + 0.65 * doux(0.75, 1.3, t)) + chaud * presence * 0.75 * doux(0.2, 0.6, t), 0.0, 1.0), rayonR = 0.70 * sortie3((t - 0.05) / 0.7);
+  if (presence > 0.0 && dist < 0.80) {
   float cercles = 0.0; for (int i = 1; i < 4; i++) { float rr = rayonR * (0.40 + 0.20 * float(i)), l = abs(dist - rr); cercles += (0.0013 / (l + 0.0013)) * exp(-l * 60.0) * (0.10 + 1.1 * chaud); }
   float dansR = doux(rayonR + 0.004, rayonR - 0.004, dist), profil = 0.35 + 0.65 * doux(0.15, rayonR + 0.001, dist);
   float ligne = min(passe, 2.0 * PI - passe) * max(dist, 0.02), faisceau = (chaud * chaud * 0.42 * profil + (0.0030 / (ligne + 0.0030)) * exp(-ligne * 26.0) * 0.95) * dansR;
   col += presence * (cercles * vec3(0.45, 0.80, 1.0) + faisceau * mix(vec3(0.35, 0.86, 1.0), vec3(0.50, 0.42, 1.0), doux(0.15, 0.75, dist) * (1.0 - chaud * 0.6)));
+  }
 
   // planète : elle prend forme derrière le faisceau, d'abord liquide, puis nette
   float flou = (1.0 - vu) + 0.9 * exp(-max(t - 0.2, 0.0) * 3.6), taille = mix(1.10, 1.0, arrivee) - 0.012 * sin(clamp((t - 1.30) / 0.45, 0.0, 1.0) * PI);
-  vec2 u = q / taille, onde = 0.017 * flou * vec2(sin(u.y * 9.0 + t * 7.0), cos(u.x * 8.0 - t * 6.0)), dr = normalize(u + 1e-4) * (0.0015 + 0.016 * flou * step(0.001, 1.0 - vu * 0.999));
-  vec4 pl = planete(u + onde), r1 = planete(u + onde + dr), b1 = planete(u + onde - dr); pl.r = mix(pl.r, r1.r, 0.7); pl.b = mix(pl.b, b1.b, 0.7); pl.a = max(pl.a, max(pl.r, pl.b));
-  float net = vu * (1.0 - doux(0.10, 0.62, e));
-  vec3 brule = pl.rgb * chaud * presence * 0.75 + vec3(0.30, 0.75, 1.0) * pl.a * chaud * presence * 0.22;
-  float couvre = pl.a * net;
+  vec2 u = q / taille; vec4 pl = vec4(0.0), st = vec4(0.0); vec3 brule = vec3(0.0), anneau = vec3(0.0), flash = vec3(0.0); float net = vu * (1.0 - doux(0.10, 0.62, e));
+  if (max(abs(u.x), abs(u.y)) < 0.60 && e < 0.63) {
+  vec2 onde = 0.017 * flou * vec2(sin(u.y * 9.0 + t * 7.0), cos(u.x * 8.0 - t * 6.0)), dr = normalize(u + 1e-4) * (0.0015 + 0.016 * flou * step(0.001, 1.0 - vu * 0.999));
+  pl = planete(u + onde); vec4 r1 = planete(u + onde + dr), b1 = planete(u + onde - dr); pl.r = mix(pl.r, r1.r, 0.7); pl.b = mix(pl.b, b1.b, 0.7); pl.a = max(pl.a, max(pl.r, pl.b));
+  brule = pl.rgb * chaud * presence * 0.75 + vec3(0.30, 0.75, 1.0) * pl.a * chaud * presence * 0.22;
 
   // lumière qui court sur l'anneau, de l'arrière vers l'étoile
   vec2 a = u - ANNEAU; a = vec2(a.x * INCL.x + a.y * INCL.y, -a.x * INCL.y + a.y * INCL.x) / AXES;
   float ra = length(a), rb = (ra - 1.0) * 9.0, aa = atan(a.y, a.x), cycle = t < 2.3 ? doux(0.92, 1.58, t) : fract((t - 2.3) / 2.6), phase = mix(3.55, -0.35, cycle), ec = abs(mod(aa - phase + PI, 2.0 * PI) - PI);
   float bande = exp(-rb * rb), devant = max(step(0.0, a.y), step(RAYON, length(u - PLANETE)));
   float gl = exp(-ec * ec * 16.0) * sin(clamp(cycle, 0.0, 1.0) * PI) * devant;
-  vec3 anneau = (bande * 1.1 + exp(-abs(ra - 1.0) * 7.0) * 0.45) * gl * vec3(0.75, 0.92, 1.0) * vu;
+  anneau = (bande * 1.1 + exp(-abs(ra - 1.0) * 7.0) * 0.45) * gl * vec3(0.75, 0.92, 1.0) * vu;
 
   // étoile : elle s'allume quand la lumière l'atteint
   float te = t - 1.50, et = ressort(te * 1.25), scint = 1.0 + 0.05 * sin(t * 4.0);
-  vec2 v = (u - ETOILE) / max(et * scint, 0.001); vec4 st = et > 0.01 ? etoile(v) : vec4(0.0);
-  float ecl = te > 0.0 ? exp(-te * 4.2) : 0.0; vec2 w = abs(u - ETOILE);
-  vec3 flash = ecl * (vec3(0.85, 0.93, 1.0) * (exp(-w.y * 190.0 - w.x * 7.0) + exp(-w.x * 190.0 - w.y * 9.0)) + vec3(0.45, 0.65, 1.0) * exp(-dot(w, w) * 60.0) * 0.8 + vec3(0.12, 0.20, 0.42) * exp(-dot(w, w) * 5.0));
+  vec2 v = (u - ETOILE) / max(et * scint, 0.001); if (et > 0.01) st = etoile(v);
+  }
+  float ecl = t > 1.50 ? exp((1.50 - t) * 4.2) : 0.0;
+  if (ecl > 0.004) { vec2 w = abs(u - ETOILE);
+    flash = ecl * (vec3(0.85, 0.93, 1.0) * (exp(-w.y * 190.0 - w.x * 7.0) + exp(-w.x * 190.0 - w.y * 9.0)) + vec3(0.45, 0.65, 1.0) * exp(-dot(w, w) * 60.0) * 0.8 + vec3(0.12, 0.20, 0.42) * exp(-dot(w, w) * 5.0));
+    float lo = length(w) - 1.35 * sortie3((t - 1.50) / 0.95); flash += ecl * ecl * exp(-lo * lo * 420.0) * vec3(0.22, 0.42, 0.85) * 0.55; }
+  float couvre = pl.a * net;
 
   // nom : il se découvre de gauche à droite, avec un reflet
   vec2 n = p - vec2(0.0, 0.565 - 0.018 * (1.0 - sortie3((t - 1.18) / 0.6))); float x = n.x / 0.66 + 0.5, f = (t - 1.16) / 0.62 * 1.35, vuN = doux(x, x + 0.35, f) * (1.0 - doux(0.0, 0.22, e));
-  float nom = texte(vec2(x, n.y / 0.66)) * vuN; float xr = (x - (f - 0.18)) * 7.0, reflet = exp(-xr * xr);
+  float nom = vuN > 0.0 && abs(n.y) < 0.09 ? texte(vec2(x, n.y / 0.66)) * vuN : 0.0; float xr = (x - (f - 0.18)) * 7.0, reflet = exp(-xr * xr);
   vec3 cNom = mix(vec3(0.93, 0.96, 1.0), vec3(0.62, 0.88, 1.0), reflet);
 
   float reste = 1.0 - doux(0.0, 0.40, e);

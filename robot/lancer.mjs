@@ -41,6 +41,12 @@ const DEBUT = Date.now();
 const LIMITE_TOTALE = DEBUT + 19 * 60000;   // le travail GitHub est coupe a 30 min : au-dela de 19 min, on saute les etapes lentes et on enregistre
 const tempsRestant = () => Date.now() < LIMITE_TOTALE;
 
+// « Où en est cette technologie ? » n'a de sens que pour une technologie ou un produit : jamais pour un rachat, une loi, un piratage ou un événement
+const SUJETS = ['technologie', 'produit', 'entreprise', 'evenement', 'loi', 'incident', 'etude'];
+function etapeTechno(r) {
+  const sujet = SUJETS.find(s => String(r?.sujet || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().startsWith(s)) || null;
+  return { ...(sujet ? { sujet } : {}), maturite: (!sujet || sujet === 'technologie' || sujet === 'produit') && r?.maturite || 'non précisé' };
+}
 async function lireJSON(f, defaut) {
   try { return JSON.parse(await readFile(f, 'utf8')); } catch { return defaut; }
 }
@@ -313,7 +319,7 @@ async function principal() {
       ...(r?.lieu && isFinite(Number(r.lieu.lat)) && isFinite(Number(r.lieu.lon)) && (Number(r.lieu.lat) || Number(r.lieu.lon)) && r.lieu.nom ? { lieu: { nom: couper(r.lieu.nom, 60), lat: +Number(r.lieu.lat).toFixed(3), lon: +Number(r.lieu.lon).toFixed(3) } } : {}),
       ...(Array.isArray(r?.produits) && r.produits.length ? { produitsCites: r.produits.filter(p => p && p.nom).slice(0, 2).map(p => ({ nom: couper(p.nom, 80) })) } : {}),
       modeleIA: r?.modele || null,
-      maturite: r?.maturite || 'non précisé',
+      ...etapeTechno(r),
       redaction: r ? 'ia' : 'extrait',
       langueOrigine: premier.source.langue,
       rubrique: rubriques.some(x => x.id === r?.rubrique) ? r.rubrique : s.rubrique,
@@ -369,7 +375,7 @@ async function principal() {
         details: r.fonctionnement || r.applications ? { fonctionnement: r.fonctionnement, innovation: r.innovation, applications: r.applications, limites: r.limites } : p.details,
         format: r.format || p.format, modeleIA: r.modele || p.modeleIA,
         rubrique: rubriques.some(x => x.id === r.rubrique) ? r.rubrique : p.rubrique,
-        maturite: r.maturite || 'non précisé', redaction: 'ia', majLe: new Date(MAINTENANT).toISOString(), sourcesRedigees: p.sources.length
+        ...etapeTechno(r), redaction: 'ia', majLe: new Date(MAINTENANT).toISOString(), sourcesRedigees: p.sources.length
       });
       if (r.doute) {
         publies = publies.filter(x => x.id !== p.id);

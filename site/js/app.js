@@ -65,7 +65,11 @@
   const favoris = new Set(memoire.lire('favoris', []));
   let copiesFavoris = memoire.lire('favoris-copies', {});      // copie des articles enregistrés : lisibles même archivés ou hors ligne
   const estFavori = id => favoris.has(id);
-  const allege = a => ({ id: a.id, titre: a.titre, chapo: a.chapo, resume: a.resume, corps: a.corps, rubrique: a.rubrique, date: a.date, sources: a.sources, image: a.image, galerie: a.galerie, format: a.format, redaction: a.redaction, details: a.details, lexique: a.lexique, maturite: a.maturite, langueOrigine: a.langueOrigine });
+  // « Où en est cette technologie ? » : seulement quand l'article parle d'une technologie ou d'un produit. Le robot l'indique (sujet) ;
+  // pour les articles d'avant, on se fie au titre : rachat, procès, loi, piratage, tir de fusée, chiffres… → rien.
+  const PAS_TECHNO = /cyberattaqu|pirat|\bfaille|fuite|vulnérab|rançon|compromis|\bvol(?:s|é|ée|és|ées)?\b|malware|arnaque|\bpanne|hack|espionn|rach[eè]t|rachat|acqui(?:ert|sition)|\bfusion\b|\blève\b|levée|milliard|\bmillions?\b|bourse|actionnaire|chiffre d|résultats|licenci|supprim|recrut|nomm|\bpdg\b|patron|gouvernance|partenariat|\baccords?\b|\balliance|investi|procès|accus|condamn|plainte|justice|juge|tribunal|amende|enquête|autori[ts]|bruxelles|commission|\bue\b|union europ|\blois?\b|r[eéè]glement|interdi|\btax|sanction|régul|export|gouvernement|élection|états-unis|réussit|décoll|\btirs?\b|satellites?\b|mission|\bsalon\b|\bces\b|conférence|anniversaire|étude|sondage|\brapport\b|marché|ventes|part de|coûts?|pénurie|flambée|hausse|baisse|\bprix\b|\bannée|tensions|menace|concurren|stratégie|objectifs|réorganis|fermet|usine|emploi|démission|rumeur|clarifie|dépasse|devance|domine|bilan|histori|\bcontre\b|fin de|arrêt|abandon|propose|interpell|installe|assurance|guerre|débat|réclam|face (?:à|aux?)|\bquand\b|pourquoi|rappel|incendie|croissance|discussion|recommand|politique|maintient|renforce|bascule|inquiét|critiqu|danger|limites|résolu|normes|impose|certificat|enrager|bugs?\b|crible|vision|s'annonce|décisive|exploration|surpris|comportement|surveillance|question|retour|défend|étudiant|développeurs font/i, ARRIVE = /(?:^|[^a-zà-ü])(?:lance|dévoile|présente|annonce|arrive|débarque|disponible|sort|nouve(?:au|l|lle|aux|lles)|teste|prototype|premi(?:er|ère)|prépare|développe|crée|invente|met au point|robot|batterie|puce|processeur|écran|application|modèle)/i;
+  const parleDeTechno = a => a.sujet ? a.sujet === 'technologie' || a.sujet === 'produit' : !PAS_TECHNO.test(a.titre || '') && ARRIVE.test(a.titre || '');
+  const allege = a => ({ id: a.id, titre: a.titre, chapo: a.chapo, resume: a.resume, corps: a.corps, rubrique: a.rubrique, date: a.date, sources: a.sources, image: a.image, galerie: a.galerie, format: a.format, redaction: a.redaction, details: a.details, lexique: a.lexique, sujet: a.sujet, maturite: a.maturite, langueOrigine: a.langueOrigine });
   const basculerFavori = a => {
     if (favoris.has(a.id)) { favoris.delete(a.id); delete copiesFavoris[a.id]; } else { favoris.add(a.id); copiesFavoris[a.id] = allege(a); }
     memoire.ecrire('favoris', [...favoris]); memoire.ecrire('favoris-copies', copiesFavoris);
@@ -392,7 +396,7 @@
     const r = rubrique(a.rubrique), d = a.details || {};
     const encadres = [['fonctionnement', 'Comment ça marche'], ['innovation', 'Ce qui est nouveau'], ['applications', 'À quoi ça sert'], ['limites', 'Les limites']]
       .filter(([k]) => precise(d[k] || a[k])).map(([k, t]) => `<div><h3>${t}</h3><p>${esc(d[k] || a[k])}</p></div>`).join('');
-    const iMat = MATURITES.findIndex(([k]) => norm(a.maturite).startsWith(k.slice(0, 6)));
+    const iMat = parleDeTechno(a) ? MATURITES.findIndex(([k]) => norm(a.maturite).startsWith(k.slice(0, 6))) : -1;
     const paragraphes = Array.isArray(a.corps) && a.corps.length ? a.corps : [a.resume];
     const test = etat.tests.find(x => (x.articles || []).includes(a.id));
     const videos = (a.videos || []).filter(v => /^[\w-]{11}$/.test(v));
@@ -416,7 +420,7 @@
         <div class="texte-original">${a.chapo ? `<p class="resume-lead">${esc(a.resume)}</p>` : ''}${paragraphes.map((p, i) => `<p data-i="${i}">${esc(p)}</p>`).join('')}</div>
       </div>
       ${encadres ? `<div class="encadres">${encadres}</div>` : ''}
-      ${iMat >= 0 ? `<h2 class="titre-bloc">Où en est cette technologie ?</h2><div class="maturite">${MATURITES.map(([, t], i) => `<span class="${i === iMat ? 'actif' : i < iMat ? 'fait' : ''}">${t}</span>`).join('')}</div>` : ''}
+      ${iMat >= 0 ? `<h2 class="titre-bloc">Où en est ${a.sujet === 'produit' ? 'ce produit' : 'cette technologie'} ?</h2><div class="maturite">${MATURITES.map(([, t], i) => `<span class="${i === iMat ? 'actif' : i < iMat ? 'fait' : ''}">${t}</span>`).join('')}</div>` : ''}
       ${videos.length ? `<h2 class="titre-bloc">En vidéo</h2>${videos.map(v => `<div class="video"><button type="button" class="video-facade" data-video="${v}" style="background-image:url(https://i.ytimg.com/vi/${v}/hqdefault.jpg)" aria-label="Lire la vidéo"></button></div>`).join('')}` : ''}
       ${Array.isArray(a.galerie) && a.galerie.length ? `<h2 class="titre-bloc">En images</h2><div class="galerie">${a.galerie.filter(g => /^https:\/\//.test(g.url || '')).map(g => `<figure><button type="button" class="galerie-img" data-grand="${esc(photo(g.url, 1800))}">${imgPhoto(g.url, 640, 'loading="lazy" decoding="async"')}</button><figcaption>${g.lien ? `<a href="${esc(lienSur(g.lien))}" target="_blank" rel="noopener noreferrer">${esc(g.credit || '')}</a>` : esc(g.credit || '')}</figcaption></figure>`).join('')}</div>` : ''}
       <div id="produits-cites"></div>

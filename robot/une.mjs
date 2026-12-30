@@ -11,7 +11,7 @@ const une = {
   meta, rubriques,
   // les 160 plus récents ont leur chapô et leurs sources ; les anciens gardent juste de quoi s'afficher en carte
   articles: articles.map(a => rang.get(a.id) < 160
-    ? { ...garder(a, ['id', 'titre', 'chapo', 'image', 'format', 'rubrique', 'niveau', 'meconnue', 'date', 'majLe', 'score', 'lieu', 'maturite', 'redaction']), resume: String(a.resume || '').slice(0, 320), sources: noms(a.sources), mots: mots(a) }
+    ? { ...garder(a, ['id', 'titre', 'chapo', 'image', 'format', 'rubrique', 'niveau', 'meconnue', 'date', 'majLe', 'score', 'lieu', 'sujet', 'maturite', 'redaction']), resume: String(a.resume || '').slice(0, 320), sources: noms(a.sources), mots: mots(a) }
     : { ...garder(a, ['id', 'titre', 'format', 'rubrique', 'niveau', 'date']), ...(a.image?.url ? { image: { url: a.image.url } } : {}), ...(a.lieu ? { lieu: a.lieu } : {}), resume: '', sources: [], nb: noms(a.sources).filter(s => !s.verification).length || (a.sources || []).length, mots: mots(a) }),
   tests: tests.map(({ sources, caracteristiques, rivaux, pourQui, pointsForts, pointsFaibles, criteres, ...t }) => ({ ...t, sources: noms(sources), criteres: (criteres || []).map(({ commentaire, ...c }) => c) })),
   comparatifs: comparatifs.map(({ sources, tableau, pourA, pourB, pourQui, ...c }) => ({ ...c, sources: noms(sources) }))

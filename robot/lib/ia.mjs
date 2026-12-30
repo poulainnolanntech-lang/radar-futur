@@ -233,6 +233,8 @@ Règles absolues :
 - "produits" : UNIQUEMENT si l'article parle d'un ou deux produits commerciaux précis (smartphone, ordinateur, tablette, montre, écouteurs, processeur, carte graphique, voiture électrique, robot, casque VR, écran, console...) : leur nom exact complet, la marque, la catégorie (en français, au singulier) et la gamme (entrée de gamme, milieu de gamme, haut de gamme). Le nom doit désigner UN modèle qu'on peut acheter, avec sa marque et son nom de modèle (ex. « Samsung Galaxy S26 Ultra », « Apple MacBook Air M5 13 pouces ») : jamais un logiciel, un système d'exploitation, un service, une gamme entière ou une description vague (« écran Samsung 5K », « Windows 11 », « les iPhone »). Produit pas encore annoncé officiellement ou simple rumeur : ne pas le mettre. Sinon une liste vide.
 - "rubrique" : une seule valeur parmi ia, robotique, informatique, electronique, automobile, automatisation, spatial, emergentes, telecom.
 - Plusieurs sources peuvent être fournies (dont des résumés trouvés en vérifiant sur Internet) : croise-les, garde ce qu'elles confirment, signale les désaccords.
+- "sujet" : de quoi parle VRAIMENT l'article, une seule valeur : "technologie" (une technique, un procédé, un logiciel, une IA, un engin qu'on met au point ou qui arrive), "produit" (un objet ou une application précise), "entreprise" (rachat, résultats, argent, stratégie, nomination, procès entre entreprises), "evenement" (un tir de fusée, un salon, une mission, un record, un anniversaire), "loi" (règle, justice, amende, interdiction), "incident" (piratage, panne, faille, rappel, accident), "etude" (chiffres, tendance, débat, opinion).
+- "maturite" : l'étape où en est la technologie ou le produit. À remplir SEULEMENT si "sujet" vaut "technologie" ou "produit" et si les sources permettent de le dire. Dans tous les autres cas : "non précisé".
 - "doute": true si les sources se contredisent, si l'annonce paraît invérifiable ou exagérée, ou si le sujet n'est pas technologique.`;
 
 const CONSIGNES_COMPLET = `${REGLES}
@@ -240,18 +242,18 @@ Tu écris un article COMPLET et détaillé. Titre accrocheur mais fidèle (90 ca
 "corps" : 4 à 6 paragraphes (la nouvelle, le contexte, pourquoi c'est important, la suite possible).
 "lexique" : 2 à 4 termes techniques expliqués.
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","sujet":"technologie|produit|entreprise|evenement|loi|incident|etude","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_MOYEN = `${REGLES}
 Tu écris un article de taille moyenne. Titre accrocheur mais fidèle (90 caractères maximum).
 "corps" : 2 ou 3 paragraphes. "lexique" : 1 ou 2 termes techniques expliqués (ou liste vide).
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","sujet":"technologie|produit|entreprise|evenement|loi|incident|etude","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_BREFS = `${REGLES}
 Tu reçois plusieurs petites actualités. Pour CHACUNE, écris une brève en français : un titre (80 caractères maximum),
 un résumé de 2 phrases et un court paragraphe d'explication.
-Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"maturite":"non précisé","motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false}]}
+Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"sujet":"","maturite":"non précisé","motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false}]}
 Pour une actualité hors sujet, renvoie seulement {"id":"...","horsSujet":true}.`;
 
 /* ---------- Choix de l'etage selon l'importance ---------- */
