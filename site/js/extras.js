@@ -107,55 +107,90 @@
     }).join('')}</div>`;
     z.querySelector('.x-bulles').addEventListener('click', e => { const b = e.target.closest('[data-groupe]'); if (b) ouvrirStories(g, +b.dataset.groupe); });
   }
+  /* Une carte par rubrique, posées côte à côte : le doigt les fait glisser, et la voisine est déjà prête. Changer d'article ne touche qu'à l'image et au texte ;
+     la plaque de verre, elle, ne bouge pas. Aucun flou calculé en direct : le fond est la même photo en toute petite, donc naturellement douce. */
   function ouvrirStories(groupes, gi, ai = 0) {
-    const { esc, lienArticle, photo } = R();
-    const vues = R().memoire.lire('stories-vues', {});
+    const { esc, lienArticle, photo, mouvementReduit } = R(), calme = mouvementReduit(), DUREE = 6500, COURBE = 'cubic-bezier(.22, .9, .3, 1)';
+    const vues = R().memoire.lire('stories-vues', {}), rang = groupes.map(g => Math.max(0, g.articles.findIndex(a => !vues[a.id]))); rang[gi] = ai || rang[gi];
     const fond = document.createElement('div'); fond.className = 'x-stories'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', 'Stories');
-    document.body.appendChild(fond); document.body.classList.add('x-sans-defilement');
-    let duree = 6500, t0 = 0, pause = false, ecoule = 0, raf = 0;
-    const rendre = () => {
-      const g = groupes[gi], a = g.articles[ai];
-      duree = 6500;
+    fond.innerHTML = '<div class="x-piste"></div>'; const piste = fond.firstChild, cartes = new Map(); let temps = null, pause = false, ferme = false, glisse = false;
+    const pret = u => { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = u; return (i.decode ? i.decode() : Promise.resolve()).then(() => i, () => i); };
+    const grande = a => photo(a.image.url, 1100), mini = a => photo(a.image.url, 40);
+    function carte(k) {
+      if (k < 0 || k >= groupes.length) return null; if (cartes.has(k)) return cartes.get(k);
+      const g = groupes[k], c = document.createElement('div'); c.className = 'x-story'; c.style.setProperty('--k', k);
+      c.innerHTML = `<div class="x-story-fonds"></div><div class="x-story-images"></div>
+        <div class="x-barres">${g.articles.map(() => '<i><b></b></i>').join('')}</div>
+        <div class="x-story-tete"><span class="rub">${esc(g.nom)}</span><small></small><button type="button" class="icone-bouton x-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="x-story-texte"><div class="x-story-mots"></div></div>
+        <button type="button" class="x-zone x-prec" aria-label="Précédente"></button><button type="button" class="x-zone x-suiv" aria-label="Suivante"></button>`;
+      c.querySelector('.x-fermer').onclick = () => fermer(); c.querySelector('.x-prec').onclick = () => aller(-1); c.querySelector('.x-suiv').onclick = () => aller(1);
+      piste.appendChild(c); cartes.set(k, c); remplir(k, false); return c;
+    }
+    // change l'image et le texte de la carte, l'un par-dessus l'autre : rien ne clignote
+    function remplir(k, doux) {
+      const c = cartes.get(k), g = groupes[k], a = g.articles[rang[k]], jeton = c.jeton = {}; c.dataset.rub = a.rubrique;
+      c.querySelector('.x-story-tete .rub').dataset.rub = a.rubrique; c.querySelector('.x-story-tete small').textContent = R().dateRelative(a.date);
+      c.querySelectorAll('.x-barres b').forEach((b, n) => { b.style.transform = n < rang[k] ? 'scaleX(1)' : 'scaleX(0)'; });
+      const mots = c.querySelector('.x-story-mots'), nouveau = `<h2>${esc(a.titre)}</h2><p>${esc(a.chapo || a.resume || '')}</p><a class="bouton plein" href="${lienArticle(a)}">Lire l’article</a>`;
+      const ecrire = () => { mots.innerHTML = nouveau; mots.querySelector('.bouton').onclick = () => fermer(); };
+      if (doux && !calme) mots.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' }).onfinish = e => { ecrire(); e.target.cancel(); mots.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: COURBE }); }; else ecrire();
+      for (const [zone, url, classe] of [['.x-story-fonds', mini(a), 'x-story-fond'], ['.x-story-images', grande(a), 'x-story-img']]) {
+        const z = c.querySelector(zone); pret(url).then(i => {
+          if (c.jeton !== jeton || !i.naturalWidth) return; i.className = classe; i.alt = ''; const vieux = [...z.children]; z.appendChild(i);
+          if (!vieux.length || calme) { vieux.forEach(v => v.remove()); return; }
+          i.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'linear' }).onfinish = () => vieux.forEach(v => v.remove());
+        });
+      }
+      const suite = g.articles[rang[k] + 1]; if (suite) pret(grande(suite));
+    }
+    const lancer = () => {
+      temps?.cancel(); const g = groupes[gi], a = g.articles[rang[gi]], b = cartes.get(gi).querySelectorAll('.x-barres b')[rang[gi]];
       vues[a.id] = 1; R().memoire.ecrire('stories-vues', Object.fromEntries(Object.entries(vues).slice(-400)));
-      fond.innerHTML = `<div class="x-story" data-rub="${esc(a.rubrique)}">
-        <img class="x-story-fond" src="${esc(photo(a.image.url, 1100))}" alt="" referrerpolicy="no-referrer">
-        <img class="x-story-img" src="${esc(photo(a.image.url, 1100))}" alt="" referrerpolicy="no-referrer">
-        <div class="x-barres">${g.articles.map((_, k) => `<i><b style="--p:${k < ai ? 1 : 0}"></b></i>`).join('')}</div>
-        <div class="x-story-tete"><span class="rub" data-rub="${esc(a.rubrique)}">${esc(g.nom)}</span><small>${R().dateRelative(a.date)}</small><button type="button" class="icone-bouton x-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <div class="x-story-texte"><h2>${esc(a.titre)}</h2><p>${esc(a.chapo || a.resume || '')}</p><a class="bouton plein" href="${lienArticle(a)}">Lire l’article</a></div>
-        <button type="button" class="x-zone x-prec" aria-label="Précédente"></button><button type="button" class="x-zone x-suiv" aria-label="Suivante"></button></div>`;
-      fond.querySelector('.x-fermer').onclick = fermer;
-      fond.querySelector('.x-prec').onclick = () => aller(-1);
-      fond.querySelector('.x-suiv').onclick = () => aller(1);
-      fond.querySelector('.bouton').onclick = fermer;
-      t0 = performance.now(); ecoule = 0;
+      temps = b.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DUREE, fill: 'forwards' }); if (pause) temps.pause(); temps.onfinish = () => aller(1);
+      requestAnimationFrame(() => { carte(gi + 1); carte(gi - 1); for (const [k, c] of cartes) if (Math.abs(k - gi) > 1) { c.remove(); cartes.delete(k); } });
     };
-    const barre = () => fond.querySelectorAll('.x-barres b')[ai];
-    const boucle = t => {
-      if (!pause) { const p = Math.min(1, (ecoule + (t - t0)) / duree); barre()?.style.setProperty('--p', p); if (p >= 1) { aller(1); } }
-      raf = requestAnimationFrame(boucle);
-    };
-    const aller = s => {
-      ai += s;
-      if (ai >= groupes[gi].articles.length) { gi++; ai = 0; }
-      if (ai < 0) { gi--; if (gi < 0) { gi = 0; ai = 0; } else ai = groupes[gi].articles.length - 1; }
-      if (gi >= groupes.length) return fermer();
-      rendre();
-    };
-    function fermer() { if (fond.classList.contains('x-sort')) return; cancelAnimationFrame(raf); removeEventListener('hashchange', fermer); fond.classList.add('x-sort'); document.body.classList.remove('x-sans-defilement'); removeEventListener('keydown', clavier); setTimeout(() => { fond.remove(); bulles(document.getElementById('x-stories')); }, 260); }
-    const clavier = e => { if (e.key === 'Escape') fermer(); if (e.key === 'ArrowRight') aller(1); if (e.key === 'ArrowLeft') aller(-1); };
-    addEventListener('keydown', clavier); addEventListener('hashchange', fermer, { once: true });   // changer de page (ou « retour ») ferme les stories
-    // appui long : pause ; glisser vers le bas : fermer ; glisser sur le côté : rubrique suivante
-    let x0 = 0, y0 = 0, appui = 0;
-    fond.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; appui = setTimeout(() => { pause = true; ecoule += performance.now() - t0; fond.classList.add('x-pause'); }, 220); });
-    fond.addEventListener('pointerup', e => {
-      clearTimeout(appui);
-      if (pause) { pause = false; t0 = performance.now(); fond.classList.remove('x-pause'); e.preventDefault(); return; }
-      const dx = e.clientX - x0, dy = e.clientY - y0;
-      if (dy > 90 && Math.abs(dy) > Math.abs(dx)) fermer();
-      else if (Math.abs(dx) > 70) { gi += dx < 0 ? 1 : -1; ai = 0; if (gi < 0) gi = 0; if (gi >= groupes.length) fermer(); else rendre(); }
+    const larg = () => piste.offsetWidth + 14, poser = (dx = 0) => { piste.style.transform = `translate3d(${-gi * larg() + dx}px, 0, 0)`; };
+    function rubrique(vers, dx = 0, elan = 0) {   // la carte voisine prend la place, à la vitesse du doigt
+      if (vers >= groupes.length) return fermer(); vers = Math.max(0, vers); const avant = -gi * larg() + dx; gi = vers; carte(gi); poser(); temps?.cancel(); cartes.forEach(c => c.classList.toggle('active', c === cartes.get(gi)));
+      const reste = Math.abs(-gi * larg() - avant), d = calme ? 1 : Math.max(210, Math.min(420, elan > .2 ? reste / elan * 1.6 : 380));
+      if (reste > 1) piste.animate([{ transform: `translate3d(${avant}px, 0, 0)` }, { transform: `translate3d(${-gi * larg()}px, 0, 0)` }], { duration: d, easing: COURBE }).onfinish = lancer; else lancer();
+    }
+    function aller(s) {
+      if (ferme) return; const n = rang[gi] + s;
+      if (n >= 0 && n < groupes[gi].articles.length) { rang[gi] = n; remplir(gi, true); lancer(); return; }
+      if (s > 0) { if (gi + 1 >= groupes.length) return fermer(); rang[gi + 1] = 0; if (cartes.has(gi + 1)) remplir(gi + 1, false); rubrique(gi + 1); } else if (gi > 0) rubrique(gi - 1); else { rang[gi] = 0; lancer(); }
+    }
+    function fermer(dy = 0) {
+      if (ferme) return; ferme = true; temps?.cancel(); removeEventListener('hashchange', partir); removeEventListener('keydown', clavier); removeEventListener('resize', replacer); document.body.classList.remove('x-sans-defilement');
+      const fini = () => { fond.remove(); bulles(document.getElementById('x-stories')); }; if (calme) return fini();
+      fond.animate([{ opacity: getComputedStyle(fond).opacity }, { opacity: 0 }], { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = fini;
+      const c = cartes.get(gi); c?.animate([{ transform: c.style.transform || 'none' }, { transform: `translate3d(0, ${Math.max(60, dy + 90)}px, 0) scale(.9)` }], { duration: 240, easing: 'ease-in', fill: 'forwards' });
+    }
+    const partir = () => fermer(), replacer = () => poser(), clavier = e => { if (e.key === 'Escape') fermer(); if (e.key === 'ArrowRight') aller(1); if (e.key === 'ArrowLeft') aller(-1); };
+    addEventListener('keydown', clavier); addEventListener('hashchange', partir, { once: true }); addEventListener('resize', replacer);   // changer de page (ou « retour ») ferme les stories
+    // appui long : pause ; glisser de côté : rubrique voisine ; glisser vers le bas : fermer. La carte suit toujours le doigt.
+    let d = null, appui = 0;
+    fond.addEventListener('pointerdown', e => {
+      if (ferme || d) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, sens: '', px: e.clientX, py: e.clientY, t: performance.now(), v: 0 }; glisse = false;
+      piste.getAnimations().forEach(a => { a.finish(); }); appui = setTimeout(() => { pause = true; temps?.pause(); fond.classList.add('x-pause'); }, 220);
     });
-    rendre(); raf = requestAnimationFrame(boucle);
+    fond.addEventListener('pointermove', e => {
+      if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x, dy = e.clientY - d.y, t = performance.now();
+      if (!d.sens) { if (Math.hypot(dx, dy) < 9) return; d.sens = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; glisse = true; clearTimeout(appui); temps?.pause(); try { fond.setPointerCapture(d.id); } catch { /* déjà parti */ } }
+      d.v = d.v * .6 + ((d.sens === 'x' ? e.clientX - d.px : e.clientY - d.py) / Math.max(4, t - d.t)) * .4; d.px = e.clientX; d.py = e.clientY; d.t = t;
+      if (d.sens === 'x') { const bord = (gi === 0 && dx > 0) || (gi === groupes.length - 1 && dx < 0); poser(bord ? dx * .3 : dx); }
+      else { const c = cartes.get(gi), y = Math.max(0, dy); c.style.transform = `translate3d(0, ${y}px, 0) scale(${1 - Math.min(.12, y / 2600)})`; fond.style.opacity = 1 - Math.min(.5, y / 900); }
+    });
+    const lacher = e => {
+      if (!d || e.pointerId !== d.id) return; clearTimeout(appui); const { sens, v, x, y } = d, dx = e.clientX - x, dy = e.clientY - y; d = null; if (pause) { pause = false; fond.classList.remove('x-pause'); glisse = true; }
+      if (sens === 'x') { const loin = Math.abs(dx) > larg() * .28 || Math.abs(v) > .45 && Math.sign(v) === Math.sign(dx), vers = gi - Math.sign(dx); if (loin && vers >= 0) { if (vers >= groupes.length) return fermer(); return rubrique(vers, dx, Math.abs(v)); } const depart = piste.style.transform; poser(); if (!calme) piste.animate([{ transform: depart }, { transform: piste.style.transform }], { duration: 260, easing: COURBE }); }
+      if (sens === 'y') { if (dy > 110 || v > .6 && dy > 24) return fermer(dy); const c = cartes.get(gi), t0 = c.style.transform; c.style.transform = ''; const o = fond.style.opacity; fond.style.opacity = ''; if (!calme) { c.animate([{ transform: t0 }, { transform: 'none' }], { duration: 260, easing: COURBE }); fond.animate([{ opacity: o }, { opacity: 1 }], { duration: 200 }); } }
+      temps?.play();
+    };
+    fond.addEventListener('pointerup', lacher); fond.addEventListener('pointercancel', lacher);
+    fond.addEventListener('click', e => { if (glisse) { e.preventDefault(); e.stopPropagation(); glisse = false; } else if (e.target === fond) fermer(); }, true);
+    document.body.appendChild(fond); document.body.classList.add('x-sans-defilement'); carte(gi).classList.add('active'); poser(); lancer();
   }
 
   /* =================== Mot tech du jour =================== */

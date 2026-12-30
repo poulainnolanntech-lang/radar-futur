@@ -129,7 +129,7 @@ void main(){
       const queue = trainee(x, y, r * .95, t1 - 25, t2, t2 + 130), gerbe = eclats(o.x, o.y - r * .4, -1, t2, t => [x(t), y(t)], 6, .5, 190);
       const F = piste([0, 1], [20, 1], [185, 0]), M = piste([0, 1], [110, 0]), H = piste([0, 1], [160, 0]), E = piste([0, .08], [180, .75], [t2 + 30, 1.15], [tf, .45]), W = piste([0, 0], [130, 1.2], [t2 + 40, 1.7], [tf - 40, 0]), K = piste([0, 12], [180, 26], [mi, 19], [tf, 16]);
       const ox = piste([0, i0.x - cx], [180, 0]), oy = piste([0, i0.y - cy], [180, 0]), oz = piste([0, i0.r], [160, r * .6]), c = piste([0, d.r], [95, Math.min(A, B) * .5], [170, r * 1.3]);
-      return { duree: tf, faits: { choc: t2 - 6 }, etat: t => { const X = x(t), Y = y(t); return { b: [X, Y, a(t), b(t)], c: c(t), g: [...queue(t), ...gerbe(t)], k: K(t), f: F(t), m: M(t), e: E(t), w: W(t), h: H(t), v: queue.vie(t), o: [X + ox(t), Y + oy(t), oz(t)] }; } };
+      return { duree: tf, sortie: [130, 360], faits: { choc: t2 - 6 }, etat: t => { const X = x(t), Y = y(t); return { b: [X, Y, a(t), b(t)], c: c(t), g: [...queue(t), ...gerbe(t)], k: K(t), f: F(t), m: M(t), e: E(t), w: W(t), h: H(t), v: queue.vie(t), o: [X + ox(t), Y + oy(t), oz(t)] }; } };
     },
   };
   /* Le dessin, une image par rafraîchissement de l'écran. `dire` prévient la page : debut, choc, texte, fin, vide, panne. */
@@ -173,7 +173,7 @@ void main(){
           const part = libre === id || la - (debut ||= la) > 180, dt = avant && part ? Math.min(la - avant, 34) : 0; if (part && avant && la - avant > 21) lentes++; avant = la; n++; t += dt * (donnees.ralenti || 1);
           while (faits.length && t >= faits[0][1]) dire(faits.shift()[0], id);
           if (t >= s.duree && !sortie) { sortie = 1; dire('fin', id); }
-          if (sortie) { sortie += dt; const v = 1 - doux((sortie - 24) / 130); if (v <= .004) { effacer(); if (lentes > n * .3 && finesse > 1.25) finesse = Math.max(1.25, finesse - .6); return dire('vide', id); } peindre(s.etat(s.duree), t, v); }
+          if (sortie) { sortie += dt; const [q0, q1] = s.sortie || [24, 230], v = 1 - doux((sortie - q0) / q1); if (v <= .004) { effacer(); if (lentes > n * .3 && finesse > 1.25) finesse = Math.max(1.25, finesse - .6); return dire('vide', id); } peindre(s.etat(s.duree), t, v); }
           else peindre(s.etat(t), t, 1);
           if (n === 2) dire('debut', id);
           portee(image1);

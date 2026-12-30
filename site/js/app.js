@@ -1673,8 +1673,10 @@
     p.hidden = true; montre.fin(); montre.vide(); if (!mouvementReduit()) mini.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
   }
   // fermée pour de bon : la petite fenêtre retombe en goutte dans l'orbe
+  // sous la goutte qui s'efface, la vraie orbe est déjà là : elle prend sa lumière petit à petit
+  const reveilOrbe = () => { if (petitEcran() && !mouvementReduit()) $('#assistant-ouvrir').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.3, 0, .3, 1)' }); };
   function jeterMini(mini) {
-    const d = cadre(mini, 27), i0 = centre($('.icone-ia', mini)), o = lieuOrbe(), fin = () => document.body.classList.remove('orbe-eau');
+    const d = cadre(mini, 27), i0 = centre($('.icone-ia', mini)), o = lieuOrbe(), fin = () => { document.body.classList.remove('orbe-eau'); reveilOrbe(); };
     mini.removeAttribute('id'); document.body.classList.add('orbe-eau'); document.body.classList.remove('conversation-rangee');
     if (!eau('fermer', { d, i0, o }, { debut: () => effacerContenu(mini, () => mini.remove()), choc: () => { navigator.vibrate?.(8); orbes.forEach(x => x.pression()); }, fin })) { mini.remove(); fin(); }
   }
@@ -1736,10 +1738,10 @@
   function basculerAssistant(vis, arrivee = null) {
     const p = $('#assistant'), o = $('#assistant-ouvrir'); if (!p || vis === !p.hidden) return;
     o.setAttribute('aria-expanded', String(vis)); orbes.forEach(x => x.eveil(vis));
-    const libre = () => document.body.classList.remove('orbe-eau');
+    const libre = () => document.body.classList.remove('orbe-eau'), revenir = () => { libre(); reveilOrbe(); };
     if (!vis) {
       const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p)); document.body.classList.add('orbe-eau'); document.body.classList.remove('assistant-ouvert');
-      if (eau('fermer', { d, i0, o: lieuOrbe() }, { debut: () => effacerContenu(p, () => { p.hidden = true; }), choc: () => { navigator.vibrate?.(8); orbes.forEach(x => x.pression()); }, fin: libre })) return;
+      if (eau('fermer', { d, i0, o: lieuOrbe() }, { debut: () => effacerContenu(p, () => { p.hidden = true; }), choc: () => { navigator.vibrate?.(8); orbes.forEach(x => x.pression()); }, fin: revenir })) return;
       libre(); if (mouvementReduit()) { p.hidden = true; return; }
       p.classList.add('se-ferme'); setTimeout(() => { p.hidden = true; p.classList.remove('se-ferme'); }, 200); return;
     }
@@ -1811,10 +1813,26 @@
     partagerLien: async (titre, url) => { try { if (navigator.share) await navigator.share({ title: titre, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié'); } } catch { /* partage annulé */ } } };
   const P = () => window.RFProduits;
 
-  // Transition douce entre les pages (navigateurs récents), sinon changement direct
-  function router(garder) {
-    if (!garder && document.startViewTransition && !mouvementReduit() && router.pret) { try { const vt = document.startViewTransition(() => routerSansTransition(garder)); vt.finished?.catch(() => {}); vt.ready?.catch(() => {}); vt.updateCallbackDone?.catch(() => {}); } catch { routerSansTransition(garder); } return; }
-    routerSansTransition(garder);
+  // Changer de page : l'ancienne s'efface, la nouvelle glisse du côté où l'on va. Seul le contenu bouge : l'en-tête et la barre du bas restent en place, nets.
+  const ORDRE_PAGES = ['', 'actus', 'rubrique', 'tests', 'comparateur', 'labo', 'explorer', 'conseiller', 'carte', 'favoris', 'brief'], DETAIL = ['article', 'test', 'comparatif', 'produit', 'comparer', 'recherche'];
+  const pageDe = h => (h.replace(/^#\/?/, '').split('/')[0] || '');
+  let enRoute = 0, pageAvant = pageDe(location.hash);
+  async function router(garder) {
+    const ici = pageDe(location.hash), avant = pageAvant; pageAvant = ici;
+    if (garder || !router.pret || mouvementReduit() || !main.animate) return routerSansTransition(garder);
+    const moi = ++enRoute, entre = DETAIL.includes(ici) && !DETAIL.includes(avant), sort = DETAIL.includes(avant) && !DETAIL.includes(ici), a = ORDRE_PAGES.indexOf(avant), b = ORDRE_PAGES.indexOf(ici);
+    const sens = entre ? 1 : sort ? -1 : a < 0 || b < 0 || a === b ? 0 : Math.sign(b - a), l = Math.min(56, innerWidth * .09);
+    main.getAnimations().forEach(x => x.id === 'rf-page' && x.cancel());
+    const part = main.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: sens ? `translate3d(${-sens * l * .45}px, 0, 0)` : 'scale(.988)' }], { duration: 110, easing: 'cubic-bezier(.4, 0, 1, .8)', fill: 'forwards', id: 'rf-page' });
+    await part.finished.catch(() => {}); if (moi !== enRoute) return;   // on a déjà touché un autre onglet
+    try { routerSansTransition(garder); } finally {
+      // la nouvelle page se pose d'abord sans être vue ; le mouvement ne part qu'ensuite, donc aucune image n'est perdue au départ
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (moi !== enRoute) return;
+        const vient = main.animate([{ opacity: 0, transform: sens ? `translate3d(${sens * l}px, 0, 0)` : 'translate3d(0, 14px, 0)' }, { opacity: 1, offset: .45 }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)', id: 'rf-page' });
+        part.cancel(); vient.finished.catch(() => {});
+      }));
+    }
   }
   function routerSansTransition(garder) {
     const memo = !garder && history.state && typeof history.state.y === 'number' ? history.state : null;   // retour arrière ou rechargement
@@ -1826,7 +1844,8 @@
     const section = { test: 'tests', comparatif: 'tests', comparatifs: 'tests', produit: 'comparateur', comparer: 'comparateur', rubrique: '', recherche: null, article: null }[page] ?? page;
     $$('#nav-principale a, #barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === section));
     if (['actus', 'rubrique', 'article', 'recherche'].includes(page)) $('#barre-app a[data-page=""]')?.toggleAttribute('aria-current', true);
-    if (['explorer', 'conseiller'].includes(page)) $$('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === 'labo'));
+    if (['comparateur', 'produit', 'comparer'].includes(page)) $('#barre-app a[data-page="tests"]')?.toggleAttribute('aria-current', true);   // au téléphone, le comparateur vit dans l'onglet Tests
+    if (page === 'explorer') $$('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === 'labo'));
     $('#barre-tout')?.toggleAttribute('aria-current', ['favoris', 'carte', 'suivis', 'histoire', 'prix', 'brief'].includes(page));
     if (page !== 'recherche' && document.activeElement !== $('#champ-recherche')) $('#champ-recherche').value = '';
     document.body.classList.toggle('page-article', page === 'article');
@@ -1870,7 +1889,7 @@
     if (page !== 'tests' && page !== 'test' && page !== 'favoris') $('#panier')?.remove(); else majPanier();
     P()?.majBarre();
     progression.hidden = !['article', 'produit'].includes(page); progression.style.setProperty('--p', 0);
-    requestAnimationFrame(majIndicateur);
+    requestAnimationFrame(() => { majIndicateur(); majPastille(); });
   }
 
   function brancherRangees() {
@@ -2162,7 +2181,18 @@
     if (!actif || !actif.offsetWidth) { ind.style.opacity = '0'; return; }
     ind.style.opacity = '1'; ind.style.left = `${actif.offsetLeft}px`; ind.style.width = `${actif.offsetWidth}px`;
   }
-  addEventListener('resize', majIndicateur);
+  // Au téléphone : une pastille glisse et s'étire d'un onglet à l'autre
+  let xPastille = null;
+  function majPastille() {
+    const nav = $('#barre-app'); if (!nav?.offsetWidth) return;
+    let p = $('.barre-pastille', nav); if (!p) { p = document.createElement('i'); p.className = 'barre-pastille'; p.setAttribute('aria-hidden', 'true'); nav.prepend(p); }
+    const actif = $('[aria-current]', nav), l = 54; if (!actif || actif.classList.contains('barre-labo')) { p.style.opacity = '0'; xPastille = null; return; }
+    const x = actif.offsetLeft + actif.offsetWidth / 2 - l / 2, avant = xPastille; xPastille = x; p.style.opacity = '1'; p.style.transform = `translate3d(${x}px, 0, 0)`;
+    if (avant === null) { if (!mouvementReduit()) p.animate([{ opacity: 0, transform: `translate3d(${x}px, 0, 0) scale(.6)` }, { opacity: 1, transform: `translate3d(${x}px, 0, 0)` }], { duration: 260, easing: 'cubic-bezier(.2, 1.3, .4, 1)' }); return; }
+    if (avant === x || mouvementReduit()) return; const m = (avant + x) / 2, e = 1 + Math.min(1.1, Math.abs(x - avant) / 170);
+    p.animate([{ transform: `translate3d(${avant}px, 0, 0) scale(1, 1)` }, { transform: `translate3d(${m}px, 0, 0) scale(${e}, .8)`, offset: .42 }, { transform: `translate3d(${x}px, 0, 0) scale(.95, 1.05)`, offset: .78 }, { transform: `translate3d(${x}px, 0, 0) scale(1, 1)` }], { duration: 430, easing: 'cubic-bezier(.3, .7, .3, 1)' });
+  }
+  addEventListener('resize', () => { majIndicateur(); xPastille = null; majPastille(); });
   // Menus déroulants : rubriques et catégories du comparateur
   function installerMenus() {
     const nav = $('#nav-principale'); if (!nav || $('.nav-menu', nav)) return;

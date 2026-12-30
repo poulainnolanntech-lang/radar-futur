@@ -184,7 +184,6 @@
         <div class="ex-voyages-liste">${VOYAGES.map(([a, b]) => `<a class="ex-voyage" href="#/explorer/duel/${enc(`${a}|${b}`)}"><span>${insecable(a)}</span><i aria-hidden="true"></i><span>${insecable(b)}</span></a>`).join('')}</div></section>
       ${h.length ? `<section class="ex-recents"><div class="tete-section"><h2>Vos explorations</h2><button type="button" class="lien-fleche" id="ex-effacer" style="border:0;background:none">Effacer</button></div>
         <div class="ex-recents-liste">${h.map(x => `<a class="ex-recent" href="${esc(x.lien)}" style="--ex-h:${hsl(x.couleur)[0]}"><span class="ex-recent-type">${esc(TYPES[x.type] || 'Voyage dans le temps')}</span><b>${esc(x.titre)}</b>${x.accroche ? `<small>${esc(x.accroche)}</small>` : ''}</a>`).join('')}</div></section>` : ''}
-      <a class="labo-portail portail-conseil ex-vers-conseil" href="#/conseiller"><b>Vous voulez acheter ?</b><span>Le conseiller d’achat vous pose quelques questions sur mesure et trouve le produit parfait pour vous.</span></a>
       <p class="mention-ia">Les explorations sont écrites par l’IA à partir de Wikipédia et de recherches sur Internet. Les images viennent de Wikimedia Commons.</p>
     </div>`;
     const fs = $('#ex-form-sujet'), fd = $('#ex-form-duel');
@@ -306,6 +305,10 @@
     const liens = Object.entries(noms).filter(([k]) => { const b = $(`[data-sec="${k}"]`, ex); return b && !b.hidden && !b.classList.contains('attente') && b.childElementCount; });
     const nav = $('.ex-sommaire', ex);
     nav.innerHTML = liens.length > 2 ? liens.map(([k, n]) => `<a href="#" data-aller="${k}">${n}</a>`).join('') : '';
+    ex._lecture?.disconnect(); if ('IntersectionObserver' in window && liens.length > 2) {   // la partie qu'on lit s'allume dans le sommaire, qui la garde visible
+      ex._lecture = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) { const a = $(`[data-aller="${x.target.dataset.sec}"]`, nav); if (!a || a.hasAttribute('aria-current')) continue; $$('[aria-current]', nav).forEach(y => y.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: reduit() ? 'auto' : 'smooth' }); } }, { rootMargin: '-28% 0px -62% 0px' });
+      liens.forEach(([k]) => ex._lecture.observe($(`[data-sec="${k}"]`, ex)));
+    }
     nav.onclick = e => { const a = e.target.closest('[data-aller]'); if (!a) return; e.preventDefault(); $(`[data-sec="${a.dataset.aller}"]`, ex)?.scrollIntoView({ behavior: reduit() ? 'auto' : 'smooth', block: 'start' }); };
   }
 
