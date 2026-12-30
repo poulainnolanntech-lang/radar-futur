@@ -2,7 +2,7 @@
 // Pages, styles et scripts : la version en mémoire tout de suite, mise à jour en arrière-plan.
 // Données (articles, tests...) : le réseau d'abord, la mémoire si pas de connexion.
 // V doit être la même que le « ?v= » des fichiers dans index.html : ainsi un ancien fichier ne se mélange jamais au nouveau.
-const V = '2026-12-30-r80';
+const V = '2026-12-30-r82';
 const VERSION = `rf-${V}`;
 const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/ouverture.js?v=${V}`, `js/trouver.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/liquide.js?v=${V}`, `js/extras.js?v=${V}`, `js/explorer.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-2.webp', 'images-site/icone-assistant.webp',
@@ -49,7 +49,16 @@ self.addEventListener('fetch', e => {
 // s'installe toujours en arrière-plan avec ce fichier : sa page est rangée avec elle, on ne mélange donc jamais deux versions.
 async function page(req) {
   const c = await ouvrir(), accueil = new URL(req.url).pathname.replace(/index\.html$/, '') === new URL(self.registration.scope).pathname;
-  if (accueil) { const m = await chercher(c, 'index.html'); if (m) return m; }
+  if (accueil) {
+    // une nouvelle version vient-elle de sortir ? On demande en moins d'une seconde (l'animation d'ouverture couvre l'attente) ;
+    // sans réponse, ou si rien n'a changé : la page en mémoire, aussitôt.
+    const m = await chercher(c, 'index.html');
+    if (m) {
+      const enLigne = navigator.onLine === false ? null : await delai(fetch('sw.js', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => (t.match(/const V = '([^']+)'/) || [])[1] || null).catch(() => null), 750, null);
+      if (enLigne && enLigne !== V) { const r = await delai(fetch('index.html', { cache: 'no-store' }).catch(() => null), 1500, null); if (r && r.ok) return r; }
+      return m;
+    }
+  }
   try {
     const r = await delai(fetch(req), 6000, null);
     if (r && (r.ok || r.type === 'opaqueredirect')) { return r; }

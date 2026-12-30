@@ -266,7 +266,7 @@
     const m = jour ? 'jour' : 'nuit', t = type === 'nuages-soleil' ? (jour ? 'nuages-soleil' : 'nuages') : type;
     const essais = [`${t}-${m}`, t, `${t}-jour`, ...(t === 'nuages-soleil' ? [`nuages-${m}`, 'soleil-jour'] : [])];
     if (j) essais.unshift(sceneDuMoment(j)); const nom = essais.find(n => entree(n)?.image), g = entree(essais.find(n => entree(n)?.large)) || {}; if (!nom) return null;
-    const e = entree(nom), d = 'images-site/meteo/', u = f => f ? d + encodeURIComponent(f) : '';
+    const e = entree(nom), d = 'images-site/meteo/', u = f => f ? d + encodeURIComponent(f) + '?m=3' : '';
     return { nom, url: u(e.personne || e.image), vide: u(e.image), entree: u(e.entree), boucle: u(e.boucle || e.video), large: u(g.large), largeVideo: u(g.largeVideo), largeEntree: u(g.largeEntree), largeVide: u(g.largeVide), net: !!e.net, nuit: !jour && nom.endsWith('-jour') };
   }
   function illu(type, jour, j = null, large = false, vide = false) {   // vide : le paysage sans la promeneuse
@@ -285,19 +285,22 @@
     const video = (src, poster, boucle) => {
       const v = document.createElement('video');
       v.className = `xm-video${c.nuit ? ' xm-nuit' : ''}${large && c.large ? ' xm-paysage' : ''}`; v.muted = true; v.loop = boucle; v.playsInline = true; v.preload = 'auto';
-      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.poster = poster; v.src = src;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); if (poster) v.poster = poster; if (src) v.src = src;
       return v;
     };
-    const boucle = video(c.boucle, c.url, true);
+    // une seule vidéo se prépare à la fois : la boucle ne se charge qu'une fois l'arrivée bien lancée (deux d'un coup faisaient un à-coup)
+    const seule = !(avecArrivee && c.entree), boucle = video(seule ? c.boucle : '', seule ? c.url : '', true);
+    const chargerBoucle = () => { if (!boucle.getAttribute('src')) { boucle.src = c.boucle; boucle.load(); } };
     let arrivee = null;
     if (avecArrivee && c.entree) {
-      arrivee = video(c.entree, c.vide, false);
+      arrivee = video(c.entree, '', false);
       zone.appendChild(boucle); zone.appendChild(arrivee);
-      arrivee.addEventListener('playing', () => arrivee.classList.add('ok'), { once: true });
+      // la première image de l'arrivée est exactement celle déjà affichée : on ne la montre qu'une fois vraiment dessinée
+      arrivee.addEventListener('playing', () => { const montrer = () => arrivee.classList.add('ok'); arrivee.requestVideoFrameCallback ? arrivee.requestVideoFrameCallback(montrer) : montrer(); setTimeout(chargerBoucle, 1200); }, { once: true });
       // à la fin de l'arrivée, la boucle prend le relais exactement sur la même image
       // fondu enchaîné : la boucle démarre sous l'arrivée un peu avant la fin, puis l'arrivée s'efface en douceur
       let passe = false;
-      const relais = () => { if (passe) return; passe = true; boucle.currentTime = 0; boucle.play().catch(() => {}); boucle.classList.add('ok'); requestAnimationFrame(() => arrivee.classList.add('fini')); };
+      const relais = () => { if (passe) return; passe = true; chargerBoucle(); if (boucle.currentTime) boucle.currentTime = 0; boucle.play().catch(() => {}); boucle.classList.add('ok'); requestAnimationFrame(() => arrivee.classList.add('fini')); };
       if (c.net) { arrivee.classList.add('net'); boucle.preload = 'auto'; }   // dernière image de l'arrivée = première de la boucle : on passe de l'une à l'autre sans rien voir
       else arrivee.addEventListener('timeupdate', () => { if (arrivee.duration && arrivee.duration - arrivee.currentTime < 0.9) relais(); });
       arrivee.addEventListener('ended', relais, { once: true });
@@ -310,7 +313,7 @@
       boucle.play().catch(() => {});
     }
     // économie : rien ne tourne quand ce n'est pas à l'écran
-    const io = new IntersectionObserver(e => { const v = arrivee && !arrivee.classList.contains('fini') ? arrivee : boucle; if (e[0].isIntersecting) v.play().catch(() => {}); else v.pause(); });
+    const io = new IntersectionObserver(e => { const v = arrivee && !arrivee.classList.contains('fini') ? arrivee : boucle; if (e[0].isIntersecting) { if (v.getAttribute('src')) v.play().catch(() => {}); } else v.pause(); });
     io.observe(boucle);
     return { arreter() { io.disconnect(); [boucle, arrivee].forEach(v => { if (!v) return; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }); } };
   }
@@ -481,7 +484,7 @@
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches || !avant) { changer(); return Promise.resolve(); }
     avant.style.viewTransitionName = 'meteo-scene'; document.documentElement.classList.add('vt-meteo');
     const t = document.startViewTransition(() => { avant.style.viewTransitionName = ''; changer(); const a = apres(); if (a) a.style.viewTransitionName = 'meteo-scene'; });
-    return t.finished.catch(() => {}).then(() => { document.documentElement.classList.remove('vt-meteo'); const a = apres(); if (a) a.style.viewTransitionName = ''; });
+    return t.finished.catch(() => {}).then(() => { document.querySelector('.xm-fenetre')?.classList.add('posee'); document.documentElement.classList.remove('vt-meteo'); const a = apres(); if (a) a.style.viewTransitionName = ''; });
   }
   async function grandeMeteo(pos, j, ville) {
     if (document.querySelector('.xm-fenetre') || document.documentElement.classList.contains('vt-meteo')) return;
@@ -504,7 +507,7 @@
     const tete = `<div class="xm-actuel"><span class="xm-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(ville || 'Chez vous')}</span><div class="xm-gros">${Math.round(c.temperature_2m)}°</div><b>${txt}</b><span>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}° · ressenti ${Math.round(c.apparent_temperature)}°</span><p class="xm-resume">${resume(heures, c)}</p></div>`;
     const carte = (titre, ic, corps, cls = '') => `<div class="xm-bloc xm-carte ${cls}"><h3><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${titre}</h3>${corps}</div>`;
     const fond = document.createElement('div'); fond.className = 'xm-fenetre'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', `Météo à ${ville || 'votre position'}`);
-    fond.innerHTML = `<div class="xm-ciel" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
+    fond.innerHTML = `<div class="xm-ciel${vueEntree ? ' vivant' : ''}" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
       <div class="xm-decor" aria-hidden="true">${vue ? `<img class="xm-illu" src="${vueDepart}" alt="" decoding="async">` : illu(type, !!c.is_day, j)}</div>
       <div class="xm-scene-texte">${tete}</div>
       <div class="xm-haut"><button type="button" class="icone-bouton xm-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="bouton discret xm-changer">Changer de ville</button></div>

@@ -40,7 +40,7 @@
   const UNITE = '(?:€|euros?|ch|km|kWh|Wh|kW|W|mAh|kg|g|cm|mm|m|Go|To|Mo|GHz|Hz|MHz|Mpx|Mp|pouces|dB|nits|fps|h|j|min|ms|s|secondes|minutes|heures|jours|mois|ans|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|millions?|milliards?)(?![\\p{L}\\d])';
   const RE_UNITE = new RegExp(`(\\d) (?=${UNITE})`, 'gu'), RE_MILLIER = new RegExp(`(^|[^\\d.,\\p{L}-])(\\d{1,3})(\\d{3})(?=[ \u00a0]${UNITE})`, 'gu');
   const typo = s => /^(https?:|#|data:|images)/.test(s) ? s : s.replace(/(\p{L})'(?=[\p{L}\d])/gu, '$1’').replace(/(\d) ?%/g, '$1\u00a0%').replace(/(^|\s)<\s?(?=\d)/g, '$1moins de ').replace(/(^|\s)>\s?(?=\d)/g, '$1plus de ').replace(RE_MILLIER, '$1$2\u00a0$3').replace(RE_UNITE, '$1\u00a0')
-    .replace(/Wi-Fi/g, 'Wi\u2011Fi').replace(/\bDM-(?=[ip]\b)/g, 'DM\u2011').replace(/qualité-prix/g, 'qualité\u2011prix').replace(/\u202f/g, '\u00a0').replace(/ - (?=\S)/g, '\u00a0– ').replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(^|[^\w.,-])(\d{1,3}) (\d{3})(?!\w)/g, '$1$2\u00a0$3');
+    .replace(/Wi-Fi/g, 'Wi\u2011Fi').replace(/\bDM-(?=[ip]\b)/g, 'DM\u2011').replace(/-t-(?=(?:elle|il|on)s?\b)/g, '\u2011t\u2011').replace(/qualité-prix/g, 'qualité\u2011prix').replace(/\u202f/g, '\u00a0').replace(/ - (?=\S)/g, '\u00a0– ').replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(^|[^\w.,-])(\d{1,3}) (\d{3})(?!\w)/g, '$1$2\u00a0$3');
   const esc = s => typo(String(s ?? '')).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lienSur = u => (/^https?:\/\//i.test(u || '') ? u : '#');
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -2079,11 +2079,16 @@
     // au prochain changement de page (plus de panneau qui se ferme tout seul pendant qu'on l'utilise)
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!avait || recharge) return; recharge = true;
+      // la page ouverte est déjà la nouvelle : rien à recharger
+      const mienne = [...document.scripts].map(x => (x.src.match(/app\.js\?v=([\w-]+)/) || [])[1]).find(Boolean);
+      caches.keys().then(k => k.includes(`rf-${mienne}`)).catch(() => false).then(aJour => { if (!aJour) preparerRechargement(); });
+    });
+    function preparerRechargement() {
       const libre = () => !document.querySelector('#assistant:not([hidden])');
       addEventListener('hashchange', () => { if (libre()) location.reload(); });
       // appli rangée en arrière-plan sur l'accueil : elle se met à jour sans qu'on la voie faire
       document.addEventListener('visibilitychange', () => { if (document.hidden && libre() && !document.querySelector('.lecteur') && !window.speechSynthesis?.speaking && /^#?\/?$/.test(location.hash)) location.reload(); });
-    });
+    }
   }
   let invitation = null;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

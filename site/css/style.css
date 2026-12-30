@@ -3046,7 +3046,7 @@ button.mc:active { transform: scale(.985); }
   .immersive .xm-ciel .xm-haut :is(.bouton, .icone-bouton) { background: rgba(12, 22, 50, .42); border-color: rgba(255, 255, 255, .3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 .xm-illu.vite { transition: none !important; }
-.vt-meteo .xm-fenetre { animation: none !important; }
+.vt-meteo .xm-fenetre, .xm-fenetre.posee { animation: none !important; }   /* sinon la fenêtre rejoue son apparition à la fin de la transition */
 /* la transition : la scène glisse et s'agrandit d'un seul geste, le reste de la page s'efface derrière, puis les plaques de verre arrivent l'une après l'autre */
 .vt-meteo::view-transition-group(meteo-scene) { animation-duration: .62s; animation-timing-function: cubic-bezier(.22, .9, .24, 1); z-index: 2; }
 .vt-meteo::view-transition-old(meteo-scene), .vt-meteo::view-transition-new(meteo-scene) { height: 100%; width: 100%; object-fit: cover; animation-duration: .4s; }
@@ -3145,7 +3145,7 @@ html { overflow-x: clip; overscroll-behavior-x: none; }
 .notes-presse li { align-items: center; } .notes-presse li b { line-height: 1.2; }
 .rangee .cp-texte h3 { -webkit-line-clamp: 3; }
 
-/* =====================================================================
+/* ==============================================================
    Mise au point (r79) : revue de chaque page sur téléphone et ordinateur
    ===================================================================== */
 /* textes : pas de mot orphelin, espaces lisibles, titres d'une seule couleur et d'une seule famille */
@@ -3267,3 +3267,6 @@ main { padding-bottom: 48px; }
 .vignette:has(> img) { grid-template: 100% / 100%; }
 .vignette img { min-width: 0; min-height: 0; }
 @media (max-width: 600px) { .maturite { grid-template-columns: auto auto auto auto; gap: 3px; } .maturite span { padding: 9px 2px 0; font-size: .74rem; } }
+
+/* Grande météo : la vidéo remplace l'image identique, sans fondu qui pèse sur la puce */
+.xm-video.net.ok { transition: opacity .18s linear; }
