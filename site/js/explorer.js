@@ -216,7 +216,7 @@
           <h1 class="ex-titre">${esc(sujet)}</h1>
           <p class="ex-accroche"></p>
           <p class="ex-resume"></p>
-          <p class="ex-statut" role="status"><span class="ex-statut-point" aria-hidden="true"></span><span class="ex-statut-texte">L’IA ouvre ses sources…</span></p>
+          <div class="ex-statut">${R().ligneIA('ouvre ses sources')}</div>
         </div>
         <button type="button" class="ex-hero-visuel charge" aria-label="Agrandir l’image"></button>
       </header>
@@ -243,7 +243,7 @@
     squelettes(ex);
     brancherFrise(ex);
     ex.addEventListener('click', e => { const c = e.target.closest('.ex-hero-visuel.pret, .ex-chapitre-img.pret'); if (c) visionneuse(c, c.closest('.ex-chapitre')?.querySelector('h2')?.textContent || $('.ex-titre', ex).textContent); });
-    const statut = t => { if (g === generation) $('.ex-statut-texte', ex).textContent = t; };
+    const suivreS = R().suivreLigne(ex), statut = t => { if (g === generation) suivreS(t); };
     const cle = slug(sujet);
     let pret = memoExplo.lire(`s-${cle}`);
     if (!pret) {
@@ -272,7 +272,7 @@
     } catch (e) {
       if (g !== generation) return;
       ex.classList.remove('ex-en-cours'); ex.removeAttribute('aria-busy');
-      if (etat.x.frise?.length) { $$('.ex-bloc.attente', ex).forEach(b => b.remove()); $$('.squelette', ex).forEach(s => s.remove()); statut(`Exploration interrompue : ${e.message}`); sommaire(ex); return; }
+      if (etat.x.frise?.length) { $$('.ex-bloc.attente', ex).forEach(b => b.remove()); $$('.squelette', ex).forEach(s => s.remove()); $('.ex-statut', ex).textContent = `Exploration interrompue : ${e.message}`; sommaire(ex); return; }
       const zone = document.createElement('div'); zone.className = 'ex-bloc'; ex.querySelector('.ex-sommaire').after(zone);
       $$('.ex-bloc.attente', ex).forEach(b => b.remove());
       $('.ex-statut', ex).hidden = true;
@@ -293,7 +293,7 @@
     ex.classList.remove('ex-en-cours'); ex.removeAttribute('aria-busy');
     $$('.ex-bloc.attente', ex).forEach(b => b.remove());
     $$('.squelette', ex).forEach(s => s.remove());
-    const st = $('.ex-statut', ex); st.classList.add('fini'); $('.ex-statut-texte', ex).textContent = 'Exploration terminée';
+    const st = $('.ex-statut', ex); st.classList.add('fini'); st.textContent = 'Exploration terminée';
     setTimeout(() => { if (st.isConnected) st.hidden = true; }, instantane ? 0 : 2200);
     sommaire(ex);
     document.title = `${x.titre || sujet} — Explorer — Radar Futur`;
@@ -635,7 +635,7 @@
       <header class="ex-duel-tete">
         <a class="ex-fil" href="#/explorer">Explorer · Voyage dans le temps</a>
         <h1 class="ex-titre">${esc(a)} <span>et</span> ${esc(b)}</h1><p class="ex-accroche"></p>
-        <p class="ex-statut" role="status"><span class="ex-statut-point" aria-hidden="true"></span><span class="ex-statut-texte">L’IA ouvre ses sources…</span></p>
+        <div class="ex-statut">${R().ligneIA('ouvre ses sources')}</div>
       </header>
       <div class="ex-duel-scene">
         <div class="ex-duel-cote" data-cote="a"><span class="ex-duel-img charge"></span><small class="ex-duel-annee"></small><b>${esc(a)}</b><span class="ex-duel-prix"></span><p></p></div>
@@ -652,7 +652,7 @@
     const imgs = $$('.ex-duel-img', ex);
     imageWiki(a, 500).then(im => { if (g === generation) poserImage(imgs[0], im, { mode: 'contain', alt: a }); });
     imageWiki(b, 500).then(im => { if (g === generation) poserImage(imgs[1], im, { mode: 'contain', alt: b }); });
-    const statut = t => { if (g === generation) $('.ex-statut-texte', ex).textContent = t; };
+    const suivreS = R().suivreLigne(ex), statut = t => { if (g === generation) suivreS(t); };
     const r = { lignes: 0 }; let texte = '', image = 0;
     const ORDRE = ['titre', 'accroche', 'a', 'b', 'lignes', 'faits', 'entre', 'verdict'];
     const dessinerDuel = (d, fini) => {
@@ -803,12 +803,12 @@
       brancherQuestion(carte, q, v => { s.reponses[q.id] = { question: q.question, type: q.type, valeur: v }; recap(); s.i++; montrer(); });
       setTimeout(() => $('.cs-question [autofocus], .cs-question button, .cs-question input', scene)?.focus({ preventScroll: true }), 60);
     };
-    const attenteQuestion = t => { progression(); scene.innerHTML = `<div class="cs-question cs-attente"><span class="cs-onde" aria-hidden="true"><i></i><i></i><i></i></span><p>${esc(t)}</p></div>`; };
+    const attenteQuestion = t => { progression(); scene.innerHTML = `<div class="cs-question cs-attente">${R().ligneIA(t)}</div>`; };
     const resultats = async () => {
       s.phase = 3; progression(); $('.cs-progression span', cs).style.setProperty('--p', 1);
       cs.classList.add('cs-fin');
       scene.innerHTML = `<div class="cs-resultats" id="cs-res"><header class="cs-res-tete"><span class="cs-res-sur">Sélection pour vous</span><h2>Les produits faits pour vous</h2><p class="cs-profil"></p>
-        <p class="ex-statut" role="status"><span class="ex-statut-point" aria-hidden="true"></span><span class="ex-statut-texte">Recherche des modèles et des prix actuels…</span></p></header>
+        <div class="ex-statut">${R().ligneIA('Recherche des modèles et des prix actuels')}</div></header>
         <div class="cs-criteres"></div><div class="cs-recos"></div><div class="cs-plus"></div></div>`;
       const res = $('#cs-res'); let t = '', im = 0;
       const ORDRE = ['profil', 'criteres', 'recommandations', 'alternatives', 'conseils'];
@@ -823,7 +823,7 @@
       };
       try {
         const d = ancien?.resultat && ancien.produit === produit && !Object.keys(s.reponses).length ? ancien.resultat
-          : await R().appelIA('recommandation', { produit, reponses: lisible(s.reponses) }, { surEtape: x => { if (g === generation) $('.ex-statut-texte', res).textContent = x; }, surMorceau: (p, m) => { if (p !== 'r' || g !== generation) return; t += m; if (!im) im = requestAnimationFrame(() => { im = 0; peindre(jsonPartiel(t), false); }); } });
+          : await R().appelIA('recommandation', { produit, reponses: lisible(s.reponses) }, { surEtape: x => { if (g === generation) (res.suivreL ||= R().suivreLigne(res))(x); }, surMorceau: (p, m) => { if (p !== 'r' || g !== generation) return; t += m; if (!im) im = requestAnimationFrame(() => { im = 0; peindre(jsonPartiel(t), false); }); } });
         if (g !== generation) return;
         cancelAnimationFrame(im); peindre(d, true);
         $('.ex-statut', res).hidden = true;

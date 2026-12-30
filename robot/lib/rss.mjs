@@ -23,6 +23,24 @@ function lireDate(s) {
   return isNaN(d) ? null : d;
 }
 
+// Beaucoup de sites refusent que le robot ouvre leurs pages, mais donnent la photo de l'article dans leur flux.
+// WordPress y met une vignette (« photo-105x55.jpg ») : sans la taille, c'est l'adresse de la photo entière.
+export function photosDuFlux(b) {
+  const vues = new Set(), res = [];
+  const ajouter = (u, alt = '') => {
+    u = decoderEntites(String(u || '')).trim().replace(/^http:/, 'https:'); if (!/^https:\/\//.test(u) || /logo|avatar|gravatar|emoji|pixel|feedburner|1x1|\.svg|\.gif(\?|$)/i.test(u)) return;
+    const entiere = u.replace(/-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|webp|avif)(?:\?|$))/i, '');
+    for (const x of [entiere, u]) if (!vues.has(x)) { vues.add(x); res.push({ url: x, alt, principale: true }); }
+  };
+  for (const m of b.matchAll(/<(?:media:content|media:thumbnail|enclosure)\b([^>]*)>/gi)) {
+    const url = (m[1].match(/\burl=["']([^"']+)["']/i) || [])[1], type = (m[1].match(/\b(?:type|medium)=["']([^"']+)["']/i) || [])[1] || '';
+    if (url && (!type || /^image/i.test(type))) ajouter(url);
+  }
+  const corps = decoderEntites(balise(b, ['content:encoded', 'description', 'content', 'summary']).replace(/<!\[CDATA\[|\]\]>/g, ''));
+  for (const m of [...corps.matchAll(/<img\b[^>]*?\bsrc=["']([^"']+)["'][^>]*>/gi)].slice(0, 2)) ajouter(m[1]);
+  return res.slice(0, 5);
+}
+
 export function lireFlux(xml) {
   const estAtom = /<feed\b[^>]*xmlns=["']http:\/\/www\.w3\.org\/2005\/Atom/i.test(xml) && !/<item\b/i.test(xml);
   const blocs = estAtom
@@ -38,6 +56,6 @@ export function lireFlux(xml) {
     }
     const date = lireDate(balise(b, ['pubDate', 'published', 'dc:date', 'updated']));
     const extrait = texteBrut(balise(b, ['description', 'summary', 'content:encoded', 'content']));
-    return { titre, lien: lien.trim(), date, extrait };
+    return { titre, lien: lien.trim(), date, extrait, photos: photosDuFlux(b) };
   }).filter(a => a.titre && /^https?:\/\//.test(a.lien));
 }

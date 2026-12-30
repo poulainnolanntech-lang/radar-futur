@@ -90,10 +90,13 @@
   function groupesStories() {
     const recents = R().etat.articles.filter(a => age(a) < 36 && a.image?.url);
     const pool = recents.length >= 5 ? recents : R().etat.articles.filter(a => a.image?.url).slice(0, 30);
-    const parRub = new Map();
-    for (const a of [...pool].sort((x, y) => poids(y) - poids(x))) { if (!parRub.has(a.rubrique)) parRub.set(a.rubrique, []); if (parRub.get(a.rubrique).length < 5) parRub.get(a.rubrique).push(a); }
+    // un article n'est montré qu'une fois : ce qui est « À la une » ne revient pas dans sa rubrique, et deux articles sur la même histoire (ou la même photo) non plus
+    const classes = [...pool].sort((x, y) => poids(y) - poids(x)), pris = [], sac = a => new Set(sansAccents(a.titre).split(/[^a-z0-9]+/).filter(m => m.length > 3));
+    const inedit = a => { const m = sac(a); if (pris.some(p => { if (p.u === a.image.url) return true; let n = 0; for (const x of m) if (p.m.has(x)) n++; return n >= 3 && n / Math.min(m.size, p.m.size) >= .5; })) return false; pris.push({ m, u: a.image.url }); return true; };
+    const une = []; for (const a of classes) { if (une.length >= 6) break; if (inedit(a)) une.push(a); }
+    const parRub = new Map(), deja = new Set(une.map(a => a.id));
+    for (const a of classes) { if (deja.has(a.id)) continue; const l = parRub.get(a.rubrique) || []; if (l.length >= 5 || !inedit(a)) continue; l.push(a); parRub.set(a.rubrique, l); }
     const groupes = [...parRub.entries()].map(([rub, l]) => ({ rub, nom: R().rubrique(rub).court, articles: l }));
-    const une = [...pool].sort((x, y) => poids(y) - poids(x)).slice(0, 6);
     return une.length ? [{ rub: 'une', nom: 'À la une', articles: une }, ...groupes] : groupes;
   }
   function bulles(z) {
@@ -107,90 +110,112 @@
     }).join('')}</div>`;
     z.querySelector('.x-bulles').addEventListener('click', e => { const b = e.target.closest('[data-groupe]'); if (b) ouvrirStories(g, +b.dataset.groupe); });
   }
-  /* Une carte par rubrique, posées côte à côte : le doigt les fait glisser, et la voisine est déjà prête. Changer d'article ne touche qu'à l'image et au texte ;
-     la plaque de verre, elle, ne bouge pas. Aucun flou calculé en direct : le fond est la même photo en toute petite, donc naturellement douce. */
-  function ouvrirStories(groupes, gi, ai = 0) {
-    const { esc, lienArticle, photo, mouvementReduit } = R(), calme = mouvementReduit(), DUREE = 6500, COURBE = 'cubic-bezier(.22, .9, .3, 1)';
+  /* Les photos tournent derrière une plaque de verre qui, elle, ne bouge jamais : seuls les mots glissent dedans. Au téléphone les photos sont les faces d'un cube
+     que le doigt fait tourner ; à l'ordinateur, une rangée en perspective. Tout est placé à partir d'une seule valeur, « pos » : le geste, l'élan et le ressort s'enchaînent sans rupture. */
+  function ouvrirStories(groupes, gi, ai = 0, origine = null) {
+    const { esc, lienArticle, photo, mouvementReduit } = R(), calme = mouvementReduit(), DUREE = 6500, COURBE = 'cubic-bezier(.22, .9, .3, 1)', cube = innerWidth < 600;
     const vues = R().memoire.lire('stories-vues', {}), rang = groupes.map(g => Math.max(0, g.articles.findIndex(a => !vues[a.id]))); rang[gi] = ai || rang[gi];
     const fond = document.createElement('div'); fond.className = 'x-stories'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', 'Stories');
-    fond.innerHTML = '<div class="x-piste"></div>'; const piste = fond.firstChild, cartes = new Map(); let temps = null, pause = false, ferme = false, glisse = false;
+    fond.innerHTML = `<div class="x-nuit"></div><div class="x-scene"><div class="x-faces"></div><div class="x-plaque" aria-hidden="true"></div>
+      <button type="button" class="x-zone x-prec" aria-label="Précédente"></button><button type="button" class="x-zone x-suiv" aria-label="Suivante"></button>
+      <button type="button" class="icone-bouton x-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
+    const scene = fond.querySelector('.x-scene'), nuit = fond.querySelector('.x-nuit'), faces = fond.querySelector('.x-faces'), cartes = new Map();
+    let temps = null, pause = false, ferme = false, glisse = false, pos = gi, vit = 0, but = gi, boucle = 0, avant = 0;
     const pret = u => { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = u; return (i.decode ? i.decode() : Promise.resolve()).then(() => i, () => i); };
     const grande = a => photo(a.image.url, 1100), mini = a => photo(a.image.url, 40);
+    fond.querySelector('.x-fermer').onclick = () => fermer(); fond.querySelector('.x-prec').onclick = () => aller(-1); fond.querySelector('.x-suiv').onclick = () => aller(1);
     function carte(k) {
       if (k < 0 || k >= groupes.length) return null; if (cartes.has(k)) return cartes.get(k);
-      const g = groupes[k], c = document.createElement('div'); c.className = 'x-story'; c.style.setProperty('--k', k);
-      c.innerHTML = `<div class="x-story-fonds"></div><div class="x-story-images"></div>
-        <div class="x-barres">${g.articles.map(() => '<i><b></b></i>').join('')}</div>
-        <div class="x-story-tete"><span class="rub">${esc(g.nom)}</span><small></small><button type="button" class="icone-bouton x-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <div class="x-story-texte"><div class="x-story-mots"></div></div>
-        <button type="button" class="x-zone x-prec" aria-label="Précédente"></button><button type="button" class="x-zone x-suiv" aria-label="Suivante"></button>`;
-      c.querySelector('.x-fermer').onclick = () => fermer(); c.querySelector('.x-prec').onclick = () => aller(-1); c.querySelector('.x-suiv').onclick = () => aller(1);
-      piste.appendChild(c); cartes.set(k, c); remplir(k, false); return c;
+      const g = groupes[k], f = document.createElement('div'), t = document.createElement('div'); f.className = 'x-face'; t.className = 'x-legende';
+      f.innerHTML = '<div class="x-story-fonds"></div><div class="x-story-images"></div><i class="x-ombre"></i>';
+      t.innerHTML = `<div class="x-barres">${g.articles.map(() => '<i><b></b></i>').join('')}</div><div class="x-story-tete"><span class="rub">${esc(g.nom)}</span><small></small></div><div class="x-story-texte"><div class="x-story-mots"></div><a class="bouton plein">Lire l’article</a></div>`;
+      t.querySelector('.bouton').onclick = () => fermer(); faces.appendChild(f); scene.appendChild(t);
+      const c = { f, t, images: f.querySelector('.x-story-images'), fonds: f.querySelector('.x-story-fonds'), ombre: f.querySelector('.x-ombre'), mots: t.querySelector('.x-story-mots'), texte: t.querySelector('.x-story-texte') }; cartes.set(k, c); remplir(k); return c;
     }
-    // change l'image et le texte de la carte, l'un par-dessus l'autre : rien ne clignote
-    function remplir(k, doux) {
-      const c = cartes.get(k), g = groupes[k], a = g.articles[rang[k]], jeton = c.jeton = {}; c.dataset.rub = a.rubrique;
-      c.querySelector('.x-story-tete .rub').dataset.rub = a.rubrique; c.querySelector('.x-story-tete small').textContent = R().dateRelative(a.date);
-      c.querySelectorAll('.x-barres b').forEach((b, n) => { b.style.transform = n < rang[k] ? 'scaleX(1)' : 'scaleX(0)'; });
-      const mots = c.querySelector('.x-story-mots'), nouveau = `<h2>${esc(a.titre)}</h2><p>${esc(a.chapo || a.resume || '')}</p><a class="bouton plein" href="${lienArticle(a)}">Lire l’article</a>`;
-      const ecrire = () => { mots.innerHTML = nouveau; mots.querySelector('.bouton').onclick = () => fermer(); };
-      if (doux && !calme) mots.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' }).onfinish = e => { ecrire(); e.target.cancel(); mots.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: COURBE }); }; else ecrire();
-      for (const [zone, url, classe] of [['.x-story-fonds', mini(a), 'x-story-fond'], ['.x-story-images', grande(a), 'x-story-img']]) {
-        const z = c.querySelector(zone); pret(url).then(i => {
-          if (c.jeton !== jeton || !i.naturalWidth) return; i.className = classe; i.alt = ''; const vieux = [...z.children]; z.appendChild(i);
-          if (!vieux.length || calme) { vieux.forEach(v => v.remove()); return; }
-          i.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'linear' }).onfinish = () => vieux.forEach(v => v.remove());
-        });
+    // change l'image et les mots d'une face. sens : la nouvelle photo se découvre comme un volet, l'ancienne recule derrière elle
+    function remplir(k, sens = 0) {
+      const c = cartes.get(k), g = groupes[k], a = g.articles[rang[k]], jeton = c.jeton = {}, anime = sens && !calme; c.f.dataset.rub = c.t.dataset.rub = a.rubrique;
+      c.t.querySelector('.rub').dataset.rub = a.rubrique; c.t.querySelector('.x-story-tete small').textContent = R().dateRelative(a.date); c.t.querySelector('.bouton').href = lienArticle(a);
+      c.t.querySelectorAll('.x-barres b').forEach((b, n) => { b.style.transform = n < rang[k] ? 'scaleX(1)' : 'scaleX(0)'; });
+      const mots = document.createElement('div'); mots.innerHTML = `<h2>${esc(a.titre)}</h2><p>${esc(a.chapo || a.resume || '')}</p>`;
+      for (const v of [...c.mots.children]) { if (!anime || v.dataset.part) { v.remove(); continue; } v.dataset.part = 1; v.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate3d(${-sens * 26}px, 0, 0)` }], { duration: 150, easing: 'ease-in', fill: 'forwards' }).onfinish = () => v.remove(); }
+      c.mots.appendChild(mots); if (anime) [...mots.children].forEach((x, n) => x.animate([{ opacity: 0, transform: `translate3d(${sens * 46}px, 0, 0)` }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 90 + n * 70, easing: COURBE, fill: 'backwards' }));
+      pret(mini(a)).then(i => { if (c.jeton !== jeton || !i.naturalWidth) return; i.className = 'x-story-fond'; i.alt = ''; const v = [...c.fonds.children]; c.fonds.appendChild(i); if (!v.length || calme) return v.forEach(x => x.remove()); i.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380 }).onfinish = () => v.forEach(x => x.remove()); });
+      pret(grande(a)).then(i => {
+        if (c.jeton !== jeton || !i.naturalWidth) return; i.className = 'x-story-img'; i.alt = ''; const v = [...c.images.children], n = document.createElement('div'); n.className = 'x-vue'; n.appendChild(i); c.images.appendChild(n);
+        if (!v.length || calme) return v.forEach(x => x.remove());
+        if (!sens) { n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 }).onfinish = () => v.forEach(x => x.remove()); return; }
+        const o = { duration: 520, easing: 'cubic-bezier(.3, .85, .25, 1)' }; n.animate([{ transform: `translate3d(${sens * 100}%, 0, 0)` }, { transform: 'none' }], o).onfinish = () => v.forEach(x => x.remove());
+        i.animate([{ transform: `translate3d(${-sens * 70}%, 0, 0) scale(1.12)` }, { transform: 'scale(1.12)' }], o); v.forEach(x => x.animate([{ transform: 'none', opacity: 1 }, { transform: `translate3d(${-sens * 26}%, 0, 0)`, opacity: .35 }], { ...o, fill: 'forwards' }));
+      });
+      const suite = g.articles[rang[k] + 1]; if (suite) { pret(grande(suite)); pret(mini(suite)); }
+    }
+    function placer() {
+      for (const [k, c] of cartes) {
+        const p = k - pos, m = Math.abs(p), loin = m >= (cube ? .999 : 1.6); c.f.style.visibility = loin ? 'hidden' : ''; c.t.style.visibility = m >= .6 ? 'hidden' : ''; if (loin) continue;
+        if (cube) { c.f.style.transformOrigin = p < 0 ? '100% 50%' : '0 50%'; c.f.style.transform = `translate3d(${p * 100}%, 0, 0) rotateY(${p * 74}deg)`; c.images.style.transform = `translate3d(${-p * 14}%, 0, 0)`; }
+        else { c.f.style.zIndex = m < .5 ? 2 : 1; c.f.style.transform = `translate3d(${p * 88}%, 0, 0) rotateY(${-Math.max(-1, Math.min(1, p)) * 34}deg) scale(${1 - Math.min(1, m) * .16})`; }
+        c.ombre.style.opacity = Math.min(1, m) * (cube ? .72 : .5); c.t.style.opacity = Math.max(0, 1 - m * 2.1); c.t.style.transform = `translate3d(${p * 46}%, 0, 0)`;
       }
-      const suite = g.articles[rang[k] + 1]; if (suite) pret(grande(suite));
+    }
+    // un ressort sans rebond, qui part à la vitesse du doigt et qu'un nouveau geste reprend en route
+    function courir() {
+      if (boucle) return; avant = 0;
+      const image = t => {
+        boucle = 0; if (ferme || d) return; const dt = Math.min(.034, avant ? (t - avant) / 1000 : 1 / 60); avant = t;
+        for (let i = 0; i < 4; i++) { const h = dt / 4; vit += ((but - pos) * 170 - vit * 25) * h; pos += vit * h; }
+        if (Math.abs(but - pos) < .0015 && Math.abs(vit) < .02) { pos = but; vit = 0; placer(); return lancer(); } placer(); boucle = requestAnimationFrame(image);
+      }; boucle = requestAnimationFrame(image);
     }
     const lancer = () => {
-      temps?.cancel(); const g = groupes[gi], a = g.articles[rang[gi]], b = cartes.get(gi).querySelectorAll('.x-barres b')[rang[gi]];
+      temps?.cancel(); const g = groupes[gi], a = g.articles[rang[gi]], b = cartes.get(gi).t.querySelectorAll('.x-barres b')[rang[gi]];
       vues[a.id] = 1; R().memoire.ecrire('stories-vues', Object.fromEntries(Object.entries(vues).slice(-400)));
       temps = b.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DUREE, fill: 'forwards' }); if (pause) temps.pause(); temps.onfinish = () => aller(1);
-      requestAnimationFrame(() => { carte(gi + 1); carte(gi - 1); for (const [k, c] of cartes) if (Math.abs(k - gi) > 1) { c.remove(); cartes.delete(k); } });
+      requestAnimationFrame(() => { if (ferme) return; carte(gi + 1); carte(gi - 1); for (const [k, c] of cartes) if (Math.abs(k - gi) > 1) { c.f.remove(); c.t.remove(); cartes.delete(k); } if (!boucle) placer(); });
     };
-    const larg = () => piste.offsetWidth + 14, poser = (dx = 0) => { piste.style.transform = `translate3d(${-gi * larg() + dx}px, 0, 0)`; };
-    function rubrique(vers, dx = 0, elan = 0) {   // la carte voisine prend la place, à la vitesse du doigt
-      if (vers >= groupes.length) return fermer(); vers = Math.max(0, vers); const avant = -gi * larg() + dx; gi = vers; carte(gi); poser(); temps?.cancel(); cartes.forEach(c => c.classList.toggle('active', c === cartes.get(gi)));
-      const reste = Math.abs(-gi * larg() - avant), d = calme ? 1 : Math.max(210, Math.min(420, elan > .2 ? reste / elan * 1.6 : 380));
-      if (reste > 1) piste.animate([{ transform: `translate3d(${avant}px, 0, 0)` }, { transform: `translate3d(${-gi * larg()}px, 0, 0)` }], { duration: d, easing: COURBE }).onfinish = lancer; else lancer();
+    function rubrique(vers, elan = null) {   // la face voisine arrive, à la vitesse du doigt
+      if (vers >= groupes.length) return fermer(); vers = Math.max(0, vers); gi = but = vers; carte(gi); temps?.cancel(); if (elan !== null) vit = elan; if (calme) { pos = but; vit = 0; placer(); return lancer(); } courir();
     }
     function aller(s) {
       if (ferme) return; const n = rang[gi] + s;
-      if (n >= 0 && n < groupes[gi].articles.length) { rang[gi] = n; remplir(gi, true); lancer(); return; }
-      if (s > 0) { if (gi + 1 >= groupes.length) return fermer(); rang[gi + 1] = 0; if (cartes.has(gi + 1)) remplir(gi + 1, false); rubrique(gi + 1); } else if (gi > 0) rubrique(gi - 1); else { rang[gi] = 0; lancer(); }
+      if (n >= 0 && n < groupes[gi].articles.length) { rang[gi] = n; remplir(gi, s); lancer(); return; }
+      if (s > 0) { if (gi + 1 >= groupes.length) return fermer(); if (rang[gi + 1]) { rang[gi + 1] = 0; if (cartes.has(gi + 1)) remplir(gi + 1); } rubrique(gi + 1, vit + 1.6); } else if (gi > 0) rubrique(gi - 1, vit - 1.6); else { rang[gi] = 0; lancer(); }
     }
-    function fermer(dy = 0) {
-      if (ferme) return; ferme = true; temps?.cancel(); removeEventListener('hashchange', partir); removeEventListener('keydown', clavier); removeEventListener('resize', replacer); document.body.classList.remove('x-sans-defilement');
+    // la story sort de sa bulle et y retourne
+    const bulle = () => { const b = document.querySelector(`.x-bulle[data-groupe="${gi}"] .x-anneau`)?.getBoundingClientRect(); return b && b.width && b.left > -b.width && b.left < innerWidth && b.bottom > 0 && b.top < innerHeight ? b : null; };
+    const petite = b => { const s = scene.getBoundingClientRect(), L = scene.offsetWidth, H = scene.offsetHeight, e = b.width / L; return { transform: `translate3d(${b.left + b.width / 2 - innerWidth / 2}px, ${b.top + b.height / 2 - (innerHeight / 2 - H / 2 + H * .34 * e + (H - H * e) / 2)}px, 0) scale(${e})`, clipPath: `circle(${L / 2}px at 50% 34%)`, opacity: 1 }; };
+    const pleine = () => ({ transform: 'none', clipPath: `circle(${Math.hypot(scene.offsetWidth, scene.offsetHeight)}px at 50% 34%)`, opacity: 1 });
+    function fermer() {
+      if (ferme) return; ferme = true; temps?.cancel(); cancelAnimationFrame(boucle); removeEventListener('hashchange', partir); removeEventListener('keydown', clavier); removeEventListener('resize', placer); document.body.classList.remove('x-sans-defilement');
       const fini = () => { fond.remove(); bulles(document.getElementById('x-stories')); }; if (calme) return fini();
-      fond.animate([{ opacity: getComputedStyle(fond).opacity }, { opacity: 0 }], { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = fini;
-      const c = cartes.get(gi); c?.animate([{ transform: c.style.transform || 'none' }, { transform: `translate3d(0, ${Math.max(60, dy + 90)}px, 0) scale(.9)` }], { duration: 240, easing: 'ease-in', fill: 'forwards' });
+      const b = bulle(), t0 = scene.style.transform || 'none'; nuit.animate([{ opacity: getComputedStyle(nuit).opacity }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' }); fond.classList.add('x-part');
+      scene.animate(b ? [{ ...pleine(), clipPath: `circle(${scene.offsetHeight * .72}px at 50% 34%)`, transform: t0 }, petite(b)] : [{ transform: t0, opacity: 1 }, { transform: `translate3d(0, 120px, 0) scale(.88)`, opacity: 0 }], { duration: b ? 360 : 240, easing: b ? 'cubic-bezier(.5, .05, .2, 1)' : 'ease-in', fill: 'forwards' }).onfinish = fini;
     }
-    const partir = () => fermer(), replacer = () => poser(), clavier = e => { if (e.key === 'Escape') fermer(); if (e.key === 'ArrowRight') aller(1); if (e.key === 'ArrowLeft') aller(-1); };
-    addEventListener('keydown', clavier); addEventListener('hashchange', partir, { once: true }); addEventListener('resize', replacer);   // changer de page (ou « retour ») ferme les stories
-    // appui long : pause ; glisser de côté : rubrique voisine ; glisser vers le bas : fermer. La carte suit toujours le doigt.
+    const partir = () => fermer(), clavier = e => { if (e.key === 'Escape') fermer(); if (e.key === 'ArrowRight') aller(1); if (e.key === 'ArrowLeft') aller(-1); };
+    addEventListener('keydown', clavier); addEventListener('hashchange', partir, { once: true }); addEventListener('resize', placer);   // changer de page (ou « retour ») ferme les stories
+    // appui long : pause ; glisser de côté : rubrique voisine ; glisser vers le bas : fermer. La photo suit toujours le doigt.
     let d = null, appui = 0;
     fond.addEventListener('pointerdown', e => {
-      if (ferme || d) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, sens: '', px: e.clientX, py: e.clientY, t: performance.now(), v: 0 }; glisse = false;
-      piste.getAnimations().forEach(a => { a.finish(); }); appui = setTimeout(() => { pause = true; temps?.pause(); fond.classList.add('x-pause'); }, 220);
+      if (ferme || d) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, pos, bouge: !!boucle, sens: '', px: e.clientX, py: e.clientY, t: performance.now(), v: 0 }; glisse = false; cancelAnimationFrame(boucle); boucle = 0;
+      appui = setTimeout(() => { pause = true; temps?.pause(); fond.classList.add('x-pause'); }, 220);
     });
     fond.addEventListener('pointermove', e => {
       if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x, dy = e.clientY - d.y, t = performance.now();
-      if (!d.sens) { if (Math.hypot(dx, dy) < 9) return; d.sens = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; glisse = true; clearTimeout(appui); temps?.pause(); try { fond.setPointerCapture(d.id); } catch { /* déjà parti */ } }
-      d.v = d.v * .6 + ((d.sens === 'x' ? e.clientX - d.px : e.clientY - d.py) / Math.max(4, t - d.t)) * .4; d.px = e.clientX; d.py = e.clientY; d.t = t;
-      if (d.sens === 'x') { const bord = (gi === 0 && dx > 0) || (gi === groupes.length - 1 && dx < 0); poser(bord ? dx * .3 : dx); }
-      else { const c = cartes.get(gi), y = Math.max(0, dy); c.style.transform = `translate3d(0, ${y}px, 0) scale(${1 - Math.min(.12, y / 2600)})`; fond.style.opacity = 1 - Math.min(.5, y / 900); }
+      if (!d.sens) { if (Math.hypot(dx, dy) < 9) return; d.sens = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; d.x0 = dx; d.y0 = dy; glisse = true; clearTimeout(appui); temps?.pause(); try { fond.setPointerCapture(d.id); } catch { /* déjà parti */ } }
+      const dt = Math.max(4, t - d.t); d.v = d.v * .55 + ((d.sens === 'x' ? e.clientX - d.px : e.clientY - d.py) / dt) * .45; d.px = e.clientX; d.py = e.clientY; d.t = t;
+      if (d.sens === 'x') { let q = d.pos - (dx - d.x0) / scene.offsetWidth; if (q < 0) q *= .28; const max = groupes.length - 1; if (q > max) q = max + (q - max) * .28; pos = Math.max(gi - 1, Math.min(gi + 1, q)); placer(); }
+      else { const y = Math.max(0, dy - d.y0); scene.style.transform = `translate3d(0, ${y}px, 0) scale(${1 - Math.min(.14, y / 2200)})`; nuit.style.opacity = 1 - Math.min(.7, y / 640); }
     });
     const lacher = e => {
-      if (!d || e.pointerId !== d.id) return; clearTimeout(appui); const { sens, v, x, y } = d, dx = e.clientX - x, dy = e.clientY - y; d = null; if (pause) { pause = false; fond.classList.remove('x-pause'); glisse = true; }
-      if (sens === 'x') { const loin = Math.abs(dx) > larg() * .28 || Math.abs(v) > .45 && Math.sign(v) === Math.sign(dx), vers = gi - Math.sign(dx); if (loin && vers >= 0) { if (vers >= groupes.length) return fermer(); return rubrique(vers, dx, Math.abs(v)); } const depart = piste.style.transform; poser(); if (!calme) piste.animate([{ transform: depart }, { transform: piste.style.transform }], { duration: 260, easing: COURBE }); }
-      if (sens === 'y') { if (dy > 110 || v > .6 && dy > 24) return fermer(dy); const c = cartes.get(gi), t0 = c.style.transform; c.style.transform = ''; const o = fond.style.opacity; fond.style.opacity = ''; if (!calme) { c.animate([{ transform: t0 }, { transform: 'none' }], { duration: 260, easing: COURBE }); fond.animate([{ opacity: o }, { opacity: 1 }], { duration: 200 }); } }
-      temps?.play();
+      if (!d || e.pointerId !== d.id) return; clearTimeout(appui); const { sens, v, y0 = 0, y, bouge } = d, dy = e.clientY - y - y0, perdu = performance.now() - d.t > 90; d = null; if (pause) { pause = false; fond.classList.remove('x-pause'); glisse = true; }
+      if (sens === 'x') { const p = pos - gi, elan = perdu ? 0 : -v * 1000 / scene.offsetWidth; const vers = Math.abs(p) > .3 || Math.abs(elan) > .9 && Math.sign(elan) === Math.sign(p) ? gi + Math.sign(p) : gi; if (vers >= groupes.length) return fermer(); if (vers !== gi && vers >= 0) return rubrique(vers, elan); but = gi; vit = elan * .4; if (calme) { pos = but; placer(); } else courir(); return; }
+      if (sens === 'y') { if (dy > 110 || !perdu && v > .6 && dy > 24) return fermer(); const t0 = scene.style.transform; scene.style.transform = ''; nuit.style.opacity = ''; if (!calme) scene.animate([{ transform: t0 }, { transform: 'none' }], { duration: 300, easing: COURBE }); }
+      if (bouge) return courir(); temps?.play();
     };
     fond.addEventListener('pointerup', lacher); fond.addEventListener('pointercancel', lacher);
-    fond.addEventListener('click', e => { if (glisse) { e.preventDefault(); e.stopPropagation(); glisse = false; } else if (e.target === fond) fermer(); }, true);
-    document.body.appendChild(fond); document.body.classList.add('x-sans-defilement'); carte(gi).classList.add('active'); poser(); lancer();
+    fond.addEventListener('click', e => { if (glisse) { e.preventDefault(); e.stopPropagation(); glisse = false; } else if (e.target === fond || e.target === nuit) fermer(); }, true);
+    document.body.appendChild(fond); document.body.classList.add('x-sans-defilement'); carte(gi); placer(); lancer();
+    const b0 = !calme && bulle(); if (!calme) { nuit.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); scene.animate(b0 ? [petite(b0), pleine()] : [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: b0 ? 480 : 320, easing: b0 ? 'cubic-bezier(.25, .85, .25, 1)' : COURBE }); }
   }
 
   /* =================== Mot tech du jour =================== */

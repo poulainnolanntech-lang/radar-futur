@@ -220,3 +220,30 @@ export async function photosArticle({ titre, sourcesLues = [], sujets = [], lang
   gardees.sort((a, b) => !!a.texte - !!b.texte);   // une capture de texte ne passe devant que s'il n'y a rien d'autre
   return gardees.map(({ url, credit, lien, largeur, hauteur, empreinte, texte }) => ({ url, credit, lien, ia: false, ...(largeur ? { largeur, hauteur } : {}), ...(texte ? { texte: true } : {}), empreinte }));
 }
+
+/* Aucun article sans image. À défaut de photo de presse : celle du produit cité (notre catalogue), sinon celle d'un autre article
+   qui parle du même sujet, choisie sur les mots rares en commun. Rien n'est inventé : le crédit d'origine reste, avec « archive ». */
+export function photosDeReserve(articles, catalogue = []) {
+  const net = t => simple(t).replace(/[^a-z0-9]+/g, ' ').trim(), liste = Array.isArray(catalogue) ? catalogue : [];
+  const mots = a => new Set(net([a.titre, a.titreOriginal, a.sujetWikipedia, ...(a.produitsCites || []).map(p => p.nom)].join(' ')).split(' ').filter(m => (m.length > 2 || /\d/.test(m)) && !BANALS.has(m)));
+  const bonnes = articles.filter(a => a.image?.url && !a.image.texte && !a.image.ia && !a.image.archive), freq = {};
+  const sacs = new Map(articles.map(a => [a, mots(a)])); for (const m of sacs.values()) for (const x of m) freq[x] = (freq[x] || 0) + 1;
+  const servies = {}; let n = 0;
+  for (const a of articles) if (a.image?.archive) servies[a.image.url] = (servies[a.image.url] || 0) + 1;
+  for (const a of articles) {
+    if (a.image?.url) continue;
+    const noms = (a.produitsCites || []).map(p => net(p.nom)).filter(Boolean);
+    const fiche = noms.length && liste.find(f => f.image && noms.some(x => net(f.nom) === x || net(f.nom).endsWith(' ' + x)));
+    if (fiche && (servies[fiche.image] || 0) < 3) { a.image = { url: fiche.image, credit: `Photo : ${fiche.nom}`, lien: '', ia: false, archive: true }; servies[fiche.image] = (servies[fiche.image] || 0) + 1; n++; continue; }
+    const ici = sacs.get(a), wiki = net(a.sujetWikipedia); let mieux = null, top = 0;
+    for (const b of bonnes) {
+      if ((servies[b.image.url] || 0) >= 2) continue;
+      let p = 0; for (const m of sacs.get(b)) if (ici.has(m)) p += Math.log(articles.length / freq[m]) * (/\d/.test(m) ? .6 : 1);
+      if (wiki && wiki === net(b.sujetWikipedia)) p += 5; if (a.rubrique === b.rubrique) p += 1.2;
+      p -= Math.min(2, Math.abs(Date.parse(a.date) - Date.parse(b.date)) / 864e5 / 10);
+      if (p > top) { top = p; mieux = b; }
+    }
+    if (mieux && top >= 10.5) { const { largeur, hauteur, url, credit, lien } = mieux.image; a.image = { url, credit, lien, ia: false, archive: true, ...(largeur ? { largeur, hauteur } : {}) }; servies[url] = (servies[url] || 0) + 1; n++; }
+  }
+  return n;
+}

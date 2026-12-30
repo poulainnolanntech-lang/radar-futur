@@ -1031,7 +1031,7 @@
     $('#b-quest-lancer').onclick = lancer;
   }
   async function questionnaire(fiches, zone) {
-    zone.innerHTML = `<div class="reponse-ia" style="margin-top:14px"><div class="attente"><span class="roue"></span>L’IA prépare les questions…</div></div>`;
+    zone.innerHTML = `<div class="reponse-ia" style="margin-top:14px">${ligneIA('questions')}</div>`;
     try {
       const { questions } = await appelIA('formulaire', { produits: fiches });
       if (!Array.isArray(questions) || !questions.length) throw new Error('L’IA n’a pas pu préparer de questions. Réessayez.');
@@ -1042,7 +1042,7 @@
         e.preventDefault();
         const reponses = {}; questions.forEach((q, i) => { const v = $(`input[name="q${i}"]:checked`, e.target); if (v) reponses[q.question] = v.value; });
         const sortie = $('.conseil', zone);
-        sortie.innerHTML = `<div class="reponse-ia" style="margin-top:16px"><div class="attente"><span class="roue"></span>L’IA compare vos réponses aux produits…</div></div>`;
+        sortie.innerHTML = `<div class="reponse-ia" style="margin-top:16px">${ligneIA('selon vos réponses')}</div>`;
         try { const r = await appelIA('conseil', { produits: fiches, reponses }); sortie.innerHTML = `<div class="resume-ia" style="margin-top:16px"><h3>${ORBE(20)}Notre conseil pour vous</h3>${texteIA(r.reponse)}</div>`; sortie.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
         catch (err) { sortie.innerHTML = `<p class="erreur" style="margin-top:16px">${esc(err.message)}</p>`; }
       };
@@ -1100,16 +1100,15 @@
       enregistrerLabo({ type: 'comparer', titre: c.titre || c.produits.map(p => p.nom).join(' vs '), comparaison: c });
     } catch (e) { arreterEtapes(minuterie); corps.innerHTML = `<p class="erreur" style="margin-top:18px">${esc(e.message)}</p>`; }
   }
-  const etapesIA = etapes => `<div class="etapes-ia" style="margin-top:18px">${etapes.map((e, i) => `<div class="${i ? 'attend' : 'encours'}">${esc(e)}</div>`).join('')}</div>`;
-  // Liste d'étapes : chaque vraie étape envoyée par l'IA s'ajoute, la précédente est cochée
-  function animerEtapes(zone) {
-    const liste = $('.etapes-ia', zone); if (!liste) return null;
-    // on n'affiche que les vraies étapes envoyées par l'IA (plus de liste prévue d'avance qui se répète ensuite)
-    liste.innerHTML = '<div class="encours">Connexion à l’IA…</div>';
-    const suivre = e => { const l = $('.etapes-ia', zone); if (!l) return; const deja = [...l.children].some(d => d.textContent === e); if (deja) return; l.querySelector('.encours')?.classList.replace('encours', 'fait'); const d = document.createElement('div'); d.className = 'encours'; d.textContent = e; l.appendChild(d); };
-    suiviIA.add(suivre);
-    return suivre;
+  /* Ce que fait l'IA, en une seule petite ligne qui change (« Recherche sur le web », « Réflexion »…). Jamais de liste, jamais le détail. */
+  const enBref = e => { e = String(e || ''); return /internet|\bweb\b|presse|prix actuels|modèles et des prix/i.test(e) && !/rien d.utile/i.test(e) ? 'Recherche sur le web' : /je lis|lecture|\blit\b|ouvre ses sources/i.test(e) ? 'Lecture des sources' : /compar/i.test(e) ? 'Comparaison' : /notation|\bnote/i.test(e) ? 'Notation' : /affine|selon vos réponses|choisi/i.test(e) ? 'Personnalisation' : /question suivante|questions/i.test(e) ? 'Préparation des questions' : /cherche|recherche|trouvée|catalogue/i.test(e) ? 'Recherche' : /rédac|rédig|écri|mise en forme|dessin|ordre/i.test(e) ? 'Rédaction' : /connexion/i.test(e) ? 'Connexion' : 'Réflexion'; };
+  const ligneIA = t => `<div class="ia-ligne" role="status"><i aria-hidden="true"></i><span>${enBref(t)}</span></div>`;
+  function suivreLigne(zone) {
+    let depuis = performance.now(), minuteur = 0;   // chaque mot reste le temps d'être lu
+    return e => { const m = enBref(e); clearTimeout(minuteur); minuteur = setTimeout(() => { const t = $('.ia-ligne span', zone); if (!t || t.textContent === m) return; depuis = performance.now(); if (mouvementReduit()) { t.textContent = m; return; } t.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-5px)' }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).onfinish = x => { t.textContent = m; x.target.cancel(); t.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }; }, Math.max(0, 1100 - (performance.now() - depuis))); };
   }
+  const etapesIA = etapes => `<div class="ia-attend">${ligneIA(etapes[0])}</div>`;
+  function animerEtapes(zone) { const suivre = suivreLigne(zone); suiviIA.add(suivre); return suivre; }
   const arreterEtapes = s => { if (s) suiviIA.delete(s); };
 
   /* ======================= Labo IA ======================= */
@@ -1535,15 +1534,7 @@
     $('#assistant-messages').appendChild(d); $('#assistant-messages').scrollTop = 1e9; return d;
   }
   const liensArticles = liste => liste.length ? `<div class="liens">${liste.map(a => `<a href="${lienArticle(a)}">${esc(a.titre)}</a>`).join('')}</div>` : '';
-  // L'IA réfléchit : texte lumineux qui raconte ce qu'elle fait, puis réponse qui apparaît mot par mot
-  // Message d'attente : il affiche les vraies étapes envoyées par l'IA (recherche dans les articles, sur Internet, rédaction…)
-  function reflexionIA(zone, etapes) {
-    zone.innerHTML = `<div class="reflexion-ia"><span class="ri-aura" aria-hidden="true"></span><span class="ri-texte">${esc(etapes[0])}</span></div>`;
-    const t = $('.ri-texte', zone); let prochain = null;
-    const suivre = e => { clearTimeout(prochain); t.classList.add('change'); prochain = setTimeout(() => { t.textContent = e; t.classList.remove('change'); }, 200); };
-    suiviIA.add(suivre);
-    return () => { suiviIA.delete(suivre); clearTimeout(prochain); };
-  }
+  function reflexionIA(zone, etapes) { zone.innerHTML = ligneIA(etapes[0]); const suivre = suivreLigne(zone); suiviIA.add(suivre); return () => suiviIA.delete(suivre); }
   const sourcesWeb = l => Array.isArray(l) && l.length ? `<div class="sources-web"><span>Complété par une recherche sur Internet</span>${l.slice(0, 6).map(x => `<a href="${esc(lienSur(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.nom || 'source')}</a>`).join('')}</div>` : '';
   function revelerTexte(el, { suivre = null } = {}) {
     if (!el || mouvementReduit()) return;
@@ -1898,7 +1889,7 @@
   addEventListener('scroll', () => { clearTimeout(minuteriePosition); minuteriePosition = setTimeout(sauverPosition, 400); }, { passive: true });
   document.addEventListener('click', e => { if (e.target.closest?.('a[href^="#"]')) sauverPosition(); }, true);
   // Outils partagés avec site/js/produits.js (comparateur, fiches produits, Labo IA)
-  window.RF = { ouvrirFeuille, fermerFeuille, $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, arreterEtapes, prechargerVoix: a => { if (voixDispo(a)) preparerVoix(a); else if (Object.keys(voixSite).length) morceauVoix(a, 0)?.catch(() => {}); }, dateRelative, pluriel, questionnaire,
+  window.RF = { ouvrirFeuille, fermerFeuille, $, $$, main, esc, norm, lienSur, appelIA, texteIA, toast, memoire, note, nombre, etapesIA, animerEtapes, arreterEtapes, enBref, ligneIA, suivreLigne, prechargerVoix: a => { if (voixDispo(a)) preparerVoix(a); else if (Object.keys(voixSite).length) morceauVoix(a, 0)?.catch(() => {}); }, dateRelative, pluriel, questionnaire,
     etat, lecteur, voix: () => voixSite, rubrique, lienArticle, icone, mouvementReduit, revelerTexte, reflexionIA, sourcesWeb, imgPhoto, photo,
     ORBE: (t = 20) => ORBE(t), poserQuestion: q => { basculerAssistant(true); setTimeout(() => demander(q), 280); },
     partagerLien: async (titre, url) => { try { if (navigator.share) await navigator.share({ title: titre, url }); else { await navigator.clipboard.writeText(url); toast('Lien copié'); } } catch { /* partage annulé */ } } };
@@ -2273,7 +2264,7 @@
   }
   // « En direct » : une petite pile de cartes au téléphone (elle tourne toute seule, ou au doigt), un tableau de trois cases à l'ordinateur.
   const listeDirect = () => recentsDabord(etat.articles).slice(0, 12);
-  const carteDirect = a => `<a class="dr-carte" href="${lienArticle(a)}" data-rub="${esc(a.rubrique)}" draggable="false"><span class="dr-img">${a.image ? imgPhoto(a.image.url || a.image, 160, 'draggable="false"') : icone(a.rubrique)}</span><span class="dr-texte"><small><i></i>${esc(rubrique(a.rubrique).court || rubrique(a.rubrique).nom)} · ${dateRelative(a.date)}</small><b>${esc(a.titre)}</b></span></a>`;
+  const carteDirect = a => `<a class="dr-carte" href="${lienArticle(a)}" data-rub="${esc(a.rubrique)}" draggable="false"><span class="dr-img">${a.image ? imgPhoto(a.image.url || a.image, 160, 'draggable="false"') : icone(a.rubrique)}</span><span class="dr-texte"><small><em>En direct</em><i></i>${esc(rubrique(a.rubrique).court || rubrique(a.rubrique).nom)} · ${dateRelative(a.date)}</small><b>${esc(a.titre)}</b></span><span class="dr-fil" aria-hidden="true"><b></b></span></a>`;
   function filDirect() {
     const l = listeDirect(); if (l.length < 6) return '';
     return `<section class="direct" aria-label="En direct, les dernières actualités"><span class="dr-titre"><i></i>En direct</span>${[0, 1, 2].map(k => `<div class="dr-case">${carteDirect(l[k])}</div>`).join('')}</section>`;
@@ -2285,6 +2276,7 @@
     const poser = (c, k, i, sens = 0) => {   // sens : 0 la carte roule vers le haut, ±1 elle part du côté du doigt
       const vieille = $('.dr-carte', c); rang[k] = i; c.insertAdjacentHTML('afterbegin', carteDirect(l[i])); const neuve = c.firstElementChild;
       vieille.classList.add('part'); vieille.setAttribute('aria-hidden', 'true'); vieille.tabIndex = -1; const t0 = getComputedStyle(vieille).transform, depart = t0 === 'none' ? 'translateX(0)' : t0;
+      if (un) { sens = sens || -1; for (const x of neuve.children) x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 90, fill: 'backwards' }); }   // le contenu de la suivante n'apparaît qu'une fois la place libre
       vieille.animate(sens ? [{ transform: depart, opacity: 1 }, { transform: `translateX(${sens * 115}%) rotate(${sens * 5}deg)`, opacity: 0 }] : [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-46%) scale(.95)', opacity: 0 }], { duration: sens ? 260 : 300, easing: sens ? 'cubic-bezier(.3, .4, .6, 1)' : 'cubic-bezier(.5, 0, .8, .5)', fill: 'forwards' }).onfinish = () => vieille.remove();
       neuve.animate([{ transform: un ? 'translateY(8px) scale(.94)' : 'translateY(46%) scale(.95)', opacity: un ? .75 : 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: sens || un ? 0 : 130, easing: 'cubic-bezier(.2, 1.25, .35, 1)', fill: 'backwards' });
     };
@@ -2292,14 +2284,17 @@
       const k = un ? 0 : tour++ % 3; let i = un ? (rang[0] + d + l.length) % l.length : suivante; if (!un) { while (occupee(i)) i = (i + 1) % l.length; suivante = (i + 1) % l.length; }
       poser(cases[k], k, i, sens);
     };
-    const attendre = () => { clearTimeout(minuteur); if (mouvementReduit()) return; minuteur = setTimeout(() => { if (!zone.isConnected) return; if (vu && !arret && !document.hidden) avancer(); attendre(); }, un ? 5200 : 3600); };
-    new IntersectionObserver(e => { vu = e[0].isIntersecting; }).observe(zone);
+    // au téléphone, un fil de lumière se remplit au bas de la carte : quand il est plein, elle s'en va avec tout ce qu'elle porte et la suivante monte
+    let fil = null; const DUREE = 4600;
+    const remplir = () => { fil?.cancel(); fil = null; const b = $('.dr-carte:not(.part) .dr-fil b', cases[0]); if (!b || mouvementReduit()) return; fil = b.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DUREE, fill: 'forwards' }); if (!vu || document.hidden) fil.pause(); const f = fil; f.onfinish = () => { if (fil !== f || !zone.isConnected) return; avancer(); remplir(); }; };
+    const attendre = () => { if (un) return remplir(); clearTimeout(minuteur); if (mouvementReduit()) return; minuteur = setTimeout(() => { if (!zone.isConnected) return; if (vu && !arret && !document.hidden) avancer(); attendre(); }, 3600); };
+    new IntersectionObserver(e => { vu = e[0].isIntersecting; if (fil) vu && !document.hidden ? fil.play() : fil.pause(); }).observe(zone); if (un) document.addEventListener('visibilitychange', () => { if (fil && zone.isConnected) document.hidden || !vu ? fil.pause() : fil.play(); });
     zone.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') arret = true; }); zone.addEventListener('pointerleave', () => { arret = false; }); zone.addEventListener('focusin', () => { arret = true; }); zone.addEventListener('focusout', () => { arret = false; });
     if (un) {
       const c = cases[0]; let g = null, bouge = false;
-      c.addEventListener('pointerdown', e => { const x = $('.dr-carte:not(.part)', c); g = { e: x, x: e.clientX, px: e.clientX, t: performance.now(), v: 0 }; bouge = false; clearTimeout(minuteur); });
+      c.addEventListener('pointerdown', e => { const x = $('.dr-carte:not(.part)', c); g = { e: x, x: e.clientX, px: e.clientX, t: performance.now(), v: 0 }; bouge = false; fil?.pause(); });
       c.addEventListener('pointermove', e => { if (!g) return; const dx = e.clientX - g.x, t = performance.now(); g.v = g.v * .5 + (e.clientX - g.px) / Math.max(4, t - g.t) * .5; g.px = e.clientX; g.t = t; if (!bouge && Math.abs(dx) < 7) return; if (!bouge) { bouge = true; c.setPointerCapture(e.pointerId); } g.e.style.transform = `translateX(${dx}px) rotate(${dx * .018}deg)`; });
-      const fin = () => { if (!g) return; const dx = g.px - g.x, { v, e } = g; g = null; attendre(); if (!bouge) return; if (Math.abs(dx) > 70 || Math.abs(v) > .45 && Math.abs(dx) > 18) return avancer(dx < 0 ? 1 : -1, Math.sign(dx)); const t0 = e.style.transform; e.style.transform = ''; e.animate([{ transform: t0 }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2, 1.5, .4, 1)' }); };
+      const fin = () => { if (!g) return; const dx = g.px - g.x, { v, e } = g; g = null; if (!bouge) { fil?.play(); return; } if (Math.abs(dx) > 70 || Math.abs(v) > .45 && Math.abs(dx) > 18) { avancer(dx < 0 ? 1 : -1, Math.sign(dx)); return remplir(); } fil?.play(); const t0 = e.style.transform; e.style.transform = ''; e.animate([{ transform: t0 }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2, 1.5, .4, 1)' }); };
       c.addEventListener('pointerup', fin); c.addEventListener('pointercancel', fin); c.addEventListener('click', e => { if (bouge) { e.preventDefault(); bouge = false; } }, true);
     }
     attendre();

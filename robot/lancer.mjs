@@ -20,7 +20,7 @@ import { chargerModeles, decouvrirModeles } from './lib/decouverte.mjs';
 import { corroborer } from './lib/verif.mjs';
 import { HORS_SUJET, testUtile, comparatifsUtiles, memeObjet, ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
 import { lirePage, lireHtml } from './lib/page.mjs';
-import { photosArticle, analyserPhoto, retirerPhotosHorsSujet } from './lib/photos.mjs';
+import { photosArticle, analyserPhoto, retirerPhotosHorsSujet, extraireImages, photosDeReserve } from './lib/photos.mjs';
 import { majBrief, notifier } from './lib/extras.mjs';
 import { majPrix } from './lib/prix.mjs';
 import { chercherVideo } from './lib/videos.mjs';
@@ -169,6 +169,12 @@ async function principal() {
       }
     }));
   }
+
+  // Les photos données par les flux sont gardées à part : elles servent aussi aux articles déjà en ligne restés sans photo
+  etat.photosFlux = etat.photosFlux || {};
+  for (const a of bruts) if (a.photos?.length) etat.photosFlux[urlCanonique(a.lien)] = a.photos.map(p => p.url).slice(0, 3);
+  etat.photosFlux = Object.fromEntries(Object.entries(etat.photosFlux).slice(-1200));
+  const photosDuFlux = url => (etat.photosFlux[urlCanonique(url)] || []).map(u => ({ url: u, alt: '', principale: true }));
 
   // 2. Filtrage : trop ancien, deja vu, hors sujet
   const nouveaux = [];
@@ -425,7 +431,7 @@ async function principal() {
     if (!tempsRestant()) break;
     if (article.image && !article.image.ia && article.photosOK) continue;
     const sujet = candidats.find(s => s.id === article.id);
-    const sourcesLues = (sujet?.articles || []).filter(a => !a.verification).slice(0, 3).map(a => ({ nom: a.source.nom, url: a.lien, images: a.images || [] }));
+    const sourcesLues = (sujet?.articles || []).filter(a => !a.verification).slice(0, 3).map(a => ({ nom: a.source.nom, url: a.lien, images: [...photosDuFlux(a.lien), ...(a.images || [])] }));
     let ok = false;
     try { ok = await illustrer(article, { sourcesLues, r }); } catch (e) { journal.push(`Photos : ${e.message}`); }
     if (!ok && !article.image && generation && r.promptImage && nbGenerees < (reglages.images?.maxGenereesParPassage ?? 12)) {
@@ -456,6 +462,8 @@ async function principal() {
 
   // Rattrapage : les articles deja en ligne sans photo, avec une image IA ou sans galerie recoivent de vraies photos
   {
+    // un article resté sans photo a une nouvelle chance dès qu'un flux en donne une
+    for (const a of publies) if ((!a.image || a.image.archive) && (a.photosOK || 0) >= 2 && !a.photoFlux && (a.sources || []).some(x => photosDuFlux(x.url).length)) { a.photosOK = 1; a.photoFlux = 1; }
     const aReprendre = publies.filter(a => (a.photosOK || 0) < 2 && (a.sources || []).some(x => !x.verification && x.url))
       .sort((a, b) => (!!a.image - !!b.image) || (!!(b.image?.ia) - !!(a.image?.ia)) || Date.parse(b.date) - Date.parse(a.date))
       .slice(0, reglages.images?.rattrapagePhotos ?? 30);
@@ -464,12 +472,14 @@ async function principal() {
         try {
           const srcs = (a.sources || []).filter(x => !x.verification && x.url).slice(0, 2);
           const htmls = await Promise.all(srcs.map(x => lireHtml(x.url)));
-          const ok = await illustrer(a, { sourcesLues: srcs.map((x, k) => ({ nom: x.nom, url: x.url, html: htmls[k] })), r: { format: a.format, sujetWikipedia: a.sujetWikipedia, produits: a.produitsCites } });
+          const ok = await illustrer(a, { sourcesLues: srcs.map((x, k) => ({ nom: x.nom, url: x.url, images: [...photosDuFlux(x.url), ...(htmls[k] ? extraireImages(htmls[k], x.url) : [])] })), r: { format: a.format, sujetWikipedia: a.sujetWikipedia, produits: a.produitsCites } });
           if (!ok) a.photosOK = (a.photosOK || 0) + 1;   // deux essais au plus
         } catch (e) { journal.push(`Photos (rattrapage) : ${e.message}`); a.photosOK = (a.photosOK || 0) + 1; }
       }));
     }
   }
+  // Aucun article ne reste sans image : à défaut, la photo du produit dans notre catalogue, puis celle d'un autre article sur le même sujet
+  { const n = photosDeReserve(publies, await lireJSON(join(DOSSIER, 'catalogue', 'index.json'), [])); if (n) journal.push(`Photos : ${n} article(s) illustré(s) avec une photo du même sujet`); }
   etat.photosVues = Object.fromEntries(Object.entries(etat.photosVues).slice(-4000));
 
   // 7 quater. Video YouTube explicative (si la source n'en a pas) : 100 recherches gratuites par jour
