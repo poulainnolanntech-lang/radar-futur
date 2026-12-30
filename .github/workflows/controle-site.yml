@@ -1,51 +1,48 @@
+# Version de travail (branche de travail seulement) : photographie le vrai site et range les captures dans cette branche.
 name: Contrôle du vrai site
-
-# Ouvre chaque page du site public sur téléphone et ordinateur : erreurs, fichiers absents, débordements, textes coupés.
-# Aucune clé, aucune écriture : le bilan est dans le journal, les captures dans « captures ».
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '20 5 * * *'
-
+    inputs:
+      pages: { description: "pages (vide : toutes)", default: "" }
+      tailles: { default: "384,1366" }
+      themes: { default: '["dark","light"]' }
 permissions:
-  contents: read
-
-concurrency:
-  group: controle-site
-  cancel-in-progress: true
-
+  contents: write
 jobs:
-  controler:
+  photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: ${{ fromJSON(inputs.themes) }}
+        taille: ${{ fromJSON(format('[{0}]', inputs.tailles)) }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
-          sparse-checkout: |
-            robot/essais
-            site/data
-            site/index.html
+        with: { sparse-checkout: robot/essais }
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Navigateur
-        run: |
+        with: { node-version: 22 }
+      - run: |
           cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright >/dev/null
           npx playwright install --with-deps chromium >/dev/null
-      - name: Version en ligne
+      - env:
+          ADRESSE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          THEME: ${{ matrix.theme }}
+          ECHELLE: 2
+          PAGES: ${{ inputs.pages }}
         run: |
           curl -s "$ADRESSE" | grep -o '20[0-9-]*-r[0-9]*' | sort -u
-          echo "attendue : $(grep -o '20[0-9-]*-r[0-9]*' site/index.html | sort -u)"
-        env:
-          ADRESSE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-      - name: Pages
-        run: NODE_PATH="$RUNNER_TEMP/node_modules" node robot/essais/controle-site.mjs "$ADRESSE" captures 384,1366
-        env:
-          ADRESSE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          NODE_PATH="$RUNNER_TEMP/node_modules" node robot/essais/controle-site.mjs "$ADRESSE" captures/${{ matrix.theme }} ${{ matrix.taille }} || true
       - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: captures
-          path: captures
-          retention-days: 3
+        with: { name: "p-${{ matrix.theme }}-${{ matrix.taille }}", path: captures }
+  ranger:
+    needs: photos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rm -rf captures
+      - uses: actions/download-artifact@v4
+        with: { path: captures, merge-multiple: true }
+      - run: |
+          git config user.name "robot-radar-futur"; git config user.email "robot@users.noreply.github.com"
+          git add captures && git commit -qm "Captures du vrai site [skip ci]" && git push
