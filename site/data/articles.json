@@ -18,7 +18,12 @@
   "videos": [
    "w6f26Kwi5DI"
   ],
-  "image": null,
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.kBMxMciRp4nwcMRgNX5gMQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Numerama via MSN",
+   "lien": "https://www.msn.com/fr-fr/auto/voitures-%C3%A9lectriques/pas-d-autoroute-ni-de-pluie-ou-de-grand-froid-mkbhd-teste-son-tesla-cybercab-et-pointe-ses-limites/ar-AA2kAFky",
+   "ia": false
+  },
   "details": {
    "fonctionnement": "Le Cybercab repose sur le système FSD (Full Self-Driving) de Tesla, utilisant des caméras pour reconstituer l'environnement en temps réel et piloter le véhicule sans intervention humaine, bien que des commandes manuelles via une application soient nécessaires pour certaines manœuvres de précision.",
    "applications": "Transport individuel autonome, services de robotaxi urbain."
@@ -60,8 +65,9 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1,
-  "videoFr": true
+  "photosOK": 2,
+  "videoFr": true,
+  "galerie": []
  },
  {
   "id": "a6c0f17a4b",
@@ -7631,29 +7637,33 @@
  },
  {
   "id": "3a59b06389",
-  "titre": "OpenAI permet de prototyper des apps iPhone sans Xcode grâce à Codex Cloud",
+  "titre": "Codex Cloud : OpenAI permet de prototyper des apps iPhone sans Mac ni Xcode",
   "titreOriginal": "Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode",
-  "chapo": "OpenAI intègre une prévisualisation interactive dans Codex Cloud pour créer et tester des prototypes d'applications iPhone ou iPad depuis un navigateur, sans passer par un Mac.",
-  "resume": "Les abonnés ChatGPT Plus, Pro et Business ayant accès à Codex Cloud peuvent désormais générer et manipuler l'aperçu d'une application iOS par simple commande textuelle. Pour offrir un rendu quasi instantané sans simulateur, OpenAI compile le code Swift directement en WebAssembly dans le navigateur. Un Mac équipé de Xcode reste toutefois indispensable pour finaliser et installer une véritable application native.",
+  "chapo": "Grâce à une nouvelle fonction de prévisualisation exécutée dans le navigateur, les abonnés à Codex Cloud peuvent créer et tester des maquettes d'applications iOS en quelques commandes, même depuis un téléphone.",
+  "resume": "OpenAI a intégré à son agent de programmation Codex Cloud un outil permettant d'obtenir un aperçu interactif d'une application iPhone ou iPad sans installer Xcode ni posséder de Mac. Le code Swift est compilé directement en WebAssembly pour tourner dans le navigateur, ce qui rend la mise à jour quasi instantanée. L'outil reste toutefois réservé au prototypage et ne remplace pas un Mac pour compiler et publier l'application finale.",
   "corps": [
-   "OpenAI vient d'enrichir Codex Cloud, l'environnement d'exécution à distance de son agent de programmation Codex, avec une fonction de prévisualisation d'applications iPhone et iPad. Accessible aux abonnés ChatGPT Plus, Pro et Business disposant d'un accès au service, cet outil permet de décrire le fonctionnement souhaité d'une application mobile et d'obtenir un aperçu interactif directement dans le navigateur ou le client ChatGPT, sans devoir posséder un Mac ni installer Xcode.",
-   "La démonstration publiée lundi 28 décembre au soir par OpenAI illustre la rapidité de cette approche : on y voit le créateur d'un jeu de snowboard demander à Codex d'ajouter une figure supplémentaire lors des sauts. En quelques secondes, l'aperçu se met à jour et permet de tester immédiatement la nouveauté. Grâce à un lien privé fourni dans la discussion, l'utilisateur peut même se connecter depuis son téléphone pour manipuler le prototype et passer très vite de l'idée à une démonstration concrète.",
-   "Sur le plan technique, OpenAI a choisi une voie différente de celle de ses concurrents. Alors que Grok Build peut donner accès à un Mac virtuel dans le cloud pour exécuter une application dans un environnement iOS complet, Codex Cloud se passe de simulateur. Un membre de l'équipe Codex précise que le code Swift est directement compilé en WebAssembly afin d'être exécuté localement dans le navigateur de l'utilisateur.",
-   "Cette méthode garantit une grande réactivité, mais elle impose aussi certaines limites face à un environnement de développement traditionnel. L'aperçu généré peut différer du rendu final et ne pourra, au mieux, que simuler les fonctions propres à iOS comme la persistance locale, les notifications ou les achats intégrés, ainsi que l'appel à des bibliothèques tierces. De plus, la fonction est pour l'instant réservée aux applications iPhone et iPad, excluant Android et l'Apple Watch.",
-   "Malgré ces contraintes, OpenAI franchit une étape importante pour abaisser la barrière d'entrée du prototypage sur l'écosystème d'Apple. L'entreprise positionne Codex Cloud face à d'autres solutions comme Claude Code (limité au Mac), Grok Build ou des plateformes spécialisées telles que Replit. Toutefois, OpenAI rappelle clairement les règles du jeu sur sa page de support : pour compiler, signer et installer l'application native finale, un Mac équipé de Xcode demeure obligatoire."
+   "OpenAI simplifie l'accès au prototypage mobile sur l'écosystème Apple. Les utilisateurs disposant d'un accès à Codex Cloud — l'environnement d'exécution à distance de son agent de programmation Codex — peuvent désormais décrire une application iPhone ou iPad et manipuler un aperçu interactif directement dans leur navigateur ou dans l'application ChatGPT. Plus besoin de Mac ni d'installer le logiciel Xcode d'Apple pour tester une première idée.",
+   "Dans une démonstration publiée le lundi 28 décembre au soir, l'entreprise a illustré cette nouveauté avec un jeu de snowboard : le développeur demande à l'agent d'ajouter une figure lors des sauts, et l'aperçu se met à jour en quelques secondes pour permettre de tester le résultat. Comme le traitement est effectué à distance, la fonction peut même être utilisée directement depuis un iPhone grâce à un lien privé fourni dans la conversation. Elle est ouverte aux abonnés ChatGPT Plus, Pro et Business disposant de Codex Cloud.",
+   "D'un point de vue technique, OpenAI a choisi une approche différente de celle de certains concurrents. Alors que Grok Build peut donner accès à un Mac virtuel dans le cloud pour faire tourner l'application, Codex Cloud ne passe pas par un simulateur iOS : le code Swift est directement compilé en WebAssembly pour être exécuté dans le navigateur de l'utilisateur. Ce choix explique la rapidité d'affichage et de mise à jour des prototypes.",
+   "Cette astuce technique comporte cependant des limites importantes. OpenAI précise que l'aperçu peut différer du rendu final et qu'il ne fait au mieux que simuler les fonctions propres à iOS, comme la persistance des données en local, les notifications, les achats intégrés ou encore les bibliothèques tierces. Pour compiler, signer et installer une véritable application native, un Mac équipé de Xcode demeure indispensable.",
+   "Pour l'instant, la prévisualisation se limite aux applications iPhone et iPad : Android et l'Apple Watch ne sont pas pris en charge. Malgré ces restrictions, OpenAI se positionne ainsi sur un créneau concurrentiel face à des outils comme Claude Code (réservé au Mac), Grok Build ou des plateformes spécialisées comme Replit, en abaissant la barrière d'entrée pour quiconque souhaite passer rapidement d'une idée à une démonstration concrète."
   ],
   "lexique": [
    {
+    "terme": "Xcode",
+    "definition": "L'environnement de développement officiel d'Apple, disponible uniquement sur Mac, qui sert à créer, tester et compiler des applications pour iPhone, iPad et les autres appareils de la marque."
+   },
+   {
     "terme": "WebAssembly",
-    "definition": "Format de code binaire exécutable très rapidement dans un navigateur web, permettant de faire tourner des programmes initialement conçus dans d'autres langages comme Swift."
+    "definition": "Une technologie web permettant d'exécuter du code compilé à grande vitesse directement dans un navigateur internet, sans avoir à l'installer sur l'appareil."
    },
    {
     "terme": "Swift",
-    "definition": "Langage de programmation créé par Apple et utilisé pour développer des applications sur iPhone, iPad, Mac et autres appareils de la marque."
+    "definition": "Le langage de programmation conçu par Apple pour développer les applications destinées à ses systèmes d'exploitation, comme iOS et iPadOS."
    },
    {
-    "terme": "Xcode",
-    "definition": "Environnement de développement officiel d'Apple, disponible uniquement sur Mac, indispensable pour compiler, signer et publier des applications natives iOS."
+    "terme": "Application native",
+    "definition": "Une application développée et compilée spécifiquement pour un système d'exploitation précis (ici iOS), ce qui lui permet d'exploiter pleinement ses fonctions matérielles et logicielles."
    }
   ],
   "videos": [],
@@ -7664,10 +7674,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Dans une tâche Codex Cloud, l'utilisateur décrit en langage naturel l'application iOS ou iPadOS voulue et demande un aperçu. Au lieu de faire tourner un simulateur iOS sur un Mac distant, Codex Cloud compile le code Swift directement en WebAssembly pour l'exécuter dans le navigateur web ou l'interface ChatGPT. L'utilisateur peut ensuite tester les commandes, ouvrir un lien privé pour essayer le prototype sur son smartphone et demander des modifications successives.",
-   "innovation": "L'exécution directe du code Swift compilé en WebAssembly dans le navigateur permet de prévisualiser et de modifier une application iPhone de manière quasi instantanée, y compris depuis un téléphone, sans configuration Xcode ni machine virtuelle macOS.",
-   "applications": "Prototypage rapide d'applications iPhone et iPad, démonstration concrète d'une idée de jeu ou d'outil mobile, test interactif d'interfaces et de fonctionnalités directement depuis un ordinateur ou un smartphone.",
-   "limites": "La prévisualisation est limitée aux apps iPhone et iPad (pas de prise en charge d'Android ni de l'Apple Watch). Le rendu peut différer de la version finale et les fonctions natives d'iOS (notifications, achats intégrés, persistance locale) ou les bibliothèques tierces ne peuvent être que simulées. Un Mac avec Xcode reste obligatoire pour compiler, signer et installer une application native."
+   "fonctionnement": "L'utilisateur décrit le comportement souhaité de son application iOS dans une tâche Codex Cloud. Au lieu de lancer un simulateur sur un Mac virtuel, l'outil compile le code Swift généré directement en WebAssembly pour l'exécuter dans le navigateur web ou le client ChatGPT, aussi bien sur ordinateur que sur téléphone via un lien privé.",
+   "innovation": "La capacité à générer, modifier et tester de façon quasi instantanée un aperçu interactif d'application iPhone ou iPad sans environnement de développement local ni matériel Apple spécifique.",
+   "applications": "Prototypage rapide d'applications mobiles iOS et iPadOS, démonstrations de concepts à la volée depuis un ordinateur ou un smartphone, et initiation au développement d'interfaces mobiles sans configuration lourde.",
+   "limites": "L'outil ne remplace pas Xcode sur Mac pour compiler, signer et installer l'application finale. Le rendu peut différer de la version native, les fonctions spécifiques à iOS (notifications, achats intégrés, persistance locale) ne sont au mieux que simulées, et la compatibilité est pour l'heure restreinte à l'iPhone et à l'iPad."
   },
   "format": "complet",
   "sujetWikipedia": "OpenAI",
@@ -7676,7 +7686,7 @@
    "lat": 37.775,
    "lon": -122.419
   },
-  "modeleIA": "gemini-helium",
+  "modeleIA": "gemini-4-helium",
   "maturite": "commercialise",
   "redaction": "ia",
   "langueOrigine": "fr",
@@ -7685,10 +7695,10 @@
   "score": 73,
   "niveau": "exceptionnel",
   "meconnue": false,
-  "nbSources": 5,
+  "nbSources": 6,
   "date": "2026-12-29T09:20:16.269Z",
   "dateOriginale": "2026-12-29T09:13:56.000Z",
-  "majLe": "2026-12-29T10:44:32.674Z",
+  "majLe": "2026-12-30T05:28:13.333Z",
   "sources": [
    {
     "nom": "Next",
@@ -7730,9 +7740,16 @@
     "titre": "Créer une application sur iPhone devient un jeu d’enfant : OpenAI déploie les aperçus d’apps iOS dans ChatGPT",
     "date": "2026-12-29T10:26:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/codex-cloud-openai-veut-simplifier-la-creation-dapplications-ios-depuis-un-iphone.html",
+    "titre": "Codex Cloud : OpenAI veut simplifier la création d’applications iOS depuis un iPhone",
+    "date": "2026-12-30T05:25:26.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 5,
+  "sourcesRedigees": 6,
   "themeOK": true,
   "galerie": [
    {
@@ -7742,7 +7759,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "sujet": "technologie"
  },
  {
   "id": "15749e2dcd",
