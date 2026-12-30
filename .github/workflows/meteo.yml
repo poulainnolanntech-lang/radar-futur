@@ -1,0 +1,39 @@
+name: Atelier meteo
+on: { push: { branches: [atelier-meteo] } }
+permissions: { contents: write }
+jobs:
+  scene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix:
+        ecran: [tel, pc]
+        ciel: [averse, brouillard, brouillard-nuit, coucher, couvert, lever, neige, neige-nuit, nuages-jour, nuages-nuit, orage, orage-nuit, pluie-jour, pluie-nuit, soleil-jour, soleil-nuit]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q spandrel opencv-python-headless numpy
+          mkdir -p out; C=${{ matrix.ciel }}
+          if [ ${{ matrix.ecran }} = tel ]; then
+            python vertical.py $C v/$C.mp4 out/$C-tel.mp4 0 1
+            python vertical.py $C v/$C-arrivee.mp4 out/$C-tel-arrivee.mp4 0.7 0 v/$C.mp4
+          else
+            python pc.py v/$C.mp4 out/$C-pc.mp4 0 1
+            python pc.py v/$C-arrivee.mp4 out/$C-pc-arrivee.mp4 0.7 0
+          fi
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.ecran }}-${{ matrix.ciel }}", path: out }
+  livrer:
+    needs: scene
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: tout, merge-multiple: true }
+      - run: |
+          cd tout && ls -la && git init -q -b rendu-meteo && git config user.name atelier && git config user.email atelier@users.noreply.github.com && git add -A && git commit -qm "Scenes meteo en haute definition"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" rendu-meteo
