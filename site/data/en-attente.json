@@ -6735,5 +6735,61 @@
    "Doute signalé par l'IA : L'information repose sur les déclarations d'un leaker et n'a pas encore été officiellement confirmée par Intel."
   ],
   "recuLe": "2026-12-30T14:03:05.910Z"
+ },
+ {
+  "id": "77c4fedf63",
+  "titre": "Certificats Merkle Tree : la parade contre la surcharge post-quantique",
+  "titreOriginal": "How Merkle Tree Certificates could reduce the network cost of quantum-safe TLS",
+  "chapo": "Pour préparer l'ère post-quantique, l'industrie explore les certificats Merkle Tree afin d'alléger les échanges sécurisés sur les réseaux.",
+  "resume": "Les signatures numériques post-quantiques nécessaires pour sécuriser les sites web sont beaucoup plus volumineuses que les classiques, engorgeant les réseaux. Pour résoudre ce problème, les experts développent les certificats Merkle Tree afin de réduire la quantité de données échangées lors des connexions TLS.",
+  "corps": [
+   "Alors que la menace quantique plane sur les systèmes de chiffrement actuels, les organisations s'orientent vers la cryptographie post-quantique. Cependant, cette transition se heurte à un défi technique de taille : la taille des nouvelles signatures numériques, parfois quarante fois supérieure à celle des signatures classiques, alourdit considérablement les connexions réseau.",
+   "Pour contrer ce problème lors de la poignée de main TLS (Transport Layer Security), une approche novatrice voit le jour : les certificats Merkle Tree (MTC). En s'appuyant sur cette structure de données cryptographique, il devient possible de vérifier efficacement l'intégrité de grands volumes de données tout en réduisant le volume des échanges nécessaires pour authentifier un site web."
+  ],
+  "lexique": [
+   {
+    "terme": "TLS",
+    "definition": "Protocole de sécurisation des échanges sur Internet qui garantit la confidentialité et l'intégrité des données."
+   },
+   {
+    "terme": "Cryptographie post-quantique",
+    "definition": "Algorithmes de chiffrement conçus pour résister aux attaques menées par de futurs ordinateurs quantiques."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les certificats Merkle Tree utilisent une structure de données arborescente pour vérifier l'intégrité des informations, ce qui permet de compresser et de limiter la quantité de données transmises lors de la phase d'authentification TLS.",
+   "applications": "Sécurisation des sites web et des infrastructures réseau d'entreprise face aux menaces de la cryptographie post-quantique."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "technologie",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 57,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-30T14:48:22.862Z",
+  "dateOriginale": "2026-12-30T14:43:59.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4262750/how-merkle-tree-certificates-could-reduce-the-network-cost-of-quantum-safe-tls.html",
+    "titre": "How Merkle Tree Certificates could reduce the network cost of quantum-safe TLS",
+    "date": "2026-12-30T14:43:59.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "aVerifier": [
+   "Formulation forte à vérifier (record) avec une seule source"
+  ],
+  "recuLe": "2026-12-30T14:48:22.862Z"
  }
 ]
