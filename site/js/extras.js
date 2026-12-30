@@ -286,7 +286,8 @@
       else arrivee.addEventListener('timeupdate', () => { if (arrivee.duration && arrivee.duration - arrivee.currentTime < 0.9) relais(); });
       arrivee.addEventListener('ended', relais, { once: true });
       arrivee.addEventListener('error', relais, { once: true });
-      arrivee.play().catch(relais);
+      // onglet caché au moment de l'ouverture : l'arrivée attend qu'on regarde, elle n'est pas sautée
+      const partir = () => arrivee.play().catch(() => { if (document.hidden) document.addEventListener('visibilitychange', partir, { once: true }); else relais(); }); partir();
     } else {
       zone.appendChild(boucle);
       boucle.addEventListener('playing', () => boucle.classList.add('ok'), { once: true });
