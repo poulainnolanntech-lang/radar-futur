@@ -3311,3 +3311,23 @@ body.orbe-eau .orbe#assistant-ouvrir { transition: none !important; }
 }
 @keyframes xm-givre { from { opacity: 0; } to { opacity: 1; } }
 @keyframes xm-verre { from { transform: translate3d(var(--x, 0), var(--y0, 0), 0); } to { transform: translate3d(var(--x, 0), var(--y1, 0), 0); } }
+
+/* r85 : ouverture et fermeture de la météo du téléphone, un seul mouvement de caméra (voir camera() dans extras.js) */
+.xm-camera-plan { position: fixed; inset: 0; z-index: 120; overflow: hidden; pointer-events: none; contain: strict; }
+.cam-cadre { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; transform-origin: 0 0; will-change: transform; background: #1a2238; }
+.cam-monde { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
+.cam-monde > img, .cam-monde > canvas { position: absolute; max-width: none; display: block; }
+.cam-monde > .cam-ciel { object-fit: fill; }
+.cam-monde > .cam-ciel + img { -webkit-mask: linear-gradient(transparent, #000 13%); mask: linear-gradient(transparent, #000 13%); }   /* le haut du film se fond dans le ciel */
+.cam-scene { will-change: opacity; }
+.cam-voile, .cam-ombre, .cam-givre { position: absolute; inset: 0; will-change: opacity; }
+.cam-voile { background: linear-gradient(90deg, rgba(6, 14, 28, .55), rgba(6, 14, 28, .16) 52%, transparent 74%), linear-gradient(0deg, rgba(6, 14, 28, .82) 0%, rgba(6, 14, 28, .58) 34%, rgba(6, 14, 28, .12) 50%, transparent 60%); }
+.cam-ombre { background: linear-gradient(180deg, rgba(0, 0, 0, .28), rgba(0, 0, 0, .05) 30%, transparent 45%, transparent 68%, rgba(0, 0, 0, .35)); }
+.cam-givre { background: center 92% / cover no-repeat; }
+.xm-camera-plan .cam-texte { position: absolute; margin: 0; background: none !important; box-shadow: none; transform: none !important; will-change: opacity; }
+.xm-fenetre.xm-vol { background: transparent !important; animation: none !important; }
+.xm-vol .xm-ciel, .xm-vol .xm-ciel.vivant { background: none !important; }
+.xm-vol .xm-ciel::before { display: none; }
+.xm-vol .xm-ciel .xm-decor { visibility: hidden; }
+.xm-plein .xm-contenu > *, .xm-plein .xm-ciel .xm-haut { animation-delay: .22s; }
+.xm-plein .xm-ciel .xm-haut { animation: x-entre .45s cubic-bezier(.16, 1, .3, 1) .22s both; }
