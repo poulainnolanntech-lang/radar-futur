@@ -5,13 +5,15 @@ Site d'actualité high-tech en HTML, CSS et JavaScript simples, sans compilation
 - `site/` : le site. `js/app.js` (pages, lecture, réglages), `js/extras.js` (météo, brief, notifications), `js/ouverture.js` (animation d'ouverture, WebGL dans un worker), `js/liquide.js` (goutte d'eau de l'assistant), `js/orbe.js`, `js/produits.js`, `js/explorer.js`, `sw.js` (hors ligne).
 - `robot/` : lit les flux, écrit les articles avec l'IA, prépare `site/data/`. `une.mjs` fabrique le petit fichier de l'accueil.
 - `.github/workflows/publier.yml` : la seule mise en ligne. Robot, voix, décisions et installations la demandent (`gh workflow run publier.yml`) ; ne jamais publier ailleurs. `robot/enregistrer.sh` envoie le travail du robot (sa version gagne sur les fichiers fabriqués : ne pas corriger `site/data/` à la main).
+- `config/prix-lancement.json` : prix de lancement français vérifiés, chacun avec l'adresse de sa source ; ils passent devant ceux du robot (`robot/lib/prix-lancement.mjs`). Sans source, un prix reste vide.
+- `.github/workflows/controle-site.yml` : ouvre toutes les pages du vrai site (téléphone et ordinateur) chaque jour ou à la demande ; `robot/essais/controle-site.mjs` fait pareil en local.
 - `assistant/`, `alertes/` : programmes Cloudflare (assistant, notifications).
 
 ## Mettre en ligne
 1. Changer de version partout : `grep -rl "ANCIENNE" site --include=*.html --include=*.js | grep -v "site/a/" | xargs sed -i 's/ANCIENNE/NOUVELLE/g'` (format `AAAA-MM-JJ-rNN`, la même dans `sw.js` et `index.html`).
 2. `node --check` sur les fichiers modifiés.
 3. `git add -A && git commit && git pull --rebase && git push`. Le robot pousse souvent : toujours reprendre ses commits avant.
-4. En ligne environ une minute après. Vérifier sur le vrai site.
+4. En ligne environ une minute après. Vérifier sur le vrai site (`controle-site.yml`).
 
 ## Règles
 - La page est servie depuis la mémoire de l'appareil (`sw.js`) : une version oubliée dans un fichier = ancien fichier affiché.

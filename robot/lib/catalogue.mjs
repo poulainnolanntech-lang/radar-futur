@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { CATEGORIES, categorie, devinerCategorie, categoriesPourSite } from '../../assistant/categories.mjs';
 import { ficheComplete, mesurer, identifiantProduit, correspondance, presse, sansAccents } from '../../assistant/enquete.mjs';
 import { appelerEtage } from './ia.mjs';
+import { lirePrix, appliquerPrix } from './prix-lancement.mjs';
 
 const lireJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
 const ecrireJSON = async (f, x) => { await writeFile(f, JSON.stringify(x) + '\n'); };
@@ -116,6 +117,10 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
   }
   E.file = E.file.slice(0, 1500);
   E.echecs = Object.fromEntries(Object.entries(E.echecs).slice(-1500));
+
+  // Prix de lancement verifies avec leur source : ils passent toujours devant
+  const verifies = await lirePrix(racine);
+  for (const c of CATEGORIES) appliquerPrix(c.id, fiches[c.id], verifies);
 
   // Un produit pas encore sorti n'a pas de note ; un nom vague (« iPhone (gamme) ») ou un accessoire rangé avec les téléphones n'a pas sa place ici
   const mois = new Date().toISOString().slice(0, 7), numero = n => { const m = String(n).match(/^(.*?[a-z])\s?(\d{1,2})\b/i); return m ? [m[1].toLowerCase().trim(), +m[2]] : null; };
