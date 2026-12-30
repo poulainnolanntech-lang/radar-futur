@@ -625,7 +625,7 @@ html.mode-app .entete { top: calc(8px + max(env(safe-area-inset-top, 0px), var(-
 .dm-g i { right: 0; transform-origin: 100% 50%; } .dm-d i { left: 0; transform-origin: 0 50%; }
 .demarrage .dm-scene { position: absolute; left: 50%; top: 50dvh; width: 192px; height: 192px; margin: -96px 0 0 -96px; display: block; }
 .demarrage .dm-logo { position: absolute; inset: 0; animation: dm-apparait .2s linear both; border-radius: 0; box-shadow: none; }
-html.natif .demarrage .dm-logo { animation: none; opacity: 1; }   /* l'appli Android affiche déjà ce logo, au même endroit */
+html.natif .demarrage .dm-logo { inset: 12px; width: 168px; height: 168px; animation: none; opacity: 1; }   /* l'appli Android affiche déjà ce logo, au même endroit */
 .demarrage .dm-radar { inset: -46%; -webkit-mask: radial-gradient(circle, transparent 0 39%, #000 42%); mask: radial-gradient(circle, transparent 0 39%, #000 42%); animation: dm-apparait .28s linear both; }
 .demarrage .dm-balayage { animation: dm-balaie .9s linear infinite; }
 .demarrage .dm-nom { position: absolute; left: 0; right: 0; top: calc(50dvh + 176px); margin: 0; justify-content: center; }

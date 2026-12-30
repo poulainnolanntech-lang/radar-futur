@@ -33,7 +33,7 @@ jobs:
           node-version: 22
 
       - name: Appliquer la decision
-        run: node robot/decider.mjs
+        run: node robot/decider.mjs && (node robot/une.mjs || true)
         env:
           CONSIGNE: ${{ github.event.issue.title }}
 

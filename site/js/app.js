@@ -162,8 +162,8 @@
     return `<div class="visuel"><div class="sans-image" data-rub="${esc(rub)}">${icone(rub)}</div></div>`;
   }
   const formatTexte = { complet: 'Dossier', breve: 'Brève' };
-  const nbSources = a => (a.sources || []).filter(s => !s.verification).length || (a.sources || []).length;
-  const tempsLecture = a => Math.max(1, Math.round([a.chapo, a.resume, ...(a.corps || [])].join(' ').split(/\s+/).length / 220));
+  const nbSources = a => a.nb ?? ((a.sources || []).filter(s => !s.verification).length || (a.sources || []).length);
+  const tempsLecture = a => Math.max(1, Math.round((a.mots ?? [a.chapo, a.resume, ...(a.corps || [])].join(' ').split(/\s+/).length) / 220));
   const lienArticle = a => `#/article/${encodeURIComponent(a.id)}`;
   function surtitre(a, avecRub = true) {
     let h = avecRub ? `<span class="rub" data-rub="${esc(a.rubrique)}">${esc(rubrique(a.rubrique).court)}</span>` : '';
@@ -1813,6 +1813,8 @@
     document.body.classList.toggle('page-article', page === 'article');
     if (page === 'article' && !memo) setTimeout(() => proposerReprise(p), 1200);
     $('#entete').classList.remove('recherche-ouverte');
+    // ouverture rapide : l'accueil s'affiche avec le fichier léger ; une autre page attend le contenu complet (une seconde ou deux)
+    if (etat.leger && page) { main.innerHTML = '<div class="chargement"><span class="roue"></span>Chargement…</div>'; etat.complet.then(() => { if (!etat.leger) routerSansTransition(garder); }); return; }
     if (page === 'rubrique') pageRubrique(p, garder);
     else if (page === 'article') pageArticle(p);
     else if (page === 'recherche') pageRecherche(p);
@@ -1876,12 +1878,15 @@
   async function verifierNouveautes() {
     if (document.hidden || !navigator.onLine) return;
     derniereVerif = Date.now();
+    if (etat.leger) return;
     const m = await charger('meta.json', null);
     if (!m?.derniereMiseAJour || m.derniereMiseAJour === etat.meta?.derniereMiseAJour || m.derniereMiseAJour === enAttente) return;
     const articles = await charger('articles.json', null); if (!Array.isArray(articles)) return;
     const connus = new Set(etat.articles.map(a => a.id)), nouveaux = articles.filter(a => !connus.has(a.id)).length;
     if (!nouveaux) { etat.articles = articles; etat.meta = m; return; }
-    enAttente = m.derniereMiseAJour;
+    enAttente = m.derniereMiseAJour; boutonNouveautes(nouveaux);
+  }
+  function boutonNouveautes(nouveaux) {
     let b = $('#nouveautes');
     if (!b) { b = document.createElement('button'); b.id = 'nouveautes'; b.type = 'button'; document.body.appendChild(b); }
     b.textContent = `${nouveaux > 1 ? `${nouveaux} nouveaux articles` : '1 nouvel article'} · Afficher`;
@@ -2037,7 +2042,7 @@
     // deux images de marge : la page est entièrement peinte avant que le radar parte
     requestAnimationFrame(() => requestAnimationFrame(sortieDemarrage));
   }
-  setTimeout(sortieDemarrage, 3200);
+  setTimeout(sortieDemarrage, 9000);
   async function chargerVoix() {
     try { const r = await fetch(`audio/index.json?v=${Date.now() / 6e4 | 0}`); if (r.ok) voixSite = await r.json() || {}; } catch { /* pas encore de voix */ }
     const ouvertA = etat.articles.find(x => location.hash === lienArticle(x)); if (ouvertA) preparerVoix(ouvertA);
@@ -2051,7 +2056,6 @@
     if (racine.classList.contains('attend') && 'caches' in window) {
       const garde = new Promise(ok => setTimeout(() => ok(null), 220)).then(() => caches.match(new URL(`data/${f}`, location.href).href)).then(r => r?.ok ? r.json() : null).catch(() => null);
       const v = await Promise.race([reseau.then(d => ({ d })), garde.then(d => d ? { d, vieux: true } : reseau.then(x => ({ d: x })))]);
-      if (v.vieux && f === 'articles.json') reseau.then(() => setTimeout(() => { if (etat.meta) etat.meta = { ...etat.meta, derniereMiseAJour: '' }; verifierNouveautes(); }, 1200));
       return v.d;
     }
     return reseau;
@@ -2174,9 +2178,33 @@
     progression.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0);
   }, { passive: true });
 
+  // Tout le contenu (textes, sources, fiches) : lu d'un coup, ou en arrière-plan quand l'accueil léger est déjà affiché
+  async function chargerTout() {
+    const [articles, rubriques, meta, tests, comparatifs] = await Promise.all([charger('articles.json', null), charger('rubriques.json', null), charger('meta.json', null), charger('tests.json', []), charger('comparatifs.json', [])]);
+    if (!Array.isArray(articles)) return null;
+    return { articles, rubriques: Array.isArray(rubriques) && rubriques.length ? rubriques : etat.rubriques, meta, tests: Array.isArray(tests) ? recentsDabord(tests) : [], comparatifs: Array.isArray(comparatifs) ? recentsDabord(comparatifs) : [] };
+  }
+  function completer() {
+    etat.leger = true;
+    const essayer = async (reste = 6) => {
+      const t = await chargerTout();
+      if (!t) { if (reste) { await new Promise(s => setTimeout(s, 4000)); return essayer(reste - 1); } return; }
+      const connus = new Set(etat.articles.map(a => a.id)), nouveaux = t.articles.filter(a => !connus.has(a.id)).length, affichee = etat.meta?.derniereMiseAJour;
+      Object.assign(etat, t); etat.leger = false; listeProduits();
+      if (nouveaux && affichee !== t.meta?.derniereMiseAJour) boutonNouveautes(nouveaux);
+    };
+    etat.complet = essayer();
+  }
   async function demarrer() {
+    const une = !window.RADAR_DONNEES && /^#?\/?$/.test(location.hash) ? await charger('une.json', null) : null;
     if (window.RADAR_DONNEES) Object.assign(etat, window.RADAR_DONNEES);
-    else {
+    else if (une?.articles?.length) {
+      Object.assign(etat, { articles: une.articles, tests: recentsDabord(une.tests || []), comparatifs: recentsDabord(une.comparatifs || []), meta: une.meta });
+      if (une.rubriques?.length) etat.rubriques = une.rubriques;
+      etat.leger = true;
+      // le gros du contenu part après le premier affichage, pour ne pas retarder l'ouverture
+      etat.complet = new Promise(ok => { completer.go = () => { completer(); etat.complet.then(ok); }; });
+    } else {
       const [articles, rubriques, meta, tests, comparatifs] = await Promise.all([charger('articles.json', []), charger('rubriques.json', null), charger('meta.json', null), charger('tests.json', []), charger('comparatifs.json', [])]);
       etat.articles = Array.isArray(articles) ? articles : [];
       etat.tests = Array.isArray(tests) ? recentsDabord(tests) : [];
@@ -2197,6 +2225,7 @@
     router(false);
     router.pret = true;
     finirDemarrage();
+    if (etat.leger) setTimeout(completer.go, 150);
     horsLigne();
     surveillerNouveautes();
   }

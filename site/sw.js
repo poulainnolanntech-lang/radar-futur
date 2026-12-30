@@ -2,12 +2,12 @@
 // Pages, styles et scripts : la version en mémoire tout de suite, mise à jour en arrière-plan.
 // Données (articles, tests...) : le réseau d'abord, la mémoire si pas de connexion.
 // V doit être la même que le « ?v= » des fichiers dans index.html : ainsi un ancien fichier ne se mélange jamais au nouveau.
-const V = '2026-12-30-r59';
+const V = '2026-12-30-r60';
 const VERSION = `rf-${V}`;
 const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/trouver.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/liquide.js?v=${V}`, `js/extras.js?v=${V}`, `js/explorer.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-2.webp', 'images-site/icone-assistant.webp',
   'images-site/orbe-ia-grande.webp', 'images-site/logo-site.webp', 'images-site/logo-ouverture.webp', 'mentions-legales.html', '404.html'];
-const DONNEES = ['data/articles.json', 'data/rubriques.json', 'data/tests.json', 'data/comparatifs.json', 'data/meta.json', 'data/brief.json'];
+const DONNEES = ['data/une.json', 'data/articles.json', 'data/rubriques.json', 'data/tests.json', 'data/comparatifs.json', 'data/meta.json', 'data/brief.json'];
 
 // Sécurité : si la mémoire du navigateur se bloque (ça arrive, surtout sur téléphone), on n'attend jamais plus de quelques
 // secondes : on passe directement par Internet. Avant, une mémoire bloquée affichait « Site inaccessible ».
@@ -56,7 +56,7 @@ async function page(req) {
 async function reseauDabord(req) {
   const c = await ouvrir(), cle = req.url.split('?')[0];     // une seule copie par fichier, quel que soit le « ?v= »
   try { const r = await fetch(req); if (r.ok) ranger(c, cle, r.clone()); return r; }
-  catch { return (await chercher(c, cle)) || new Response(/meta|rubriques/.test(cle) ? 'null' : '[]', { headers: { 'Content-Type': 'application/json' } }); }
+  catch { return (await chercher(c, cle)) || new Response(/meta|rubriques|une\.json/.test(cle) ? 'null' : '[]', { headers: { 'Content-Type': 'application/json' } }); }
 }
 async function memoireDabord(req) {
   const c = await ouvrir(), m = await chercher(c, req);
