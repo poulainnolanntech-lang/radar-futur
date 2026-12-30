@@ -3263,3 +3263,7 @@ main { padding-bottom: 48px; }
 }
 @media (max-width: 860px) { .x-tuile-histoire::before { top: 26px; } .x-tuile-histoire::after { top: 20px; } .x-tuile-histoire { min-height: 176px; } }
 @media (max-width: 600px) { .filtres select { padding-left: 12px; padding-right: 26px; } }
+/* une photo en hauteur tient entière dans sa vignette */
+.vignette:has(> img) { grid-template: 100% / 100%; }
+.vignette img { min-width: 0; min-height: 0; }
+@media (max-width: 600px) { .maturite { grid-template-columns: auto auto auto auto; gap: 3px; } .maturite span { padding: 9px 2px 0; font-size: .74rem; } }

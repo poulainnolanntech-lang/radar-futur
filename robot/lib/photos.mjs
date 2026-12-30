@@ -108,6 +108,30 @@ export async function bingImages(requete, n = 6) {
   } catch { return []; }
 }
 
+// La recherche d'images repond parfois tout autre chose que la question (paysages, chats, portraits) : une photo trouvee ainsi
+// ne reste que si son adresse, sa page ou sa legende nomme le sujet de l'article.
+const simple = t => { let x = String(t || ''); try { x = decodeURIComponent(x); } catch { /* adresse mal codee */ } return x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+const BANALS = new Set('dans pour avec sans sous plus moins vers chez entre contre apres avant face leur leurs cette votre notre tout tous toute toutes comme mais fait faire etre sont peut quand encore premier premiere premiers nouveau nouvelle nouveaux les des une aux ses son sur par est pas qui que ces nos vos fin ans mois jour deux trois the and for with from this that how what new images image photo photos search news html article media test avis prix 2025 2026 2027'.split(' '));
+const SIGLES = new Set(['byd', 'bmw', 'amd', 'ibm', 'dji', 'kia', 'tcl', 'sfr', 'aws', 'ios', 'gta', 'tsmc']);
+export function photoDansLeSujet(textes, photo, legende = '') {
+  const cible = simple(`${photo.url} ${photo.lien} ${legende}`), entiers = new Set(cible.split(/[^a-z0-9]+/));
+  const mots = [...new Set(simple(textes.filter(Boolean).join(' ')).split(/[^a-z0-9]+/))].filter(m => m.length >= 3 && !BANALS.has(m) || /\d/.test(m) && /[a-z]/.test(m));
+  let points = 0;
+  for (const m of mots) if (m.length >= 5 ? cible.includes(m) : entiers.has(m)) points += m.length >= 4 || /\d/.test(m) || SIGLES.has(m) ? 2 : 1;
+  return points >= 2;
+}
+// Une photo de recherche se reconnait a son credit (un nom de domaine) et a sa page, qui n'est pas une source de l'article.
+export function retirerPhotosHorsSujet(a) {
+  const sujet = [a.titre, a.titreOriginal, a.sujetWikipedia, a.sujet], pages = new Set((a.sources || []).map(s => s.url));
+  const bonne = p => !p || p.ia || pages.has(p.lien) || !/^Photo : [\w.-]+\.[a-z]{2,}$/i.test(p.credit || '') || photoDansLeSujet(sujet, p);
+  const toutes = [a.image, ...(a.galerie || [])].filter(Boolean), gardees = toutes.filter(bonne);
+  if (gardees.length === toutes.length) return 0;
+  const [image, ...galerie] = gardees;
+  if (image) a.image = image; else delete a.image;
+  if (a.galerie) a.galerie = galerie;
+  return toutes.length - gardees.length;
+}
+
 // Telecharge la photo (directement, sinon via le proxy d'images gratuit wsrv.nl), verifie sa taille
 // et calcule son empreinte visuelle. Renvoie null si la photo est inutilisable.
 export async function analyserPhoto(url) {
@@ -178,7 +202,7 @@ export async function photosArticle({ titre, sourcesLues = [], sujets = [], lang
   for (const w of wiki) pousser(w.url, w.credit, w.lien, 2, w.description || '');
   // 4. dernier recours : recherche d'images sur le nom exact du produit
   if (candidats.filter(c => c.rang < 2).length === 0 && sujets[0]) {
-    for (const [i, b] of (await bingImages(sujets[0], 5)).entries()) pousser(b.url, `Photo : ${b.media}`, b.lien, 4 + i * 0.1, b.titre);
+    for (const [i, b] of (await bingImages(sujets[0], 12)).filter(b => photoDansLeSujet([sujets[0]], b, b.titre)).slice(0, 5).entries()) pousser(b.url, `Photo : ${b.media}`, b.lien, 4 + i * 0.1, b.titre);
   }
   candidats.sort((a, b) => a.rang - b.rang);
   // verification + doublons

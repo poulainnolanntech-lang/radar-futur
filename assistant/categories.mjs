@@ -99,7 +99,7 @@ export const CATEGORIES = [
   },
   {
     id: 'appareil-photo', nom: 'Appareils photo', singulier: 'appareil photo', famille: 'Image et son',
-    mots: ['appareil photo', 'hybride', 'reflex', 'alpha', 'eos r', 'lumix', 'x-t', 'z6', 'z8', 'gopro', 'caméra d\'action', 'camera d\'action', 'insta360', 'osmo'],
+    mots: ['appareil photo', 'appareil hybride', 'boitier hybride', 'hybride plein format', 'hybride aps-c', 'reflex', 'alpha', 'eos r', 'lumix', 'x-t', 'z6', 'z8', 'gopro', 'caméra d\'action', 'camera d\'action', 'insta360', 'osmo'],
     specs: [S('type', 'Type', 'Image'), S('capteur', 'Capteur', 'Image'), S('definition', 'Définition', 'Image', 'nombre', 'Mpx', 'haut'), S('stabilisation', 'Stabilisation', 'Image'), S('video', 'Vidéo max', 'Vidéo'), S('rafale', 'Rafale', 'Rapidité', 'nombre', 'i/s', 'haut'),
       S('autofocus', 'Autofocus', 'Rapidité'), S('viseur', 'Viseur', 'Ergonomie'), S('autonomie', 'Autonomie', 'Ergonomie', 'nombre', 'photos', 'haut'), S('poids', 'Poids', 'Ergonomie', 'nombre', 'g', 'bas'), S('tropicalise', 'Tropicalisation', 'Ergonomie', 'oui'), prix, sortie],
     criteres: [C('image', 'Qualité d\'image', 1.4), C('video', 'Vidéo'), C('rapidite', 'Rapidité et autofocus'), C('ergonomie', 'Ergonomie'), C('rapport', 'Rapport qualité-prix', 1.2)]

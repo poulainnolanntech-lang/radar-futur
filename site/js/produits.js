@@ -281,7 +281,7 @@
       }).join('')}</div>${f.manquants?.length ? `<p class="avertissement">Pas encore trouvé dans les sources : ${esc(f.manquants.map(m => c.specs.find(s => s.cle === m || s.nom === m)?.nom || m).filter((m, i, l) => l.indexOf(m) === i).join(', ').toLowerCase())}.</p>` : ''}</section>
       ${sim.length ? `<section class="section"><div class="tete-section"><h2>À comparer avec</h2><a class="lien-fleche" href="#/comparateur/${catId}">Tous les ${esc(c.nom.toLowerCase())}</a></div><div class="rangee">${sim.map(carteProduit).join('')}</div></section>` : ''}
       <section class="pp-bloc sources-produit"><h2>Sources</h2><ul>${(f.sources || []).map(s => `<li><a href="${esc(R().lienSur(s.url))}" target="_blank" rel="noopener">${esc(String(s.nom || '').replace(/^www\./, ''))}</a>${s.titre ? ` : ${esc(s.titre)}` : ''}</li>`).join('') || '<li>Aucune source</li>'}</ul>
-        <p class="avertissement">Fiche établie par l’IA à partir des sources ci-dessus${f.majLe ? `, mise à jour ${R().dateRelative(f.majLe)}` : ''}. Le produit n’a pas été eu en main par Radar Futur. ${f.image?.credit ? `Photo : ${esc(f.image.credit)}.` : ''}</p></section>
+        <p class="avertissement">Fiche établie par l’IA à partir des sources ci-dessus${f.majLe ? `, mise à jour ${R().dateRelative(f.majLe).replace(/^(?=\d)/, 'le ')}` : ''}. Le produit n’a pas été eu en main par Radar Futur. ${f.image?.credit ? `Photo : ${esc(f.image.credit)}.` : ''}</p></section>
     </article>`;
     document.getElementById('pp-partager').onclick = () => R().partagerLien(f.nom, location.href);
     window.RFExtras?.blocPrix(document.getElementById('x-prix'), f);
