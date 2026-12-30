@@ -24,7 +24,7 @@ export function extrairePrix(t) {
   const s = String(t).replace(/[\u00a0\u202f]/g, ' '), re = /(\d{1,3}(?:[ .]\d{3})+|\d+)(?:[,.](\d{1,2}))?\s?(?:€|euros?\b)/gi;
   for (let m; (m = re.exec(s));) {
     const avant = s.slice(Math.max(0, m.index - 34), m.index).toLowerCase(), apres = s.slice(re.lastIndex, re.lastIndex + 26).toLowerCase();
-    if (/(-|−|–|odr de|remises? de|r[ée]ductions? de|rabais de|baisse de|baisse son prix de|[ée]conomis\w*|jusqu['’][àa]|au lieu de|rembours\w*|cagnott\w*|bons? d['’]achat de|bonus de|offerts?|d[èe]s|plus de|moins de|sous les|sous la barre des|gagne\w*|perd)\s*(les |de |ses )?$/.test(avant)) continue;
+    if (/(-|−|–|odr de|remises? de|r[ée]ductions? de|rabais de|baisse de|baisse son prix de|[ée]conomis\w*|jusqu['’][àa]|au lieu de|rembours\w*|cagnott\w*|bons? d['’]achat de|bonus de|offerts?|d[èe]s|plus de|moins de|sous les|sous la barre des|gagne\w*|perd|retire|enl[èe]ve|baisse)\s*(les |de |ses )?$/.test(avant)) continue;
     if (/^\s*(\/|par )\s*mois|^\s*(de (r[ée]duction|remise|rabais|moins|bon|cash)|offerts?|rembours|en bon|d['’][ée]conomie|sur la|cagnott)/.test(apres)) continue;
     const v = Number(m[1].replace(/[ .]/g, '')) + (m[2] ? Number(m[2].padEnd(2, '0')) / 100 : 0);
     if (v >= 5 && v < 20000) return Math.round(v * 100) / 100;
@@ -55,7 +55,12 @@ const MINIMUM = { smartphone: 70, tablette: 70, 'pc-portable': 180, 'mini-pc': 9
 const autreObjet = (p, titre) => { const t = sansAccents(titre); return ['carte-graphique', 'processeur', 'ssd'].includes(p.cat) && /\b(pc|portable|ordinateur|laptop|tour|gamer)\b/.test(t) || p.cat === 'console' && /\b(sur|jeux?|manette|precommande|edition (day|collector|integrale)|dematerialise)\b/.test(t) && !/\b(console|pack|bundle)\b/.test(t); };
 const credible = (p, prix) => prix >= (MINIMUM[p.cat] || 8) && !(p.lancement && (prix < p.lancement * 0.35 || prix > p.lancement * 1.35));
 
-export const nettoyer = base => { for (const [id, e] of Object.entries(base)) { e.obs = e.obs.filter(x => memeProduit(e.nom, x.titre) && !autreObjet(e, x.titre) && credible(e, x.prix) && (extrairePrix(x.titre) ?? x.prix) === x.prix); if (!e.obs.length) delete base[id]; } return base; };
+// un montant du titre qui n'est pas un prix (remise, cagnotte), ou un prix sans rapport avec les autres relevés du même produit : on jette
+function verifier(e) {
+  const l = e.obs.filter(x => memeProduit(e.nom, x.titre) && !autreObjet(e, x.titre) && credible(e, x.prix) && (/€/.test(x.titre) ? extrairePrix(x.titre) === x.prix : true)), haut = Math.max(0, ...l.map(x => x.prix));
+  return l.filter(x => x.prix >= haut * 0.45);
+}
+export const nettoyer = base => { for (const [id, e] of Object.entries(base)) { e.obs = verifier(e); if (!e.obs.length) delete base[id]; } return base; };
 export async function majPrix({ racine, dossierDonnees, journal, maintenant = Date.now() }) {
   // produits suivis : ceux du catalogue (avec prix de lancement) + la liste de départ
   const index = await lire(join(dossierDonnees, 'catalogue', 'index.json'), []);
@@ -97,7 +102,7 @@ export async function majPrix({ racine, dossierDonnees, journal, maintenant = Da
   // on garde 90 jours d'historique par produit
   for (const [id, e] of Object.entries(base)) {
     // tout ce qui est déjà noté repasse les mêmes contrôles : les anciennes erreurs disparaissent
-    e.obs = e.obs.filter(x => memeProduit(e.nom, x.titre) && !autreObjet(e, x.titre) && credible(e, x.prix) && (extrairePrix(x.titre) ?? x.prix) === x.prix).filter(x => maintenant - Date.parse(x.date) < 90 * 864e5).sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).slice(-80);
+    e.obs = verifier(e).filter(x => maintenant - Date.parse(x.date) < 90 * 864e5).sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).slice(-80);
     if (!e.obs.length) delete base[id];
   }
   await writeFile(fichier, JSON.stringify(base));
