@@ -1,5 +1,297 @@
 [
  {
+  "id": "cbc1ce36f7",
+  "titre": "B-noodle : une pile comestible pour alimenter les implants médicaux",
+  "titreOriginal": "Des chercheurs ont inventé une pile qui se mange comme un spaghetti",
+  "chapo": "Des chercheurs ont mis au point une batterie miniature ingérable, capable de se fixer magnétiquement à un implant pour le recharger, réduisant ainsi la taille des dispositifs médicaux.",
+  "resume": "Cette pile biodégradable en forme de spaghetti fournit de l'énergie aux appareils implantés avant de se dégrader naturellement. Les premiers tests sur des animaux ont démontré une capacité à alimenter efficacement des stimulateurs cardiaques et des capteurs.",
+  "corps": [
+   "Baptisée « B-noodle », cette innovation technologique vise à résoudre le dilemme de la taille des implants médicaux. Actuellement, ces dispositifs doivent intégrer une batterie volumineuse pour garantir une autonomie de plusieurs années, nécessitant des interventions chirurgicales lourdes pour le remplacement. Les chercheurs proposent ici une approche radicalement différente : une pile de 5 cm de long et 1 mm de diamètre, composée de zinc, d'or et d'un polymère, le tout enrobé dans un gel biodégradable.",
+   "Une fois ingérée, la pile utilise des nanoparticules magnétiques pour s'arrimer à l'implant cible. Elle délivre plus de 11 mWh sur une période de 24 heures, une puissance largement suffisante pour les besoins quotidiens d'un stimulateur cardiaque ou d'un capteur de pH. Après décharge, la pile se détache et poursuit son transit digestif sans laisser de résidus toxiques, comme l'ont confirmé des essais préliminaires sur des rats et des porcs."
+  ],
+  "lexique": [
+   {
+    "terme": "mWh (milliwatt-heure)",
+    "definition": "Unité de mesure de l'énergie électrique, correspondant à un millième de watt-heure. Elle permet ici de quantifier la capacité de décharge de la pile sur 24 heures."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "La pile utilise des bandes de zinc et d'or séparées par un polymère pour générer de l'électricité. Des nanoparticules magnétiques intégrées à son enveloppe permettent une connexion automatique avec l'appareil médical visé une fois dans le tube digestif.",
+   "applications": "Alimentation quotidienne d'implants médicaux (stimulateurs cardiaques, capteurs de pH) sans nécessiter de batterie interne volumineuse ou d'intervention chirurgicale pour remplacement."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "sujet": "technologie",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "emergentes",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-30T10:23:35.153Z",
+  "dateOriginale": "2026-12-30T10:02:35.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/30/des-chercheurs-ont-invente-une-pile-qui-se-mange-comme-un-spaghetti/",
+    "titre": "Des chercheurs ont inventé une pile qui se mange comme un spaghetti",
+    "date": "2026-12-30T10:02:35.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "lieuEssai": 1
+ },
+ {
+  "id": "8fb5acf97c",
+  "titre": "Intel épinglé pour des écritures excessives sur les SSD",
+  "titreOriginal": "Intel, AMD, Nvidia : les trois géants du PC épinglés pour leurs logiciels qui saturent vos SSD",
+  "chapo": "Après AMD et Nvidia, c'est au tour d'Intel d'être pointé du doigt pour une utilisation excessive des SSD par ses logiciels de télémétrie.",
+  "resume": "Un programme de télémétrie d'Intel écrit des gigaoctets de données en tâche de fond sur les SSD des utilisateurs. Ce comportement, similaire à des soucis déjà rencontrés chez AMD et Nvidia, interroge sur l'usure inutile des composants.",
+  "corps": [
+   "Un utilisateur de Reddit a révélé qu'un service d'Intel, lié au programme d'amélioration de l'informatique (CIP), génère d'importantes écritures de données sur les disques de stockage, même lorsque l'ordinateur est au repos. D'après ses mesures, le service a enregistré plusieurs gigaoctets en l'espace de 24 heures en raison d'enregistrements répétés dans des bases de données SQLite.\n\nCe phénomène s'ajoute aux récents signalements concernant des pilotes d'AMD et de Nvidia qui sollicitent également de manière excessive les SSD. Bien que les volumes écrits ne soient généralement pas suffisants pour détruire rapidement un composant récent, ces écritures superflues préoccupent à l'heure où le prix des mémoires augmente."
+  ],
+  "lexique": [
+   {
+    "terme": "Télémétrie",
+    "definition": "Collecte et transmission automatique de données à distance sur le fonctionnement d'un système."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2200_Mission_College_Boulevard.jpg/1280px-2200_Mission_College_Boulevard.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Coolcaesar — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:2200_Mission_College_Boulevard.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le programme collecte des informations sur la configuration et les performances du PC, puis enregistre fréquemment de petites quantités de données dans une base de données SQLite en réécrivant des pages entières.",
+   "applications": "Ce service sert à la télémétrie et à l'optimisation des pilotes pour le fabricant de puces."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Intel",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T10:23:35.153Z",
+  "dateOriginale": "2026-12-30T10:14:42.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/intel/3380491_intel-amd-nvidia-les-trois-geants-du-pc-epingles-pour-leurs-logiciels-qui-saturent-vos-ssd",
+    "titre": "Intel, AMD, Nvidia : les trois géants du PC épinglés pour leurs logiciels qui saturent vos SSD",
+    "date": "2026-12-30T10:14:42.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "a7d83ab99e",
+  "titre": "Une faille de 26 ans dans Linux découverte par une IA",
+  "titreOriginal": "« su » ou « sudo » sans mot de passe : des agents IA dénichent une faille enfouie depuis 26 ans dans la glibc, la bibliothèque au cœur de Linux",
+  "chapo": "Des agents IA ont mis au jour une vulnérabilité critique vieille de 26 ans au cœur de la bibliothèque logicielle glibc, exploitée par la plupart des systèmes Linux.",
+  "resume": "Une faille de sécurité vieille de 26 ans a été découverte dans la bibliothèque glibc de Linux grâce à des agents d'intelligence artificielle. Un correctif est disponible depuis décembre pour sécuriser les systèmes vulnérables.",
+  "corps": [
+   "Des chercheurs de la start-up Wakefield ont utilisé des agents IA pour tester la gestion des messages d'erreur de la bibliothèque glibc, un composant essentiel de la plupart des distributions Linux. En soumettant des requêtes spécifiques via la commande « su » avec un vieil encodage, l'intelligence artificielle a réussi à obtenir les droits d'administrateur, dits « root », sur des systèmes comme Debian ou Ubuntu.",
+   "Cette faille trouve son origine dans une modification du code datant de l'été 1999 et de novembre 2000, où un paramètre d'encodage n'avait pas été correctement restreint. Bien que l'attaque nécessite un accès local préalable pour s'exécuter, elle met en lumière le potentiel des agents IA pour auditer des codes informatiques très anciens et dénicher des vulnérabilités enfouies.",
+   "Un correctif a été publié le 8 décembre dernier. Il est fortement conseillé aux administrateurs de systèmes et de serveurs de mettre à jour leurs distributions Linux pour se prémunir contre ce risque."
+  ],
+  "lexique": [
+   {
+    "terme": "glibc",
+    "definition": "Bibliothèque logicielle fondamentale qui permet aux programmes de communiquer avec le système d'exploitation sous Linux."
+   },
+   {
+    "terme": "Droits root",
+    "definition": "Niveau d'accès administrateur le plus élevé sur un système Unix ou Linux, permettant de tout modifier."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.59ecy-_-6LcJP1wrlui5yQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Numerama via MSN",
+   "lien": "https://www.msn.com/fr-fr/technologie/logiciel/su-ou-sudo-sans-mot-de-passe-des-agents-ia-d%C3%A9nichent-une-faille-enfouie-depuis-26-ans-dans-la-glibc-la-biblioth%C3%A8que-au-c%C5%93ur-de-linux/ar-AA2kB9Ap",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les agents IA ont testé le traitement des messages d'erreur en utilisant la commande de changement d'utilisateur avec un encodage obsolète en UTF-7, exploitant une mauvaise gestion des paramètres d'encodage pour contourner les restrictions de sécurité.",
+   "applications": "Audit de sécurité informatique, détection de vulnérabilités logicielles anciennes et correction automatisée de code par intelligence artificielle."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Glibc",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T10:23:35.153Z",
+  "dateOriginale": "2026-12-30T10:16:40.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/cyberguerre/2410229-su-ou-sudo-sans-mot-de-passe-des-agents-ia-denichent-une-faille-enfouie-depuis-26-ans-dans-la-glibc-la-bibliotheque-au-coeur-de-linux.html",
+    "titre": "« su » ou « sudo » sans mot de passe : des agents IA dénichent une faille enfouie depuis 26 ans dans la glibc, la bibliothèque au cœur de Linux",
+    "date": "2026-12-30T10:16:40.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "8c0f9b8b37",
+  "titre": "Vers des téléviseurs capables d'anticiper vos soirées TV dès 2027",
+  "titreOriginal": "En 2027, nos téléviseurs voudraient désormais prendre les devants sur nos soirées TV",
+  "chapo": "Les fabricants de téléviseurs préparent l'arrivée d'une intelligence artificielle proactive, capable de prendre des initiatives sans attendre vos commandes.",
+  "resume": "Les téléviseurs intègrent déjà des assistants vocaux avancés comme Gemini ou Alexa+ pour affiner les recherches de programmes. La prochaine étape technologique vise à proposer des actions automatisées basées sur les habitudes du foyer.",
+  "corps": [
+   "Aujourd'hui, les interfaces comme Google TV, Tizen OS ou webOS permettent déjà de dialoguer avec son écran pour trouver un film ou piloter des objets connectés via des applications comme Google Home ou SmartThings. Des assistants tels que Gemini ou Copilot facilitent la compréhension des requêtes complexes, mais l'utilisateur reste à l'origine de chaque action.",
+   "L'évolution future, souvent qualifiée d'IA agentique, ambitionne de transformer le téléviseur en un élément véritablement actif du logement. Des marques comme Samsung et LG développent des systèmes capables d'analyser les situations et d'anticiper les besoins des téléspectateurs, évitant ainsi d'avoir à fouiller dans les menus ou à formuler des consignes précises."
+  ],
+  "lexique": [
+   {
+    "terme": "IA agentique",
+    "definition": "Intelligence artificielle capable d'agir de manière autonome pour accomplir des objectifs complexes sans intervention humaine constante."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.HA6e4ET5Yyi6QuyW-tZBug&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Frandroid via MSN",
+   "lien": "https://www.msn.com/fr-fr/technologie/%C3%A9lectronique-grand-public/en-2027-nos-t%C3%A9l%C3%A9viseurs-voudraient-d%C3%A9sormais-prendre-les-devants-sur-nos-soir%C3%A9es-tv/ar-AA2kBr8I",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'intelligence artificielle analyse les habitudes d'utilisation et les interactions passées pour comprendre le contexte et déclencher des actions de manière autonome.",
+   "applications": "Automatisation des ambiances de salon, suggestions de programmes personnalisées et pilotage proactif d'appareils connectés."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Smart TV",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "technologie",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T10:23:35.153Z",
+  "dateOriginale": "2026-12-30T10:14:11.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/3380489_ces-2027-nos-televiseurs-voudraient-desormais-prendre-les-devants",
+    "titre": "En 2027, nos téléviseurs voudraient désormais prendre les devants sur nos soirées TV",
+    "date": "2026-12-30T10:14:11.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "34fb1fdb99",
+  "titre": "DroidDeck facilite l'installation de jeux PC sur Android",
+  "titreOriginal": "DroidDeck liste désormais tous les portage Android de jeux PC, encore une superbe fonctionnalité pour cet émulateur",
+  "chapo": "L'émulateur PC DroidDeck déploie une mise à jour majeure intégrant un catalogue de portages natifs.",
+  "resume": "La dernière version de l'émulateur DroidDeck introduit une section dédiée aux portages Android de jeux PC. Cette fonctionnalité simplifie grandement l'installation de ces versions optimisées sur les smartphones compatibles.",
+  "corps": [
+   "L'application DroidDeck continue d'évoluer pour s'imposer sur le marché des logiciels mobiles dédiés aux joueurs. Sa mise à jour récente ajoute un menu baptisé Recomps, qui recense l'ensemble des portages Android de jeux PC disponibles en s'appuyant sur des bases de données spécialisées.",
+   "Au-delà du simple référencement, cet outil permet aux utilisateurs d'installer ces applications en quelques clics directement depuis l'interface. Cette évolution améliore nettement l'expérience de jeu, puisque les titres concernés s'exécutent de manière native sur l'appareil au lieu d'utiliser une couche d'émulation classique."
+  ],
+  "lexique": [
+   {
+    "terme": "Émulateur",
+    "definition": "Logiciel permettant de faire fonctionner des programmes ou des jeux conçus pour un autre système."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "L'application liste les portages de jeux PC disponibles et gère leur installation simplifiée sur le smartphone de l'utilisateur.",
+   "applications": "Jouer à des jeux adaptés sur les smartphones Android compatibles."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "produit",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T10:23:35.153Z",
+  "dateOriginale": "2026-12-30T10:17:55.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/droiddeck-liste-desormais-tous-les-portage-android-de-jeux-pc-encore-une-superbe-fonctionnalite-pour-cet-emulateur.html",
+    "titre": "DroidDeck liste désormais tous les portage Android de jeux PC, encore une superbe fonctionnalité pour cet émulateur",
+    "date": "2026-12-30T10:17:55.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "lieuEssai": 1
+ },
+ {
   "id": "c90d737f68",
   "titre": "Des entreprises européennes se tournent vers Mistral AI",
   "titreOriginal": "Des entreprises européennes misent sur Mistral pour réduire leur dépendance à l'IA américaine",
@@ -3433,24 +3725,15 @@
  },
  {
   "id": "37874fa39b",
-  "titre": "Meta : le patron de l'IA critique Llama 4 et la stratégie du groupe",
+  "titre": "Meta : le directeur de l'IA qualifie les humains de « stupides »",
   "titreOriginal": "« Les humains sont si stupides » : le directeur de l’IA de Meta rattrapé par un enregistrement privé",
-  "chapo": "Alexandr Wang, directeur de l'IA chez Meta, est au cœur d'une polémique après la fuite d'enregistrements privés où il remet en question la qualité de Llama 4 et la vision technologique de l'entreprise.",
-  "resume": "Des propos privés du directeur de l'IA de Meta, Alexandr Wang, ont été révélés, dévoilant une vision radicale sur l'impact de l'IA. Il critique également le développement interne des modèles Llama, marquant une tension stratégique au sein du géant de la tech.",
+  "chapo": "Un enregistrement privé révèle les propos cyniques d'Alexandr Wang, responsable de l'intelligence artificielle chez Meta, sur l'avenir de l'humanité face aux machines.",
+  "resume": "Des extraits audio dévoilés par le New York Times montrent le directeur de l'IA de Meta, Alexandr Wang, tenir des propos insultants envers les humains lors d'une réunion privée. Il estime que l'intelligence artificielle surpassera l'homme pour créer des entreprises et générer des richesses.",
   "corps": [
-   "Alexandr Wang, figure centrale de l'IA chez Meta depuis l'investissement massif du groupe dans Scale AI, a été rattrapé par des enregistrements audio privés. Dans ces extraits, le dirigeant exprime un scepticisme marqué vis-à-vis des travaux menés par Meta avant son arrivée, qualifiant notamment le modèle Llama 4 de « mauvais modèle ». Ses déclarations soulignent une volonté de restructuration profonde de la direction technique du groupe.",
-   "Au-delà de la critique interne, ces propos révèlent une vision radicale sur l'automatisation. Wang y suggère que l'IA surpassera l'humain dans la création d'entreprises et la gestion financière, tout en plaidant pour une réflexion sur la redistribution des richesses face à cette automatisation massive. Si le dirigeant a depuis présenté ses excuses, invoquant un cadre de réflexion provocateur, l'épisode met en lumière les débats internes sur la trajectoire technologique de Meta."
+   "Lors d'une retraite privée organisée l'été dernier, Alexandr Wang, directeur de l'intelligence artificielle chez Meta, a livré une vision très pessimiste de notre avenir face aux machines. Selon un enregistrement de 45 minutes révélé par le New York Times, il a affirmé que l'IA serait bien plus douée que les humains pour gagner de l'argent et fonder des entreprises, employant des termes virulents pour qualifier les capacités humaines.",
+   "Ces déclarations contrastent fortement avec le discours officiel de son PDG, Mark Zuckerberg, qui présente régulièrement l'IA comme un outil d'émancipation devant créer plus d'emplois qu'elle n'en détruira. Face à la polémique, Alexandr Wang s'est excusé sur le réseau social X, tout en affirmant que ses propos avaient été sortis de leur contexte et prononcés dans le cadre d'un exercice de scénarios provocateurs."
   ],
-  "lexique": [
-   {
-    "terme": "Llama 4",
-    "definition": "Modèle de langage (LLM) développé par Meta, conçu pour traiter et générer du texte, constituant le cœur de la stratégie d'IA générative du groupe."
-   },
-   {
-    "terme": "Scale AI",
-    "definition": "Entreprise spécialisée dans la préparation et l'étiquetage de données massives, essentielles pour l'entraînement des modèles d'intelligence artificielle."
-   }
-  ],
+  "lexique": [],
   "videos": [],
   "image": {
    "url": "https://www.bing.com/th?id=ONUT.ZoB_ucwV8l3do7Q8DrZz0A&w=1200&h=675&c=7&rs=1&pid=News",
@@ -3469,7 +3752,7 @@
    "lat": 37.485,
    "lon": -122.148
   },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "modeleIA": "gemini-3.5-flash-lite",
   "sujet": "entreprise",
   "maturite": "non précisé",
   "redaction": "ia",
@@ -3479,10 +3762,10 @@
   "score": 49,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-30T06:50:08.802Z",
   "dateOriginale": "2026-12-30T06:45:37.000Z",
-  "majLe": null,
+  "majLe": "2026-12-30T10:23:35.153Z",
   "sources": [
    {
     "nom": "Frandroid",
@@ -3490,9 +3773,16 @@
     "titre": "« Les humains sont si stupides » : le directeur de l’IA de Meta rattrapé par un enregistrement privé",
     "date": "2026-12-30T06:45:37.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/30/les-humains-sont-stupides-le-patron-de-lia-chez-meta-se-lache-en-prive/",
+    "titre": "“Les humains sont stupides” : le patron de l’IA chez Meta se lâche en privé",
+    "date": "2026-12-30T10:14:10.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
@@ -4895,27 +5185,33 @@
  },
  {
   "id": "22d883547d",
-  "titre": "Lunarlink : SpaceX veut connecter la Lune avec 605 satellites",
+  "titre": "Lunarlink : SpaceX veut déployer une constellation de 605 satellites autour de la Lune",
   "titreOriginal": "Who Gets the Moon’s Radio Spectrum?",
-  "chapo": "SpaceX a déposé une demande auprès de la FCC pour lancer Lunarlink, une gigantesque constellation de 605 satellites dédiée à l'Internet lunaire.",
-  "resume": "SpaceX ambitionne de déployer Lunarlink, un réseau de 605 satellites destiné à relier la Lune et l'espace cislunaire à Internet. Ce projet vise à accompagner les futures missions habitées, comme le programme Artemis, en assurant des communications ininterrompues pour les astronautes, les rovers et les vaisseaux en transit. La liaison s'appuierait en grande partie sur des faisceaux lumineux et des ondes radio.",
+  "chapo": "SpaceX a déposé une demande auprès de la FCC pour lancer Lunarlink, un réseau massif de 605 satellites destiné à connecter la Lune et l'espace cislunaire.",
+  "resume": "SpaceX ambitionne de créer une infrastructure de communication lunaire avec 605 satellites, combinant liaisons laser et radio. Ce projet intervient alors que les instances internationales, comme l'UIT, s'apprêtent à définir les règles de fréquences radio pour l'exploration lunaire lors de la conférence WRC-27.",
   "corps": [
-   "L'entreprise américaine SpaceX a officiellement demandé l'autorisation à la Federal Communications Commission (FCC) pour mettre en orbite Lunarlink, un nouveau réseau de satellites entièrement consacré à la Lune et à ses environs. Ce projet d'envergure vise à reproduire autour de l'astre lunaire le modèle de connectivité déjà proposé par la constellation Starlink sur Terre.",
-   "Dans le détail, le système se composerait de deux groupes distincts. D'un côté, 288 satellites orbiteraient directement autour de la Lune pour fournir un accès Internet aux rovers et aux astronautes présents à la surface, tout en assurant un guidage précis et de l'imagerie en temps réel. De l'autre, 317 satellites supplémentaires jalonneraient l'espace cislunaire, c'est-à-dire la zone comprise entre la Terre et la Lune, pour maintenir le contact avec les équipages en route à bord du vaisseau Starship.",
-   "Ce projet intervient dans un contexte de préparation intense pour les voyages habités. En avril dernier, l'équipage d'Artemis II a brièvement perdu le contact avec le centre de contrôle de la NASA en passant derrière la Lune, illustrant la nécessité de disposer de relais de communication fiables. Alors que l'Europe prépare de son côté un réseau plus restreint baptisé Moonlight, SpaceX entend s'imposer comme la principale épine dorsale numérique de l'exploration lunaire.",
-   "La mise en place de Lunarlink nécessitera toutefois une coordination étroite avec les autorités internationales et les agences spatiales. Les régulateurs devront notamment attribuer des bandes de fréquences radio spécifiques lors de la prochaine conférence de l'Union internationale des télécommunications, tout en veillant à préserver la quiétude de la face cachée de la Lune, indispensable aux radioastronomes."
+   "L'entreprise d'Elon Musk a officiellement déposé un dossier auprès de la Federal Communications Commission (FCC) pour le projet « Lunarlink ». Cette constellation, composée de 605 satellites, vise à fournir une connexion Internet continue aux astronautes, aux rovers et aux vaisseaux spatiaux en transit entre la Terre et la Lune. Le déploiement se diviserait en deux segments : 288 satellites en orbite lunaire pour couvrir la surface, et 317 satellites dans l'espace cislunaire pour assurer le relais avec la Terre.",
+   "Techniquement, Lunarlink mise sur une architecture hybride. Si les liaisons radio seront utilisées pour le pilotage et les communications de base, le gros du transfert de données reposera sur des faisceaux laser, une technologie déjà éprouvée par la constellation Starlink terrestre. Chaque satellite, pesant environ 2,5 tonnes, est conçu pour une durée de vie de cinq ans, après quoi il sera désorbité ou envoyé vers une orbite cimetière.",
+   "Ce projet arrive à un moment charnière. En octobre 2027, la conférence mondiale des radiocommunications (WRC-27) se tiendra à Shanghai. Des représentants de près de 160 pays y discuteront de l'attribution des fréquences radio pour les missions lunaires. L'objectif est d'éviter les interférences, alors que plusieurs agences spatiales (NASA, ESA, JAXA) développent déjà le protocole « LunaNet » pour standardiser les communications autour de l'astre.",
+   "L'enjeu est également environnemental pour la recherche scientifique. La face cachée de la Lune est un sanctuaire pour la radioastronomie, car elle est naturellement protégée du « bruit » radioélectrique terrestre. L'augmentation du trafic satellitaire et des équipements électroniques en orbite lunaire menace cette tranquillité. Si SpaceX assure vouloir se coordonner avec la NASA pour limiter cet impact, la question de la préservation de cet environnement vierge reste un sujet de débat majeur pour la communauté scientifique internationale."
   ],
   "lexique": [
    {
     "terme": "Espace cislunaire",
-    "definition": "Région de l'espace qui s'étend de la Terre jusqu'au-delà de l'orbite de la Lune."
+    "definition": "Zone de l'espace située entre la Terre et la Lune, incluant l'orbite lunaire."
    },
    {
-    "terme": "Points de Lagrange",
-    "definition": "Positions de l'espace où les forces gravitationnelles de deux corps en orbite s'annulent, permettant à un engin spatial de s'y maintenir facilement avec peu de carburant."
+    "terme": "WRC-27",
+    "definition": "Conférence mondiale des radiocommunications prévue en 2027, chargée de réguler l'utilisation des fréquences radio à l'échelle internationale."
+   },
+   {
+    "terme": "LunaNet",
+    "definition": "Protocole de communication standardisé développé par la NASA, l'ESA et la JAXA pour les futures infrastructures lunaires."
    }
   ],
-  "videos": [],
+  "videos": [
+   "fdcBxVxCS5A"
+  ],
   "image": {
    "url": "https://spectrum.ieee.org/media-library/image.png?id=68942953&width=1200&height=600&coordinates=0%2C403%2C0%2C403",
    "credit": "Photo : IEEE Spectrum",
@@ -4923,10 +5219,10 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "La constellation Lunarlink comprend 288 satellites en orbite lunaire et 317 satellites dans l'espace cislunaire. L'essentiel des données transite par des faisceaux lumineux, tandis que les liaisons radio gèrent le pilotage et les communications des vaisseaux. Les satellites pèsent chacun environ 2,5 tonnes.",
-   "innovation": "Le déploiement d'une infrastructure haut débit privée et mutualisée à l'échelle de la Lune et de l'espace cislunaire pour interconnecter rovers, bases habitées et véhicules en transit.",
-   "applications": "Fournir un accès Internet haut débit, un système de guidage de type GPS et de l'imagerie en temps réel pour les missions lunaires habitées et robotiques.",
-   "limites": "Le projet dépend de l'approbation de la FCC et d'une coordination internationale sur les fréquences radio pour éviter les interférences, notamment avec la radioastronomie."
+   "fonctionnement": "Le réseau repose sur deux types d'orbites : des satellites lunaires pour la surface et des satellites cislunaires pour le transit. Les données sont transmises via des liaisons optiques (laser) pour le haut débit, tandis que les fréquences radio sont réservées au pilotage et aux communications critiques.",
+   "innovation": "L'utilisation d'une constellation massive dédiée à l'espace lointain pour créer une infrastructure de communication permanente, capable de supporter des flux de données importants entre la Terre et la Lune.",
+   "applications": "Support des missions habitées (Artemis), guidage de rovers lunaires, navigation spatiale, transmission d'images haute résolution en temps réel et relais de communication pour les vaisseaux en transit.",
+   "limites": "Risque d'interférences radio pour l'astronomie sur la face cachée de la Lune, complexité de la gestion des fréquences à l'échelle internationale et nécessité d'une coordination stricte entre les acteurs publics et privés."
   },
   "format": "complet",
   "sujetWikipedia": "LunaNet",
@@ -4935,8 +5231,8 @@
    "lat": 31.23,
    "lon": 121.474
   },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "projet",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "concept",
   "redaction": "ia",
   "langueOrigine": "en",
   "rubrique": "spatial",
@@ -4944,10 +5240,10 @@
   "score": 61,
   "niveau": "standard",
   "meconnue": true,
-  "nbSources": 3,
+  "nbSources": 4,
   "date": "2026-12-29T17:53:55.413Z",
   "dateOriginale": "2026-12-29T15:00:03.000Z",
-  "majLe": "2026-12-30T06:03:53.149Z",
+  "majLe": "2026-12-30T10:23:35.153Z",
   "sources": [
    {
     "nom": "IEEE Spectrum",
@@ -4969,9 +5265,16 @@
     "titre": "Lunarlink : SpaceX veut déployer 605 satellites pour connecter la Lune",
     "date": "2026-12-30T06:01:36.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2410199-605-satellites-pour-connecter-la-lune-spacex-devoile-lunarlink-un-starlink-lunaire-qui-ecrase-le-projet-europeen-et-ses-5-satellites.html",
+    "titre": "605 satellites pour connecter la Lune : SpaceX dévoile Lunarlink, un Starlink lunaire qui écrase le projet européen et ses 5 satellites",
+    "date": "2026-12-30T10:21:48.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 3,
+  "sourcesRedigees": 4,
   "themeOK": true,
   "galerie": [
    {
@@ -5012,7 +5315,8 @@
    }
   ],
   "photosOK": 2,
-  "sujet": "technologie"
+  "sujet": "technologie",
+  "videoFr": true
  },
  {
   "id": "b14aede165",
@@ -84527,445 +84831,5 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
- },
- {
-  "id": "cd94793a85",
-  "titre": "SpaceX : fuite de carburant et report pour le vol du Starship",
-  "titreOriginal": "Fuite de carburant chez SpaceX : le lancement historique est reporté ce 21 décembre, comment le suivre",
-  "chapo": "Une fuite de carburant survenue au sol a contraint SpaceX à reporter le seizième essai de sa méga-fusée Starship.",
-  "resume": "Le lancement du seizième vol d'essai de la fusée Starship de SpaceX, prévu initialement ce 20 décembre, a dû être annulé à quelques minutes du décollage en raison d'une fuite de carburant dans le système d'alimentation au sol. L'entreprise envisage une nouvelle tentative dès le lendemain, lundi 21 décembre, sous réserve de conditions météorologiques favorables. Cette mission ambitionne de capturer à la fois le premier étage et le second étage, une première mondiale pour un lanceur orbital.",
-  "corps": [
-   "L'entreprise SpaceX s'apprêtait à réaliser le seizième essai de sa fusée Starship, considérée comme la plus puissante du monde. À une vingtaine de minutes de l'heure prévue pour le décollage, une importante fuite a été repérée lors du remplissage des réservoirs. Cet incident s'est produit directement au sol, au sein du système d'alimentation de la fusée, poussant les équipes à interrompre immédiatement l'opération.",
-   "Malgré cet imprévu, les équipes de SpaceX se montrent confiantes et visent une nouvelle tentative dès ce lundi 21 décembre, avec une fenêtre de tir identique. Ce court report pourrait finalement jouer en faveur de la mission, la météo s'annonçant bien plus clémente que la veille. Si les conditions ne permettaient pas un départ ces prochains jours, le vol serait décalé au 4 janvier.",
-   "Le déroulement de la mission prévoit des étapes majeures pour l'industrie spatiale. Environ 6,5 minutes après le décollage, le booster tentera de regagner les bras de la tour de lancement, tandis que le second étage poursuivra sa route pour déployer 24 satellites Starlink V3. De plus, trois de ces satellites embarquent des caméras afin d'analyser l'état du bouclier thermique lors de la rentrée atmosphérique.",
-   "L'enjeu ultime de ce vol réside dans la récupération complète du lanceur. La capture de l'étage supérieur est programmée environ 22,5 heures après le départ. En cas de succès pour ces deux récupérations, SpaceX signerait une première historique, se rapprochant de son objectif d'un lanceur entièrement réutilisable."
-  ],
-  "lexique": [
-   {
-    "terme": "Booster",
-    "definition": "Le premier étage d'une fusée, chargé de fournir la poussée initiale nécessaire pour s'arracher à l'attraction terrestre."
-   },
-   {
-    "terme": "Bouclier thermique",
-    "definition": "Un revêtement protecteur conçu pour résister aux températures extrêmes générées par les frottements atmosphériques lors de la rentrée d'un engin dans l'atmosphère."
-   },
-   {
-    "terme": "Lanceur réutilisable",
-    "definition": "Un véhicule spatial dont tout ou partie des composants peut revenir sur Terre intact afin d'être réemployé pour de futurs vols."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2488558/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-645271-fuite-de-carburant-chez-spacex-le-lancement-reporte-comment-le-suivre.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le Starship est constitué d'un premier étage, le booster, et d'un second étage, le Ship. Le système repose sur la récupération intégrale des composants au moyen d'une tour de lancement munie de bras mécaniques capables de rattraper les éléments en vol.",
-   "innovation": "La tentative de récupération simultanée du premier et du second étage d'une fusée orbitale par des bras mécaniques constitue une avancée majeure vers la réutilisabilité totale des lanceurs spatiaux.",
-   "applications": "Le transport spatial lourd, le déploiement de constellations de satellites en orbite et les futures missions d'exploration vers la Lune et Mars.",
-   "limites": "La complexité des opérations au sol et en vol expose le système à des risques de fuites ou de défaillances techniques nécessitant des reports stricts."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Starship (SpaceX)",
-  "lieu": {
-   "nom": "Hawthorne, États-Unis",
-   "lat": 33.916,
-   "lon": -118.353
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "spatial",
-  "verifieWeb": true,
-  "score": 62,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-21T07:44:39.810Z",
-  "dateOriginale": "2026-12-21T07:36:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-645271-fuite-de-carburant-chez-spacex-le-lancement-reporte-comment-le-suivre.html",
-    "titre": "Fuite de carburant chez SpaceX : le lancement historique est reporté ce 21 décembre, comment le suivre",
-    "date": "2026-12-21T07:36:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic.com",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcXZycDRqVFhocU5udEIxb3FNTjV0NDBlQ2F0WHpNQmNKQi1NbTB2VzBXVHFwcmhYNERUdXJORWE4MjFSSnh4ZVNrSlhKeUV2b3FmMm5RNDdPeHQ0TE93eGtSeng3Ykw2MXY3QzJibGZqYnRRTEI4TVFFTE8tanhVVEwzbXV1TzhqOUdFdFgwYXJTVXdDcUxzT3VvYjFGS2NJX2hNOC1uZ2pTdEs5TFcwa0R6bzA?oc=5",
-    "titre": "Fuite de carburant chez SpaceX : le lancement historique est reporté ce 21 décembre, comment le suivre",
-    "date": "2026-12-21T07:36:00.000Z",
-    "langue": "fr",
-    "extrait": "Fuite de carburant chez SpaceX : le lancement historique est reporté ce 21 décembre, comment le suivre. Fuite de carburant chez SpaceX : le lancement historique est reporté ce 21 décembre, comment le suivre Clubic.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/4d9a24c92488558/1600x900/smart/starship.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645271-fuite-de-carburant-chez-spacex-le-lancement-reporte-comment-le-suivre.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2403253/raw.webp?fit=smartCrop&width=720&height=300&hash=7d044e29b7933b0b98c3df344efe717e245602dc",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645271-fuite-de-carburant-chez-spacex-le-lancement-reporte-comment-le-suivre.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2454937/raw.webp?fit=smartCrop&width=720&height=300&hash=479e104117ffede2b9b974e8e2491275190d981a",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645271-fuite-de-carburant-chez-spacex-le-lancement-reporte-comment-le-suivre.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "f36f7b2ca7",
-  "titre": "E.Leclerc victime d'un nouveau piratage de données avant Noël",
-  "titreOriginal": "Déjà touché en août, E.Leclerc subit un nouveau piratage juste avant Noël : voici ce que les pirates ont volé",
-  "chapo": "L'enseigne de grande distribution E.Leclerc a subi une cyberattaque touchant la base de données de sa carte de fidélité, quelques mois après un précédent incident.",
-  "resume": "Un accès non autorisé à une base de données d'E.Leclerc a entraîné le vol d'informations personnelles liées aux cartes de fidélité. L'entreprise assure que les données bancaires et les mots de passe sont épargnés.",
-  "corps": [
-   "Dans un e-mail adressé à ses clients, E.Leclerc a indiqué avoir détecté un accès non autorisé à une base de données le vendredi 18 décembre. Les informations exposées incluent le nom, le prénom, la date de naissance, l'adresse postale, le numéro de téléphone, l'adresse e-mail ainsi que le numéro de carte de fidélité des clients concernés, dont le nombre exact reste non précisé.",
-   "L'enseigne affirme cependant que les données bancaires, les mots de passe et les codes secrets des cartes n'ont pas été compromis. L'accès suspect a été bloqué dès sa détection et l'incident est présenté comme maîtrisé, tandis que les autorités compétentes, dont la CNIL, ont été informées conformément à la réglementation européenne.",
-   "Cette intrusion s'ajoute à d'autres cyberattaques ayant touché des enseignes de grande distribution en France ces derniers mois. Les clients concernés sont invités à faire preuve de vigilance face aux risques d'hameçonnage et d'usurpation d'identité qui pourraient découler de cette fuite de données."
-  ],
-  "lexique": [
-   {
-    "terme": "Hameçonnage",
-    "definition": "Technique de fraude visant à tromper l'internaute pour lui faire divulguer des informations sensibles en se faisant passer pour un tiers confiance."
-   },
-   {
-    "terme": "RGPD",
-    "definition": "Règlement général sur la protection des données, cadre juridique européen qui encadre le traitement des données sur le territoire de l'Union européenne."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.telephone.city/largeim/leclerc.webp",
-   "credit": "Photo : telephone.city",
-   "lien": "https://www.telephone.city/enseigne/e-leclerc/tarare-28324/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Un accès non autorisé à une base de données a permis à des pirates informatiques de récupérer des informations personnelles de clients.",
-   "applications": "Sécurisation des bases de données et prévention contre les attaques par hameçonnage."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "E.Leclerc",
-  "lieu": {
-   "nom": "Ivry-sur-Seine, France",
-   "lat": 48.813,
-   "lon": 2.389
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-21T07:44:39.810Z",
-  "dateOriginale": "2026-12-21T07:36:48.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/culture-tech/securite-applications/3372497_deja-touche-en-aout-e-leclerc-subit-un-nouveau-piratage-juste-avant-noel-voici-ce-que-les-pirates-ont-vole",
-    "titre": "Déjà touché en août, E.Leclerc subit un nouveau piratage juste avant Noël : voici ce que les pirates ont volé",
-    "date": "2026-12-21T07:36:48.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "233b4ca8d1",
-  "titre": "Google durcrit l'accès à son moteur et à ses services",
-  "titreOriginal": "Google serre la vis sur son moteur de recherche et sur les concurrents de Gemini",
-  "chapo": "Le géant de la tech limite l'affichage des résultats de recherche sans compte et impose de nouvelles règles techniques aux agents IA rivaux.",
-  "resume": "Google restreint l'accès à son moteur de recherche en limitant l'affichage à trente résultats pour les utilisateurs non connectés sur ordinateur. En parallèle, l'entreprise encadre plus strictement l'accès de ses services Workspace aux intelligences artificielles concurrentes de Gemini à l'aide de nouveaux protocoles et de quotas.",
-  "corps": [
-   "Google vient d'introduire de nouvelles restrictions sur la version de bureau de son moteur de recherche. Désormais, les internautes qui ne sont pas connectés à leur compte doivent se contenter de trente résultats par recherche, une mesure que l'entreprise justifie par la lutte contre le spam et les abus. Au-delà, l'identification devient obligatoire. Cette modification impacte particulièrement les professionnels du référencement et les utilisateurs soucieux de leur vie privée.",
-   "Cette décision s'inscrit dans une série de changements récents. En septembre 2025, Google avait déjà supprimé la possibilité d'afficher cent résultats sur une seule page. Plus récemment, le moteur a commencé à interposer des liens intermédiaires dans ses résultats de recherche, modifiant ainsi les habitudes des spécialistes du secteur (SEO).",
-   "Sur un autre front, Google durcrit les conditions d'accès à ses services pour les agents conversationnels et assistants intelligents concurrents de son propre modèle, Gemini. Dès février 2027, les développeurs devront obligatoirement utiliser les serveurs MCP (Model Context Protocol) ou l'interface en ligne de commande de l'entreprise pour interagir avec les données de Google Workspace, comme Gmail, Drive ou Agenda.",
-   "Jusqu'à présent, l'utilisation des API REST traditionnelles permettait de consulter ces données plus librement. Le passage aux serveurs de Google permettra à l'entreprise de mieux surveiller les flux de requêtes et d'appliquer une nouvelle grille tarifaire prévue pour avril 2027, qui limitera l'accès gratuit à 5 000 requêtes par jour et par projet. De plus, les outils d'IA ne pourront plus conserver certaines informations techniques dérivées des données au-delà de trente jours, ce qui compliquera la création d'une mémoire à long terme pour ces assistants."
-  ],
-  "lexique": [
-   {
-    "terme": "API REST",
-    "definition": "Interface de programmation permettant à des logiciels de communiquer entre eux via le web."
-   },
-   {
-    "terme": "SEO",
-    "definition": "Ensemble des techniques visant à optimiser la visibilité d'un site web dans les résultats des moteurs de recherche."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-internet.webp",
-   "credit": "Photo : Next",
-   "lien": "https://next.ink/274918/google-serre-la-vis-sur-son-moteur-de-recherche-et-sur-les-concurrents-de-gemini/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le protocole MCP (Model Context Protocol) sert d'intermédiaire technique obligatoire pour permettre aux agents intelligents externes d'accéder aux données des utilisateurs hébergées par Google Workspace.",
-   "innovation": "La mise en place d'un contrôle centralisé via des serveurs dédiés pour réguler et facturer l'accès des intelligences artificiales concurrentes aux données personnelles et professionnelles.",
-   "applications": "La gestion des requêtes des assistants virtuels et des agents conversationnels cherchant à exploiter des boîtes mail ou des documents stockés en ligne.",
-   "limites": "Un quota gratuit limité à 5 000 requêtes par jour et une interdiction de conserver certaines données techniques plus de trente jours, ce qui restreint les capacités des IA concurrentes."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Google",
-  "lieu": {
-   "nom": "Mountain View, États-Unis",
-   "lat": 37.422,
-   "lon": -122.084
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 61,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-21T07:44:39.810Z",
-  "dateOriginale": "2026-12-21T07:38:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/274918/google-serre-la-vis-sur-son-moteur-de-recherche-et-sur-les-concurrents-de-gemini/",
-    "titre": "Google serre la vis sur son moteur de recherche et sur les concurrents de Gemini",
-    "date": "2026-12-21T07:38:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Next.ink",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOblZkTjg4VnNsc3dxbmJSQWVSdDZFNkVMRWUyQ2hHR1BfbE9DLW5MeFAyN3I3bE1WcGdfeV9xVVVSVGo3cjA0LU5rYXRZN3VnU2FtNWNPbkw5cGlTV2J6QnVab0R6RUFxVm11dzBFMVpGUm5LUGViWTl4UDJLQzB2ZVJSeGFoZXBMMWhXajBxM05mcFl6UHRiTzhudEZ4d1l5SGNBUDlFNEI?oc=5",
-    "titre": "Google serre la vis sur son moteur de recherche et sur les concurrents de Gemini",
-    "date": "2026-12-21T07:38:00.000Z",
-    "langue": "fr",
-    "extrait": "Google serre la vis sur son moteur de recherche et sur les concurrents de Gemini. Google serre la vis sur son moteur de recherche et sur les concurrents de Gemini Next.ink",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "b2a0a12377",
-  "titre": "Windows 11 : un bug bloque les mises à jour de sécurité",
-  "titreOriginal": "Windows 11 : un bug sournois bloque les mises à jour, Microsoft conseille... de réinstaller le système",
-  "chapo": "Un problème technique empêche certains ordinateurs sous Windows 11 d'installer les mises à jour de sécurité, nécessitant parfois une réinstallation du système.",
-  "resume": "Une mise à jour de décembre de Windows 11 échoue sur certains ordinateurs en raison d'un conflit avec une préversion précédente. Microsoft propose une solution de contournement en attendant un correctif définitif.",
-  "corps": [
-   "Plusieurs ordinateurs sous Windows 11 rencontrent des difficultés pour installer la mise à jour de sécurité de décembre, affichant le code d'erreur 0x800f081f. Le problème survient lorsque la machine a préalablement accepté une préversion spécifique diffusée fin octobre.",
-   "Pour résoudre ce blocage lorsque la réparation automatique intégrée ne fonctionne pas, Microsoft recommande d'utiliser l'option de réinstallation du système disponible dans les paramètres, qui permet de conserver les fichiers et les applications. Un correctif permanent est attendu lors d'une prochaine mise à jour."
-  ],
-  "lexique": [
-   {
-    "terme": "Windows Update",
-    "definition": "Service intégré au système d'exploitation Windows permettant de télécharger et d'installer des mises à jour logicielles et de sécurité."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/news/26/269871/a18b3c90-windows-11-ce-bug-sournois-bloque-vos-mises-a-jour-de-securite-microsoft-conseille-de-reinstaller-le-systeme_png__1200_678__355-0-3097-1440.webp",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/informatique/windows-11-un-bug-sournois-bloque-les-mises-a-jour-microsoft-conseille-de-reinstaller-le-systeme-n269871.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le système de mise à jour Windows Update tente d'installer les correctifs de sécurité, mais l'opération s'interrompt à 99 % à cause d'une incompatibilité générée par une préversion précédente.",
-   "applications": "Résolution des pannes de mise à jour sur les ordinateurs personnels et professionnels compatibles."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Microsoft Windows 11",
-  "lieu": {
-   "nom": "Redmond, États-Unis",
-   "lat": 47.674,
-   "lon": -122.121
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-21T07:30:58.435Z",
-  "dateOriginale": "2026-12-21T07:30:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/informatique/windows-11-un-bug-sournois-bloque-les-mises-a-jour-microsoft-conseille-de-reinstaller-le-systeme-n269871.html",
-    "titre": "Windows 11 : un bug sournois bloque les mises à jour, Microsoft conseille... de réinstaller le système",
-    "date": "2026-12-21T07:30:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269871/a18b3c90-windows-11-ce-bug-sournois-bloque-vos-mises-a-jour-de-securite-microsoft-conseille-de-reinstaller-le-systeme_png__1200_678__389-0-2942-1440.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/informatique/windows-11-un-bug-sournois-bloque-les-mises-a-jour-microsoft-conseille-de-reinstaller-le-systeme-n269871.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269871/a18b3c90-windows-11-ce-bug-sournois-bloque-vos-mises-a-jour-de-securite-microsoft-conseille-de-reinstaller-le-systeme_png__1200_1200__970-0-2410-1440.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/informatique/windows-11-un-bug-sournois-bloque-les-mises-a-jour-microsoft-conseille-de-reinstaller-le-systeme-n269871.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269871/a18b3c90-windows-11-ce-bug-sournois-bloque-vos-mises-a-jour-de-securite-microsoft-conseille-de-reinstaller-le-systeme_png__1200_900__389-0-2942-1440.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/informatique/windows-11-un-bug-sournois-bloque-les-mises-a-jour-microsoft-conseille-de-reinstaller-le-systeme-n269871.html",
-    "ia": false
-   },
-   {
-    "url": "https://www.bing.com/th?id=ONUT.VkVHvVXWLTA9uQBc-PL-Jg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : OMGPU",
-    "lien": "https://www.omgpu.com/microsoft-certains-utilisateurs-de-windows-11-doivent-reinstaller-le-systeme-pour-recevoir-les-mises-a-jour-de-securite/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "31461ff532",
-  "titre": "Ferrari Luce et V2G : les temps forts de 2026",
-  "titreOriginal": "« Tesla, réveille-toi ! » : le coup de gueule de Valentin pour son bilan 2026 !",
-  "chapo": "Retour sur les innovations automobiles de 2026, entre la transition électrique audacieuse de Ferrari et l'essor prometteur du V2G pour les véhicules en France.",
-  "resume": "L'année 2026 a été marquée par la présentation de la Ferrari Luce, première voiture électrique de la marque, et par l'adoption croissante de la technologie V2G par des automobilistes français. Ces innovations illustrent les mutations profondes du secteur automobile vers l'électrification et l'intégration énergétique.",
-  "corps": [
-   "Présentée le 25 mai dernier à Rome, la Ferrari Luce a marqué les esprits en brisant les codes traditionnels du constructeur italien. Conçue avec une silhouette à quatre portes et cinq places, cette première sportive électrique témoigne d'un virage audacieux pour la marque, qui a confié son design à l'ancien patron du design d'Apple et à son équipe.",
-   "Parallèlement, la technologie du V2G (Vehicle-to-Grid) gagne du terrain auprès des électromobilistes en France. Des propriétaires de véhicules comme la Renault 5 électrique parviennent ainsi à réinjecter l'électricité stockée dans leur batterie sur le réseau, générant des gains financiers tout en participant activement à la transition énergétique pendant les phases d'inactivité du véhicule."
-  ],
-  "lexique": [
-   {
-    "terme": "V2G",
-    "definition": "Technologie permettant la recharge bidirectionnelle, où l'énergie d'une voiture électrique peut être renvoyée vers le réseau électrique."
-   }
-  ],
-  "videos": [
-   "niA2GDcfHgI"
-  ],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/09/tesla-cybercab-gloss-finish-1.webp",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/billets-d-humeur/354773-tesla-reveille-toi-le-coup-de-gueule-de-valentin-pour-son-bilan-2026/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le V2G permet de transférer l'électricité stockée dans la batterie d'un véhicule électrique vers le réseau électrique domestique ou public lorsque la voiture est stationnée et branchée.",
-   "applications": "Stabilisation du réseau électrique, production d'revenus complémentaires pour les particuliers et optimisation du stockage d'énergie renouvelable."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Ferrari",
-  "lieu": {
-   "nom": "Rome, Italie",
-   "lat": 41.903,
-   "lon": 12.496
-  },
-  "produitsCites": [
-   {
-    "nom": "Ferrari Luce"
-   },
-   {
-    "nom": "Renault 5 E-Tech"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-21T07:30:58.435Z",
-  "dateOriginale": "2026-12-21T07:30:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/billets-d-humeur/354773-tesla-reveille-toi-le-coup-de-gueule-de-valentin-pour-son-bilan-2026/",
-    "titre": "« Tesla, réveille-toi ! » : le coup de gueule de Valentin pour son bilan 2026 !",
-    "date": "2026-12-21T07:30:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/2027_Ferrari_Luce%2C_front_left.jpg/1280px-2027_Ferrari_Luce%2C_front_left.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Banhada — CC BY 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:2027_Ferrari_Luce,_front_left.jpg",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F05%2Fferrari-luce-2026-premiere-ferrari-electrique-lmoteurs-autonomie-recharge-prix-43-2.jpg&w=768&h=576&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/billets-d-humeur/354773-tesla-reveille-toi-le-coup-de-gueule-de-valentin-pour-son-bilan-2026/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F05%2Fferrari-luce-2026-premiere-ferrari-electrique-lmoteurs-autonomie-recharge-prix-9.jpg&w=768&h=432&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/billets-d-humeur/354773-tesla-reveille-toi-le-coup-de-gueule-de-valentin-pour-son-bilan-2026/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F05%2Fferrari-luce-2026-premiere-ferrari-electrique-lmoteurs-autonomie-recharge-prix-12.jpg&w=768&h=432&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/billets-d-humeur/354773-tesla-reveille-toi-le-coup-de-gueule-de-valentin-pour-son-bilan-2026/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F06%2Fcybercab-tesla-1-e1781590545481.jpeg&w=1300&h=764&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/billets-d-humeur/354773-tesla-reveille-toi-le-coup-de-gueule-de-valentin-pour-son-bilan-2026/",
-    "ia": false
-   },
-   {
-    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F09%2Ftesla-cybercab-gloss-finish-1.webp&w=768&h=576&q=60&f=avif&fit=cover",
-    "credit": "Photo : Automobile Propre",
-    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/billets-d-humeur/354773-tesla-reveille-toi-le-coup-de-gueule-de-valentin-pour-son-bilan-2026/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
  }
 ]
