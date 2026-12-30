@@ -312,7 +312,7 @@
   // ciel vivant, façon Samsung : la promeneuse arrive (vidéo d'arrivée, une fois), puis la scène vit en boucle.
   // Les vidéos sont décodées par la puce du téléphone ou de l'ordinateur : fluides même sur un appareil modeste.
   // Sans vidéo (connexion lente, économie de données, mouvements réduits) : la belle image fixe.
-  function animerCiel(zone, type, jour, j = null, avecArrivee = false, large = false) {
+  function animerCiel(zone, type, jour, j = null, avecArrivee = false, large = false, debut = 0) {
     let c = choixIllu(type, jour, j); if (!c || !zone) return null;
     // plein écran : la vidéo 16:9. L'arrivée finit exactement sur la première image de la boucle : aucun raccord visible
     if (large && c.large) c = { ...c, url: c.large, vide: c.largeVide || c.large, boucle: c.largeVideo, entree: c.largeEntree, net: true, nuit: false };
@@ -350,8 +350,8 @@
       // onglet caché au moment de l'ouverture : l'arrivée attend qu'on regarde, elle n'est pas sautée
       const partir = () => arrivee.play().catch(() => { if (document.hidden) document.addEventListener('visibilitychange', partir, { once: true }); else relais(); }); partir();
     } else {
-      zone.appendChild(boucle);
-      boucle.addEventListener('playing', () => boucle.classList.add('ok'), { once: true });
+      zone.appendChild(boucle); if (debut) { const aller = () => { boucle.currentTime = debut % (boucle.duration || 1e9); }; boucle.readyState ? aller() : boucle.addEventListener('loadedmetadata', aller, { once: true }); }
+      boucle.addEventListener('playing', () => { const montrer = () => boucle.classList.add('ok'); boucle.requestVideoFrameCallback ? boucle.requestVideoFrameCallback(montrer) : montrer(); }, { once: true });
       boucle.play().catch(() => {});
     }
     // économie : rien ne tourne quand ce n'est pas à l'écran
@@ -478,7 +478,7 @@
       const heures = [1, 3, 5, 7, 9, 11].map(k => i0 + k).filter(k => k < h.time.length);
       const [txtD, typeD] = ciel(d.weather_code[1]);
       zone.innerHTML = `<button type="button" class="mc" data-ciel="${type}" data-jour="${jour ? 1 : 0}" aria-label="Météo à ${esc(ville || 'votre position')} : ${r(c.temperature_2m)} degrés, ${txt}. Voir toutes les prévisions">
-        <span class="mc-decor" aria-hidden="true">${illu(type, jour, j, true, true)}</span>
+        <span class="mc-decor" aria-hidden="true">${illu(type, jour, j, true)}</span>
         <span class="mc-tete"><span class="mc-lieu">${esc(ville || 'Chez vous')}</span>
           <span class="mc-temp">${r(c.temperature_2m)}°</span><b>${txt}</b>
           <span class="mc-detail">${r(d.temperature_2m_min[0])}° à ${r(d.temperature_2m_max[0])}°, ressenti ${r(c.apparent_temperature)}°</span></span>
@@ -487,8 +487,9 @@
           <span class="mc-demain"><small>Demain</small>${iconeMeteo(typeD, true, 32)}<b>${r(d.temperature_2m_max[1])}°</b><em title="${txtD}">${r(d.temperature_2m_min[1])}°</em></span></span>${matchMedia('(min-width: 861px)').matches ? previsionsOrdi(j) : ''}</button>`;
       const carte = zone.querySelector('.mc'); carte.onclick = () => grandeMeteo(pos, j, ville);
       // Le décor bouge seulement en Wi-Fi ou sur ordinateur : sur le forfait, l'image suffit.
-      // la carte montre le paysage seul ; la promeneuse arrive quand on ouvre la météo. Les images du plein écran sont prêtes d'avance : l'ouverture part tout de suite
-      (window.requestIdleCallback || setTimeout)(() => { const v = choixIllu(type, jour, j); if (v) carte.rfPretes = (ordi ? [v.largeVide || v.large, v.large.replace('.webp', '-flou.webp')] : [v.vide, v.givre]).filter(Boolean).map(u => { const i = new Image(); i.src = u; i.decode?.().catch(() => {}); return i; }); });
+      // la promeneuse est toujours là, carte fermée ou ouverte. Les images du plein écran sont prêtes d'avance : l'ouverture part tout de suite
+      if (ordi) carte.rfScene = animerCiel(carte.querySelector('.mc-decor'), type, jour, j, false, true);
+      (window.requestIdleCallback || setTimeout)(() => { const v = choixIllu(type, jour, j); if (v) carte.rfPretes = (ordi ? [v.large, v.large.replace('.webp', '-flou.webp')] : [v.url, v.givre]).filter(Boolean).map(u => { const i = new Image(); i.src = u; i.decode?.().catch(() => {}); return i; }); });
     } catch { zone.innerHTML = ''; }
   }
   // la grande fenêtre : fond animé selon le ciel et l'heure, prochaines heures, 7 jours, détails
@@ -590,9 +591,9 @@
   }
   async function grandeMeteo(pos, j, ville) {
     if (document.querySelector('.xm-fenetre') || document.documentElement.classList.contains('vt-meteo')) return;
-    const vueEntree = choixIllu(ciel(j.current.weather_code, !!j.current.is_day)[1], !!j.current.is_day, j), vue = matchMedia('(min-width: 900px)').matches ? vueEntree?.large : '', vueDepart = vue && vueEntree.largeEntree && vueEntree.largeVide || vue;
+    const vueEntree = choixIllu(ciel(j.current.weather_code, !!j.current.is_day)[1], !!j.current.is_day, j), vue = matchMedia('(min-width: 900px)').matches ? vueEntree?.large : '', vueDepart = vue;
     // le paysage est décodé avant de partir : la transition ne montre jamais un trou
-    await Promise.race([Promise.all((vue ? [vueDepart, vue.replace('.webp', '-flou.webp')] : [vueEntree?.vide || vueEntree?.url]).filter(Boolean).map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })), new Promise(f => setTimeout(f, 700))]);
+    await Promise.race([Promise.all((vue ? [vueDepart, vue.replace('.webp', '-flou.webp')] : [vueEntree?.url]).filter(Boolean).map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })), new Promise(f => setTimeout(f, 700))]);
     const c = j.current, d = j.daily, h = j.hourly, [txt, type] = ciel(c.weather_code, !!c.is_day), { esc } = R();
     const maintenant = Date.now(), i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= maintenant - 36e5));
     const heures = h.time.slice(i0, i0 + 25).map((t, k) => ({ t, temp: h.temperature_2m[i0 + k], code: h.weather_code[i0 + k], pluie: h.precipitation_probability?.[i0 + k], mm: h.precipitation?.[i0 + k] || 0, jour: h.is_day?.[i0 + k] }));
@@ -635,10 +636,11 @@
       </div></div>`;
     const carteAccueil = () => { const e = document.querySelector('.mc-decor'); if (!e) return null; const q = e.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight && q.width ? e : null; };
     if (vue) fond.classList.add('immersive'); else fond.classList.add('xm-plein');
-    const illuFixe = fond.querySelector('.xm-decor .xm-illu'); if (illuFixe && !vue && vueEntree?.entree && vueEntree.vide) illuFixe.src = vueEntree.vide;   // la promeneuse n'est pas encore là
+    const illuFixe = fond.querySelector('.xm-decor .xm-illu'); if (illuFixe && !vue && vueEntree) illuFixe.src = vueEntree.url;
     let retirerVerre = () => {};
     const large = matchMedia('(min-width: 900px)').matches;
-    const vole = !matchMedia('(prefers-reduced-motion: reduce)').matches && (vue || vueEntree?.vide) && carteAccueil() ? camera(carteAccueil(), { vide: vueEntree.vide, nuit: !vue && vueEntree.nuit, versCarte: false, grand: !!vue }) : null;
+    const vole = !matchMedia('(prefers-reduced-motion: reduce)').matches && (vue || vueEntree?.url) && carteAccueil() ? camera(carteAccueil(), { vide: vueEntree.url, nuit: !vue && vueEntree.nuit, versCarte: false, grand: !!vue }) : null;
+    const videoCarte = () => [...(carteAccueil()?.querySelectorAll('video') || [])].find(v => v.readyState > 1), instant = videoCarte()?.currentTime || 0;   // le plein écran reprend la vidéo de la carte à la même image
     const envol = async () => {   // la caméra avance ; les prévisions arrivent par-dessus, puis la vraie scène prend la place
       fond.classList.add('xm-vol'); document.body.append(vole.plan, fond); fond.querySelector('.xm-decor .xm-illu')?.classList.add('ok', 'vite'); if (vue) retirerVerre = poserVerre(fond, vue, !!c.is_day);
       await Promise.all([...vole.plan.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
@@ -646,7 +648,7 @@
       await fond.querySelector('.xm-decor .xm-illu')?.decode().catch(() => {}); fond.classList.remove('xm-vol'); fond.classList.add('posee'); document.body.classList.add('x-sans-defilement'); requestAnimationFrame(() => requestAnimationFrame(() => vole.plan.remove()));
     };
     const ouverte = vole ? envol() : metamorphose(carteAccueil(), () => fond.isConnected ? fond.querySelector('.xm-decor') : null, () => { fond.querySelector('.xm-illu')?.classList.add('ok', 'vite'); document.body.appendChild(fond); document.body.classList.add('x-sans-defilement'); if (vue) retirerVerre = poserVerre(fond, vue, !!c.is_day); });
-    let scene = null, partie = false; ouverte.then(() => { if (!partie) scene = animerCiel(fond.querySelector('.xm-decor'), type, !!c.is_day, j, true, !!vue); });
+    let scene = null, partie = false; ouverte.then(() => { if (!partie) scene = animerCiel(fond.querySelector('.xm-decor'), type, !!c.is_day, j, false, !!vue, instant); });
     // les cartes apparaissent l'une après l'autre
     fond.querySelectorAll('.xm-apparait, .xm-carte').forEach((el, i) => el.style.animationDelay = `${(vole ? vue ? .36 : .24 : .08) + i * 0.045}s`);
     // l'heure actuelle au début de la bande horaire
@@ -664,13 +666,13 @@
       if (partie) return; partie = true; removeEventListener('keydown', cl); retirerVerre();
       const finir = () => { scene?.arreter(); fond.remove(); document.body.classList.remove('x-sans-defilement'); };
       fond.classList.remove('posee');
-      const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches && (vue || vueEntree?.vide);
+      const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches && (vue || vueEntree?.url);
       if (doux && vue) document.body.classList.remove('x-sans-defilement');   // la barre de défilement revient avant qu'on mesure la carte
       const retour = doux && carteAccueil();
       if (retour) {   // la caméra recule jusqu'à la carte, à partir de l'image exacte qui est à l'écran
         const v = [...fond.querySelectorAll('.xm-decor video')].find(x => x.readyState > 1 && !x.classList.contains('fini') && x.matches('.ok, .dessous')); let image = null;
         if (v?.videoWidth) { image = document.createElement('canvas'); image.width = Math.min(v.videoWidth, Math.round(innerWidth * devicePixelRatio)); image.height = image.width * v.videoHeight / v.videoWidth; try { image.getContext('2d').drawImage(v, 0, 0, image.width, image.height); } catch { image = null; } }
-        const g = fond.querySelector('.xm-givre'), plan = camera(retour, { vide: vueEntree.vide, scene: image, givre: g ? +getComputedStyle(g).opacity : 0, nuit: !vue && vueEntree.nuit, versCarte: true, grand: !!vue });
+        const g = fond.querySelector('.xm-givre'), plan = camera(retour, { vide: vueEntree.url, scene: image, givre: g ? +getComputedStyle(g).opacity : 0, nuit: !vue && vueEntree.nuit, versCarte: true, grand: !!vue });
         if (plan) {
           const gi = plan.plan.querySelector('.cam-givre'); if (gi) gi.style.backgroundImage = `url("${vueEntree.givre}")`;
           fond.before(plan.plan); document.body.classList.remove('x-sans-defilement'); fond.classList.add('xm-vol'); fond.style.pointerEvents = 'none'; scene?.arreter();

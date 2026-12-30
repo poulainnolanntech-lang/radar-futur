@@ -88,6 +88,11 @@ export function direLecture({ articles: l, genre }, fiches = []) {
   if (l.length) return `Je lis ${t(l[0])}${l.length > 1 ? ` et ${l.length === 2 ? 'un autre article' : `${l.length - 1} autres articles`}` : ''}${f ? `, puis ${f}` : ''}`;
   return f ? `Je lis ${f}` : genre === 'bavardage' ? 'J’écris ma réponse…' : 'Aucun article du site n’en parle : je réponds avec ce que je sais';
 }
+// Les vrais sites que l'IA est en train de lire, pas un nombre (la recherche en garde 8 au plus : « 8 pages » revenait à chaque fois)
+export function sitesLus(web) {
+  const noms = [...new Set(web.map(w => { try { return new URL(w.url).hostname.replace(/^(www|m|fr|en)\./, ''); } catch { return ''; } }).filter(Boolean))], reste = noms.length - 3;
+  return noms.slice(0, 3).join(', ') + (reste > 0 ? ` et ${reste} autre${reste > 1 ? 's' : ''} site${reste > 1 ? 's' : ''}` : '');
+}
 async function quotaDepasse(env) {
   const limite = Number(env.LIMITE_JOUR || 200), jour = new Date().toISOString().slice(0, 10);
   if (env.QUOTA) {
@@ -443,7 +448,7 @@ Réponds en JSON : {"questions":[{"question":"","options":["","",""],"bonne":0,"
     const cle = `frise:${norm(sujet)}`, deja = lireCache(cle); if (deja) return deja;
     etape(`Recherche de l’histoire de « ${sujet} » sur Internet…`);
     const [web, liste] = await Promise.all([rechercheWeb([`histoire ${sujet} dates clés`, `${sujet} chronologie`], { tavilyCle: env.TAVILY_API_KEY, n: 8 }), articles(env)]);
-    etape(`${web.length} pages trouvées : l’IA met les dates en ordre…`);
+    etape(web.length ? `Je lis ${sitesLus(web)} et je mets les dates en ordre…` : 'Rien d’utile sur Internet : j’écris avec ce que je sais, sans inventer de date…');
     const mots = norm(sujet).split(/\s+/).filter(m => m.length > 3);
     const surLeSite = liste.filter(x => mots.length && mots.every(m => norm(x.titre).includes(m))).slice(0, 6);
     const r = await demanderIA(env, [{ role: 'system', content: `${STYLE}
@@ -507,7 +512,7 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","etapes":[{"date":"","titre":
     etape('Recherche des modèles et des prix actuels…');
     const reponses = coupe(JSON.stringify(corps.reponses || {}), 4000);
     const web = await rechercheWeb([`meilleur ${produit} 2026 comparatif`, `${produit} prix guide d'achat 2026`], { tavilyCle: env.TAVILY_API_KEY, n: 8 }).catch(() => []);
-    etape(`${web.length ? `${web.length} pages lues` : 'Connaissances de l’IA'} : l’IA choisit les produits faits pour vous…`);
+    etape(web.length ? `Je lis ${sitesLus(web)}, puis je choisis pour vous…` : 'Rien d’utile sur Internet : je choisis avec ce que je sais…');
     const t = await diffuserIA(env, [{ role: 'system', content: consigneResultat() }, { role: 'user', content: `Produit recherché : ${produit}\n\nRéponses du lecteur :\n${reponses}\n\nSources récentes :\n${web.map(w => `- ${w.titre} (${w.url}) : ${coupe(w.texte || w.contenu || '', 700)}`).join('\n') || '(aucune)'}` }], { max: 3200, niveau: 'fort' }, m => { if (m) etape({ morceau: 'r', t: m }); });
     const r = nettoyerResultat(jsonPartiel(t));
     r.sources = web.slice(0, 6).map(w => ({ titre: coupe(w.titre, 100) || w.url, url: w.url }));

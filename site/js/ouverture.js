@@ -2,7 +2,7 @@
 // Dessinée par la carte graphique dans un fil à part : elle reste fluide pendant que la page se charge.
 // L'appli Android utilise le même dessin (Ouverture.kt).
 const SCENE = `precision highp float;
-uniform vec2 taille; uniform vec3 v; uniform sampler2D T1, T2;
+uniform vec2 taille; uniform vec3 v; uniform vec4 zone; uniform sampler2D T1, T2;
 vec4 planete(vec2 p) { vec2 u = p + 0.5; return u.x < 0.0 || u.y < 0.0 || u.x > 1.0 || u.y > 1.0 ? vec4(0.0) : texture2D(T1, u); }
 vec4 etoile(vec2 p) { vec2 u = p * 4.0 + 0.5; return u.x < 0.0 || u.y < 0.0 || u.x > 1.0 || u.y > 1.0 ? vec4(0.0) : texture2D(T2, u * vec2(0.25, 0.5)); }
 float texte(vec2 p) { vec2 u = vec2(p.x, p.y * 4.0 + 0.5); return u.x < 0.0 || u.y < 0.0 || u.x > 1.0 || u.y > 1.0 ? 0.0 : texture2D(T2, vec2(u.x, 0.5 + u.y * 0.5)).a; }
@@ -108,11 +108,13 @@ vec4 ouverture(vec2 p, float t, float e, float coin) {
   col = clamp(col, 0.0, 1.0) + (hasard(p * 913.7 + t).x - 0.5) / 255.0;
   return vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
 }
-void main() { vec2 f = vec2(gl_FragCoord.x, taille.y - gl_FragCoord.y); gl_FragColor = ouverture((f - taille * 0.5) / v.z, v.x, v.y, length(taille) * 0.5 / v.z); }`;
+void main() { vec2 f = vec2(gl_FragCoord.x, taille.y - gl_FragCoord.y); vec2 p = (f - taille * 0.5) / v.z; gl_FragColor = ouverture(p, v.x, v.y, length(taille) * 0.5 / v.z); if (zone.w > 0.0) { vec2 b = zone.xy - abs(p - vec2(0.0, zone.z)); gl_FragColor *= doux(0.0, 0.10, min(b.x, b.y)) * zone.w; } }`;
 const DUREE = 1.95, SORTIE = 0.68;   // secondes : la scène entière, puis la traversée (elle attend la page si elle n'est pas prête)
 
 function moteurOuverture(toile, o, dire) {
   let fin = false, arret = false;
+  // Grand écran : le décor (étoiles, lueurs, radar) est calculé en petit, puis agrandi ; seuls la planète et le nom le sont en pleine finesse. Quatre fois moins de travail, aussi net.
+  const deuxTemps = o.l >= 900;
   const image = async f => createImageBitmap(await (await fetch(o.base + f)).blob(), { premultiplyAlpha: 'premultiply' });
   (async () => {
     const gl = toile.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'high-performance' }); if (!gl) throw 0;
@@ -126,18 +128,35 @@ function moteurOuverture(toile, o, dire) {
     });
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw 0;
     gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(p, 'a'), 2, gl.FLOAT, false, 0, 0);
-    const u = n => gl.getUniformLocation(p, n), uT = u('taille'), uV = u('v'); gl.uniform1i(u('T1'), 0); gl.uniform1i(u('T2'), 1);
-    let echelle = o.dpr, t = 0, e = 0, avant = 0, images_ = 0, lent = 0, sorti = false;
-    const cadrer = () => { toile.width = Math.round(o.l * echelle); toile.height = Math.round(o.h * echelle); gl.viewport(0, 0, toile.width, toile.height); gl.uniform2f(uT, toile.width, toile.height); };
+    const u = n => gl.getUniformLocation(p, n), uT = u('taille'), uV = u('v'), uZ = u('zone'); gl.uniform1i(u('T1'), 0); gl.uniform1i(u('T2'), 1);
+    let petite = null, cible = null, copie = null, fine = 0.42;
+    if (deuxTemps) {
+      copie = gl.createProgram(); const q = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(copie, s); }; q(gl.VERTEX_SHADER, 'attribute vec2 a; varying vec2 w; void main() { w = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }'); q(gl.FRAGMENT_SHADER, 'precision mediump float; varying vec2 w; uniform sampler2D T3; void main() { gl_FragColor = texture2D(T3, w); }'); gl.bindAttribLocation(copie, 0, 'a'); gl.linkProgram(copie);
+      gl.useProgram(copie); gl.uniform1i(gl.getUniformLocation(copie, 'T3'), 2); gl.useProgram(p);
+      gl.activeTexture(gl.TEXTURE2); petite = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, petite); for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
+      cible = gl.createFramebuffer(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    }
+    let echelle = o.dpr, t = 0, e = 0, avant = 0, images_ = 0, lent = 0, sorti = false, annonce = false;
+    const cadrer = () => { toile.width = Math.round(o.l * echelle); toile.height = Math.round(o.h * echelle); gl.viewport(0, 0, toile.width, toile.height); gl.uniform2f(uT, toile.width, toile.height);
+      if (cible) { cible.l = Math.round(toile.width * fine); cible.h = Math.round(toile.height * fine); gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cible.l, cible.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, cible); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, petite, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); } };
+    const cote = (l, h) => Math.min(l * 0.66, h * 0.40);
+    // zone : ce qui est redessiné en pleine finesse, avec des bords fondus
+    const dessiner = () => {
+      if (!cible) { gl.uniform4f(uZ, 0, 0, 0, 0); gl.uniform3f(uV, t, e, cote(toile.width, toile.height)); gl.drawArrays(gl.TRIANGLES, 0, 3); return; }
+      const l = toile.width, h = toile.height, c = cote(l, h), net = Math.max(0, 1 - e / 0.12);
+      gl.useProgram(p); gl.bindFramebuffer(gl.FRAMEBUFFER, cible); gl.viewport(0, 0, cible.l, cible.h); gl.disable(gl.BLEND); gl.uniform2f(uT, cible.l, cible.h); gl.uniform4f(uZ, 0, 0, 0, 0); gl.uniform3f(uV, t, e, cote(cible.l, cible.h)); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, l, h); gl.useProgram(copie); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (net > 0 && t > 0.25) { const zx = 0.54, zy = 0.62, dy = 0.10; gl.useProgram(p); gl.enable(gl.BLEND); gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(l / 2 - zx * c), Math.floor(h / 2 - (dy + zy) * c), Math.ceil(2 * zx * c), Math.ceil(2 * zy * c)); gl.uniform2f(uT, l, h); gl.uniform4f(uZ, zx, zy, dy, net * Math.min(1, (t - 0.25) / 0.3)); gl.uniform3f(uV, t, e, c); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST); }
+    };
     cadrer();
     const suivante = self.requestAnimationFrame ? f => self.requestAnimationFrame(f) : f => setTimeout(() => f(performance.now()), 16);
     const image1 = la => {
       if (arret) return;
       const dt = avant ? Math.min((la - avant) / 1000, 0.05) : 0; avant = la; t += dt;
       // appareil modeste : on baisse un peu la finesse plutôt que de saccader
-      if (++images_ > 4 && images_ < 40) { lent += dt > 0.024 ? 1 : 0; if (lent > 5 && echelle > 0.6) { echelle *= 0.66; lent = 0; cadrer(); } }
+      if (++images_ > 4 && images_ < 40) { lent += dt > 0.024 ? 1 : 0; if (lent > 5 && (cible ? fine > 0.3 : echelle > 0.6)) { if (cible) { fine = 0.28; echelle = Math.min(echelle, 0.85); } else echelle *= 0.66; lent = 0; cadrer(); } }
       if (fin && t >= DUREE) { if (!sorti) { sorti = true; dire('sort'); } e = Math.min(1, e + dt / SORTIE); }
-      gl.uniform3f(uV, t, e, Math.min(toile.width * 0.66, toile.height * 0.40)); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      dessiner(); if (!annonce && t >= DUREE - 0.5) { annonce = true; dire('bientot'); }
       if (images_ === 1) dire('vit');
       if (e >= 1) { arret = true; dire('fini'); gl.getExtension('WEBGL_lose_context')?.loseContext(); return; }
       suivante(image1);

@@ -3423,3 +3423,10 @@ html.mode-app { --sous-entete: calc(8px + max(env(safe-area-inset-top, 0px), var
 }
 @media (min-width: 861px) { .direct { grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; gap: 14px; } .dr-titre { padding: 0 6px 0 4px; } .dr-case { overflow: hidden; border-radius: 26px; } }
 @media (hover: hover) { .dr-carte:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } }
+
+/* Pendant l'ouverture, la page n'est pas dessinée derrière (elle prenait la moitié de la carte graphique) ; elle revient une demi-seconde avant la traversée */
+html.derriere body > *:not(.demarrage) { visibility: hidden; } html.derriere .aurore { display: none; }
+
+/* le lecteur reste sous les yeux : .lentille le remettait dans la page, donc tout en bas */
+.lecteur.lentille { position: fixed; z-index: 58; }
+@media (min-width: 861px) { .lecteur.lentille { bottom: 26px; width: min(620px, 100% - 260px); border-radius: 26px; } }
