@@ -1,5 +1,158 @@
 [
  {
+  "id": "bb9edd7256",
+  "titre": "Hacker du Dieselgate : il décortique le logiciel de batterie de sa Tesla",
+  "titreOriginal": "Tesla lui annule sa batterie neuve : pas de chance, ce hacker, qui avait décodé le Dieselgate, s'est infiltré dans le système de sa voiture",
+  "chapo": "Felix Domke, célèbre pour avoir exposé le scandale des moteurs diesel, a analysé le code source de la batterie de sa Tesla Model 3 pour vérifier si le constructeur manipulait les alertes de panne.",
+  "resume": "Après une panne de batterie annulée par Tesla, le hacker Felix Domke a audité le logiciel de son véhicule. Ses analyses ne montrent aucune manipulation des seuils d'alerte, mais révèlent un service client défaillant.",
+  "corps": [
+   "En décembre 2026, lors du Chaos Communication Congress à Hambourg, Felix Domke et Sean Cross ont présenté les résultats de leur inspection approfondie du système de gestion de batterie d'une Tesla Model 3. Le point de départ est une panne survenue en juin 2024, où la charge se bloquait à 40 %. Après six mois d'attente et une commande de batterie neuve, Tesla avait annulé la réparation en déclarant que la batterie s'était « rétablie ». Face à cette situation, les deux experts ont extrait plus de 100 Go de données du véhicule pour vérifier si le constructeur avait modifié à distance les seuils de déclenchement des alertes, une pratique qu'ils redoutaient.",
+   "Leur conclusion est sans équivoque : aucune trace de tricherie logicielle n'a été détectée. Le seuil d'alerte est resté constant dans les relevés de 2026, qui confirment l'état dégradé de la batterie. Domke qualifie le logiciel de Tesla de « très bien conçu », mais dénonce un service client et une logistique « tout simplement mauvais ». Il a dû rouler pendant cinq mois et demi avec une autonomie réduite à 20 % sans véhicule de prêt ni dédommagement. La batterie neuve n'est arrivée qu'en novembre 2026, sous garantie. Cet incident souligne l'importance pour les propriétaires de conserver des preuves écrites de chaque échange avec le constructeur, car les notifications peuvent disparaître des applications officielles."
+  ],
+  "lexique": [
+   {
+    "terme": "BMS (Battery Management System)",
+    "definition": "Système électronique qui gère la charge, la décharge et la température d'une batterie pour en assurer la sécurité et la longévité."
+   },
+   {
+    "terme": "Chaos Communication Congress",
+    "definition": "Grand rassemblement annuel de la communauté du hacking et de la sécurité informatique, souvent surnommé le « Chaos Camp »."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/27/270165/aaf30c25-tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe__1200_678__124-304-1830-1199.webp",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/voiture-electrique/tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe-n270165.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système de gestion de batterie (BMS) de la Tesla surveille en continu l'état de charge et la santé des cellules. Il déclenche une alerte de maintenance lorsque des paramètres dépassent certains seuils prédéfinis dans le logiciel. L'audit a consisté à extraire et analyser ces données brutes pour vérifier l'intégrité des seuils et l'historique des erreurs.",
+   "applications": "Cette méthode d'audit logiciel peut s'appliquer à d'autres véhicules connectés pour vérifier la transparence des diagnostics de panne et la fiabilité des systèmes embarqués."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Tesla Model 3",
+  "lieu": {
+   "nom": "Hambourg, Allemagne",
+   "lat": 53.551,
+   "lon": 9.994
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T08:29:04.195Z",
+  "dateOriginale": "2026-12-30T08:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/voiture-electrique/tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe-n270165.html",
+    "titre": "Tesla lui annule sa batterie neuve : pas de chance, ce hacker, qui avait décodé le Dieselgate, s'est infiltré dans le système de sa voiture",
+    "date": "2026-12-30T08:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270165/aaf30c25-tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe__1200_678__170-237-1872-1196.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture-electrique/tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe-n270165.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270165/aaf30c25-tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe__1200_1200__452-4-1647-1199.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture-electrique/tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe-n270165.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270165/aaf30c25-tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe__1200_900__170-237-1872-1196.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture-electrique/tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe-n270165.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.srdq3fe4WSCUtwVjtFEO1g&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Les Numériques via MSN",
+    "lien": "https://www.msn.com/fr-be/actualite/other/tesla-lui-annule-sa-batterie-neuve-pas-de-chance-ce-hacker-qui-avait-d%C3%A9cod%C3%A9-le-dieselgate-sest-infiltr%C3%A9-dans-le-syst%C3%A8me-de-sa-voiture/ar-AA2kAbLC",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270165/454649b6-tesla-lui-annule-sa-batterie-neuve-pas-de-chance-ce-hacker-qui-avait-decode-le-dieselgate-s-est-infiltre-dans-le-systeme-de-sa-voiture.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/voiture-electrique/tesla-lui-annule-sa-batterie-neuve-ce-hacker-qui-avait-decode-le-dieselgate-fouille-sa-voiture-pour-savoir-si-on-l-a-trompe-n270165.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "d1ea6985a9",
+  "titre": "Windows 10 Mobile fait son retour sur les smartphones Android",
+  "titreOriginal": "Windows Phone revient d’entre les morts et s’installe sur Android",
+  "chapo": "Un développeur a créé WinDroid, une application permettant de faire tourner l'ancien système de Microsoft directement sur un appareil Android.",
+  "resume": "Un projet non officiel baptisé WinDroid permet de faire démarrer Windows 10 Mobile sur certains smartphones Android sans manipulation complexe. L'interface et plusieurs applications d'origine fonctionnent, bien que de nombreuses fonctionnalités matérielles restent inopérantes.",
+  "corps": [
+   "Des années après l'abandon de Windows 10 Mobile par Microsoft, un développeur a conçu un projet insolite nommé WinDroid. Contrairement à un simple thème graphique ou à une machine virtuelle, l'application parvient à faire tourner le véritable système d'exploitation de Microsoft sur un téléphone Android. L'astuce technique repose sur la compatibilité matérielle des puces, permettant au logiciel de remplacer le noyau et de faire s'exécuter les programmes directement sur l'appareil.",
+   "Une fois installé via une application récupérée sur GitHub, le système affiche les fameuses tuiles colorées ainsi que des outils comme l'explorateur de fichiers, Cortana, Word ou Excel. Néanmoins, l'expérience reste limitée : les appels, les SMS, le Bluetooth, le NFC ou encore la connexion à un compte Microsoft ne fonctionnent pas. L'auteur présente ce projet open source comme un travail d'étude et met en garde contre les risques de sécurité liés à l'absence de mises à jour de l'ancien OS."
+  ],
+  "lexique": [
+   {
+    "terme": "Noyau",
+    "definition": "Composant central d'un système d'exploitation qui fait la liaison entre le matériel et les logiciels."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "WinDroid remplace le noyau du système Android par celui de Windows 10 Mobile, profitant de la compatibilité des puces pour exécuter directement l'interface et les logiciels d'origine.",
+   "applications": "Projet d'étude et de nostalgie pour faire tourner l'ancienne interface et quelques applications de Microsoft sur un smartphone Android compatible."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Windows 10 Mobile",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "technologie",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-30T08:29:04.195Z",
+  "dateOriginale": "2026-12-30T08:28:14.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/windows-10-mobile-sur-android.html",
+    "titre": "Windows Phone revient d’entre les morts et s’installe sur Android",
+    "date": "2026-12-30T08:28:14.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 1,
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  }
+ },
+ {
   "id": "9962da4520",
   "titre": "Ultrahuman désactive la mesure d'oxygène sur sa bague connectée",
   "titreOriginal": "Bagues connectées : Ultrahuman sacrifie la mesure SpO2, un aveu d’échec face à la concurrence",
@@ -65,7 +218,7 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1
+  "photosOK": 2
  },
  {
   "id": "e6ba20dfa6",
@@ -84816,194 +84969,5 @@
   ],
   "photosOK": 2,
   "videoFr": true
- },
- {
-  "id": "08fb44066d",
-  "titre": "Une IA reconstitue un texte babylonien ancien",
-  "titreOriginal": "L'intelligence artificielle aide des chercheurs à retrouver 120 lignes perdues d'un texte babylonien vieux de plusieurs millénaires et bouleverse son interprétation",
-  "chapo": "Des chercheurs ont utilisé un algorithme pour retrouver 120 lignes perdues d'une épopée babylonienne millénaire.",
-  "resume": "Un outil algorithmique inspiré de l'ADN a permis de comparer des fragments de tablettes cunéiformes. Cette technologie a aidé à reconstituer une grande partie d'un poème antique.",
-  "corps": [
-   "Des chercheurs de l'université Ludwig-Maximilian de Munich et de l'université de Bagdad ont analysé des manuscrits de l'épopée d'Erra au musée national d'Irak. Pour combler les parties manquantes et illisibles de ces tablettes d'argile, ils ont exploité la plateforme Electronic Babylonian Library qui regroupe des dizaines de milliers de photographies.",
-   "L'équipe a adapté un algorithme de comparaison de séquences d'ADN à l'écriture cunéiforme. Cet outil informatique a permis de repérer les similitudes entre les différents fragments malgré les variations d'écriture des scribes. Grâce à cette technologie, les chercheurs ont assemblé 51 manuscrits et découvert près de 120 lignes inédites."
-  ],
-  "lexique": [
-   {
-    "terme": "Écriture cunéiforme",
-    "definition": "Système d'écriture né au Proche-Orient ancien, caractérisé par des signes en forme de coins ou de clous."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.lesnumeriques.com/optim/news/26/269844/22de4e5a-l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation__1200_678__0-0-1920-1008.webp",
-   "credit": "Photo : Les Numériques",
-   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation-n269844.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Un algorithme de comparaison de séquences d'ADN a été adapté pour analyser les signes cunéiformes et repérer les similitudes entre différents fragments de textes anciens.",
-   "applications": "La reconstitution de textes historiques et archéologiques fragmentaires à partir de bases de données de manuscrits."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Electronic Babylonian Library",
-  "lieu": {
-   "nom": "Munich, Allemagne",
-   "lat": 48.135,
-   "lon": 11.582
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 54,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-20T18:16:21.069Z",
-  "dateOriginale": "2026-12-20T18:15:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Les Numériques",
-    "url": "https://www.lesnumeriques.com/intelligence-artificielle/l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation-n269844.html",
-    "titre": "L'intelligence artificielle aide des chercheurs à retrouver 120 lignes perdues d'un texte babylonien vieux de plusieurs millénaires et bouleverse son interprétation",
-    "date": "2026-12-20T18:15:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269844/22de4e5a-l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation__1200_678__0-0-1920-1082.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation-n269844.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269844/22de4e5a-l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation__1200_1200__312-0-1432-1120.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation-n269844.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269844/22de4e5a-l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation__1200_900__0-0-1920-1082.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation-n269844.html",
-    "ia": false
-   },
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tablette_en_sum%C3%A9rien_-_Uruk_%28Louvre_AO_6457%29.jpg/1280px-Tablette_en_sum%C3%A9rien_-_Uruk_%28Louvre_AO_6457%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "JackyM59 — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Tablette_en_sum%C3%A9rien_-_Uruk_(Louvre_AO_6457).jpg",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269844/950c8f11-l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation-n269844.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.lesnumeriques.com/optim/news/26/269844/1c6a9b22-l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation.jpg",
-    "credit": "Photo : Les Numériques",
-    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/l-intelligence-artificielle-aide-des-chercheurs-a-retrouver-120-lignes-perdues-d-un-texte-babylonien-vieux-de-plusieurs-millenaires-et-bouleverse-son-interpretation-n269844.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "bdbba0def4",
-  "titre": "Foxconn s'installe en Pologne pour produire 400 000 voitures électriques par an",
-  "titreOriginal": "Le fabricant de l'iPhone va construire des voitures électriques au cœur de l'Europe",
-  "chapo": "Le géant taïwanais de l'électronique finalise son partenariat avec Electro Mobility Poland pour lancer une usine de véhicules électriques à Jaworzno, avec une ambition de production massive dès 2029.",
-  "resume": "Foxconn et Electro Mobility Poland (EMP) ont signé un accord pour créer une coentreprise et construire une usine de voitures électriques en Pologne. Le projet vise une capacité initiale de 100 000 unités par an, extensible à 400 000, avec un démarrage de la production prévu pour 2029. Les véhicules, vraisemblablement des SUV, seront commercialisés sous la marque Foxtron.",
-  "corps": [
-   "Le groupe taïwanais Foxconn, principalement connu pour être le sous-traitant historique d'Apple dans l'assemblage des iPhone, a finalisé cette semaine un accord stratégique avec Electro Mobility Poland (EMP). Cette collaboration marque la concrétisation d'un projet de véhicule électrique initié en 2020 par la Pologne, qui avait initialement envisagé de créer une marque nationale nommée Izera. Ce premier projet ayant échoué malgré des partenariats antérieurs avec Geely, l'usine de Jaworzno prend désormais une nouvelle forme sous l'égide d'une coentreprise avec Foxconn.",
-   "L'accord prévoit que EMP apporte un financement de 1,3 milliard d'euros et conserve le contrôle de la structure, tandis que Foxconn injecte sa technologie et son expertise industrielle. L'objectif est de produire trois modèles de véhicules électriques, qui seront vraisemblablement des SUV. Bien que Foxconn propose déjà sur son marché national la berline Bria et le SUV Avira sous la marque Foxtron, les modèles polonais seront probablement commercialisés sous cette même appellation, la marque Izera n'étant plus à l'ordre du jour.",
-   "La production est planifiée pour démarrer en 2029. La capacité initiale de l'usine de Jaworzno sera de 100 000 voitures par an, mais Foxconn envisage déjà de quadrupler ce chiffre pour atteindre 400 000 unités annuelles à terme. Cette installation en Pologne s'inscrit dans une stratégie plus large de Foxconn visant à diversifier ses activités au-delà de l'électronique grand public vers la mobilité électrique, en s'appuyant sur des infrastructures industrielles européennes.",
-   "Cette initiative est significative pour l'industrie automobile européenne, car elle introduit un acteur majeur de la chaîne de valeur technologique dans la fabrication de véhicules complets. En s'implantant au cœur de l'Europe, Foxconn cherche à sécuriser sa présence sur le marché européen et à bénéficier de la dynamique de transition énergétique du continent. Pour les lecteurs français, cela signifie l'arrivée potentielle de nouveaux concurrents sur le segment des SUV électriques, avec des produits issus d'une expertise en électronique embarquée et en assemblage de masse.",
-   "La suite du projet dépendra de la capacité de la coentreprise à respecter les délais de construction et de mise en service de l'usine. La réussite de ce partenariat pourrait inspirer d'autres collaborations entre des géants de l'électronique et des industriels automobiles, redéfinissant les équilibres de la filière automobile en Europe.",
-   "Enfin, ce projet illustre la convergence croissante entre les secteurs de l'informatique et de l'automobile, où la maîtrise des composants électroniques et des logiciels devient un avantage compétitif décisif pour la fabrication de véhicules électriques modernes."
-  ],
-  "lexique": [
-   {
-    "terme": "Coentreprise",
-    "definition": "Une entité juridique créée par deux ou plusieurs entreprises pour mener à bien un projet spécifique, en partageant les ressources, les risques et les bénéfices."
-   },
-   {
-    "terme": "Foxtron",
-    "definition": "La marque automobile du groupe Foxconn, utilisée pour commercialiser ses véhicules électriques sur les marchés où le groupe opère."
-   },
-   {
-    "terme": "Sous-traitant",
-    "definition": "Une entreprise qui fabrique des composants ou assemble des produits pour le compte d'une autre entreprise, ici Foxconn pour Apple."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bevolt.com/media/2026/06/foxtron_bria.jpg",
-   "credit": "Photo : Automobile Propre",
-   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/production/357582-le-fabricant-de-liphone-va-construire-des-voitures-electriques-au-coeur-de-leurope/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La coentreprise combine le financement et le contrôle d'Electro Mobility Poland avec la technologie et l'expertise en assemblage de Foxconn. L'usine produira des véhicules électriques utilisant les plateformes et composants développés par Foxconn, probablement dérivés de ses modèles existants comme le Foxtron Avira.",
-   "innovation": "L'apport de la technologie Foxconn, spécialisée dans l'électronique et l'automatisation de la production, à la fabrication de véhicules électriques complets en Europe. L'intégration de la chaîne de valeur électronique directement dans le processus de production automobile.",
-   "applications": "Production de masse de SUV électriques destinés au marché européen. Diversification de l'offre de véhicules électriques en Europe avec des modèles issus d'un acteur technologique majeur.",
-   "limites": "Le projet est encore à l'étape de la signature de l'accord, avec une production prévue seulement en 2029. Les risques liés à la construction de l'usine et à la mise en place de la chaîne logistique restent à évaluer. L'absence de détails précis sur les spécifications techniques des futurs modèles polonais."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Foxconn",
-  "lieu": {
-   "nom": "Jaworzno, Pologne",
-   "lat": 50.209,
-   "lon": 19.031
-  },
-  "modeleIA": "qwen/qwen3.8-27b",
-  "maturite": "concept",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "automobile",
-  "verifieWeb": true,
-  "score": 60,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-20T18:08:07.741Z",
-  "dateOriginale": "2026-12-20T18:00:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Automobile Propre",
-    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/production/357582-le-fabricant-de-liphone-va-construire-des-voitures-electriques-au-coeur-de-leurope/",
-    "titre": "Le fabricant de l'iPhone va construire des voitures électriques au cœur de l'Europe",
-    "date": "2026-12-20T18:00:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "www.bevolt.com",
-    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNVnZ1TEo4ekFfN3FBTFJGay1Rb2Q2RndjNzNXOU50OXFRb2RtRUVOOFJLOXFGUHRCVmFxZU1SUFJnT1pULWFhZUNaaXdndDZ2dlJDY05pMThGY2xCTzN6NldLaWEzRE5ibGlKekpsTDN1bGQ4U25VODJkRWNkckFObFJjUzhQTjJSOWdTQkZfZzRLQmpydlB6Y245TllqM1o4MzBFNU44Q0RYOGV1blRwLU1NZ01JakxwMW1lamVCNDg0UFF5Sk1BQmE3eW1OWW1NMWVVTHBMMFFZUjBiVXE4ZXRWYlhLRkU?oc=5",
-    "titre": "Foxconn va produire des voitures électriques en Europe",
-    "date": "2026-12-20T18:00:00.000Z",
-    "langue": "fr",
-    "extrait": "Foxconn va produire des voitures électriques en Europe. Foxconn va produire des voitures électriques en Europe www.bevolt.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/2008Computex_Foxconn_G31MG.jpg/1280px-2008Computex_Foxconn_G31MG.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "credit": "Rico Shen — CC BY-SA 4.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:2008Computex_Foxconn_G31MG.jpg",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
  }
 ]
