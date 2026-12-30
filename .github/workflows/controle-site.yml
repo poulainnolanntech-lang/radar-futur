@@ -33,6 +33,7 @@ jobs:
         run: |
           curl -s "$ADRESSE" | grep -o '20[0-9-]*-r[0-9]*' | sort -u
           NODE_PATH="$RUNNER_TEMP/node_modules" node robot/essais/controle-site.mjs "$ADRESSE" captures/${{ matrix.theme }} ${{ matrix.taille }} || true
+          if [ "${{ matrix.theme }}-${{ matrix.taille }}" = light-1366 ]; then NODE_PATH="$RUNNER_TEMP/node_modules" node robot/essais/vitesse.mjs "$ADRESSE" | tee captures/vitesse.txt || true; fi
       - uses: actions/upload-artifact@v4
         with: { name: "p-${{ matrix.theme }}-${{ matrix.taille }}", path: captures }
   ranger:
