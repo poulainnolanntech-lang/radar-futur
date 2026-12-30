@@ -158175,5 +158175,95 @@
     "ia": false
    }
   ]
+ },
+ {
+  "id": "f001a07bc1",
+  "titre": "AV2 : l'encodeur open source SVT-AV2 est enfin disponible sur GitHub",
+  "titreOriginal": "Quand pourrez-vous vraiment regarder des vidéos en AV2 ? Le successeur de l'AV1 franchit une nouvelle étape",
+  "chapo": "Le codec vidéo AV2, successeur de l'AV1, franchit une étape clé avec la publication de son premier encodeur open source, promettant 30 % de données en moins pour une qualité d'image comparable.",
+  "resume": "L'Alliance for Open Media a mis en ligne le code source de SVT-AV2, un encodeur vidéo développé avec le soutien d'Intel. Bien que YouTube annonce des premières diffusions en 2027, le déploiement massif sur les appareils grand public devra attendre l'arrivée de puces matérielles dédiées.",
+  "corps": [
+   "Le code source de SVT-AV2, un encodeur vidéo développé dans le cadre de l'Alliance for Open Media (AOMedia), est désormais accessible publiquement sur GitHub. Cette mise en ligne intervient après la publication des spécifications définitives du codec en juin dernier et constitue une pièce maîtresse pour la chaîne de production vidéo. Intel participe activement au développement de cet outil, qui s'inscrit dans la continuité de son prédécesseur, SVT-AV1, déjà utilisé par des logiciels de conversion comme HandBrake.",
+   "L'enjeu principal de l'AV2 est l'efficacité du débit. Selon les évaluations du consortium, ce nouveau format permettrait de réduire la consommation de données d'environ 30 % par rapport à l'AV1 pour une qualité d'image équivalente. Pour les plateformes de streaming comme YouTube, Netflix ou Amazon, cela signifie la possibilité d'offrir une meilleure résolution ou une image plus fluide sans augmenter la facture de données des utilisateurs, ou inversement de réduire la bande passante nécessaire à qualité constante.",
+   "Cependant, la disponibilité réelle sur les écrans des utilisateurs reste limitée. YouTube a indiqué que les premières vidéos en AV2 seraient diffusées sur le web au début de l'année 2027. Pour l'instant, la lecture de ce format repose principalement sur le décodage logiciel, c'est-à-dire via le processeur de l'ordinateur, car les puces graphiques actuelles ne sont pas encore compatibles. Google a d'ailleurs démontré la lecture de ce format dans son navigateur Chrome.",
+   "Pour les appareils mobiles et les téléviseurs, la situation est plus complexe. Afin de lire l'AV2 sans surchauffer les processeurs ni vider les batteries, ces appareils nécessiteront des circuits dédiés au décodage matériel. Les premières puces compatibles ne sont pas attendues avant 2027, et leur intégration dans les nouveaux modèles de smartphones et de TV prendra encore du temps. Les consommateurs devront donc probablement renouveler leur matériel pour profiter pleinement des avantages de ce codec.",
+   "L'encodeur SVT-AV2 est actuellement disponible dans une version 0.1-rc2, ce qui signifie qu'il est encore en phase de développement préliminaire. Il ne prend pas encore en charge certaines fonctionnalités avancées telles que les métadonnées HDR, la synthèse du grain argentique ou la compression sans perte. Les développeurs et les curieux peuvent déjà tester l'outil en ligne de commande, mais un déploiement à grande échelle reste un chantier de plusieurs années."
+  ],
+  "lexique": [
+   {
+    "terme": "Codec vidéo",
+    "definition": "Algorithme logiciel ou matériel permettant de compresser (encoder) et décompresser (decoder) des données vidéo pour faciliter leur stockage et leur transmission."
+   },
+   {
+    "terme": "Encodeur open source",
+    "definition": "Logiciel dont le code source est librement accessible et modifiable par la communauté, permettant à n'importe qui de l'utiliser, de l'étudier ou de l'améliorer."
+   },
+   {
+    "terme": "Débit",
+    "definition": "Quantité de données transmises par unité de temps, souvent mesurée en bits par seconde (bps). Un débit plus faible signifie moins de données consommées."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2488582/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645301-quand-pourrez-vous-vraiment-regarder-des-videos-en-av2-le-successeur-de-l-av1-franchit-une-nouvelle-etape.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'AV2 fonctionne en compressant les données vidéo de manière plus efficace que l'AV1. L'encodeur SVT-AV2 transforme les fichiers vidéo bruts en flux AV2, réduisant ainsi la taille des fichiers tout en préservant la qualité visuelle. Le décodage, effectué par le processeur ou une puce dédiée, reconstruit l'image pour l'affichage.",
+   "innovation": "L'innovation réside dans la réduction de 30 % du débit nécessaire par rapport à l'AV1 pour une qualité comparable, ainsi que dans l'ouverture du code source de l'encodeur principal, facilitant l'adoption par les plateformes et les développeurs.",
+   "applications": "Streaming vidéo haute définition sur web et mobile, diffusion de contenus sur les plateformes de VOD, et future intégration dans les téléviseurs et smartphones pour une meilleure efficacité énergétique et une meilleure qualité d'image.",
+   "limites": "Absence de prise en charge matérielle immédiate (nécessité de puces dédiées), version initiale de l'encodeur incomplète (pas de HDR, pas de grain), et délai de disponibilité estimé à 2027 pour les premières diffusions web."
+  },
+  "format": "complet",
+  "sujetWikipedia": "AV2",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-21T09:23:53.117Z",
+  "dateOriginale": "2026-12-21T09:16:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645301-quand-pourrez-vous-vraiment-regarder-des-videos-en-av2-le-successeur-de-l-av1-franchit-une-nouvelle-etape.html",
+    "titre": "Quand pourrez-vous vraiment regarder des vidéos en AV2 ? Le successeur de l'AV1 franchit une nouvelle étape",
+    "date": "2026-12-21T09:16:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaDBzU1JsQUk2OHhQYTluMU1xSVUtQ0RuYmszcG5zYUxYRnB4V0ZreGVaWFRwdWhkNmVfUkpRZnBMYmZrTHF0dXl2QWI3MVlYQXRfZmY0OEJrMzJBbC1sWkJQMmc4X0ppTm5DSERGLTF3NW43b05mamQ1WVNFaHp2eWlOQ0x3NFJISk1NbmNSRXpUYm5rNzFtSEEtR1hCTFU0NWJTUjk2X2NtTnFRLTJUZXRvRGVzYWk0Y0dzTlVjUm0tc3FxaERBQ2tSR2lER2JvQ1ZVdE1WOFVIVkRQZzN3cXlIamc?oc=5",
+    "titre": "Quand pourrez-vous vraiment regarder des vidéos en AV2 ? Le successeur de l'AV1 franchit une nouvelle étape",
+    "date": "2026-12-21T09:16:00.000Z",
+    "langue": "fr",
+    "extrait": "Quand pourrez-vous vraiment regarder des vidéos en AV2 ? Le successeur de l'AV1 franchit une nouvelle étape. Quand pourrez-vous vraiment regarder des vidéos en AV2 ? Le successeur de l'AV1 franchit une nouvelle étape Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.zmWWvAtXxpH5uVuJvwpqUA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/quand-pourrez-vous-vraiment-regarder-des-vid%C3%A9os-en-av2-le-successeur-de-lav1-franchit-une-nouvelle-%C3%A9tape/ar-AA2k1PnZ",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
