@@ -158594,5 +158594,126 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "e60fdc0e7e",
+  "titre": "Anthropic bloque l'aide à l'entraînement d'IA et déclenche la révolte des devs",
+  "titreOriginal": "Anthropic bride Claude et se prend un joli retour de bâton de la part des développeurs",
+  "chapo": "En interdisant à Claude d'assister au pré-entraînement de modèles concurrents, Anthropic a provoqué la création d'une licence logicielle visant spécifiquement à exclure l'entreprise.",
+  "resume": "Anthropic annonce que son prochain modèle Opus refusera d'aider au développement de modèles de langage, une mesure justifiée par la sécurité mais perçue comme une entrave à l'innovation. En réponse, la communauté développeur a lancé la licence MIT + NO CLAUDE, qui autorise l'usage du code libre tout en l'interdisant à Anthropic.",
+  "corps": [
+   "Le 18 décembre, Sam McCandlish, cofondateur d'Anthropic, a détaillé une nouvelle politique de sécurité : le futur modèle Claude Opus refusera de fournir des aides techniques pour le pré-entraînement de modèles de langage. Cette restriction couvre les données d'entraînement, les tokenizers, les architectures et les optimiseurs. En revanche, les travaux sur l'apprentissage automatique hors langage (comme la détection de fraude) et la plupart des tâches d'apprentissage par renforcement restent autorisés.",
+   "La polémique est née d'un détail crucial : les modèles de recherche internes d'Anthropic ne seront pas soumis à ces limitations. L'entreprise justifie ce choix par la crainte de la prolifération de modèles non contrôlables et du rattrapage technologique par la Chine, arguant que les idées algorithmiques (les « compute multipliers ») sont plus difficiles à contrôler que les puces physiques. Cette asymétrie a été vécue comme une fermeture du laboratoire au public tout en gardant la clé pour soi.",
+   "La riposte a été immédiate et technique. L'agence The Shop a publié sur GitHub la licence MIT + NO CLAUDE (MITNC-1.0). Basée sur la permissive licence MIT, elle permet à n'importe qui d'utiliser, modifier et vendre le code, à l'exception expresse d'Anthropic, de ses filiales et de ses robots d'indexation. Le dépôt a rassemblé plus de 15 000 étoiles en deux jours, signe d'un soutien massif de la communauté open source.",
+   "Cette licence réserve également les droits de fouille de textes, s'appuyant sur l'article 4(3) de la directive européenne sur le droit d'auteur pour s'opposer à l'exploitation des contenus pour l'entraînement d'IA. Pour ses défenseurs, il s'agit de rendre la monnaie de la pièce : Anthropic a utilisé le code libre de la communauté pour bâtir Claude, et la communauté refuse désormais de servir de base à ses futurs modèles.",
+   "La controverse a pris une ampleur médiatique avec les prises de position de figures du secteur. Clem Delangue de Hugging Face qualifie la décision d'Anthropic de « très mauvaise », tandis que Tim Sweeney d'Epic Games et Elon Musk critiquent ouvertement cette mesure. Si l'impact juridique de cette licence spécifique reste incertain face à l'aspiration automatisée du web, son effet politique est déjà réel : elle offre un outil concret pour les développeurs souhaitant exclure Anthropic de leurs écosystèmes.",
+   "À terme, cette fronde pourrait redéfinir les normes de collaboration dans l'IA. En voulant freiner la circulation d'idées sensibles, Anthropic a donné aux développeurs une raison supplémentaire de protéger leurs propres contributions. La suite dépendra de la capacité d'Anthropic à maintenir cette politique face à la pression de la communauté et de l'évolution des cadres juridiques européens sur l'IA."
+  ],
+  "lexique": [
+   {
+    "terme": "Pré-entraînement",
+    "definition": "Étape initiale de l'apprentissage d'une IA où le modèle est exposé à une masse de données textuelles pour apprendre les structures linguistiques de base."
+   },
+   {
+    "terme": "Tokenizer",
+    "definition": "Composant logiciel qui découpe le texte en unités plus petites (tokens) que le modèle peut traiter mathématiquement."
+   },
+   {
+    "terme": "Licence source-available",
+    "definition": "Type de licence qui permet de consulter le code source mais impose des restrictions sur son utilisation, contrairement aux licences open source permissives comme la MIT."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2488576/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645280-anthropic-bride-claude-sur-la-recherche-ia-sauf-pour-lui-meme-des-developpeurs-lui-ferment-leur-code.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle Opus détectera les requêtes liées au pré-entraînement de LLM (données, tokenizers, architectures) et refusera de répondre, basculant vers un ancien modèle dans les applications officielles. La licence MITNC-1.0 fonctionne comme un contrat juridique standard qui liste explicitement les entités exclues de l'usage du code.",
+   "innovation": "La création d'une licence logicielle « source-available » ciblant une entreprise spécifique (MIT + NO CLAUDE) pour protéger les contributions open source contre l'entraînement d'IA concurrente.",
+   "applications": "Cette licence peut être utilisée par tout développeur publiant du code libre pour s'assurer que son travail ne sera pas utilisé pour entraîner les modèles d'Anthropic, tout en restant ouvert au reste de l'écosystème.",
+   "limites": "La licence ne peut pas être qualifiée de « open source » au sens strict car elle exclut une partie des utilisateurs. Son application effective contre les robots d'indexation d'Anthropic est techniquement difficile à faire respecter sans surveillance active."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Anthropic",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 65,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-21T09:46:20.583Z",
+  "dateOriginale": "2026-12-21T09:27:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645280-anthropic-bride-claude-sur-la-recherche-ia-sauf-pour-lui-meme-des-developpeurs-lui-ferment-leur-code.html",
+    "titre": "Anthropic bride Claude et se prend un joli retour de bâton de la part des développeurs",
+    "date": "2026-12-21T09:27:00.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Clubic.com",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxORml5UW5yZGpPcG9RZm4xd2xGV3A3QU9QV0cwaTcxYXlsVzlBNENlM3Qxc1g5SUp2TTcweUFBRUIydGExdGlTX0ZBSDVvZ0oxSTkzdE5YVnExZXdBT1R1eGVlSHFfVm1BYVA4QTBxOERCb3FvenJmVG1kTmNVUG5oQVhic3JhZ1pkelEybGNEbl8xQ0hKVFlYNmplSGRJUkZoZ21jOVBiWFZ3R2o1UmpITkFGbGg2akdBaF9EcUk1UURVMnBPREczS2xZOWhDcW9sbnp0SkNFTFlodC1VZ3c?oc=5",
+    "titre": "Anthropic bride Claude et se prend un joli retour de bâton de la part des développeurs",
+    "date": "2026-12-21T09:27:00.000Z",
+    "langue": "fr",
+    "extrait": "Anthropic bride Claude et se prend un joli retour de bâton de la part des développeurs. Anthropic bride Claude et se prend un joli retour de bâton de la part des développeurs Clubic.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.AQKLvNFBiaS-AL9Z6OvUyA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Clubic via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/anthropic-bride-claude-et-se-prend-un-joli-retour-de-b%C3%A2ton-de-la-part-des-d%C3%A9veloppeurs/ar-AA2k2oEd",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/62a165232488576/1672x941/smart/le-code-sans-claude-anthropic.png",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645280-anthropic-bride-claude-sur-la-recherche-ia-sauf-pour-lui-meme-des-developpeurs-lui-ferment-leur-code.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/739c0cf02485966/2500x1407/smart/anthropic.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645280-anthropic-bride-claude-sur-la-recherche-ia-sauf-pour-lui-meme-des-developpeurs-lui-ferment-leur-code.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2486788/raw.webp?fit=smartCrop&width=720&height=300&hash=7757f9c46cc4cffec859fda2613bb55da7072101",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645280-anthropic-bride-claude-sur-la-recherche-ia-sauf-pour-lui-meme-des-developpeurs-lui-ferment-leur-code.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2423038/raw.webp?fit=smartCrop&width=720&height=300&hash=01de6ddd0b7d1f22d81c095bbf827990bb94c6d5",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645280-anthropic-bride-claude-sur-la-recherche-ia-sauf-pour-lui-meme-des-developpeurs-lui-ferment-leur-code.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/v1/images/2384302/raw.webp?fit=smartCrop&width=720&height=300&hash=bce95191ba0ab3a8a2a516d142b35b53cd5caf4c",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645280-anthropic-bride-claude-sur-la-recherche-ia-sauf-pour-lui-meme-des-developpeurs-lui-ferment-leur-code.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
