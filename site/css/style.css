@@ -138,12 +138,6 @@ html.sans-demarrage .demarrage { display: none; }
 .dm-nom::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(160, 240, 255, .55) 48%, rgba(255, 170, 225, .55) 52%, transparent 70%); mix-blend-mode: overlay; transform: translateX(-120%); will-change: transform; animation: dm-reflet 1.2s .95s cubic-bezier(.4, 0, .2, 1) both; }
 .dm-espace { width: .28em; }
 .dm-ligne { margin-top: 10px; font-size: .95rem; color: rgba(214, 226, 255, .75); will-change: transform, opacity; animation: dm-lettre .8s .8s cubic-bezier(.16, 1, .3, 1) both; }
-/* sortie : le logo vole jusqu'à l'en-tête, tout le reste s'efface en douceur */
-.demarrage.fini .dm-fond { opacity: 0; }
-.demarrage.fini .dm-logo { animation: none; transform: translate(var(--lx, 0), var(--ly, 0)) scale(var(--ls, .2)); opacity: 0; transition: transform .75s cubic-bezier(.65, 0, .25, 1), opacity .3s .5s; }
-.demarrage.fini .dm-radar { opacity: 0; transform: scale(1.5); transition: opacity .4s, transform .7s cubic-bezier(.16, 1, .3, 1); }
-.demarrage.fini .dm-nom, .demarrage.fini .dm-ligne { opacity: 0; transform: translateY(-12px); transition: opacity .3s, transform .45s cubic-bezier(.16, 1, .3, 1); }
-.demarrage.fini .dm-nom span, .demarrage.fini .dm-ligne { animation: none; }
 @keyframes dm-anneau { from { opacity: 0; transform: scale(.5); } }
 @keyframes dm-apparait { from { opacity: 0; } }
 @keyframes dm-balaie { to { transform: rotate(360deg); } }
@@ -623,25 +617,40 @@ html.mode-app .texte, html.mode-app .reponse-ia, html.mode-app .resume-ia, html.
 html.mode-app .entete { top: calc(8px + max(env(safe-area-inset-top, 0px), var(--marge-haut, 0px))); }
 /* ouverture de l'appli : le logo est posé au même endroit et à la même taille que sur l'écran d'Android, et n'en bouge plus.
    Le radar tourne autour, les étoiles s'allument, puis tout s'efface sur place pendant que la page, déjà prête, apparaît. */
-html.mode-app { background: #000722; }
-html.mode-app .demarrage { height: 100lvh; display: block; overflow: hidden; }
-html.mode-app .dm-fond { background: #000722; transition: none; }
-html.mode-app .dm-fond::after { content: ""; position: absolute; inset: 0; background: radial-gradient(75% 44% at 50% 50%, transparent 38%, rgba(40, 74, 190, .42) 52%, transparent 100%); animation: dm-apparait 1s linear both; }
-html.mode-app .dm-scene { position: absolute; left: 50%; top: 50dvh; width: 192px; height: 192px; margin: -96px 0 0 -96px; }
-html.mode-app .dm-logo { mix-blend-mode: lighten; animation: dm-apparait .3s linear both; border-radius: 0; box-shadow: none; -webkit-mask: linear-gradient(90deg, transparent, #000 5% 95%, transparent), linear-gradient(transparent, #000 5% 95%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 5% 95%, transparent), linear-gradient(transparent, #000 5% 95%, transparent); mask-composite: intersect; }
-html.natif .dm-logo { animation: none !important; opacity: 1; }   /* l'appli Android affiche déjà ce logo, au même endroit */
-html.mode-app .dm-radar { inset: -46%; -webkit-mask: radial-gradient(circle, transparent 0 39%, #000 42%); mask: radial-gradient(circle, transparent 0 39%, #000 42%); animation: dm-apparait .7s .1s linear both; }
-html.mode-app .dm-nom { position: absolute; left: 0; right: 0; top: calc(50dvh + 176px); margin: 0; justify-content: center; }
-html.mode-app .dm-nom span { animation: dm-apparait .5s calc(.35s + var(--i) * .035s) linear both; }
-html.mode-app .dm-ligne { position: absolute; left: 0; right: 0; top: calc(50dvh + 236px); margin: 0; text-align: center; animation: dm-apparait .6s .8s linear both; }
-.dm-etoiles { display: none; }
-html.mode-app .dm-etoiles { display: block; position: absolute; inset: 0; animation: dm-apparait .8s linear both; }
-.dm-etoiles i { position: absolute; inset: 0; background-repeat: repeat; animation: dm-scintille 2.4s ease-in-out infinite alternate; }
+.demarrage { height: 100lvh; display: block; overflow: hidden; contain: strict; }
+/* la nuit : deux moitiés d'écran qui tournent autour du logo. Le radar les emporte et découvre le site. */
+.dm-nuit { position: absolute; top: 0; bottom: 0; left: 0; width: calc(50% + .5px); overflow: hidden; }
+.dm-nuit.dm-d { left: 50%; width: 50%; }
+.dm-nuit i { position: absolute; top: calc(50dvh - 150vmax); width: 150vmax; height: 300vmax; background: #000722; will-change: transform; }
+.dm-g i { right: 0; transform-origin: 100% 50%; } .dm-d i { left: 0; transform-origin: 0 50%; }
+.demarrage .dm-scene { position: absolute; left: 50%; top: 50dvh; width: 192px; height: 192px; margin: -96px 0 0 -96px; display: block; }
+.demarrage .dm-logo { position: absolute; inset: 0; animation: dm-apparait .2s linear both; border-radius: 0; box-shadow: none; }
+html.natif .demarrage .dm-logo { animation: none; opacity: 1; }   /* l'appli Android affiche déjà ce logo, au même endroit */
+.demarrage .dm-radar { inset: -46%; -webkit-mask: radial-gradient(circle, transparent 0 39%, #000 42%); mask: radial-gradient(circle, transparent 0 39%, #000 42%); animation: dm-apparait .28s linear both; }
+.demarrage .dm-balayage { animation: dm-balaie .9s linear infinite; }
+.demarrage .dm-nom { position: absolute; left: 0; right: 0; top: calc(50dvh + 176px); margin: 0; justify-content: center; }
+.demarrage .dm-nom span { animation: dm-apparait .22s calc(.08s + var(--i) * .016s) linear both; }
+.demarrage .dm-ligne { display: none; }
+.dm-etoiles { position: absolute; inset: 0; animation: dm-apparait .3s linear both; }
+.dm-etoiles i { position: absolute; inset: 0; animation: dm-scintille 1.6s ease-in-out infinite alternate; }
 .dm-etoiles i:nth-child(1) { background-size: 210px 260px; background-image: radial-gradient(1.4px 1.4px at 24px 40px, #fff, transparent), radial-gradient(1.1px 1.1px at 150px 92px, #bfe6ff, transparent), radial-gradient(1px 1px at 88px 170px, #fff, transparent), radial-gradient(1.6px 1.6px at 186px 226px, #ffd6ef, transparent); }
-.dm-etoiles i:nth-child(2) { background-size: 270px 310px; animation-delay: -1.2s; background-image: radial-gradient(1.2px 1.2px at 60px 22px, #fff, transparent), radial-gradient(1.8px 1.8px at 210px 140px, #a9d8ff, transparent), radial-gradient(1px 1px at 120px 250px, #fff, transparent), radial-gradient(1.2px 1.2px at 20px 200px, #d9c6ff, transparent); }
-@keyframes dm-scintille { from { opacity: .25; } to { opacity: .95; } }
-html.mode-app .demarrage.fini { opacity: 0; transition: opacity .5s linear; }
-html.mode-app .demarrage.fini :is(.dm-logo, .dm-radar, .dm-nom, .dm-ligne) { transform: none; opacity: 1; transition: none; }
+.dm-etoiles i:nth-child(2) { background-size: 270px 310px; animation-delay: -.8s; background-image: radial-gradient(1.2px 1.2px at 60px 22px, #fff, transparent), radial-gradient(1.8px 1.8px at 210px 140px, #a9d8ff, transparent), radial-gradient(1px 1px at 120px 250px, #fff, transparent), radial-gradient(1.2px 1.2px at 20px 200px, #d9c6ff, transparent); }
+@keyframes dm-scintille { from { opacity: .3; } to { opacity: 1; } }
+.dm-rayon { position: absolute; left: 50%; top: 50dvh; width: 42vmax; height: 42vmax; margin: -21vmax; border-radius: 50%; opacity: 0; transform: scale(3); will-change: transform, opacity;
+  background: conic-gradient(transparent 0 215deg, rgba(70, 90, 255, .10) 240deg, rgba(123, 82, 255, .38) 305deg, rgba(255, 84, 190, .62) 343deg, rgba(150, 236, 255, .92) 358deg, #fff 359.6deg, transparent 360deg); }
+.dm-onde { position: absolute; left: 50%; top: 50dvh; width: 192px; height: 192px; margin: -96px; border-radius: 50%; opacity: 0; will-change: transform, opacity; box-shadow: inset 0 0 0 1.5px rgba(160, 230, 255, .8), inset 0 0 26px rgba(123, 82, 255, .75), 0 0 26px rgba(255, 84, 190, .45); }
+/* le tour de radar : une accélération, un ralenti, et le site est là */
+.demarrage.fini { --tour: .54s; }
+.demarrage.fini .dm-d i { animation: dm-moitie calc(var(--tour) / 2) cubic-bezier(.45, 0, .75, .55) both; }
+.demarrage.fini .dm-g i { animation: dm-moitie calc(var(--tour) / 2) calc(var(--tour) / 2) cubic-bezier(.25, .45, .55, 1) both; }
+.demarrage.fini .dm-rayon { animation: dm-tour var(--tour) both; }
+.demarrage.fini .dm-onde { animation: dm-onde .62s cubic-bezier(.15, .7, .3, 1) both; }
+.demarrage.fini :is(.dm-etoiles, .dm-nom, .dm-radar) { animation: dm-part .2s linear both; }
+.demarrage.fini .dm-logo { animation: dm-part .2s .24s linear both !important; }
+@keyframes dm-moitie { from { transform: rotate(0deg); } to { transform: rotate(180deg); } }
+@keyframes dm-tour { 0% { opacity: 0; transform: scale(3) rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .75, .55); } 12% { opacity: 1; } 50% { opacity: 1; transform: scale(3) rotate(180deg); animation-timing-function: cubic-bezier(.25, .45, .55, 1); } 82% { opacity: 1; } 100% { opacity: 0; transform: scale(3) rotate(360deg); } }
+@keyframes dm-onde { from { opacity: 1; transform: scale(.9); } to { opacity: 0; transform: scale(7); } }
+@keyframes dm-part { from { opacity: 1; } to { opacity: 0; } }
 html.js-revele .revele.calme { transition: none; }
 /* le fond du site continue derrière l'heure et derrière la barre des gestes dès que Chrome l'autorise */
 html.mode-app, html.mode-app body { min-height: 100lvh; }
@@ -1932,7 +1941,6 @@ html.refraction .entete, html.refraction .barre-app, html.refraction .assistant 
 .dm-logo { z-index: 1; }
 .dm-nom { margin-top: 22px; z-index: 2; }
 .dm-ligne { z-index: 2; position: relative; }
-.demarrage.fini .dm-radar { transition: opacity .3s, transform .6s cubic-bezier(.16, 1, .3, 1); }
 .dm-nom::after { content: none; }
 .dm-nom { text-shadow: 0 0 28px rgba(150, 200, 255, .35); }
 /* illustrations météo (facultatives : affichées seulement si le fichier existe) */
@@ -2985,6 +2993,8 @@ button.mc:active { transform: scale(.985); }
 
 .ia-trainee, .ia-choc, .ia-eclat { position: fixed; z-index: 55; pointer-events: none; }
 .ia-trainee { filter: blur(7px); mix-blend-mode: screen; }
+.eau-ia { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 56; pointer-events: none; } .eau-ia[hidden] { display: none; }
+.ia-filet { position: fixed; z-index: 57; width: 120px; height: 3px; border-radius: 9px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(var(--c-violet), .9), #fff, rgba(var(--c-rose), .9), transparent); }
 :root[data-theme="clair"] .ia-trainee { mix-blend-mode: normal; }
 .ia-choc { left: 50%; width: min(92vw, 420px); height: 5px; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgba(var(--c-rose), .95) 30%, rgba(var(--c-violet), .6) 62%, transparent); box-shadow: 0 0 22px 3px rgba(var(--c-violet), .7); }
 .ia-eclat { border-radius: 50%; box-shadow: 0 0 8px currentColor; }

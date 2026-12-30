@@ -1599,7 +1599,9 @@
     const mini = $('#ia-mini'); Object.assign(mini.style, { left: `${m.x}px`, top: `${m.y}px`, width: `${m.l}px` });
     $('.ia-mini-ouvrir', mini).onclick = () => rouvrir(); $('.ia-mini-non', mini).onclick = () => { mini.remove(); document.body.classList.remove('conversation-rangee'); };
     if (mouvementReduit()) return;
-    mini.classList.add('attend'); envol(d, m, () => { mini.classList.remove('attend'); $$('b, small, .ia-mini-non', mini).forEach(x => x.animate([{ opacity: 0, transform: 'translateX(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' })); });
+    const pose = () => { mini.classList.remove('attend'); $$('b, small, .ia-mini-non', mini).forEach(x => x.animate([{ opacity: 0, transform: 'translateX(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' })); };
+    mini.classList.add('attend');
+    if (!window.RFEau?.envol(d, m, $('#entete'), { choc: chocBarre, fin: pose })) envol(d, m, pose);
   }
   /* L'envol, calculé comme un vrai objet : il s'étire avec sa vitesse, touche une seule fois la barre du site,
      s'y étale comme de l'eau, puis se reforme d'un seul geste en petite fenêtre. */
@@ -1646,10 +1648,22 @@
     }, quand);
     choc(T.boule + T.vol, .8);
   }
+  // la goutte tape la barre du site : elle encaisse, et la lumière file d'un bout à l'autre
+  function chocBarre() {
+    const barre = $('#entete'); navigator.vibrate?.(10);
+    barre.animate([{ translate: '0 0', scale: '1 1' }, { translate: '0 -7px', scale: '1.014 .9', offset: .2 }, { translate: '0 3px', scale: '.996 1.035', offset: .5 }, { translate: '0 -1px', scale: '1 .995', offset: .76 }, { translate: '0 0', scale: '1 1' }], { duration: 460, easing: 'ease-out' });
+    for (const sens of [-1, 1]) {
+      const o = document.createElement('i'), r = barre.getBoundingClientRect(); o.className = 'ia-filet'; Object.assign(o.style, { left: `${innerWidth / 2 - 60}px`, top: `${r.bottom - 2}px` }); document.body.appendChild(o);
+      o.animate([{ transform: 'scaleX(.1)', opacity: 1 }, { transform: `translateX(${sens * (r.width / 2 - 70)}px) scaleX(1)`, opacity: .9, offset: .6 }, { transform: `translateX(${sens * (r.width / 2 - 34)}px) scaleX(.3)`, opacity: 0 }], { duration: 430, easing: 'cubic-bezier(.15, .7, .3, 1)' }).onfinish = () => o.remove();
+    }
+  }
   function rouvrir() {
     const mini = $('#ia-mini'), p = $('#assistant'); if (!mini) return basculerAssistant(true);
     const m = mini.getBoundingClientRect(); mini.remove(); basculerAssistant(true); if (mouvementReduit()) return;
-    p.classList.remove('ouvre'); const d = p.getBoundingClientRect(), g = goutteIA(), b = 58, cx = innerWidth / 2; p.style.visibility = 'hidden';
+    p.classList.remove('ouvre'); const d = p.getBoundingClientRect(), b = 58, cx = innerWidth / 2; p.style.visibility = 'hidden';
+    const bas = () => { const z = $('#assistant-messages'); z.scrollTop = 1e9; };
+    if (window.RFEau?.chute(m, d, { fin: () => { p.style.visibility = ''; bas(); [...p.children].forEach(x => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 })); } })) return;
+    const g = goutteIA();
     g.animate([{ ...etat4(m.left, m.top, m.width, m.height, 27), easing: 'cubic-bezier(.4, 0, .3, 1)' }, { ...etat4(cx - b / 2, m.top + 6, b, b, 40), offset: .28, easing: 'cubic-bezier(.5, 0, .8, .5)' }, { ...etat4(cx - b * .38, d.top - 40, b * .76, b * 1.5, 40), offset: .55, easing: 'cubic-bezier(.2, .7, .2, 1)' }, etat4(d.left, d.top, d.width, d.height, 26)], { duration: 400 })
       .onfinish = () => { p.style.visibility = ''; g.remove(); const z = $('#assistant-messages'); z.scrollTop = 1e9; };
   }
@@ -1752,6 +1766,7 @@
       // l'IA réfléchit (n'importe où sur le site) : l'orbe tourbillonne
       new MutationObserver(() => orbes.forEach(x => x.reflexion(document.body.classList.contains('ia-reflechit')))).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
+    if (petitEcran() && !mouvementReduit()) setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => window.RFEau?.preparer()), 2500);
     bouton.onclick = () => basculerAssistant($('#assistant').hidden);
     $('#assistant-fermer').onclick = () => petitEcran() && historique.length ? ranger() : basculerAssistant(false);
     orbeDeplacable(bouton); poigneePanneau($('#assistant')); suivreClavier($('#assistant'));
@@ -2010,30 +2025,19 @@
   { let enCours = false; addEventListener('scroll', () => { if (enCours) return; enCours = true; requestAnimationFrame(() => { document.body.classList.toggle('defile', scrollY > 40); enCours = false; }); }, { passive: true }); }
   /* ======================= Démarrage ======================= */
   const debut = performance.now();
-  // Sortie de l'ouverture : le logo s'envole jusqu'au logo de l'en-tête, le fond se referme dessus, la page arrive.
+  // Fin de l'ouverture : le radar fait un tour d'écran et découvre la page, déjà prête derrière.
   function sortieDemarrage() {
     const d = $('#demarrage'); if (!d || d.classList.contains('fini')) return;
-    const cible = $('.entete .logo-img'), logo = $('.dm-logo', d);
-    if (cible && logo) {
-      const a = cible.getBoundingClientRect(), b = logo.getBoundingClientRect();
-      if (a.width) {
-        d.style.setProperty('--lx', `${a.left + a.width / 2 - (b.left + b.width / 2)}px`);
-        d.style.setProperty('--ly', `${a.top + a.height / 2 - (b.top + b.height / 2)}px`);
-        d.style.setProperty('--ls', String(a.width / b.width));
-        d.style.setProperty('--fx', `${a.left + a.width / 2}px`); d.style.setProperty('--fy', `${a.top + a.height / 2}px`);
-      }
-    }
-    d.classList.add('fini'); window.RadarNatif?.postMessage('{"a":"pret"}');
-    if (racine.classList.contains('mode-app')) { setTimeout(() => { d.remove(); racine.classList.remove('attend'); }, 560); return; }   // appli : tout s'efface sur place, rien ne glisse
-    document.body.classList.add('entree');
-    setTimeout(() => { d.remove(); document.body.classList.remove('entree'); }, 1000);
+    d.classList.add('fini'); racine.classList.remove('attend'); setTimeout(() => window.RadarNatif?.postMessage('{"a":"pret"}'), 260);
+    setTimeout(() => d.remove(), 600);
   }
   function finirDemarrage() {
-    const d = $('#demarrage'); if (!d) return;
-    if (racine.classList.contains('sans-demarrage')) { d.remove(); return; }
-    setTimeout(sortieDemarrage, Math.max(80, (racine.classList.contains('mode-app') ? 2100 : 1650) - (performance.now() - debut)));
+    const d = $('#demarrage');
+    if (!d || racine.classList.contains('sans-demarrage')) { d?.remove(); setTimeout(() => racine.classList.remove('attend'), 60); return; }
+    // deux images de marge : la page est entièrement peinte avant que le radar parte
+    requestAnimationFrame(() => requestAnimationFrame(sortieDemarrage));
   }
-  setTimeout(sortieDemarrage, 4200);
+  setTimeout(sortieDemarrage, 3200);
   async function chargerVoix() {
     try { const r = await fetch(`audio/index.json?v=${Date.now() / 6e4 | 0}`); if (r.ok) voixSite = await r.json() || {}; } catch { /* pas encore de voix */ }
     const ouvertA = etat.articles.find(x => location.hash === lienArticle(x)); if (ouvertA) preparerVoix(ouvertA);
@@ -2045,7 +2049,7 @@
     const reseau = fetch(`data/${f}?v=${Date.now() / 6e4 | 0}`).then(r => r.ok ? r.json() : defaut).catch(() => defaut);
     // ouverture de l'appli : si Internet traîne, la dernière version gardée en mémoire s'affiche tout de suite et la nouvelle suit
     if (racine.classList.contains('attend') && 'caches' in window) {
-      const garde = new Promise(ok => setTimeout(() => ok(null), 900)).then(() => caches.match(new URL(`data/${f}`, location.href).href)).then(r => r?.ok ? r.json() : null).catch(() => null);
+      const garde = new Promise(ok => setTimeout(() => ok(null), 220)).then(() => caches.match(new URL(`data/${f}`, location.href).href)).then(r => r?.ok ? r.json() : null).catch(() => null);
       const v = await Promise.race([reseau.then(d => ({ d })), garde.then(d => d ? { d, vieux: true } : reseau.then(x => ({ d: x })))]);
       if (v.vieux && f === 'articles.json') reseau.then(() => setTimeout(() => { if (etat.meta) etat.meta = { ...etat.meta, derniereMiseAJour: '' }; verifierNouveautes(); }, 1200));
       return v.d;
