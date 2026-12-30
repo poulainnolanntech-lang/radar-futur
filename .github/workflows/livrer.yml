@@ -1,0 +1,12 @@
+name: Livrer les scenes finies
+on: { push: { branches: [atelier-livrer] } }
+permissions: { contents: write, actions: read }
+jobs:
+  livrer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "tel-*", path: tout, merge-multiple: true, run-id: 52667675958, github-token: "${{ github.token }}" }
+      - run: |
+          cd tout && ls -la && git init -q -b rendu-tel && git config user.name atelier && git config user.email atelier@users.noreply.github.com && git add -A && git commit -qm "Scenes telephone en haute definition"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" rendu-tel
