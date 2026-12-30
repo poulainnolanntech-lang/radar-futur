@@ -13,19 +13,25 @@ def bords(x, sr):
     """enlève le silence des bords, en gardant l'attaque et la fin des mots"""
     e = np.abs(x); n = int(.01 * sr); m = np.convolve(e, np.ones(n) / n, "same"); i = np.where(m > .006)[0]
     return x if not len(i) else x[max(0, i[0] - int(.04 * sr)):min(len(x), i[-1] + int(.12 * sr))]
-def par_phrases(m, etat, texte):
-    sr = m.sample_rate; l = []
-    for p, fin in phrases(texte):
+def par_phrases(m, etat, texte, groupes=False):
+    sr = m.sample_rate; l = []; morceaux = phrases(texte)
+    if groupes:   # deux phrases d'un même souffle : l'intonation s'enchaîne au lieu de repartir à zéro
+        g = []
+        for p, fin in morceaux:
+            if g and len(g[-1][0]) + len(p) < 230 and g[-1][1] == "point": g[-1] = (g[-1][0] + " " + p, fin)
+            else: g.append((p, fin))
+        morceaux = g
+    for p, fin in morceaux:
         x = bords(m.generate_audio(etat, p, frames_after_eos=5).numpy().astype(np.float32).ravel(), sr)
         l += [x, blanc(.38 if fin == "point" else .14, sr)]
     return np.concatenate(l)
 def ecrire(nom, x, sr):
     with wave.open(str(S / f"{nom}.wav"), "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 res = {}
-for nom, langue, temp, pas, texte, mode in [("a-actuel", "french_24l", None, 1, BRUT, "tout"), ("b-chiffres", "french_24l", None, 1, a_dire(BRUT), "tout"), ("c-06", "french_24l", .6, 1, a_dire(BRUT), "phrases"), ("d-08", "french_24l", .8, 1, a_dire(BRUT), "phrases"), ("e-07-pas4", "french_24l", .7, 4, a_dire(BRUT), "phrases"), ("f-petit-07", "french", .7, 1, a_dire(BRUT), "phrases")]:
+for nom, langue, temp, pas, texte, mode in [("b-chiffres", "french_24l", None, 1, a_dire(BRUT), "tout"), ("c-05", "french_24l", .5, 1, a_dire(BRUT), "phrases"), ("d-065", "french_24l", .65, 1, a_dire(BRUT), "phrases"), ("e-065-groupes", "french_24l", .65, 1, a_dire(BRUT), "groupes"), ("f-petit-065", "french", .65, 1, a_dire(BRUT), "phrases")]:
     try:
         torch.manual_seed(7); d = time.time(); m = TTSModel.load_model(language=langue, temp=temp, sampler_decode_steps=pas); etat = m.get_state_for_audio_prompt("estelle"); c = time.time()
-        x = m.generate_audio(etat, texte).numpy().ravel() if mode == "tout" else par_phrases(m, etat, texte)
+        x = m.generate_audio(etat, texte).numpy().ravel() if mode == "tout" else par_phrases(m, etat, texte, mode == "groupes")
         ecrire(nom, x, m.sample_rate); res[nom] = dict(charge=round(c - d, 1), fait=round(time.time() - c, 1), duree=round(len(x) / m.sample_rate, 1))
     except Exception as e: res[nom] = dict(erreur=str(e)[:400])
 from faster_whisper import WhisperModel
