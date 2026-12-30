@@ -387,7 +387,7 @@
     document.title = 'Labo IA — Radar Futur';
     const historique = R().memoire.lire('labo', []).filter(x => x.type === 'fiche' || x.type === 'comparer');
     main.innerHTML = `<div class="labo">
-      <header class="tete-page hero-labo"><img src="images-site/orbe-ia-grande.webp" alt="" width="72" height="72"><h1>Labo IA</h1><p>Notez n’importe quel produit high-tech, ou comparez plusieurs modèles d’une même catégorie. L’IA consulte les fiches techniques, Wikipédia et les tests de la presse, puis établit une fiche notée critère par critère.</p></header>
+      <header class="tete-page hero-labo"><h1>Labo IA</h1><p>Donnez un nom de produit : l’IA lit sa fiche technique et les tests de la presse, puis le note critère par critère.</p><div class="labo-radar" id="labo-radar"></div></header>
       <form class="labo-carte lentille" id="labo-form">
         <div class="segments" role="group" aria-label="Que voulez-vous faire ?"><button type="button" data-mode="noter" aria-pressed="${mode === 'noter'}">Noter un produit</button><button type="button" data-mode="comparer" aria-pressed="${mode === 'comparer'}">Comparer</button></div>
         <div id="labo-champs"></div>
@@ -398,6 +398,7 @@
       ${historique.length ? `<section class="labo-historique"><div class="tete-section"><h2>Vos dernières analyses</h2></div><ul>${historique.map(x => `<li><a href="#/produit/${x.cat}/${encodeURIComponent(x.id)}">${esc(x.titre)}</a><small>${R().dateRelative(new Date(x.quand).toISOString())}</small></li>`).join('')}</ul></section>` : ''}
       <section class="labo-exemples"><h2>Idées d’analyses</h2><div class="puces">${['Google Pixel 11', 'Apple MacBook Air 13 pouces M5', 'Sony WH-1000XM6', 'Renault 5 E-Tech électrique', 'Nintendo Switch 2', 'Roborock Saros 10'].map(x => `<a class="puce" href="#/labo/noter/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}<a class="puce" href="#/labo/comparer/${encodeURIComponent('Samsung Galaxy S26')}|${encodeURIComponent('Google Pixel 11')}">Galaxy S26 contre Pixel 11</a></div></section>
       <section class="section" id="labo-fiches"></section></div>`;
+    window.RFCoulisses?.vedettes(document.getElementById('labo-radar'));
     const idx = await index(), cats = await categories();
     const fraiches = idx.filter(p => p.note !== null && !p.aVenir && p.confiance !== 'faible').sort((a, b) => String(b.majLe || '').localeCompare(String(a.majLe || ''))).slice(0, 8);
     if (fraiches.length) document.getElementById('labo-fiches').innerHTML = `<div class="tete-section"><h2>Fiches récentes</h2><a class="lien-fleche" href="#/comparateur">Tout voir</a></div><div class="rangee">${fraiches.map(carteProduit).join('')}</div>`;

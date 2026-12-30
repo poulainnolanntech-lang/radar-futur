@@ -28,4 +28,16 @@ await writeFile(new URL('archives-titres.json', D), JSON.stringify(archives.map(
 archives.forEach(retirerPhotosHorsSujet);
 const fiches = [...archives, ...articles, ...tests, ...comparatifs].filter(x => /^[\w-]+$/.test(x.id));
 for (let i = 0; i < fiches.length; i += 100) await Promise.all(fiches.slice(i, i + 100).map(x => writeFile(new URL(`lire/${x.id}.json`, D), JSON.stringify(x))));
+// Les coulisses : les médias lus (choisis et audités chaque mois) et les mieux notés de chaque rayon, pour les pages « Comment ça marche » et « Labo IA »
+const config = async (f, d) => { try { return JSON.parse(await readFile(new URL(`../config/${f}`, import.meta.url), 'utf8')); } catch { return d; } };
+const audit = await config('sources-auto.json', { sources: [], rejetees: [] }), rayons = await lire('categories.json', []), index = await lire('catalogue/index.json', []);
+const site = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const vedettes = [];
+for (const c of ['smartphone', 'pc-portable', 'casque', 'voiture-electrique', 'montre', 'console', 'tv', 'aspirateur-robot']) {
+  const r = rayons.find(x => x.id === c), l = await lire(`catalogue/${c}.json`, []); if (!r || !l.length) continue;
+  // le mieux noté parmi les récents, avec toutes ses notes
+  const recents = l.filter(f => f.note && Object.values(f.notes || {}).filter(v => v != null).length >= 5 && !f.aVenir && String(f.specs?.sortie || '') >= `${new Date().getFullYear() - 1}`).sort((a, b) => b.note - a.note), f = recents[0];
+  if (f) vedettes.push({ id: f.id, cat: c, rayon: r.singulier || r.nom, nom: f.nom, note: f.note, presse: (f.notesPresse || []).length, criteres: (r.criteres || []).filter(k => f.notes[k.cle] != null).slice(0, 7).map(k => [k.nom, f.notes[k.cle]]) });
+}
+await writeFile(new URL('coulisses.json', D), JSON.stringify({ audit: audit.majLe || null, sources: (audit.sources || []).filter(x => x.actif !== false).map(x => ({ nom: x.nom, site: site(x.site || x.url), langue: x.langue, fiabilite: x.fiabilite })), refusees: (audit.rejetees || []).length, fiches: index.length, vedettes }));
 console.log(`une.json : ${une.articles.length} articles, ${Math.round(JSON.stringify(une).length / 1024)} Ko`);

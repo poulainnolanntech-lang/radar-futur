@@ -1581,11 +1581,32 @@
   }
   // D'où vient vraiment la réponse : seulement les articles que l'IA dit avoir utilisés
   const origineReponse = (lies, web) => lies.length ? `<p class="ia-origine">D’après ${lies.length === 1 ? 'cet article du site' : `ces ${lies.length} articles du site`}</p>` : web?.length ? '' : '<p class="ia-origine">Réponse de l’IA, sans article du site</p>';
+  // Un article du site répond déjà : on le donne tout de suite, sans faire réfléchir l'IA pour rien. Rien ne s'ouvre tout seul, on lit d'abord.
+  const carteArticle = a => `<a class="ia-carte" href="${lienArticle(a)}">${a.image?.url ? `<img src="${esc(photo(a.image.url, 160))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court)} · ${dateRelative(a.date)}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`;
+  const enPhrases = (t, n) => (String(t || '').match(/[^.!?…]+[.!?…]+["»)]*\s*|[^.!?…]+$/g) || []).slice(0, n).join('').trim();
+  function repondreAvecArticle(q, a, attente) {
+    const vu = new Set(), dit = [a.chapo, enPhrases(a.resume, 4)].map(x => String(x || '').trim()).filter(x => x && !vu.has(x.slice(0, 40)) && vu.add(x.slice(0, 40)));
+    attente.innerHTML = `<div class="corps-ia">${dit.map(x => `<p>${esc(x)}</p>`).join('')}</div>${carteArticle(a)}<div class="ia-actions"><button type="button" data-approfondir="${esc(a.id)}">Aller plus loin avec l’IA</button></div>`;
+    revelerTexte($('.corps-ia', attente)); historique.push({ role: 'user', content: q }, { role: 'assistant', content: `D’après l’article « ${a.titre} » : ${dit.join(' ')}` });
+  }
+  function repondreAvecListe(q, l, titre, attente) {
+    attente.innerHTML = `<div class="corps-ia"><p>${esc(titre)}</p></div>${l.map(a => carteArticle(a)).join('')}`;
+    historique.push({ role: 'user', content: q }, { role: 'assistant', content: `${titre}\n${l.map(a => `• ${a.titre} : ${enPhrases(a.chapo || a.resume, 1)}`).join('\n')}` });
+  }
+  // « Explique-moi… », « parle-moi de… », ou seulement le sujet : l'article suffit. Une question précise (quand, combien, pourquoi…) va à l'IA.
+  const SUJET_SEUL = q => /^\s*(explique|raconte|parle|r[ée]sum|dis[- ]m['’]en|c['’]est quoi (cette|l['’])|que sait[- ]on|qu['’]en est[- ]il|des nouvelles)/i.test(q) || !/\?|\b(quand|combien|pourquoi|comment|o[uù]|qui|que|quoi|quels?|quelles?|est[- ]ce|dois|peut|peux|faut|vaut|meilleure?s?|entre|donne|aide|trouve|cherche|calcule|traduis|[ée]cris)\b/i.test(q);
   let demandeNo = 0;
-  async function demander(q) {
+  async function demander(q, { article = '', liste = '', ia = false } = {}) {
     const no = ++demandeNo;
     bulle('moi', esc(q));
     const attente = bulle('ia', '');
+    const ancrer = () => { const z = $('#assistant-messages'); z.scrollTop = cibleAncrage(z, attente); };
+    if (liste) {
+      const [quoi, r] = liste.split(':'), jours = quoi === 'jour' ? 26 : 96, l = etat.articles.filter(a => age(a) < jours && (!r || a.rubrique === r)); l.sort((a, b) => quoi === 'jour' ? importance(b) - importance(a) : Date.parse(b.date) - Date.parse(a.date));
+      if (l.length >= 3) { repondreAvecListe(q, l.slice(0, 4), quoi === 'jour' ? 'Voici ce qui a le plus compté ces dernières 24 heures.' : `Les dernières actus ${rubrique(r).nom ? `en ${rubrique(r).nom.toLowerCase()}` : ''}, de la plus récente à la plus ancienne.`, attente); ancrer(); return; }
+    }
+    const connu = !ia && (etat.articles.find(a => a.id === article) || (SUJET_SEUL(q) && !/\bvs\b|versus/i.test(q) && articleQuiRepond(q, rechercheLocale(q))));
+    if (connu && (connu.chapo || connu.resume)) { repondreAvecArticle(q, connu, attente); ancrer(); return; }
     // La page du site qui répond déjà (fiche, comparaison, dernier modèle, dossier d'une marque) s'ouvre sans attendre l'IA.
     const page = await Promise.resolve(P()?.index?.()).then(index => window.RFTrouver?.(q, { index: index || [] })).catch(() => null);
     const allerVers = (lien, nom, delai) => {
@@ -1633,12 +1654,11 @@
       const json = await appelIA('question', { question: q, historique: historique.slice(-6), articles: trouves.map(a => a.id) }).finally(() => suiviTexte.delete(recevoir));
       const lies = (json.articles || []).map(id => etat.articles.find(a => a.id === id)).filter(Boolean);
       await rattrape(); finReflexion(); cancelAnimationFrame(image);
-      attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + origineReponse(lies, json.sourcesWeb) + liensArticles(lies) + versLabo;
+      attente.innerHTML = `<div class="corps-ia">${texteIA(json.reponse)}</div>${sourcesWeb(json.sourcesWeb)}` + origineReponse(lies, json.sourcesWeb) + lies.slice(0, 3).map(a => carteArticle(a)).join('') + versLabo;
       if (!direct) revelerTexte($('.corps-ia', attente), { suivre: $('#assistant-messages') });
       historique.push({ role: 'user', content: q }, { role: 'assistant', content: String(json.reponse || '') });
-      const cible = ouverte ? null : articleQuiRepond(q, lies);
-      if (page) attente.insertAdjacentHTML('beforeend', `<div class="liens"><a href="${esc(page.lien)}">${esc(page.nom)}</a></div>`);
-      if (cible) allerVers(lienArticle(cible), 'l’article qui en parle', 1300); else if (page && !ouverte) allerVers(page.lien, `la page ${page.nom}`, 1300);
+      // La réponse reste sous les yeux : la page qui en dit plus est proposée, jamais ouverte de force.
+      if (page && !ouverte) attente.insertAdjacentHTML('beforeend', `<div class="ia-actions"><a href="${esc(page.lien)}">Ouvrir ${esc(page.nom)}</a></div>`);
       miniPrete();
     } catch (e) {
       finReflexion();
@@ -1661,14 +1681,14 @@
     const court = t => t.length > 40 ? t.slice(0, 38).replace(/\s+\S*$/, '') + '…' : t;
     const sug = [];
     const ouvert = location.hash.startsWith('#/article/') && etat.articles.find(a => location.hash.includes(a.id));
-    if (ouvert) sug.push(`Résume-moi « ${court(ouvert.titre)} »`);
-    sug.push(h >= 18 || h < 5 ? 'Que retenir de la journée ?' : h < 12 ? 'Quoi de neuf ce matin ?' : 'Quoi de neuf aujourd’hui ?');
+    if (ouvert) sug.push([`Résume-moi « ${court(ouvert.titre)} »`, `data-article="${esc(ouvert.id)}"`]);
+    sug.push([h >= 18 || h < 5 ? 'Que retenir de la journée ?' : h < 12 ? 'Quoi de neuf ce matin ?' : 'Quoi de neuf aujourd’hui ?', 'data-liste="jour"']);
     const majeur = [...recents].sort((a, b) => (b.score || 0) - (a.score || 0)).find(a => a !== ouvert);
-    if (majeur) sug.push(`Explique-moi : ${court(majeur.titre)}`);
+    if (majeur) sug.push([`Explique-moi : ${court(majeur.titre)}`, `data-article="${esc(majeur.id)}"`]);
     const compte = {}; recents.forEach(a => { compte[a.rubrique] = (compte[a.rubrique] || 0) + 1; });
-    const top = Object.entries(compte).sort((a, b) => b[1] - a[1]).map(([r]) => rubrique(r).nom).find(Boolean);
-    if (top && sug.length < 3) sug.push(`Les dernières annonces : ${top.toLowerCase()}`);
-    z.innerHTML = `<p>${salut} ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, de vous expliquer un sujet ou de comparer des produits.</p><div class="suggestions">${sug.slice(0, 3).map(t => `<button type="button">${esc(t)}</button>`).join('')}</div>`;
+    const top = Object.entries(compte).sort((a, b) => b[1] - a[1]).map(([r]) => r).find(r => rubrique(r).nom);
+    if (top && sug.length < 3) sug.push([`Les dernières annonces : ${rubrique(top).nom.toLowerCase()}`, `data-liste="rubrique:${esc(top)}"`]);
+    z.innerHTML = `<p>${salut} ! Je connais tous les articles du site. Demandez-moi ce qui s’est passé, de vous expliquer un sujet ou de comparer des produits.</p><div class="suggestions">${sug.slice(0, 3).map(([t, d]) => `<button type="button" ${d}>${esc(t)}</button>`).join('')}</div>`;
   }
   const petitEcran = () => matchMedia('(max-width: 860px)').matches;
   /* L'eau de l'IA (liquide.js) : l'orbe se verse dans la fenêtre, la fenêtre repart en goutte. La page ne fait que montrer et cacher au bon moment. */
@@ -1821,7 +1841,8 @@
     $('#assistant-fermer').onclick = () => petitEcran() && historique.length ? ranger() : basculerAssistant(false);
     orbeDeplacable(bouton); poigneePanneau($('#assistant')); suivreClavier($('#assistant'));
     $('#assistant-messages').addEventListener('click', e => {
-      const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent);
+      const b = e.target.closest('.suggestions button'); if (b) demander(b.textContent, { article: b.dataset.article, liste: b.dataset.liste });
+      const plus = e.target.closest('[data-approfondir]'); if (plus) { const a = etat.articles.find(x => x.id === plus.dataset.approfondir); plus.remove(); if (a) demander(`Aide-moi à aller plus loin sur « ${a.titre} » : le contexte, ce que ça change et la suite probable.`, { ia: true }); }
       if (e.target.closest('a[href^="#"]') && petitEcran()) ranger();
     });
     const champ = $('#assistant-question');
