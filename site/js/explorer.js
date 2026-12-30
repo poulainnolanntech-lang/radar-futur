@@ -160,6 +160,8 @@
     ['Technologies', ['Écran OLED', '5G', 'Batterie à électrolyte solide', 'Transformeur (IA)', 'Puce ARM', 'Lidar']]
   ];
   const VOYAGES = [['iPhone 4', 'iPhone 17 Pro'], ['Nokia 3310', 'Galaxy S25 Ultra'], ['Game Boy', 'Nintendo Switch 2'], ['Renault Zoe (2013)', 'Renault 5 E-Tech'], ['iPod classic', 'AirPods Pro 3'], ['PlayStation', 'PlayStation 5']];
+  // « AirPods Pro 3 », « E-Tech » : le numéro et le nom composé ne se coupent pas
+  const insecable = s => esc(s).replace(/ (\S{1,4})$/, '\u00a0$1').replace(/-/g, '\u2011');
   function pageAccueilExplorer() {
     const { main } = R();
     document.title = 'Explorer — Radar Futur';
@@ -168,18 +170,18 @@
       <header class="ex-accueil-tete">
         <div class="ex-annees" aria-hidden="true"><span>1938</span><span>1976</span><span>1998</span><span>2007</span><span>2026</span></div>
         <h1>Explorer</h1>
-        <p>Une entreprise, un produit, une technologie : l’IA en fait un voyage visuel, de la première idée à aujourd’hui. Frise, chiffres, coulisses, anatomie.</p>
+        <p>Une entreprise, un produit, une technologie : l’IA en fait un voyage visuel, de la première idée à aujourd’hui. Frise, chiffres, coulisses, anatomie.</p>
         <div class="segments ex-modes" role="group" aria-label="Type d’exploration"><button type="button" data-mode="sujet" aria-pressed="true">Explorer un sujet</button><button type="button" data-mode="duel" aria-pressed="false">Voyage dans le temps</button></div>
         <form class="ex-recherche" id="ex-form-sujet" role="search"><label class="cache" for="ex-sujet">Sujet à explorer</label>
-          <input class="champ" id="ex-sujet" placeholder="Samsung, iPhone 17 Pro, Toyota Yaris, l’écran OLED…" autocomplete="off" maxlength="80" enterkeyhint="go">
+          <input class="champ" id="ex-sujet" placeholder="Samsung, iPhone 17 Pro…" autocomplete="off" maxlength="80" enterkeyhint="go">
           <button class="bouton plein" type="submit">Explorer</button></form>
-        <form class="ex-recherche ex-duel-form" id="ex-form-duel" hidden><label class="cache" for="ex-a">Premier produit</label><input class="champ" id="ex-a" placeholder="Un produit d’hier : iPhone 4" autocomplete="off" maxlength="70">
-          <span class="ex-duel-sep" aria-hidden="true">→</span><label class="cache" for="ex-b">Second produit</label><input class="champ" id="ex-b" placeholder="Un produit d’aujourd’hui : iPhone 17 Pro" autocomplete="off" maxlength="70">
+        <form class="ex-recherche ex-duel-form" id="ex-form-duel" hidden><label class="cache" for="ex-a">Premier produit</label><input class="champ" id="ex-a" placeholder="Hier : iPhone 4" autocomplete="off" maxlength="70">
+          <span class="ex-duel-sep" aria-hidden="true">→</span><label class="cache" for="ex-b">Second produit</label><input class="champ" id="ex-b" placeholder="Aujourd’hui : iPhone 17 Pro" autocomplete="off" maxlength="70">
           <button class="bouton plein" type="submit">Comparer</button></form>
       </header>
       <section class="ex-idees">${SUGGESTIONS.map(([t, l]) => `<div class="ex-idee"><h2>${t}</h2><div class="ex-puces">${l.map(x => `<a href="#/explorer/${enc(x)}">${esc(x)}</a>`).join('')}</div></div>`).join('')}</section>
       <section class="ex-voyages"><div class="tete-section"><h2>Voyages dans le temps</h2></div>
-        <div class="ex-voyages-liste">${VOYAGES.map(([a, b]) => `<a class="ex-voyage" href="#/explorer/duel/${enc(`${a}|${b}`)}"><span>${esc(a)}</span><i aria-hidden="true"></i><span>${esc(b)}</span></a>`).join('')}</div></section>
+        <div class="ex-voyages-liste">${VOYAGES.map(([a, b]) => `<a class="ex-voyage" href="#/explorer/duel/${enc(`${a}|${b}`)}"><span>${insecable(a)}</span><i aria-hidden="true"></i><span>${insecable(b)}</span></a>`).join('')}</div></section>
       ${h.length ? `<section class="ex-recents"><div class="tete-section"><h2>Vos explorations</h2><button type="button" class="lien-fleche" id="ex-effacer" style="border:0;background:none">Effacer</button></div>
         <div class="ex-recents-liste">${h.map(x => `<a class="ex-recent" href="${esc(x.lien)}" style="--ex-h:${hsl(x.couleur)[0]}"><span class="ex-recent-type">${esc(TYPES[x.type] || 'Voyage dans le temps')}</span><b>${esc(x.titre)}</b>${x.accroche ? `<small>${esc(x.accroche)}</small>` : ''}</a>`).join('')}</div></section>` : ''}
       <a class="labo-portail portail-conseil ex-vers-conseil" href="#/conseiller"><b>Vous voulez acheter ?</b><span>Le conseiller d’achat vous pose quelques questions sur mesure et trouve le produit parfait pour vous.</span></a>
@@ -723,7 +725,7 @@
         <h1>Trouvons le produit fait pour vous</h1>
         <p>Dites ce que vous cherchez, même hors de la tech. L’IA vous pose les bonnes questions, regarde les modèles et les prix du moment, puis choisit pour vous.</p>
         <form class="ex-recherche cs-form" id="cs-form"><label class="cache" for="cs-produit">Ce que vous cherchez</label>
-          <input class="champ" id="cs-produit" placeholder="Un smartphone, une citadine, un aspirateur robot…" autocomplete="off" maxlength="80" enterkeyhint="go">
+          <input class="champ" id="cs-produit" placeholder="Un smartphone, une citadine…" autocomplete="off" maxlength="80" enterkeyhint="go">
           <button class="bouton plein" type="submit">Commencer</button></form>
       </header>
       <section class="cs-rayons" aria-label="Rayons">${RAYONS.map(([n, d], i) => `<a class="cs-rayon" href="#/conseiller/${enc(n)}" style="--i:${i}"><b>${esc(n)}</b><small>${esc(d)}</small></a>`).join('')}</section>

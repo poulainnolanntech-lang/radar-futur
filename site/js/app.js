@@ -36,7 +36,11 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const main = $('#contenu'), racine = document.documentElement;
   // « mot : », « 5 000 » : espaces insécables, un signe ne part jamais seul à la ligne
-  const typo = s => s.replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(^|[^\w.,-])(\d{1,3}) (\d{3})(?!\w)/g, '$1$2\u00a0$3');
+  // un nombre et son unité restent ensemble, l'apostrophe est courbe, « 3046 ch » s'écrit « 3 046 ch » et « <30 000 € » se lit « moins de 30 000 € »
+  const UNITE = '(?:€|euros?|ch|km|kWh|Wh|kW|W|mAh|kg|g|cm|mm|m|Go|To|Mo|GHz|Hz|MHz|Mpx|Mp|pouces|dB|nits|fps|h|j|min|ms|s|secondes|minutes|heures|jours|mois|ans|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|millions?|milliards?)(?![\\p{L}\\d])';
+  const RE_UNITE = new RegExp(`(\\d) (?=${UNITE})`, 'gu'), RE_MILLIER = new RegExp(`(^|[^\\d.,\\p{L}-])(\\d{1,3})(\\d{3})(?=[ \u00a0]${UNITE})`, 'gu');
+  const typo = s => /^(https?:|#|data:|images)/.test(s) ? s : s.replace(/(\p{L})'(?=[\p{L}\d])/gu, '$1’').replace(/(\d) ?%/g, '$1\u00a0%').replace(/(^|\s)<\s?(?=\d)/g, '$1moins de ').replace(/(^|\s)>\s?(?=\d)/g, '$1plus de ').replace(RE_MILLIER, '$1$2\u00a0$3').replace(RE_UNITE, '$1\u00a0')
+    .replace(/Wi-Fi/g, 'Wi\u2011Fi').replace(/qualité-prix/g, 'qualité\u2011prix').replace(/\u202f/g, '\u00a0').replace(/ - (?=\S)/g, '\u00a0– ').replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(^|[^\w.,-])(\d{1,3}) (\d{3})(?!\w)/g, '$1$2\u00a0$3');
   const esc = s => typo(String(s ?? '')).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lienSur = u => (/^https?:\/\//i.test(u || '') ? u : '#');
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -44,7 +48,7 @@
   const precise = s => s && !/^non pr[eé]cis[eé]/i.test(String(s).trim());
   const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
-  const nombre = n => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+  const nombre = n => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 1 }).replace(/\u202f/g, '\u00a0');
   function dateRelative(iso) {
     const d = new Date(iso), ecart = (Date.now() - d) / 1000;
     if (!isFinite(ecart)) return '';
@@ -54,7 +58,7 @@
     return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
   }
   const heure = iso => { const d = new Date(iso); return (Date.now() - d) < 86400e3 ? d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).replace('.', ''); };
-  const dateLongue = iso => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+  const dateLongue = iso => { const d = new Date(iso); return `${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', ...(d.getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) })} à ${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`; };
   const icone = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[id] || ICONES.ia}</svg>`;
   const pause = ms => new Promise(r => setTimeout(r, ms));
   const mouvementReduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches || racine.dataset.lecture === 'oui';
@@ -169,6 +173,8 @@
   }
   const formatTexte = { complet: 'Dossier', breve: 'Brève' };
   const nbSources = a => a.nb ?? ((a.sources || []).filter(s => !s.verification).length || (a.sources || []).length);
+  // un même article repris par deux flux (« ZDNet France » et « ZDNET ») ne compte qu'une fois
+  const sourcesUniques = l => { const vues = new Set(); return (l || []).filter(s => { if (!s) return false; const k = norm(s.titre).replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 45) || s.url; if (vues.has(k)) return false; vues.add(k); return true; }); };
   const tempsLecture = a => Math.max(1, Math.round((a.mots ?? [a.chapo, a.resume, ...(a.corps || [])].join(' ').split(/\s+/).length) / 220));
   const lienArticle = a => `#/article/${encodeURIComponent(a.id)}`;
   function surtitre(a, avecRub = true) {
@@ -223,9 +229,9 @@
   function barreFiltres(total) {
     const f = etat.filtres, opt = (v, t, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${t}</option>`;
     return `<div class="filtres">
-      <label class="cache" for="f-periode">Période</label><select id="f-periode">${opt('tout', 'Toutes les dates', f.periode)}${opt('24h', 'Dernières 24 h', f.periode)}${opt('7j', '7 derniers jours', f.periode)}${opt('30j', '30 derniers jours', f.periode)}</select>
-      <label class="cache" for="f-tri">Trier</label><select id="f-tri">${opt('date', 'Plus récentes', f.tri)}${opt('importance', 'Plus importantes', f.tri)}</select>
-      <label class="cache" for="f-format">Type</label><select id="f-format">${opt('tout', 'Tous les articles', f.format)}${opt('non-lus', 'Non lus', f.format)}${opt('longs', 'Articles détaillés', f.format)}${opt('breves', 'Brèves', f.format)}${opt('recoupes', 'Plusieurs sources', f.format)}</select>
+      <label class="cache" for="f-periode">Période</label><select id="f-periode">${opt('tout', innerWidth < 600 ? 'Période' : 'Toutes les dates', f.periode)}${opt('24h', 'Dernières 24 h', f.periode)}${opt('7j', '7 derniers jours', f.periode)}${opt('30j', '30 derniers jours', f.periode)}</select>
+      <label class="cache" for="f-tri">Trier</label><select id="f-tri">${opt('date', innerWidth < 600 ? 'Récentes' : 'Plus récentes', f.tri)}${opt('importance', innerWidth < 600 ? 'Majeures' : 'Plus importantes', f.tri)}</select>
+      <label class="cache" for="f-format">Type</label><select id="f-format">${opt('tout', innerWidth < 600 ? 'Format' : 'Tous les articles', f.format)}${opt('non-lus', 'Non lus', f.format)}${opt('longs', 'Articles détaillés', f.format)}${opt('breves', 'Brèves', f.format)}${opt('recoupes', 'Plusieurs sources', f.format)}</select>
       <span class="compteur">${pluriel(total, 'article')}</span></div>`;
   }
   function listeAvecPlus(liste) {
@@ -262,8 +268,9 @@
     const t = etat.tests.slice(0, 3).map(x => x.produit), c = etat.comparatifs.map(normComparatif)[0];
     const ex = [];
     if (t[0]) ex.push([`Noter ${t[0]}`, t[0]]);
-    if (c) ex.push([c.produits.map(p => p.nom).slice(0, 3).join(' vs '), c.produits.map(p => p.nom).slice(0, 3).join(' vs ')]);
-    if (t[1] && t[2]) ex.push([`${t[1]} vs ${t[2]}`, `${t[1]} vs ${t[2]}`]);
+    if (c) ex.push([c.produits.map(p => p.nom).slice(0, 2).join(' vs '), c.produits.map(p => p.nom).slice(0, 3).join(' vs ')]);
+    if (t[1]) ex.push([`Noter ${t[1]}`, t[1]]);
+    for (let i = ex.length - 1; i >= 0; i--) if (ex[i][0].length > 44) ex.splice(i, 1);
     if (!ex.length) ex.push(['Un smartphone récent', 'Samsung Galaxy S25'], ['Deux ordinateurs portables', 'MacBook Air M4 vs Dell XPS 13']);
     return ex;
   }
@@ -272,7 +279,7 @@
       <div><h2>${ORBE(30)}${esc(titre)}</h2><p>${esc(texte)}</p></div>
       <form class="demande-ia" data-labo>
         <div class="ligne"><label class="cache" for="labo-rapide">Produit à noter, ou produits à comparer</label>
-          <input id="labo-rapide" list="liste-produits" placeholder="Un produit, ou « produit A vs produit B »" autocomplete="off">
+          <input id="labo-rapide" list="liste-produits" placeholder="Un produit, ou « A vs B »" autocomplete="off">
           <button class="bouton plein" type="submit">Analyser</button></div>
         <div class="exemples">${exemplesLabo().map(([t, v]) => `<button type="button" data-valeur="${esc(v)}">${esc(t)}</button>`).join('')}</div>
       </form>
@@ -295,7 +302,7 @@
     const jour = etat.articles.filter(a => age(a) < 24);
     const medias = new Set(etat.articles.flatMap(a => (a.sources || []).map(x => x.nom))).size;
     const recoupes = jour.filter(a => nbSources(a) > 1).length;
-    const chiffres = [[jour.length, 'actus en 24 h'], [medias, 'médias suivis'], [recoupes, 'infos recoupées'], [etat.tests.length, 'produits notés'], [etat.comparatifs.length, 'comparatifs']];
+    const chiffres = [[jour.length, 'actus en 24 h'], [medias, 'médias suivis'], [recoupes, 'recoupées'], [etat.tests.length, 'produits notés'], [etat.comparatifs.length, 'comparatifs']];
     return `<section class="point-jour" aria-label="Le point du jour">${chiffres.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</section>`;
   }
   // Première visite : en quatre points, ce que le site sait faire
@@ -342,7 +349,7 @@
         <div><div class="tete-section"><h2>Les plus importants</h2><span class="tete-note">sur 3 jours</span></div>
           <ol class="classement">${[...arts].filter(a => age(a) < 72).sort((a, b) => importance(b) - importance(a)).filter(a => !pris.has(a.id)).slice(0, 5).map((a, i) => `<li><a href="${lienArticle(a)}"><span class="rang">${i + 1}</span><span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court)} · ${dateRelative(a.date)}</small></span>${a.image ? imgPhoto(a.image.url, 240, 'loading="lazy"') : ''}</a></li>`).join('')}</ol></div>
         <div><div class="tete-section"><h2>Les rubriques</h2></div>
-          <div class="tuiles">${etat.rubriques.filter(r => !masquees.has(r.id)).map(r => { const l = recentsDabord(etat.articles.filter(a => a.rubrique === r.id)); return l.length ? `<a class="tuile" data-rub="${esc(r.id)}" href="#/rubrique/${esc(r.id)}"><span class="tuile-icone">${icone(r.id)}</span><span class="tuile-texte"><b>${esc(r.nom)}</b><small>${esc(l[0].titre)}</small></span><span class="tuile-n">${l.length}</span></a>` : ''; }).join('')}</div></div>
+          <div class="tuiles">${etat.rubriques.filter(r => !masquees.has(r.id)).map(r => { const l = recentsDabord(etat.articles.filter(a => a.rubrique === r.id)); return l.length ? `<a class="tuile" data-rub="${esc(r.id)}" href="#/rubrique/${esc(r.id)}"><span class="tuile-icone">${icone(r.id)}</span><span class="tuile-texte"><b>${esc(r.court || r.nom)}</b><small>${esc(l[0].titre)}</small></span><span class="tuile-n">${l.length}</span></a>` : ''; }).join('')}</div></div>
       </section>
       <div id="x-suivis"></div>
       <div id="x-jeux"></div>
@@ -390,6 +397,7 @@
   /* ======================= Article ======================= */
   const archivesLues = new Map(), archivesVues = new Map();
   async function chercherArchive(id) {
+    const seul = /^[\w-]+$/.test(id) ? await charger(`lire/${id}.json`, null) : null; if (seul?.id === id) return seul;
     const d = new Date();
     // le robot donne la liste des mois archivés ; sans elle, on essaie les deux derniers
     const moisConnus = etat.meta?.archives || [0, 1].map(k => { const m = new Date(d.getFullYear(), d.getMonth() - k, 1); return `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`; });
@@ -406,7 +414,7 @@
       chercherArchive(id).then(t => {
         if (!location.hash.includes(encodeURIComponent(id)) && !location.hash.includes(id)) return;
         if (t) { archivesVues.set(id, { ...t, archive: true }); pageArticle(id); }
-        else main.innerHTML = vide('Article introuvable', 'Il a peut-être été retiré du site. <a href="#/">Retour à la une</a>');
+        else main.innerHTML = vide('Article introuvable', 'Il a peut-être été retiré du site.<br><a class="bouton" style="margin-top:16px" href="#/">Retour à la une</a>');
       });
       return;
     }
@@ -441,7 +449,7 @@
       ${encadres ? `<div class="encadres">${encadres}</div>` : ''}
       ${iMat >= 0 ? `<h2 class="titre-bloc">Où en est ${a.sujet === 'produit' ? 'ce produit' : 'cette technologie'} ?</h2><div class="maturite">${MATURITES.map(([, t], i) => `<span class="${i === iMat ? 'actif' : i < iMat ? 'fait' : ''}">${t}</span>`).join('')}</div>` : ''}
       ${videos.length ? `<h2 class="titre-bloc">En vidéo</h2>${videos.map(v => `<div class="video"><button type="button" class="video-facade" data-video="${v}" style="background-image:url(https://i.ytimg.com/vi/${v}/hqdefault.jpg)" aria-label="Lire la vidéo"></button></div>`).join('')}` : ''}
-      ${Array.isArray(a.galerie) && a.galerie.length ? `<h2 class="titre-bloc">En images</h2><div class="galerie">${a.galerie.filter(g => /^https:\/\//.test(g.url || '')).map(g => `<figure><button type="button" class="galerie-img" data-grand="${esc(photo(g.url, 1800))}">${imgPhoto(g.url, 640, 'loading="lazy" decoding="async"')}</button><figcaption>${g.lien ? `<a href="${esc(lienSur(g.lien))}" target="_blank" rel="noopener noreferrer">${esc(g.credit || '')}</a>` : esc(g.credit || '')}</figcaption></figure>`).join('')}</div>` : ''}
+      ${Array.isArray(a.galerie) && a.galerie.length ? `<h2 class="titre-bloc">En images</h2><div class="galerie${a.galerie.length === 1 ? ' seule' : ''}">${a.galerie.filter(g => /^https:\/\//.test(g.url || '')).map(g => `<figure><button type="button" class="galerie-img" data-grand="${esc(photo(g.url, 1800))}">${imgPhoto(g.url, 640, 'loading="lazy" decoding="async"')}</button><figcaption>${g.lien ? `<a href="${esc(lienSur(g.lien))}" target="_blank" rel="noopener noreferrer">${esc(g.credit || '')}</a>` : esc(g.credit || '')}</figcaption></figure>`).join('')}</div>` : ''}
       <div id="produits-cites"></div>
       ${Array.isArray(a.lexique) && a.lexique.length ? `<h2 class="titre-bloc">Les mots à connaître</h2><div class="lexique">${a.lexique.map(l => `<details><summary>${esc(l.terme)}</summary><p>${esc(l.definition)}</p></details>`).join('')}</div>` : ''}
       <section class="outils-ia" aria-labelledby="t-outils">
@@ -470,7 +478,7 @@
         <div id="zone-ia"></div>
       </section>
       <h2 class="titre-bloc">Sources</h2>
-      <ul class="sources">${(a.sources || []).map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)}${s.date ? ' · ' + dateLongue(s.date) : ''}${s.verification ? ' · vérification' : ''}</small></a></li>`).join('')}</ul>
+      <ul class="sources">${sourcesUniques(a.sources).map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)}${s.date ? ' · ' + dateLongue(s.date) : ''}${s.verification ? ' · vérification' : ''}</small></a></li>`).join('')}</ul>
       ${a.archive ? '<p class="avertissement">Cet article est archivé : il n’est plus mis à jour.</p>' : ''}
       <p class="avertissement">${a.redaction === 'ia' ? 'Article rédigé par l’IA de Radar Futur à partir des sources ci-dessus, sans ajout d’informations. En cas de doute, les sources font foi.' : 'Extrait de la source originale, en attendant un article rédigé en français.'} <a class="lien-discret" href="https://github.com/poulainnolanntech-lang/radar-futur/issues/new?title=${encodeURIComponent('Erreur dans l’article : ' + a.titre.slice(0, 80))}&body=${encodeURIComponent('Article : ' + baseSite() + '#/article/' + a.id + '\n\nCe qui est faux ou à corriger :\n')}" target="_blank" rel="noopener noreferrer">Signaler une erreur</a></p>
     </article>
@@ -877,11 +885,21 @@
       <h3>${esc(c.titre)}</h3><p>${esc(c.intro)}</p></a>`;
   }
   // « écouteur », « écouteurs », « casque audio »... : un seul rayon, au lieu de soixante étiquettes d'un seul produit
-  const RAYONS = [[/voiture|automobile|\bsuv\b|pick-?up|camion|berline|citadine/, 'voiture'], [/casque(?!.*(moto|v[ée]lo))|[ée]couteur/, 'casque et écouteurs'], [/t[ée]l[ée]viseur|^tv$|^t[ée]l[ée]$/, 'télé'], [/^[ée]cran(?! connect)|moniteur/, 'écran'], [/ordinateur|mini-?pc|^pc/, 'ordinateur'], [/vid[ée]oprojecteur|^projecteur/, 'vidéoprojecteur'], [/robot tondeuse|tondeuse/, 'robot tondeuse'],
-    [/aspirateur|lave-?vitre|nettoyeur/, 'aspirateur'], [/enceinte|barre de son/, 'enceinte'], [/montre|bracelet connect/, 'montre'], [/console|manette/, 'console et jeu'], [/appareil photo|objectif|cam[ée]ra(?! de surv)/, 'photo'], [/friteuse|airfryer|four|blender|caf[ée]|cuisine|robot cuis/, 'cuisine'], [/brosse|masque|rasoir|sant[ée]|[ée]pilateur|cheveux/, 'soin'], [/purificateur|d[ée]shumidificateur|radiateur|ventilateur|climatiseur|d[ée]froisseur|repass/, 'maison'],
+  const RAYONS = [[/voiture|automobile|\bsuv\b|pick-?up|camion|berline|citadine/, 'voiture'], [/casque(?!.*(moto|v[ée]lo))|[ée]couteur/, 'casque et écouteurs'], [/t[ée]l[ée]viseur|^tv$|^t[ée]l[ée]$/, 'téléviseur'], [/^[ée]cran(?! connect)|moniteur/, 'écran'], [/ordinateur|mini-?pc|^pc/, 'ordinateur'], [/vid[ée]oprojecteur|^projecteur/, 'vidéoprojecteur'], [/robot tondeuse|tondeuse/, 'robot tondeuse'],
+    [/aspirateur|lave-?vitre|nettoyeur/, 'aspirateur'], [/enceinte|barre de son/, 'enceinte'], [/montre|bracelet connect/, 'montre'], [/console|manette/, 'console et jeu'], [/appareil photo|objectif|cam[ée]ra(?! de surv)/, 'photo'], [/friteuse|airfryer|four|blender|caf[ée]|cuisine|robot cuis/, 'cuisine'], [/brosse|masque|rasoir|sant[ée]|[ée]pilateur|cheveux/, 'beauté et santé'], [/purificateur|d[ée]shumidificateur|radiateur|ventilateur|climatiseur|d[ée]froisseur|repass/, 'maison'],
     [/v[ée]lo|trottinette/, 'vélo et trottinette'], [/ssd|disque|carte graphique|processeur|clavier|souris|stylet|routeur|passerelle/, 'accessoire informatique'], [/surveillance|[ée]clairage|ampoule|objet connect|[ée]cran connect|serrure/, 'maison connectée'], [/batterie|centrale|chargeur/, 'batterie et énergie']];
   const rayon = c => { const t = String(c || '').toLowerCase().trim(); return RAYONS.find(([r]) => r.test(t))?.[1] || t; };
-  const parRayon = l => l.map(x => x.categorie ? { ...x, categorie: rayon(x.categorie) } : x);
+  // La photo d'un test vient parfois d'un article sans rapport (un portrait pour une bague connectée) : on ne la montre que si son
+  // adresse ou sa page nomme le produit. Sinon, le dessin de la famille : mieux vaut aucune photo qu'une fausse.
+  const BANALS = /^(pro|max|plus|ultra|mini|air|serie|series|edition|foundation|nouveau|nouvelle|galaxy|active|index|smart|the|avec|pour|gen|generation|electrique|connecte|connectee)$/;
+  const photoSure = t => {
+    if (!t.produit || !/^https/.test(t.image?.url || '')) return true;
+    let ou = t.image.lien || ''; try { ou = decodeURIComponent(`${/wikimedia|wikipedia/.test(t.image.url) ? '' : t.image.url} ${ou}`); } catch { ou = `${t.image.url} ${ou}`; }
+    ou = norm(ou).replace(/[^a-z0-9]+/g, '-');
+    const mots = norm(t.produit).split(/[^a-z0-9]+/).filter(m => m.length > 2 && !BANALS.test(m) && !/^\d+$/.test(m));
+    return !mots.length || mots.some(m => ou.includes(m));
+  };
+  const parRayon = l => l.map(x => ({ ...x, ...(x.categorie && { categorie: rayon(x.categorie) }), ...(!photoSure(x) && { image: null }) }));
   function puceCategories(liste, base, courante) {
     const nb = {}; for (const x of liste) if (x.categorie) nb[x.categorie] = (nb[x.categorie] || 0) + 1;
     const cats = Object.keys(nb).sort((a, b) => nb[b] - nb[a] || a.localeCompare(b, 'fr'));
@@ -896,7 +914,7 @@
     if (tri === 'note') liste.sort((a, b) => (num(b.noteGlobale) ?? 0) - (num(a.noteGlobale) ?? 0));
     else if (tri === 'testeurs') liste.sort((a, b) => (b.origineNote === 'testeurs') - (a.origineNote === 'testeurs') || (num(b.noteGlobale) ?? 0) - (num(a.noteGlobale) ?? 0));
     main.innerHTML = `<header class="tete-page"><h1>Tests</h1><p>Chaque produit est noté sur 10, critère par critère. Quand des médias l’ont testé, la note est la moyenne de leurs notes ; sinon, c’est l’avis de notre IA à partir des fiches techniques. Sélectionnez plusieurs produits pour les comparer.</p></header>
-      ${cat ? '' : '<section class="section" id="bloc-comparateur" style="margin-top:0"></section><div class="tete-section"><h2>Tests issus de l’actualité</h2><a class="lien-fleche" href="#/comparatifs">Nos comparatifs</a></div>'}
+      ${cat ? '' : '<section class="section" id="bloc-comparateur" style="margin-top:0"></section><div class="tete-section"><h2>Derniers tests</h2><a class="lien-fleche" href="#/comparatifs">Comparatifs</a></div>'}
       ${puceCategories(etat.tests, 'tests', cat)}
       ${liste.length > 1 ? `<div class="filtres"><label class="cache" for="tri-tests">Trier les tests</label><select id="tri-tests"><option value="date"${tri === 'date' ? ' selected' : ''}>Plus récents</option><option value="note"${tri === 'note' ? ' selected' : ''}>Mieux notés</option><option value="testeurs"${tri === 'testeurs' ? ' selected' : ''}>Notés par la presse d’abord</option></select><span class="compteur">${pluriel(liste.length, 'produit')}</span></div>` : ''}
       ${liste.length ? listePlus(liste, carteTest, 'de tests') : vide('Les premiers tests arrivent', 'Dès qu’un nouveau produit apparaît dans l’actualité, sa fiche notée est publiée ici.')}
@@ -918,12 +936,12 @@
   // Contenu d'une fiche notée (pages Test et résultats du Labo)
   function contenuFiche(t, actions = '') {
     const nbPresse = (t.notesPresse || []).length;
-    const sources = (t.sources || []).filter(s => s && s.url);
-    return `<div class="fiche-tete"><div><div class="surtitre"><span class="rub">${esc(t.categorie || 'Produit')}</span>${t.gamme ? `<span>${esc(t.gamme)}</span>` : ''}<span class="etiquette-origine">${origineTest(t)}</span></div>
+    const sources = sourcesUniques(t.sources).filter(s => s.url);
+    return `<div class="fiche-tete"><div><div class="surtitre">${t.gamme ? `<span class="marque">${esc(t.gamme)}</span>` : ''}<span class="etiquette-origine">${origineTest(t)}</span></div>
         <h1>${esc(t.titre || t.produit)}</h1>${t.resume ? `<p class="chapo">${esc(t.resume)}</p>` : ''}</div>
       <div class="note-bloc">${note(t.noteGlobale, 118)}<small>${t.origineNote === 'testeurs' ? `Moyenne de ${pluriel(nbPresse, 'test')} de la presse` : 'Note de l’IA, d’après les tests et la fiche technique'}${t.origineNote === 'testeurs' && t.noteIA ? `<br>Avis de l’IA : ${nombre(t.noteIA)}/10` : ''}</small></div></div>
       ${actions}
-      ${t.image?.url ? `<figure class="fiche-photo">${imgPhoto(t.image.url, 900, 'loading="lazy" onload="this.parentNode.classList.add(\'ok\')"').replace(/onerror="[^"]*"/, 'onerror="if(!this.dataset.d&amp;&amp;this.dataset.o){this.dataset.d=1;this.src=this.dataset.o}else{this.parentNode.remove()}"')}${t.image.auteur ? `<figcaption>${esc(t.image.auteur)}${t.image.licence ? ` · ${esc(t.image.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
+      ${t.image?.url ? `<figure class="fiche-photo">${imgPhoto(t.image.url, 900, 'loading="lazy" onload="this.parentNode.classList.add(\'ok\');this.parentNode.classList.toggle(\'large\',this.naturalWidth>this.naturalHeight*1.25)"').replace(/onerror="[^"]*"/, 'onerror="if(!this.dataset.d&amp;&amp;this.dataset.o){this.dataset.d=1;this.src=this.dataset.o}else{this.parentNode.remove()}"')}${t.image.auteur ? `<figcaption>${esc(t.image.auteur)}${t.image.licence ? ` · ${esc(t.image.licence)}` : ''}</figcaption>` : ''}</figure>` : ''}
       ${(t.criteres || []).length ? `<h2 class="titre-bloc">Les notes, critère par critère</h2><div class="criteres">${t.criteres.map(c => { const v = Math.max(0, Math.min(10, num(c.note) ?? 0)); return `<div class="critere"><div class="critere-ligne"><span>${esc(c.nom)}</span><span style="color:${couleurNote(v)}">${nombre(v)}/10</span></div><div class="jauge"><i style="width:${v * 10}%;background:${couleurNote(v)}"></i></div>${c.commentaire ? `<p>${esc(c.commentaire)}</p>` : ''}</div>`; }).join('')}</div>` : ''}
       ${(t.pointsForts || []).length || (t.pointsFaibles || []).length ? `<div class="pour-contre"><div class="pour"><h2>Points forts</h2><ul>${(t.pointsForts || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="contre"><h2>Points faibles</h2><ul>${(t.pointsFaibles || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
       ${(t.caracteristiques || []).length ? `<h2 class="titre-bloc">Fiche technique</h2><table class="table"><tbody>${t.caracteristiques.map(c => `<tr><th>${esc(c.nom)}</th><td>${esc(c.valeur)}</td></tr>`).join('')}${precise(t.prixIndicatif) ? `<tr><th>Prix indicatif</th><td>${esc(t.prixIndicatif)}</td></tr>` : ''}</tbody></table>` : ''}
@@ -934,16 +952,16 @@
   const METHODE = 'Fiche rédigée par l’IA de Radar Futur à partir des tests publiés par la presse, de la fiche technique et de nos articles. Quand des testeurs ont noté le produit, la note affichée est la moyenne de leurs notes ; sinon c’est l’avis de l’IA, qui n’a pas eu le produit en main.';
   function pageTest(id) {
     const t = etat.tests.find(x => x.id === id);
-    if (!t) { main.innerHTML = vide('Test introuvable', '<a href="#/tests">Voir tous les tests</a>'); return; }
+    if (!t) { main.innerHTML = vide('Test introuvable', 'Il a peut-être été retiré du site.<br><a class="bouton" style="margin-top:16px" href="#/tests">Voir tous les tests</a>'); return; }
     document.title = `${t.produit} : test et note — Radar Futur`;
     const comps = etat.comparatifs.map(normComparatif).filter(c => c.produits.some(p => p.id === t.id));
     const arts = etat.articles.filter(a => (t.articles || []).includes(a.id));
     main.innerHTML = `<article class="article" style="width:min(820px,100%)">
       <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="#/tests">Tests</a><span aria-hidden="true">/</span><a class="rub" href="#/tests/${encodeURIComponent(t.categorie || '')}">${esc(t.categorie || '')}</a></nav>
       ${contenuFiche(t, `<div class="actions-fiche">
-        <button type="button" class="bouton" data-comparer="${esc(t.id)}" aria-pressed="${selection.has(t.id)}">${selection.has(t.id) ? 'Dans le comparateur' : 'Ajouter au comparateur'}</button>
+        <button type="button" class="bouton" data-comparer="${esc(t.id)}" aria-pressed="${selection.has(t.id)}">${selection.has(t.id) ? 'Au comparateur ✓' : 'Au comparateur'}</button>
         <button type="button" class="bouton" id="b-garder-produit" aria-pressed="${produitsFavoris.has(t.id)}">${produitsFavoris.has(t.id) ? 'Enregistré' : 'Enregistrer'}</button>
-        <a class="bouton" href="#/labo/comparer/${encodeURIComponent(t.produit)}|">Comparer avec un autre produit</a>
+        <a class="bouton" href="#/labo/comparer/${encodeURIComponent(t.produit)}|">Comparer à un autre</a>
         <button type="button" class="bouton" id="b-partager">Partager</button>
       </div>`)}
       ${comps.length ? `<h2 class="titre-bloc">Dans nos comparatifs</h2><div class="grille">${comps.map(carteComp).join('')}</div>` : ''}
@@ -960,14 +978,14 @@
     const n = c.produits.length;
     // pas de gagnant quand on ne connaît qu'une seule des valeurs ; « 8.5 » s'écrit « 8,5 »
     const compte = l => (l.valeurs || []).filter(v => precise(v) && v !== '—').length > 1, virgule = v => String(v).replace(/^(\d+)\.(\d+)(?=$|\s|\/)/, '$1,$2');
-    const vuesS = new Set(), sourcesUniques = (c.sources || []).filter(s => { const k = norm(s.titre).replace(/[^a-z0-9]+/g, ' ').slice(0, 45); if (!s.url || vuesS.has(k)) return false; vuesS.add(k); return true; });
+    const listeSources = sourcesUniques(c.sources).filter(s => s.url);
     const lienP = p => p.id && etat.tests.some(t => t.id === p.id) ? `href="#/test/${esc(p.id)}"` : '';
     return `<div class="podium" style="--n:${n}">${c.produits.map((p, i) => `<${lienP(p) ? 'a' : 'div'} ${lienP(p)} class="produit${i === c.gagnant ? ' gagne' : ''}">${i === c.gagnant ? '<span class="choix">Notre choix</span>' : ''}${note(p.note, 68)}<b>${esc(p.nom)}</b></${lienP(p) ? 'a' : 'div'}>`).join('')}</div>
       ${(c.tableau || []).length ? `<div class="table-defile"><table class="table-comp${n < 3 ? ' a-deux' : ''}"><thead><tr><th scope="col">Critère</th>${c.produits.map(p => `<th scope="col">${esc(p.nom)}</th>`).join('')}</tr></thead><tbody>
         ${c.tableau.map(l => `<tr><th scope="row">${esc(l.critere)}</th>${c.produits.map((_, i) => `<td class="${l.meilleur === i && compte(l) ? 'mieux' : ''}">${esc(virgule((l.valeurs || [])[i] ?? '—'))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
       ${(c.pourQui || []).some(Boolean) ? `<h2 class="titre-bloc">Lequel pour qui ?</h2><div class="pour-qui-liste">${c.produits.map((p, i) => c.pourQui[i] ? `<div><b>${esc(p.nom)}</b>${esc(c.pourQui[i])}</div>` : '').join('')}</div>` : ''}
       ${c.verdict ? `<div class="verdict"><h2>Verdict${c.gagnant >= 0 && c.produits[c.gagnant] ? ` : ${esc(c.produits[c.gagnant].nom)}` : ''}</h2><p>${esc(c.verdict)}</p></div>` : ''}
-      ${sourcesUniques.length ? `<h2 class="titre-bloc">Sources</h2><ul class="sources">${sourcesUniques.map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)}</small></a></li>`).join('')}</ul>` : ''}`;
+      ${listeSources.length ? `<h2 class="titre-bloc">Sources</h2><ul class="sources">${listeSources.map(s => `<li><a href="${esc(lienSur(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.titre)}<small>${esc(s.nom)}</small></a></li>`).join('')}</ul>` : ''}`;
   }
   function fichesDe(c) { return c.produits.map(p => etat.tests.find(t => t.id === p.id) || { produit: p.nom, noteGlobale: p.note }); }
   function pageComparatif(id) {
@@ -1027,7 +1045,7 @@
     $$('[data-comparer]').forEach(b => {
       const pris = selection.has(b.dataset.comparer); b.setAttribute('aria-pressed', String(pris));
       if (b.classList.contains('bouton-comparer')) b.lastChild.textContent = pris ? 'Sélectionné' : 'Comparer';
-      else b.textContent = pris ? 'Dans le comparateur' : 'Ajouter au comparateur';
+      else b.textContent = pris ? 'Au comparateur ✓' : 'Au comparateur';
     });
   }
   function majPanier() {
@@ -1128,7 +1146,7 @@
   function afficherResultatLabo(x) {
     const zone = $('#labo-resultat'); if (!zone) return;
     if (x.type === 'noter') {
-      zone.innerHTML = `<article class="labo-carte">${contenuFiche(x.fiche)}<div class="actions-fiche"><a class="bouton" href="#/labo/comparer/${encodeURIComponent(x.fiche.produit)}|">Comparer avec un autre produit</a><button type="button" class="bouton" data-partager-labo="#/labo/noter/${encodeURIComponent(x.fiche.produit)}">Partager</button></div><p class="avertissement">Analyse générée à la demande par l’IA, à partir des titres des tests publiés par la presse et de la fiche technique trouvés sur Internet. L’IA n’a pas eu le produit en main : vérifiez les sources.</p></article>`;
+      zone.innerHTML = `<article class="labo-carte">${contenuFiche(x.fiche)}<div class="actions-fiche"><a class="bouton" href="#/labo/comparer/${encodeURIComponent(x.fiche.produit)}|">Comparer à un autre</a><button type="button" class="bouton" data-partager-labo="#/labo/noter/${encodeURIComponent(x.fiche.produit)}">Partager</button></div><p class="avertissement">Analyse générée à la demande par l’IA, à partir des titres des tests publiés par la presse et de la fiche technique trouvés sur Internet. L’IA n’a pas eu le produit en main : vérifiez les sources.</p></article>`;
     } else {
       const c = x.comparaison;
       zone.innerHTML = `<article class="labo-carte"><h2 style="font-size:1.6rem">${esc(c.titre || 'Comparaison')}</h2>${c.intro ? `<p style="margin-top:8px;color:var(--doux)">${esc(c.intro)}</p>` : ''}${contenuComparaison(c)}<div class="actions-fiche"><button type="button" class="bouton" data-partager-labo="#/labo/comparer/${c.produits.map(p => encodeURIComponent(p.nom)).join('|')}">Partager cette comparaison</button></div><p class="avertissement">Comparaison générée par l’IA à partir des fiches du site et des informations trouvées sur Internet. Les produits n’ont pas été eus en main.</p></article>`;
@@ -1297,7 +1315,7 @@
     $$('.segments[data-reglage]', panneauReglages).forEach(s => $$('button', s).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.valeur === valeurReglage(s.dataset.reglage)))));
     const cc = $('#choix-couleur'), c = racine.dataset.couleur, demain = new Date(Date.now() + 864e5);
     if (cc) {
-      cc.innerHTML = [['signal', 'D’origine', 'conic-gradient(from 210deg, #ff7a30, #ff3d9a, #7b52ff, #ff7a30)'], ['jour', 'Change chaque jour', `conic-gradient(${[0, 45, 90, 135, 180, 225, 270, 315, 360].map(pastille).join(',')})`], ...COULEURS_SITE.map(([id, nom, h]) => [id, nom, pastille(h)])]
+      cc.innerHTML = [['signal', 'D’origine', 'conic-gradient(from 210deg, #ff7a30, #ff3d9a, #7b52ff, #ff7a30)'], ['jour', 'Chaque jour', `conic-gradient(${[0, 45, 90, 135, 180, 225, 270, 315, 360].map(pastille).join(',')})`], ...COULEURS_SITE.map(([id, nom, h]) => [id, nom, pastille(h)])]
         .map(([id, nom, fond]) => `<button type="button" role="radio" data-couleur="${id}" aria-checked="${c === id}"><i style="background:${fond}"></i><span>${nom}</span></button>`).join('');
       $('#aide-couleur').innerHTML = c === 'jour' ? `Le site change de couleur tout seul, tous les matins. <span class="jour-couleur"><i style="background:${pastille(teinteDuJour())}"></i>aujourd’hui</span> <span class="jour-couleur"><i style="background:${pastille(teinteDuJour(demain))}"></i>demain</span>` : c === 'signal' ? 'Les couleurs du logo : orange, rose et violet.' : 'Cette couleur reste jusqu’à ce que vous en changiez.';
     }
@@ -1618,7 +1636,7 @@
     z.dataset.fait = location.hash + new Date().getHours();
     const h = new Date().getHours(), salut = h < 5 || h >= 18 ? 'Bonsoir' : h < 12 ? 'Bonjour' : 'Bon après-midi';
     const recents = etat.articles.filter(a => Date.now() - Date.parse(a.date) < 48 * 3600e3);
-    const court = t => t.length > 54 ? t.slice(0, 52).replace(/\s+\S*$/, '') + '…' : t;
+    const court = t => t.length > 40 ? t.slice(0, 38).replace(/\s+\S*$/, '') + '…' : t;
     const sug = [];
     const ouvert = location.hash.startsWith('#/article/') && etat.articles.find(a => location.hash.includes(a.id));
     if (ouvert) sug.push(`Résume-moi « ${court(ouvert.titre)} »`);
@@ -1856,14 +1874,29 @@
     fermerFeuille();
     const section = { test: 'tests', comparatif: 'tests', comparatifs: 'tests', produit: 'comparateur', comparer: 'comparateur', rubrique: '', recherche: null, article: null }[page] ?? page;
     $$('#nav-principale a, #barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === section));
+    if (['actus', 'rubrique', 'article', 'recherche'].includes(page)) $('#barre-app a[data-page=""]')?.toggleAttribute('aria-current', true);
     if (['explorer', 'conseiller'].includes(page)) $$('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === 'labo'));
-    $('#barre-tout')?.toggleAttribute('aria-current', ['favoris', 'carte', 'actus', 'suivis', 'histoire', 'prix', 'brief', 'comparatifs', 'rubrique'].includes(page));
+    $('#barre-tout')?.toggleAttribute('aria-current', ['favoris', 'carte', 'suivis', 'histoire', 'prix', 'brief'].includes(page));
     if (page !== 'recherche' && document.activeElement !== $('#champ-recherche')) $('#champ-recherche').value = '';
     document.body.classList.toggle('page-article', page === 'article');
     if (page === 'article' && !memo) setTimeout(() => proposerReprise(p), 1200);
     $('#entete').classList.remove('recherche-ouverte');
     // ouverture rapide : l'accueil s'affiche avec le fichier léger ; une autre page attend le contenu complet (une seconde ou deux)
-    if (etat.leger && page) { main.innerHTML = '<div class="chargement"><span class="roue"></span>Chargement…</div>'; etat.complet.then(() => { if (!etat.leger) routerSansTransition(garder); }); return; }
+    // les listes se contentent du fichier léger ; un article ou un test n'attend que son propre petit fichier, pas les 6 Mo du site
+    if (etat.leger && ['article', 'test', 'comparatif', 'recherche'].includes(page)) {
+      const attendre = () => { completer.go(); return etat.complet; }, ici = location.hash;
+      main.innerHTML = '<div class="chargement"><span class="roue"></span>Chargement…</div>';
+      const x = { article: etat.articles, test: etat.tests, comparatif: etat.comparatifs }[page]?.find(e => e.id === p);
+      (x?.entier ? Promise.resolve(x) : x ? charger(`lire/${encodeURIComponent(p)}.json`, null) : Promise.resolve(null)).then(async f => {
+        // un article absent de la liste est dans les archives : pageArticle ira l'y chercher
+        if (f?.id && x) Object.assign(x, page === 'article' ? f : parRayon([f])[0], { entier: true }); else if (page !== 'article' || (x && !copiesFavoris[p])) await attendre();
+        if (location.hash === ici) routerSansTransition.suite(page, p, param, garder, memo);
+      });
+      return;
+    }
+    routerSansTransition.suite(page, p, param, garder, memo);
+  }
+  routerSansTransition.suite = (page, p, param, garder, memo) => {
     if (page === 'rubrique') pageRubrique(p, garder);
     else if (page === 'article') pageArticle(p);
     else if (page === 'recherche') pageRecherche(p);
@@ -1930,9 +1963,9 @@
     if (etat.leger) return;
     const m = await charger('meta.json', null);
     if (!m?.derniereMiseAJour || m.derniereMiseAJour === etat.meta?.derniereMiseAJour || m.derniereMiseAJour === enAttente) return;
-    const articles = await charger('articles.json', null); if (!Array.isArray(articles)) return;
+    const articles = (await charger('une.json', null))?.articles; if (!Array.isArray(articles)) return;
     const connus = new Set(etat.articles.map(a => a.id)), nouveaux = articles.filter(a => !connus.has(a.id)).length;
-    if (!nouveaux) { etat.articles = articles; etat.meta = m; return; }
+    if (!nouveaux) { etat.meta = m; return; }
     enAttente = m.derniereMiseAJour; boutonNouveautes(nouveaux);
   }
   function boutonNouveautes(nouveaux) {
@@ -2155,7 +2188,7 @@
     const liste = (Array.isArray(videosBase) ? videosBase : []).filter(v => /^[\w-]{11}$/.test(v.id)).slice(0, 16);
     if (liste.length < 3 || !zone.isConnected) return;
     zone.hidden = false;
-    zone.innerHTML = `<div class="tete-section"><h2>Les vidéos tech de la semaine</h2><span class="tete-note">chaînes françaises</span></div><div class="rangee">${liste.map(v => `<button type="button" class="carte-video" data-video-yt="${esc(v.id)}"><span class="vv" style="background-image:url(https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg)"></span><b>${esc(v.titre)}</b><small>${esc(v.chaine)} · ${dateRelative(v.date)}</small></button>`).join('')}</div>`;
+    zone.innerHTML = `<div class="tete-section"><h2>Les vidéos de la semaine</h2></div><div class="rangee">${liste.map(v => `<button type="button" class="carte-video" data-video-yt="${esc(v.id)}"><span class="vv" style="background-image:url(https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg)"></span><b>${esc(v.titre)}</b><small>${esc(v.chaine)} · ${dateRelative(v.date)}</small></button>`).join('')}</div>`;
     brancherRangees();
   }
   document.addEventListener('click', e => {
@@ -2235,7 +2268,7 @@
     const calme = racine.classList.contains('attend');   // première page de l'appli : ce qui est déjà à l'écran ne glisse pas
     $$('main .section, main .point-jour, main .une-secondaires, main .labo-bandeau, main .pp-bloc, main .famille, main .liste-produits, main .accueil-comparateur, main .tableau-defilant, main .verdict-ia, main .encadres, main .outils-ia, main .galerie')
       .forEach(el => { if (el.classList.contains('revele')) return; if (calme && el.getBoundingClientRect().top < innerHeight) { el.classList.add('revele', 'vu', 'calme'); return; } el.classList.add('revele'); revelation.observe(el); });
-    $$('main .note, main .barre-note').forEach(n => { if (!n.dataset.anime) { n.dataset.anime = '1'; n.classList.add('a-remplir'); } });
+    $$('main .note, main .barre-note').forEach(n => { if (n.dataset.anime) return; n.dataset.anime = '1'; const bloc = n.closest('.revele'); if (bloc && !bloc.classList.contains('vu')) n.classList.add('a-remplir'); });
     $$('main .point-jour b').forEach(b => { if (!b.dataset.compte && /^\d+$/.test(b.textContent)) { b.dataset.compte = b.textContent; b.textContent = '0'; } });
   }
   // le contenu des pages arrive parfois en deux temps (comparateur, vidéos) : on observe main
@@ -2269,14 +2302,14 @@
     etat.complet = essayer();
   }
   async function demarrer() {
-    const une = !window.RADAR_DONNEES && /^#?\/?$/.test(location.hash) ? await charger('une.json', null) : null;
+    const une = window.RADAR_DONNEES ? null : await charger('une.json', null);
     if (window.RADAR_DONNEES) Object.assign(etat, window.RADAR_DONNEES);
     else if (une?.articles?.length) {
       Object.assign(etat, { articles: une.articles, tests: parRayon(recentsDabord(une.tests || [])), comparatifs: parRayon(recentsDabord(une.comparatifs || [])), meta: une.meta });
       if (une.rubriques?.length) etat.rubriques = une.rubriques;
       etat.leger = true;
       // le gros du contenu part après le premier affichage, pour ne pas retarder l'ouverture
-      etat.complet = new Promise(ok => { completer.go = () => { completer(); etat.complet.then(ok); }; });
+      etat.complet = new Promise(ok => { completer.go = () => { completer.go = () => {}; completer(); etat.complet.then(ok); }; });
     } else {
       const [articles, rubriques, meta, tests, comparatifs] = await Promise.all([charger('articles.json', []), charger('rubriques.json', null), charger('meta.json', null), charger('tests.json', []), charger('comparatifs.json', [])]);
       etat.articles = Array.isArray(articles) ? articles : [];
@@ -2298,7 +2331,8 @@
     router(false);
     router.pret = true;
     finirDemarrage();
-    if (etat.leger) setTimeout(completer.go, 150);
+    // les photos de la première page passent d'abord, les gros fichiers ensuite
+    if (etat.leger) setTimeout(() => completer.go(), navigator.connection?.saveData ? 15000 : 2500);
     horsLigne();
     surveillerNouveautes();
   }

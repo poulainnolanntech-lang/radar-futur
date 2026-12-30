@@ -13,6 +13,21 @@
   const donnees = { brief: null, chargees: false };
   const charger = async () => { if (donnees.chargees) return; donnees.chargees = true; const b = await lireJSON('data/brief.json'); donnees.brief = Array.isArray(b?.sujets) && b.sujets.length ? b : null; };
   const age = a => (Date.now() - Date.parse(a.date)) / 36e5;
+  // Le brief est écrit pour la voix (« le vingt-quatre décembre », « Gemini quatre ») : à l'écran, les nombres redeviennent des chiffres
+  const NB = { zéro: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, cents: 100, mille: 1000 };
+  const RE_NB = new RegExp(`(?<![\\p{L}\\d-])((?:${Object.keys(NB).join('|')})(?:(?:-et-|[ -]et[ -]|[ -])(?:${Object.keys(NB).join('|')}))*)(?![\\p{L}-])`, 'giu');
+  function enChiffres(s) {
+    return String(s || '').replace(RE_NB, (t, _g, i, tout) => {
+      let total = 0, n = 0;
+      for (const m of t.toLowerCase().split(/[ -]+/)) { const v = NB[m]; if (v === undefined) continue; if (v === 1000) { total += (n || 1) * 1000; n = 0; } else if (v === 100) n = (n || 1) * 100; else if (v === 20 && n % 100 === 4) n += 76; else n += v; }
+      total += n;
+      const avant = tout.slice(0, i), apres = tout.slice(i + t.length);
+      // un petit nombre reste en lettres dans une phrase (« trois entreprises »), sauf après un nom de produit ou devant une unité
+      if (total === 1) return t;
+      if (total < 17 && !/\p{Lu}[\p{L}\d]*[ -]$/u.test(avant.replace(/(^|[.!?] )\p{Lu}\p{L}*[ ]$/u, '')) && !/^ (?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|heures?|euros?|dollars?|pour cent|millions?|milliards?|kilom|mètres?|pouces|gigaoctets|virgule)/.test(apres)) return t;
+      return total >= 10000 ? total.toLocaleString('fr-FR') : String(total);
+    }).replace(/(\d) virgule (\d)/g, '$1,$2').replace(/(\d) pour (?:cent|100)(?!\d)/g, '$1 %').replace(/(\d) (?:euros)/g, '$1 €');
+  }
   const poids = a => (a.score || 30) + (a.niveau === 'exceptionnel' ? 30 : 0) + (a.nbSources || 1) * 4 + (a.image ? 8 : 0) - age(a) * .8;
   const sansAccents = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
@@ -85,9 +100,10 @@
     if (!z) return;
     const g = groupesStories(); if (g.length < 2) { z.innerHTML = ''; return; }
     const vues = R().memoire.lire('stories-vues', {}), { esc } = R();
+    const montrees = new Set(), vignetteDe = x => { const a = x.articles.find(b => !montrees.has(b.image.url) && !b.image.texte) || x.articles.find(b => !montrees.has(b.image.url)) || x.articles[0]; montrees.add(a.image.url); return a.image.url; };
     z.innerHTML = `<div class="x-bulles" role="list" aria-label="Stories du jour">${g.map((x, i) => {
       const toutVu = x.articles.every(a => vues[a.id]);
-      return `<button type="button" role="listitem" class="x-bulle${toutVu ? ' vue' : ''}" data-groupe="${i}" data-rub="${esc(x.rub)}"><span class="x-anneau">${R().imgPhoto(x.articles[0].image.url, 160, 'loading="lazy"')}</span><small>${esc(x.nom)}</small></button>`;
+      return `<button type="button" role="listitem" class="x-bulle${toutVu ? ' vue' : ''}" data-groupe="${i}" data-rub="${esc(x.rub)}"><span class="x-anneau">${R().imgPhoto(vignetteDe(x), 160, 'loading="lazy"')}</span><small>${esc(x.nom)}</small></button>`;
     }).join('')}</div>`;
     z.querySelector('.x-bulles').addEventListener('click', e => { const b = e.target.closest('[data-groupe]'); if (b) ouvrirStories(g, +b.dataset.groupe); });
   }
@@ -158,7 +174,7 @@
       ${m ? `<div class="x-mot"><span class="x-etiquette">Le mot tech du jour</span><h3>${esc(m.terme)}</h3><p>${esc(m.definition)}</p><a class="lien-fleche" href="${lienArticle(m.article)}">Dans l’article : ${esc(m.article.titre)}</a></div>` : ''}
       <a class="x-tuile-accueil x-tuile-carte" href="#/carte"><span class="x-etiquette">La carte des actus</span><h3>Le monde de la tech</h3><p>${situes ? `${situes} actus de la semaine placées sur la carte` : 'Où se passe l’actualité tech, sur une carte'}</p></a>
       <a class="x-tuile-accueil x-tuile-histoire" href="#/histoire"><span class="x-etiquette">Frise de l’histoire</span><h3>D’où vient cette techno ?</h3><p>L’IA retrace l’histoire de n’importe quelle technologie</p></a>
-      <a class="x-tuile-accueil x-tuile-prix" href="#/prix"><span class="x-etiquette">Baisses de prix</span><h3>Les bons prix du moment</h3><p>Les meilleurs prix repérés pour les produits du comparateur</p></a>
+      <a class="x-tuile-accueil x-tuile-prix" href="#/prix"><span class="x-etiquette">Bons plans</span><h3>Les bons prix du moment</h3><p>Les meilleurs prix repérés pour les produits du comparateur</p></a>
     </section>`;
   }
 
@@ -557,12 +573,11 @@
       <div class="x-brief-grille">
         <div class="x-tuile lentille x-tuile-meteo" id="x-meteo"></div>
         ${b ? `<button type="button" class="x-tuile x-tuile-ecoute" id="x-ecouter" data-voix="${esc(pseudoArticle(b).id)}"><span class="x-brief-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Écouter le brief</b><small>${R().voix()[b.id]?.d ? `${Math.max(1, Math.round(R().voix()[b.id].d / 60))} min, voix du site` : 'Voix du site'}</small></button>` : ''}
-        ${n.length ? `<a class="x-tuile lentille" href="#/suivis"><span class="x-etiquette">Vos suivis</span><b>${n.reduce((s, x) => s + x.nouveaux.length, 0)} nouvelle(s) actu(s)</b><small>${esc(n.map(x => x.p.nom).slice(0, 3).join(', '))}</small></a>` : ''}
-        ${m ? `<a class="x-tuile lentille" href="${lienArticle(m.article)}"><span class="x-etiquette">Le mot du jour</span><b>${esc(m.terme)}</b><small>${esc(m.definition.slice(0, 90))}${m.definition.length > 90 ? '…' : ''}</small></a>` : ''}
+        ${n.length ? `<a class="x-tuile lentille" href="#/suivis"><span class="x-etiquette">Vos suivis</span><b>${R().pluriel(n.reduce((s, x) => s + x.nouveaux.length, 0), 'nouvelle')}</b><small>${esc(n.map(x => x.p.nom).slice(0, 3).join(', '))}</small></a>` : ''}
+        ${m ? `<a class="x-tuile lentille" href="${lienArticle(m.article)}"><span class="x-etiquette">Le mot du jour</span><b>${esc(m.terme)}</b><small>${esc(m.definition.length > 110 ? m.definition.slice(0, 108).replace(/[ ,;:]+\S*$/, '') + '…' : m.definition)}</small></a>` : ''}
       </div>
-      ${b ? `${b.intro ? `<p class="x-brief-intro">${esc(b.intro)}</p>` : ''}
-      <ol class="x-brief-sujets">${b.sujets.map((s, i) => { const a = etat.articles.find(x => x.id === s.id); const img = s.image || a?.image?.url; return `<li class="lentille${img ? '' : ' sans-img'}"><span class="x-num">${i + 1}</span>${img ? `<span class="x-sujet-img">${R().imgPhoto(img, 400, 'loading="lazy"')}</span>` : ''}<div><h2>${esc(s.titre)}</h2><p>${esc(s.texte)}</p>${a ? `<a class="lien-fleche" href="${lienArticle(a)}">Lire l’article</a>` : ''}</div></li>`; }).join('')}</ol>
-      ${b.conclusion ? `<p class="x-brief-intro">${esc(b.conclusion)}</p>` : ''}
+      ${b ? `
+      <ol class="x-brief-sujets">${b.sujets.map((s, i) => { const a = etat.articles.find(x => x.id === s.id); const img = a?.image && !a.image.texte ? a.image.url : a?.image?.texte ? '' : s.image; return `<li class="lentille${img ? '' : ' sans-img'}"><span class="x-num">${i + 1}</span>${img ? `<span class="x-sujet-img">${R().imgPhoto(img, 400, 'loading="lazy"')}</span>` : ''}<div><h2>${esc(enChiffres(s.titre))}</h2><p>${esc(enChiffres(s.texte))}</p>${a ? `<a class="lien-fleche" href="${lienArticle(a)}">Lire l’article</a>` : ''}</div></li>`; }).join('')}</ol>
       <p class="mention-ia">Brief écrit par l’IA à partir des articles du site, ${R().dateRelative(b.le)}.</p>` : ''}
     </div>`;
     meteo(document.getElementById('x-meteo'));
@@ -575,10 +590,10 @@
     document.title = 'Vos suivis — Radar Futur';
     const n = suivis.nouveautes();
     const vus = R().memoire.lire('suivis-vus', {});
-    main.innerHTML = `<header class="tete-page"><h1>Vos suivis</h1><p>Les produits que vous suivez et leurs dernières actus. Touchez « Suivre » sur la fiche d’un produit du comparateur pour l’ajouter.</p></header>
+    main.innerHTML = `<header class="tete-page"><h1>Vos suivis</h1><p>Touchez « Suivre » sur la fiche d’un produit : ses dernières actus sont rassemblées ici.</p></header>
       ${n.length ? n.map(({ p, l }) => `<section class="section x-suivi-bloc"><div class="tete-section"><h2>${esc(p.nom)}</h2>${boutonSuivre(p.nom, p.cat, p.id)}</div>
         ${l.length ? `<ul class="x-suivi-liste">${l.slice(0, 8).map(a => `<li class="${vus[a.id] ? '' : 'neuf'}"><a href="${lienArticle(a)}"><b>${esc(a.titre)}</b><small>${dateRelative(a.date)}</small></a></li>`).join('')}</ul>` : '<p class="aide">Pas encore d’actu sur ce produit. Vous serez prévenu ici.</p>'}
-        <a class="lien-fleche" href="#/produit/${esc(p.cat)}/${esc(p.id)}">Voir la fiche</a></section>`).join('') : '<div class="page-simple"><p>Vous ne suivez encore aucun produit. Ouvrez le <a href="#/comparateur">comparateur</a> et touchez « Suivre » sur un produit.</p></div>'}`;
+        <a class="lien-fleche" href="#/produit/${esc(p.cat)}/${esc(p.id)}">Voir la fiche</a></section>`).join('') : '<div class="vide"><strong>Aucun produit suivi pour l’instant</strong>Choisissez-en un dans le comparateur : ses prochaines actus arriveront ici.<br><a class="bouton plein" style="margin-top:16px" href="#/comparateur">Ouvrir le comparateur</a></div>'}`;
     for (const { l } of n) for (const a of l) vus[a.id] = 1;
     R().memoire.ecrire('suivis-vus', Object.fromEntries(Object.entries(vus).slice(-1000)));
   }
@@ -703,7 +718,7 @@
     const { main, esc } = R();
     document.title = 'L’histoire d’une techno — Radar Futur';
     main.innerHTML = `<header class="tete-page"><h1>L’histoire d’une techno</h1><p>Tapez une technologie : l’IA retrace son histoire, de l’invention à aujourd’hui, en s’appuyant sur Internet et les articles du site.</p></header>
-      <form class="x-histoire-form lentille" id="x-histoire"><input class="champ" id="x-histoire-q" placeholder="Par exemple : la voiture électrique, le smartphone, ChatGPT…" value="${esc(p || '')}" autocomplete="off"><button class="bouton plein" type="submit">Raconter</button></form>
+      <form class="x-histoire-form lentille" id="x-histoire"><input class="champ" id="x-histoire-q" placeholder="Ex. : le lidar" value="${esc(p || '')}" autocomplete="off"><button class="bouton plein" type="submit">Raconter</button></form>
       <div class="x-suggestions">${['Le smartphone', 'La voiture électrique', 'L’IA générative', 'Les fusées réutilisables', 'La réalité virtuelle', 'Le Wi-Fi'].map(x => `<button type="button" class="bouton discret">${x}</button>`).join('')}</div>
       <div id="x-histoire-zone"></div>`;
     const lancer = q => { if (!q) return; history.replaceState(history.state, '', `#/histoire/${encodeURIComponent(q)}`); frise(document.getElementById('x-histoire-zone'), null, q); };
@@ -769,7 +784,7 @@
   /* =================== Prix vus dans les bons plans =================== */
   let prixCache = null;
   const chargerPrix = async () => prixCache || (prixCache = (await lireJSON('data/prix.json')) || {});
-  const euro = v => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: v % 1 ? 2 : 0 }).format(v);
+  const euro = v => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: v % 1 ? 2 : 0 }).format(v).replace(/\u202f/g, '\u00a0');
   function resumePrix(e) {
     const recents = e.obs.filter(o => Date.now() - Date.parse(o.date) < 14 * 864e5);
     const meilleur = [...(recents.length ? recents : e.obs)].sort((a, b) => a.prix - b.prix)[0];
@@ -803,17 +818,22 @@
   }
   async function pagePrix() {
     const { main, esc, lienSur, dateRelative } = R();
-    document.title = 'Baisses de prix — Radar Futur';
+    document.title = 'Les bons prix du moment — Radar Futur';
     main.innerHTML = '<div class="page-simple"><p>Chargement des prix…</p></div>';
     const base = await chargerPrix();
     const suivisIds = new Set(suivis.liste().map(x => x.id));
-    const lignes = Object.entries(base).map(([id, e]) => ({ id, e, ...resumePrix(e) })).filter(x => x.recent)
+    const lignes = Object.entries(base).map(([id, e]) => ({ id, e, ...resumePrix(e) })).filter(x => x.recent && (x.baisse === null ? /\d/.test(x.e.nom) : x.baisse > 0 || suivisIds.has(x.id)))
+      // le même produit fiché deux fois (« Flip 7 » et « JBL Flip 7 ») : on garde la fiche au nom complet
+      .filter((x, i, l) => { const nu = s => sansAccents(s).replace(/[^a-z0-9]/g, ''), n = nu(x.e.nom); return !l.some((y, j) => j !== i && y.e.cat === x.e.cat && nu(y.e.nom).endsWith(n) && (nu(y.e.nom) !== n || (y.baisse ?? -1) > (x.baisse ?? -1) || ((y.baisse ?? -1) === (x.baisse ?? -1) && j < i))); })
       .sort((a, b) => (suivisIds.has(b.id) - suivisIds.has(a.id)) || ((b.baisse ?? -1) - (a.baisse ?? -1)));
-    main.innerHTML = `<header class="tete-page"><h1>Baisses de prix</h1><p>Les meilleurs prix repérés ces 14 jours dans les bons plans, pour les produits du comparateur. Vos produits suivis apparaissent en premier.</p></header>
-      ${lignes.length ? `<div class="x-prix-grille">${lignes.map(({ id, e, meilleur, baisse }) => `<article class="x-prix-carte lentille${suivisIds.has(id) ? ' suivi' : ''}">
+    const cartePrix = ({ id, e, meilleur, baisse }) => `<article class="x-prix-carte lentille${suivisIds.has(id) ? ' suivi' : ''}">
         <div class="x-prix-haut"><b>${esc(e.nom)}</b>${baisse > 0 ? `<span class="x-baisse">−${baisse} %</span>` : ''}</div>
         <div class="x-prix-gros">${euro(meilleur.prix)}</div><small>${meilleur.marchand ? `${esc(meilleur.marchand)} · ` : ''}${esc(meilleur.source)} · ${dateRelative(meilleur.date)}${e.lancement ? ` · lancé à ${euro(e.lancement)}` : ''}</small>
-        ${courbe(e)}<div class="x-actions"><a class="bouton plein" href="${esc(lienSur(meilleur.lien))}" target="_blank" rel="noopener noreferrer">Voir le bon plan</a>${e.cat ? `<a class="bouton" href="#/produit/${esc(e.cat)}/${esc(id)}">La fiche</a>` : ''}</div></article>`).join('')}</div>`
+        <div class="x-prix-bas">${courbe(e)}</div><div class="x-actions"><a class="bouton plein" href="${esc(lienSur(meilleur.lien))}" target="_blank" rel="noopener noreferrer">Voir l’offre</a>${e.cat ? `<a class="bouton" href="#/produit/${esc(e.cat)}/${esc(id)}">La fiche</a>` : ''}</div></article>`;
+    const baisses = lignes.filter(x => x.baisse > 0 || suivisIds.has(x.id)), autres = lignes.filter(x => !baisses.includes(x));
+    main.innerHTML = `<header class="tete-page"><h1>Les bons prix du moment</h1><p>Les meilleurs prix repérés ces 14 jours par la presse et Dealabs, pour les produits du comparateur.</p></header>
+      ${lignes.length ? `${baisses.length ? `<section class="section"><div class="tete-section"><h2>En baisse depuis le lancement</h2></div><div class="x-prix-grille">${baisses.map(cartePrix).join('')}</div></section>` : ''}
+        ${autres.length ? `<section class="section"><div class="tete-section"><h2>Repérés en bon plan</h2></div><div class="x-prix-grille">${autres.map(cartePrix).join('')}</div></section>` : ''}`
         : '<div class="page-simple"><p>Pas encore de prix repéré : le robot relève les bons plans à chaque passage, revenez un peu plus tard.</p></div>'}`;
   }
 
@@ -838,7 +858,9 @@
     // archives : un fichier par mois (les plus anciens articles quittent le fichier principal)
     const d = new Date(), mois = etat.meta?.archives ? [...etat.meta.archives] : [];
     if (!mois.length) for (let i = 0; i < 2; i++) { const m = new Date(d.getFullYear(), d.getMonth() - i, 1); mois.push(`${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`); }
-    const res = await Promise.all(mois.map(m => fetch(`data/archives/${m}.json`).then(r => r.ok ? r.json() : []).catch(() => [])));
+    // les titres suffisent ici : un seul fichier léger, préparé à la publication (sinon, les archives complètes)
+    const titres = await fetch(`data/archives-titres.json?v=${Date.now() / 6e4 | 0}`).then(r => r.ok ? r.json() : null).catch(() => null);
+    const res = titres?.length ? [titres] : await Promise.all(mois.map(m => fetch(`data/archives/${m}.json`).then(r => r.ok ? r.json() : []).catch(() => [])));
     res.forEach(ajouter);
     liste.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
     return (toutesCache = liste);
@@ -847,7 +869,7 @@
     const { main, esc, lienArticle, rubrique, norm, etat, pluriel } = R();
     document.title = 'Toutes les actus — Radar Futur';
     main.innerHTML = `<section class="tt"><header class="tt-tete"><h1>Toutes les actus</h1><p class="tt-compte">Chargement des archives…</p>
-      <form class="tt-filtre" role="search"><input class="champ" type="search" placeholder="Filtrer : un mot, une marque, un produit…" aria-label="Filtrer les actus"></form>
+      <form class="tt-filtre" role="search"><input class="champ" type="search" placeholder="Un mot, une marque, un produit…" aria-label="Filtrer les actus"></form>
       <div class="puces tt-rubs" role="group" aria-label="Rubriques"></div></header><div class="tt-liste" aria-live="polite"></div><div class="tt-plus"></div></section>`;
     const toutes = await chargerToutes().catch(() => etat.articles);
     if (!document.querySelector('.tt')) return;
@@ -860,7 +882,7 @@
     const dessiner = () => {
       const q = norm(champ.value.trim()).split(/\s+/).filter(Boolean);
       filtre = toutes.filter(a => (!rub || a.rubrique === rub) && (!q.length || q.every(m => norm(`${a.titre} ${a.resume || ''}`).includes(m))));
-      main.querySelector('.tt-compte').textContent = `${pluriel(filtre.length, 'actu')}${rub || q.length ? ` sur ${toutes.length}` : ' enregistrées sur le site'}${toutes.length ? `, depuis le ${new Date(toutes[toutes.length - 1].date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}` : ''}`;
+      main.querySelector('.tt-compte').textContent = `${filtre.length.toLocaleString('fr-FR')} actu${filtre.length > 1 ? 's' : ''}${rub || q.length ? ` sur ${toutes.length.toLocaleString('fr-FR')}` : ''}${toutes.length ? ` depuis le ${new Date(toutes[toutes.length - 1].date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}` : ''}`;
       let html = '', jour = '';
       for (const a of filtre.slice(0, n)) {
         const j = jourDe(a.date); if (j !== jour) { jour = j; html += `<h2 class="tt-jour">${esc(j.charAt(0).toUpperCase() + j.slice(1))}</h2>`; }
