@@ -59,10 +59,17 @@ async function cleDe(id, env) {   // gardée quelques minutes : un téléphone r
   const x = cles.get(id); if (x && Date.now() - x.quand < 5 * 60e3) return x.cle;
   const cle = await env.TELEPHONES.get(`tel:${id}`); if (cle) cles.set(id, { cle, quand: Date.now() }); else cles.delete(id); return cle;
 }
+// La clé déposée marche-t-elle ? Demandé à Google au plus une fois toutes les dix minutes ; la page ne dit que « pret » ou ce qui manque.
+let sante = { quand: 0, etat: '' };
+async function etat(env) {
+  if (!env.CLE_GOOGLE) return 'cle absente'; if (Date.now() - sante.quand < 10 * 60e3) return sante.etat;
+  const r = await fetch(`${GOOGLE}/v1beta/models?pageSize=1`, { headers: { 'x-goog-api-key': env.CLE_GOOGLE } }).then(x => x.status).catch(() => 0);
+  sante = { quand: Date.now(), etat: r === 200 ? 'pret' : r === 400 || r === 401 || r === 403 ? 'cle refusee par Google' : `Google ne repond pas (${r})` }; return sante.etat;
+}
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (req.method === 'GET' && url.pathname === '/') return Response.json({ etat: env.CLE_GOOGLE ? 'pret' : 'cle absente' });
+    if (req.method === 'GET' && url.pathname === '/') return Response.json({ etat: await etat(env) });
     if (req.method === 'POST' && url.pathname === '/inscrire') return inscrire(req, env);
     if (!permis(req.method, url)) return rep(404, 'Adresse inconnue');
     const id = req.headers.get('X-Telephone') || '', quand = req.headers.get('X-Quand') || '', signature = req.headers.get('X-Signature') || '';
