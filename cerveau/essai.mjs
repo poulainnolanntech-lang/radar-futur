@@ -25,6 +25,8 @@ juge('se réinscrire ne coûte rien', (await a.inscrire(code)).status === 200);
 let r = await a.demander('POST', P, '{"contents":[]}'); juge('demande signée', r.status === 200 && vers.o.headers['x-goog-api-key'] === 'CLE-SECRETE' && !vers.u.includes('SECRETE'));
 juge('la clé ne revient jamais', !(await r.text()).includes('SECRETE') && ![...r.headers].flat().join().includes('SECRETE'));
 juge('liste des modèles', (await a.demander('GET', '/v1beta/models?pageSize=1000')).status === 200);
+juge('réponse mot à mot', (await a.demander('POST', P.replace(':generateContent', ':streamGenerateContent') + '?alt=sse', '{}')).status === 200 && (await a.demander('POST', P.replace(':generateContent', ':streamGenerateContent'), '{}')).status === 404);
+{ const avant = globalThis.fetch; globalThis.fetch = async (u, o) => { vers = { u, o }; return Response.json({ name: 'auth_tokens/abc' }); }; const d = await a.demander('POST', '/direct', '{}'), t = await d.text(); juge('laissez-passer pour le direct', d.status === 200 && t.includes('auth_tokens/abc') && !t.includes('SECRETE') && JSON.parse(vers.o.body).uses === 1); juge('direct sans signature : refusé', (await w.default.fetch(new Request(B + '/direct', { method: 'POST', body: '{}' }), env)).status === 401); globalThis.fetch = avant; }
 juge('contenu changé en route : refusé', (await a.demander('POST', P, '{"b":1}', { corpsSigne: '{"a":1}' })).status === 401);
 juge('autre adresse que celle signée : refusée', (await a.demander('POST', P, '{}', { signe: '/v1beta/models/gemini-x:generateContent' })).status === 401);
 juge('vieille demande rejouée : refusée', (await a.demander('POST', P, '{}', { quand: Date.now() - 6 * 60e3 })).status === 401);

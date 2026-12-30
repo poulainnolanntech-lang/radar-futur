@@ -35,7 +35,9 @@ export const aSigner = (id, quand, methode, chemin, corps) => [id, quand, method
 /** Ce qui a le droit de passer : lire la liste des modèles, et leur parler. Rien d'autre de Google n'est joignable. */
 export function permis(methode, url) {
   if (methode === 'GET' && url.pathname === '/v1beta/models') return [...url.searchParams.keys()].every(k => k === 'pageSize' || k === 'pageToken');
-  return methode === 'POST' && !url.search && /^\/v1beta\/models\/(gemini|gemma)[a-z0-9.\-]{0,60}:generateContent$/.test(url.pathname);
+  if (methode !== 'POST') return false;
+  if (/^\/v1beta\/models\/(gemini|gemma)[a-z0-9.\-]{0,60}:generateContent$/.test(url.pathname)) return !url.search;
+  return url.search === '?alt=sse' && /^\/v1beta\/models\/(gemini|gemma)[a-z0-9.\-]{0,60}:streamGenerateContent$/.test(url.pathname);   // la réponse arrive mot à mot
 }
 
 async function inscrire(req, env) {
@@ -54,6 +56,14 @@ async function inscrire(req, env) {
   return Response.json({ id });
 }
 
+/** Conversation en direct : un laissez-passer d'une seule utilisation, valable une minute pour commencer et quinze pour parler. La clé ne sort pas d'ici. */
+async function direct(env) {
+  const t = Date.now(), corps = { uses: 1, newSessionExpireTime: new Date(t + 60e3).toISOString(), expireTime: new Date(t + 16 * 60e3).toISOString() };
+  const r = await fetch(`${GOOGLE}/v1beta/auth_tokens`, { method: 'POST', headers: { 'x-goog-api-key': env.CLE_GOOGLE, 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+  const j = await r.json().catch(() => null); if (!r.ok || !j?.name) return rep(r.ok ? 502 : r.status, j?.error?.message || 'Google ne donne pas de laissez-passer');
+  return Response.json({ jeton: j.name, jusque: t + 16 * 60e3 }, { headers: { 'Cache-Control': 'no-store' } });
+}
+
 const cles = new Map(), rythme = new Map();
 async function cleDe(id, env) {   // gardée quelques minutes : un téléphone retiré perd vite l'accès
   const x = cles.get(id); if (x && Date.now() - x.quand < 5 * 60e3) return x.cle;
@@ -69,9 +79,10 @@ async function etat(env) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (req.method === 'GET' && url.pathname === '/') return Response.json({ etat: await etat(env) });
+    if (req.method === 'GET' && url.pathname === '/') return Response.json({ etat: await etat(env), telephones: (await env.TELEPHONES.list({ prefix: 'tel:' })).keys.length });
     if (req.method === 'POST' && url.pathname === '/inscrire') return inscrire(req, env);
-    if (!permis(req.method, url)) return rep(404, 'Adresse inconnue');
+    const endirect = req.method === 'POST' && url.pathname === '/direct' && !url.search;
+    if (!endirect && !permis(req.method, url)) return rep(404, 'Adresse inconnue');
     const id = req.headers.get('X-Telephone') || '', quand = req.headers.get('X-Quand') || '', signature = req.headers.get('X-Signature') || '';
     if (!/^[0-9a-f]{24}$/.test(id) || !/^\d{13}$/.test(quand) || signature.length < 80 || signature.length > 200) return rep(401, 'Téléphone non reconnu', { inscrire: true });
     if (Math.abs(Date.now() - Number(quand)) > ECART) return rep(401, "L'heure du téléphone n'est pas bonne.", { heure: Date.now() });
@@ -81,6 +92,7 @@ export default {
     if (!await verifier(cle, aSigner(id, quand, req.method, url.pathname + url.search, await empreinte(corps)), signature).catch(() => false)) return rep(401, 'Signature refusée');
     const m = Math.floor(Date.now() / 6e4), r = rythme.get(id); if (r?.m === m) { if (++r.n > PAR_MINUTE) return rep(429, 'Trop de demandes en une minute'); } else rythme.set(id, { m, n: 1 });
     if (!env.CLE_GOOGLE) return rep(503, "La clé n'a pas encore été déposée.");
+    if (endirect) return direct(env);
     const g = await fetch(GOOGLE + url.pathname + url.search, { method: req.method, headers: { 'x-goog-api-key': env.CLE_GOOGLE, 'Content-Type': 'application/json; charset=utf-8' }, body: req.method === 'POST' ? corps : undefined });
     return new Response(g.body, { status: g.status, headers: { 'Content-Type': g.headers.get('Content-Type') || 'application/json', 'Cache-Control': 'no-store' } });
   },
