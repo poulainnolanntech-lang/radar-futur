@@ -9,10 +9,10 @@ Le radar des technologies qui arrivent : un site d'actualité high-tech mis à j
 
 ---
 
-## Mise en ligne (environ 30 minutes, à faire avec un parent)
+## Mise en ligne (environ 30 minutes)
 
 ### 1. Créer un compte GitHub
-Sur [github.com](https://github.com), créez un compte (à partir de 13 ans). Le pseudo choisi apparaîtra dans l'adresse du site : `pseudo.github.io/radar-futur`.
+Sur [github.com](https://github.com), créez un compte. Le pseudo choisi apparaîtra dans l'adresse du site : `pseudo.github.io/radar-futur`.
 
 ### 2. Créer le dépôt
 1. En haut à droite : **+** → **New repository**.
@@ -37,7 +37,7 @@ Sur [github.com](https://github.com), créez un compte (à partir de 13 ans). Le
 Ensuite, le robot repasse tout seul toutes les 20 minutes. Chaque article est écrit par l'IA (4 en même temps) ; sans IA, rien n'est publié : les articles attendent qu'elle soit disponible.
 
 ### 6. Compléter les mentions légales
-Ouvrez `site/mentions-legales.html`, cliquez sur le crayon ✏️, remplacez les textes entre crochets (nom du parent responsable, e-mail de contact), puis **Commit changes**.
+Ouvrez `site/mentions-legales.html`, cliquez sur le crayon ✏️, remplacez les textes entre crochets (nom du responsable, e-mail de contact), puis **Commit changes**.
 
 ---
 
