@@ -2118,6 +2118,7 @@ main .lentille, main .carte, main .tuile, main .carte-test, main .carte-comp { b
 .aurore::after { mix-blend-mode: normal; opacity: .05; }
 /* vidéo d'arrivée par-dessus la boucle ; elle s'efface quand la boucle prend le relais */
 .xm-video.fini { opacity: 0; transition: opacity .8s ease; }
+.xm-video.net.fini { transition: opacity .3s .12s ease; }
 /* téléphone : on voit toute la scène (et la promeneuse) avant les prévisions */
 .xm-ciel.vivant .xm-actuel { min-height: calc(min(100dvh, 860px) - 150px); }
 @media (min-width: 600px) { .xm-ciel.vivant .xm-actuel { min-height: calc(min(92vh, 860px) - 150px); } }
@@ -3023,7 +3024,6 @@ button.mc:active { transform: scale(.985); }
   .xm-ciel .xm-haut { left: calc(var(--s) + 32px); right: 0; width: auto; padding: 18px 20px 0 0; }
 }
 @media (min-width: 900px) and (max-width: 1120px) { .xm-contenu { grid-template-columns: minmax(0, 1fr); } .xm-details, .xm-b-pluie, .xm-b-jours { grid-column: 1; grid-row: auto; } }
-.mc-decor :is(img, video)[src*="soleil-nuit"] { object-position: 50% 36% !important; }
 /* r55 : météo immersive sur ordinateur. Un vrai paysage 16:9 plein écran et animé (un par ciel) ; les prévisions sont des plaques de verre liquide.
    Aucun flou calculé en direct : le verre montre une version déjà floue du même paysage. */
 @media (min-width: 900px) {

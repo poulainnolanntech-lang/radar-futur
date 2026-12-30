@@ -251,19 +251,19 @@
     const essais = [`${t}-${m}`, t, `${t}-jour`, ...(t === 'nuages-soleil' ? [`nuages-${m}`, 'soleil-jour'] : [])];
     if (j) essais.unshift(sceneDuMoment(j)); const nom = essais.find(n => entree(n)?.image), g = entree(essais.find(n => entree(n)?.large)) || {}; if (!nom) return null;
     const e = entree(nom), d = 'images-site/meteo/', u = f => f ? d + encodeURIComponent(f) : '';
-    return { nom, url: u(e.personne || e.image), vide: u(e.image), entree: u(e.entree), boucle: u(e.boucle || e.video), large: u(g.large), largeVideo: u(g.largeVideo), nuit: !jour && nom.endsWith('-jour') };
+    return { nom, url: u(e.personne || e.image), vide: u(e.image), entree: u(e.entree), boucle: u(e.boucle || e.video), large: u(g.large), largeVideo: u(g.largeVideo), largeEntree: u(g.largeEntree), largeVide: u(g.largeVide), net: !!e.net, nuit: !jour && nom.endsWith('-jour') };
   }
-  function illu(type, jour, j = null, large = false) {
+  function illu(type, jour, j = null, large = false, vide = false) {   // vide : le paysage sans la promeneuse
     const c = choixIllu(type, jour, j), l = large && c?.large;
-    return c ? `<img class="xm-illu${l ? ' xm-paysage' : c.nuit ? ' xm-nuit' : ''}" alt="" decoding="async" src="${l || c.url}" onload="this.classList.add('ok')" onerror="this.remove()">` : '';
+    return c ? `<img class="xm-illu${l ? ' xm-paysage' : c.nuit ? ' xm-nuit' : ''}" alt="" decoding="async" src="${l || (vide ? c.vide : c.url)}" onload="this.classList.add('ok')" onerror="this.remove()">` : '';
   }
   // ciel vivant, façon Samsung : la promeneuse arrive (vidéo d'arrivée, une fois), puis la scène vit en boucle.
   // Les vidéos sont décodées par la puce du téléphone ou de l'ordinateur : fluides même sur un appareil modeste.
   // Sans vidéo (connexion lente, économie de données, mouvements réduits) : la belle image fixe.
   function animerCiel(zone, type, jour, j = null, avecArrivee = false, large = false) {
     let c = choixIllu(type, jour, j); if (!c || !zone) return null;
-    // plein écran : la vraie vidéo 16:9, qui commence et finit sur la même image (aucune arrivée, aucun raccord)
-    if (large && c.large) c = { ...c, url: c.large, boucle: c.largeVideo, entree: '', nuit: false };
+    // plein écran : la vidéo 16:9. L'arrivée finit exactement sur la première image de la boucle : aucun raccord visible
+    if (large && c.large) c = { ...c, url: c.large, vide: c.largeVide || c.large, boucle: c.largeVideo, entree: c.largeEntree, net: true, nuit: false };
     zone.closest('.x-meteo, .xm-ciel')?.classList.add('vivant');
     if (!c.boucle || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return null;
     const video = (src, poster, boucle) => {
@@ -282,7 +282,8 @@
       // fondu enchaîné : la boucle démarre sous l'arrivée un peu avant la fin, puis l'arrivée s'efface en douceur
       let passe = false;
       const relais = () => { if (passe) return; passe = true; boucle.currentTime = 0; boucle.play().catch(() => {}); boucle.classList.add('ok'); requestAnimationFrame(() => arrivee.classList.add('fini')); };
-      arrivee.addEventListener('timeupdate', () => { if (arrivee.duration && arrivee.duration - arrivee.currentTime < 0.9) relais(); });
+      if (c.net) { arrivee.classList.add('net'); boucle.preload = 'auto'; }   // dernière image de l'arrivée = première de la boucle : on passe de l'une à l'autre sans rien voir
+      else arrivee.addEventListener('timeupdate', () => { if (arrivee.duration && arrivee.duration - arrivee.currentTime < 0.9) relais(); });
       arrivee.addEventListener('ended', relais, { once: true });
       arrivee.addEventListener('error', relais, { once: true });
       arrivee.play().catch(relais);
@@ -414,7 +415,7 @@
       const heures = [1, 3, 5, 7, 9, 11].map(k => i0 + k).filter(k => k < h.time.length);
       const [txtD, typeD] = ciel(d.weather_code[1]);
       zone.innerHTML = `<button type="button" class="mc" data-ciel="${type}" data-jour="${jour ? 1 : 0}" aria-label="Météo à ${esc(ville || 'votre position')} : ${r(c.temperature_2m)} degrés, ${txt}. Voir toutes les prévisions">
-        <span class="mc-decor" aria-hidden="true">${illu(type, jour, j, ordi)}</span>
+        <span class="mc-decor" aria-hidden="true">${illu(type, jour, j, ordi, !ordi)}</span>
         <span class="mc-tete"><span class="mc-lieu">${esc(ville || 'Chez vous')}</span>
           <span class="mc-temp">${r(c.temperature_2m)}°</span><b>${txt}</b>
           <span class="mc-detail">${r(d.temperature_2m_min[0])}° à ${r(d.temperature_2m_max[0])}°, ressenti ${r(c.apparent_temperature)}°</span></span>
@@ -423,7 +424,8 @@
           <span class="mc-demain"><small>Demain</small>${iconeMeteo(typeD, true, 32)}<b>${r(d.temperature_2m_max[1])}°</b><em title="${txtD}">${r(d.temperature_2m_min[1])}°</em></span></span>${matchMedia('(min-width: 861px)').matches ? previsionsOrdi(j) : ''}</button>`;
       const carte = zone.querySelector('.mc'); carte.onclick = () => grandeMeteo(pos, j, ville);
       // Le décor bouge seulement en Wi-Fi ou sur ordinateur : sur le forfait, l'image suffit.
-      if (navigator.connection?.type ? navigator.connection.type !== 'cellular' : matchMedia('(min-width: 861px)').matches) animerCiel(carte.querySelector('.mc-decor'), type, jour, j, false, ordi);
+      // téléphone : le paysage seul (les heures passeraient devant la promeneuse) ; elle arrive quand on ouvre la météo
+      if (ordi) animerCiel(carte.querySelector('.mc-decor'), type, jour, j, false, ordi);
     } catch { zone.innerHTML = ''; }
   }
   // la grande fenêtre : fond animé selon le ciel et l'heure, prochaines heures, 7 jours, détails
@@ -466,9 +468,9 @@
   }
   async function grandeMeteo(pos, j, ville) {
     if (document.querySelector('.xm-fenetre') || document.documentElement.classList.contains('vt-meteo')) return;
-    const vueEntree = choixIllu(ciel(j.current.weather_code, !!j.current.is_day)[1], !!j.current.is_day, j), vue = matchMedia('(min-width: 900px)').matches ? vueEntree?.large : '';
+    const vueEntree = choixIllu(ciel(j.current.weather_code, !!j.current.is_day)[1], !!j.current.is_day, j), vue = matchMedia('(min-width: 900px)').matches ? vueEntree?.large : '', vueDepart = vue && vueEntree.largeEntree && vueEntree.largeVide || vue;
     // le paysage est décodé avant de partir : la transition ne montre jamais un trou
-    await Promise.race([Promise.all((vue ? [vue, vue.replace('.webp', '-flou.webp')] : [vueEntree?.vide || vueEntree?.url]).filter(Boolean).map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })), new Promise(f => setTimeout(f, 700))]);
+    await Promise.race([Promise.all((vue ? [vueDepart, vue.replace('.webp', '-flou.webp')] : [vueEntree?.vide || vueEntree?.url]).filter(Boolean).map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })), new Promise(f => setTimeout(f, 700))]);
     const c = j.current, d = j.daily, h = j.hourly, [txt, type] = ciel(c.weather_code, !!c.is_day), { esc } = R();
     const maintenant = Date.now(), i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= maintenant - 36e5));
     const heures = h.time.slice(i0, i0 + 25).map((t, k) => ({ t, temp: h.temperature_2m[i0 + k], code: h.weather_code[i0 + k], pluie: h.precipitation_probability?.[i0 + k], mm: h.precipitation?.[i0 + k] || 0, jour: h.is_day?.[i0 + k] }));
@@ -486,7 +488,7 @@
     const carte = (titre, ic, corps, cls = '') => `<div class="xm-bloc xm-carte ${cls}"><h3><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${titre}</h3>${corps}</div>`;
     const fond = document.createElement('div'); fond.className = 'xm-fenetre'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', `Météo à ${ville || 'votre position'}`);
     fond.innerHTML = `<div class="xm-ciel" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
-      <div class="xm-decor" aria-hidden="true">${vue ? `<img class="xm-illu" src="${vue}" alt="" decoding="async">` : illu(type, !!c.is_day, j)}</div>
+      <div class="xm-decor" aria-hidden="true">${vue ? `<img class="xm-illu" src="${vueDepart}" alt="" decoding="async">` : illu(type, !!c.is_day, j)}</div>
       <div class="xm-scene-texte">${tete}</div>
       <div class="xm-haut"><button type="button" class="icone-bouton xm-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="bouton discret xm-changer">Changer de ville</button></div>
       <div class="xm-contenu">
