@@ -29,7 +29,11 @@ for nom, langue, temp, pas, texte, mode in [("a-actuel", "french_24l", None, 1, 
         ecrire(nom, x, m.sample_rate); res[nom] = dict(charge=round(c - d, 1), fait=round(time.time() - c, 1), duree=round(len(x) / m.sample_rate, 1))
     except Exception as e: res[nom] = dict(erreur=str(e)[:400])
 from faster_whisper import WhisperModel
+def a16(f):
+    """le son en 16 kHz, lu directement (la bibliothèque de décodage de faster-whisper casse selon les versions)"""
+    with wave.open(str(f)) as x: sr = x.getframerate(); d = np.frombuffer(x.readframes(x.getnframes()), "<i2").astype(np.float32) / 32768
+    n = int(len(d) * 16000 / sr); return np.interp(np.arange(n) * sr / 16000, np.arange(len(d)), np.convolve(d, np.ones(2) / 2, "same")).astype(np.float32)
 w = WhisperModel("small", device="cpu", compute_type="int8")
 for f in sorted(S.glob("*.wav")):
-    d = time.time(); t = " ".join(s.text.strip() for s in w.transcribe(str(f), language="fr", beam_size=3)[0]); res[f.stem].update(entendu=t, ecoute=round(time.time() - d, 1))
+    d = time.time(); t = " ".join(s.text.strip() for s in w.transcribe(a16(f), language="fr", beam_size=3)[0]); res[f.stem].update(entendu=t, ecoute=round(time.time() - d, 1))
 (S / "resultat.json").write_text(json.dumps(dict(dit=a_dire(BRUT), res=res), ensure_ascii=False, indent=1), "utf-8"); print(json.dumps(res, ensure_ascii=False, indent=1))
