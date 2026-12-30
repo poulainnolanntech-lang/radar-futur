@@ -46,7 +46,8 @@ jobs:
       - name: Prendre la derniere version du site
         run: |
           git fetch -q origin main
-          git checkout -q origin/main -- site
+          git checkout -q origin/main -- site robot
+          node robot/une.mjs   # version legere de l'accueil, fabriquee a chaque publication
       - name: Publier le site avec les voix
         uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
