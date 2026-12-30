@@ -2023,7 +2023,7 @@
         d.style.setProperty('--fx', `${a.left + a.width / 2}px`); d.style.setProperty('--fy', `${a.top + a.height / 2}px`);
       }
     }
-    d.classList.add('fini');
+    d.classList.add('fini'); window.RadarNatif?.postMessage('{"a":"pret"}');
     if (racine.classList.contains('mode-app')) { setTimeout(() => { d.remove(); racine.classList.remove('attend'); }, 560); return; }   // appli : tout s'efface sur place, rien ne glisse
     document.body.classList.add('entree');
     setTimeout(() => { d.remove(); document.body.classList.remove('entree'); }, 1000);

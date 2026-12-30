@@ -603,10 +603,21 @@
     if (R().memoire.lire('alertes-le', '') === new Date().toDateString() && await abonnement()) return;
     await abonner().catch(() => {});
   }
+  // vraie appli Android : c'est elle qui surveille et qui prévient, le site ne fait que transmettre le choix
+  function alertesNatives(bloc) {
+    const lire = () => ({ brief: false, infos: false, ...R().memoire.lire('alertes-natif', {}) });
+    const dessiner = message => { const c = lire(), l = (k, t, d) => `<div class="reglage"><span>${t}<small>${d}</small></span><div class="segments" data-alerte="${k}"><button type="button" data-v="0" aria-pressed="${!c[k]}">Non</button><button type="button" data-v="1" aria-pressed="${!!c[k]}">Oui</button></div></div>`;
+      bloc.innerHTML = `<h3>Notifications</h3><p class="aide">Elles arrivent même quand l’application est fermée. Jamais la nuit, et 5 grosses annonces par jour au plus.</p>${l('brief', 'Brief du matin', 'Quand il vient de paraître')}${l('infos', 'Grosses annonces', 'Choisies par le robot')}<p class="aide" role="status">${message || ''}</p>`; };
+    bloc.addEventListener('click', e => { const s = e.target.closest('[data-alerte] button'); if (!s) return;
+      const c = { ...lire(), [s.parentNode.dataset.alerte]: s.dataset.v === '1' }; R().memoire.ecrire('alertes-natif', c); dessiner(); window.RadarNatif.postMessage(JSON.stringify({ a: 'alertes', ...c })); });
+    addEventListener('radar-natif', e => { if (e.detail.t !== 'alertes' || e.detail.v !== 'refus') return; R().memoire.ecrire('alertes-natif', { brief: false, infos: false }); dessiner('Autorisation refusée. Vous pouvez l’accorder dans les réglages Android de Radar Futur.'); });
+    dessiner();
+  }
   function reglagesAlertes() {
     const corps = document.querySelector('#reglages .feuille-corps'); if (!corps || document.getElementById('x-alertes')) return;
     const h = [...corps.querySelectorAll('h3')].find(x => /Mes données/.test(x.textContent));
     const bloc = document.createElement('div'); bloc.id = 'x-alertes'; corps.insertBefore(bloc, h || null);
+    if (window.RadarNatif) return alertesNatives(bloc);
     const oui = v => v ? 'true' : 'false';
     async function dessiner(message) {
       const actif = alertesPossibles() && Notification.permission === 'granted' && !!(await abonnement()), c = choixAlertes();
