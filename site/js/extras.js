@@ -224,46 +224,44 @@
     const h = new Date().getHours(), moment = h >= 5 && h < 11 ? 'matin' : h >= 11 && h < 17 ? 'jour' : h >= 17 && h < 21 ? 'soir' : 'nuit';
     const sujets = b.sujets.slice(0, 7), premiere = !sessionStorage.getItem('rf-brief-vu'); sessionStorage.setItem('rf-brief-vu', '1');
     const { lienArticle, etat, imgPhoto } = R(), art = s => etat.articles.find(a => a.id === s.id), img = s => s.image || art(s)?.image?.url || '';
-    // La photo du sujet remplit la carte et se fond dans la couleur du moment ; tout le reste est posé dessus.
-    z.innerHTML = `<section class="bf bf-${moment}${premiere ? ' bf-entre' : ''} x-apercu" aria-label="Le brief">
-      <div class="x-apercu-scene bf-photos" aria-hidden="true">${sujets.map((s, i) => { const u = img(s), a = art(s); return `<figure class="${i === 0 ? 'actif' : ''}" data-lien="${a ? esc(lienArticle(a)) : '#/brief'}">${u ? imgPhoto(u, 900, i < 2 ? '' : 'loading="lazy"') : ''}</figure>`; }).join('')}</div>
-      <a class="bf-tete" href="#/brief"><span class="bf-puces"><small>${!aujourdhui ? 'Le dernier brief' : h >= 5 && h < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</small><small class="bf-ciel" hidden></small></span><h2>${salut()},<br>voici l’essentiel</h2></a>
-      <a class="bf-sujets" href="#/brief"><span class="bf-titres">${sujets.map((s, i) => `<b class="${i === 0 ? 'actif' : ''}">${esc(s.titre)}</b>`).join('')}</span><span class="x-apercu-barres" aria-hidden="true">${sujets.map(() => '<i><b></b></i>').join('')}</span></a>
-      <div class="bf-actions"><button type="button" class="bf-ecouter" data-voix="${esc(b.id)}" aria-label="Écouter le brief"><span class="bf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span>Écouter</span><small>${duree ? `${Math.max(1, Math.round(duree / 60))} min` : `${b.sujets.length} sujets`}</small></button></div></section>`;
-    const carte = z.firstElementChild, titres = [...carte.querySelectorAll('.bf-titres b')];
-    carte.querySelector('.bf-ecouter').onclick = () => R().lecteur.basculer(pseudoArticle(b)); R().lecteur.majEcouter?.();
-    carte.querySelector('.bf-sujets').onclick = e => { const l = carte.querySelector('figure.actif')?.dataset.lien; if (l && l !== '#/brief') { e.preventDefault(); location.hash = l; } };
-    apercuVivant(carte, k => titres.forEach((t, n) => t.classList.toggle('actif', n === k)));
+    // Pas de boîte : un grand titre, et les sujets en éventail. Pendant l'écoute, la carte du sujet lu passe devant.
+    const quand = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    z.innerHTML = `<section class="ev${premiere ? ' ev-entre' : ''}" aria-label="Le brief">
+      <div class="ev-mots"><p class="ev-date">${aujourdhui ? quand[0].toUpperCase() + quand.slice(1) : 'Le dernier brief'}<span class="ev-ciel" hidden></span></p><h2><a href="#/brief">${salut()},<br>voici l’essentiel</a></h2></div>
+      <div class="ev-scene" role="group" aria-label="Les sujets du brief"><i class="ev-lueur" aria-hidden="true"></i>${sujets.map((s, i) => { const u = img(s), a = art(s), r = R().rubrique(s.rubrique); return `<a class="ev-carte" draggable="false" data-rub="${esc(s.rubrique || '')}" href="${a ? esc(lienArticle(a)) : '#/brief'}"><span class="ev-img">${u ? imgPhoto(u, 720, `draggable="false"${i < 3 ? '' : ' loading="lazy"'}`) : ''}</span><span class="ev-legende"><small>${esc(r?.court || r?.nom || 'À retenir')}</small><b>${esc(s.titre)}</b></span></a>`; }).join('')}</div>
+      <div class="ev-lecture"><button type="button" class="ev-play" data-voix="${esc(b.id)}" aria-label="Écouter le brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><svg class="ev-anneau" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="33" pathLength="100"/></svg><span><b>Écouter le brief</b><small>${b.sujets.length} sujets${duree ? `, ${Math.max(1, Math.round(duree / 60))} min` : ''}</small></span></div></section>`;
+    const carte = z.firstElementChild, article = pseudoArticle(b);
+    carte.querySelector('.ev-play').onclick = () => R().lecteur.basculer(article); R().lecteur.majEcouter?.();
+    eventail(carte, b, sujets);
     // Le vrai temps qu'il fait, seulement si la ville est connue
     const pos = R().memoire.lire('meteo-position', null);
-    if (pos) Promise.all([donneesMeteo(pos), carteIllus]).then(([j]) => { const p = carte.querySelector('.bf-ciel'), c = j?.current; if (!p || !c) return; p.innerHTML = `${iconeMeteo(ciel(c.weather_code, !!c.is_day)[1], !!c.is_day, 22)}${Math.round(c.temperature_2m)}°`; p.hidden = false; }).catch(() => {});
+    if (pos) Promise.all([donneesMeteo(pos), carteIllus]).then(([j]) => { const p = carte.querySelector('.ev-ciel'), c = j?.current; if (!p || !c) return; p.innerHTML = `${iconeMeteo(ciel(c.weather_code, !!c.is_day)[1], !!c.is_day, 26)}${Math.round(c.temperature_2m)}°`; p.hidden = false; }).catch(() => {});
   }
-  // Aperçu des sujets du brief, un par un (comme des stories) : 6 s par sujet, pause au survol ou hors de l'écran
-  function apercuVivant(carte, dire = () => {}) {
-    if (!carte) return;
-    const figs = [...carte.querySelectorAll('.x-apercu-scene figure')], barres = [...carte.querySelectorAll('.x-apercu-barres i')];
-    if (figs.length < 2) { barres.forEach(b => b.classList.add('plein')); return; }
-    const DUREE = 6000; let i = 0, ecoule = 0, avant = performance.now(), pause = false, visible = true;
-    const montrer = k => {
-      i = (k + figs.length) % figs.length; ecoule = 0;
-      figs.forEach((f, n) => { f.classList.toggle('actif', n === i); f.toggleAttribute('aria-hidden', n !== i); });
-      dire(i); barres.forEach((b, n) => { b.classList.toggle('plein', n < i); b.querySelector('b').style.transform = n < i ? 'scaleX(1)' : 'scaleX(0)'; });
-    };
-    const boucle = t => {
-      if (!carte.isConnected) return;
-      const dt = t - avant; avant = t;
-      if (!pause && visible && !document.hidden) {
-        ecoule += dt;
-        const b = barres[i]?.querySelector('b'); if (b) b.style.transform = `scaleX(${Math.min(1, ecoule / DUREE)})`;
-        if (ecoule >= DUREE) montrer(i + 1);
-      }
-      requestAnimationFrame(boucle);
-    };
-    if (R().mouvementReduit()) { montrer(0); return; }
-    carte.addEventListener('pointerenter', () => { pause = true; });
-    carte.addEventListener('pointerleave', () => { pause = false; });
-    new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(carte);
-    montrer(0); requestAnimationFrame(boucle);
+  function eventail(zone, b, sujets) {
+    const scene = zone.querySelector('.ev-scene'), cartes = [...scene.querySelectorAll('.ev-carte')], n = cartes.length, lueur = scene.querySelector('.ev-lueur'), anneau = zone.querySelectorAll('.ev-anneau circle')[1], reduit = R().mouvementReduit();
+    let ici = 0, vu = true, arret = false, avant = performance.now(), g = null, bouge = false;
+    const ecart = (i, p) => { let d = (i - p) % n; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
+    const poser = p => cartes.forEach((c, i) => { const d = ecart(i, p), a = Math.abs(d), s = Math.sign(d), k = Math.min(a, 1), au = Math.max(0, a - 1); c.style.transform = `translate(-50%, 0) translate3d(${s * (k * 58 + au * 26)}%, ${k * 10 + au * 8}px, ${-k * 130 - au * 90}px) rotateY(${-s * (k * 26 + au * 6)}deg)`; c.style.zIndex = 20 - Math.round(a * 4); c.style.opacity = a > 2.4 ? 0 : 1; c.style.setProperty('--ombre', Math.min(.62, a * .34)); c.style.pointerEvents = a > 2.4 ? 'none' : ''; });
+    const aller = i => { ici = (i + n) % n; avant = performance.now(); poser(ici); cartes.forEach((c, k) => { c.classList.toggle('devant', k === ici); c.tabIndex = k === ici ? 0 : -1; }); lueur.dataset.rub = cartes[ici].dataset.rub; };
+    aller(0); requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add('prete')));
+    // où en est la lecture : chaque sujet occupe une part du son proportionnelle à son texte
+    const long = [b.intro || '', ...b.sujets.map(s => s.texte || ''), b.conclusion || ''].map(t => t.length), total = long.reduce((x, y) => x + y, 0) || 1; let cumul = 0; const fins = long.map(l => (cumul += l) / total);
+    const tic = setInterval(() => {
+      if (!zone.isConnected) return clearInterval(tic);
+      const part = R().lecteur.part?.(b.id) ?? -1; if (part >= 0) anneau.style.strokeDashoffset = 100 - part * 100; zone.classList.toggle('ecoute', part >= 0);
+      if (g || !vu || document.hidden) return;
+      if (part >= 0 && R().lecteur.joue?.(b.id)) { const k = Math.max(0, Math.min(sujets.length - 1, fins.findIndex(f => part <= f) - 1)); if (k !== ici) aller(k); }
+      else if (!reduit && !arret && performance.now() - avant > 4800) aller(ici + 1);
+    }, 400);
+    new IntersectionObserver(e => { vu = e[0].isIntersecting; }).observe(scene);
+    scene.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') arret = true; }); scene.addEventListener('pointerleave', () => { arret = false; avant = performance.now(); });
+    // au doigt ou à la souris : l'éventail tourne avec la main
+    scene.addEventListener('pointerdown', e => { if (e.button) return; g = { x: e.clientX, px: e.clientX, t: performance.now(), v: 0, l: cartes[0].offsetWidth * .62 }; bouge = false; });
+    scene.addEventListener('pointermove', e => { if (!g) return; const dx = e.clientX - g.x, t = performance.now(); g.v = g.v * .5 + (e.clientX - g.px) / Math.max(4, t - g.t) * .5; g.px = e.clientX; g.t = t; if (!bouge && Math.abs(dx) < 6) return; if (!bouge) { bouge = true; scene.setPointerCapture(e.pointerId); scene.classList.add('main'); } poser(ici - dx / g.l); });
+    const fin = () => { if (!g) return; const { v, l } = g, dx = g.px - g.x; g = null; scene.classList.remove('main'); if (bouge) aller(Math.round(ici - dx / l - Math.max(-1, Math.min(1, v * 160 / l)))); };
+    scene.addEventListener('pointerup', fin); scene.addEventListener('pointercancel', fin);
+    scene.addEventListener('click', e => { if (bouge) { e.preventDefault(); bouge = false; return; } const k = cartes.indexOf(e.target.closest('.ev-carte')); if (k >= 0 && k !== ici) { e.preventDefault(); aller(k); } }, true);
+    scene.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); aller(ici + (e.key === 'ArrowRight' ? 1 : -1)); cartes[ici].focus(); } });
   }
   /* =================== Météo (façon Samsung) : tuile + grande fenêtre animée =================== */
   // Open-Meteo (gratuit, sans clé) pour les prévisions, OpenStreetMap pour le nom de la ville.

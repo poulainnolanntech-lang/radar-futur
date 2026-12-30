@@ -394,7 +394,7 @@ async function completerParLeWeb(env, { titre, question, brouillon, consigne }, 
   etape(`Recherche sur Internet : « ${coupe(requetes[0], 60)} »`);
   const resultats = await rechercheWeb(requetes, { tavilyCle: env.TAVILY_API_KEY, n: 8 });
   if (!resultats.length) return { reponse: brouillon };
-  etape(`${resultats.length} pages web trouvées : réécriture de la réponse…`);
+  etape(`Je lis ${sitesLus(resultats)} et je complète ma réponse…`);
   const messagesWeb = [{ role: 'system', content: `${STYLE}\n${consigne}
 Ta première réponse laissait des points sans réponse. Voici des résultats de recherche sur Internet : réécris la réponse COMPLÈTE en comblant ces manques grâce à eux.
 N'écris JAMAIS « l'article ne précise pas » ni « l'article ne dit pas » : utilise les résultats web et indique la source entre parenthèses (nom du site). Si même Internet ne permet pas de répondre sur un point, dis simplement que l'information n'est pas encore connue publiquement. N'ajoute pas de ligne RECHERCHE.` },

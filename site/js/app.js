@@ -798,7 +798,7 @@
         act('seekforward', () => { if (audio) audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
       }
     }
-    return { joue: id => !!audio && !audio.paused && article?.id === id,
+    return { part: id => audio && article?.id === id && audio.duration ? audio.currentTime / audio.duration : -1, joue: id => !!audio && !audio.paused && article?.id === id,
       basculer(a, source, suite) { if (audio && article?.id === a.id) { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); } else lancer(a, source, suite); }, arreter, ouvert: () => !!barre, articleId: () => article?.id };
   })();
 
@@ -832,7 +832,7 @@
     });
   }
   const lecteur = {
-    majEcouter,
+    majEcouter, part: id => lecteurFichier.part(id), joue: id => lecteurFichier.joue(id),
     async basculer(a) {
       if (lecteurFichier.ouvert() && lecteurFichier.articleId() === a.id) { lecteurFichier.basculer(a); return; }
       if (voixDispo(a)) { lecteurFichier.basculer(a); return; }
@@ -1571,7 +1571,7 @@
       setTimeout(() => {
         $$('.ia-ouvre-article').forEach(x => x.remove());
         if (no !== demandeNo || $('#assistant').hidden || $('#assistant-question').value.trim() || location.hash === lien) return;
-        sauverPosition(); location.hash = lien; if (petitEcran()) ranger(q);
+        sauverPosition(); location.hash = lien; if (petitEcran()) ranger();
       }, delai);
     };
     const ouverte = !!page?.direct; if (ouverte) allerVers(page.lien, page.genre === 'comparaison' ? `la comparaison ${page.nom}` : page.genre === 'classement' ? page.nom : page.genre === 'dossier' ? `le dossier ${page.nom}` : `la page ${page.nom}`, 900);
@@ -1657,46 +1657,38 @@
   // ce qui est écrit s'efface en même temps que la fenêtre devient goutte
   const effacerContenu = (e, apres) => { e.classList.add('eau'); e.classList.remove('avant-eau'); const l = [...e.children].map(x => x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 95, easing: 'ease-out', fill: 'forwards' })); setTimeout(() => { apres(); l.forEach(x => x.cancel()); e.classList.remove('eau'); }, 110); };
   const montrerContenu = e => ({ debut: () => {}, texte: () => e.classList.add('eau-texte'), fin: () => { e.classList.remove('eau', 'eau-texte'); e.classList.add('eau-fin'); }, vide: () => e.classList.remove('eau-fin') });
-  // au milieu, sous la barre du site : c'est là que la goutte vient taper
-  const rectMini = () => { const q = $('#entete').getBoundingClientRect(), l = petitEcran() ? Math.min(innerWidth - 24, 286) : 312, x = q.left + (q.width - l) / 2; return { x, y: Math.max(12, q.bottom) + 10, l, h: 54, r: 27 }; };
-  function ranger(mot = '') {
-    const p = $('#assistant'); if (!p || p.hidden) return;
-    const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p)), m = rectMini();
+  // Ranger : la goutte tape le milieu de la barre du site, la barre la boit, sa lumière file dedans et devient une perle, à côté des boutons. Un appui la fait retomber en fenêtre.
+  const perle = () => $('#ia-perle');
+  function ranger() {
+    const p = $('#assistant'), barre = $('#entete'); if (!p || p.hidden) return;
+    const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p));
     $('#assistant-question').blur(); $('#assistant-ouvrir').setAttribute('aria-expanded', 'false');
     document.body.classList.remove('assistant-ouvert'); document.body.classList.add('conversation-rangee'); orbes.forEach(x => x.eveil(false));
-    const derniere = mot || [...historique].reverse().find(x => x.role === 'user')?.content || 'Votre conversation';
-    $('#ia-mini')?.remove();
-    document.body.insertAdjacentHTML('beforeend', `<div class="ia-mini" id="ia-mini"><button type="button" class="ia-mini-ouvrir" aria-label="Revenir à la conversation"><span class="icone-ia" aria-hidden="true"></span><span><b>${esc(derniere)}</b><small>${document.body.classList.contains('ia-reflechit') ? 'Réponse en cours…' : 'Toucher pour continuer'}</small></span></button><button type="button" class="icone-bouton ia-mini-non" aria-label="Fermer la conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>`);
-    const mini = $('#ia-mini'); Object.assign(mini.style, { left: `${m.x}px`, top: `${m.y}px`, width: `${m.l}px` });
-    $('.ia-mini-ouvrir', mini).onclick = () => rouvrir(); $('.ia-mini-non', mini).onclick = () => jeterMini(mini);
-    const montre = montrerContenu(mini); mini.classList.add('eau'); p.classList.add('avant-eau');
-    if (eau('envol', { d, m, i0, i1: centre($('.icone-ia', mini)), plafond: $('#entete').getBoundingClientRect().bottom + 2 }, { ...montre, debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => chocBarre(m.x + m.l / 2) })) return;
-    p.hidden = true; p.classList.remove('avant-eau'); p.style.translate = ''; montre.fin(); montre.vide(); if (!mouvementReduit()) mini.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    perle()?.remove(); $('#bouton-chercher').insertAdjacentHTML('beforebegin', '<button type="button" class="ia-perle" id="ia-perle" aria-label="Reprendre la conversation" title="Reprendre la conversation"><span class="icone-ia" aria-hidden="true"></span></button>');
+    const b = perle(); b.onclick = () => rouvrir(); b.classList.toggle('reflechit', document.body.classList.contains('ia-reflechit'));
+    const q = barre.getBoundingClientRect(), but = q.left + q.width / 2, naitre = () => { b.style.opacity = ''; if (!mouvementReduit()) b.animate([{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1.22)', offset: .45 }, { transform: 'scale(.94)', offset: .72 }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'ease-out' }); };
+    b.style.opacity = 0; p.classList.add('avant-eau');
+    if (eau('envol', { d, i0, but, plafond: q.bottom - 1 }, { debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => courantBarre(but, centre(b).x, naitre) })) return;
+    p.hidden = true; p.classList.remove('avant-eau'); p.style.translate = ''; naitre();
   }
-  // fermée pour de bon : la petite fenêtre retombe en goutte dans l'orbe
-  // sous la goutte qui s'efface, la vraie orbe est déjà là : elle prend sa lumière petit à petit
-  const reveilOrbe = () => { if (!mouvementReduit()) $('#assistant-ouvrir').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); };
-  function jeterMini(mini) {
-    const d = cadre(mini, 27), i0 = centre($('.icone-ia', mini)), o = lieuOrbe(), fin = () => { document.body.classList.remove('orbe-eau'); reveilOrbe(); };
-    mini.removeAttribute('id'); mini.classList.add('avant-eau'); document.body.classList.add('orbe-eau'); document.body.classList.remove('conversation-rangee');
-    if (!eau('fermer', { d, i0, o }, { debut: () => effacerContenu(mini, () => mini.remove()), choc: () => { navigator.vibrate?.(8); orbes.forEach(x => x.pression()); }, fin })) { mini.remove(); fin(); }
-  }
-  // la goutte tape la barre du site : elle encaisse, et la lumière file d'un bout à l'autre
-  function chocBarre(x = innerWidth / 2) {
-    const barre = $('#entete'); navigator.vibrate?.(10);
-    barre.animate([{ translate: '0 0', scale: '1 1' }, { translate: '0 -7px', scale: '1.014 .9', offset: .2 }, { translate: '0 3px', scale: '.996 1.035', offset: .5 }, { translate: '0 -1px', scale: '1 .995', offset: .76 }, { translate: '0 0', scale: '1 1' }], { duration: 460, easing: 'ease-out' });
-    for (const sens of [-1, 1]) {
-      const o = document.createElement('i'), r = barre.getBoundingClientRect(); o.className = 'ia-filet'; const course = sens < 0 ? x - r.left : r.right - x; Object.assign(o.style, { left: `${x - 60}px`, top: `${r.bottom - 2}px` }); document.body.appendChild(o);
-      o.animate([{ transform: 'scaleX(.1)', opacity: 1 }, { transform: `translateX(${sens * Math.max(10, course - 70)}px) scaleX(1)`, opacity: .9, offset: .6 }, { transform: `translateX(${sens * Math.max(14, course - 34)}px) scaleX(.3)`, opacity: 0 }], { duration: 430, easing: 'cubic-bezier(.15, .7, .3, 1)' }).onfinish = () => o.remove();
-    }
+  // la goutte arrive lancée : au moment du choc, la vraie orbe prend sa place et encaisse. Tout bouge encore, on ne voit pas d'échange
+  const reveilOrbe = () => { document.body.classList.remove('orbe-eau'); if (!mouvementReduit()) $('#assistant-ouvrir').animate([{ transform: 'translateY(5px) scale(1.13, .85)' }, { transform: 'translateY(-4px) scale(.94, 1.07)', offset: .3 }, { transform: 'translateY(1px) scale(1.03, .975)', offset: .58 }, { transform: 'scale(.995, 1.005)', offset: .8 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' }); };
+  // la lumière de la goutte court à l'intérieur de la barre, du point d'impact jusqu'à la perle
+  function courantBarre(x, but, arrive) {
+    const barre = $('#entete'), q = barre.getBoundingClientRect(); navigator.vibrate?.(10);
+    const lit = document.createElement('span'); lit.className = 'ia-courant'; lit.setAttribute('aria-hidden', 'true'); lit.innerHTML = '<i></i><i></i>'; barre.prepend(lit);
+    const [onde, trait] = lit.children, de = x - q.left, a = but - q.left; onde.style.left = trait.style.left = `${de}px`;
+    onde.animate([{ transform: 'translate(-50%, 0) scale(.2, .5)', opacity: 0 }, { transform: 'translate(-50%, 0) scale(1.1, 1)', opacity: 1, offset: .25 }, { transform: 'translate(-50%, 0) scale(3.4, 1)', opacity: 0 }], { duration: 720, easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
+    trait.animate([{ transform: 'translate(-50%, 0) scaleX(.4)', opacity: 0 }, { transform: 'translate(-50%, 0) scaleX(1)', opacity: 1, offset: .22 }, { transform: `translate(calc(-50% + ${(a - de) * .55}px), 0) scaleX(1.8)`, opacity: 1, offset: .6 }, { transform: `translate(calc(-50% + ${a - de}px), 0) scaleX(.35)`, opacity: .9 }], { duration: 560, delay: 90, easing: 'cubic-bezier(.45, 0, .35, 1)', fill: 'both' });
+    setTimeout(arrive, 570); setTimeout(() => lit.remove(), 900);
   }
   function rouvrir() {
-    const mini = $('#ia-mini'), p = $('#assistant'); if (!mini) return basculerAssistant(true);
-    const m = cadre(mini, 27), i1 = centre($('.icone-ia', mini)); mini.removeAttribute('id'); mini.classList.add('avant-eau');
-    basculerAssistant(true, (d, i0, montre) => eau('chute', { m, d, i1, i0 }, { ...montre, debut: () => effacerContenu(mini, () => mini.remove()), choc: () => navigator.vibrate?.(8) }) || (mini.remove(), false));
+    const b = perle(); if (!b) return basculerAssistant(true);
+    const m = cadre(b, 19), i1 = centre($('.icone-ia', b)); b.removeAttribute('id');
+    basculerAssistant(true, (d, i0, montre) => eau('chute', { m, d, i1, i0 }, { ...montre, debut: () => b.remove(), choc: () => navigator.vibrate?.(8) }) || (b.remove(), false));
     const z = $('#assistant-messages'); z.scrollTop = 1e9;
   }
-  const miniPrete = () => { const t = $('#ia-mini small'); if (t) { t.textContent = 'Réponse prête'; $('#ia-mini').classList.add('prete'); } };
+  const miniPrete = () => { const b = perle(); if (b) { b.classList.remove('reflechit'); b.classList.add('prete'); b.title = 'Réponse prête'; b.setAttribute('aria-label', 'Réponse prête, reprendre la conversation'); } };
   let orbeX = 0, orbeY = 0;
   function placerOrbe(x, y) { orbeX = Math.round(x); orbeY = Math.round(y); $('#assistant-ouvrir').style.translate = x || y ? `${orbeX}px ${orbeY}px` : ''; $('#assistant-ouvrir').classList.toggle('a-gauche', x < -innerWidth / 3); }
   // Au téléphone, l'orbe se pose où l'on veut : elle rejoint seule le bord le plus proche.
@@ -1749,14 +1741,14 @@
   function basculerAssistant(vis, arrivee = null) {
     const p = $('#assistant'), o = $('#assistant-ouvrir'); if (!p || vis === !p.hidden) return;
     o.setAttribute('aria-expanded', String(vis)); orbes.forEach(x => x.eveil(vis));
-    const libre = () => document.body.classList.remove('orbe-eau'), revenir = () => { libre(); reveilOrbe(); };
+    const libre = () => document.body.classList.remove('orbe-eau');
     if (!vis) {
       const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p)); document.body.classList.add('orbe-eau'); document.body.classList.remove('assistant-ouvert');
-      p.classList.add('avant-eau'); if (eau('fermer', { d, i0, o: lieuOrbe() }, { debut: () => effacerContenu(p, () => { p.hidden = true; }), choc: () => { navigator.vibrate?.(8); orbes.forEach(x => x.pression()); }, fin: revenir })) return;
+      p.classList.add('avant-eau'); if (eau('fermer', { d, i0, o: lieuOrbe() }, { debut: () => effacerContenu(p, () => { p.hidden = true; }), choc: () => { navigator.vibrate?.(8); reveilOrbe(); orbes.forEach(x => x.pression()); }, fin: libre })) return;
       libre(); if (mouvementReduit()) { p.hidden = true; return; }
       p.classList.add('se-ferme'); setTimeout(() => { p.hidden = true; p.classList.remove('se-ferme'); }, 200); return;
     }
-    $('#ia-mini')?.remove(); document.body.classList.remove('conversation-rangee'); accueilAssistant();
+    perle()?.remove(); document.body.classList.remove('conversation-rangee'); accueilAssistant();
     const orbe = lieuOrbe(); p.classList.remove('ouvre', 'se-ferme'); p.hidden = false; orbes.forEach(x => x.pression());
     const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p)), montre = montrerContenu(p); p.classList.add('eau');
     const versee = arrivee ? arrivee(d, i0, montre) : eau('ouvrir', { o: orbe, d, i0 }, { ...montre, debut: () => { document.body.classList.add('orbe-eau'); document.body.classList.add('assistant-ouvert'); }, fin: () => { montre.fin(); libre(); } });
@@ -1799,7 +1791,6 @@
     if (!mouvementReduit()) setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => window.RFEau?.preparer()), 2500);
     bouton.onclick = () => basculerAssistant($('#assistant').hidden);
     $('#assistant-ranger').onclick = () => ranger();
-    addEventListener('resize', () => { const m = $('#ia-mini'); if (!m) return; const r = rectMini(); Object.assign(m.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.l}px` }); });
     $('#assistant-fermer').onclick = () => petitEcran() && historique.length ? ranger() : basculerAssistant(false);
     orbeDeplacable(bouton); poigneePanneau($('#assistant')); suivreClavier($('#assistant'));
     $('#assistant-messages').addEventListener('click', e => {

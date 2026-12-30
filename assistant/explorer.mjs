@@ -73,7 +73,7 @@ export async function dossierExploration(sujet, { tavilyCle = '', etape = () => 
     wikipedia(sujet).catch(() => null),
     rechercheWeb([`${sujet} histoire chiffres clés`, `${sujet} actualité 2026`], { tavilyCle, n: 8 }).catch(() => [])
   ]);
-  etape(`${[wiki && 'Wikipédia', web.length && `${web.length} pages web`].filter(Boolean).join(' et ') || 'Peu de sources'} : l’IA écrit la frise, les chapitres et les chiffres…`);
+  etape(`${[wiki && 'Wikipédia', web.length && `${web.length} page${web.length > 1 ? 's' : ''} web`].filter(Boolean).join(' et ') || 'Peu de sources'} : l’IA écrit la frise, les chapitres et les chiffres…`);
   return { wiki, web };
 }
 

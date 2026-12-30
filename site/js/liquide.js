@@ -82,24 +82,19 @@ void main(){
   }
   const duree = (dist, vite, a, b) => borne(Math.abs(dist) * vite, a, b);
   const SCENES = {
-    /* La fenêtre se rassemble en goutte, file vers la barre du site, s'y écrase, s'étale, pend, se détache et devient petite fenêtre. */
-    envol({ d, m, i0, i1, plafond, vl }) {
-      const R = RG, A = d.l / 2, B = d.h / 2, cy = d.y + B, lm = m.l / 2, hm = m.h / 2, ym = m.y + hm, xm = m.x + lm, cx = xm, yg = d.y + d.h * .56, y2 = plafond + R * .72;
-      const t1 = 255, vol = duree(yg - y2, .56, 230, 350), t2 = t1 + vol, tf = t2 + 650, mi = t1 + vol * .5, vit = 1.75, large = Math.min(cx - 12, vl - cx - 12, lm + 34);
-      const x0 = d.x + A, xg = mel(x0, cx, Math.abs(x0 - cx) > 120 ? .1 : 1), x = piste([0, x0], [t1 - 30, xg, (cx - xg) / vol * .35], [t1 + vol * .62, mel(xg, cx, .78)], [t2, cx], [tf, xm]);
-      const b = piste([0, B], [55, B * .985], [t1 - 45, R * .9], [t1 + 30, R * .95], [mi, R * 1.12], [t2 - 22, R * 1.16], [t2, R * .72, -.62], [t2 + 60, 10.5], [t2 + 130, 9.5], [t2 + 330, hm * 1.1], [t2 + 440, hm * .965], [t2 + 545, hm * 1.008], [tf, hm]);
-      const a = piste([0, A], [55, A * .985], [t1 - 45, R * 1.1], [t1 + 30, R], [mi, R * .95], [t2 - 22, R * .96], [t2, R * 1.4, 1.1], [t2 + 120, large], [t2 + 285, lm * .84], [t2 + 415, lm * 1.024], [t2 + 535, lm * .995], [tf, lm]);
-      const y1 = piste([0, cy], [t1 - 45, yg + 11], [t1 + 5, yg + 12], [t2 - 22, plafond + R * 1.16, -vit], [t2, y2, -.62]), bas = piste([t2 + 115, 0], [t2 + 340, 1.05], [t2 + 455, .988], [tf, 1]);
-      const y = t => t < t2 ? y1(t) : mel(plafond + b(t), ym, bas(t));
-      const fl = piste([t2 + 50, large * .9], [t2 + 170, large * .74], [t2 + 330, 20], [t2 + 405, 4]), fh = piste([t2 + 40, 0], [t2 + 100, 5.5], [t2 + 290, 4], [t2 + 400, 0]);
-      const queue = trainee(x, y, R, t1 + 5, t2, t2 + 150), gerbe = eclats(cx, plafond + 6, 1, t2, t => [x(t), y(t)], 9, 1), perle = piste([t2 + 300, 0], [t2 + 350, 4.6], [t2 + 470, 3], [t2 + 520, 0]), chuteP = piste([t2 + 300, 0], [t2 + 500, 1]);
-      const F = piste([0, 1], [25, 1], [200, 0], [t2 + 225, 0], [tf - 95, 1]), M = piste([0, 1], [120, 0], [t2 + 380, 0], [tf - 60, 1]), H = piste([0, 1], [170, 0], [tf - 230, 0], [tf, 1]);
-      const E = piste([0, .08], [200, .75], [t2 - 40, 1.05], [t2 + 60, 1.3], [t2 + 260, .8], [tf - 80, .06]), W = piste([0, 0], [150, 1.1], [t1 + 80, .8], [t2 + 60, 2.2], [t2 + 260, 1.6], [tf - 130, 0]), K = piste([0, 12], [180, 26], [mi, 19], [t2, 24], [t2 + 250, 36], [tf, 8]);
-      const ox = piste([0, i0.x - (d.x + A)], [190, 0], [t2 + 235, 0], [tf - 95, i1.x - xm]), oy = piste([0, i0.y - cy], [190, 0]), oz = piste([0, i0.r], [160, R * .6], [t2 + 235, R * .6], [tf - 80, i1.r]), c = piste([0, d.r], [100, Math.min(A, B) * .5], [180, R * 1.2], [tf - 200, R], [tf, m.r]);
-      return { duree: tf, faits: { choc: t2 - 8, texte: tf - 215 }, etat: t => {
-        const X = x(t), Y = y(t), aa = a(t), bb = b(t), h = fh(t), g = [...queue(t), ...gerbe(t)], pr = perle(t); if (pr > .3) g.push([X, mel(plafond + 7, Y - bb, chuteP(t)), pr]);
-        return { b: [X, Y, aa, bb], c: c(t), l: [cx, plafond + h, fl(t), h], g, k: K(t), f: F(t), m: M(t), e: E(t), w: W(t), h: H(t), v: queue.vie(t), o: [X + ox(t), Y + oy(t), oz(t)] };
-      } };
+    /* La fenêtre se rassemble en goutte, file taper le milieu de la barre du site, s'y étale, et la barre la boit : elle devient la perle de la barre. */
+    envol({ d, i0, but, plafond, vl }) {
+      const R = RG, A = d.l / 2, B = d.h / 2, cy = d.y + B, cx = but, yg = d.y + d.h * .56, y2 = plafond + R * .72;
+      const t1 = 255, vol = duree(Math.hypot(yg - y2, (d.x + A - cx) * .6), .56, 230, 380), t2 = t1 + vol, tf = t2 + 400, mi = t1 + vol * .5, vit = 1.75, large = Math.min(cx - 12, vl - cx - 12, 170);
+      const x0 = d.x + A, xg = mel(x0, cx, Math.abs(x0 - cx) > 120 ? .1 : 1), x = piste([0, x0], [t1 - 30, xg, (cx - xg) / vol * .35], [t1 + vol * .62, mel(xg, cx, .78)], [t2, cx], [tf, cx]);
+      const b = piste([0, B], [55, B * .985], [t1 - 45, R * .9], [t1 + 30, R * .95], [mi, R * 1.12], [t2 - 22, R * 1.16], [t2, R * .72, -.62], [t2 + 60, 9.5], [t2 + 140, 7.5], [t2 + 330, .6], [tf, .01]);
+      const a = piste([0, A], [55, A * .985], [t1 - 45, R * 1.1], [t1 + 30, R], [mi, R * .95], [t2 - 22, R * .96], [t2, R * 1.4, 1.1], [t2 + 130, large], [t2 + 330, large * .9], [tf, large * .8]);
+      const y1 = piste([0, cy], [t1 - 45, yg + 11], [t1 + 5, yg + 12], [t2 - 22, plafond + R * 1.16, -vit], [t2, y2, -.62]), monte = piste([t2 + 120, 0], [tf, -9]), y = t => t < t2 ? y1(t) : plafond + b(t) + monte(t);
+      const fl = piste([t2 + 50, large * .9], [t2 + 170, large * .8], [t2 + 330, large * .5], [tf, 4]), fh = piste([t2 + 40, 0], [t2 + 100, 6], [t2 + 240, 3.5], [t2 + 360, 0]);
+      const queue = trainee(x, y, R, t1 + 5, t2, t2 + 130), gerbe = eclats(cx, plafond + 6, 1, t2, t => [x(t), plafond], 8, .9, 210);
+      const F = piste([0, 1], [25, 1], [200, 0]), M = piste([0, 1], [120, 0]), H = piste([0, 1], [170, 0]), E = piste([0, .08], [200, .75], [t2 - 40, 1.05], [t2 + 60, 1.35], [t2 + 260, .9], [tf, .1]), W = piste([0, 0], [150, 1.1], [t1 + 80, .8], [t2 + 60, 2.2], [t2 + 260, 1.6], [tf, .4]), K = piste([0, 12], [180, 26], [mi, 19], [t2, 24], [t2 + 250, 30], [tf, 12]);
+      const ox = piste([0, i0.x - x0], [190, 0]), oy = piste([0, i0.y - cy], [190, 0]), oz = piste([0, i0.r], [160, R * .6]), c = piste([0, d.r], [100, Math.min(A, B) * .5], [180, R * 1.2], [tf, R]);
+      return { duree: tf, sortie: [0, 90], faits: { choc: t2 - 8 }, etat: t => { const X = x(t), Y = y(t); return { b: [X, Y, a(t), Math.max(.01, b(t))], c: c(t), l: [cx, plafond + fh(t), fl(t), fh(t)], g: [...queue(t), ...gerbe(t)], k: K(t), f: F(t), m: M(t), e: E(t), w: W(t), h: H(t), v: queue.vie(t), o: [X + ox(t), Y + oy(t), oz(t)] }; } };
     },
     /* La petite fenêtre se gonfle en goutte, tombe, et s'ouvre en grande fenêtre là où elle atterrit. */
     chute({ m, d, i1, i0, vl }) {
@@ -121,15 +116,15 @@ void main(){
       const ox = piste([0, 0], [170, 0], [tf - 120, i0.x - cx]), oy = piste([0, 0], [170, 0], [tf - 120, i0.y - cy]), oz = piste([0, r * .7], [tf - 120, i0.r]), c = piste([0, r * 1.3], [170, r * 1.4], [330, Math.min(A, B) * .62], [tf - 95, d.r]);
       return { duree: tf, faits: { texte: tf - 290 }, etat: t => { const X = x(t), Y = y(t), g = queue(t), q = reste(t); if (q > .3) g.push([mel(o.x, X, glisse(t)), mel(o.y, Math.min(o.y, Y + b(t) * .8), glisse(t)), q]); return { b: [X, Y, a(t), b(t)], c: c(t), g, k: K(t), f: F(t), m: M(t), e: E(t), w: W(t), h: H(t), v: queue.vie(t), o: [X + ox(t), Y + oy(t), oz(t)] }; } };
     },
-    /* La fenêtre se rassemble en goutte et retombe dans l'orbe, qui tremble un peu en la recevant. */
+    /* La fenêtre se rassemble en goutte et tombe à sa place. À l'instant du choc, c'est la vraie orbe qui encaisse et rebondit : on ne passe jamais d'un dessin à l'autre à l'arrêt. */
     fermer({ d, i0, o }) {
-      const r = o.r, A = d.l / 2, B = d.h / 2, cx = d.x + A, cy = d.y + B, dist = Math.hypot(o.x - cx, o.y - cy), t1 = 240, vol = duree(dist, .62, 170, 380), t2 = t1 + vol, tf = t2 + 230, mi = t1 + vol * .45, loin = dist > 330, xg = mel(cx, o.x, loin ? .06 : .3), yg = mel(cy, o.y, loin ? .02 : .25);
-      const x = piste([0, cx], [t1, xg, (o.x - xg) / vol * .5], [t2, o.x]), y = piste([0, cy], [t1 - 30, yg - 5], [t1, yg - 4], [t2, o.y, 1.1], [t2 + 60, o.y + 5], [t2 + 140, o.y - 1.5], [tf, o.y]);
-      const a = piste([0, A], [55, A * .985], [t1 - 20, r * 1.03], [mi, r * .93], [t2, r * .95], [t2 + 65, r * 1.05], [t2 + 145, r * .985], [tf, r]), b = piste([0, B], [55, B * .985], [t1 - 20, r * .97], [mi, r * 1.13], [t2, r * 1.07], [t2 + 65, r * .93], [t2 + 145, r * 1.02], [tf, r]);
+      const r = o.r, A = d.l / 2, B = d.h / 2, cx = d.x + A, cy = d.y + B, dist = Math.hypot(o.x - cx, o.y - cy), t1 = 240, vol = duree(dist, .62, 170, 380), t2 = t1 + vol, tf = t2 + 1, mi = t1 + vol * .45, loin = dist > 330, xg = mel(cx, o.x, loin ? .06 : .3), yg = mel(cy, o.y, loin ? .02 : .25);
+      const x = piste([0, cx], [t1, xg, (o.x - xg) / vol * .5], [t2, o.x]), y = piste([0, cy], [t1 - 30, yg - 5], [t1, yg - 4], [t2, o.y, 1.1]);
+      const a = piste([0, A], [55, A * .985], [t1 - 20, r * 1.03], [mi, r * .93], [t2, r * .96]), b = piste([0, B], [55, B * .985], [t1 - 20, r * .97], [mi, r * 1.13], [t2, r * 1.05]);
       const queue = trainee(x, y, r * .95, t1 - 25, t2 - 20, t2 + 60);
-      const F = piste([0, 1], [20, 1], [185, 0]), M = piste([0, 1], [110, 0]), H = piste([0, 1], [160, 0]), E = piste([0, .08], [180, .75], [t2 + 30, .9], [tf, .4]), W = piste([0, 0], [130, 1.2], [t2, .8], [t2 + 120, 0]), K = piste([0, 12], [180, 26], [mi, 19], [tf, 16]);
+      const F = piste([0, 1], [20, 1], [185, 0]), M = piste([0, 1], [110, 0]), H = piste([0, 1], [160, 0]), E = piste([0, .08], [180, .75], [t2, .95]), W = piste([0, 0], [130, 1.2], [t2, .8]), K = piste([0, 12], [180, 26], [mi, 19], [t2, 16]);
       const ox = piste([0, i0.x - cx], [180, 0]), oy = piste([0, i0.y - cy], [180, 0]), oz = piste([0, i0.r], [160, r * .6]), c = piste([0, d.r], [95, Math.min(A, B) * .5], [170, r * 1.3]);
-      return { duree: tf, sortie: [90, 260], faits: { choc: t2 - 6 }, etat: t => { const X = x(t), Y = y(t); return { b: [X, Y, a(t), b(t)], c: c(t), g: queue(t), k: K(t), f: F(t), m: M(t), e: E(t), w: W(t), h: H(t), v: queue.vie(t), o: [X + ox(t), Y + oy(t), oz(t)] }; } };
+      return { duree: tf, sortie: [0, 90], faits: { choc: t2 - 16 }, etat: t => { const X = x(t), Y = y(t); return { b: [X, Y, a(t), b(t)], c: c(t), g: queue(t), k: K(t), f: F(t), m: M(t), e: E(t), w: W(t), h: H(t), v: queue.vie(t), o: [X + ox(t), Y + oy(t), oz(t)] }; } };
     },
   };
   /* Le dessin, une image par rafraîchissement de l'écran. `dire` prévient la page : debut, choc, texte, fin, vide, panne. */
