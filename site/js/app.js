@@ -1993,12 +1993,14 @@
     const avait = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update().catch(() => {})).catch(() => {});
     let recharge = false;
-    // nouvelle version du site : rechargement immédiat seulement si la page vient de s'ouvrir ; sinon, discrètement,
+    // nouvelle version du site : jamais pendant l'ouverture (elle rejouait deux fois) ; seulement, discrètement,
     // au prochain changement de page (plus de panneau qui se ferme tout seul pendant qu'on l'utilise)
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!avait || recharge) return; recharge = true;
-      if (performance.now() < 4000 && !document.querySelector('#assistant:not([hidden])')) { location.reload(); return; }
-      addEventListener('hashchange', () => { if (document.querySelector('#assistant:not([hidden])')) return; location.reload(); });
+      const libre = () => !document.querySelector('#assistant:not([hidden])');
+      addEventListener('hashchange', () => { if (libre()) location.reload(); });
+      // appli rangée en arrière-plan sur l'accueil : elle se met à jour sans qu'on la voie faire
+      document.addEventListener('visibilitychange', () => { if (document.hidden && libre() && !document.querySelector('.lecteur') && !window.speechSynthesis?.speaking && /^#?\/?$/.test(location.hash)) location.reload(); });
     });
   }
   let invitation = null;
@@ -2051,7 +2053,9 @@
     if (b && voixSite[id]?.d && !$('.duree', b)) b.insertAdjacentHTML('beforeend', ` <small class="duree">${Math.max(1, Math.round(voixSite[id].d / 60))} min</small>`);
   }
   async function charger(f, defaut) {
-    const reseau = fetch(`data/${f}?v=${Date.now() / 6e4 | 0}`).then(r => r.ok ? r.json() : defaut).catch(() => defaut);
+    const avance = f === 'une.json' && window.RADAR_UNE; if (avance) window.RADAR_UNE = null;
+    const adresse = `data/${f}?v=${Date.now() / 6e4 | 0}`; charger.adresses[f] = adresse;
+    const reseau = avance ? avance.then(d => d ?? defaut) : fetch(adresse).then(r => r.ok ? r.json() : defaut).catch(() => defaut);
     // ouverture de l'appli : si Internet traîne, la dernière version gardée en mémoire s'affiche tout de suite et la nouvelle suit
     if (racine.classList.contains('attend') && 'caches' in window) {
       const garde = new Promise(ok => setTimeout(() => ok(null), 220)).then(() => caches.match(new URL(`data/${f}`, location.href).href)).then(r => r?.ok ? r.json() : null).catch(() => null);
@@ -2060,6 +2064,7 @@
     }
     return reseau;
   }
+  charger.adresses = {};
   function horsLigne() {
     const maj = () => document.body.classList.toggle('hors-ligne', !navigator.onLine);
     addEventListener('online', maj); addEventListener('offline', () => { maj(); toast('Hors connexion : les articles déjà chargés restent lisibles'); }); maj();
@@ -2192,6 +2197,8 @@
       const connus = new Set(etat.articles.map(a => a.id)), nouveaux = t.articles.filter(a => !connus.has(a.id)).length, affichee = etat.meta?.derniereMiseAJour;
       Object.assign(etat, t); etat.leger = false; listeProduits();
       if (nouveaux && affichee !== t.meta?.derniereMiseAJour) boutonNouveautes(nouveaux);
+      // première visite : ces gros fichiers sont rangés pour la lecture hors connexion, sans être retéléchargés
+      navigator.serviceWorker?.ready.then(reg => reg.active?.postMessage({ lourdes: charger.adresses })).catch(() => {});
     };
     etat.complet = essayer();
   }

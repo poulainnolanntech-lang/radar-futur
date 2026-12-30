@@ -2,12 +2,14 @@
 // Pages, styles et scripts : la version en mémoire tout de suite, mise à jour en arrière-plan.
 // Données (articles, tests...) : le réseau d'abord, la mémoire si pas de connexion.
 // V doit être la même que le « ?v= » des fichiers dans index.html : ainsi un ancien fichier ne se mélange jamais au nouveau.
-const V = '2026-12-30-r60';
+const V = '2026-12-30-r61';
 const VERSION = `rf-${V}`;
 const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/trouver.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/liquide.js?v=${V}`, `js/extras.js?v=${V}`, `js/explorer.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-2.webp', 'images-site/icone-assistant.webp',
   'images-site/orbe-ia-grande.webp', 'images-site/logo-site.webp', 'images-site/logo-ouverture.webp', 'mentions-legales.html', '404.html'];
-const DONNEES = ['data/une.json', 'data/articles.json', 'data/rubriques.json', 'data/tests.json', 'data/comparatifs.json', 'data/meta.json', 'data/brief.json'];
+// À l'installation : seulement ce qu'il faut pour ouvrir l'accueil. Les gros fichiers (8 Mo) suivent, une fois l'accueil affiché.
+const DONNEES = ['data/une.json', 'data/rubriques.json', 'data/meta.json', 'data/brief.json'];
+const LOURDES = ['data/articles.json', 'data/tests.json', 'data/comparatifs.json'];
 
 // Sécurité : si la mémoire du navigateur se bloque (ça arrive, surtout sur téléphone), on n'attend jamais plus de quelques
 // secondes : on passe directement par Internet. Avant, une mémoire bloquée affichait « Site inaccessible ».
@@ -43,12 +45,14 @@ self.addEventListener('fetch', e => {
   else if (url.pathname.includes('/a/') || url.pathname.endsWith('rss.xml')) return;      // pages de partage et flux : toujours le réseau
   else e.respondWith(memoireEtMiseAJour(req));
 });
-// La page elle-même : Internet d'abord (toujours la dernière version), la mémoire si pas de connexion ou si c'est trop lent
+// La page elle-même : la mémoire tout de suite (ouverture instantanée, même avec un réseau lent). Une nouvelle version du site
+// s'installe toujours en arrière-plan avec ce fichier : sa page est rangée avec elle, on ne mélange donc jamais deux versions.
 async function page(req) {
-  const c = await ouvrir();
+  const c = await ouvrir(), accueil = new URL(req.url).pathname.replace(/index\.html$/, '') === new URL(self.registration.scope).pathname;
+  if (accueil) { const m = await chercher(c, 'index.html'); if (m) return m; }
   try {
     const r = await delai(fetch(req), 6000, null);
-    if (r && (r.ok || r.type === 'opaqueredirect')) { if (r.ok && !r.redirected) ranger(c, 'index.html', r.clone()); return r; }
+    if (r && (r.ok || r.type === 'opaqueredirect')) { return r; }
     if (r) return r;
   } catch { /* hors connexion */ }
   return (await chercher(c, req, { ignoreSearch: true })) || (await chercher(c, 'index.html')) || fetch(req);
@@ -91,7 +95,7 @@ self.addEventListener('notificationclick', e => {
 // Mise à jour en arrière-plan (navigateurs qui le permettent, application installée) : on récupère les nouveaux articles
 self.addEventListener('periodicsync', e => {
   if (e.tag !== 'articles') return;
-  e.waitUntil(caches.open(VERSION).then(c => Promise.all(DONNEES.map(f => fetch(f, { cache: 'no-store' }).then(r => r.ok && c.put(f, r)).catch(() => {})))));
+  e.waitUntil(caches.open(VERSION).then(c => Promise.all([...DONNEES, ...LOURDES].map(f => fetch(f, { cache: 'no-store' }).then(r => r.ok && c.put(f, r)).catch(() => {})))));
 });
 // Les images déjà vues restent disponibles ; on limite la mémoire à environ 300 images
 let nettoyage = 0;
@@ -103,4 +107,11 @@ async function nettoyerImages() {
   // les images d'autres sites prennent beaucoup de place en mémoire (réponses « opaques ») : on en garde moins
   for (const r of [...ici.slice(0, Math.max(0, ici.length - 300)), ...ailleurs.slice(0, Math.max(0, ailleurs.length - 160))]) await c.delete(r);
 }
-self.addEventListener('message', e => { if (e.data === 'nettoyer') nettoyerImages(); });
+self.addEventListener('message', e => {
+  if (e.data === 'nettoyer') nettoyerImages();
+  // lecture hors connexion : les gros fichiers, déjà téléchargés par la page, sont rangés sans rien retélécharger
+  if (e.data?.lourdes) e.waitUntil(ouvrir().then(c => c && Promise.all(LOURDES.map(async f => {
+    if (await c.match(f)) return;
+    const r = await fetch(new Request(String(e.data.lourdes[f.slice(5)] || f), { cache: 'force-cache' })).catch(() => null); if (r?.ok) await c.put(f, r).catch(() => {});
+  }))));
+});
