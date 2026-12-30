@@ -35,6 +35,12 @@ if (action === 'valider' || action === 'rejeter') {
   const art = publies.find(a => a.id === id);
   if (!art) { console.log(`Article ${id} introuvable parmi les articles publiés.`); process.exit(3); }
   if (action === 'une') art.niveau = 'exceptionnel';
+  if (action === 'retirer') {
+    // noté dans les réglages : un passage du robot commencé avant la décision ne peut pas remettre l'article en ligne
+    const f = join(RACINE, 'config/reglages.json'), t = await readFile(f, 'utf8');
+    if (!t.includes(`"${id}"`)) await writeFile(f, t.replace(/("retires": \[)(\s*)(\]?)/, (_, d, e, fin) => fin ? `${d}"${id}"]` : `${d}${e}"${id}",${e || ' '}`));
+    JSON.parse(await readFile(f, 'utf8'));
+  }
   await ecrire('articles.json', action === 'retirer' ? publies.filter(a => a.id !== id) : publies);
 }
 console.log(`Fait : ${action} ${id}`);

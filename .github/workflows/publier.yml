@@ -1,0 +1,70 @@
+# Met en ligne la DERNIÈRE version du site (branche main) avec les voix des articles.
+# Un seul endroit publie : le robot, les voix, les décisions et les installations demandent tous cette publication.
+# Avant, chacun publiait de son côté et deux mises en ligne au même moment se refusaient l'une l'autre.
+# Une publication en attente peut être remplacée par une plus récente : elle prend de toute façon la dernière version.
+name: Publication du site
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/publier.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: publication-du-site
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.un.outputs.page_url || steps.deux.outputs.page_url || steps.trois.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # la version du moment, pas celle du déclenchement
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Préparer le site
+        run: |
+          node robot/controle.mjs
+          node robot/une.mjs   # version légère de l'accueil (ouverture rapide), jamais dans l'historique
+          mkdir -p site/audio
+          for i in 1 2 3; do
+            if git fetch -q --depth=1 origin audio; then git archive FETCH_HEAD | tar -x -C site/audio; break; fi
+            sleep 5
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      # GitHub met parfois quelques secondes à voir le paquet qu'on vient d'envoyer (« No artifacts named github-pages »)
+      - name: Attendre que le paquet soit visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 12); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages")] | length' || echo 0)
+            [ "$n" -ge 1 ] && exit 0
+            sleep 5
+          done
+          echo "Paquet pas encore visible : on essaie quand même."
+      - id: un
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.un.outcome == 'failure'
+        run: sleep 25
+      - id: deux
+        if: steps.un.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deux.outcome == 'failure'
+        run: sleep 60
+      - id: trois
+        if: steps.deux.outcome == 'failure'
+        uses: actions/deploy-pages@v4

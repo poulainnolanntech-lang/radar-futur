@@ -217,12 +217,8 @@ def principal():
     (DOSSIER / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"{faits} voix créée(s), {len(index)} article(s) avec voix, {len(a_faire) - faits} en attente.")
     publier_branche()
-    # copie dans le site pour la publication de ce passage
-    cible = RACINE / "site" / "audio"
-    cible.mkdir(parents=True, exist_ok=True)
-    for f in DOSSIER.iterdir():
-        if f.is_file():
-            shutil.copy2(f, cible / f.name)
+    if faits:
+        (RACINE / "voix-nouveau").write_text(str(faits))   # voix.yml demande alors la publication du site
 
 
 if __name__ == "__main__":

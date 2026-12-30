@@ -6,29 +6,23 @@ on:
   schedule:
     - cron: "7,27,47 * * * *"
   workflow_dispatch:        # bouton "Run workflow" dans l'onglet Actions
-  push:
-    branches: [main]
-    paths: ["site/**", ".github/workflows/robot.yml"]
 
 permissions:
   contents: write           # enregistrer les nouveaux articles
-  actions: write            # relancer le robot (relais)
-  pages: write              # publier le site
-  id-token: write
+  actions: write            # relancer le robot (relais), demander la publication et les voix
 
 concurrency:
-  group: ${{ github.event_name == 'push' && 'radar-futur-publication' || 'radar-futur' }}   # une modification du site n'annule jamais le relais
+  group: radar-futur
   cancel-in-progress: false
 
 jobs:
   robot:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main              # la version du moment : un passage qui a attendu son tour repartait sinon d'une version périmée
 
       - uses: actions/setup-node@v4
         with:
@@ -37,14 +31,12 @@ jobs:
       # La memoire du robot (2 Mo, change a chaque passage) vit dans une branche a part, remplacee a chaque fois :
       # avant, chaque passage en ajoutait une copie dans l'historique et le depot grossissait de plus de 10 Mo par jour.
       - name: Reprendre la memoire du robot
-        if: github.event_name != 'push'
         run: |
           mkdir -p data
           for i in 1 2 3; do git fetch -q --depth=1 origin memoire && break; sleep 5; done
           git show FETCH_HEAD:etat.json > data/etat.json && node -e "JSON.parse(require('fs').readFileSync('data/etat.json','utf8'))"
 
       - name: Lancer le robot
-        if: github.event_name != 'push'
         run: node robot/lancer.mjs
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}         # IA gratuite principale (Groq)
@@ -58,50 +50,29 @@ jobs:
 
       - name: Enregistrer les nouveaux articles
         id: enregistrer
-        if: github.event_name != 'push'
         run: |
-          git config user.name "robot-radar-futur"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          code=0; bash robot/enregistrer.sh "Robot : nouvelles actualites" site || code=$?
+          if [ "$code" -eq 0 ]; then echo "publier=oui" >> "$GITHUB_OUTPUT"; elif [ "$code" -ne 10 ]; then exit "$code"; fi
+          # la mémoire n'est gardée qu'une fois les articles enregistrés : sinon un envoi raté les ferait oublier pour toujours
           b=$(git hash-object -w data/etat.json); t=$(printf '100644 blob %s\tetat.json\n' "$b" | git mktree); c=$(git commit-tree "$t" -m "Memoire du robot")
-          for i in 1 2 3; do git push -qf origin "$c:refs/heads/memoire" && break; sleep 5; done
-          git add -A site data
-          if git diff --staged --quiet -- site; then
-            echo "Rien de nouveau a publier."
-            echo "publier=non" >> "$GITHUB_OUTPUT"
-          else
-            git commit -q -m "Robot : nouvelles actualites"
-            git pull --rebase -q
-            git push -q
-            echo "publier=oui" >> "$GITHUB_OUTPUT"
-          fi
+          for i in 1 2 3 4; do git push -qf origin "$c:refs/heads/memoire" && exit 0; sleep 5; done
+          echo "::warning::Mémoire du robot non enregistrée"
 
-      - name: Ajouter les voix des articles
-        if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
-        run: |
-          node robot/une.mjs || true   # version legere de l'accueil (ouverture rapide), fabriquee a la publication : jamais dans l'historique
-          mkdir -p site/audio
-          if git fetch --depth=1 origin audio 2>/dev/null; then git archive FETCH_HEAD | tar -x -C site/audio; fi
-      - uses: actions/configure-pages@v5
-        if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
-        with:
-          path: site
-      - id: deploiement
-        if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
-        uses: actions/deploy-pages@v4
-      - name: Lancer la voix des nouveaux articles
-        if: github.event_name != 'push' && steps.enregistrer.outputs.publier == 'oui'
+      - name: Demander la publication et la voix des nouveaux articles
+        if: steps.enregistrer.outputs.publier == 'oui'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run voix.yml --ref main || echo "Voix pas encore installee"
+        run: |
+          for w in publier.yml voix.yml; do
+            for i in 1 2 3; do gh workflow run "$w" --repo "$GITHUB_REPOSITORY" --ref main && break; sleep 10; done
+          done
 
   # Relais : GitHub declenche mal les passages programmes sur certains depots.
   # Apres chaque passage, on attend 4 minutes puis on relance le robot (environ toutes les 5 a 8 minutes),
   # sauf si un autre passage est deja prevu ou en cours (une seule chaine a la fois).
   relais:
     needs: robot
-    if: always() && github.event_name != 'push'
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

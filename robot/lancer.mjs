@@ -141,7 +141,8 @@ async function principal() {
   // Modèles d'IA : liste et rangement automatiques (mis à jour chaque semaine), quotas réels appris
   Object.assign(quotasAppris, etat.quotasAppris || {});
   definirModeles((await chargerModeles(DOSSIER)).map(m => quotasAppris[m.cle] ? { ...m, rpd: quotasAppris[m.cle] } : m));
-  let publies = await lireJSON(join(DOSSIER, 'articles.json'), []);
+  // un fichier d'articles présent mais illisible arrête le passage : repartir de zéro viderait le site
+  let publies = await readFile(join(DOSSIER, 'articles.json'), 'utf8').then(JSON.parse, e => { if (e.code === 'ENOENT') return []; throw e; });
   let attente = await lireJSON(join(DOSSIER, 'en-attente.json'), []);
   publies = publies.filter(p => !estHorsSujet({ titre: p.titreOriginal || p.titre }, reglages) && !(reglages.retires || []).includes(p.id));
 

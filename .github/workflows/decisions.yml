@@ -10,11 +10,10 @@ on:
 permissions:
   contents: write
   issues: write
-  pages: write
-  id-token: write
+  actions: write            # demander la publication
 
 concurrency:
-  group: radar-futur
+  group: decision-${{ github.event.issue.number }}   # à part : dans la file du robot, un passage plus récent annulait la décision
   cancel-in-progress: false
 
 jobs:
@@ -22,34 +21,38 @@ jobs:
     if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'RADAR ')
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Appliquer la decision
-        run: node robot/decider.mjs && (node robot/une.mjs || true)
-        env:
-          CONSIGNE: ${{ github.event.issue.title }}
-
-      - name: Enregistrer
+      - name: Appliquer la decision et l'enregistrer
         run: |
           git config user.name "robot-radar-futur"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data
-          git diff --staged --quiet || (git commit -m "Administration : decision appliquee" && git pull --rebase && git push)
+          # toujours sur la derniere version : si le robot envoie au meme instant, la decision est reprise depuis le debut
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node robot/decider.mjs
+            node robot/controle.mjs
+            git add site/data config/reglages.json
+            if git diff --staged --quiet; then exit 0; fi
+            git commit -q -m "Administration : decision appliquee"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 3))
+          done
+          exit 1
+        env:
+          CONSIGNE: ${{ github.event.issue.title }}
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - id: deploiement
-        uses: actions/deploy-pages@v4
+      - name: Demander la publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for i in 1 2 3; do gh workflow run publier.yml --repo "$GITHUB_REPOSITORY" --ref main && break; sleep 10; done
 
       - name: Fermer la consigne
         if: always()

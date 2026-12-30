@@ -7,8 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  actions: write            # demander la publication
 concurrency:
   group: voix-articles
   cancel-in-progress: false
@@ -16,9 +15,10 @@ jobs:
   voix:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    environment: github-pages
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -42,15 +42,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # le brief du matin, une fois par jour
           VOIX_MINUTES: "30"
         run: python robot/voix.py
-      # Toujours publier la DERNIERE version du site (sinon une installation faite pendant la creation des voix etait ecrasee)
-      - name: Prendre la derniere version du site
-        run: |
-          git fetch -q origin main
-          git checkout -q origin/main -- site robot
-          node robot/une.mjs   # version legere de l'accueil, fabriquee a chaque publication
-      - name: Publier le site avec les voix
-        uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - uses: actions/deploy-pages@v4
+      - name: Demander la publication (seulement s'il y a de nouvelles voix)
+        if: hashFiles('voix-nouveau') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for i in 1 2 3; do gh workflow run publier.yml --repo "$GITHUB_REPOSITORY" --ref main && break; sleep 10; done

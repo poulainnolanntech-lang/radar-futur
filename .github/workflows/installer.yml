@@ -7,17 +7,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  actions: write
 concurrency:
   group: installation
   cancel-in-progress: false
 jobs:
   installer:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Decompresser
@@ -68,14 +64,7 @@ jobs:
             git commit -m "Videos d'arrivee meteo"
             for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
           fi
-      - name: Ajouter les voix des articles
-        run: |
-          node robot/une.mjs || true   # version legere de l'accueil, fabriquee a chaque publication
-          mkdir -p site/audio
-          if git fetch --depth=1 origin audio 2>/dev/null; then git archive FETCH_HEAD | tar -x -C site/audio; fi
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - id: deploiement
-        uses: actions/deploy-pages@v4
+      - name: Demander la publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for i in 1 2 3; do gh workflow run publier.yml --repo "$GITHUB_REPOSITORY" --ref main && break; sleep 10; done

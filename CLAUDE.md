@@ -4,6 +4,7 @@ Site d'actualité high-tech en HTML, CSS et JavaScript simples, sans compilation
 
 - `site/` : le site. `js/app.js` (pages, lecture, réglages), `js/extras.js` (météo, brief, notifications), `js/ouverture.js` (animation d'ouverture, WebGL dans un worker), `js/liquide.js` (goutte d'eau de l'assistant), `js/orbe.js`, `js/produits.js`, `js/explorer.js`, `sw.js` (hors ligne).
 - `robot/` : lit les flux, écrit les articles avec l'IA, prépare `site/data/`. `une.mjs` fabrique le petit fichier de l'accueil.
+- `.github/workflows/publier.yml` : la seule mise en ligne. Robot, voix, décisions et installations la demandent (`gh workflow run publier.yml`) ; ne jamais publier ailleurs. `robot/enregistrer.sh` envoie le travail du robot (sa version gagne sur les fichiers fabriqués : ne pas corriger `site/data/` à la main).
 - `assistant/`, `alertes/` : programmes Cloudflare (assistant, notifications).
 
 ## Mettre en ligne
