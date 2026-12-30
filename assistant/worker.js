@@ -663,6 +663,12 @@ async function listeVoix(env) {
   } catch { /* liste indisponible */ }
   return modelesVoix.liste.length ? modelesVoix.liste : ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'];
 }
+// Google rend un WAV avec d'autres informations après la voix : lues comme du son, elles faisaient un bruit de vieille radio
+export function sonSeul(b) {
+  const m = o => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]); if (b.length < 44 || m(0) !== 'RIFF') return b;
+  for (let i = 12; i + 8 <= b.length;) { const n = (b[i + 4] | b[i + 5] << 8 | b[i + 6] << 16 | b[i + 7] << 24) >>> 0; if (m(i) === 'data') return b.subarray(i + 8, n && i + 8 + n <= b.length ? i + 8 + n : b.length); i += 8 + n + (n & 1); }
+  return b.subarray(44);
+}
 function wav(pcm, frequence = 24000) {
   const t = new Uint8Array(44 + pcm.length), v = new DataView(t.buffer);
   const ecrire = (o, x) => { for (let i = 0; i < x.length; i++) t[o + i] = x.charCodeAt(i); };
@@ -674,7 +680,7 @@ async function voixDuSite(env, texte, h) {
   texte = coupe(String(texte || '').replace(/\s+/g, ' ').trim(), 2600);
   if (texte.length < 5) throw new Error('Texte vide');
   // même texte déjà lu : réponse en cache (n'use pas le quota)
-  const cle = new Request(`https://voix.radar-futur.invalid/${encodeURIComponent(norm(texte).slice(0, 180))}/${texte.length}`);
+  const cle = new Request(`https://voix2.radar-futur.invalid/${encodeURIComponent(norm(texte).slice(0, 180))}/${texte.length}`);
   const cache = caches.default, deja = await cache.match(cle);
   if (deja) return new Response(deja.body, { headers: { ...h, 'Content-Type': 'audio/wav' } });
   await lirePauses(env);
@@ -690,7 +696,7 @@ async function voixDuSite(env, texte, h) {
     const b64 = (await r.json())?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
     if (!b64) continue;
     const bin = atob(b64), pcm = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) pcm[i] = bin.charCodeAt(i);
-    const audio = wav(pcm);
+    const audio = wav(sonSeul(pcm));
     await cache.put(cle, new Response(audio, { headers: { 'Content-Type': 'audio/wav', 'Cache-Control': 'public, max-age=604800' } })).catch(() => {});
     return new Response(audio, { headers: { ...h, 'Content-Type': 'audio/wav' } });
   }

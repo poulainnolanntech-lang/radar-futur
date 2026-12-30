@@ -1485,10 +1485,10 @@
     document.addEventListener('pointermove', e => {
       const el = e.target.closest?.('.lentille');
       if (survole && survole !== el) { const a = aspi.get(survole); if (a) a.cible = 0; if (!boucle) boucle = requestAnimationFrame(animer); }
-      survole = el; if (!el || !el.dataset.lentille) return;
+      survole = el; if (!el || !el.dataset.lentille || el.id === 'entete') return;   // la barre du haut ne grossit pas ses boutons
       const r = el.getBoundingClientRect(); viser(el, e, Math.min(26, Math.min(r.width, r.height) * .42) * (e.buttons ? 1.5 : 1));
     }, { passive: true });
-    document.addEventListener('pointerdown', e => { const el = e.target.closest?.('.lentille'); if (el?.dataset.lentille) { const r = el.getBoundingClientRect(); viser(el, e, Math.min(40, Math.min(r.width, r.height) * .65)); } }, { passive: true });
+    document.addEventListener('pointerdown', e => { const el = e.target.closest?.('.lentille'); if (el?.dataset.lentille && el.id !== 'entete') { const r = el.getBoundingClientRect(); viser(el, e, Math.min(40, Math.min(r.width, r.height) * .65)); } }, { passive: true });
     document.addEventListener('pointerup', e => { for (const a of aspi.values()) a.cible = e.pointerType === 'mouse' ? a.cible * .5 : 0; if (!boucle) boucle = requestAnimationFrame(animer); }, { passive: true });
     const suivi = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(x => poser(x.target))) : null;
     function brancher() { if (!suivi) return; $$('.lentille:not([data-lentille-suivi])').forEach(el => { el.dataset.lentilleSuivi = '1'; suivi.observe(el); }); }
@@ -1657,11 +1657,11 @@
   // ce qui est écrit s'efface en même temps que la fenêtre devient goutte
   const effacerContenu = (e, apres) => { e.classList.add('eau'); e.classList.remove('avant-eau'); const l = [...e.children].map(x => x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 95, easing: 'ease-out', fill: 'forwards' })); setTimeout(() => { apres(); l.forEach(x => x.cancel()); e.classList.remove('eau'); }, 110); };
   const montrerContenu = e => ({ debut: () => {}, texte: () => e.classList.add('eau-texte'), fin: () => { e.classList.remove('eau', 'eau-texte'); e.classList.add('eau-fin'); }, vide: () => e.classList.remove('eau-fin') });
-  // au téléphone : au milieu, sous la barre ; à l'ordinateur : à l'aplomb de la fenêtre, pour que la goutte monte droit
-  const rectMini = d => { const q = $('#entete').getBoundingClientRect(), grand = !petitEcran(), l = grand ? 312 : Math.min(innerWidth - 24, 286), x = grand ? Math.max(q.left + 8, Math.min(q.right - l - 8, d ? d.x + d.l / 2 - l / 2 : q.right)) : (innerWidth - l) / 2; return { x, y: Math.max(12, q.bottom) + 10, l, h: 54, r: 27 }; };
+  // au milieu, sous la barre du site : c'est là que la goutte vient taper
+  const rectMini = () => { const q = $('#entete').getBoundingClientRect(), l = petitEcran() ? Math.min(innerWidth - 24, 286) : 312, x = q.left + (q.width - l) / 2; return { x, y: Math.max(12, q.bottom) + 10, l, h: 54, r: 27 }; };
   function ranger(mot = '') {
     const p = $('#assistant'); if (!p || p.hidden) return;
-    const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p)), m = rectMini(d);
+    const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p)), m = rectMini();
     $('#assistant-question').blur(); $('#assistant-ouvrir').setAttribute('aria-expanded', 'false');
     document.body.classList.remove('assistant-ouvert'); document.body.classList.add('conversation-rangee'); orbes.forEach(x => x.eveil(false));
     const derniere = mot || [...historique].reverse().find(x => x.role === 'user')?.content || 'Votre conversation';
@@ -1675,7 +1675,7 @@
   }
   // fermée pour de bon : la petite fenêtre retombe en goutte dans l'orbe
   // sous la goutte qui s'efface, la vraie orbe est déjà là : elle prend sa lumière petit à petit
-  const reveilOrbe = () => { if (petitEcran() && !mouvementReduit()) $('#assistant-ouvrir').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.3, 0, .3, 1)' }); };
+  const reveilOrbe = () => { if (!mouvementReduit()) $('#assistant-ouvrir').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); };
   function jeterMini(mini) {
     const d = cadre(mini, 27), i0 = centre($('.icone-ia', mini)), o = lieuOrbe(), fin = () => { document.body.classList.remove('orbe-eau'); reveilOrbe(); };
     mini.removeAttribute('id'); mini.classList.add('avant-eau'); document.body.classList.add('orbe-eau'); document.body.classList.remove('conversation-rangee');
@@ -1799,7 +1799,7 @@
     if (!mouvementReduit()) setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => window.RFEau?.preparer()), 2500);
     bouton.onclick = () => basculerAssistant($('#assistant').hidden);
     $('#assistant-ranger').onclick = () => ranger();
-    addEventListener('resize', () => { const m = $('#ia-mini'); if (!m) return; const r = rectMini({ x: innerWidth - 464, l: 440 }); Object.assign(m.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.l}px` }); });
+    addEventListener('resize', () => { const m = $('#ia-mini'); if (!m) return; const r = rectMini(); Object.assign(m.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.l}px` }); });
     $('#assistant-fermer').onclick = () => petitEcran() && historique.length ? ranger() : basculerAssistant(false);
     orbeDeplacable(bouton); poigneePanneau($('#assistant')); suivreClavier($('#assistant'));
     $('#assistant-messages').addEventListener('click', e => {
@@ -1827,14 +1827,15 @@
   const P = () => window.RFProduits;
 
   // Changer de page : l'ancienne s'efface, la nouvelle glisse du côté où l'on va. Seul le contenu bouge : l'en-tête et la barre du bas restent en place, nets.
-  const ORDRE_PAGES = ['', 'actus', 'rubrique', 'tests', 'comparateur', 'labo', 'explorer', 'conseiller', 'carte', 'favoris', 'brief'], DETAIL = ['article', 'test', 'comparatif', 'produit', 'comparer', 'recherche'];
+  const rangPage = p => { const l = [...document.querySelectorAll(petitEcran() ? '#barre-app a' : '#nav-principale > a')].map(a => a.dataset.page), i = l.indexOf(petitEcran() && ['comparateur', 'comparatifs'].includes(p) ? 'tests' : p === 'comparatifs' ? 'tests' : p); return i < 0 ? l.length + 1 : i; };   // l'ordre est celui des onglets que l'on voit
+  const DETAIL = ['article', 'test', 'comparatif', 'produit', 'comparer', 'recherche'];
   const pageDe = h => (h.replace(/^#\/?/, '').split('/')[0] || '');
   let enRoute = 0, pageAvant = pageDe(location.hash);
   async function router(garder) {
     const ici = pageDe(location.hash), avant = pageAvant; pageAvant = ici;
     if (garder || !router.pret || mouvementReduit() || !main.animate) return routerSansTransition(garder);
-    const moi = ++enRoute, entre = DETAIL.includes(ici) && !DETAIL.includes(avant), sort = DETAIL.includes(avant) && !DETAIL.includes(ici), a = ORDRE_PAGES.indexOf(avant), b = ORDRE_PAGES.indexOf(ici);
-    const sens = entre ? 1 : sort ? -1 : a < 0 || b < 0 || a === b ? 0 : Math.sign(b - a), l = Math.min(56, innerWidth * .09);
+    const moi = ++enRoute, entre = DETAIL.includes(ici) && !DETAIL.includes(avant), sort = DETAIL.includes(avant) && !DETAIL.includes(ici), a = rangPage(avant), b = rangPage(ici);
+    const sens = entre ? 1 : sort ? -1 : Math.sign(b - a), l = Math.min(56, innerWidth * .09);
     main.getAnimations().forEach(x => x.id === 'rf-page' && x.cancel());
     const part = main.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: sens ? `translate3d(${-sens * l * .45}px, 0, 0)` : 'scale(.988)' }], { duration: 110, easing: 'cubic-bezier(.4, 0, 1, .8)', fill: 'forwards', id: 'rf-page' });
     await part.finished.catch(() => {}); if (moi !== enRoute) return;   // on a déjà touché un autre onglet

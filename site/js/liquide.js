@@ -86,7 +86,7 @@ void main(){
     envol({ d, m, i0, i1, plafond, vl }) {
       const R = RG, A = d.l / 2, B = d.h / 2, cy = d.y + B, lm = m.l / 2, hm = m.h / 2, ym = m.y + hm, xm = m.x + lm, cx = xm, yg = d.y + d.h * .56, y2 = plafond + R * .72;
       const t1 = 255, vol = duree(yg - y2, .56, 230, 350), t2 = t1 + vol, tf = t2 + 650, mi = t1 + vol * .5, vit = 1.75, large = Math.min(cx - 12, vl - cx - 12, lm + 34);
-      const x = piste([0, d.x + A], [t1 - 30, cx], [t2 + 150, cx], [tf, xm]);
+      const x0 = d.x + A, xg = mel(x0, cx, Math.abs(x0 - cx) > 120 ? .1 : 1), x = piste([0, x0], [t1 - 30, xg, (cx - xg) / vol * .35], [t1 + vol * .62, mel(xg, cx, .78)], [t2, cx], [tf, xm]);
       const b = piste([0, B], [55, B * .985], [t1 - 45, R * .9], [t1 + 30, R * .95], [mi, R * 1.12], [t2 - 22, R * 1.16], [t2, R * .72, -.62], [t2 + 60, 10.5], [t2 + 130, 9.5], [t2 + 330, hm * 1.1], [t2 + 440, hm * .965], [t2 + 545, hm * 1.008], [tf, hm]);
       const a = piste([0, A], [55, A * .985], [t1 - 45, R * 1.1], [t1 + 30, R], [mi, R * .95], [t2 - 22, R * .96], [t2, R * 1.4, 1.1], [t2 + 120, large], [t2 + 285, lm * .84], [t2 + 415, lm * 1.024], [t2 + 535, lm * .995], [tf, lm]);
       const y1 = piste([0, cy], [t1 - 45, yg + 11], [t1 + 5, yg + 12], [t2 - 22, plafond + R * 1.16, -vit], [t2, y2, -.62]), bas = piste([t2 + 115, 0], [t2 + 340, 1.05], [t2 + 455, .988], [tf, 1]);
@@ -123,13 +123,13 @@ void main(){
     },
     /* La fenêtre se rassemble en goutte et retombe dans l'orbe, qui tremble un peu en la recevant. */
     fermer({ d, i0, o }) {
-      const r = o.r, A = d.l / 2, B = d.h / 2, cx = d.x + A, cy = d.y + B, dist = Math.hypot(o.x - cx, o.y - cy), t1 = 240, vol = duree(dist, .62, 170, 380), t2 = t1 + vol, tf = t2 + 270, mi = t1 + vol * .45, loin = dist > 330, xg = mel(cx, o.x, loin ? .06 : .3), yg = mel(cy, o.y, loin ? .02 : .25);
-      const x = piste([0, cx], [t1, xg, (o.x - xg) / vol * .5], [t2, o.x]), y = piste([0, cy], [t1 - 30, yg - 5], [t1, yg - 4], [t2, o.y, 1.1], [t2 + 60, o.y + 8], [t2 + 150, o.y - 2.5], [t2 + 215, o.y + .6], [tf, o.y]);
-      const a = piste([0, A], [55, A * .985], [t1 - 20, r * 1.03], [mi, r * .93], [t2, r * .97, .4], [t2 + 65, r * 1.17], [t2 + 145, r * .955], [t2 + 210, r * 1.012], [tf, r]), b = piste([0, B], [55, B * .985], [t1 - 20, r * .97], [mi, r * 1.13], [t2, r * 1.06, -.1], [t2 + 65, r * .83], [t2 + 145, r * 1.045], [t2 + 210, r * .99], [tf, r]);
-      const queue = trainee(x, y, r * .95, t1 - 25, t2, t2 + 130), gerbe = eclats(o.x, o.y - r * .4, -1, t2, t => [x(t), y(t)], 6, .5, 190);
-      const F = piste([0, 1], [20, 1], [185, 0]), M = piste([0, 1], [110, 0]), H = piste([0, 1], [160, 0]), E = piste([0, .08], [180, .75], [t2 + 30, 1.15], [tf, .45]), W = piste([0, 0], [130, 1.2], [t2 + 40, 1.7], [tf - 40, 0]), K = piste([0, 12], [180, 26], [mi, 19], [tf, 16]);
+      const r = o.r, A = d.l / 2, B = d.h / 2, cx = d.x + A, cy = d.y + B, dist = Math.hypot(o.x - cx, o.y - cy), t1 = 240, vol = duree(dist, .62, 170, 380), t2 = t1 + vol, tf = t2 + 230, mi = t1 + vol * .45, loin = dist > 330, xg = mel(cx, o.x, loin ? .06 : .3), yg = mel(cy, o.y, loin ? .02 : .25);
+      const x = piste([0, cx], [t1, xg, (o.x - xg) / vol * .5], [t2, o.x]), y = piste([0, cy], [t1 - 30, yg - 5], [t1, yg - 4], [t2, o.y, 1.1], [t2 + 60, o.y + 5], [t2 + 140, o.y - 1.5], [tf, o.y]);
+      const a = piste([0, A], [55, A * .985], [t1 - 20, r * 1.03], [mi, r * .93], [t2, r * .95], [t2 + 65, r * 1.05], [t2 + 145, r * .985], [tf, r]), b = piste([0, B], [55, B * .985], [t1 - 20, r * .97], [mi, r * 1.13], [t2, r * 1.07], [t2 + 65, r * .93], [t2 + 145, r * 1.02], [tf, r]);
+      const queue = trainee(x, y, r * .95, t1 - 25, t2 - 20, t2 + 60);
+      const F = piste([0, 1], [20, 1], [185, 0]), M = piste([0, 1], [110, 0]), H = piste([0, 1], [160, 0]), E = piste([0, .08], [180, .75], [t2 + 30, .9], [tf, .4]), W = piste([0, 0], [130, 1.2], [t2, .8], [t2 + 120, 0]), K = piste([0, 12], [180, 26], [mi, 19], [tf, 16]);
       const ox = piste([0, i0.x - cx], [180, 0]), oy = piste([0, i0.y - cy], [180, 0]), oz = piste([0, i0.r], [160, r * .6]), c = piste([0, d.r], [95, Math.min(A, B) * .5], [170, r * 1.3]);
-      return { duree: tf, sortie: [130, 360], faits: { choc: t2 - 6 }, etat: t => { const X = x(t), Y = y(t); return { b: [X, Y, a(t), b(t)], c: c(t), g: [...queue(t), ...gerbe(t)], k: K(t), f: F(t), m: M(t), e: E(t), w: W(t), h: H(t), v: queue.vie(t), o: [X + ox(t), Y + oy(t), oz(t)] }; } };
+      return { duree: tf, sortie: [90, 260], faits: { choc: t2 - 6 }, etat: t => { const X = x(t), Y = y(t); return { b: [X, Y, a(t), b(t)], c: c(t), g: queue(t), k: K(t), f: F(t), m: M(t), e: E(t), w: W(t), h: H(t), v: queue.vie(t), o: [X + ox(t), Y + oy(t), oz(t)] }; } };
     },
   };
   /* Le dessin, une image par rafraîchissement de l'écran. `dire` prévient la page : debut, choc, texte, fin, vide, panne. */

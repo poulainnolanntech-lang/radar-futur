@@ -97,6 +97,19 @@ def generer(a, texte, sortie):
         return None
 
 
+def son_seul(b):
+    """Google rend un fichier WAV avec d'autres informations après la voix : lues comme du son, elles faisaient un bruit de vieille radio."""
+    if b[:4] != b"RIFF":
+        return b
+    i = 12
+    while i + 8 <= len(b):
+        n = int.from_bytes(b[i + 4:i + 8], "little")
+        if b[i:i + 4] == b"data":
+            return b[i + 8:i + 8 + n] if 0 < n <= len(b) - i - 8 else b[i + 8:]
+        i += 8 + n + (n & 1)
+    return b[44:]
+
+
 def generer_gemini(texte, sortie):
     """Le brief du matin, avec la voix la plus naturelle (Gemini). Fait une fois à l'avance : la lecture part ensuite aussitôt."""
     cle = os.environ.get("GEMINI_API_KEY")
@@ -122,9 +135,10 @@ def generer_gemini(texte, sortie):
             for m in morceaux:
                 r = appel(f"{base}/{modele}:generateContent", {"contents": [{"parts": [{"text": m}]}], "generationConfig": {
                     "responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Aoede"}}}}})
-                pcm += base64.b64decode(next(p for p in r["candidates"][0]["content"]["parts"] if "inlineData" in p)["inlineData"]["data"])
+                pcm += son_seul(base64.b64decode(next(p for p in r["candidates"][0]["content"]["parts"] if "inlineData" in p)["inlineData"]["data"]))
+            fin = len(pcm) / 48000
             r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
-                                "-codec:a", "libmp3lame", "-b:a", "64k", str(sortie)], input=pcm, capture_output=True, check=False)
+                                "-af", f"afade=t=in:d=0.02,afade=t=out:st={max(0, fin - 0.12):.2f}:d=0.12,apad=pad_dur=0.35", "-codec:a", "libmp3lame", "-b:a", "64k", str(sortie)], input=pcm, capture_output=True, check=False)
             if r.returncode == 0:
                 return round(len(pcm) / 48000, 1)
         except Exception as e:
@@ -179,7 +193,7 @@ def principal():
         if len(t) < 40:
             continue
         h = empreinte(t)
-        refaire = a["id"].startswith("brief-") and os.environ.get("GEMINI_API_KEY") and "voix" in index.get(a["id"], {}) and index[a["id"]]["voix"] != "gemini" and not index[a["id"]].get("essai")
+        refaire = a["id"].startswith("brief-") and os.environ.get("GEMINI_API_KEY") and "voix" in index.get(a["id"], {}) and (index[a["id"]]["voix"] != "gemini" and not index[a["id"]].get("essai") or index[a["id"]]["voix"] == "gemini" and not index[a["id"]].get("net"))
         if index.get(a["id"], {}).get("h") != h or refaire:
             a_faire.append((a, t, h))
     # les plus récents d'abord (ils viennent d'être publiés), les articles majeurs en tête
@@ -207,7 +221,7 @@ def principal():
             if len(erreurs) >= 3 and faits == 0:
                 break   # même erreur à chaque fois : inutile d'insister pendant 28 minutes
             continue
-        index[a["id"]] = {"h": h, "d": duree, "voix": voix, "le": datetime.now(timezone.utc).isoformat(timespec="seconds"), **({"essai": 1} if a["id"].startswith("brief-") else {})}
+        index[a["id"]] = {"h": h, "d": duree, "voix": voix, "le": datetime.now(timezone.utc).isoformat(timespec="seconds"), **({"essai": 1, "net": 1} if a["id"].startswith("brief-") else {})}
         faits += 1
         print(f"Voix créée : {a['titre'][:70]} ({duree} s, en {round(time.time() - debut)} s)")
     # diagnostic lisible depuis le site (branche audio) : version de Pocket TTS, aide de la commande, dernières erreurs

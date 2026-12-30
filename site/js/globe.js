@@ -22,8 +22,8 @@ void main(){
   vec3 j=textureLod(jour,uv,lod).rgb; float eau=smoothstep(.02,.16,j.b-max(j.r,j.g)*.92);
   j=pow(j,vec3(.80))*1.22; float g=dot(j,vec3(.3,.59,.11)); j=mix(vec3(g),j,1.22);
   j=mix(j,vec3(.035,.13,.30)+j*.55,eau*.55);
-  float l=dot(n,S), lum=smoothstep(-.14,.20,l);
-  float ville=textureLod(nuit,uv,max(0.,lod-1.)).r; ville=clamp(ville*1.7,0.,1.); ville*=ville*(3.-2.*ville);
+  float l=dot(n,S), lum=smoothstep(-.10,.06,l);
+  float ville=textureLod(nuit,uv,max(0.,lod-1.)).r; ville=clamp(ville*1.7,0.,1.); ville*=ville*(3.-2.*ville)*smoothstep(.0,-.11,l);   // allumées seulement une fois le soleil couché là-bas
   vec3 sombre=j*vec3(.36,.44,.66)+vec3(.014,.026,.062)+ville*vec3(1.,.74,.40)*1.25;
   float eclat=.42+.72*clamp(l*1.25,0.,1.);
   vec3 h=normalize(sol+vec3(0.,0.,1.)); float spec=pow(max(dot(vec3(q,z),h),0.),60.)*eau*lum;
