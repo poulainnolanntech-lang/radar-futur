@@ -78,10 +78,14 @@ def a_dire(t):
     t = re.sub(rf"(?<=\d)\s?[x×]\s?(?=\d)", " par ", t)
     for u, dit in UNITES:
         t = re.sub(rf"(?<=\d)[\s\u00a0]?(?:{u})(?![\w/²³])", " " + dit, t)
-    t = re.sub(rf"\b({N})\s?[-–]\s?({N})\b(?=\s)", r"\1 à \2", t) if re.search(r"\d\s?[-–]\s?\d", t) else t
+    t = re.sub(rf"\b({N})\s?[-–]\s?({N})\b(?=[\s.,;)]|$)", r"\1 à \2", t) if re.search(r"\d\s?[-–]\s?\d", t) else t
+    t = re.sub(r"(?<=\d)\s?[\"″]", " pouces", t)
     t = t.replace("&", " et ").replace("+", " plus ").replace("@", " arobase ").replace("#", " ").replace("~", "environ ").replace("≈", "environ ").replace("=", " égale ").replace(" / ", ", ").replace("/", " ")
     t = re.sub(r"\bn[°º]\s?", "numéro ", t, flags=re.I)
-    # « S23 », « M5 », « H100 », « 5G », « 4K » : la lettre puis le nombre
+    # « WH-1000XM6 », « S27 », « H100 », « 5G », « 4K » : les lettres d'un côté, les nombres de l'autre
+    def reference(m):
+        return " ".join((MOTS.get(x) or (epeler(x) if x.isupper() and len(x) <= 4 else x)) if x.isalpha() else x for x in re.findall(r"[A-Za-zÀ-ÿ]+|\d+(?:[.,]\d+)?", m[0]))
+    t = re.sub(r"(?<![\w'])(?=[\w-]*\d)(?=[\w-]*[A-Z])[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*(?!\w)", reference, t)
     t = re.sub(r"\b([A-Z]{1,4})-?(\d+)([A-Z]{0,3})\b", lambda m: f"{epeler(m[1]) if m[1] not in MOTS else MOTS[m[1]]} {m[2]}" + (f" {epeler(m[3])}" if m[3] else ""), t)
     t = re.sub(r"\b(\d+)([A-Z]{1,3})\b", lambda m: f"{m[1]} {epeler(m[2])}", t)
     t = re.sub(r"([a-zà-ÿ])(\d)", r"\1 \2", t)
@@ -89,12 +93,15 @@ def a_dire(t):
     t = re.sub(r"\b([A-Z]{2,})s?\b", sigle, t)
     t = t.replace("i.a.", "i a")
     t = re.sub(rf"\b(\d{{1,2}})\.(\d+)\.(\d+)\b", lambda m: " point ".join(nombre(x) for x in m.groups()), t)
-    t = re.sub(rf"(?<![\d]){N}", lambda m: nombre(m[0]), t)
+    t = re.sub(r"\b(\d{1,3})\.(\d{3})\b(?![.,]\d)", r"\1\2", t)
+    t = re.sub(rf"(?<![\d])(?:{N})", lambda m: nombre(m[0]), t)
     t = re.sub(r"\d+", lambda m: " " + nombre(m[0]) + " ", t)
     t = re.sub(r"[«»“”\"()\[\]{}*_|<>^]", " ", t)
     t = re.sub(r"\s+([,.;:!?])", r"\1", t)
     t = re.sub(r"\s*[–—]\s*", ", ", t)
     t = re.sub(r"\s+", " ", t).strip()
+    # élisions : « de 1,5 » devient « d'un virgule cinq », « milliards de euros » devient « milliards d'euros »
+    t = re.sub(r"\bde (?=un virgule|euros\b)", "d'", t)
     return re.sub(r",\s*([.,;:!?])", r"\1", t)
 
 
