@@ -34,6 +34,15 @@ jobs:
         with:
           node-version: 22
 
+      # La memoire du robot (2 Mo, change a chaque passage) vit dans une branche a part, remplacee a chaque fois :
+      # avant, chaque passage en ajoutait une copie dans l'historique et le depot grossissait de plus de 10 Mo par jour.
+      - name: Reprendre la memoire du robot
+        if: github.event_name != 'push'
+        run: |
+          mkdir -p data
+          for i in 1 2 3; do git fetch -q --depth=1 origin memoire && break; sleep 5; done
+          git show FETCH_HEAD:etat.json > data/etat.json && node -e "JSON.parse(require('fs').readFileSync('data/etat.json','utf8'))"
+
       - name: Lancer le robot
         if: github.event_name != 'push'
         run: node robot/lancer.mjs
@@ -53,12 +62,11 @@ jobs:
         run: |
           git config user.name "robot-radar-futur"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          node robot/une.mjs || true   # version légère pour l'ouverture rapide
+          b=$(git hash-object -w data/etat.json); t=$(printf '100644 blob %s\tetat.json\n' "$b" | git mktree); c=$(git commit-tree "$t" -m "Memoire du robot")
+          for i in 1 2 3; do git push -qf origin "$c:refs/heads/memoire" && break; sleep 5; done
           git add -A site data
           if git diff --staged --quiet -- site; then
             echo "Rien de nouveau a publier."
-            # la memoire du robot est quand meme enregistree, sans republier le site
-            git diff --staged --quiet || (git commit -q -m "Robot : memoire" && git pull --rebase -q && git push -q)
             echo "publier=non" >> "$GITHUB_OUTPUT"
           else
             git commit -q -m "Robot : nouvelles actualites"
@@ -70,6 +78,7 @@ jobs:
       - name: Ajouter les voix des articles
         if: github.event_name == 'push' || steps.enregistrer.outputs.publier == 'oui'
         run: |
+          node robot/une.mjs || true   # version legere de l'accueil (ouverture rapide), fabriquee a la publication : jamais dans l'historique
           mkdir -p site/audio
           if git fetch --depth=1 origin audio 2>/dev/null; then git archive FETCH_HEAD | tar -x -C site/audio; fi
       - uses: actions/configure-pages@v5
