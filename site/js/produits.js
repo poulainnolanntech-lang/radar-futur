@@ -253,8 +253,10 @@
     if (!c || !f) { main.innerHTML = `<div class="page-simple"><h1>Fiche introuvable</h1><p>Ce produit n’est pas (encore) dans le catalogue.</p><p><a class="bouton plein" href="#/labo/noter/${encodeURIComponent(id.replace(/-/g, ' '))}">L’analyser avec l’IA</a></p></div>`; return; }
     document.title = `${f.nom} : fiche, note et caractéristiques — Radar Futur`;
     const groupes = [...new Set(c.specs.map(s => s.groupe))];
-    const sim = idx.filter(p => p.categorie === catId && p.id !== f.id && p.note !== null)
-      .map(p => [(p.gamme === f.gamme ? 0 : 1) + (f.specs?.prix && p.prix ? Math.abs(Math.log(p.prix / f.specs.prix)) : .8), p]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
+    const an = s => { const m = String(s || '').match(/^(\d{4})(?:-(\d\d))?/); return m ? +m[1] + (+(m[2] || 6) - 1) / 12 : null; }, anF = an(f.specs?.sortie);
+    // le bon rival : même gamme, sorti à la même époque (un modèle d'il y a trois ans n'est pas un concurrent)
+    const sim = idx.filter(p => p.categorie === catId && p.id !== f.id && p.note !== null && !p.aVenir)
+      .map(p => [(p.gamme === f.gamme ? 0 : 1) + (anF && an(p.sortie) ? Math.min(3, Math.abs(an(p.sortie) - anF)) * .9 : 1) - (p.note || 0) * .04 + (f.specs?.prix && p.prix ? Math.abs(Math.log(p.prix / f.specs.prix)) : .8), p]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
     main.innerHTML = `<article class="page-produit">
       <nav class="fil" aria-label="Fil d’Ariane"><a href="#/comparateur">Comparateur</a><a href="#/comparateur/${catId}">${esc(c.nom)}</a><span>${esc(court(f.nom))}</span></nav>
       <header class="pp-tete lentille">${vignette(f, 168)}<div class="pp-titre"><p class="surtitre"><span class="rub">${esc(c.singulier)}</span>${f.gamme ? `<span class="marque">${esc(f.gamme)}</span>` : ''}${f.aLaDemande ? '<span class="marque">Analysé à la demande</span>' : ''}</p>
@@ -271,10 +273,10 @@
           ${f.verdict ? `<div class="verdict-court">${texteIA(f.verdict)}</div>` : ''}</section>
       </div>
       <section class="pp-bloc"><h2>Fiche technique</h2><div class="fiche-technique">${groupes.map(g => {
-        const lignes = c.specs.filter(s => s.groupe === g && s.cle !== 'prix' && s.cle !== 'sortie');
+        const lignes = c.specs.filter(s => s.groupe === g && s.cle !== 'prix' && s.cle !== 'sortie' && f.specs?.[s.cle] !== undefined && f.specs[s.cle] !== null && f.specs[s.cle] !== '');
         if (!lignes.length) return '';
         return `<div class="ft-groupe"><h3>${esc(g)}</h3><dl>${lignes.map(s => `<div><dt>${esc(s.nom)}</dt><dd>${valeur(s, f.specs?.[s.cle])}</dd></div>`).join('')}</dl></div>`;
-      }).join('')}</div>${f.manquants?.length ? `<p class="avertissement">Non trouvé dans les sources : ${esc(f.manquants.join(', '))}.</p>` : ''}</section>
+      }).join('')}</div>${f.manquants?.length ? `<p class="avertissement">Pas encore trouvé dans les sources : ${esc(f.manquants.map(m => c.specs.find(s => s.cle === m || s.nom === m)?.nom || m).filter((m, i, l) => l.indexOf(m) === i).join(', ').toLowerCase())}.</p>` : ''}</section>
       ${sim.length ? `<section class="section"><div class="tete-section"><h2>À comparer avec</h2><a class="lien-fleche" href="#/comparateur/${catId}">Tous les ${esc(c.nom.toLowerCase())}</a></div><div class="rangee">${sim.map(carteProduit).join('')}</div></section>` : ''}
       <section class="pp-bloc sources-produit"><h2>Sources</h2><ul>${(f.sources || []).map(s => `<li><a href="${esc(R().lienSur(s.url))}" target="_blank" rel="noopener">${esc(s.nom)}</a> — ${esc(s.titre || '')}</li>`).join('') || '<li>Aucune source</li>'}</ul>
         <p class="avertissement">Fiche établie par l’IA à partir des sources ci-dessus${f.majLe ? `, mise à jour ${R().dateRelative(f.majLe)}` : ''}. Le produit n’a pas été eu en main par Radar Futur. ${f.image?.credit ? `Photo : ${esc(f.image.credit)}.` : ''}</p></section>

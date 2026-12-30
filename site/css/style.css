@@ -3071,3 +3071,27 @@ button.mc:active { transform: scale(.985); }
 /* La page ne glisse jamais de gauche à droite : rien ne dépasse, et le doigt ne peut la déplacer que de haut en bas */
 html { overflow-x: clip; overscroll-behavior-x: none; }
 .carte-comp, .carte-comp > * { min-width: 0; max-width: 100%; }
+
+/* Champs de saisie : texte d'aide lisible, verre discret en thème sombre */
+.champ::placeholder, .recherche input::placeholder, .rp-boite input::placeholder { color: var(--doux); opacity: .92; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="clair"]) .champ { background: linear-gradient(150deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .045)) !important; border-color: rgba(255, 255, 255, .24) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16) !important; color: var(--encre, inherit); } }
+:root[data-theme="sombre"] .champ { background: linear-gradient(150deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .045)) !important; border-color: rgba(255, 255, 255, .24) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16) !important; }
+.champ:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-voile) !important; }
+.x-baisse { white-space: nowrap; flex: none; }
+/* Longues listes : le navigateur ne dessine que ce qui approche de l'écran */
+.grille > .carte-test, .grille > .carte-comp, .liste-produits > .carte-produit { content-visibility: auto; contain-intrinsic-size: auto 380px; }
+.grille > .carte-comp { contain-intrinsic-size: auto 300px; }
+.liste-produits > .carte-produit { contain-intrinsic-size: auto 150px; }
+
+/* Depuis votre dernière visite */
+.visite { margin: 0 0 22px; padding: 18px 20px; border-radius: 24px; }
+.visite header { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.visite h2 { margin-top: 2px; font-size: 1.2rem; }
+.visite h2 small { font-size: .84rem; font-weight: 500; color: var(--tres-doux); }
+.visite ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.visite li a { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.visite li img { flex: none; width: 68px; height: 68px; border-radius: 16px; object-fit: cover; background: var(--surface-2); }
+.visite li span { min-width: 0; }
+.visite li b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .95rem; line-height: 1.28; }
+.visite li small { display: block; margin-top: 4px; font-size: .78rem; color: var(--tres-doux); }
+@media (max-width: 760px) { .visite { padding: 16px; } .visite h2 { font-size: 1.12rem; } .visite h2 small { display: block; margin-top: 2px; } .visite header .lien-fleche { flex: none; white-space: nowrap; } .visite ol { grid-template-columns: minmax(0, 1fr); gap: 12px; } .visite li img { width: 58px; height: 58px; } }

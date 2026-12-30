@@ -312,6 +312,7 @@
     main.innerHTML = `${banniereDemo()}${bienvenue()}${filDirect()}<div id="x-stories"></div>${puceRubriques('')}
       <div id="x-ciel-accueil"></div>
       <div id="x-brief"></div>
+      ${depuisVisite(arts, principal)}
       <section class="une" aria-label="À la une">
         <a class="une-principale${lus[principal.id] ? ' lu' : ''}" href="${lienArticle(principal)}">${visuel(principal.image, principal.id, principal.rubrique, { prioritaire: true })}
           ${surtitre(principal)}<h2>${esc(principal.titre)}</h2><p>${esc(principal.chapo || principal.resume)}</p>${meta(principal)}</a>
@@ -848,14 +849,22 @@
       <div class="participants">${c.produits.slice(0, 6).map((p, i) => `<span class="participant${i === c.gagnant ? ' gagne' : ''}">${note(p.note, 28)}<span class="nom">${esc(p.nom)}</span></span>`).join('')}${c.produits.length > 6 ? `<span class="participant">+${c.produits.length - 6}</span>` : ''}</div>
       <h3>${esc(c.titre)}</h3><p>${esc(c.intro)}</p></a>`;
   }
+  // « écouteur », « écouteurs », « casque audio »... : un seul rayon, au lieu de soixante étiquettes d'un seul produit
+  const RAYONS = [[/voiture|automobile|\bsuv\b|pick-?up|camion|berline|citadine/, 'voiture'], [/casque(?!.*(moto|v[ée]lo))|[ée]couteur/, 'casque et écouteurs'], [/t[ée]l[ée]viseur|^tv$|^t[ée]l[ée]$/, 'télé'], [/^[ée]cran(?! connect)|moniteur/, 'écran'], [/ordinateur|mini-?pc|^pc/, 'ordinateur'], [/vid[ée]oprojecteur|^projecteur/, 'vidéoprojecteur'], [/robot tondeuse|tondeuse/, 'robot tondeuse'],
+    [/aspirateur|lave-?vitre|nettoyeur/, 'aspirateur'], [/enceinte|barre de son/, 'enceinte'], [/montre|bracelet connect/, 'montre'], [/console|manette/, 'console et jeu'], [/appareil photo|objectif|cam[ée]ra(?! de surv)/, 'photo'], [/friteuse|airfryer|four|blender|caf[ée]|cuisine|robot cuis/, 'cuisine'], [/brosse|masque|rasoir|sant[ée]|[ée]pilateur|cheveux/, 'soin'], [/purificateur|d[ée]shumidificateur|radiateur|ventilateur|climatiseur|d[ée]froisseur|repass/, 'maison'],
+    [/v[ée]lo|trottinette/, 'vélo et trottinette'], [/ssd|disque|carte graphique|processeur|clavier|souris|stylet|routeur|passerelle/, 'accessoire informatique'], [/surveillance|[ée]clairage|ampoule|objet connect|[ée]cran connect|serrure/, 'maison connectée'], [/batterie|centrale|chargeur/, 'batterie et énergie']];
+  const rayon = c => { const t = String(c || '').toLowerCase().trim(); return RAYONS.find(([r]) => r.test(t))?.[1] || t; };
+  const parRayon = l => l.map(x => x.categorie ? { ...x, categorie: rayon(x.categorie) } : x);
   function puceCategories(liste, base, courante) {
-    const cats = [...new Set(liste.map(x => x.categorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+    const nb = {}; for (const x of liste) if (x.categorie) nb[x.categorie] = (nb[x.categorie] || 0) + 1;
+    const cats = Object.keys(nb).sort((a, b) => nb[b] - nb[a] || a.localeCompare(b, 'fr'));
     if (cats.length < 2) return '';
     return `<nav class="puces" style="margin-bottom:22px" aria-label="Catégories">${['', ...cats].map(c => `<a class="puce" href="#/${base}${c ? '/' + encodeURIComponent(c) : ''}"${c === (courante || '') ? ' aria-current="true"' : ''}>${c ? esc(c[0].toUpperCase() + c.slice(1)) : 'Tout'} <b>${c ? liste.filter(x => x.categorie === c).length : liste.length}</b></a>`).join('')}</nav>`;
   }
   function pageTests(cat) {
     document.title = 'Tests — Radar Futur';
     const tri = etat.triTests || 'date';
+    cat = rayon(cat);
     const liste = etat.tests.filter(t => !cat || t.categorie === cat);
     if (tri === 'note') liste.sort((a, b) => (num(b.noteGlobale) ?? 0) - (num(a.noteGlobale) ?? 0));
     else if (tri === 'testeurs') liste.sort((a, b) => (b.origineNote === 'testeurs') - (a.origineNote === 'testeurs') || (num(b.noteGlobale) ?? 0) - (num(a.noteGlobale) ?? 0));
@@ -870,6 +879,7 @@
   }
   function pageComparatifs(cat) {
     document.title = 'Comparatifs — Radar Futur';
+    cat = rayon(cat);
     const liste = etat.comparatifs.map(normComparatif).filter(c => !cat || c.categorie === cat);
     main.innerHTML = `<header class="tete-page"><h1>Comparatifs</h1><p>Des produits de la même gamme comparés critère par critère, avec un verdict clair et un questionnaire pour savoir lequel est fait pour vous.</p></header>
       ${puceCategories(etat.comparatifs, 'comparatifs', cat)}
@@ -1818,6 +1828,7 @@
     $$('#nav-principale a, #barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === section));
     if (['explorer', 'conseiller'].includes(page)) $$('#barre-app a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === 'labo'));
     $('#barre-tout')?.toggleAttribute('aria-current', ['favoris', 'carte', 'actus', 'suivis', 'histoire', 'prix', 'brief', 'comparatifs', 'rubrique'].includes(page));
+    if (page !== 'recherche' && document.activeElement !== $('#champ-recherche')) $('#champ-recherche').value = '';
     document.body.classList.toggle('page-article', page === 'article');
     if (page === 'article' && !memo) setTimeout(() => proposerReprise(p), 1200);
     $('#entete').classList.remove('recherche-ouverte');
@@ -1876,8 +1887,8 @@
     if (!Array.isArray(articles)) { if (!discret) toast(navigator.onLine ? 'Impossible de charger les actualités' : 'Pas de connexion'); return; }
     const connus = new Set(etat.articles.map(a => a.id)), nouveaux = articles.filter(a => !connus.has(a.id)).length;
     etat.articles = articles; if (m) etat.meta = m;
-    if (Array.isArray(tests)) etat.tests = recentsDabord(tests);
-    if (Array.isArray(comps)) etat.comparatifs = recentsDabord(comps);
+    if (Array.isArray(tests)) etat.tests = parRayon(recentsDabord(tests));
+    if (Array.isArray(comps)) etat.comparatifs = parRayon(recentsDabord(comps));
     $('#nouveautes')?.remove(); enAttente = null; listeProduits(); chargerVoix();
     if (etat.meta?.derniereMiseAJour) $('#maj').textContent = `Mis à jour ${dateRelative(etat.meta.derniereMiseAJour)}.`;
     if (!location.hash || location.hash === '#/' || /^#\/(rubrique|tests|comparatifs)/.test(location.hash)) router(true);
@@ -2086,6 +2097,20 @@
   }
   /* ======================= Effets et menus (Radar Futur 3) ======================= */
   // Fil « En direct » : les derniers titres défilent doucement (pause au survol)
+  // Ce qui s'est passé depuis la dernière visite : les trois actus les plus importantes, et le nombre de nouvelles
+  var visiteAvant = Number(memoire.lire('visite', 0)) || 0;
+  const noterVisite = () => memoire.ecrire('visite', Date.now());
+  setTimeout(noterVisite, 20000); document.addEventListener('visibilitychange', () => { if (document.hidden) noterVisite(); });
+  function depuisVisite(arts, principal) {
+    const ecart = (Date.now() - visiteAvant) / 36e5;
+    if (!visiteAvant || ecart < 4 || ecart > 24 * 21) return '';
+    const neufs = arts.filter(a => Date.parse(a.date) > visiteAvant); if (neufs.length < 3) return '';
+    const d = new Date(visiteAvant), h = `${d.getHours()} h`, jours = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(visiteAvant).setHours(0, 0, 0, 0)) / 864e5);
+    const quand = jours < 1 ? `${d.getHours() < 12 ? 'ce matin' : d.getHours() < 18 ? 'cet après-midi' : 'ce soir'}, ${h}` : jours === 1 ? `hier, ${h}` : jours < 7 ? d.toLocaleDateString('fr-FR', { weekday: 'long' }) : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    const top = neufs.filter(a => a !== principal).sort((a, b) => importance(b) - importance(a)).slice(0, 3);
+    return `<section class="visite lentille" aria-label="Depuis votre dernière visite"><header><div><span class="x-etiquette">Depuis votre dernière visite</span><h2>${neufs.length} nouvelles actus <small>depuis ${esc(quand)}</small></h2></div><a class="lien-fleche" href="#/actus">Tout voir</a></header>
+      <ol>${top.map(a => `<li><a href="${lienArticle(a)}">${a.image ? imgPhoto(a.image.url || a.image, 160, 'loading="lazy" alt=""') : ''}<span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court || rubrique(a.rubrique).nom)} · ${dateRelative(a.date)}</small></span></a></li>`).join('')}</ol></section>`;
+  }
   function filDirect() {
     const l = recentsDabord(etat.articles).slice(0, 12);
     if (l.length < 4) return '';
@@ -2198,7 +2223,7 @@
   async function chargerTout() {
     const [articles, rubriques, meta, tests, comparatifs] = await Promise.all([charger('articles.json', null), charger('rubriques.json', null), charger('meta.json', null), charger('tests.json', []), charger('comparatifs.json', [])]);
     if (!Array.isArray(articles)) return null;
-    return { articles, rubriques: Array.isArray(rubriques) && rubriques.length ? rubriques : etat.rubriques, meta, tests: Array.isArray(tests) ? recentsDabord(tests) : [], comparatifs: Array.isArray(comparatifs) ? recentsDabord(comparatifs) : [] };
+    return { articles, rubriques: Array.isArray(rubriques) && rubriques.length ? rubriques : etat.rubriques, meta, tests: Array.isArray(tests) ? parRayon(recentsDabord(tests)) : [], comparatifs: Array.isArray(comparatifs) ? parRayon(recentsDabord(comparatifs)) : [] };
   }
   function completer() {
     etat.leger = true;
@@ -2217,7 +2242,7 @@
     const une = !window.RADAR_DONNEES && /^#?\/?$/.test(location.hash) ? await charger('une.json', null) : null;
     if (window.RADAR_DONNEES) Object.assign(etat, window.RADAR_DONNEES);
     else if (une?.articles?.length) {
-      Object.assign(etat, { articles: une.articles, tests: recentsDabord(une.tests || []), comparatifs: recentsDabord(une.comparatifs || []), meta: une.meta });
+      Object.assign(etat, { articles: une.articles, tests: parRayon(recentsDabord(une.tests || [])), comparatifs: parRayon(recentsDabord(une.comparatifs || [])), meta: une.meta });
       if (une.rubriques?.length) etat.rubriques = une.rubriques;
       etat.leger = true;
       // le gros du contenu part après le premier affichage, pour ne pas retarder l'ouverture
@@ -2225,8 +2250,8 @@
     } else {
       const [articles, rubriques, meta, tests, comparatifs] = await Promise.all([charger('articles.json', []), charger('rubriques.json', null), charger('meta.json', null), charger('tests.json', []), charger('comparatifs.json', [])]);
       etat.articles = Array.isArray(articles) ? articles : [];
-      etat.tests = Array.isArray(tests) ? recentsDabord(tests) : [];
-      etat.comparatifs = Array.isArray(comparatifs) ? recentsDabord(comparatifs) : [];
+      etat.tests = Array.isArray(tests) ? parRayon(recentsDabord(tests)) : [];
+      etat.comparatifs = Array.isArray(comparatifs) ? parRayon(recentsDabord(comparatifs)) : [];
       if (Array.isArray(rubriques) && rubriques.length) etat.rubriques = rubriques;
       etat.meta = meta;
     }
