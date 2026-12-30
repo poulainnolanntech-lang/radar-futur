@@ -32,6 +32,14 @@ export function correspondance(nom, titre) {
   return base.filter(m => b.has(m)).length / base.length;
 }
 
+// « Xiaomi 18 Fold » n'est pas le « Xiaomi 18 » : la page d'une autre version du produit ne doit jamais remplir sa fiche
+const VERSIONS = /^(pro|max|ultra|fold|flip|mini|lite|fe|se|air|plus|neo|turbo|slim|edge)$/;
+export const autreVersion = (nom, titre) => {
+  const clair = t => mots(String(t).replace(/\([^)]*\)/g, ' ').replace(/\+/g, ' plus ')), a = new Set(clair(nom));
+  // une page commune (« Galaxy Z Fold 8 et Z Flip 8 ») reste bonne si l'une de ses parties est le bon produit
+  return String(titre).split(/\s(?:et|and|&|\/)\s|,/).every(t => clair(t).some(m => VERSIONS.test(m) && !a.has(m)));
+};
+
 async function lire(url, { json = false, delai = 12000, jina = false } = {}) {
   const essais = jina ? [url, `https://r.jina.ai/${url}`] : [url];
   for (const u of essais) {
@@ -61,7 +69,7 @@ export async function wikipedia(nom) {
     const base = `https://${langue}.wikipedia.org/w/api.php?format=json&origin=*`;
     const s = await lire(`${base}&action=query&list=search&srlimit=4&srsearch=${encodeURIComponent(nom)}`, { json: true });
     const titres = (s?.query?.search || []).map(x => x.title);
-    const titre = titres.map(t => [correspondance(nom, t), t]).sort((x, y) => y[0] - x[0]).find(x => x[0] >= 0.6)?.[1];
+    const titre = titres.filter(t => !autreVersion(nom, t)).map(t => [correspondance(nom, t), t]).sort((x, y) => y[0] - x[0]).find(x => x[0] >= 0.6)?.[1];
     if (!titre) continue;
     const p = await lire(`${base}&action=query&prop=extracts|pageimages|revisions&rvprop=content&rvslots=main&rvsection=0&explaintext=1&exchars=3500&piprop=thumbnail|name&pithumbsize=960&titles=${encodeURIComponent(titre)}`, { json: true });
     const page = Object.values(p?.query?.pages || {})[0];
@@ -88,7 +96,7 @@ export async function gsmarena(nom) {
   const html = await lire(`https://www.gsmarena.com/results.php3?sQuickSearch=yes&sName=${encodeURIComponent(nom.replace(/\b(apple|5g)\b/gi, '').trim())}`, { jina: true });
   if (!html) return null;
   const liens = [...html.matchAll(/<a href="([a-z0-9_]+-\d+\.php)"[^>]*>[\s\S]*?<strong>(?:<span>)?([\s\S]*?)<\/strong>/g)].map(m => ({ url: `https://www.gsmarena.com/${m[1]}`, titre: decoder(m[2]) }));
-  const choix = liens.map(l => [correspondance(nom.replace(/\b(apple|5g)\b/gi, ''), l.titre), l]).sort((x, y) => y[0] - x[0]).find(x => x[0] >= 0.75)?.[1];
+  const choix = liens.filter(l => !autreVersion(nom, l.titre)).map(l => [correspondance(nom.replace(/\b(apple|5g)\b/gi, ''), l.titre), l]).sort((x, y) => y[0] - x[0]).find(x => x[0] >= 0.75)?.[1];
   if (!choix) return null;
   const page = await lire(choix.url, { jina: true });
   if (!page) return null;

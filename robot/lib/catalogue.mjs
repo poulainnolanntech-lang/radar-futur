@@ -8,7 +8,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { CATEGORIES, categorie, devinerCategorie, categoriesPourSite } from '../../assistant/categories.mjs';
-import { ficheComplete, mesurer, identifiantProduit, correspondance, presse, sansAccents } from '../../assistant/enquete.mjs';
+import { ficheComplete, mesurer, identifiantProduit, correspondance, autreVersion, presse, sansAccents } from '../../assistant/enquete.mjs';
 import { appelerEtage } from './ia.mjs';
 import { lirePrix, appliquerPrix } from './prix-lancement.mjs';
 
@@ -74,6 +74,9 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
   // 4. Fiches : enquete + IA, quelques-unes par passage
   const demander = (systeme, utilisateur, max) => appelerEtage(reglages, 'moyen', systeme, utilisateur, max);
   let faites = 0;
+  // une fiche remplie avec la page d'une autre version (Xiaomi 18 / Xiaomi 18 Fold) est refaite de zéro, sans garder ses anciennes valeurs
+  const melangee = f => (f.sources || []).some(s => /^(Wikip|GSMArena)/i.test(s.nom || '') && autreVersion(f.nom, s.titre || ''));
+  for (const c of CATEGORIES) for (const f of fiches[c.id]) if (melangee(f) && (E.echecs[f.id] || 0) < 2 && !enFile(f.nom, c.id)) E.file.unshift({ nom: f.nom, cat: c.id, origine: 'rafraichissement' });
   while (faites < R.parPassage && E.n < R.maxParJour && tempsRestant()) {
     let x = E.file.shift();
     if (!x) {
@@ -101,7 +104,7 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
       const i = liste.findIndex(f => f.id === fiche.id || f.id === identifiantProduit(x.nom));
       if (i >= 0) {
         // une mise à jour complète la fiche, elle ne lui retire jamais une information
-        const cf = categorie(x.cat), avant = liste[i]; fiche.specs = { ...avant.specs, ...fiche.specs };
+        const cf = categorie(x.cat), avant = liste[i]; if (!melangee(avant)) fiche.specs = { ...avant.specs, ...fiche.specs };
         Object.assign(fiche, mesurer(cf, fiche.specs), { id: avant.id, nom: avant.nom, manquants: cf.specs.filter(k => fiche.specs[k.cle] === undefined).map(k => k.nom), ajouteLe: avant.ajouteLe }); if (!fiche.image && avant.image) fiche.image = avant.image;
         liste[i] = fiche;
       } else { fiche.ajouteLe = fiche.majLe; liste.push(fiche); }
