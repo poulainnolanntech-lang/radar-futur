@@ -2079,11 +2079,16 @@
     // au prochain changement de page (plus de panneau qui se ferme tout seul pendant qu'on l'utilise)
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!avait || recharge) return; recharge = true;
+      // la page ouverte est déjà la nouvelle : rien à recharger
+      const mienne = [...document.scripts].map(x => (x.src.match(/app\.js\?v=([\w-]+)/) || [])[1]).find(Boolean);
+      caches.keys().then(k => k.includes(`rf-${mienne}`)).catch(() => false).then(aJour => { if (!aJour) preparerRechargement(); });
+    });
+    function preparerRechargement() {
       const libre = () => !document.querySelector('#assistant:not([hidden])');
       addEventListener('hashchange', () => { if (libre()) location.reload(); });
       // appli rangée en arrière-plan sur l'accueil : elle se met à jour sans qu'on la voie faire
       document.addEventListener('visibilitychange', () => { if (document.hidden && libre() && !document.querySelector('.lecteur') && !window.speechSynthesis?.speaking && /^#?\/?$/.test(location.hash)) location.reload(); });
-    });
+    }
   }
   let invitation = null;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
