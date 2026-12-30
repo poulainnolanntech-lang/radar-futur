@@ -366,7 +366,7 @@
     brancherBlocLabo(); brancherRadar(); brancherSelection();
     P()?.blocAccueil($('#bloc-comparateur'));
     blocVideos($('#bloc-videos'));
-    window.RFExtras?.accueil();
+    window.RFExtras?.accueil(); directVivant($('.direct'));
     if (garder) scrollTo(0, y);
   }
 
@@ -2162,11 +2162,38 @@
     return `<section class="visite lentille" aria-label="Depuis votre dernière visite"><header><div><span class="x-etiquette">Depuis votre dernière visite</span><h2>${neufs.length} nouvelles actus <small>depuis ${esc(quand)}</small></h2></div><a class="lien-fleche" href="#/actus">Tout voir</a></header>
       <ol>${top.map(a => `<li><a href="${lienArticle(a)}">${a.image ? imgPhoto(a.image.url || a.image, 160, 'loading="lazy" alt=""') : ''}<span><b>${esc(a.titre)}</b><small>${esc(rubrique(a.rubrique).court || rubrique(a.rubrique).nom)} · ${dateRelative(a.date)}</small></span></a></li>`).join('')}</ol></section>`;
   }
+  // « En direct » : une petite pile de cartes au téléphone (elle tourne toute seule, ou au doigt), un tableau de trois cases à l'ordinateur.
+  const listeDirect = () => recentsDabord(etat.articles).slice(0, 12);
+  const carteDirect = a => `<a class="dr-carte" href="${lienArticle(a)}" data-rub="${esc(a.rubrique)}" draggable="false"><span class="dr-img">${a.image ? imgPhoto(a.image.url || a.image, 160, 'draggable="false"') : icone(a.rubrique)}</span><span class="dr-texte"><small><i></i>${esc(rubrique(a.rubrique).court || rubrique(a.rubrique).nom)} · ${dateRelative(a.date)}</small><b>${esc(a.titre)}</b></span></a>`;
   function filDirect() {
-    const l = recentsDabord(etat.articles).slice(0, 12);
-    if (l.length < 4) return '';
-    const items = l.map(a => `<a href="${lienArticle(a)}"><time>${heure(a.date)}</time>${esc(a.titre)}</a>`).join('');
-    return `<div class="fil-direct lentille" aria-label="Dernières actualités"><span class="fd-titre">En direct</span><div class="fd-piste"><div class="fd-ruban" style="--duree:${l.length * 7}s">${items}<span aria-hidden="true" style="display:contents">${items.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div></div>`;
+    const l = listeDirect(); if (l.length < 6) return '';
+    return `<section class="direct" aria-label="En direct, les dernières actualités"><span class="dr-titre"><i></i>En direct</span>${[0, 1, 2].map(k => `<div class="dr-case">${carteDirect(l[k])}</div>`).join('')}</section>`;
+  }
+  function directVivant(zone) {
+    if (!zone) return;
+    const l = listeDirect(), cases = $$('.dr-case', zone), un = petitEcran(), rang = cases.map((_, k) => k); let suivante = un ? 1 : 3, tour = 0, vu = true, arret = false, minuteur = 0;
+    const occupee = i => !un && rang.includes(i);
+    const poser = (c, k, i, sens = 0) => {   // sens : 0 la carte roule vers le haut, ±1 elle part du côté du doigt
+      const vieille = $('.dr-carte', c); rang[k] = i; c.insertAdjacentHTML('afterbegin', carteDirect(l[i])); const neuve = c.firstElementChild;
+      vieille.classList.add('part'); vieille.setAttribute('aria-hidden', 'true'); vieille.tabIndex = -1; const t0 = getComputedStyle(vieille).transform, depart = t0 === 'none' ? 'translateX(0)' : t0;
+      vieille.animate(sens ? [{ transform: depart, opacity: 1 }, { transform: `translateX(${sens * 115}%) rotate(${sens * 5}deg)`, opacity: 0 }] : [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-46%) scale(.95)', opacity: 0 }], { duration: sens ? 260 : 300, easing: sens ? 'cubic-bezier(.3, .4, .6, 1)' : 'cubic-bezier(.5, 0, .8, .5)', fill: 'forwards' }).onfinish = () => vieille.remove();
+      neuve.animate([{ transform: un ? 'translateY(8px) scale(.94)' : 'translateY(46%) scale(.95)', opacity: un ? .75 : 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: sens || un ? 0 : 130, easing: 'cubic-bezier(.2, 1.25, .35, 1)', fill: 'backwards' });
+    };
+    const avancer = (d = 1, sens = 0) => {
+      const k = un ? 0 : tour++ % 3; let i = un ? (rang[0] + d + l.length) % l.length : suivante; if (!un) { while (occupee(i)) i = (i + 1) % l.length; suivante = (i + 1) % l.length; }
+      poser(cases[k], k, i, sens);
+    };
+    const attendre = () => { clearTimeout(minuteur); if (mouvementReduit()) return; minuteur = setTimeout(() => { if (!zone.isConnected) return; if (vu && !arret && !document.hidden) avancer(); attendre(); }, un ? 5200 : 3600); };
+    new IntersectionObserver(e => { vu = e[0].isIntersecting; }).observe(zone);
+    zone.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') arret = true; }); zone.addEventListener('pointerleave', () => { arret = false; }); zone.addEventListener('focusin', () => { arret = true; }); zone.addEventListener('focusout', () => { arret = false; });
+    if (un) {
+      const c = cases[0]; let g = null, bouge = false;
+      c.addEventListener('pointerdown', e => { const x = $('.dr-carte:not(.part)', c); g = { e: x, x: e.clientX, px: e.clientX, t: performance.now(), v: 0 }; bouge = false; clearTimeout(minuteur); });
+      c.addEventListener('pointermove', e => { if (!g) return; const dx = e.clientX - g.x, t = performance.now(); g.v = g.v * .5 + (e.clientX - g.px) / Math.max(4, t - g.t) * .5; g.px = e.clientX; g.t = t; if (!bouge && Math.abs(dx) < 7) return; if (!bouge) { bouge = true; c.setPointerCapture(e.pointerId); } g.e.style.transform = `translateX(${dx}px) rotate(${dx * .018}deg)`; });
+      const fin = () => { if (!g) return; const dx = g.px - g.x, { v, e } = g; g = null; attendre(); if (!bouge) return; if (Math.abs(dx) > 70 || Math.abs(v) > .45 && Math.abs(dx) > 18) return avancer(dx < 0 ? 1 : -1, Math.sign(dx)); const t0 = e.style.transform; e.style.transform = ''; e.animate([{ transform: t0 }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2, 1.5, .4, 1)' }); };
+      c.addEventListener('pointerup', fin); c.addEventListener('pointercancel', fin); c.addEventListener('click', e => { if (bouge) { e.preventDefault(); bouge = false; } }, true);
+    }
+    attendre();
   }
   // Vidéos récentes des chaînes tech françaises (base entretenue par le robot)
   let videosBase = null;

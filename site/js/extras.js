@@ -222,20 +222,48 @@
     const { esc } = R(), duree = R().voix()[b.id]?.d;
     const aujourdhui = b.jour === jour();
     const h = new Date().getHours(), moment = h >= 5 && h < 11 ? 'matin' : h >= 11 && h < 17 ? 'jour' : h >= 17 && h < 21 ? 'soir' : 'nuit';
-    const sujets = b.sujets.slice(0, 7);
-    const premiere = !sessionStorage.getItem('rf-brief-vu'); sessionStorage.setItem('rf-brief-vu', '1');
-    const titre = `${salut()}, voici l’essentiel`;
-    const img = s => s.image || R().etat.articles.find(a => a.id === s.id)?.image?.url || '';
-    z.innerHTML = `<a class="x-brief-carte x-moment-${moment}${premiere ? ' x-premiere' : ''}" href="#/brief">
-      <span class="x-ciel" aria-hidden="true">${moment === 'nuit' ? Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 7) % 90}%;--t:${(i % 5) * .9}s"></i>`).join('') : ''}<span class="x-astre"></span></span>
-      <div class="x-brief-gauche"><span class="x-etiquette">${!aujourdhui ? 'Le dernier brief' : h >= 5 && h < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</span><h2>${esc(titre)}</h2>
-      <p class="x-brief-meta">${b.sujets.length} sujets${duree ? ` · ${Math.max(1, Math.round(duree / 60))} min à écouter` : ''}</p>
-      <span class="x-brief-ecouter"><span class="x-brief-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Écouter le brief</span></div>
-      <div class="x-apercu" aria-label="Les sujets du brief">
-        <div class="x-apercu-barres" aria-hidden="true">${sujets.map(() => '<i><b></b></i>').join('')}</div>
-        <div class="x-apercu-scene">${sujets.map((s, i) => { const u = img(s), r = R().rubrique(s.rubrique); return `<figure class="${i === 0 ? 'actif' : ''}"${i ? ' aria-hidden="true"' : ''}><span class="x-apercu-img${u ? '' : ' vide'}">${u ? R().imgPhoto(u, 480, i < 2 ? '' : 'loading="lazy"') : ''}</span><figcaption><small>${i + 1} / ${sujets.length}${r?.court ? ` · ${esc(r.court)}` : ''}</small><b>${esc(s.titre)}</b></figcaption></figure>`; }).join('')}</div>
-      </div></a>`;
-    apercuVivant(z.querySelector('.x-brief-carte'));
+    const sujets = b.sujets.slice(0, 7), premiere = !sessionStorage.getItem('rf-brief-vu'); sessionStorage.setItem('rf-brief-vu', '1');
+    const { lienArticle, etat, imgPhoto } = R(), art = s => etat.articles.find(a => a.id === s.id), img = s => s.image || art(s)?.image?.url || '', soir = moment === 'soir' || moment === 'nuit';
+    // Trois bulles soudées en une seule goutte (le dessin de Galaxy OS) : le bonjour, l'écoute, et les sujets un par un.
+    z.innerHTML = `<section class="bulles bl-${moment}" aria-label="Le brief">
+      <svg class="bl-forme" aria-hidden="true"><defs><linearGradient id="bl-fond" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient><radialGradient id="bl-jour" cx=".16" cy="0" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="bl-bord" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient></defs><path fill="url(#bl-fond)"/><path fill="url(#bl-jour)" class="bl-reflet"/><path fill="none" stroke="url(#bl-bord)" stroke-width="1.4"/></svg>
+      <a class="bl bl-un" href="#/brief"><span class="bl-ciel">${iconeMeteo('soleil', !soir, 54)}</span><span class="bl-mots"><small>${!aujourdhui ? 'Le dernier brief' : h >= 5 && h < 12 ? 'Votre brief du matin' : 'Le brief du jour'}</small><h2>${salut()}, voici l’essentiel</h2><span class="bl-liste">${b.sujets.length} sujets : ${esc(sujets.slice(0, 3).map(s => s.titre).join(', '))}…</span></span></a>
+      <button type="button" class="bl bl-deux" data-voix="${esc(b.id)}" aria-label="Écouter le brief"><span class="bl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="bl-ecoute"><b>Écouter</b><small>${duree ? `${Math.max(1, Math.round(duree / 60))} min` : `${b.sujets.length} sujets`}</small></span><span class="bl-onde" aria-hidden="true">${'<i></i>'.repeat(5)}</span></button>
+      <a class="bl bl-trois x-apercu" href="#/brief" aria-label="Les sujets du brief">
+        <span class="x-apercu-scene">${sujets.map((s, i) => { const u = img(s), r = R().rubrique(s.rubrique), a = art(s); return `<figure class="${i === 0 ? 'actif' : ''}" data-lien="${a ? esc(lienArticle(a)) : '#/brief'}"${i ? ' aria-hidden="true"' : ''}><span class="x-apercu-img${u ? '' : ' vide'}">${u ? imgPhoto(u, 480, i < 2 ? '' : 'loading="lazy"') : ''}</span><figcaption><small>${r?.court ? esc(r.court) : 'À retenir'}</small><b>${esc(s.titre)}</b></figcaption></figure>`; }).join('')}</span>
+        <span class="x-apercu-barres" aria-hidden="true">${sujets.map(() => '<i><b></b></i>').join('')}</span></a></section>`;
+    const carte = z.firstElementChild;
+    carte.querySelector('.bl-deux').onclick = () => R().lecteur.basculer(pseudoArticle(b)); R().lecteur.majEcouter?.();
+    carte.querySelector('.bl-trois').onclick = e => { const l = carte.querySelector('figure.actif')?.dataset.lien; if (l && l !== '#/brief') { e.preventDefault(); location.hash = l; } };
+    souder(carte, premiere && !R().mouvementReduit()); apercuVivant(carte);
+  }
+  // Le contour : un seul trait autour des trois bulles, arrondi aux angles sortants, creusé aux angles rentrants (comme deux gouttes qui se touchent)
+  function contour(pts) {
+    const n = pts.length, l = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]); let d = '';
+    for (let i = 0; i < n; i++) {
+      const a = pts[(i + n - 1) % n], p = pts[i], c = pts[(i + 1) % n], r = Math.min(p[2], l(a, p) / 2, l(p, c) / 2), u = l(a, p) || 1, v = l(p, c) || 1;
+      const p1 = [p[0] - (p[0] - a[0]) / u * r, p[1] - (p[1] - a[1]) / u * r], p2 = [p[0] + (c[0] - p[0]) / v * r, p[1] + (c[1] - p[1]) / v * r], sens = (p[0] - a[0]) * (c[1] - p[1]) - (p[1] - a[1]) * (c[0] - p[0]) > 0 ? 1 : 0;
+      d += `${i ? 'L' : 'M'}${p1[0].toFixed(1)} ${p1[1].toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${sens} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d + 'Z';
+  }
+  function souder(carte, naissance) {
+    const svg = carte.querySelector('.bl-forme'), traits = [...svg.querySelectorAll('path')], [un, deux, trois] = ['.bl-un', '.bl-deux', '.bl-trois'].map(q => carte.querySelector(q)), R1 = 30, R2 = 20;
+    // e2, e3 : de 0 à 1, la deuxième puis la troisième bulle sortent de la première
+    const tracer = (e2 = 1, e3 = 1) => {
+      const W = carte.clientWidth, H = carte.clientHeight, h1 = un.offsetHeight, w2 = deux.offsetWidth, h2 = deux.offsetHeight * e2, cote = trois.offsetLeft > 10; if (!W) return; let pts;
+      if (cote) { const x = trois.offsetLeft, bas = h1 + (H - h1) * e3; pts = [[0, 0, R1], [W, 0, R1], [W, bas, R1], [x, bas, R1], [x, h1, R2], [w2, h1, R2], [w2, h1 + h2, R1], [0, h1 + h2, R1]]; if (e3 < .02) pts.splice(3, 2); }
+      else { const y = h1 + h2, bas = y + trois.offsetHeight * e3; pts = e3 < .02 ? [[0, 0, R1], [W, 0, R1], [W, h1, R1], [w2, h1, R2], [w2, y, R1], [0, y, R1]] : [[0, 0, R1], [W, 0, R1], [W, h1, R1], [w2, h1, R2], [w2, y, R2], [W, y, R1], [W, bas, R1], [0, bas, R1]]; }
+      const d = contour(pts); traits.forEach(t => t.setAttribute('d', d));
+    };
+    new ResizeObserver(() => { if (!carte.dataset.nait) tracer(); }).observe(carte); tracer();
+    if (!naissance) return;
+    const contenu = [deux, trois]; carte.dataset.nait = 1; contenu.forEach(e => { e.style.opacity = 0; }); tracer(0, 0);
+    const oeil = new IntersectionObserver(v => {
+      if (!v.some(x => x.isIntersecting)) return; oeil.disconnect(); let t0 = 0; const res = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.exp(-6.2 * t) * Math.cos(7.4 * t) * (1 - t);
+      const pas = t => { if (!carte.isConnected) return; t0 ||= t; const k = t - t0; tracer(res(k / 620), res((k - 210) / 760)); if (k < 980) requestAnimationFrame(pas); else { delete carte.dataset.nait; tracer(); } };
+      requestAnimationFrame(pas); contenu.forEach((e, i) => { e.style.opacity = ''; e.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 240 + i * 230, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }); });
+    }, { threshold: .35 }); oeil.observe(carte);
   }
   // Aperçu des sujets du brief, un par un (comme des stories) : 6 s par sujet, pause au survol ou hors de l'écran
   function apercuVivant(carte) {
