@@ -28,19 +28,19 @@ jobs:
           path: |
             ~/.cache/huggingface
             ~/.cache/pip
-          key: pocket-tts-fr-v1
+          key: pocket-tts-fr-v2
       - name: Installer Pocket TTS (version processeur, sans carte graphique)
         run: |
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           # tokenizers 1.0 (decembre 2026) a retire get_vocab_size, encore utilise par Pocket TTS
-          pip install --quiet pocket-tts "tokenizers<1"
+          pip install --quiet pocket-tts "tokenizers<1" num2words faster-whisper
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Creer les voix des nouveaux articles
         env:
           GITHUB_TOKEN: ${{ github.token }}
           VOIX_MAX: "40"
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # le brief du matin, une fois par jour
-          VOIX_MINUTES: "30"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # le brief du matin et les grands sujets du jour
+          VOIX_MINUTES: "33"
         run: python robot/voix.py
       - name: Demander la publication (seulement s'il y a de nouvelles voix)
         if: hashFiles('voix-nouveau') != ''

@@ -24,6 +24,6 @@ jobs:
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install --quiet pocket-tts "tokenizers<1" num2words faster-whisper
           python robot/essais/voix-essai.py
-          cd .essai-voix && for f in *.wav; do ffmpeg -y -loglevel error -i "$f" -b:a 96k "${f%.wav}.mp3"; done; rm -f *.wav
+          cd .essai-voix && ls
           git init -q && git checkout -q -b essai-voix && git add -A && git -c user.name=essai -c user.email=essai@radar-futur.invalid commit -qm "Essai de la voix"
           git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" essai-voix
