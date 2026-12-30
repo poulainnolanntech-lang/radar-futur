@@ -158954,5 +158954,137 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
+ },
+ {
+  "id": "b2c94e2e2b",
+  "titre": "Le grand défi de l'infrastructure IA : quand les données et les GPU sont séparés",
+  "titreOriginal": "Your GPUs are rented in one cloud and your data lives in another",
+  "chapo": "Les entreprises confrontées à la pénurie de puces spécialisées adoptent une architecture fragmentée : les calculs d'intelligence artificielle s'exécutent dans un cloud tandis que les données restent stockées ailleurs, créant de nouveaux défis techniques.",
+  "resume": "La séparation entre les serveurs de calcul GPU et le stockage des données d'entreprise pose des difficultés logistiques majeures. Déplacer des pétaoctets d'informations reste complexe et coûteux, poussant les organisations à maintenir leurs données sur place.",
+  "corps": [
+   "Pour répondre rapidement aux besoins en intelligence artificielle, de nombreuses entreprises ont loué des capacités de calcul auprès de fournisseurs spécialisés ou de clouds dédiés. Cependant, les données stratégiques restent ancrées dans des environnements existants, dictées par des impératifs de sécurité, de gouvernance et de coûts de transfert élevés. Cette architecture éclatée, où le calcul et les données résident dans des lieux différents, complique l'entraînement des modèles et les requêtes d'inférence en raison de la distance entre les infrastructures.",
+   "Ce phénomène, lié à la difficulté de déplacer massivement des données sensibles, transforme la stratégie informatique des organisations. Le problème principal ne réside plus seulement dans l'accès aux processeurs graphiques, mais dans la capacité à relier efficacement ces ressources de calcul aux bases de données réparties dans les différents nuages informatiques et centres de stockage locaux."
+  ],
+  "lexique": [
+   {
+    "terme": "GPU",
+    "definition": "Processeur graphique hautement parallélisé, largement utilisé pour accélérer les calculs d'intelligence artificielle."
+   },
+   {
+    "terme": "Inférence",
+    "definition": "Phase durant laquelle un modèle d'intelligence artificielle formé applique ses connaissances pour répondre à une requête."
+   }
+  ],
+  "videos": [],
+  "image": null,
+  "details": {
+   "fonctionnement": "Les modèles d'intelligence artificielle nécessitent un flux constant de données pour l'entraînement et l'inférence, obligeant les systèmes à relier des serveurs de calcul hébergés à distance aux espaces de stockage d'origine via des réseaux haut débit.",
+   "applications": "Optimisation des architectures cloud pour l'intelligence artificielle dans les grandes entreprises et gestion des flux de données à grande échelle."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 52,
+  "niveau": "standard",
+  "meconnue": true,
+  "nbSources": 1,
+  "date": "2026-12-21T10:03:36.798Z",
+  "dateOriginale": "2026-12-21T10:03:13.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4263157/your-gpus-are-rented-in-one-cloud-and-your-data-lives-in-another.html",
+    "titre": "Your GPUs are rented in one cloud and your data lives in another",
+    "date": "2026-12-21T10:03:13.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "photosOK": 2,
+  "lieuEssai": 1
+ },
+ {
+  "id": "559f595b93",
+  "titre": "PS6 : Sony mise sur l'IA pour perfectionner le ray tracing",
+  "titreOriginal": "PS6 : Sony veut utiliser l’IA pour améliorer son ray tracing sur tous les jeux",
+  "chapo": "Un nouveau brevet déposé par Sony suggère que la future console PlayStation 6 utilisera l'intelligence artificielle pour optimiser le rendu du ray tracing et éliminer les défauts visuels.",
+  "resume": "Sony explore l'utilisation d'une intelligence artificielle basée sur le cloud pour améliorer le ray tracing sur sa future console, la PS6. Cette technologie vise à s'adapter aux besoins spécifiques de chaque jeu pour supprimer le bruit visuel.",
+  "corps": [
+   "Un brevet récent attribué à Sony indique que la firme japonaise envisage d'intégrer des fonctionnalités d'intelligence artificielle avancées dans sa future console, la PS6. Alors que le ray tracing actuel sur PS5 génère parfois du bruit visuel en raison d'une gestion uniformisée, le constructeur souhaite introduire une méthode plus personnalisée pour chaque titre vidéoludique.",
+   "Le système décrit repose sur une architecture d'apprentissage utilisant le cloud. Des séquences de jeu seraient d'abord analysées et nettoyées par une première IA distante, avant qu'une seconde intelligence artificielle n'adapte ces corrections aux spécificités graphiques de chaque jeu. Toutefois, des interrogations subsistent quant à l'acceptation de cette méthode par les studios de développement, notamment en matière de sécurité et de fuites de données."
+  ],
+  "lexique": [
+   {
+    "terme": "Ray tracing",
+    "definition": "Technique de synthèse d'image simulant le comportement physique de la lumière pour produire des reflets et des ombres ultra-réalistes."
+   },
+   {
+    "terme": "PSSR",
+    "definition": "Technologie de mise à l'échelle par intelligence artificielle développée par Sony pour ses consoles."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://m.media-amazon.com/images/I/51NbBH89m1L._AC_SL1500_.jpg",
+   "credit": "Photo : amazon.co.uk",
+   "lien": "https://www.amazon.co.uk/Playstation-Console-5-Numérique-Slim/dp/B0CLTBHXWQ",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le procédé utilise une méthode dite professeur-élève impliquant deux intelligences artificielles : la première traite les images dans le cloud pour éliminer les défauts, tandis que la seconde applique ces optimisations en fonction des spécificités du moteur graphique de chaque jeu.",
+   "applications": "Amélioration du rendu graphique et de la fidélité visuelle des jeux vidéo sur console de salon grâce à l'élimination des artéfacts liés au ray tracing."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "PlayStation",
+  "lieu": {
+   "nom": "Tokyo, Japon",
+   "lat": 35.676,
+   "lon": 139.65
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "concept",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T10:03:36.798Z",
+  "dateOriginale": "2026-12-21T10:03:05.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/ps6-sony-veut-utiliser-lia-pour-ameliorer-son-ray-tracing-sur-tous-les-jeux.html",
+    "titre": "PS6 : Sony veut utiliser l’IA pour améliorer son ray tracing sur tous les jeux",
+    "date": "2026-12-21T10:03:05.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/b8e7683d-27a4-406a-aa50-5cc57fb988b5.jpg",
+    "credit": "Photo : bestbuy.com",
+    "lien": "https://www.bestbuy.com/site/reviews/playstation-5-slim-console-digital-edition-30th-anniversary-limited-edition-bundle-playstation-5/10886728",
+    "ia": false
+   },
+   {
+    "url": "https://assets-prd.ignimgs.com/2023/10/10/ps5-slim-comparison-1696966709023.jpg",
+    "credit": "Photo : prohardver.hu",
+    "lien": "https://prohardver.hu/tema/bemutatta_a_vekonyabb_playstation_5-ot_a_sony/friss.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
