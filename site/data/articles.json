@@ -1,5 +1,111 @@
 [
  {
+  "id": "abf81e0be1",
+  "titre": "Ubiquiti corrige dix failles critiques dans son système UniFi OS",
+  "titreOriginal": "Ubiquiti patches critical flaws in its UniFi routers, firewalls, and gateways",
+  "chapo": "Le fabricant de réseaux Ubiquiti vient de publier des correctifs de sécurité pour dix vulnérabilités touchant ses routeurs, pare-feux et passerelles.",
+  "resume": "Ubiquiti a déployé des mises à jour urgentes pour combler dix failles de sécurité dans UniFi OS. Ces bugs, dont certains atteignent des scores de gravité critiques, touchent une large gamme d'équipements réseau de la marque.",
+  "corps": [
+   "La fin d'année s'annonce mouvementée pour les administrateurs réseau utilisant le matériel Ubiquiti. L'entreprise a officialisé la publication de correctifs destinés à éliminer dix failles de sécurité distinctes affectant son système d'exploitation UniFi OS. Parmi ces vulnérabilités, plusieurs affichent un niveau de criticité élevé, atteignant des scores allant jusqu'à 9,6 sur l'échelle CVSS.",
+   "Les failles les plus menaçantes, référencées sous les identifiants CVE-2026-162355 et CVE-2026-162356, permettent à un attaquant disposant d'un accès au réseau et de faibles privilèges d'obtenir des informations sensibles. Ces données pourraient ensuite être exploitées pour modifier de manière non autorisée des comptes utilisateurs dans un annuaire externe. Une autre vulnérabilité critique, la CVE-2026-162357 évaluée à 9,0, autorise quant à elle le contournement de l'authentification sous certaines conditions pour s'introduire directement sur l'appareil hôte.",
+   "D'autres bugs corrigés concernent l'élévation de privilèges locaux, l'injection SQL authentifiée ou encore des manques d'autorisation permettant de perturber les services d'annuaire. L'ensemble des équipements de la gamme UniFi est concerné par ces correctifs, qu'il s'agisse des routeurs Dream Machines, des pare-feux d'entreprise, des boîtiers Cloud Keys ou encore des systèmes de stockage en réseau (NAS) exécutant les versions vulnérables d'UniFi OS.",
+   "Face à ces menaces, l'éditeur n'a fourni aucune solution de contournement temporaire : la seule protection efficace réside dans l'application immédiate des mises à jour logicielles proposées. Les utilisateurs et administrateurs de réseaux d'entreprise sont donc invités à mettre à niveau leurs équipements vers les versions patchées dès que possible pour éviter toute compromission de leur infrastructure."
+  ],
+  "lexique": [
+   {
+    "terme": "Faille critique",
+    "definition": "Vulnérabilité informatique dont l'exploitation peut entraîner des dommages majeurs, comme un accès non autorisé à un système ou un vol de données sensibles."
+   },
+   {
+    "terme": "Contournement d'authentification",
+    "definition": "Défaut de sécurité permettant à un utilisateur malveillant de passer outre les vérifications d'identité pour accéder à un système informatique."
+   },
+   {
+    "terme": "Élévation de privilèges",
+    "definition": "Technique ou faille permettant à un utilisateur disposant de droits restreints d'obtenir des autorisations plus élevées, souvent au niveau administrateur."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.networkworld.com/wp-content/uploads/2026/01/4124600-0-89058900-1769876705-cyber-security-lock-float.jpg?quality=50&strip=all",
+   "credit": "Photo : Network World",
+   "lien": "https://www.networkworld.com/article/4265768/ubiquiti-patches-critical-flaws-in-its-unifi-routers-firewalls-and-gateways-2.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les mises à jour logicielles modifient le code source d'UniFi OS pour corriger les erreurs de gestion des autorisations, de manipulation de chemins de fichiers et d'isolation de session.",
+   "innovation": "Déploiement global de correctifs de sécurité ciblés sur l'ensemble de l'écosystème matériel UniFi pour contrer des failles d'authentification et d'élévation de privilèges.",
+   "applications": "Sécurisation des routeurs, pare-feux, passerelles, systèmes de stockage et enregistreurs vidéo en réseau utilisés par les particuliers et les entreprises.",
+   "limites": "Aucune solution de contournement (workaround) n'est proposée ; la mise à jour impérative du micrologiciel est le seul moyen de sécuriser les appareils."
+  },
+  "format": "complet",
+  "lieu": {
+   "nom": "New York, États-Unis",
+   "lat": 40.714,
+   "lon": -74.006,
+   "siege": 1,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "telecom",
+  "verifieWeb": true,
+  "score": 65,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-30T20:34:53.864Z",
+  "dateOriginale": "2026-12-30T20:34:15.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4265768/ubiquiti-patches-critical-flaws-in-its-unifi-routers-firewalls-and-gateways-2.html",
+    "titre": "Ubiquiti patches critical flaws in its UniFi routers, firewalls, and gateways",
+    "date": "2026-12-30T20:34:15.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "The Hacker News",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1kYVN4QVVOZ1Z5QnlaRU1YbVlDVEZzaXYyWGxJakVYWUxZT2loQnpITFVZRDJPQVBKS3hQNVFmSnEydjBueWJiQV9rMDRPY3NjcThCd25fNEc4Vkp4a01BaDFKZkRvWFdBM1A3aE52UDdlQQ?oc=5",
+    "titre": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+    "date": "2026-12-30T15:07:00.000Z",
+    "langue": "en",
+    "extrait": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls. Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls The Hacker News",
+    "verification": true
+   },
+   {
+    "nom": "www.csoonline.com",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRDZ5UWFDM1N2NVFYRjVmSWJ4dmtLZFU5b0V6RGt1RVhsd2JtYnU4YjRySFUySmtoZkdiRVJhekpYeENqWW44ZEFWYjl1VVdBeXNjb0lMSGhMWmhiNHhsY2VtRDRHTkhRaDk4NF9nU1FtbUZjblBVWkFlM2xyai1ic2tjb1dEZ05ZUkFpdl9LQXQxYnJ5NFgzSU8zd3VuNFRyWG1hdUpvVVJhVURIcndXRDRUOENBSHZoZ3NaN1JIaw?oc=5",
+    "titre": "Ubiquiti patches critical flaws in its UniFi routers, firewalls, and gateways",
+    "date": "2026-12-30T20:28:53.000Z",
+    "langue": "en",
+    "extrait": "Ubiquiti patches critical flaws in its UniFi routers, firewalls, and gateways. Ubiquiti patches critical flaws in its UniFi routers, firewalls, and gateways www.csoonline.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.VD-pzOFVKmrJp1qDMktj3Q&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : CSO Online",
+    "lien": "https://www.csoonline.com/article/4265761/ubiquiti-patches-critical-flaws-in-its-unifi-routers-firewalls-and-gateways.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.N2Yezv1JOB6zzOpL1CTA5A&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Crypto Briefing",
+    "lien": "https://cryptobriefing.com/ubiquiti-patches-critical-unifi-os-flaws/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "1d9594aaa2",
   "titre": "Fusion, puces 2 nm, spatial : les grands jalons technologiques de 2027",
   "titreOriginal": "11 Engineering Milestones to Expect in 2027",
