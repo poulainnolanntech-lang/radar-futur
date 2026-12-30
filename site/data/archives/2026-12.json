@@ -161603,5 +161603,75 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
+ },
+ {
+  "id": "e366d01268",
+  "titre": "Panne d'Azure : un test de sécurité interne en cause",
+  "titreOriginal": "Security testing tripped Azure during mid-December Microsoft outages",
+  "chapo": "Une opération de sécurité menée par Microsoft a déclenché un bug sur les serveurs d'Azure Storage, provoquant d'importantes perturbations sur le cloud.",
+  "resume": "Un test de sécurité interne a activé un défaut caché dans le composant Host Agent de Microsoft Azure, entraînant une panne sur plusieurs services cloud en décembre. La récupération a nécessité des interventions manuelles et automatisées avant un retour à la normale.",
+  "corps": [
+   "Au milieu du mois de décembre, une activité de test de sécurité menée par Microsoft a provoqué un dysfonctionnement sur la plateforme Azure. Un défaut logiciel latent au sein du composant Host Agent, chargé de surveiller la santé des serveurs d'Azure Storage, a été déclenché. Par mesure de sécurité pour protéger les données des clients, les serveurs concernés ont été mis hors ligne, rendant plusieurs ressources inaccessibles dans plusieurs régions du cloud public.",
+   "Cette panne a touché de nombreux services dépendants, tels qu'Azure Backup, Azure Cosmos DB, Azure SQL Database et Kubernetes Service. La phase de récupération a été ralentie par des difficultés liées aux outils et aux permissions de l'entreprise, obligeant les ingénieurs à appliquer des procédures de correction d'abord manuellement puis via des systèmes automatisés. Microsoft a indiqué qu'aucune activité malveillante n'avait été détectée et que des correctifs étaient en cours de déploiement pour éviter toute récidive."
+  ],
+  "lexique": [
+   {
+    "terme": "Cloud public",
+    "definition": "Services de cloud computing gérés par un fournisseur tiers et accessibles via Internet pour des clients multiples."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.ZptCijF1lIFsjLSXqbNbpA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : CSO Online",
+   "lien": "https://www.csoonline.com/article/4263809/security-testing-tripped-azure-during-mid-december-microsoft-outages.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'agent hôte (Host Agent) surveille en permanence la santé des serveurs physiques gérant le stockage. Lorsqu'il s'arrête de manière inattendue, le système isole automatiquement le serveur pour empêcher le traitement de requêtes tant que son état n'est pas vérifié.",
+   "applications": "Gestion de la haute disponibilité et sécurisation de l'infrastructure de cloud computing pour les entreprises clientes."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Microsoft Azure",
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.121
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-21T12:33:32.658Z",
+  "dateOriginale": "2026-12-21T12:26:51.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Network World",
+    "url": "https://www.networkworld.com/article/4263820/security-testing-tripped-azure-during-mid-december-microsoft-outages-2.html",
+    "titre": "Security testing tripped Azure during mid-December Microsoft outages",
+    "date": "2026-12-21T12:26:51.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "www.csoonline.com",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS2UxOGVNczlmS2xTSlUyN1gxNXVSR1NLY0RDdTVNZWJJSHRMUGpNaVdFdHFaSkdUTlphNEtjcXdBZks2VDJjMVM2V0cwcXduTms1ZnNILUpXZUhPVDYxMElORS1Sc0FYc2gwZGptcUxaWFV0ZGZUZmFrU0FvSlFZTV9ucWtEV1Q2LURUanFvSGFHRHFxN29TUmZONzNNZkw3S3QwXzRiTmlKRXAwMDJNODVPQTFsdw?oc=5",
+    "titre": "Security testing tripped Azure during mid-December Microsoft outages",
+    "date": "2026-12-21T12:16:40.000Z",
+    "langue": "en",
+    "extrait": "Security testing tripped Azure during mid-December Microsoft outages. Security testing tripped Azure during mid-December Microsoft outages www.csoonline.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
  }
 ]
