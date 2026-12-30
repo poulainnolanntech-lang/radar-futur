@@ -192,7 +192,7 @@
     let h = avecRub ? `<span class="rub" data-rub="${esc(a.rubrique)}">${esc(rubrique(a.rubrique).court)}</span>` : '';
     if (a.niveau === 'exceptionnel') h += '<span class="marque fort">Majeur</span>';
     if (formatTexte[a.format]) h += `<span class="marque">${formatTexte[a.format]}</span>`;
-    if (a.meconnue) h += '<span class="marque">Peu relayé</span>';
+    if (a.rumeur) h += '<span class="marque">Rumeur</span>'; if (a.meconnue) h += '<span class="marque">Peu relayé</span>';
     return `<div class="surtitre">${h}</div>`;
   }
   function meta(a) {
@@ -1102,7 +1102,7 @@
   }
   /* Ce que fait l'IA, en une seule petite ligne qui change (« Recherche sur le web », « Réflexion »…). Jamais de liste, jamais le détail. */
   const enBref = e => { e = String(e || ''); return /internet|\bweb\b|presse|prix actuels|modèles et des prix/i.test(e) && !/rien d.utile/i.test(e) ? 'Recherche sur le web' : /je lis|lecture|\blit\b|ouvre ses sources/i.test(e) ? 'Lecture des sources' : /compar/i.test(e) ? 'Comparaison' : /notation|\bnote/i.test(e) ? 'Notation' : /affine|selon vos réponses|choisi/i.test(e) ? 'Personnalisation' : /question suivante|questions/i.test(e) ? 'Préparation des questions' : /cherche|recherche|trouvée|catalogue/i.test(e) ? 'Recherche' : /rédac|rédig|écri|mise en forme|dessin|ordre/i.test(e) ? 'Rédaction' : /connexion/i.test(e) ? 'Connexion' : 'Réflexion'; };
-  const ligneIA = t => `<div class="ia-ligne" role="status"><i aria-hidden="true"></i><span>${enBref(t)}</span></div>`;
+  const ligneIA = t => `<div class="ia-ligne" role="status"><span>${enBref(t)}</span></div>`;
   function suivreLigne(zone) {
     let depuis = performance.now(), minuteur = 0;   // chaque mot reste le temps d'être lu
     return e => { const m = enBref(e); clearTimeout(minuteur); minuteur = setTimeout(() => { const t = $('.ia-ligne span', zone); if (!t || t.textContent === m) return; depuis = performance.now(); if (mouvementReduit()) { t.textContent = m; return; } t.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-5px)' }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).onfinish = x => { t.textContent = m; x.target.cancel(); t.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }; }, Math.max(0, 1100 - (performance.now() - depuis))); };
@@ -1717,7 +1717,7 @@
   function accueilAssistant() {
     const z = $('#assistant-accueil'); if (!z) return; const h = new Date().getHours(), salut = h < 5 || h >= 18 ? 'Bonsoir' : h < 12 ? 'Bonjour' : 'Bon après-midi';
     if (!$('.idees', z)) z.innerHTML = '<p class="idees-salut"></p><div class="idees"></div><button type="button" class="idees-autres" data-autres><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg>D’autres idées</button>';
-    $('.idees-salut', z).textContent = `${salut} ! Posez votre question, ou partez d’ici.`; idees = []; montrerIdees();
+    $('.idees-salut', z).textContent = `${salut} ! Qu’est-ce qui vous ferait plaisir ?`; idees = []; montrerIdees();
   }
   const petitEcran = () => matchMedia('(max-width: 860px)').matches;
   /* L'eau de l'IA (liquide.js) : l'orbe se verse dans la fenêtre, la fenêtre repart en goutte. La page ne fait que montrer et cacher au bon moment. */

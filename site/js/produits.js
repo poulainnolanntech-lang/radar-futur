@@ -150,6 +150,13 @@
     return `<article class="carte-produit"><a class="cp-lien" href="#/produit/${f.categorie}/${encodeURIComponent(f.id)}">${vignette(f, 84)}<div class="cp-texte"><h3>${esc(f.nom)}</h3><div class="cp-meta">${f.gamme ? `<span>${esc(f.gamme)}</span>` : ''}${textePrix(f) ? `<span>${textePrix(f)}</span>` : ''}${f.sortie || f.specs?.sortie ? `<span>${esc(String(f.sortie || f.specs.sortie).slice(0, 4))}</span>` : ''}</div></div>${note(f.note, 46) || `<span class="note-vide">${f.aVenir ? 'Bientôt' : 'Note à venir'}</span>`}</a><div class="x-cp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, f.categorie, f.id) : ''}</div></article>`;
   }
 
+  // La photo d'un rayon : un produit récent et bien noté de la catégorie, une autre chaque jour. Rien à tenir à jour : elle suit le catalogue.
+  function photoRayon(cat, idx) {
+    const mois = new Date().toISOString().slice(0, 7), l = idx.filter(p => p.categorie === cat && p.image && !p.aVenir && !(cat === 'casque' && /quest|vision pro|\bvr\b/i.test(p.nom)));
+    l.sort((a, b) => String(b.sortie <= mois ? b.sortie : '').localeCompare(String(a.sortie <= mois ? a.sortie : ''))); const n = Math.min(5, l.length); if (!n) return '';
+    const p = l.slice(0, n)[Math.floor(Date.now() / 864e5) % n]; return R().imgPhoto(p.image, 640, `loading="lazy" decoding="async" title="${R().esc(p.nom)}"`);
+  }
+
   /* ---------- #/comparateur : les catégories ---------- */
   async function pageComparateur(param) {
     const { main, esc } = R();
@@ -164,7 +171,7 @@
     const familles = [...new Set(cats.map(c => c.famille))];
     document.getElementById('grille-cat').innerHTML = familles.map(fam => `<div class="famille" style="--n:${cats.filter(c => c.famille === fam).length}"><h2>${esc(fam)}</h2><div class="tuiles">${cats.filter(c => c.famille === fam).map(c => {
       const n = idx.filter(p => p.categorie === c.id).length;
-      return `<a class="tuile-cat" data-fam="${esc(c.famille)}" href="#/comparateur/${c.id}">${iconeCat(c.id)}<span class="tc-nom">${esc(c.nom)}</span><span class="tc-n">${n ? `${n} produit${n > 1 ? 's' : ''}` : 'Bientôt'}</span></a>`;
+      return `<a class="tuile-cat" data-fam="${esc(c.famille)}" href="#/comparateur/${c.id}">${photoRayon(c.id, idx) || iconeCat(c.id)}<span class="tc-nom">${esc(c.nom)}</span><span class="tc-n">${n ? `${n} produit${n > 1 ? 's' : ''}` : 'Bientôt'}</span></a>`;
     }).join('')}</div></div>`).join('') || '<p class="vide">Le catalogue se remplit : revenez dans quelques heures.</p>';
     const top = recents(idx).slice(0, 14);
     document.getElementById('top-produits').innerHTML = top.map(carteProduit).join('') || '<p class="vide">Les premières fiches arrivent.</p>';
@@ -472,5 +479,5 @@
       <a class="ac-tout" href="#/comparateur">Toutes les catégories</a></div>`;
   }
 
-  window.RFProduits = { pageComparateur, pageProduit, pageComparer, pageLabo, blocAccueil, majBarre, index, categories, fichesDe, carteProduit, iconeCat };
+  window.RFProduits = { pageComparateur, pageProduit, pageComparer, pageLabo, blocAccueil, majBarre, index, categories, fichesDe, carteProduit, iconeCat, photoRayon };
 })();

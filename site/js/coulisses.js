@@ -74,7 +74,7 @@
       <section class="cm-bloc"><h2>Le trajet d’une actu</h2><ol class="cm-trajet">
         ${etape('lire', 'Lire', 'Trois fois par heure, un robot lit les nouvelles publications de médias spécialisés.', medias.length ? `${medias.length}<small>médias</small>` : '')}
         ${etape('trier', 'Trier', 'Il regroupe ceux qui parlent du même sujet, écarte les publicités et le hors-sujet, puis donne une note d’importance : nouveauté, fiabilité, nombre de sources. Le succès sur les réseaux ne compte pas.', '')}
-        ${etape('verifier', 'Vérifier', 'Une annonce importante ou douteuse est recherchée ailleurs. Si elle n’est pas confirmée, elle attend.', meta?.enAttente ? `${meta.enAttente}<small>en attente</small>` : '')}
+        ${etape('verifier', 'Vérifier', 'Une annonce importante ou douteuse est recherchée ailleurs. Une rumeur est signalée comme telle ; ce que rien ne confirme n’est pas publié.', '')}
         ${etape('ecrire', 'Écrire', 'L’IA rédige l’article avec les informations des sources, et rien d’autre. Les liens vers les originaux sont toujours en bas.', '')}
         ${etape('publier', 'Publier', 'L’article reçoit son image, sa voix, sa place sur la carte du monde, et arrive chez vous.', meta?.articles ? `${meta.articles.toLocaleString('fr-FR')}<small>articles en ligne</small>` : '')}
       </ol></section>

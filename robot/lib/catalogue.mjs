@@ -5,6 +5,7 @@
 //  - produits cites dans les classements et tests de la presse (Google Actualites, une categorie par passage),
 //  - puis rafraichissement des fiches les plus anciennes.
 // Fichiers ecrits : site/data/catalogue/index.json (liste legere) et site/data/catalogue/<categorie>.json (fiches completes).
+import { bingImages, analyserPhoto } from './photos.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { CATEGORIES, categorie, devinerCategorie, categoriesPourSite } from '../../assistant/categories.mjs';
@@ -146,6 +147,9 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
     }
   }
 
+  // Une photo pour chaque produit : d'abord les rayons qui n'en ont aucune, puis les produits les plus récents. Le nom exact doit figurer sur la page de la photo.
+  try { const n = await photosProduits(fiches, tempsRestant); if (n) journal.push(`Catalogue : ${n} photo(s) de produit trouvée(s)`); } catch (e) { journal.push(`Catalogue, photos : ${e.message}`); }
+
   // 5. Ecriture : fichiers par categorie + index leger + categories pour le site
   const index = [], ranger = trieur();
   for (const c of CATEGORIES) {
@@ -158,4 +162,20 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
   await ecrireJSON(join(dossier, 'index.json'), index);
   await ecrireJSON(join(dossierDonnees, 'categories.json'), categoriesPourSite().map(c => ({ ...c, nombre: fiches[c.id].length })));
   return { fiches: index.length, faites, enFile: E.file.length };
+}
+
+const nu = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+async function photosProduits(fiches, tempsRestant, max = 40) {
+  const sans = Object.entries(fiches).map(([cat, l]) => ({ cat, avec: l.filter(f => f.image?.url).length, l: l.filter(f => !f.image?.url && !(Date.parse(f.photoEssai) > Date.now() - 15 * 864e5)).sort((a, b) => String(b.specs?.sortie || '').localeCompare(String(a.specs?.sortie || ''))) })).sort((a, b) => a.avec - b.avec);
+  const file = []; for (let k = 0; file.length < max && sans.some(c => c.l[k]); k++) for (const c of sans) if (c.l[k] && file.length < max) file.push(c.l[k]);   // un produit de chaque rayon, à tour de rôle
+  let n = 0;
+  for (let i = 0; i < file.length && tempsRestant(); i += 5) await Promise.all(file.slice(i, i + 5).map(async f => {
+    f.photoEssai = new Date().toISOString(); const nom = nu(f.nom).startsWith(nu(f.marque)) ? f.nom : `${f.marque || ''} ${f.nom}`.trim(), cles = nu(f.nom).split(/[^a-z0-9]+/).filter(m => m.length > 1 && m !== nu(f.marque));
+    for (const b of await bingImages(nom, 14)) {
+      const cible = nu(`${b.titre} ${decodeURIComponent(String(b.url).replace(/%(?![0-9a-f]{2})/gi, ' '))} ${b.lien}`).replace(/[^a-z0-9]+/g, ' '), colle = cible.replace(/ /g, ''); if (!cles.length || !cles.every(m => /\d/.test(m) ? new RegExp(`(^| |[a-z])${m}( |$|[a-z])`).test(cible) || colle.includes(cles.join('')) : cible.includes(m))) continue;
+      const x = await analyserPhoto(b.url); if (!x || x.texte || x.largeur && x.largeur < 700) continue;
+      f.image = { url: b.url, credit: `Photo : ${b.media}`, lien: b.lien }; n++; break;
+    }
+  }));
+  return n;
 }

@@ -219,15 +219,17 @@ REFUSE aussi les informations locales étrangères sans intérêt pour un lecteu
 une panne locale d'un service étranger, une loi d'un État américain sans portée mondiale).
 En cas de doute, refuse.`;
 
+const CE_JOUR = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' });
 const REGLES = `Tu es le rédacteur en chef de Radar Futur, un média francophone sur les technologies du futur.
 ${THEME}
+Nous sommes le ${CE_JOUR}. Des modèles, versions, produits, prix ou dates que tu ne connais pas sont normaux : ton savoir est plus ancien que l'actualité. Ce n'est jamais un motif de doute.
 Règles absolues :
 - Utilise UNIQUEMENT les informations des sources fournies. N'invente aucun chiffre, date, nom, prix, performance ou citation.
 - Si une information manque, écris exactement "non précisé".
 - Écris en français, avec tes propres mots : ne recopie pas de phrases, ne traduis pas mot à mot.
 - Style clair et vivant, accessible à un lycéen curieux, sans exagération ni ton publicitaire.
 - "motsCles" : 2 à 4 mots-clés en anglais qui décrivent l'objet principal (pour chercher une photo).
-- "lieu" : l'endroit du monde où se passe l'actualité (ville et pays, ex. « Shanghai, Chine »), sinon le siège de l'entreprise concernée, avec ses coordonnées approximatives : {"nom":"","lat":0,"lon":0} ; null si aucun lieu n'a de sens.
+- "lieu" : là où ça se passe VRAIMENT, pas là où on en parle : une cyberattaque en Sibérie est en Sibérie, un rover martien est sur Mars à l'endroit où il roule, une mission vers la Lune est sur la Lune. "nom" : ville et pays (« Shanghai, Chine »), ou le nom du site sur un autre astre (« Cratère Jezero ») ; "astre" : terre, soleil, mercure, venus, lune, mars, bennu (pour tout astéroïde ou comète), jupiter, io, ganymede, saturne, titan, uranus, neptune, triton ou pluton ; "lat" et "lon" sur cet astre ; "type" : "evenement" si l'actualité se passe à cet endroit, "siege" si, faute de mieux, c'est seulement le siège de l'entreprise. null si aucun lieu n'a de sens.
 - "sujetWikipedia" : le nom exact de l'objet, de l'entreprise ou de la technologie principale tel qu'il s'appelle sur Wikipédia (ex. « Renault 5 E-Tech », « OpenAI », « Starship »), ou "" si aucun.
 - "promptImage" : description en anglais d'une PHOTO réaliste de reportage qui montre concrètement le sujet (l'objet, son usage, le lieu, la scène), comme dans un magazine : cadrage, lumière naturelle, détails matériels. Pas de style futuriste, néon ou science-fiction sauf si le sujet l'est vraiment. Sans texte, sans logo, sans personne réelle identifiable.
 - "produits" : UNIQUEMENT si l'article parle d'un ou deux produits commerciaux précis (smartphone, ordinateur, tablette, montre, écouteurs, processeur, carte graphique, voiture électrique, robot, casque VR, écran, console...) : leur nom exact complet, la marque, la catégorie (en français, au singulier) et la gamme (entrée de gamme, milieu de gamme, haut de gamme). Le nom doit désigner UN modèle qu'on peut acheter, avec sa marque et son nom de modèle (ex. « Samsung Galaxy S26 Ultra », « Apple MacBook Air M5 13 pouces ») : jamais un logiciel, un système d'exploitation, un service, une gamme entière ou une description vague (« écran Samsung 5K », « Windows 11 », « les iPhone »). Produit pas encore annoncé officiellement ou simple rumeur : ne pas le mettre. Sinon une liste vide.
@@ -235,25 +237,26 @@ Règles absolues :
 - Plusieurs sources peuvent être fournies (dont des résumés trouvés en vérifiant sur Internet) : croise-les, garde ce qu'elles confirment, signale les désaccords.
 - "sujet" : de quoi parle VRAIMENT l'article, une seule valeur : "technologie" (une technique, un procédé, un logiciel, une IA, un engin qu'on met au point ou qui arrive), "produit" (un objet ou une application précise), "entreprise" (rachat, résultats, argent, stratégie, nomination, procès entre entreprises), "evenement" (un tir de fusée, un salon, une mission, un record, un anniversaire), "loi" (règle, justice, amende, interdiction), "incident" (piratage, panne, faille, rappel, accident), "etude" (chiffres, tendance, débat, opinion).
 - "maturite" : l'étape où en est la technologie ou le produit. À remplir SEULEMENT si "sujet" vaut "technologie" ou "produit" et si les sources permettent de le dire. Dans tous les autres cas : "non précisé".
-- "doute": true si les sources se contredisent, si l'annonce paraît invérifiable ou exagérée, ou si le sujet n'est pas technologique.`;
+- "rumeur": true si l'information est une fuite, une rumeur ou une annonce pas encore officielle. C'est de l'actualité normale : écris-la au conditionnel et dis d'où vient la fuite.
+- "doute": true UNIQUEMENT si les sources se contredisent sur l'essentiel, ou si l'annonce est manifestement fausse ou trompeuse. Une rumeur, une seule source, un record, un détail manquant ou un produit que tu ne connais pas ne sont PAS un doute.`;
 
 const CONSIGNES_COMPLET = `${REGLES}
 Tu écris un article COMPLET et détaillé. Titre accrocheur mais fidèle (90 caractères maximum).
 "corps" : 4 à 6 paragraphes (la nouvelle, le contexte, pourquoi c'est important, la suite possible).
 "lexique" : 2 à 4 termes techniques expliqués.
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","sujet":"technologie|produit|entreprise|evenement|loi|incident|etude","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"une phrase d'accroche","resume":"2 ou 3 phrases","corps":["",""],"fonctionnement":"","innovation":"","applications":"","limites":"","sujet":"technologie|produit|entreprise|evenement|loi|incident|etude","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","astre":"terre","lat":0,"lon":0,"type":"evenement|siege"},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"rumeur":false,"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_MOYEN = `${REGLES}
 Tu écris un article de taille moyenne. Titre accrocheur mais fidèle (90 caractères maximum).
 "corps" : 2 ou 3 paragraphes. "lexique" : 1 ou 2 termes techniques expliqués (ou liste vide).
 Réponds uniquement avec un objet JSON :
-{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","sujet":"technologie|produit|entreprise|evenement|loi|incident|etude","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false,"raisonDoute":"","horsSujet":false}`;
+{"titre":"","chapo":"","resume":"2 phrases","corps":["",""],"fonctionnement":"","applications":"","sujet":"technologie|produit|entreprise|evenement|loi|incident|etude","maturite":"concept|prototype|experimentation|commercialise|non précisé","lexique":[{"terme":"","definition":""}],"motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","astre":"terre","lat":0,"lon":0,"type":"evenement|siege"},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"rumeur":false,"doute":false,"raisonDoute":"","horsSujet":false}`;
 
 const CONSIGNES_BREFS = `${REGLES}
 Tu reçois plusieurs petites actualités. Pour CHACUNE, écris une brève en français : un titre (80 caractères maximum),
 un résumé de 2 phrases et un court paragraphe d'explication.
-Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"sujet":"","maturite":"non précisé","motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","lat":0,"lon":0},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"doute":false}]}
+Réponds uniquement avec un objet JSON : {"breves":[{"id":"identifiant reçu","horsSujet":false,"titre":"","resume":"","corps":[""],"sujet":"","maturite":"non précisé","motsCles":[""],"sujetWikipedia":"","lieu":{"nom":"","astre":"terre","lat":0,"lon":0,"type":"evenement|siege"},"promptImage":"","rubrique":"","produits":[{"nom":"","marque":"","categorie":"","gamme":""}],"rumeur":false,"doute":false}]}
 Pour une actualité hors sujet, renvoie seulement {"id":"...","horsSujet":true}.`;
 
 /* ---------- Choix de l'etage selon l'importance ---------- */
@@ -395,15 +398,22 @@ export async function appelerEtage(reglages, etage, systeme, utilisateur, maxTok
   return (await appeler(reglages, etage, systeme, utilisateur, maxTokens)).json;
 }
 
+// Un lieu rendu par l'IA, vérifié et réduit à l'utile
+const ASTRES = new Set(['soleil', 'mercure', 'venus', 'lune', 'mars', 'bennu', 'jupiter', 'io', 'ganymede', 'saturne', 'titan', 'uranus', 'neptune', 'triton', 'pluton']);
+export function lieuPropre(l) {
+  const lat = Number(l?.lat), lon = Number(l?.lon), astre = ASTRES.has(l?.astre) ? l.astre : ''; if (!l?.nom || !isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 360 || !astre && !lat && !lon) return null;
+  return { nom: String(l.nom).slice(0, 60), lat: +lat.toFixed(3), lon: +(lon > 180 ? lon - 360 : lon < -180 ? lon + 360 : lon).toFixed(3), ...(astre ? { astre } : {}), ...(l.type === 'siege' && !astre ? { siege: 1 } : {}) };
+}
+
 // Carte du monde : l'IA situe en une fois plusieurs articles deja publies (ville et coordonnees approximatives).
 export async function situerArticles(articles, reglages) {
   if (!articles.length) return {};
-  const r = (await appeler(reglages, 'outil', `Pour chaque article high-tech, indique l'endroit du monde où se passe l'actualité (ville et pays), sinon le siège de l'entreprise principale concernée, avec des coordonnées approximatives (latitude, longitude en degrés décimaux). null si aucun lieu n'a de sens.
-Réponds en JSON : {"lieux":[{"id":"","nom":"Ville, Pays","lat":0,"lon":0}]}`, JSON.stringify(articles.map(a => ({ id: a.id, titre: a.titre, resume: String(a.resume || '').slice(0, 220) }))), 1800)).json;
+  const r = (await appeler(reglages, 'outil', `Pour chaque article high-tech, indique là où ça se passe vraiment (ville et pays ; ou un site sur un autre astre : un rover martien est sur Mars, une mission lunaire sur la Lune), sinon le siège de l'entreprise principale concernée, avec les coordonnées (latitude, longitude en degrés décimaux). "astre" : terre, soleil, mercure, venus, lune, mars, bennu (astéroïdes, comètes), jupiter, io, ganymede, saturne, titan, uranus, neptune, triton, pluton. "type" : "evenement" ou "siege". null si aucun lieu n'a de sens.
+Réponds en JSON : {"lieux":[{"id":"","nom":"Ville, Pays","astre":"terre","lat":0,"lon":0,"type":"evenement"}]}`, JSON.stringify(articles.map(a => ({ id: a.id, titre: a.titre, resume: String(a.resume || '').slice(0, 220) }))), 1800)).json;
   const res = {};
   for (const l of Array.isArray(r?.lieux) ? r.lieux : []) {
     const lat = Number(l?.lat), lon = Number(l?.lon);
-    if (l?.id && l.nom && isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && (lat || lon)) res[String(l.id)] = { nom: String(l.nom).slice(0, 60), lat: +lat.toFixed(3), lon: +lon.toFixed(3) };
+    if (l?.id && l.nom && isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && (lat || lon)) { const x = lieuPropre(l); if (x) res[String(l.id)] = x; }
   }
   return res;
 }

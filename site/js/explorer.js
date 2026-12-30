@@ -715,6 +715,7 @@
     ['Casque audio', 'Réduction de bruit, sport'], ['Tablette', 'Lecture, dessin, travail'], ['Montre connectée', 'Sport, santé, autonomie'], ['Aspirateur robot', 'Animaux, surface, lavage'],
     ['Vélo électrique', 'Ville, trajets, randonnée'], ['Console de jeux', 'Famille, solo, nomade'], ['Appareil photo', 'Voyage, vidéo, débutant'], ['Enceinte connectée', 'Maison, nomade, musique']
   ];
+  const CAT_RAYON = { Smartphone: 'smartphone', 'Ordinateur portable': 'pc-portable', Voiture: 'voiture-electrique', 'Téléviseur': 'tv', 'Casque audio': 'casque', Tablette: 'tablette', 'Montre connectée': 'montre', 'Aspirateur robot': 'aspirateur-robot', 'Vélo électrique': 'velo-electrique', 'Console de jeux': 'console', 'Appareil photo': 'appareil-photo', 'Enceinte connectée': 'enceinte' };
   const NIVEAUX = ['Sans importance', 'Peu important', 'Important', 'Très important', 'Essentiel'];
   function pageConseiller(param) {
     const produit = String(param || '').trim();
@@ -731,10 +732,11 @@
           <input class="champ" id="cs-produit" placeholder="Un smartphone, une citadine…" autocomplete="off" maxlength="80" enterkeyhint="go">
           <button class="bouton plein" type="submit">Commencer</button></form>
       </header>
-      <section class="cs-rayons" aria-label="Rayons">${RAYONS.map(([n, d], i) => `<a class="cs-rayon" href="#/conseiller/${enc(n)}" style="--i:${i}"><b>${esc(n)}</b><small>${esc(d)}</small></a>`).join('')}</section>
+      <section class="cs-rayons" aria-label="Rayons">${RAYONS.map(([n, d], i) => `<a class="cs-rayon" href="#/conseiller/${enc(n)}" data-rayon="${CAT_RAYON[n]}" style="--i:${i}"><b>${esc(n)}</b><small>${esc(d)}</small></a>`).join('')}</section>
       ${h.length ? `<section class="cs-historique"><div class="tete-section"><h2>Vos derniers conseils</h2></div><ul>${h.map((x, i) => `<li><button type="button" data-i="${i}"><b>${esc(x.produit)}</b><small>${esc(x.resultat?.recommandations?.[0]?.nom || '')} · ${R().dateRelative(new Date(x.quand).toISOString())}</small></button></li>`).join('')}</ul></section>` : ''}
       <p class="mention-ia">Conseils écrits par l’IA à partir de vos réponses et de recherches sur Internet. Vérifiez les prix avant d’acheter.</p>
     </div>`;
+    window.RFProduits?.index().then(idx => { for (const a of $$('.cs-rayon')) { const i = window.RFProduits.photoRayon(a.dataset.rayon, idx); if (i && !a.querySelector('img')) a.insertAdjacentHTML('afterbegin', i); } }).catch(() => {});
     $('#cs-form').onsubmit = e => { e.preventDefault(); const v = $('#cs-produit').value.trim(); if (v.length > 1) location.hash = `#/conseiller/${enc(v)}`; };
     $('.cs-historique')?.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const x = h[Number(b.dataset.i)]; if (x) { sessionConseiller(x.produit, x); } });
   }
@@ -803,7 +805,7 @@
       brancherQuestion(carte, q, v => { s.reponses[q.id] = { question: q.question, type: q.type, valeur: v }; recap(); s.i++; montrer(); });
       setTimeout(() => $('.cs-question [autofocus], .cs-question button, .cs-question input', scene)?.focus({ preventScroll: true }), 60);
     };
-    const attenteQuestion = t => { progression(); scene.innerHTML = `<div class="cs-question cs-attente">${R().ligneIA(t)}</div>`; };
+    const attenteQuestion = t => { progression(); scene.innerHTML = `<div class="cs-question cs-attente"><span class="cs-orbe" aria-hidden="true"></span>${R().ligneIA(t)}</div>`; };
     const resultats = async () => {
       s.phase = 3; progression(); $('.cs-progression span', cs).style.setProperty('--p', 1);
       cs.classList.add('cs-fin');

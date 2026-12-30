@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { lireFlux } from './lib/rss.mjs';
 import { urlCanonique, identifiant, motsSignificatifs, memeSujet, couper } from './lib/texte.mjs';
 import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
-import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme, appelerEtage, situerArticles, definirModeles, quotasAppris } from './lib/ia.mjs';
+import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme, appelerEtage, situerArticles, definirModeles, quotasAppris, lieuPropre } from './lib/ia.mjs';
+import { verifierLieux } from './lib/lieux.mjs';
 import { chargerModeles, decouvrirModeles } from './lib/decouverte.mjs';
 import { corroborer } from './lib/verif.mjs';
 import { HORS_SUJET, testUtile, comparatifsUtiles, memeObjet, ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
@@ -143,7 +144,7 @@ async function principal() {
   definirModeles((await chargerModeles(DOSSIER)).map(m => quotasAppris[m.cle] ? { ...m, rpd: quotasAppris[m.cle] } : m));
   // un fichier d'articles présent mais illisible arrête le passage : repartir de zéro viderait le site
   let publies = await readFile(join(DOSSIER, 'articles.json'), 'utf8').then(JSON.parse, e => { if (e.code === 'ENOENT') return []; throw e; });
-  let attente = await lireJSON(join(DOSSIER, 'en-attente.json'), []);
+  let attente = etat.attente || await lireJSON(join(DOSSIER, 'en-attente.json'), []);   // dans la mémoire du robot, hors du site : personne n'a besoin de la voir
   publies = publies.filter(p => !estHorsSujet({ titre: p.titreOriginal || p.titre }, reglages) && !(reglages.retires || []).includes(p.id));
 
   const vus = new Map(Object.entries(etat.vus || {}));
@@ -323,7 +324,8 @@ async function principal() {
       } : null,
       format: r?.format || 'extrait',
       ...(r?.sujetWikipedia ? { sujetWikipedia: couper(r.sujetWikipedia, 80) } : {}),
-      ...(r?.lieu && isFinite(Number(r.lieu.lat)) && isFinite(Number(r.lieu.lon)) && (Number(r.lieu.lat) || Number(r.lieu.lon)) && r.lieu.nom ? { lieu: { nom: couper(r.lieu.nom, 60), lat: +Number(r.lieu.lat).toFixed(3), lon: +Number(r.lieu.lon).toFixed(3) } } : {}),
+      ...(lieuPropre(r?.lieu) ? { lieu: lieuPropre(r.lieu) } : {}),
+      ...(r?.rumeur ? { rumeur: 1 } : {}),
       ...(Array.isArray(r?.produits) && r.produits.length ? { produitsCites: r.produits.filter(p => p && p.nom).slice(0, 2).map(p => ({ nom: couper(p.nom, 80) })) } : {}),
       modeleIA: r?.modele || null,
       ...etapeTechno(r),
@@ -343,8 +345,7 @@ async function principal() {
     };
 
     const raisons = [];
-    if (r?.doute) raisons.push(`Doute signalé par l'IA : ${r.raisonDoute || 'non précisé'}`);
-    if (s.motsAVerifier.length && s.nbSources === 1 && !s.officiel) raisons.push(`Formulation forte à vérifier (${s.motsAVerifier.join(', ')}) avec une seule source`);
+    if (r?.doute && !r.rumeur) raisons.push(`Doute signalé par l'IA : ${r.raisonDoute || 'non précisé'}`);
 
     if (r) aIllustrer.push({ article, r });
 
@@ -358,6 +359,20 @@ async function principal() {
       publies.push(article);
       nbPublies++;
     }
+  }
+
+  // 7 (suite). Les articles mis de côté se règlent tout seuls : publiés si ce n'était pas un vrai doute (rumeur, date ou modèle inconnu de l'IA)
+  // ou si un autre média confirme ; oubliés au bout de trois jours sinon. Personne n'a rien à valider.
+  { let sortis = 0, essais = 0; const garder = [];
+    for (const x of attente) {
+      const motif = (x.aVerifier || []).join(' '), rumeur = /rumeur|fuite|leak|non officiel|pas (encore )?(été )?(annonc|confirm)|officiellement/i.test(`${motif} ${x.titre}`);
+      const vraiDoute = /contredi|contradict|faux|fauss|trompeu|canular|sp[ée]culation pure/i.test(motif) && !/20(2[5-9]|3\d)|version|inconnu|n'existe|futur/i.test(motif);
+      let ok = !vraiDoute;
+      if (!ok && essais < 8 && tempsRestant()) { essais++; const src = x.sources?.[0]; const t = src ? await corroborer({ titre: x.titreOriginal || x.titre, source: { nom: src.nom, langue: src.langue || 'fr' } }, MAINTENANT).catch(() => []) : []; ok = t.length > 0; }
+      if (ok) { const { aVerifier, recuLe, ...a } = x; if (rumeur) a.rumeur = 1; if (!publies.some(p => p.id === a.id)) { publies.push(a); sortis++; } }
+      else if (MAINTENANT - Date.parse(x.recuLe) < 3 * 864e5) garder.push(x);
+    }
+    attente = garder; if (sortis) { publies.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)); journal.push(`Attente : ${sortis} article(s) publié(s)`); }
   }
 
   // 7 bis. Reecriture multi-sources : quand d'autres medias parlent d'un sujet deja publie, l'IA reecrit
@@ -384,7 +399,7 @@ async function principal() {
         rubrique: rubriques.some(x => x.id === r.rubrique) ? r.rubrique : p.rubrique,
         ...etapeTechno(r), redaction: 'ia', majLe: new Date(MAINTENANT).toISOString(), sourcesRedigees: p.sources.length
       });
-      if (r.doute) {
+      if (r.doute && !r.rumeur) {
         publies = publies.filter(x => x.id !== p.id);
         attente.push({ ...p, aVerifier: [`Doute signalé par l'IA : ${r.raisonDoute || 'non précisé'}`], recuLe: new Date(MAINTENANT).toISOString() });
       }
@@ -654,7 +669,6 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     const arch = await lireJSON(f, []);
     if (!arch.some(x => x.id === a.id)) { arch.push(a); await ecrireJSON(f, arch); }
   }
-  attente = attente.filter(x => MAINTENANT - Date.parse(x.recuLe) < 14 * 864e5);
 
   // 9 quinquies. Chaque jour : nouveaux modèles d'IA gratuits (Google AI Studio, Groq), modèles retirés, réorganisation
   if (avecIA && tempsRestant() && (!etat.modelesMaj || Date.now() - etat.modelesMaj > 20 * 36e5 || etat.modelesVersion !== 2)) {
@@ -676,6 +690,7 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
       catch (e) { journal.push(`Carte : ${e.message}`); break; }
     }
   }
+  try { etat.villes = etat.villes || {}; await verifierLieux(garder, etat.villes, journal); } catch (e) { journal.push(`Villes : ${e.message}`); }
   // 9 bis. Brief du matin et notifications des grosses annonces
   if (avecIA && tempsRestant()) {
     const appelerExtra = (etage, systeme, utilisateur, max) => appelerEtage(reglages, etage, systeme, utilisateur, max);
@@ -687,7 +702,7 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
   await ecrireJSON(join(DOSSIER, 'produits.json'), catalogue.slice(-600));
   await ecrireJSON(join(DOSSIER, 'tests.json'), tests.slice(-400));
   await ecrireJSON(join(DOSSIER, 'comparatifs.json'), comparatifs.slice(-300));
-  await ecrireJSON(join(DOSSIER, 'en-attente.json'), attente);
+  etat.attente = attente; await unlink(join(DOSSIER, 'en-attente.json')).catch(() => {});
   await ecrireJSON(join(DOSSIER, 'rubriques.json'), rubriques.map(({ id, nom, court }) => ({ id, nom, court })));
   try {
     etat.pagesPartage = await ecrirePagesPartage(dirname(DOSSIER), [
@@ -712,7 +727,7 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     photos: nbPhotos,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues, photosVues: etat.photosVues, photosLues: etat.photosLues, briefEssai: etat.briefEssai, notifs: etat.notifs, modelesMaj: etat.modelesMaj, quotasAppris });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues, photosVues: etat.photosVues, photosLues: etat.photosLues, photosFlux: etat.photosFlux, attente: etat.attente || [], villes: etat.villes || {}, briefEssai: etat.briefEssai, notifs: etat.notifs, modelesMaj: etat.modelesMaj, quotasAppris });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);
