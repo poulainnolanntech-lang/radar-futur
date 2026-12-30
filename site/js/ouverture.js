@@ -112,7 +112,7 @@ void main() { vec2 f = vec2(gl_FragCoord.x, taille.y - gl_FragCoord.y); vec2 p =
 const DUREE = 1.95, SORTIE = 0.68;   // secondes : la scène entière, puis la traversée (elle attend la page si elle n'est pas prête)
 
 function moteurOuverture(toile, o, dire) {
-  let fin = false, arret = false;
+  let fin = false, arret = false, permis = false;
   // Grand écran : le décor (étoiles, lueurs, radar) est calculé en petit, puis agrandi ; seuls la planète et le nom le sont en pleine finesse. Quatre fois moins de travail, aussi net.
   const deuxTemps = o.l >= 900;
   const image = async f => createImageBitmap(await (await fetch(o.base + f)).blob(), { premultiplyAlpha: 'premultiply' });
@@ -149,10 +149,19 @@ function moteurOuverture(toile, o, dire) {
       if (net > 0 && t > 0.25) { const zx = 0.54, zy = 0.62, dy = 0.10; gl.useProgram(p); gl.enable(gl.BLEND); gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(l / 2 - zx * c), Math.floor(h / 2 - (dy + zy) * c), Math.ceil(2 * zx * c), Math.ceil(2 * zy * c)); gl.uniform2f(uT, l, h); gl.uniform4f(uZ, zx, zy, dy, net * Math.min(1, (t - 0.25) / 0.3)); gl.uniform3f(uV, t, e, c); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST); }
     };
     cadrer();
+    // Départ : la première image est posée, puis la scène attend. Elle ne part que lorsque la page a vraiment affiché la toile
+    // et que les images s'enchaînent : avant, le début se jouait pendant que le navigateur chargeait encore, et on le manquait.
+    let calme = 0, attendu = 0;
     const suivante = self.requestAnimationFrame ? f => self.requestAnimationFrame(f) : f => setTimeout(() => f(performance.now()), 16);
     const image1 = la => {
       if (arret) return;
-      const dt = avant ? Math.min((la - avant) / 1000, 0.05) : 0; avant = la; t += dt;
+      const ecart = avant ? (la - avant) / 1000 : 0; avant = la;
+      if (calme >= 0) {
+        attendu += ecart; calme = permis && ecart > 0 && ecart < 0.034 ? calme + 1 : 0;
+        if (calme < 3 && attendu < (permis ? 0.45 : 1.2)) { if (attendu === 0) dessiner(); suivante(image1); return; }
+        calme = -1;
+      }
+      const dt = Math.min(ecart, 0.034); t += dt;
       // appareil modeste : on baisse un peu la finesse plutôt que de saccader
       if (++images_ > 4 && images_ < 40) { lent += dt > 0.024 ? 1 : 0; if (lent > 5 && (cible ? fine > 0.3 : echelle > 0.6)) { if (cible) { fine = 0.28; echelle = Math.min(echelle, 0.85); } else echelle *= 0.66; lent = 0; cadrer(); } }
       if (fin && t >= DUREE) { if (!sorti) { sorti = true; dire('sort'); } e = Math.min(1, e + dt / SORTIE); }
@@ -163,7 +172,7 @@ function moteurOuverture(toile, o, dire) {
     };
     suivante(image1);
   })().catch(() => dire('panne'));
-  return { fin: () => { fin = true; } };
+  return { fin: () => { fin = true; }, vu: () => { permis = true; } };
 }
-if (typeof WorkerGlobalScope !== 'undefined') { let m = null; self.onmessage = e => { if (e.data === 'fin') m?.fin(); else m = moteurOuverture(e.data.toile, e.data, x => self.postMessage(x)); }; }
+if (typeof WorkerGlobalScope !== 'undefined') { let m = null; self.onmessage = e => { if (e.data === 'fin') m?.fin(); else if (e.data === 'vu') m?.vu(); else m = moteurOuverture(e.data.toile, e.data, x => self.postMessage(x)); }; }
 else window.RFMoteurOuverture = moteurOuverture;

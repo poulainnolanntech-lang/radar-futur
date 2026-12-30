@@ -301,7 +301,6 @@ body.entree main > :first-child { animation: entree-page .9s .08s cubic-bezier(.
 .texte p + p { margin-top: 1.05em; }
 .texte .resume-lead { font-weight: 500; }
 .texte p.lu-maintenant { background: var(--accent-voile); box-shadow: 0 0 0 6px var(--accent-voile); border-radius: 4px; }
-html[data-lecture="oui"] .texte { line-height: 1.9; }
 .titre-bloc { margin: 40px 0 14px; font-size: 1.25rem; }
 .encadres { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; }
 .encadres > div { padding: 16px 18px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--ligne); }
@@ -609,8 +608,6 @@ html.mode-app, html.mode-app body { min-height: 100lvh; }
 html.mode-app .pied-liens a[href="admin.html"] { display: none; }
 
 /* ================= Mode lecture et mouvement réduit ================= */
-html[data-lecture="oui"] *, html[data-lecture="oui"] *::before, html[data-lecture="oui"] *::after { animation: none !important; transition: none !important; }
-html[data-lecture="oui"] .demarrage { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .demarrage { display: none; }

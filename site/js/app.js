@@ -61,7 +61,7 @@
   const dateLongue = iso => { const d = new Date(iso); return `${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', ...(d.getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) })} à ${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`; };
   const icone = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[id] || ICONES.ia}</svg>`;
   const pause = ms => new Promise(r => setTimeout(r, ms));
-  const mouvementReduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches || racine.dataset.lecture === 'oui';
+  const mouvementReduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Mémoire locale (favoris, historique, réglages, analyses du Labo) : rien ne quitte ce navigateur
   const memoire = {
@@ -1403,7 +1403,7 @@
     if (cle !== 'vitesse' && cle !== 'source-voix') racine.dataset[cle] = val;
     if (cle === 'source-voix') lecteur.arreter();
     if (cle === 'theme') appliquerTheme();
-    if (cle === 'verre' || cle === 'lecture') lentilles.actualiser();
+    if (cle === 'verre') lentilles.actualiser();
     marquerReglages();
   });
   const choixVoix = $('#choix-voix'); if (choixVoix) choixVoix.onchange = e => { memoire.ecrire('voix', e.target.value); lecteur.essai(); };
@@ -1429,7 +1429,7 @@
      Pour chaque barre en verre, une carte de déplacement est calculée selon sa forme exacte :
      le fond est courbé près des bords comme à travers un verre épais (Chromium uniquement ; ailleurs, verre dépoli). */
   const lentilles = (() => {
-    const possible = () => racine.dataset.verre !== 'non' && racine.dataset.lecture !== 'oui' && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    const possible = () => racine.dataset.verre !== 'non' && !matchMedia('(prefers-reduced-motion: reduce)').matches
       && CSS.supports('-webkit-app-region', 'inherit') && CSS.supports('backdrop-filter', 'url(#x)') && !matchMedia('(prefers-reduced-transparency: reduce)').matches
       && !(navigator.deviceMemory && navigator.deviceMemory < 4);   // petits téléphones : simple verre dépoli, plus fluide
     const cartes = new Map(); let num = 0;
@@ -1686,9 +1686,10 @@
     const d = cadre(p, 26), i0 = centre($('.assistant-tete .icone-ia', p));
     $('#assistant-question').blur(); $('#assistant-ouvrir').setAttribute('aria-expanded', 'false');
     document.body.classList.remove('assistant-ouvert'); document.body.classList.add('conversation-rangee'); orbes.forEach(x => x.eveil(false));
-    perle()?.remove(); $('#bouton-chercher').insertAdjacentHTML('beforebegin', '<button type="button" class="ia-perle" id="ia-perle" aria-label="Reprendre la conversation" title="Reprendre la conversation"><span class="icone-ia" aria-hidden="true"></span></button>');
+    const deja = !!perle(); perle()?.remove(); $('#bouton-chercher').insertAdjacentHTML('beforebegin', '<button type="button" class="ia-perle" id="ia-perle" aria-label="Reprendre la conversation" title="Reprendre la conversation"><span class="icone-ia" aria-hidden="true"></span></button>');
     const b = perle(); b.onclick = () => rouvrir(); b.classList.toggle('reflechit', document.body.classList.contains('ia-reflechit'));
     const q = barre.getBoundingClientRect(), but = q.left + q.width / 2, c = centre(b), naitre = () => { b.style.opacity = ''; if (!mouvementReduit()) sourdre($('.icone-ia', b), q.bottom - c.y); };
+    if (!deja) placePerle(b, true);   // la barre lui fait de la place en douceur, pendant que la goutte arrive
     b.style.opacity = 0; p.classList.add('avant-eau');
     if (eau('envol', { d, i0, but, plafond: q.bottom - 1, px: c.x, py: c.y, droit: !petitEcran() }, { debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => navigator.vibrate?.(10), perle: naitre })) return;
     p.hidden = true; p.classList.remove('avant-eau'); p.style.translate = ''; naitre();
@@ -1701,10 +1702,17 @@
     for (let i = 0; i <= n; i++) { const t = i / n, s = 1 - Math.exp(-6.2 * t) * (Math.cos(11.5 * t) + .54 * Math.sin(11.5 * t)), r = 1 - s; l.push({ transform: `translateY(${(fond + 5) * r}px) scale(${1 + .34 * r}, ${1 - .66 * Math.min(r, 1)})`, opacity: Math.min(1, t * 9) }); }
     e.animate(l, { duration: 640, easing: 'linear' }).finished.catch(() => {}).then(() => { b.style.clipPath = ''; });
   }
+  // La place de la perle s'ouvre ou se referme doucement : la recherche se resserre avec elle, sans jamais sauter.
+  function placePerle(e, ouvre) {
+    if (mouvementReduit()) return ouvre ? null : e.remove();
+    const trou = -(parseFloat(getComputedStyle(e.parentElement).columnGap) || 0), k = [{ width: '0px', marginLeft: `${trou}px`, marginRight: '0px' }, { width: '42px', marginLeft: '2px', marginRight: '2px' }];
+    e.animate(ouvre ? k : k.reverse(), { duration: ouvre ? 460 : 380, easing: 'cubic-bezier(.45, 0, .15, 1)' }).finished.catch(() => {}).then(() => { if (!ouvre) e.remove(); });
+  }
+  const viderPlace = b => { const v = document.createElement('i'); v.className = 'ia-perle'; v.style.pointerEvents = 'none'; v.setAttribute('aria-hidden', 'true'); b.replaceWith(v); placePerle(v, false); };
   function rouvrir() {
     const b = perle(); if (!b) return basculerAssistant(true);
     const m = cadre(b, 19), i1 = centre($('.icone-ia', b)); b.removeAttribute('id');
-    basculerAssistant(true, (d, i0, montre) => eau('chute', { m, d, i1, i0 }, { ...montre, debut: () => b.remove(), choc: () => navigator.vibrate?.(8) }) || (b.remove(), false));
+    basculerAssistant(true, (d, i0, montre) => eau('chute', { m, d, i1, i0 }, { ...montre, debut: () => viderPlace(b), choc: () => navigator.vibrate?.(8) }) || (viderPlace(b), false));
     const z = $('#assistant-messages'); z.scrollTop = 1e9;
   }
   const miniPrete = () => { const b = perle(); if (b) { b.classList.remove('reflechit'); b.classList.add('prete'); b.title = 'Réponse prête'; b.setAttribute('aria-label', 'Réponse prête, reprendre la conversation'); } };
@@ -1976,8 +1984,9 @@
 
   /* ======================= Recherche (avec suggestions pendant la frappe) ======================= */
   const champRecherche = $('#champ-recherche'), boiteSugg = document.createElement('div');
-  const textesRecherche = () => { champRecherche.placeholder = innerWidth < 1100 && innerWidth > 860 ? 'Rechercher…' : 'Rechercher un article, un produit…'; };
-  textesRecherche(); addEventListener('resize', textesRecherche, { passive: true });
+  // Le texte d'aide tient toujours en entier dans le champ
+  const textesRecherche = () => { const l = champRecherche.clientWidth || 340, t = l < 205 ? 'Rechercher' : l < 300 ? 'Rechercher un article' : 'Rechercher un article, un produit…'; if (champRecherche.placeholder !== t) champRecherche.placeholder = t; };
+  textesRecherche(); new ResizeObserver(textesRecherche).observe(champRecherche);
   boiteSugg.className = 'suggestions-recherche'; boiteSugg.id = 'suggestions-recherche'; boiteSugg.setAttribute('role', 'listbox'); boiteSugg.hidden = true;
   $('#form-recherche').appendChild(boiteSugg);
   champRecherche.setAttribute('aria-controls', 'suggestions-recherche'); champRecherche.setAttribute('aria-autocomplete', 'list');
