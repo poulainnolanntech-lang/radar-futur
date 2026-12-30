@@ -18,7 +18,7 @@ import { choisirRubrique, noter, estHorsSujet } from './lib/score.mjs';
 import { iaDisponible, rediger, grouper, choisirImage, modelesUtilises, chargerQuotas, lireQuotas, controlerTheme, appelerEtage, situerArticles, definirModeles, quotasAppris } from './lib/ia.mjs';
 import { chargerModeles, decouvrirModeles } from './lib/decouverte.mjs';
 import { corroborer } from './lib/verif.mjs';
-import { ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
+import { HORS_SUJET, testUtile, comparatifsUtiles, memeObjet, ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
 import { lirePage, lireHtml } from './lib/page.mjs';
 import { photosArticle } from './lib/photos.mjs';
 import { majBrief, notifier } from './lib/extras.mjs';
@@ -503,9 +503,11 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
   const catalogue = await lireJSON(join(DOSSIER, 'produits.json'), []);
   let tests = await lireJSON(join(DOSSIER, 'tests.json'), []);
   let comparatifs = await lireJSON(join(DOSSIER, 'comparatifs.json'), []);
+  tests = tests.filter(testUtile); comparatifs = comparatifsUtiles(comparatifs);
   const ajouterProduit = (p, origine, idArticle, lienPresse) => {
     if (!p || !p.nom || String(p.nom).length < 3) return;
     // pas de logiciel, systeme, service ou nom vague : un modele precis (marque + modele, au moins deux mots)
+    if (HORS_SUJET.test(p.categorie || '')) return;
     if (String(p.nom).trim().split(/\s+/).length < 2 || /^(windows|android|ios|ipados|macos|linux|chatgpt|gemini|copilot|claude|one ui|hyperos|les |des |un |une )/i.test(String(p.nom).trim())) return;
     const cle = cleProduit(p.nom);
     let e = catalogue.find(x => x.cle === cle);
@@ -557,12 +559,12 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     if (tempsRestant() && etat.dossiers.comparatifs < (regD.comparatifsParJour ?? 4)) {
       const faits = new Set(comparatifs.map(c => [c.a, c.b].sort().join('|')));
       const recents = [...tests].sort((x, y) => Date.parse(y.date) - Date.parse(x.date));
-      const memeFamille = (a, b) => b.id !== a.id && cleProduit(b.categorie) === cleProduit(a.categorie) && (!a.gamme || !b.gamme || cleProduit(a.gamme) === cleProduit(b.gamme)) && !faits.has([a.id, b.id].sort().join('|'));
+      const memeFamille = (a, b) => b.id !== a.id && !memeObjet(a.produit, b.produit) && cleProduit(b.categorie) === cleProduit(a.categorie) && (!a.gamme || !b.gamme || cleProduit(a.gamme) === cleProduit(b.gamme)) && !faits.has([a.id, b.id].sort().join('|'));
       const rivaux = (a, b) => a.rivaux.some(n => cleProduit(n) === cleProduit(b.produit)) || b.rivaux.some(n => cleProduit(n) === cleProduit(a.produit));
       let paire = null, liens = [];
       for (const pp of etat.pairesPresse) {
         const a = tests.find(t => cleProduit(t.produit) === pp.a), b = tests.find(t => cleProduit(t.produit) === pp.b);
-        if (a && b && !faits.has([a.id, b.id].sort().join('|'))) { paire = [a, b]; liens = pp.liens; break; }
+        if (a && b && !memeObjet(a.produit, b.produit) && !faits.has([a.id, b.id].sort().join('|'))) { paire = [a, b]; liens = pp.liens; break; }
       }
       if (!paire) for (const a of recents) { const b = recents.find(b => memeFamille(a, b) && rivaux(a, b)); if (b) { paire = [a, b]; break; } }
       if (!paire) for (const a of recents) { const b = recents.find(b => memeFamille(a, b)); if (b) { paire = [a, b]; break; } }

@@ -2,11 +2,11 @@
 // Pages, styles et scripts : la version en mémoire tout de suite, mise à jour en arrière-plan.
 // Données (articles, tests...) : le réseau d'abord, la mémoire si pas de connexion.
 // V doit être la même que le « ?v= » des fichiers dans index.html : ainsi un ancien fichier ne se mélange jamais au nouveau.
-const V = '2026-12-30-r66';
+const V = '2026-12-30-r67';
 const VERSION = `rf-${V}`;
 const COQUILLE = ['./', 'index.html', `css/style.css?v=${V}`, `js/app.js?v=${V}`, `js/ouverture.js?v=${V}`, `js/trouver.js?v=${V}`, `js/produits.js?v=${V}`, `js/orbe.js?v=${V}`, `js/liquide.js?v=${V}`, `js/extras.js?v=${V}`, `js/explorer.js?v=${V}`, `js/config.js?v=${V}`, 'manifest.webmanifest', 'favicon.svg',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/favicon-64.png', 'images-site/orbe-ia.webp', 'images-site/orbe-ia-2.webp', 'images-site/icone-assistant.webp',
-  'images-site/orbe-ia-grande.webp', 'images-site/logo-site.webp', 'images-site/ouverture-planete.webp', 'images-site/ouverture-details.webp', 'mentions-legales.html', '404.html'];
+  'images-site/orbe-ia-grande.webp', 'images-site/logo-site.webp', 'images-site/ouverture-planete.webp', 'images-site/ouverture-details.webp', 'fontes/titre.woff2', 'fontes/lecture.woff2', 'mentions-legales.html', '404.html'];
 // À l'installation : seulement ce qu'il faut pour ouvrir l'accueil. Les gros fichiers (8 Mo) suivent, une fois l'accueil affiché.
 const DONNEES = ['data/une.json', 'data/rubriques.json', 'data/meta.json', 'data/brief.json'];
 const LOURDES = ['data/articles.json', 'data/tests.json', 'data/comparatifs.json'];
@@ -20,7 +20,7 @@ const ranger = (c, cle, r) => { if (c) c.put(cle, r).catch(() => {}); };
 
 self.addEventListener('install', e => {
   // chaque fichier est ajouté séparément : un fichier manquant ne bloque plus l'installation de l'application
-  e.waitUntil(delai(caches.open(VERSION).then(c => Promise.all([...COQUILLE, ...DONNEES].map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => {})))).catch(() => {}), 20000)
+  e.waitUntil(delai(caches.open(VERSION).then(c => Promise.all([...COQUILLE, ...DONNEES].map(f => c.add(new Request(f, { cache: f.startsWith('fontes/') ? 'default' : 'reload' })).catch(() => {})))).catch(() => {}), 20000)
     .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {

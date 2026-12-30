@@ -113,12 +113,24 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
   E.file = E.file.slice(0, 1500);
   E.echecs = Object.fromEntries(Object.entries(E.echecs).slice(-1500));
 
+  // Un produit pas encore sorti n'a pas de note ; un nom vague (« iPhone (gamme) ») ou un accessoire rangé avec les téléphones n'a pas sa place ici
+  const mois = new Date().toISOString().slice(0, 7), numero = n => { const m = String(n).match(/^(.*?[a-z])\s?(\d{1,2})\b/i); return m ? [m[1].toLowerCase().trim(), +m[2]] : null; };
+  for (const c of CATEGORIES) {
+    fiches[c.id] = fiches[c.id].filter(f => !/\((gamme|s[ée]rie)\)/i.test(f.nom) && !/^(apple )?iphone$/i.test(f.nom.trim()) && !(c.id === 'smartphone' && /\b(enco|buds|earbuds|airpods|watch|band|pad)\b/i.test(f.nom)));
+    const max = {}; for (const f of fiches[c.id]) { const k = numero(f.nom), s = String(f.specs?.sortie || ''); if (k && s && s <= mois) max[k[0]] = Math.max(max[k[0]] || 0, k[1]); }
+    for (const f of fiches[c.id]) {
+      const s = String(f.specs?.sortie || ''), k = ['smartphone', 'tablette', 'montre', 'ecouteurs'].includes(c.id) && numero(f.nom), jamaisSorti = !s && !f.specs?.prix && !(f.notesPresse || []).length && k && max[k[0]] && k[1] > max[k[0]];
+      f.aVenir = (s && (s.length === 4 ? s > mois.slice(0, 4) : s.slice(0, 7) > mois)) || jamaisSorti || undefined;
+      if (f.aVenir && !(f.notesPresse || []).length) { f.noteAttendue = f.note ?? f.noteAttendue; f.note = null; } else if (f.note === null && f.noteAttendue) { f.note = f.noteAttendue; delete f.noteAttendue; }
+    }
+  }
+
   // 5. Ecriture : fichiers par categorie + index leger + categories pour le site
   const index = [];
   for (const c of CATEGORIES) {
     const liste = fiches[c.id].sort((a, b) => (b.note ?? -1) - (a.note ?? -1));
     await ecrireJSON(join(dossier, `${c.id}.json`), liste);
-    for (const f of liste) index.push({ id: f.id, nom: f.nom, marque: f.marque, categorie: c.id, gamme: f.gamme, note: f.note, prix: typeof f.specs?.prix === 'number' ? f.specs.prix : null, sortie: f.specs?.sortie || '', image: f.image?.url || '', confiance: f.confiance, majLe: f.majLe });
+    for (const f of liste) index.push({ id: f.id, nom: f.nom, marque: f.marque, categorie: c.id, gamme: f.gamme, note: f.note, prix: typeof f.specs?.prix === 'number' ? f.specs.prix : null, sortie: f.specs?.sortie || '', image: f.image?.url || '', confiance: f.confiance, majLe: f.majLe, ...(f.aVenir ? { aVenir: true } : {}) });
   }
   await ecrireJSON(join(dossier, 'index.json'), index);
   await ecrireJSON(join(dossierDonnees, 'categories.json'), categoriesPourSite().map(c => ({ ...c, nombre: fiches[c.id].length })));

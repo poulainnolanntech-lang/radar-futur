@@ -130,9 +130,12 @@
       document.querySelectorAll('[data-cmp]').forEach(x => x.setAttribute('aria-pressed', String(s.cat === x.dataset.cat && s.ids.includes(x.dataset.cmp))));
     }
   });
+  // « Meilleur » veut dire meilleur aujourd'hui : un produit sorti depuis moins de 20 mois (à défaut, les autres)
+  const recents = l => { const d = new Date(), a = new Date(d.getFullYear(), d.getMonth() - 20, 1).toISOString().slice(0, 7), z = d.toISOString().slice(0, 7);
+    const bons = l.filter(p => p.note !== null && !p.aVenir && p.confiance !== 'faible').sort((x, y) => y.note - x.note), r = bons.filter(p => { const s = String(p.sortie || ''); return s && (s.length === 4 ? s >= a.slice(0, 4) && s <= z : s >= a && s <= z); }); return [...r, ...bons.filter(p => !r.includes(p))]; };
   function carteProduit(f) {
     const { esc, note } = R();
-    return `<article class="carte-produit"><a class="cp-lien" href="#/produit/${f.categorie}/${encodeURIComponent(f.id)}">${vignette(f, 84)}<div class="cp-texte"><h3>${esc(f.nom)}</h3><div class="cp-meta">${f.gamme ? `<span>${esc(f.gamme)}</span>` : ''}${f.prix || f.specs?.prix ? `<span>${euro(f.prix ?? f.specs.prix)}</span>` : ''}${f.sortie || f.specs?.sortie ? `<span>${esc(String(f.sortie || f.specs.sortie).slice(0, 4))}</span>` : ''}</div></div>${note(f.note, 46) || '<span class="note-vide">Note à venir</span>'}</a><div class="x-cp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, f.categorie, f.id) : ''}</div></article>`;
+    return `<article class="carte-produit"><a class="cp-lien" href="#/produit/${f.categorie}/${encodeURIComponent(f.id)}">${vignette(f, 84)}<div class="cp-texte"><h3>${esc(f.nom)}</h3><div class="cp-meta">${f.gamme ? `<span>${esc(f.gamme)}</span>` : ''}${f.prix || f.specs?.prix ? `<span>${euro(f.prix ?? f.specs.prix)}</span>` : ''}${f.sortie || f.specs?.sortie ? `<span>${esc(String(f.sortie || f.specs.sortie).slice(0, 4))}</span>` : ''}</div></div>${note(f.note, 46) || `<span class="note-vide">${f.aVenir ? 'Bientôt' : 'Note à venir'}</span>`}</a><div class="x-cp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, f.categorie, f.id) : ''}</div></article>`;
   }
 
   /* ---------- #/comparateur : les catégories ---------- */
@@ -151,7 +154,7 @@
       const n = idx.filter(p => p.categorie === c.id).length;
       return `<a class="tuile-cat" data-fam="${esc(c.famille)}" href="#/comparateur/${c.id}">${iconeCat(c.id)}<span class="tc-nom">${esc(c.nom)}</span><span class="tc-n">${n ? `${n} produit${n > 1 ? 's' : ''}` : 'Bientôt'}</span></a>`;
     }).join('')}</div></div>`).join('') || '<p class="vide">Le catalogue se remplit : revenez dans quelques heures.</p>';
-    const top = idx.filter(p => p.note !== null && p.confiance !== 'faible').sort((a, b) => b.note - a.note).slice(0, 14);
+    const top = recents(idx).slice(0, 14);
     document.getElementById('top-produits').innerHTML = top.map(carteProduit).join('') || '<p class="vide">Les premières fiches arrivent.</p>';
     brancherRecherche(document.getElementById('rp-champ'), document.getElementById('rp-sugg'), idx, cats);
     majBarre();
@@ -178,11 +181,11 @@
     const c = await catDe(catId);
     if (!c) { location.hash = '#/comparateur'; return; }
     document.title = `${c.nom} : comparateur — Radar Futur`;
-    const etatF = R().memoire.lire(`filtres-${catId}`, { tri: 'note', gamme: '', marque: '', prixMax: '' });
+    const etatF = R().memoire.lire(`filtres2-${catId}`, { tri: 'moment', gamme: '', marque: '', prixMax: '' });
     main.innerHTML = `<div class="page-categorie"><nav class="fil" aria-label="Fil d’Ariane"><a href="#/comparateur">Comparateur</a><span>${esc(c.nom)}</span></nav>
       <header class="tete-cat" data-fam="${esc(c.famille)}">${iconeCat(c.id)}<div><h1>${esc(c.nom)}</h1><p id="cat-resume">Chargement des fiches…</p></div></header>
       <div class="barre-filtres-produits lentille" id="filtres">
-        <label><span>Trier</span><select data-f="tri"><option value="note">Mieux notés</option><option value="prix">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="recent">Plus récents</option><option value="nom">Nom</option></select></label>
+        <label><span>Trier</span><select data-f="tri"><option value="moment">Meilleurs du moment</option><option value="note">Mieux notés</option><option value="prix">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="recent">Plus récents</option><option value="nom">Nom</option></select></label>
         <label><span>Gamme</span><select data-f="gamme"><option value="">Toutes</option><option>entrée de gamme</option><option>milieu de gamme</option><option>haut de gamme</option></select></label>
         <label><span>Marque</span><select data-f="marque" id="f-marque"><option value="">Toutes</option></select></label>
         <label><span>Budget max</span><select data-f="prixMax"><option value="">Sans limite</option>${[150, 300, 500, 800, 1200, 2000, 3500, 50000].map(v => `<option value="${v}">${v === 50000 ? '50 000 €' : euro(v)}</option>`).join('')}</select></label>
@@ -197,14 +200,14 @@
     filtres.querySelectorAll('[data-f]').forEach(s => { s.value = etatF[s.dataset.f] || ''; });
     const dessiner = () => {
       const t = R().norm(document.getElementById('f-texte').value);
-      let l = fiches.filter(f => (!etatF.gamme || f.gamme === etatF.gamme) && (!etatF.marque || f.marque === etatF.marque) && (!etatF.prixMax || (f.specs?.prix ?? 0) <= +etatF.prixMax) && (!t || R().norm(f.nom).includes(t)));
+      let l = fiches.filter(f => (!etatF.gamme || f.gamme === etatF.gamme) && (!etatF.marque || f.marque === etatF.marque) && (!etatF.prixMax || (typeof f.specs?.prix === 'number' && f.specs.prix <= +etatF.prixMax)) && (!t || R().norm(f.nom).includes(t)));
       const prix = f => typeof f.specs?.prix === 'number' ? f.specs.prix : null;
       const tris = { note: (a, b) => (b.note ?? -1) - (a.note ?? -1), prix: (a, b) => (prix(a) ?? 1e9) - (prix(b) ?? 1e9), 'prix-desc': (a, b) => (prix(b) ?? -1) - (prix(a) ?? -1), recent: (a, b) => String(b.specs?.sortie || '').localeCompare(String(a.specs?.sortie || '')), nom: (a, b) => a.nom.localeCompare(b.nom) };
-      l.sort(tris[etatF.tri] || tris.note);
+      if (etatF.tri && etatF.tri !== 'moment') l.sort(tris[etatF.tri] || tris.note); else { const r = recents(l.map(f => f.sortie !== undefined ? f : Object.assign(f, { sortie: f.specs?.sortie || '' }))); l = [...r, ...l.filter(f => !r.includes(f))]; }
       document.getElementById('cat-resume').textContent = `${l.length} produit${l.length > 1 ? 's' : ''}${l.length !== fiches.length ? ` sur ${fiches.length}` : ''} · cochez « Comparer » sur ${MAX() > 3 ? '2 à 4' : '2 ou 3'} produits`;
       document.getElementById('liste-produits').innerHTML = l.map(carteProduit).join('') || `<p class="vide">${fiches.length ? 'Aucun produit ne correspond à ces filtres.' : 'Les fiches de cette catégorie sont en cours de création par le robot : revenez bientôt, ou analysez un modèle ci-dessous.'}</p>`;
     };
-    filtres.addEventListener('change', e => { const s = e.target.closest('[data-f]'); if (!s) return; etatF[s.dataset.f] = s.value; R().memoire.ecrire(`filtres-${catId}`, etatF); dessiner(); });
+    filtres.addEventListener('change', e => { const s = e.target.closest('[data-f]'); if (!s) return; etatF[s.dataset.f] = s.value; R().memoire.ecrire(`filtres2-${catId}`, etatF); dessiner(); });
     document.getElementById('f-texte').addEventListener('input', dessiner);
     document.getElementById('ajout-form').onsubmit = e => { e.preventDefault(); const v = document.getElementById('ajout-champ').value.trim(); if (v) analyser(v, catId, document.querySelector('.ajout-ia')); };
     dessiner(); majBarre();
@@ -248,7 +251,7 @@
         <h1>${esc(f.nom)}</h1>${f.resume ? `<p class="pp-resume">${esc(f.resume)}</p>` : ''}
         <div class="pp-chiffres">${f.specs?.prix ? `<span><b>${euro(f.specs.prix)}</b> au lancement${doute(f, 'prix')}</span>` : ''}${f.specs?.sortie ? `<span>Sorti en <b>${esc(moisLisible(f.specs.sortie))}</b>${doute(f, 'sortie')}</span>` : ''}${confiance(f)}</div>
         <div class="pp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, catId, f.id) : ''}<a class="bouton" href="#/comparer/${catId}/${encodeURIComponent(f.id)}${sim[0] ? ',' + encodeURIComponent(sim[0].id) : ''}">Comparer avec ${sim[0] ? esc(court(sim[0].nom)) : 'un autre'}</a><button type="button" class="bouton discret" id="pp-partager">Partager</button></div></div>
-        <div class="pp-note">${note(f.note, 92) || '<span class="note-vide">Note à venir</span>'}<small>${f.moyennePresse !== null && f.moyennePresse !== undefined ? `Presse ${String(f.moyennePresse).replace('.', ',')} · IA ${f.noteCriteres !== null && f.noteCriteres !== undefined ? String(f.noteCriteres).replace('.', ',') : '—'}` : 'Note de l’IA'}</small></div></header>
+        <div class="pp-note">${note(f.note, 92) || `<span class="note-vide">${f.aVenir ? 'Pas encore sorti' : 'Note à venir'}</span>`}<small>${f.moyennePresse !== null && f.moyennePresse !== undefined ? `Presse ${String(f.moyennePresse).replace('.', ',')} · IA ${f.noteCriteres !== null && f.noteCriteres !== undefined ? String(f.noteCriteres).replace('.', ',') : '—'}` : 'Note de l’IA'}</small></div></header>
       <div id="x-prix"></div>
       <div class="pp-grille">
         <section class="pp-bloc"><h2>Notes par critère</h2><ul class="notes-criteres">${c.criteres.map(k => `<li><span>${esc(k.nom)}</span>${barreNote(f.notes?.[k.cle])}</li>`).join('')}</ul>
@@ -442,7 +445,7 @@
     const [cats, idx] = await Promise.all([categories(), index()]);
     if (!zone || !cats.length) return;
     const { esc } = R();
-    const top = idx.filter(p => p.note !== null && p.confiance !== 'faible').sort((a, b) => b.note - a.note);
+    const top = recents(idx);
     const principales = ['smartphone', 'pc-portable', 'tv', 'ecouteurs', 'voiture-electrique', 'montre', 'console', 'aspirateur-robot'];
     zone.innerHTML = `<div class="tete-section"><h2>Le comparateur</h2><a class="lien-fleche" href="#/comparateur">${idx.length} produits fichés</a></div>
       <div class="ac"><nav class="ac-cats" aria-label="Catégories">${principales.map(id => cats.find(c => c.id === id)).filter(Boolean).map(c => `<a data-fam="${esc(c.famille)}" href="#/comparateur/${c.id}">${iconeCat(c.id)}<span>${esc({ 'pc-portable': 'PC', 'voiture-electrique': 'Voitures', montre: 'Montres', ecouteurs: 'Écouteurs', console: 'Consoles', 'aspirateur-robot': 'Robots', tv: 'Télés' }[c.id] || c.nom)}</span></a>`).join('')}</nav>

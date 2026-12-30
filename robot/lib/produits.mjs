@@ -14,6 +14,27 @@ import { lirePage } from './page.mjs';
 const AGENT = { 'User-Agent': 'Mozilla/5.0 (RadarFuturBot)' };
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 export const cleProduit = nom => norm(nom);
+// On ne note que ce qu'on peut acheter : ni canon, ni centrale, ni robot de chirurgie, ni logiciel d'IA
+export const HORS_SUJET = /artillerie|militaire|\barme|missile|blind[ée]|chirurgical|agent d.intelligence|^intelligence artificielle$|assistant vocal|satellite|fus[ée]e/i;
+export const testUtile = t => !HORS_SUJET.test(t.categorie || '');
+// « BMW i3 » et « BMW i3 50 xDrive », « iPhone Duo » et « Apple iPhone Duo » : le même objet, il n'y a rien à comparer
+const VERSIONS = /^(pro|max|plus|ultra|mini|air|fe|lite|se|edge|evo|slim|note|neo|gt|turbo|xl|fold|flip|duo|classic|studio|touring|e|s|x|t|c|ti|super)$/, MARQUES = /^(apple|samsung|google|xiaomi|sony|lg|philips|mcmurtry|asus|hp|dell|msi|microsoft|nintendo|bose|jbl)$/;
+export function memeObjet(a, b) {
+  const m = n => norm(String(n).replace(/\([^)]*\)/g, ' ').replace(/\+/g, ' plus ')).split(' ').filter(x => x && !MARQUES.test(x)), A = m(a), B = m(b), [p, g] = A.length <= B.length ? [A, B] : [B, A];
+  const mq = n => norm(n).split(' ').find(x => MARQUES.test(x)); if (mq(a) && mq(b) && mq(a) !== mq(b)) return false;
+  if (!p.length || p[0] !== g[0] || !p.every(x => g.includes(x))) return false;
+  const enPlus = g.filter(x => !p.includes(x)); return !enPlus.some(x => VERSIONS.test(x)) && (!enPlus.some(x => /^\d/.test(x)) || p.some(x => /\d/.test(x)));
+}
+export const comparatifsUtiles = liste => {
+  const vus = new Set();
+  return [...liste].reverse().filter(c => {
+    if (HORS_SUJET.test(c.categorie || '') || /lui-m[êe]me|elle-m[êe]me|\(variante\)|improbable|la piste contre la route/i.test(`${c.titre} ${c.intro || ''}`)) return false;
+    if (c.produitA && memeObjet(c.produitA, c.produitB)) return false;
+    if (Array.isArray(c.produits)) { const p = c.produits.filter((x, i) => !c.produits.slice(0, i).some(y => memeObjet(x.nom, y.nom))); if (p.length < 2) return false; }
+    const n = c.produitA ? [c.produitA, c.produitB] : (c.produits || []).map(p => p.nom), k = n.map(x => norm(x).replace(/\b(apple|samsung|50|xdrive|serie)\b/g, '').replace(/\s+/g, ' ').trim()).sort().join('|');
+    if (vus.has(k)) return false; vus.add(k); return true;
+  }).reverse();
+};
 
 async function json(url) {
   const r = await fetch(url, { headers: AGENT, signal: AbortSignal.timeout(12000) });
@@ -145,6 +166,7 @@ export async function comparatif(a, b, reglages, liensPresse = []) {
   const systeme = `Tu es le rédacteur des COMPARATIFS de Radar Futur, un média high-tech francophone.
 Tu compares deux produits à partir de leurs fiches notées et, s'il y en a, des comparatifs déjà publiés par des médias (reprends leurs conclusions en les citant, avec tes propres mots).
 Tu ne les as pas eus en main. N'invente rien : si une information manque, écris "non précisé".
+Si les deux fiches parlent du même produit, ou de deux objets qu'aucun acheteur ne met en balance (un téléphone et un ordinateur, une citadine et une voiture de course), réponds seulement {"tableau":[]}.
 Écris en français, clair et honnête. Pour chaque critère, désigne le gagnant ("a", "b" ou "egalite").
 Réponds en JSON : {"titre":"","intro":"2 ou 3 phrases","tableau":[{"critere":"","a":"","b":"","gagnant":"a|b|egalite"}],"pourA":"pour qui choisir A","pourB":"pour qui choisir B","gagnant":"a|b|egalite","verdict":""}`;
   const fiche = f => ({ produit: f.produit, categorie: f.categorie, gamme: f.gamme, noteGlobale: f.noteGlobale, criteres: f.criteres, caracteristiques: f.caracteristiques, prixIndicatif: f.prixIndicatif, pointsForts: f.pointsForts, pointsFaibles: f.pointsFaibles });

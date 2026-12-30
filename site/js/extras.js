@@ -126,9 +126,9 @@
       if (gi >= groupes.length) return fermer();
       rendre();
     };
-    function fermer() { cancelAnimationFrame(raf); fond.classList.add('x-sort'); document.body.classList.remove('x-sans-defilement'); removeEventListener('keydown', clavier); setTimeout(() => { fond.remove(); bulles(document.getElementById('x-stories')); }, 260); }
+    function fermer() { if (fond.classList.contains('x-sort')) return; cancelAnimationFrame(raf); removeEventListener('hashchange', fermer); fond.classList.add('x-sort'); document.body.classList.remove('x-sans-defilement'); removeEventListener('keydown', clavier); setTimeout(() => { fond.remove(); bulles(document.getElementById('x-stories')); }, 260); }
     const clavier = e => { if (e.key === 'Escape') fermer(); if (e.key === 'ArrowRight') aller(1); if (e.key === 'ArrowLeft') aller(-1); };
-    addEventListener('keydown', clavier);
+    addEventListener('keydown', clavier); addEventListener('hashchange', fermer, { once: true });   // changer de page (ou « retour ») ferme les stories
     // appui long : pause ; glisser vers le bas : fermer ; glisser sur le côté : rubrique suivante
     let x0 = 0, y0 = 0, appui = 0;
     fond.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; appui = setTimeout(() => { pause = true; ecoule += performance.now() - t0; fond.classList.add('x-pause'); }, 220); });
@@ -553,7 +553,7 @@
     const date = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     const n = suivis.nouveautes().filter(x => x.nouveaux.length), m = motDuJour();
     main.innerHTML = `<div class="x-brief">
-      <header class="x-brief-tete"><span class="x-etiquette">${esc(date)} · ${b && b.jour === jour() ? 'le brief du jour' : 'le dernier brief'}</span><h1>${salut()} !</h1><p>${b ? esc(b.titre) : 'Le brief arrive chaque matin vers 6 h.'}</p></header>
+      <header class="x-brief-tete"><span class="x-etiquette">${esc(date)} · ${b && b.jour === jour() ? 'le brief du jour' : 'le dernier brief'}</span><h1>${salut()} !</h1><p>${b ? esc(b.titre === 'Le brief du matin' && new Date().getHours() >= 12 ? 'L’essentiel de la journée' : b.titre) : 'Le brief arrive chaque matin vers 6 h.'}</p></header>
       <div class="x-brief-grille">
         <div class="x-tuile lentille x-tuile-meteo" id="x-meteo"></div>
         ${b ? `<button type="button" class="x-tuile x-tuile-ecoute" id="x-ecouter" data-voix="${esc(pseudoArticle(b).id)}"><span class="x-brief-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Écouter le brief</b><small>${R().voix()[b.id]?.d ? `${Math.max(1, Math.round(R().voix()[b.id].d / 60))} min, voix du site` : 'Voix du site'}</small></button>` : ''}
