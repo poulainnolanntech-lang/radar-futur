@@ -267,7 +267,7 @@
     const essais = [`${t}-${m}`, t, `${t}-jour`, ...(t === 'nuages-soleil' ? [`nuages-${m}`, 'soleil-jour'] : [])];
     if (j) essais.unshift(sceneDuMoment(j)); const nom = essais.find(n => entree(n)?.image), g = entree(essais.find(n => entree(n)?.large)) || {}; if (!nom) return null;
     const e = entree(nom), d = 'images-site/meteo/', u = f => f ? d + encodeURIComponent(f) + '?m=3' : '';
-    return { nom, url: u(e.personne || e.image), vide: u(e.image), entree: u(e.entree), boucle: u(e.boucle || e.video), large: u(g.large), largeVideo: u(g.largeVideo), largeEntree: u(g.largeEntree), largeVide: u(g.largeVide), net: !!e.net, nuit: !jour && nom.endsWith('-jour') };
+    return { nom, url: u(e.personne || e.image), vide: u(e.image), entree: u(e.entree), boucle: u(e.boucle || e.video), large: u(g.large), largeVideo: u(g.largeVideo), largeEntree: u(g.largeEntree), largeVide: u(g.largeVide), givre: u(e.givre), net: !!e.net, nuit: !jour && nom.endsWith('-jour') };
   }
   function illu(type, jour, j = null, large = false, vide = false) {   // vide : le paysage sans la promeneuse
     const c = choixIllu(type, jour, j), l = large && c?.large;
@@ -298,9 +298,15 @@
       // la première image de l'arrivée est exactement celle déjà affichée : on ne la montre qu'une fois vraiment dessinée
       arrivee.addEventListener('playing', () => { const montrer = () => arrivee.classList.add('ok'); arrivee.requestVideoFrameCallback ? arrivee.requestVideoFrameCallback(montrer) : montrer(); setTimeout(chargerBoucle, 1200); }, { once: true });
       // à la fin de l'arrivée, la boucle prend le relais exactement sur la même image
-      // fondu enchaîné : la boucle démarre sous l'arrivée un peu avant la fin, puis l'arrivée s'efface en douceur
+      // La boucle se met dessous, déjà opaque, et l'arrivée garde sa dernière image par-dessus tant que la boucle n'a pas vraiment dessiné la sienne :
+      // jamais les deux transparentes en même temps (le décor vide apparaissait et la promeneuse disparaissait un instant).
       let passe = false;
-      const relais = () => { if (passe) return; passe = true; chargerBoucle(); if (boucle.currentTime) boucle.currentTime = 0; boucle.play().catch(() => {}); boucle.classList.add('ok'); requestAnimationFrame(() => arrivee.classList.add('fini')); };
+      const relais = () => {
+        if (passe) return; passe = true; chargerBoucle(); boucle.classList.add('net', 'dessous'); if (boucle.currentTime) boucle.currentTime = 0;
+        const montrer = () => requestAnimationFrame(() => requestAnimationFrame(() => arrivee.classList.add('fini')));
+        if (boucle.requestVideoFrameCallback) boucle.requestVideoFrameCallback(montrer); else boucle.addEventListener('timeupdate', montrer, { once: true });
+        boucle.play().catch(() => {});
+      };
       if (c.net) { arrivee.classList.add('net'); boucle.preload = 'auto'; }   // dernière image de l'arrivée = première de la boucle : on passe de l'une à l'autre sans rien voir
       else arrivee.addEventListener('timeupdate', () => { if (arrivee.duration && arrivee.duration - arrivee.currentTime < 0.9) relais(); });
       arrivee.addEventListener('ended', relais, { once: true });
@@ -315,7 +321,8 @@
     // économie : rien ne tourne quand ce n'est pas à l'écran
     const io = new IntersectionObserver(e => { const v = arrivee && !arrivee.classList.contains('fini') ? arrivee : boucle; if (e[0].isIntersecting) { if (v.getAttribute('src')) v.play().catch(() => {}); } else v.pause(); });
     io.observe(boucle);
-    return { arreter() { io.disconnect(); [boucle, arrivee].forEach(v => { if (!v) return; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }); } };
+    const enCours = () => arrivee && !arrivee.classList.contains('fini') ? arrivee : boucle;
+    return { couvrir(oui) { const v = enCours(); if (!v.getAttribute('src')) return; if (oui) v.pause(); else if (v.paused) v.play().catch(() => {}); }, arreter() { io.disconnect(); [boucle, arrivee].forEach(v => { if (!v) return; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }); } };
   }
   const pointsCardinaux = d => ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
   const heure = iso => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -479,6 +486,23 @@
     fond.addEventListener('animationend', suivre);
     return () => removeEventListener('resize', suivre);
   }
+  // Téléphone. Le givre est une petite image déjà floue du même ciel : elle recouvre le paysage pendant le défilement (style.css, .xm-givre).
+  // La première plaque, posée sur le paysage encore net, montre le morceau de givre qui se trouve exactement derrière elle (.xm-verre).
+  const FIN_GIVRE = 300;   // distance de défilement où le paysage est entièrement givré (la même que dans style.css)
+  function givrer(fond, contenu, couvrir) {
+    const plaque = fond.querySelector('.xm-b-heures'), verre = plaque?.querySelector('.xm-verre img'), givre = fond.querySelector('.xm-givre'), bord = fond.querySelector('.xm-givre-haut'); if (!givre) return;
+    const seul = !CSS.supports('animation-timeline: scroll()'); let couvert = false, attente = 0, haut = 0;
+    const suivre = () => { attente = 0; const y = contenu.scrollTop; givre.style.opacity = Math.min(1, y / FIN_GIVRE); if (bord) bord.style.opacity = Math.max(0, Math.min(1, (y - 230) / 70)); if (verre) verre.style.transform = `translate3d(var(--x), ${y - haut}px, 0)`; };
+    const placer = () => {
+      if (!verre || !fond.isConnected) return; const L = contenu.clientWidth, H = contenu.clientHeight; haut = plaque.offsetTop + plaque.clientTop;
+      verre.style.cssText = `width:${L}px;height:${H}px;--x:${-plaque.offsetLeft - plaque.clientLeft}px;--y0:${-haut}px;--y1:${contenu.scrollHeight - H - haut}px`; if (seul) suivre();
+    };
+    contenu.addEventListener('scroll', () => {
+      const c = contenu.scrollTop > FIN_GIVRE + 8; if (c !== couvert) couvrir(couvert = c);   // paysage entièrement caché : la vidéo se repose
+      if (seul && !attente) attente = requestAnimationFrame(suivre);
+    }, { passive: true });
+    const ro = new ResizeObserver(placer); ro.observe(contenu); if (plaque) ro.observe(plaque); placer();
+  }
   // La carte de l'accueil devient la grande fenêtre (et revient à sa place à la fermeture) : le navigateur anime deux images déjà prêtes.
   function metamorphose(avant, apres, changer) {
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches || !avant) { changer(); return Promise.resolve(); }
@@ -508,12 +532,13 @@
     const carte = (titre, ic, corps, cls = '') => `<div class="xm-bloc xm-carte ${cls}"><h3><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${titre}</h3>${corps}</div>`;
     const fond = document.createElement('div'); fond.className = 'xm-fenetre'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', `Météo à ${ville || 'votre position'}`);
     fond.innerHTML = `<div class="xm-ciel${vueEntree ? ' vivant' : ''}" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
-      <div class="xm-decor" aria-hidden="true">${vue ? `<img class="xm-illu" src="${vueDepart}" alt="" decoding="async">` : illu(type, !!c.is_day, j)}</div>
+      <div class="xm-decor" aria-hidden="true">${vue ? `<img class="xm-illu" src="${vueDepart}" alt="" decoding="async">` : illu(type, !!c.is_day, j) + (vueEntree?.givre ? `<img class="xm-givre" src="${vueEntree.givre}" alt="" decoding="async">` : '')}</div>
       <div class="xm-scene-texte">${tete}</div>
       <div class="xm-haut"><button type="button" class="icone-bouton xm-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="bouton discret xm-changer">Changer de ville</button></div>
+      ${!vue && vueEntree?.givre ? `<i class="xm-givre-haut" aria-hidden="true"><img src="${vueEntree.givre}" alt="" decoding="async"></i>` : ''}
       <div class="xm-contenu">
         <div class="xm-mobile-tete">${tete}</div>
-        <section class="xm-bloc xm-apparait xm-b-heures"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Prochaines 24 heures</h3>
+        <section class="xm-bloc xm-apparait xm-b-heures">${!vue && vueEntree?.givre ? `<i class="xm-verre" aria-hidden="true"><img src="${vueEntree.givre}" alt="" decoding="async"></i>` : ''}<h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Prochaines 24 heures</h3>
           <div class="xm-heures"><svg class="xm-courbe" width="${heures.length * L}" height="54" aria-hidden="true"><defs><linearGradient id="xm-grad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="xm-aire" d="${chemin} L${(heures.length - 1) * L + L / 2},54 L${L / 2},54 Z"/><path class="xm-ligne" d="${chemin}"/>${ts.map((v, i) => `<circle cx="${pt(v, i)[0]}" cy="${pt(v, i)[1]}" r="3"/>`).join('')}</svg>
           ${heures.map((x, i) => `<div><b>${Math.round(x.temp)}°</b>${iconeMeteo(ciel(x.code, !!x.jour)[1], !!x.jour, 36)}<em>${(x.pluie ?? 0) >= 10 ? `${x.pluie} %` : ''}</em><small>${i === 0 ? 'Maint.' : new Date(x.t).getHours() + ' h'}</small></div>`).join('')}</div></section>
         ${pluie12.some(x => x.mm > 0) ? `<section class="xm-bloc xm-apparait xm-b-pluie"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Précipitations (12 h)</h3><div class="xm-barres-pluie">${pluie12.map((x, i) => `<div title="${x.mm} mm"><i style="height:${Math.max(4, x.mm / maxMm * 100)}%;${x.mm ? '' : 'opacity:.25'}"></i><small>${i % 3 === 0 ? (i ? new Date(x.t).getHours() + ' h' : 'Maint.') : ''}</small></div>`).join('')}</div><small class="xm-note">Total aujourd’hui : ${d.precipitation_sum?.[0] ?? 0} mm</small></section>` : ''}
@@ -531,7 +556,7 @@
         <p class="xm-credit">Prévisions et qualité de l’air <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · lieu © OpenStreetMap</p>
       </div></div>`;
     const carteAccueil = () => { const e = document.querySelector('.mc-decor'); if (!e) return null; const q = e.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight && q.width ? e : null; };
-    if (vue) fond.classList.add('immersive');
+    if (vue) fond.classList.add('immersive'); else fond.classList.add('xm-plein');
     const illuFixe = fond.querySelector('.xm-decor .xm-illu'); if (illuFixe && !vue && vueEntree?.entree && vueEntree.vide) illuFixe.src = vueEntree.vide;   // la promeneuse n'est pas encore là
     let retirerVerre = () => {};
     const large = matchMedia('(min-width: 900px)').matches;
@@ -547,9 +572,9 @@
       fond.querySelector('.xm-air-repere').style.left = `${x * 100}%`;
       if (q) fond.querySelector('.xm-air-detail').textContent = `PM2,5 : ${Math.round(q.pm2_5 ?? 0)} · PM10 : ${Math.round(q.pm10 ?? 0)}`;
     });
-    // téléphone : en faisant défiler les prévisions, le ciel se floute et s'assombrit (comme sur les téléphones)
-    const contenu = fond.querySelector('.xm-contenu'), decor = fond.querySelector('.xm-decor');
-    if (!large) { let attente = 0; contenu.addEventListener('scroll', () => { if (attente) return; attente = requestAnimationFrame(() => { attente = 0; decor.style.setProperty('--voile', Math.min(1, contenu.scrollTop / 360).toFixed(3)); }); }, { passive: true }); }
+    // téléphone : en faisant défiler les prévisions, le paysage se givre puis s'arrête ; tout est fait par la puce graphique (deux images qui glissent), jamais de flou calculé
+    const contenu = fond.querySelector('.xm-contenu');
+    if (!large) givrer(fond, contenu, oui => scene?.couvrir(oui));
     const fermer = () => {
       if (partie) return; partie = true; removeEventListener('keydown', cl); retirerVerre();
       const finir = () => { scene?.arreter(); fond.remove(); document.body.classList.remove('x-sans-defilement'); };

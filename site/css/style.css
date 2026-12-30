@@ -3270,3 +3270,44 @@ main { padding-bottom: 48px; }
 .eau.eau-texte > :nth-child(3) { transition-delay: .09s !important; }
 body.orbe-eau .orbe#assistant-ouvrir { transition: none !important; }
 @media (max-width: 860px) { body.orbe-eau .orbe#assistant-ouvrir { visibility: hidden; } }
+
+/* la boucle attend sous l'arrivée, opaque tout de suite : la promeneuse ne disparaît jamais entre les deux */
+.xm-video.dessous { opacity: 1; transition: none !important; }
+.xm-video.net.fini { transition: opacity .22s linear; }
+
+/* r84 : météo du téléphone, fluide pendant le défilement.
+   Avant, chaque plaque de verre recalculait un flou par-dessus la vidéo à chaque image. Maintenant le flou est une petite image préparée d'avance (.xm-givre) :
+   elle apparaît avec le défilement et la puce graphique fait tout (transform et opacity seulement). */
+.xm-givre, .xm-givre-haut, .xm-verre { display: none; }
+@media (max-width: 899px) {
+  .xm-plein.xm-fenetre { -webkit-backdrop-filter: none; backdrop-filter: none; background: #0a1230; display: block; }
+  .xm-plein .xm-ciel, .xm-plein .xm-ciel.vivant { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+  .xm-plein .xm-ciel .xm-decor::after { display: none; }
+  .xm-plein .xm-illu.ok { animation: none; }   /* plus de zoom lent sous la vidéo : l'image et la vidéo ont exactement le même cadre */
+  .xm-plein .xm-givre { display: block; position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; opacity: 0; will-change: opacity; }
+  /* les plaques passent sous les boutons du haut en se fondant dans le givre */
+  .xm-plein .xm-givre-haut { display: block; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: calc(96px + max(env(safe-area-inset-top, 0px), var(--marge-haut, 0px))); overflow: hidden; opacity: 0; pointer-events: none; -webkit-mask: linear-gradient(#000 58%, transparent); mask: linear-gradient(#000 58%, transparent); will-change: opacity; }
+  .xm-plein .xm-givre-haut img { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; height: 100dvh; object-fit: cover; object-position: 50% 92%; }
+  .xm-plein .xm-jours li { grid-template-columns: minmax(88px, 1fr) 36px 38px 28px minmax(40px, .8fr) 28px; gap: 6px; }
+  .xm-plein .xm-ciel .xm-haut :is(.bouton, .icone-bouton) { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(14, 24, 52, .38); border-color: rgba(255, 255, 255, .28); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4); }
+  .xm-plein .xm-ciel .xm-bloc, .xm-plein .xm-ciel.vivant .xm-bloc { -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; border: 0; border-radius: 24px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .07) 45%, rgba(255, 255, 255, .11));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 1px 0 rgba(255, 255, 255, .42); }
+  .xm-plein .xm-b-heures { position: relative; isolation: isolate; }
+  .xm-plein .xm-verre { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
+  .xm-plein .xm-verre::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .07) 45%, rgba(255, 255, 255, .11)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 1px 0 rgba(255, 255, 255, .42); }
+  .xm-plein .xm-verre img { position: absolute; left: 0; top: 0; max-width: none; object-fit: cover; object-position: 50% 92%; transform: translate3d(var(--x, 0), var(--y0, 0), 0); will-change: transform; }
+  /* la page d'accueil, cachée derrière, ne calcule plus rien */
+  .x-sans-defilement:has(.xm-plein.posee) > *:not(.xm-fenetre) { visibility: hidden; }
+  .x-sans-defilement:has(.xm-plein) > *:not(.xm-fenetre), .x-sans-defilement:has(.xm-plein) > *:not(.xm-fenetre) * { animation-play-state: paused !important; }
+  @supports (animation-timeline: scroll()) {
+    .xm-plein .xm-ciel { timeline-scope: --meteo; }
+    .xm-plein .xm-contenu { scroll-timeline: --meteo y; }
+    .xm-plein .xm-givre { animation: xm-givre linear both; animation-timeline: --meteo; animation-range: 0px 300px; }
+    .xm-plein .xm-verre img { animation: xm-verre linear both; animation-timeline: --meteo; }
+    .xm-plein .xm-givre-haut { animation: xm-givre linear both; animation-timeline: --meteo; animation-range: 230px 300px; }
+    .xm-plein .xm-mobile-tete .xm-actuel { animation: xm-givre linear both reverse; animation-timeline: --meteo; animation-range: 70px 250px; }
+  }
+}
+@keyframes xm-givre { from { opacity: 0; } to { opacity: 1; } }
+@keyframes xm-verre { from { transform: translate3d(var(--x, 0), var(--y0, 0), 0); } to { transform: translate3d(var(--x, 0), var(--y1, 0), 0); } }
