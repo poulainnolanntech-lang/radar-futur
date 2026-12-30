@@ -1657,7 +1657,7 @@
   // ce qui est écrit s'efface en même temps que la fenêtre devient goutte
   const effacerContenu = (e, apres) => { e.classList.add('eau'); e.classList.remove('avant-eau'); const l = [...e.children].map(x => x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 95, easing: 'ease-out', fill: 'forwards' })); setTimeout(() => { apres(); l.forEach(x => x.cancel()); e.classList.remove('eau'); }, 110); };
   const montrerContenu = e => ({ debut: () => {}, texte: () => e.classList.add('eau-texte'), fin: () => { e.classList.remove('eau', 'eau-texte'); e.classList.add('eau-fin'); }, vide: () => e.classList.remove('eau-fin') });
-  // Ranger : la goutte tape le milieu de la barre du site, la barre la boit, sa lumière file dedans et devient une perle, à côté des boutons. Un appui la fait retomber en fenêtre.
+  // Ranger : la goutte tape la barre du site, la barre la boit et elle devient une perle, à côté des boutons. À l'ordinateur elle vise directement cette place. Un appui la fait retomber en fenêtre.
   const perle = () => $('#ia-perle');
   function ranger() {
     const p = $('#assistant'), barre = $('#entete'); if (!p || p.hidden) return;
@@ -1668,7 +1668,7 @@
     const b = perle(); b.onclick = () => rouvrir(); b.classList.toggle('reflechit', document.body.classList.contains('ia-reflechit'));
     const q = barre.getBoundingClientRect(), but = q.left + q.width / 2, c = centre(b), naitre = () => { b.style.opacity = ''; if (!mouvementReduit()) sourdre($('.icone-ia', b), q.bottom - c.y); };
     b.style.opacity = 0; p.classList.add('avant-eau');
-    if (eau('envol', { d, i0, but, plafond: q.bottom - 1, px: c.x, py: c.y }, { debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => navigator.vibrate?.(10), perle: naitre })) return;
+    if (eau('envol', { d, i0, but, plafond: q.bottom - 1, px: c.x, py: c.y, droit: !petitEcran() }, { debut: () => effacerContenu(p, () => { p.hidden = true; p.style.translate = ''; }), choc: () => navigator.vibrate?.(10), perle: naitre })) return;
     p.hidden = true; p.classList.remove('avant-eau'); p.style.translate = ''; naitre();
   }
   // la goutte arrive lancée : au moment du choc, la vraie orbe prend sa place et encaisse. Tout bouge encore, on ne voit pas d'échange
