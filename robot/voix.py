@@ -4,7 +4,8 @@
 Transforme les articles en fichiers audio avec Pocket TTS de Kyutai (synthèse vocale libre, très naturelle,
 qui tourne sur processeur), voix française « estelle ». Le texte est d'abord écrit comme on le dit (lib/dire.py),
 lu souffle par souffle avec de vraies pauses, puis réécouté par une IA : un passage mal dit ou coupé est relu
-avant d'être publié. Les grands sujets du jour et le brief ont la voix de Gemini, tant que son quota le permet. Les fichiers MP3 sont rangés sur une branche à part
+avant d'être publié. Le brief et le plus d'articles possible ont la voix
+de Gemini, bien plus naturelle : plusieurs articles tiennent dans une seule demande, puis le son est découpé. Les fichiers MP3 sont rangés sur une branche à part
 « audio » qui ne garde qu'une seule version (pas d'historique qui grossit), puis copiés dans le site au
 moment de la publication (dossier site/audio/).
 
@@ -21,9 +22,10 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 import wave
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -39,7 +41,6 @@ VOIX = os.environ.get("VOIX_NOM", "estelle")
 GARDER = int(os.environ.get("VOIX_GARDER", "300"))      # nombre d'articles récents dont on garde la voix
 FACON = "souffle-1"                                      # à changer pour refaire toutes les voix
 TEMPERATURE = float(os.environ.get("VOIX_TEMPERATURE", "0.65"))   # 0,3 d'origine : trop plat
-MAJEURS = int(os.environ.get("VOIX_MAJEURS", "3"))       # articles par jour lus par Gemini
 FIN = time.time() + int(os.environ.get("VOIX_MINUTES", "28")) * 60
 
 
@@ -85,12 +86,14 @@ def recuperer_branche():
 MOTEUR = {}
 
 
-def moteur():
-    """Le modèle de voix et celui qui réécoute, chargés une seule fois pour tout le passage."""
-    if not MOTEUR:
+def moteur(seul=False):
+    """Le modèle de voix et celui qui réécoute, chargés une seule fois pour tout le passage. seul : seulement celui qui réécoute."""
+    if "m" not in MOTEUR and not seul:
         from pocket_tts import TTSModel
         m = TTSModel.load_model(language=MODELE, temp=TEMPERATURE)
         MOTEUR.update(m=m, etat=m.get_state_for_audio_prompt(VOIX))
+    if "oreille" not in MOTEUR:
+        MOTEUR["oreille"] = None
         try:
             from faster_whisper import WhisperModel
             MOTEUR["oreille"] = WhisperModel("small", device="cpu", compute_type="int8")
@@ -203,6 +206,13 @@ def generer(a, texte, sortie):
         print(f"  relus : {relus}, encore douteux : {[l[i][0][:70] for i in mal]}")
     hasard = random.Random(base)
     x = np.concatenate([m for (_, pause), s in zip(l, sons) for m in (s, np.zeros(int(pause * hasard.uniform(.88, 1.14) * sr), np.float32))])
+    MOTEUR["douteux"] = len(mal)
+    return encoder(x, sr, sortie)
+
+
+def encoder(x, sr, sortie, debit="56k"):
+    """Même niveau sonore pour tous, une fin qui respire, puis MP3."""
+    import numpy as np
     x = np.concatenate([x, np.zeros(int(.35 * sr), np.float32)])
     fort = np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)) if (np.abs(x) > .01).any() else 1
     x = np.clip(x * min(.13 / fort, .97 / max(1e-6, np.abs(x).max())), -1, 1)
@@ -213,10 +223,9 @@ def generer(a, texte, sortie):
             w.setsampwidth(2)
             w.setframerate(sr)
             w.writeframes((x * 32767).astype("<i2").tobytes())
-        r = lancer(["ffmpeg", "-y", "-loglevel", "error", "-i", str(son), "-ac", "1", "-ar", "24000", "-codec:a", "libmp3lame", "-b:a", "56k", str(sortie)])
+        r = lancer(["ffmpeg", "-y", "-loglevel", "error", "-i", str(son), "-ac", "1", "-ar", "24000", "-codec:a", "libmp3lame", "-b:a", debit, str(sortie)])
         if r.returncode != 0:
             raise RuntimeError(r.stderr[-400:])
-    MOTEUR["douteux"] = len(mal)
     return round(len(x) / sr, 1)
 
 
@@ -233,40 +242,162 @@ def son_seul(b):
     return b[44:]
 
 
-def generer_gemini(texte, sortie):
-    """Le brief du matin, avec la voix la plus naturelle (Gemini). Fait une fois à l'avance : la lecture part ensuite aussitôt."""
-    cle = os.environ.get("GEMINI_API_KEY")
-    if not cle:
-        return None
-    base = "https://generativelanguage.googleapis.com/v1beta/models"
+GEMINI = {"jour": "", "faits": 0, "vides": []}   # ce qui a été demandé à Google aujourd'hui (son jour change à minuit, heure du Pacifique)
+PAR_MODELE = int(os.environ.get("VOIX_GEMINI_PAR_MODELE", "8"))   # sur une dizaine gratuites : le reste sert à la lecture à la demande
+CONSIGNE = ("Lis ce texte à voix haute en français, comme une journaliste radio chaleureuse et posée : ton naturel et vivant, "
+            "jamais récité, avec de discrètes respirations entre les phrases. N'ajoute aucun mot.{} Texte :\n\n")
 
-    def appel(url, corps=None):
-        req = urllib.request.Request(url, data=json.dumps(corps).encode() if corps else None,
-                                     headers={"x-goog-api-key": cle, "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=150) as r:
-            return json.loads(r.read())
-    modeles = [m["name"].split("/")[-1] for m in appel(f"{base}?pageSize=1000").get("models", []) if "tts" in m["name"].lower()]
-    modeles.sort(key=lambda m: (-float((re.search(r"\d+(?:\.\d+)?", m) or [0])[0]), "lite" in m))
-    morceaux = [""]
-    for p in re.findall(r"[^.!?…]+[.!?…]*\s*", texte):
-        if morceaux[-1] and len(morceaux[-1] + p) > 1800:
-            morceaux.append("")
-        morceaux[-1] += p
-    for modele in modeles[:4]:
+
+def compte_gemini():
+    """Remet le compteur à zéro au changement de jour de Google, et dit combien de demandes restent pour maintenant."""
+    pacifique = datetime.now(timezone.utc) - timedelta(hours=8)
+    if GEMINI["jour"] != pacifique.date().isoformat():
+        GEMINI.update(jour=pacifique.date().isoformat(), faits=0, vides=[])
+    total = PAR_MODELE * max(1, len(modeles_gemini()))
+    part = (pacifique.hour * 60 + pacifique.minute) / 1440
+    return min(total, int(total * part) + 7) - GEMINI["faits"]
+
+
+def appel_google(chemin, corps=None):
+    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{chemin}", data=json.dumps(corps).encode() if corps else None,
+                                 headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=400) as r:
+        return json.loads(r.read())
+
+
+def modeles_gemini():
+    if "modeles" not in MOTEUR:
         try:
-            pcm = b""
-            for m in morceaux:
-                r = appel(f"{base}/{modele}:generateContent", {"contents": [{"parts": [{"text": m}]}], "generationConfig": {
-                    "responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Aoede"}}}}})
-                pcm += son_seul(base64.b64decode(next(p for p in r["candidates"][0]["content"]["parts"] if "inlineData" in p)["inlineData"]["data"]))
-            fin = len(pcm) / 48000
-            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
-                                "-af", f"afade=t=in:d=0.02,afade=t=out:st={max(0, fin - 0.12):.2f}:d=0.12,apad=pad_dur=0.35", "-codec:a", "libmp3lame", "-b:a", "64k", str(sortie)], input=pcm, capture_output=True, check=False)
-            if r.returncode == 0:
-                return round(len(pcm) / 48000, 1)
+            l = [m["name"].split("/")[-1] for m in appel_google("models?pageSize=1000").get("models", []) if "tts" in m["name"].lower()]
+        except Exception as e:
+            print(f"! liste des voix Gemini : {str(e)[:120]}")
+            l = []
+        l.sort(key=lambda m: (-float((re.search(r"\d+(?:\.\d+)?", m) or [0])[0]), "lite" in m))
+        MOTEUR["modeles"] = l[:4]
+    return MOTEUR["modeles"]
+
+
+def dire_gemini(texte, plusieurs=False):
+    """Le son (24 kHz) d'un texte lu par Gemini, ou None. Un modèle dont le quota du jour est vide n'est plus redemandé avant le lendemain."""
+    import numpy as np
+    for modele in modeles_gemini():
+        if modele in GEMINI["vides"]:
+            continue
+        attente = 21 - (time.time() - MOTEUR.get("dernier_appel", 0))   # trois demandes par minute au plus
+        if attente > 0:
+            time.sleep(attente)
+        MOTEUR["dernier_appel"] = time.time()
+        try:
+            r = appel_google(f"models/{modele}:generateContent", {"contents": [{"parts": [{"text": CONSIGNE.format(" Marque un vrai silence entre deux articles." if plusieurs else "") + texte}]}], "generationConfig": {
+                "responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Aoede"}}}}})
+            GEMINI["faits"] += 1
+            pcm = son_seul(base64.b64decode(next(p for p in r["candidates"][0]["content"]["parts"] if "inlineData" in p)["inlineData"]["data"]))
+            return np.frombuffer(pcm[:len(pcm) // 2 * 2], "<i2").astype(np.float32) / 32768
+        except urllib.error.HTTPError as e:
+            print(f"! Gemini {modele} : {e.code}")
+            if e.code == 429:
+                GEMINI["vides"].append(modele)
         except Exception as e:
             print(f"! Gemini {modele} : {str(e)[:160]}")
     return None
+
+
+def decouper(x, sr, textes):
+    """Retrouve chaque article dans un seul long son : une IA écoute et date chaque mot, on coupe dans le silence qui sépare deux articles.
+    Un article dont trop de mots manquent, ou dont la fin n'est pas entendue, n'est pas gardé."""
+    import numpy as np
+    oreille = moteur(seul=True).get("oreille")
+    if not oreille:
+        return {}
+    n = int(len(x) * 16000 / sr)
+    y = np.interp(np.arange(n) * sr / 16000, np.arange(len(x)), np.convolve(x, np.ones(2) / 2, "same")).astype(np.float32)
+    entendu = [(m, w.start, w.end) for s in oreille.transcribe(y, language="fr", beam_size=2, word_timestamps=True, condition_on_previous_text=False)[0] for w in (s.words or []) for m in mots(w.word)]
+    dits, qui = [], []
+    for i, t in enumerate(textes):
+        for m in mots(t):
+            dits.append(m)
+            qui.append(i)
+    quand = [None] * len(dits)
+    for a, b, k in SequenceMatcher(None, dits, [e[0] for e in entendu], autojunk=False).get_matching_blocks():
+        for j in range(k):
+            quand[a + j] = entendu[b + j]
+    bornes = []
+    for i in range(len(textes)):
+        ici = [q for q, c in zip(quand, qui) if c == i]
+        debut, fin = next((q[1] for q in ici[:9] if q), None), next((q[2] for q in reversed(ici[-7:]) if q), None)
+        bornes.append((debut, fin, sum(1 for q in ici if q) / max(1, len(ici))))
+    pas = int(.02 * sr)
+    force = np.sqrt(np.convolve(x ** 2, np.ones(pas) / pas, "same"))[::pas]
+    calme = lambda t0, t1: (lambda z: (z[0] + int(np.argmin(np.convolve(z[1], np.ones(9) / 9, "same")))) * pas)((max(0, int(t0 * sr / pas)), force[max(0, int(t0 * sr / pas)):int(t1 * sr / pas) + 1]))
+    coupes = [0]
+    for i in range(len(textes) - 1):
+        a, b = bornes[i][1], bornes[i + 1][0]
+        coupes.append(calme(a, b) if a is not None and b is not None and b > a + .1 else None)
+    coupes.append(len(x))
+    sortie = {}
+    for i, (debut, fin, part) in enumerate(bornes):
+        if debut is None or fin is None or part < .78 or coupes[i] is None or coupes[i + 1] is None:
+            print(f"  article {i + 1} écarté : {round(part * 100)} % des mots entendus")
+            continue
+        m = x[max(coupes[i], int((debut - .5) * sr)):coupes[i + 1]]
+        fort = np.where(np.convolve(np.abs(m), np.ones(pas) / pas, "same") > .008)[0]
+        if len(fort):
+            m = m[max(0, fort[0] - int(.06 * sr)):min(len(m), fort[-1] + int(.18 * sr))].copy()
+            k = int(.02 * sr)
+            m[:k] *= np.linspace(0, 1, k)
+            m[-k:] *= np.linspace(1, 0, k)
+            sortie[i] = m
+    return sortie
+
+
+def tournee_gemini(articles, index):
+    """La voix la plus naturelle pour le plus d'articles possible : plusieurs articles dans une seule demande, les plus importants d'abord."""
+    if not os.environ.get("GEMINI_API_KEY"):
+        return 0
+    limite = (datetime.now(timezone.utc) - timedelta(hours=40)).isoformat()
+    attente = [a for a in articles if a.get("date", "") > limite and not a["id"].startswith("brief-") and index.get(a["id"], {}).get("voix") != "gemini" and MOTEUR.setdefault("refus", {}).get(a["id"], 0) < 2]
+    attente.sort(key=lambda a: (a.get("niveau") != "exceptionnel", -(a.get("score") or 0) - (6 if a.get("date", "") > (datetime.now(timezone.utc) - timedelta(hours=6)).isoformat() else 0)))
+    faits = 0
+    for _ in range(6):
+        if not attente or compte_gemini() <= 0 or time.time() > FIN - 420 or len(GEMINI["vides"]) >= len(modeles_gemini()):
+            break
+        lot, total = [], 0
+        for a in attente:
+            t = "\n\n".join(paragraphes(a))
+            if 40 < len(t) < 5200 - total or not lot:
+                lot.append((a, t))
+                total += len(t)
+            if len(lot) >= 6:
+                break
+        if len(lot) < 3 and not any(a.get("niveau") == "exceptionnel" for a, _ in lot):
+            break   # trop peu pour une demande : ils attendront les suivants
+        attente = [a for a in attente if a["id"] not in {x["id"] for x, _ in lot}]
+        debut = time.time()
+        x = dire_gemini("\n\n\n".join(t for _, t in lot), len(lot) > 1)
+        if x is None:
+            break
+        for i, son in decouper(x, 24000, [t for _, t in lot]).items():
+            a = lot[i][0]
+            index[a["id"]] = {"h": empreinte(texte_a_lire(a)), "d": encoder(son, 24000, DOSSIER / f"{a['id']}.mp3", "64k"), "voix": "gemini", "le": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            faits += 1
+            print(f"Voix Gemini : {a['titre'][:70]} ({index[a['id']]['d']} s)")
+        print(f"  lot de {len(lot)} articles, {total} signes, {round(len(x) / 24000)} s de son, en {round(time.time() - debut)} s")
+    return faits
+
+
+def generer_gemini(texte, sortie):
+    """Le brief du matin : une ou deux demandes, sans découpe."""
+    import numpy as np
+    if not os.environ.get("GEMINI_API_KEY"):
+        return None
+    compte_gemini()
+    morceaux = [""]
+    for p in re.findall(r"[^.!?…]+[.!?…]*\s*", texte):
+        if morceaux[-1] and len(morceaux[-1] + p) > 4200:
+            morceaux.append("")
+        morceaux[-1] += p
+    sons = [dire_gemini(m) for m in morceaux]
+    return None if any(s is None for s in sons) else encoder(np.concatenate(sons), 24000, sortie, "64k")
 
 
 def publier_branche():
@@ -324,38 +455,50 @@ def principal():
     a_faire.sort(key=lambda x: x[0].get("niveau") != "exceptionnel")
     faits = 0
     erreurs = []
-    for a, t, h in a_faire:
-        if faits >= MAX_PAR_PASSAGE or time.time() > FIN:
-            break
-        debut = time.time()
-        voix = VOIX
-        jour = datetime.now(timezone.utc).date().isoformat()
-        grand = a.get("niveau") == "exceptionnel" and a.get("date", "")[:10] >= jour and sum(v.get("voix") == "gemini" and v.get("le", "")[:10] == jour for k, v in index.items() if not k.startswith("brief-")) < MAJEURS and not MOTEUR.get("gemini_vide")
+    try:
+        GEMINI.update(json.loads((DOSSIER / "gemini.json").read_text("utf-8")))
+    except Exception:
+        pass
+    def lire_un(a, t, h):
+        """Un article ou le brief : vrai s'il est lu."""
+        debut, duree, voix = time.time(), None, VOIX
+        brief = a["id"].startswith("brief-")
         try:
-            duree = None
-            if a["id"].startswith("brief-") or grand:
+            if brief:
                 try:
                     duree = generer_gemini(t, DOSSIER / f"{a['id']}.mp3")
                 except Exception as e:
                     print(f"! voix Gemini : {str(e)[:200]}")
                 voix = "gemini" if duree else VOIX
-                if not duree:
-                    MOTEUR["gemini_vide"] = True   # quota du jour atteint : on n'insiste pas à chaque article
             duree = duree or generer(a, t, DOSSIER / f"{a['id']}.mp3")
         except Exception as e:
             print(f"! {a['id']} : {e}")
             erreurs.append(f"{a['id']} : {str(e)[-500:]}")
-            if len(erreurs) >= 3 and faits == 0:
-                break   # même erreur à chaque fois : inutile d'insister pendant 28 minutes
-            continue
-        index[a["id"]] = {"h": h, "d": duree, "voix": voix, "le": datetime.now(timezone.utc).isoformat(timespec="seconds"), **({"essai": 1, "net": 1} if a["id"].startswith("brief-") else {})}
-        faits += 1
+            return False
+        index[a["id"]] = {"h": h, "d": duree, "voix": voix, "le": datetime.now(timezone.utc).isoformat(timespec="seconds"), **({"essai": 1, "net": 1} if brief else {})}
         print(f"Voix créée : {a['titre'][:70]} ({duree} s, en {round(time.time() - debut)} s)")
+        return True
+
+    # 1. le brief, 2. les lots d'articles avec la voix de Gemini, 3. la voix libre pour ceux qui n'en ont encore aucune
+    for x in [x for x in a_faire if x[0]["id"].startswith("brief-")]:
+        faits += lire_un(*x)
+        a_faire.remove(x)
+    try:
+        faits += tournee_gemini([a for a in articles if a["id"] in gardes], index)
+    except Exception as e:
+        print(f"! tournée Gemini : {str(e)[:300]}")
+        erreurs.append(f"Gemini : {str(e)[-300:]}")
+    a_faire = [x for x in a_faire if index.get(x[0]["id"], {}).get("h") != x[2]]
+    for x in a_faire:
+        if faits >= MAX_PAR_PASSAGE or time.time() > FIN or len(erreurs) >= 3 and faits == 0:
+            break
+        faits += lire_un(*x)
     # diagnostic lisible depuis la branche audio
     (DOSSIER / "diagnostic.json").write_text(json.dumps({"le": datetime.now(timezone.utc).isoformat(timespec="seconds"), "faits": faits, "a_faire": len(a_faire),
-        "erreurs": erreurs[-5:], "version": lancer(["pip", "show", "pocket-tts"]).stdout[:120]}, ensure_ascii=False, indent=1), "utf-8")
+        "erreurs": erreurs[-5:], "gemini": GEMINI, "avec_gemini": sum(v.get("voix") == "gemini" for v in index.values()), "version": lancer(["pip", "show", "pocket-tts"]).stdout[:120]}, ensure_ascii=False, indent=1), "utf-8")
+    (DOSSIER / "gemini.json").write_text(json.dumps(GEMINI), "utf-8")
     (DOSSIER / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), "utf-8")
-    print(f"{faits} voix créée(s), {len(index)} article(s) avec voix, {len(a_faire) - faits} en attente.")
+    print(f"{faits} voix créée(s), {len(index)} article(s) avec voix, {max(0, len(a_faire) - faits)} en attente.")
     publier_branche()
     if faits:
         (RACINE / "voix-nouveau").write_text(str(faits))   # voix.yml demande alors la publication du site
