@@ -37,7 +37,7 @@
   const main = $('#contenu'), racine = document.documentElement;
   // « mot : », « 5 000 » : espaces insécables, un signe ne part jamais seul à la ligne
   // un nombre et son unité restent ensemble, l'apostrophe est courbe, « 3046 ch » s'écrit « 3 046 ch » et « <30 000 € » se lit « moins de 30 000 € »
-  const UNITE = '(?:€|euros?|ch|km|kWh|Wh|kW|W|mAh|kg|g|cm|mm|m|Go|To|Mo|GHz|Hz|MHz|Mpx|Mp|pouces|dB|nits|fps|h|j|min|ms|s|secondes|minutes|heures|jours|mois|ans|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|millions?|milliards?)(?![\\p{L}\\d])';
+  const UNITE = '(?:€|euros?|ch|km|kWh|Wh|kW|W|mAh|kg|g|cm|mm|m|Go|To|Mo|GHz|Hz|MHz|Mpx|Mp|pouces|dB|nits|fps|h|j|min|ms|s|secondes|minutes|heures|jours|mois|ans|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|millions?|milliards?)(?![\\p{L}\\d\'’])';   // « 2027 s\'annonce » : ce « s » n\'est pas des secondes
   const RE_UNITE = new RegExp(`(\\d) (?=${UNITE})`, 'gu'), RE_MILLIER = new RegExp(`(^|[^\\d.,\\p{L}-])(\\d{1,3})(\\d{3})(?=[ \u00a0]${UNITE})`, 'gu');
   const typo = s => /^(https?:|#|data:|images)/.test(s) ? s : s.replace(/(\p{L})'(?=[\p{L}\d])/gu, '$1’').replace(/(\d) ?%/g, '$1\u00a0%').replace(/(^|\s)<\s?(?=\d)/g, '$1moins de ').replace(/(^|\s)>\s?(?=\d)/g, '$1plus de ').replace(RE_MILLIER, '$1$2\u00a0$3').replace(RE_UNITE, '$1\u00a0')
     .replace(/Wi-Fi/g, 'Wi\u2011Fi').replace(/\bDM-(?=[ip]\b)/g, 'DM\u2011').replace(/-t-(?=(?:elle|il|on)s?\b)/g, '\u2011t\u2011').replace(/qualité-prix/g, 'qualité\u2011prix').replace(/\u202f/g, '\u00a0').replace(/ - (?=\S)/g, '\u00a0– ').replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(^|[^\w.,-])(\d{1,3}) (\d{3})(?!\w)/g, '$1$2\u00a0$3');
