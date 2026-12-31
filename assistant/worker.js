@@ -617,7 +617,7 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
     etape('L’IA compare les versions et les prix…');
     const r = await demanderIA(env, [{ role: 'system', content: consigneAchat(cat, new Date().toISOString().slice(0, 10)) }, { role: 'user', content: texteAchat(nom, fiche, sources) }], { json: true, max: 2600, niveau: 'fort' });
     const x = nettoyerAchat(r, sources, fiche?.specs?.prix || null);
-    if (!x.versions.length && !x.maintenant) throw new Error('Rien d’assez sûr dans les pages lues. Réessayez dans quelques jours.');
+    if (!x.maintenant && !x.versions.some(v => v.prix)) throw new Error('Rien d’assez sûr dans les pages lues. Réessayez dans quelques jours.');
     await env.MEMOIRE?.put(`achat:${id}`, JSON.stringify(x), { expirationTtl: 259200 }).catch(() => {});
     return x;
   }

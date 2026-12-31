@@ -35,7 +35,7 @@ export async function dossierAchat(nom, { tavilyCle = '', etape = () => {}, rele
 
 export const consigneAchat = (cat, jour) => `Tu aides un lecteur français à acheter le bon ${cat.singulier}. Nous sommes le ${jour}.
 Tu reçois un produit et des pages web numérotées. N'utilise QUE ces pages pour les prix : recopie-les tels quels, en euros, prix neuf en France. Un prix absent des pages vaut null. Ne confonds pas avec un autre modèle (Pro, Ultra, Plus, génération d'avant), un accessoire, une mensualité, une reprise ou un produit d'occasion.
-"versions" : les variantes entre lesquelles on doit choisir en achetant CE produit (stockage, mémoire, taille, batterie, finition, pack…). Pas les couleurs. De la moins chère à la plus chère, 5 au plus. S'il n'y en a qu'une, une seule.
+"versions" : les variantes entre lesquelles on doit choisir en achetant CE produit (stockage, mémoire, taille, batterie, finition, pack…). Pas les couleurs. De la moins chère à la plus chère, 5 au plus. S'il n'y en a qu'une, une seule. "nom" : ce qui la distingue (« 256 Go », « 42 pouces »), jamais « Standard » ni le nom du produit seul.
 "pour" : le besoin concret qui la justifie. "pasPour" : à qui elle ne sert à rien. Une phrase courte chacune, sans répéter le nom.
 "choix" : une question simple qui départage les versions, avec 2 ou 3 réponses courtes, chacune menant au numéro d'une version. Vide s'il n'y a qu'une version.
 "prise" : le numéro de la version que tu conseilles à la plupart des gens, et pourquoi en une phrase.
