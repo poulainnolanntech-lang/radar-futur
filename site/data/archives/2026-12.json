@@ -169902,5 +169902,174 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "5516963b9d",
+  "titre": "Windows 11 sur PS4 : une prouesse technique de virtualisation",
+  "titreOriginal": "Votre vieille PS4 peut enfin faire tourner Windows 11 en natif, mais à une condition très risquée",
+  "chapo": "Le projet PS4-EDK2 permet désormais d'installer Windows nativement sur une PlayStation 4, transformant la console en un ordinateur x86 fonctionnel.",
+  "resume": "Grâce à un nouveau firmware UEFI, il est possible de contourner les restrictions logicielles de Sony pour exécuter Windows 11 directement sur le matériel de la PS4. Cette manipulation technique permet une communication directe avec le processeur et la puce graphique, bien que la stabilité reste limitée.",
+  "corps": [
+   "La PlayStation 4, équipée d'une architecture x86-64 similaire à celle des PC, peut désormais accueillir le système d'exploitation de Microsoft sans passer par une couche de virtualisation lourde. Le projet PS4-EDK2, développé par NarYuki, fournit un firmware UEFI personnalisé permettant de démarrer Windows directement sur la console. Contrairement aux méthodes précédentes qui utilisaient des machines virtuelles, cette approche autorise le système à interagir sans intermédiaire avec le processeur et le processeur graphique.",
+   "Pour fonctionner, cette installation nécessite une console modifiée (jailbreakée) et l'utilisation de microcodes spécifiques pour la puce graphique, non diffusés officiellement par AMD. Si des composants essentiels comme l'Ethernet, l'affichage HDMI et les périphériques USB sont opérationnels, d'autres comme le Wi-Fi et le Bluetooth demeurent instables. Cette expérimentation technique démontre la flexibilité de l'architecture matérielle de la console, bien que son usage reste réservé à un public averti en raison des risques de corruption logicielle."
+  ],
+  "lexique": [
+   {
+    "terme": "UEFI",
+    "definition": "Interface logicielle située entre le micrologiciel (firmware) et le système d'exploitation d'un ordinateur. Il remplace le BIOS traditionnel pour gérer le démarrage et l'initialisation du matériel."
+   },
+   {
+    "terme": "x86-64",
+    "definition": "Architecture de processeur développée par AMD, devenue le standard pour les ordinateurs personnels et les consoles de salon modernes, permettant l'exécution d'instructions 64 bits."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/PS4-Console-wDS4.png/1280px-PS4-Console-wDS4.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Evan-Amos — Public domain, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.png",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le projet utilise un firmware UEFI personnalisé (42EDK II) qui remplace le processus de démarrage standard de la PS4. Il crée un disque virtuel sur le stockage interne de la console, permettant à Windows de s'installer et de s'exécuter comme sur une machine PC classique, en accédant directement aux ressources matérielles.",
+   "applications": "Expérimentation technique, test de compatibilité logicielle sur architecture x86, détournement d'usage matériel."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "PlayStation 4",
+  "lieu": {
+   "nom": "Tokyo, Japon",
+   "lat": 35.69,
+   "lon": 139.692,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-21T17:18:22.385Z",
+  "dateOriginale": "2026-12-21T17:05:27.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/sony/3373033_votre-vieille-ps4-peut-enfin-faire-tourner-windows-11-en-natif-mais-a-une-condition-tres-risquee",
+    "titre": "Votre vieille PS4 peut enfin faire tourner Windows 11 en natif, mais à une condition très risquée",
+    "date": "2026-12-21T17:05:27.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "20c8fe844b",
+  "titre": "Pi Roam : un système d'exploitation pour agents IA open source",
+  "titreOriginal": "Earendil releases Pi Roam, an open-source agentic operating system",
+  "chapo": "La startup Earendil lance Pi Roam, une plateforme innovante permettant de concevoir et de piloter collectivement des agents IA.",
+  "resume": "Earendil, la jeune pousse autrichienne à l'origine de l'outil open source Pi, vient de lever 25 millions de dollars. Elle dévoile simultanément Pi Roam, un système d'exploitation agentique conçu pour faire collaborer des agents d'intelligence artificielle en réseau de manière sécurisée.",
+  "corps": [
+   "La startup Earendil, basée à Vienne en Autriche, poursuit le développement de son écosystème logiciel autour de Pi, un harnais open source très prisé pour interagir avec les grands modèles de langage (LLM). L'entreprise annonce une levée de fonds de 25 millions de dollars menée par plusieurs grands fonds d'investissement américains et européens, dont USV et Accel. Cette injection de capital doit permettre à l'équipe d'étoffer ses effectifs et de structurer un modèle économique pérenne autour de ses technologies libres.",
+   "Après le succès de Pi et de sa déclinaison Pi Durable dédiée aux tâches de longue durée, Earendil introduit Pi Roam. Décrite comme un « système d'exploitation agentique », cette nouvelle plateforme permet à plusieurs utilisateurs de collaborer, de partager et d'exécuter des agents IA de manière synchrone et à distance. Le logiciel se distingue par sa capacité à s'adapter dynamiquement aux besoins des équipes, allant jusqu'à générer des applications sur mesure à la volée.",
+   "Selon les cofondateurs de l'entreprise, cet outil offre une flexibilité inédite en entreprise. Les collaborateurs peuvent ainsi lancer des mini-logiciels éphémères — comme un éditeur de graphismes ou un mini-jeu — créés à la demande par les agents IA pour répondre à un besoin immédiat avant d'être refermés. Cette approche modulaire séduit de nombreux acteurs du secteur technologique cherchant à s'affranchir des contraintes des écosystèmes propriétaires.",
+   "Pour les investisseurs, l'intérêt réside dans la volonté des grandes entreprises de conserver une totale liberté de choix face aux fournisseurs de modèles d'IA. Bien que le code de base demeure gratuit et accessible, Earendil propose un service d'infrastructure payant baptisé Radius pour générer des revenus. Une stratégie commerciale qui rappelle celle d'autres géants du logiciel libre et qui pourrait redéfinir la manière dont les organisations déploient l'automatisation intelligente."
+  ],
+  "lexique": [
+   {
+    "terme": "Harnais (AI harness)",
+    "definition": "Logiciel intermédiaire qui fournit du contexte et des outils pour connecter un utilisateur ou une application à un grand modèle de langage (LLM)."
+   },
+   {
+    "terme": "Agent IA",
+    "definition": "Programme informatique autonome capable d'utiliser des outils et d'accomplir des tâches complexes en prenant des initiatives."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.t5xszUVysXgsZh7trSfyxA&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : TechCrunch on MSN",
+   "lien": "https://www.msn.com/en-us/technology/software/earendil-releases-pi-roam-an-open-source-agentic-operating-system/ar-AA2k3vSu",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Pi Roam s'exécute comme un système d'exploitation où les utilisateurs gèrent des rôles et des permissions partagés. La plateforme coordonne des agents IA capables de générer dynamiquement des outils logiciels et d'interagir en direct avec les équipes.",
+   "innovation": "La possibilité de faire collaborer à distance plusieurs utilisateurs et agents IA sur des applications éphémères générées automatiquement selon les besoins instantanés.",
+   "applications": "Coordination d'agents conversationnels en interne, développement collaboratif de code, création à la volée de mini-logiciels et gestion de projets complexes en entreprise.",
+   "limites": "non précisé"
+  },
+  "format": "complet",
+  "lieu": {
+   "nom": "Vienne, Autriche",
+   "lat": 48.208,
+   "lon": 16.372,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 68,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-21T17:18:22.385Z",
+  "dateOriginale": "2026-12-21T17:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+    "titre": "Earendil releases Pi Roam, an open-source agentic operating system",
+    "date": "2026-12-21T17:00:00.000Z",
+    "langue": "en"
+   },
+   {
+    "nom": "TechCrunch",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZVUyV0FCNVpZVURGMjdvYVg5MzZucGowMXYweENZT3RzMWxjLXdRWk1EQ1A1dHR4NGZ5ZzNGYXRFWWFsS0lZYnJaWDhqQ0FKeTBmbS1jaXJGLU8tVE16VTNEVFFKTkVsV1VFYUN5OFJ1Y3VfdmI5X296WFRtT1NvLWZRSnNhZGozazdvVkRsNlcxVXFrTVVWX2ZCbHI3cTEyY3c?oc=5",
+    "titre": "Earendil releases Pi Roam, an open-source agentic operating system",
+    "date": "2026-12-21T17:00:00.000Z",
+    "langue": "en",
+    "extrait": "Earendil releases Pi Roam, an open-source agentic operating system. Earendil releases Pi Roam, an open-source agentic operating system TechCrunch",
+    "verification": true
+   },
+   {
+    "nom": "Crypto Briefing",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORzV4aHh1RTdybGVqUERGUzRRLThDYzBmOERzMkZReVppaGJVOTB1TTRZbFdWNGNmMXo0Yk9waDhRLWE1YnJ1dG5yNElGdF92UXR4R2VDbHVPTVl1NGg2RGNMWTRkSmZPNklER2xrVkQ4b1h2NGEtZjJlNDZCenlsNWQ2Ri1PeG9ya05TV25EaDZjRFQwYjV4Qw?oc=5",
+    "titre": "Earendil releases Pi Roam, an open-source agentic operating system",
+    "date": "2026-12-21T17:07:40.000Z",
+    "langue": "en",
+    "extrait": "Earendil releases Pi Roam, an open-source agentic operating system. Earendil releases Pi Roam, an open-source agentic operating system Crypto Briefing",
+    "verification": true
+   },
+   {
+    "nom": "Howl.link",
+    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBYQzVtbU10NXNmWDgtLVJjdVhPOERPSDU0Y0dWTUp2NlY1ZGVmX1ZZa0Q0azBfWFVnenVF?oc=5",
+    "titre": "Earendil releases Pi Roam, an open-source agentic operating system | TechCrunch",
+    "date": "2026-12-21T17:00:00.000Z",
+    "langue": "en",
+    "extrait": "Earendil releases Pi Roam, an open-source agentic operating system | TechCrunch. Earendil releases Pi Roam, an open-source agentic operating system | TechCrunch Howl.link",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "photosOK": 2,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.hdssmAdqqdqowJAImSy6MQ&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : unite",
+    "lien": "https://www.unite.ai/earendil-releases-open-source-pi-roam-alpha-for-multiplayer-ai-apps/",
+    "ia": false
+   }
+  ]
  }
 ]
