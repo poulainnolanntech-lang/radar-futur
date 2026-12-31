@@ -1,5 +1,184 @@
 [
  {
+  "id": "e1524f6d4c",
+  "titre": "Cybersécurité : le site des permis de conduire fermé après une nouvelle intrusion",
+  "titreOriginal": "Le site des permis de conduire est fermé temporairement : France Titres fait le ménage après une intrusion",
+  "chapo": "France Titres a suspendu ses services en ligne après la détection d'une intrusion, dans un contexte de vague d'attaques contre les services publics français.",
+  "resume": "Le ministère de l'Intérieur a annoncé une intrusion dans le système de France Titres, entraînant la fermeture du site des permis de conduire depuis mercredi soir. Aucune exfiltration de données n'a été confirmée à ce stade, mais l'incident s'inscrit dans une série de cyberattaques touchant plusieurs administrations françaises en décembre 2026.",
+  "corps": [
+   "Le ministre de l'Intérieur, Laurent Nuñez, a confirmé jeudi 31 décembre sur BFMTV qu'une intrusion avait été détectée dans le système de France Titres, l'agence qui gère les titres sécurisés comme les permis de conduire. Le service a été coupé préventivement dans la soirée de mercredi afin de permettre aux équipes de sécurité de réaliser les vérifications nécessaires. L'objectif est de déterminer si l'accès était malveillant et d'évaluer l'étendue de la compromission, bien que le ministère précise qu'aucune donnée n'a été exfiltrée hors des serveurs.",
+   "Cette nouvelle indisponibilité survient dans un contexte particulièrement tendu pour la cybersécurité publique en France. Depuis Noël, plusieurs services essentiels ont été perturbés : le cadastre a été coupé le 24 décembre, le site de l'Assemblée nationale a subi un piratage dans la nuit du 29 au 30 décembre, et le site des impôts est fermé par précaution jusqu'au 4 janvier. Le Premier ministre Sébastien Lecornu a qualifié cette situation de « vague de cyberattaques d’une ampleur et d’une intensité sans précédent », soulignant la vulnérabilité des infrastructures numériques de l'État.",
+   "L'incident met en lumière les fragilités récurrentes de France Titres, déjà victime d'une importante fuite de données en avril dernier. À l'époque, près de 12 millions de comptes avaient été compromis suite à l'exploitation d'une faille IDOR (Insecure Direct Object Reference), permettant à un attaquant d'accéder aux dossiers d'autres usagers en modifiant simplement un identifiant dans l'URL. Des experts en cybersécurité avaient alors dénoncé une « très mauvaise hygiène » de sécurité et des failles non corrigées, ce qui rend cette nouvelle intrusion d'autant plus préoccupante pour la protection des données des citoyens.",
+   "Pour les usagers concernés, la fermeture du site bloque toutes les démarches en ligne, notamment la demande de fabrication du permis après l'examen ou le renouvellement après perte ou vol. Le ministère n'a pas communiqué de date de réouverture. En attendant, les candidats qui viennent de réussir l'examen peuvent conduire pendant quatre mois avec leur certificat d'examen (CEPC) et une pièce d'identité. En cas de vol, le récépissé de déclaration permet de conduire pendant deux mois. Les demandes de duplicata pour perte restent toutefois impossibles tant que le site est hors ligne.",
+   "Cette situation accélère le chantier de sécurisation numérique de l'État, qui mise notamment sur l'intelligence artificielle de Mistral AI pour détecter et traquer les failles de sécurité. Cependant, cette modernisation ne suffira pas à rouvrir immédiatement le portail. L'État privilégie actuellement une approche préventive en déconnectant ses services au moindre doute, une stratégie qui, bien qu'elle protège les données, impacte fortement la continuité de service pour les millions de Français qui dépendent de ces plateformes administratives."
+  ],
+  "lexique": [
+   {
+    "terme": "Exfiltration de données",
+    "definition": "Action de copier ou de transférer des informations confidentielles depuis un système informatique vers un emplacement externe, souvent de manière illégale ou non autorisée."
+   },
+   {
+    "terme": "Faille IDOR",
+    "definition": "Insecure Direct Object Reference : une vulnérabilité qui permet à un attaquant d'accéder à des ressources protégées en modifiant simplement des identifiants dans les requêtes (comme les URLs), sans authentification appropriée."
+   },
+   {
+    "terme": "Forensique numérique",
+    "definition": "Ensemble des techniques utilisées pour collecter, analyser et préserver des preuves numériques dans le cadre d'une enquête sur un incident de sécurité informatique."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/permis-de-conduire-site-bloque.jpg?resize=1200,675&key=02cf7cb8",
+   "credit": "Photo : Frandroid",
+   "lien": "https://www.frandroid.com/culture-tech/securite-applications/3381807_le-site-des-permis-de-conduire-est-ferme-temporairement-france-titres-fait-le-menage-apres-une-intrusion",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'incident a été détecté par les systèmes de surveillance de France Titres. En réponse, le ministère a procédé à une coupure préventive du service en ligne pour isoler la zone compromise et effectuer une analyse forensique. Cette procédure vise à empêcher toute exfiltration supplémentaire et à identifier la nature de l'intrusion (malveillante ou non) avant de rétablir l'accès.",
+   "innovation": "Le gouvernement français intègre progressivement des solutions d'intelligence artificielle, notamment celles développées par Mistral AI, pour renforcer la détection des menaces et l'audit des failles de sécurité dans les systèmes administratifs, marquant une évolution dans la défense numérique de l'État.",
+   "applications": "La protection des données personnelles des citoyens (permis, cartes grises, identités) et la continuité des services administratifs essentiels. La mise en place de systèmes de détection automatisés pour les failles de sécurité dans les infrastructures critiques.",
+   "limites": "La coupure préventive entraîne une interruption de service pour les usagers, bloquant des démarches urgentes comme le remplacement d'un permis volé ou perdu. La dépendance à la disponibilité en ligne des services administratifs crée une vulnérabilité opérationnelle lors des incidents de sécurité."
+  },
+  "format": "complet",
+  "sujetWikipedia": "France Titres",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.853,
+   "lon": 2.349,
+   "siege": 1,
+   "sur": 1
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 61,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-31T11:04:35.337Z",
+  "dateOriginale": "2026-12-31T10:52:57.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/securite-applications/3381807_le-site-des-permis-de-conduire-est-ferme-temporairement-france-titres-fait-le-menage-apres-une-intrusion",
+    "titre": "Le site des permis de conduire est fermé temporairement : France Titres fait le ménage après une intrusion",
+    "date": "2026-12-31T10:52:57.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Le Pays Roannais",
+    "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQWHVpTS1iNEZkdzhoZFFLc2hFNE40cG85TVBmVjZ4NHBodHJaQXBVZmpSNXprMm1va0wtczZwc2huRmliNUN6N001cmtOTHozelkxaFpOQnVNQXVXcERtSHh6YTJkZEVuYmdidmlfWURXaVRwSzRiZldiSGppZTdBUWJaLWlITTRfZnEzNEdCdWh5VmI4VVJOazFPdXB2V2hWS2hrUzQtODB6dThHNzhSSG5DYWpQUjA2UVZiOGpkTmZENThoSDJMY1BvYU43LTFrd1daTGJxY1FxTV9namphTXNEZEluaHJrVzNpT1o2Z3VidWNDdGs1cHVuZ3JCM2tkYlNZSHZkQQ?oc=5",
+    "titre": "“Une intrusion dans le système de France Titres” : Laurent Nuñez annonce la suspension du site pour les permis de conduire",
+    "date": "2026-12-31T09:05:00.000Z",
+    "langue": "fr",
+    "extrait": "“Une intrusion dans le système de France Titres” : Laurent Nuñez annonce la suspension du site pour les permis de conduire. “Une intrusion dans le système de France Titres” : Laurent Nuñez annonce la suspension du site pour les permis de conduire Le Pays Roannais",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://i.f1g.fr/media/ext/1200x630_crop/api-video-public.lefigaro.fr/assets/9f/cf/ba/9fcfba7795f7a7f91aee8c9687a13901.jpeg",
+    "credit": "Photo : Figaro Live",
+    "lien": "https://video.lefigaro.fr/figaro/actualite-france/laurent-nunez-indique-que-le-gouvernement-a-temporairement-ferme-le-site-de-traitement-des-permis-de-conduire-a-la-suite-d-une-intrusion-20261231",
+    "ia": false
+   },
+   {
+    "url": "https://img.centrefrance.com/ssIxH5BWOj6G2JrmyhnHMwkKyCe-2ijqc-TJx63677I/rs:fill:1200:800:1:0/g:sm/bG9jYWw6Ly8vMDAvMDAvMDcvODkvNDkvMjAwMDAwNzg5NDk5MA.jpg",
+    "credit": "Photo : La Montagne",
+    "lien": "https://www.lamontagne.fr/france-monde/faits-divers/une-intrusion-dans-le-systeme-de-france-titres-laurent-nuez-annonce-la-suspension-du-site-pour-les-permis-de-conduire_15120761/",
+    "ia": false
+   },
+   {
+    "url": "https://melles750.fr/images/2026/12/permis-de-conduire-france-titres-cyberattaque.jpg",
+    "credit": "Photo : melles750",
+    "lien": "https://melles750.fr/articles/2026/2026-12-31-cyberattaque-france-titres-ants-permis-de-conduire-suspendu",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%C3%89lisabeth_Vig%C3%A9e-Lebrun_-_Madame_du_Barry.jpg/1280px-%C3%89lisabeth_Vig%C3%A9e-Lebrun_-_Madame_du_Barry.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Élisabeth Louise Vigée Le Brun — Public domain, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:%C3%89lisabeth_Vig%C3%A9e-Lebrun_-_Madame_du_Barry.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "fb90c77f86",
+  "titre": "Insta360 prépare un appareil photo hybride d'entrée de gamme",
+  "titreOriginal": "Insta360 prépare un hybride d’entrée de gamme stabilisé pour relancer la photo abordable",
+  "chapo": "La marque Insta360 développe un nouvel appareil photo hybride abordable et stabilisé, destiné à relancer ce segment délaissé par les grands fabricants.",
+  "resume": "Insta360 développe un appareil photo hybride d'entrée de gamme doté d'une monture propriétaire et d'une stabilisation intégrée. Un investissement de 15 millions d'euros a été officialisé par sa maison mère pour ce projet prévu sur 18 mois.",
+  "corps": [
+   "Arashi Vision, la maison mère d'Insta360, a officialisé un projet d'environ 15 millions d'euros pour concevoir un premier appareil photo hybride ainsi qu'une caméra sur nacelle motorisée. D'après un document financier publié pour les actionnaires, une grande partie de ce budget servira à financer les équipes de recherche. Le boîtier devrait intégrer une monture à verrouillage rapide développée en interne et un système de stabilisation du capteur maison, tout en utilisant des composants produits en série pour limiter les coûts.",
+   "Ce futur modèle vise spécifiquement le marché de l'entrée de gamme, un créneau que les constructeurs traditionnels ont largement abandonné au profit de gammes plus onéreuses. L'assemblée des actionnaires doit encore valider le projet qui s'étale sur une période de 18 mois. Un prototype pourrait être présenté lors du salon CP+ de Yokohama, tandis que sa commercialisation est envisagée notamment en Europe, en Chine et au Japon, sans date précise pour l'instant."
+  ],
+  "lexique": [
+   {
+    "terme": "Appareil photo hybride",
+    "definition": "Un appareil photo numérique à objectifs interchangeables qui ne possède pas de miroir reflex, offrant un boîtier généralement plus compact."
+   },
+   {
+    "terme": "Monture d'objectif",
+    "definition": "Le système de fixation mécanique et électronique situé entre le boîtier de l'appareil et l'objectif."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/1.jpg?resize=1200,675&key=edb6a2b5",
+   "credit": "Photo : Frandroid",
+   "lien": "https://www.frandroid.com/marques/insta360/3381837_insta360-prepare-un-hybride-dentree-de-gamme-stabilise-pour-relancer-la-photo-abordable",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'appareil associe une monture d'objectif propriétaire et un système de stabilisation du capteur conçu en interne, tout en s'appuyant sur des composants électroniques standards produits en série.",
+   "applications": "Cet appareil photo est destiné aux photographes recherchant un boîtier hybride abordable et stabilisé pour un usage polyvalent."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Insta360",
+  "lieu": {
+   "nom": "Shanghai, Chine",
+   "lat": 31.222,
+   "lon": 121.458,
+   "siege": 1,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "produit",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 49,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-31T11:04:35.337Z",
+  "dateOriginale": "2026-12-31T10:56:25.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/insta360/3381837_insta360-prepare-un-hybride-dentree-de-gamme-stabilise-pour-relancer-la-photo-abordable",
+    "titre": "Insta360 prépare un hybride d’entrée de gamme stabilisé pour relancer la photo abordable",
+    "date": "2026-12-31T10:56:25.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "f5d3768863",
   "titre": "Smartphones : les ventes chuteront sous le milliard en 2027, prix record à 636 $",
   "titreOriginal": "Marché du smartphone : en 2027, les ventes tomberaient sous le milliard d’unités… pendant que le prix moyen atteint un record",
@@ -119,11 +298,10 @@
    "EfFsFnVO5O0"
   ],
   "image": {
-   "url": "https://next.ink/wp-content/themes/next-theme/asset/media/webp/next-securite.webp",
-   "credit": "Photo : Next",
-   "lien": "https://next.ink/276188/face-aux-cyberattaques-letat-debranche-des-sites-et-previent-que-ce-nest-pas-fini/",
-   "ia": false,
-   "archive": true
+   "url": "https://www.bing.com/th?id=ONUT.iWlmnWzmwvMupR1i3-x70w&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Caradisiac",
+   "lien": "https://www.caradisiac.com/infrastructures-de-recharge-ou-en-est-vraiment-le-reseau-francais-fin-2026-225762.htm",
+   "ia": false
   },
   "details": {
    "fonctionnement": "Les infrastructures de recharge publique associent des bornes en courant alternatif (de 7,4 à 22 kW pour la majorité) et des chargeurs ultrarapides en courant continu de 150 kW et plus, permettant d'alimenter les batteries des véhicules électriques.",
@@ -161,8 +339,9 @@
   ],
   "sourcesRedigees": 1,
   "themeOK": true,
-  "photosOK": 1,
-  "videoFr": true
+  "photosOK": 2,
+  "videoFr": true,
+  "galerie": []
  },
  {
   "id": "876afd0f5e",
@@ -85075,140 +85254,5 @@
    }
   ],
   "photosOK": 2
- },
- {
-  "id": "a2b56c2638",
-  "titre": "LG Display dévoile un OLED de 97 pouces 2,4 fois plus lumineux pour le CES 2027",
-  "titreOriginal": "LG Display promet un OLED de 97 pouces 2,4 fois plus lumineux pour le CES 2027",
-  "chapo": "LG Display annonce une dalle OLED de 97 pouces, promettant 140 % de luminosité supplémentaire grâce à sa technologie Primary RGB Tandem et à l’IA intégrée dans sa production.",
-  "resume": "Le géant sud‑coréen présentera au CES 2027 une dalle OLED de 97 pouces, la plus grande jamais commercialisée, avec une luminosité 2,4 fois supérieure à son prédécesseur. Cette avancée repose sur la technologie Primary RGB Tandem et l’AI Transformation qui optimise la fabrication.",
-  "corps": [
-   "LG Display a confirmé le 22 décembre 2026 le développement d’une dalle OLED de 97 pouces, destinée aux téléviseurs haut de gamme. Baptisée « LG OLED evo 97W7 », elle offrirait une augmentation de 140 % de la luminosité, soit 2,4 fois plus que le modèle précédent, grâce à la technologie Primary RGB Tandem (rebaptisée Tandem WOLED). Le fabricant affirme également une meilleure reproduction des couleurs, un profil ultra‑fin et léger, idéal pour une installation murale ou un home‑cinéma géant où deux panneaux seraient placés côte à côte.",
-   "Sur son stand du CES 2027 à Las Vegas, LG Display mettra en avant l’impact de l’intelligence artificielle, via son programme AI Transformation (AX), qui intervient dès la conception pour simuler et optimiser les circuits et le câblage des grands panneaux. Ces simulations permettent de réduire les essais physiques, d’améliorer le rendement et de diminuer le taux de défauts, tout en automatisant davantage la production de ces écrans massifs."
-  ],
-  "lexique": [
-   {
-    "terme": "Primary RGB Tandem",
-    "definition": "Technologie OLED où chaque sous‑pixel (R, G, B) est réalisé sur une couche distincte, améliorant la luminosité et la précision des couleurs."
-   },
-   {
-    "terme": "AI Transformation (AX)",
-    "definition": "Programme d’intelligence artificielle de LG Display qui simule les étapes de conception et de fabrication pour optimiser le rendement et réduire les défauts."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.Yvlr2T4E9Fo3niryHsd22A&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Frandroid via MSN",
-   "lien": "https://www.msn.com/fr-fr/technologie/%C3%A9lectronique-grand-public/lg-display-promet-un-oled-de-97-pouces-2-4-fois-plus-lumineux-pour-le-ces-2027/ar-AA2k6bxD",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La dalle utilise la technologie Primary RGB Tandem, qui sépare les sous‑pixels rouge, vert et bleu sur des couches OLED distinctes, augmentant ainsi l’efficacité lumineuse. L’AI Transformation simule les paramètres de fabrication (circuit, câblage, dépôt de matériaux) pour optimiser le processus avant la production réelle.",
-   "applications": "Cette dalle vise les téléviseurs ultra‑luxueux, les installations de home‑cinéma grand format et les espaces publics nécessitant des écrans très lumineux et fins, comme les salles de conférence ou les vitrines commerciales."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "LG Display",
-  "lieu": {
-   "nom": "Las Vegas, États-Unis",
-   "lat": 36.175,
-   "lon": -115.137,
-   "sur": 1
-  },
-  "modeleIA": "openai/gpt-oss-120b",
-  "maturite": "prototype",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-22T07:17:30.832Z",
-  "dateOriginale": "2026-12-22T07:03:44.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/marques/lg/3373635_lg-display-promet-un-oled-de-97-pouces-24-fois-plus-lumineux-pour-le-ces-2027",
-    "titre": "LG Display promet un OLED de 97 pouces 2,4 fois plus lumineux pour le CES 2027",
-    "date": "2026-12-22T07:03:44.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "a7d3c8bc2d",
-  "titre": "Epic Games interdit l'entraînement d'IA sur Fortnite",
-  "titreOriginal": "Pendant que le PDG d’Epic Games chante les louanges de l’IA, il interdit celle-ci de s’entraîner sur Fortnite",
-  "chapo": "Alors qu'Epic Games mise massivement sur l'intelligence artificielle générative, l'éditeur interdit d'utiliser Fortnite pour entraîner de nouveaux modèles, suscitant des accusations d'hypocrisie.",
-  "resume": "Epic Games a introduit dans ses conditions d'utilisation une clause interdisant l'utilisation du code et du contenu de Fortnite pour entraîner des programmes d'IA générative. Le patron Tim Sweeney s'est défendu en invoquant la protection des propriétés intellectuelles tierces présentes dans le jeu.",
-  "corps": [
-   "Dans ses nouvelles conditions d'utilisation qui entreront en vigueur le 21 janvier 2027 pour des jeux comme Fortnite, Rocket League ou Fall Guys, Epic Games a formalisé une interdiction stricte : il est interdit d'exploiter le code ou le contenu de ces titres comme données d'entraînement pour une IA générative. Une mesure qui a fait réagir, le PDG Tim Sweeney affichant par ailleurs un soutien indéfectible à l'intégration de l'intelligence artificielle dans le développement des jeux vidéo et son moteur Unreal Engine.",
-   "Face aux accusations d'hypocrisie de la part de joueurs et d'observateurs, Tim Sweeney s'est expliqué sur les réseaux sociaux. Selon lui, cette clause vise à protéger les créations et les licences de tiers (comme Marvel ou Disney) intégrées au sein de Fortnite, dont le code et les assets se retrouvent mélangés. Il a précisé qu'Epic autorise en revanche l'entraînement sur d'autres contenus mis à disposition du public, comme le code source du moteur ou les éléments de sa place de marché Fab."
-  ],
-  "lexique": [
-   {
-    "terme": "IA générative",
-    "definition": "Technologie d'intelligence artificielle capable de produire de nouveaux contenus (texte, images, code, audio) après avoir été entraînée sur de vastes volumes de données."
-   }
-  ],
-  "videos": [],
-  "details": {
-   "fonctionnement": "La clause des conditions d'utilisation interdit techniquement et juridiquement l'aspiration des données, du code et des contenus visuels du jeu Fortnite pour nourrir des modèles d'apprentissage automatique.",
-   "applications": "Protection des droits d'auteur et des licences tierces intégrées dans les univers virtuels face à l'aspiration massive de données par les IA génératives."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Epic Games",
-  "lieu": {
-   "nom": "Cary, États-Unis",
-   "lat": 35.792,
-   "lon": -78.781,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-22T07:17:30.832Z",
-  "dateOriginale": "2026-12-22T07:07:29.000Z",
-  "majLe": "2026-12-22T12:36:22.850Z",
-  "sources": [
-   {
-    "nom": "Journal du Geek",
-    "url": "https://www.journaldugeek.com/2026/12/22/pendant-que-le-pdg-depic-games-chante-les-louanges-de-lia-il-interdit-celle-ci-de-sentrainer-sur-fortnite/",
-    "titre": "Pendant que le PDG d’Epic Games chante les louanges de l’IA, il interdit celle-ci de s’entraîner sur Fortnite",
-    "date": "2026-12-22T07:07:29.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Next",
-    "url": "https://next.ink/275123/epic-games-sexplique-sur-linterdiction-dentrainer-des-ia-sur-fortnite/",
-    "titre": "Epic Games s’explique sur l’interdiction d’entraîner des IA sur Fortnite",
-    "date": "2026-12-22T12:37:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2,
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.TUAgIM1MOr9RSU7i5eOwwg&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Xboxygen",
-   "lien": "https://www.xboxygen.com/News/379404-epic-games-fortnite-ia-entrainement-interdiction",
-   "ia": false
-  }
  }
 ]
