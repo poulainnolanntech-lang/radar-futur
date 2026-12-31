@@ -1091,18 +1091,22 @@
  },
  {
   "id": "4805a3abe5",
-  "titre": "Fermat et l'IA : des mathématiciens compressent une preuve géante",
+  "titre": "Théorème de Fermat : l'IA au défi de la compression mathématique",
   "titreOriginal": "« Encore trop grosse pour tenir dans la marge » : des matheux s’affrontent à coups d’IA pour dompter la preuve monstre du théorème de Fermat",
-  "chapo": "Un concours de compression de code met l'intelligence artificielle au défi de réduire la preuve monumentale du dernier théorème de Fermat.",
-  "resume": "Des mathématiciens utilisent l'intelligence artificielle pour réduire la taille de la preuve formelle du dernier théorème de Fermat. Lancé en décembre, ce concours vise à rendre ces démonstrations vérifiables par machine tout en restant compréhensibles pour l'humain.",
+  "chapo": "Pour rendre les preuves mathématiques générées par IA lisibles par l'humain, des chercheurs lancent une course à la compression du dernier théorème de Fermat.",
+  "resume": "Le mathématicien Andrew Sutherland a lancé un concours pour réduire la taille de la preuve du dernier théorème de Fermat, initialement générée par IA en 13,5 millions de lignes. Au 31 décembre 2026, le record est tombé à 56 878 lignes, illustrant un défi majeur : rendre les raisonnements des machines compréhensibles par les experts.",
   "corps": [
-   "Le mathématicien Andrew Sutherland a lancé une compétition sur le forum du langage Lean, baptisée « FLT speedrun », pour faire maigrir la preuve du dernier théorème de Fermat. La première version complète formalisée par des agents d'Anthropic en septembre atteignait 13,5 millions de lignes. Une alternative proposée par OpenAI en décembre ramenait ce chiffre à 176 218 lignes.",
-   "Grâce à l'usage de l'intelligence artificielle et à des efforts de restructuration, le record a chuté à 56 878 lignes à la fin du mois de décembre. Cette course à la compression répond à un enjeu clé : permettre aux chercheurs de valider des raisonnements mathématiques complexes sans se noyer dans des volumes de code ingérables."
+   "Le dernier théorème de Fermat, célèbre énigme mathématique résolue en 1995, est redevenu un terrain d'expérimentation pour l'intelligence artificielle. Après que des systèmes d'IA ont généré des preuves formelles de ce théorème en novembre 2026, le volume de données produit s'est avéré colossal : 13,5 millions de lignes de code dans le langage Lean, un système permettant à un ordinateur de vérifier chaque étape d'un raisonnement. Une taille jugée « trop grosse pour tenir dans la marge », clin d'œil historique à la célèbre annotation de Pierre de Fermat.",
+   "Pour remédier à cette opacité, le mathématicien Andrew Sutherland a initié un « FLT speedrun » (Fermat’s Last Theorem speedrun). L'objectif est simple : compresser la preuve tout en conservant sa validité logique. En utilisant des techniques d'optimisation, le record est passé à 56 878 lignes au 31 décembre 2026. Cette course à la compression souligne une problématique cruciale de l'IA moderne : si les machines peuvent désormais produire des démonstrations complexes, la capacité humaine à les vérifier et à les comprendre reste un verrou technologique majeur."
   ],
   "lexique": [
    {
+    "terme": "Preuve formelle",
+    "definition": "Démonstration mathématique rédigée dans un langage informatique rigoureux, permettant à un logiciel de vérifier automatiquement chaque étape du raisonnement."
+   },
+   {
     "terme": "Lean",
-    "definition": "Un langage de programmation et un assistant de preuve qui permet de vérifier mathématiquement des raisonnements logiques à l'aide d'un ordinateur."
+    "definition": "Langage de programmation et assistant de preuve utilisé pour formaliser des mathématiques et vérifier la validité de démonstrations complexes."
    }
   ],
   "videos": [],
@@ -1113,8 +1117,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Le processus utilise des assistants d'intelligence artificielle pour réécrire, optimiser et formaliser des raisonnements mathématiques dans Lean, un langage de programmation qui permet de vérifier des preuves étape par étape.",
-   "applications": "La vérification formelle de théorèmes mathématiques complexes par des ordinateurs et l'optimisation de codes générés par des IA."
+   "fonctionnement": "Le langage Lean agit comme un assistant de preuve formel : il permet de traduire un raisonnement mathématique en un code informatique rigoureux que la machine peut vérifier étape par étape pour garantir l'absence d'erreur logique.",
+   "applications": "Optimisation des preuves mathématiques complexes, vérification automatisée de logiciels critiques, et amélioration de l'interprétabilité des raisonnements produits par les modèles d'intelligence artificielle."
   },
   "format": "moyen",
   "sujetWikipedia": "Dernier théorème de Fermat",
@@ -1124,9 +1128,9 @@
    "lon": 2.349,
    "sur": 1
   },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "sujet": "evenement",
-  "maturite": "non précisé",
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "sujet": "technologie",
+  "maturite": "experimentation",
   "redaction": "ia",
   "langueOrigine": "fr",
   "rubrique": "ia",
@@ -1134,10 +1138,10 @@
   "score": 51,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2026-12-31T14:39:37.715Z",
   "dateOriginale": "2026-12-31T14:26:27.000Z",
-  "majLe": null,
+  "majLe": "2026-12-31T19:31:41.251Z",
   "sources": [
    {
     "nom": "Numerama",
@@ -1145,9 +1149,16 @@
     "titre": "« Encore trop grosse pour tenir dans la marge » : des matheux s’affrontent à coups d’IA pour dompter la preuve monstre du théorème de Fermat",
     "date": "2026-12-31T14:26:27.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "TechCrunch - AI",
+    "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+    "titre": "AI is coming up with math that even experts find strange",
+    "date": "2026-12-31T19:27:58.000Z",
+    "langue": "en"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
