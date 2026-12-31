@@ -272,12 +272,13 @@ RÈGLES :
 - "notes" : une note sur 10 (une décimale) par critère, justifiée par les caractéristiques et l'avis de la presse, en comparant aux produits actuels
   de la même catégorie. Note null si les sources ne permettent pas de juger ce critère. Sois exigeant : 9+ = parmi les meilleurs du marché.
 - "notesPresse" : seulement les notes EXPLICITES trouvées dans les sources (ex. « 8/10 », « 4,5/5 », « 17/20 »), avec le média.
+- "officiel" : true si la marque a elle-même présenté ce modèle précis ; false si les sources n'en parlent que par des rumeurs, des fuites ou des attentes ; null si on ne peut pas savoir.
 - Lis TOUTES les pages fournies : une valeur absente d'une source est souvent dans une autre. Ne laisse null que ce qui n'est écrit nulle part.
 - Si le dossier parle d'un AUTRE modèle (génération différente, autre taille), ne reprends pas ses caractéristiques.
 Caractéristiques attendues (clé : nom [type, unité]) :
 ${cat.specs.map(s => `${s.cle} : ${s.nom} [${s.type}${s.unite ? ', ' + s.unite : ''}]`).join('\n')}
 Critères à noter (clé : nom) : ${cat.criteres.map(c => `${c.cle} : ${c.nom}`).join(' ; ')}
-Réponds en JSON : {"nom":"nom commercial exact","marque":"","gamme":"entrée de gamme|milieu de gamme|haut de gamme","resume":"2 phrases","specs":{},"notes":{},"notesPresse":[{"media":"","note":"8/10"}],"pointsForts":["3 à 5"],"pointsFaibles":["2 à 4"],"pourQui":"une phrase","verdict":"2 phrases"}`;
+Réponds en JSON : {"nom":"nom commercial exact","marque":"","gamme":"entrée de gamme|milieu de gamme|haut de gamme","resume":"2 phrases","specs":{},"notes":{},"notesPresse":[{"media":"","note":"8/10"}],"pointsForts":["3 à 5"],"pointsFaibles":["2 à 4"],"pourQui":"une phrase","verdict":"2 phrases","officiel":true}`;
 }
 
 export function texteDossier(d, max = 9000) {
@@ -318,6 +319,8 @@ export function nettoyerFicheProduit(r, cat, dossier) {
   }
   if (specs.prix === undefined && isFinite(parseFloat(r?.prix))) specs.prix = parseFloat(r.prix);
   if (specs.sortie === undefined && r?.sortie) specs.sortie = enTexte(r.sortie).slice(0, 10);
+  // « AAAA-MM » recopié du modèle de réponse passait pour une date (et le produit pour « pas encore sorti »)
+  if (specs.sortie !== undefined) { const m = String(specs.sortie).match(/^20\d{2}(-(0[1-9]|1[0-2]))?/); if (m) specs.sortie = m[0]; else delete specs.sortie; }
   const notes = {};
   for (const c of cat.criteres) { const n = nombre10(r?.notes?.[c.cle]); if (n !== null) notes[c.cle] = n; }
   const notesPresse = (Array.isArray(r?.notesPresse) ? r.notesPresse : []).filter(x => x && x.media && x.note).map(x => ({ media: enTexte(x.media).slice(0, 40), note: enTexte(x.note).slice(0, 12), sur10: noteSur10(x.note) })).filter(x => x.sur10 !== null).slice(0, 8);
@@ -331,7 +334,7 @@ export function nettoyerFicheProduit(r, cat, dossier) {
     gamme: /entr/i.test(r?.gamme) ? 'entrée de gamme' : /haut/i.test(r?.gamme) ? 'haut de gamme' : /milieu|moyen/i.test(r?.gamme) ? 'milieu de gamme' : '',
     resume: enTexte(r?.resume).slice(0, 400), specs, notes, note, noteCriteres, notesPresse, moyennePresse,
     pointsForts: liste(r?.pointsForts), pointsFaibles: liste(r?.pointsFaibles), pourQui: enTexte(r?.pourQui).slice(0, 300), verdict: enTexte(r?.verdict).slice(0, 500),
-    ...mesurer(cat, specs), manquants: cat.specs.filter(x => specs[x.cle] === undefined).map(x => x.nom),
+    ...mesurer(cat, specs), manquants: cat.specs.filter(x => specs[x.cle] === undefined).map(x => x.nom), ...(typeof r?.officiel === 'boolean' ? { officiel: r.officiel } : {}),
     sources: dossier.sources.slice(0, 12), majLe: new Date().toISOString()
   };
 }

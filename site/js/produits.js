@@ -237,6 +237,8 @@
     const { esc, etapesIA, animerEtapes, appelIA } = R();
     let zone = document.getElementById('analyse-ia');
     if (!zone) { zone = document.createElement('div'); zone.id = 'analyse-ia'; zone.className = 'analyse-ia'; zoneApres.after(zone); }
+    // un modèle qui n'existe pas : rien à chercher, on le dit et on montre le dernier
+    const faux = inexistant(nom, await index()); if (faux) { pageInexistante(nomPropre(nom.toLowerCase()), faux, zone); return null; }
     zone.innerHTML = `<div class="labo-carte">${etapesIA([`Recherche de « ${nom} » : fiches techniques, Wikipédia, tests de la presse`, 'Lecture des caractéristiques', 'Notation critère par critère', 'Création de la fiche'])}</div>`;
     zone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     const minuterie = animerEtapes(zone, 4500);
@@ -252,6 +254,62 @@
     finally { R().arreterEtapes(minuterie); document.body.classList.remove('ia-reflechit'); }
   }
 
+  /* ---------- Pas encore sorti, ou qui n'existe pas ---------- */
+  const NUMEROTES = ['smartphone', 'tablette', 'montre', 'ecouteurs'];
+  const numero = n => { n = String(n).trim().replace(/^[ld]['’]/i, ''); const m = n.match(/^(.*?[a-z])[\s-]?(\d{1,2})\b/i); return m ? { famille: R().norm(m[1]).replace(/-/g, ' ').trim(), n: +m[2], suite: R().norm(n.slice(m[0].length)).replace(/-/g, ' ').trim() } : null; };
+  // « Galaxy S28 Ultra » quand le dernier sorti est le S26 : deux générations d'avance, donc personne n'en sait rien. Renvoie le vrai dernier modèle.
+  function inexistant(nom, idx) {
+    const k = numero(String(nom).trim()); if (!k) return null;
+    const freres = idx.filter(p => NUMEROTES.includes(p.categorie)).map(p => ({ p, k: numero(p.nom) })).filter(x => x.k && (x.k.famille === k.famille || x.k.famille.endsWith(' ' + k.famille) && (k.famille.length > 1 || k.suite)));
+    const sortis = freres.filter(x => !x.p.aVenir && x.p.sortie); if (!sortis.length || freres.some(x => x.k.n === k.n && x.p.sortie)) return null;
+    const max = Math.max(...sortis.map(x => x.k.n)); if (k.n <= max + 1) return null;
+    // le plus récent se juge à la date (le Galaxy A73 est plus vieux que le A57), puis au même suffixe
+    const d = Math.max(...sortis.map(x => Date.parse(x.p.sortie.slice(0, 7)) || 0)), recentsF = sortis.filter(x => Date.parse(x.p.sortie.slice(0, 7)) > d - 200 * 864e5), g = Math.max(...recentsF.map(x => x.k.n)), derniers = sortis.filter(x => x.k.n === g).sort((a, b) => (b.k.suite === k.suite) - (a.k.suite === k.suite) || (b.p.prix || 0) - (a.p.prix || 0)); return derniers[0]?.p || null;
+  }
+  // le modèle d'avant, pour montrer ce qui changerait : même famille, même suffixe, une à trois générations plus tôt
+  function modeleAvant(f, fiches) {
+    const k = numero(f.nom); if (!k) return null;
+    return fiches.filter(x => !x.aVenir && x.id !== f.id).map(x => ({ x, k: numero(x.nom) })).filter(y => y.k && y.k.suite === k.suite && (y.k.famille === k.famille || y.k.famille.endsWith(' ' + k.famille) || k.famille.endsWith(' ' + y.k.famille)) && y.k.n < k.n && y.k.n >= k.n - 3).sort((a, b) => b.k.n - a.k.n)[0]?.x || null;
+  }
+  const dansCombien = sortie => { const m = String(sortie || '').match(/^(\d{4})-(\d\d)$/); if (!m) return ''; const d = new Date(), n = (+m[1] - d.getFullYear()) * 12 + +m[2] - 1 - d.getMonth(); return n <= 0 ? 'ce mois-ci' : n === 1 ? 'le mois prochain' : `dans ${n} mois`; };
+  const article = nom => /^(i(phone|pad|mac)|[aeiouyéè])/i.test(nom) && !/^(one|ui)/i.test(nom) ? `l’${nom}` : `le ${nom}`, sansMarque = nom => court(nom).replace(/^(Samsung|Apple|Google|Xiaomi) /, '');
+  // « 48 MP » et « 48 Mpx », « FHD+ » et « FHD+ (1080p) » : la même chose écrite autrement
+  const pareil = (a, b) => { const [x, y] = [a, b].map(t => R().norm(String(t)).replace(/\bmp\b/g, 'mpx').replace(/[^a-z0-9.,+]+/g, ' ').trim()); return x === y || typeof a === 'string' && typeof b === 'string' && Math.min(x.length, y.length) > 2 && (x.includes(y) || y.includes(x)); };
+  const majuscule = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const nomPropre = id => String(id).replace(/-/g, ' ').replace(/\b[a-z]\d+\b/g, m => m.toUpperCase()).replace(/\b[a-z]/g, m => m.toUpperCase()).replace(/\bIphone\b/g, 'iPhone').replace(/\bIpad\b/g, 'iPad');
+  function pageInexistante(nom, dernier, zone = R().main) {
+    const { esc } = R();
+    zone.innerHTML = `<section class="av-rien"><h1>${esc(majuscule(article(court(nom))))} n’existe pas</h1>
+      <a class="av-dernier lentille" href="#/produit/${dernier.categorie}/${encodeURIComponent(dernier.id)}">${vignette(dernier, 132)}<span><small>Le plus récent</small><b>${esc(dernier.nom)}</b><em>${[moisLisible(dernier.sortie), textePrix(dernier)].filter(Boolean).map(esc).join(' · ')}</em></span></a></section>`;
+  }
+  // les articles du site qui parlent de ce modèle précis
+  function articlesSur(f) {
+    const { etat, norm } = R(), nom = norm(f.nom).replace(new RegExp('^' + norm(f.marque || '').replace(/[^a-z0-9 ]/g, '.') + ' '), ''), re = new RegExp(`(^|[^a-z0-9])${nom.replace(/[^a-z0-9]+/g, '[^a-z0-9]*')}(?![a-z0-9]|[^a-z0-9]?(ultra|plus|pro|max|fe|mini|lite)\\b)`);
+    return nom.length > 2 ? etat.articles.filter(a => re.test(norm(a.titre))).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 6) : [];
+  }
+  function pageAVenir(f, c, fiches, idx) {
+    const { main, esc, lienArticle, dateRelative, imgPhoto } = R(), avant = modeleAvant(f, fiches), rumeur = f.officiel === false, annonce = f.officiel === true, quand = dansCombien(f.specs?.sortie);
+    document.title = `${f.nom} : ${rumeur ? 'les rumeurs' : 'ce qu’on en sait'} — Radar Futur`;
+    const infos = c.specs.filter(s => !['prix', 'sortie'].includes(s.cle) && f.specs?.[s.cle] !== undefined && f.specs[s.cle] !== null && f.specs[s.cle] !== '').map(s => {
+      const v = f.specs[s.cle], w = avant?.specs?.[s.cle], nb = typeof v === 'number' && typeof w === 'number', egal = w !== undefined && w !== null && pareil(v, w);
+      return { s, v, w, egal, change: w !== undefined && w !== null && !egal, sens: nb && !egal && s.sens ? ((v > w) === (s.sens === 'haut') ? 'mieux' : 'moins') : '' }; });
+    const tri = [...infos.filter(x => x.change), ...infos.filter(x => !x.change && !x.egal), ...infos.filter(x => x.egal)], l = articlesSur(f), photo = typeof f.image === 'string' ? f.image : f.image?.url;
+    const autres = recents(idx.filter(p => p.categorie === f.categorie && p.id !== avant?.id && (p.gamme === f.gamme || !f.gamme))).slice(0, 6);
+    main.innerHTML = `<article class="page-avenir${photo ? '' : ' sans-photo'}">
+      <nav class="fil" aria-label="Fil d’Ariane"><a href="#/comparateur">Comparateur</a><a href="#/comparateur/${f.categorie}">${esc(c.nom)}</a><span>${esc(court(f.nom))}</span></nav>
+      <header class="av-tete lentille">${photo ? `<div class="av-photo">${imgPhoto(photo, 1000, 'decoding="async"')}</div>` : `<div class="av-photo vide-photo">${iconeCat(f.categorie)}</div>`}
+        <div class="av-texte"><p class="surtitre"><span class="av-etat ${annonce ? 'annonce' : 'rumeur'}">${rumeur ? 'Rumeur' : annonce ? 'Annoncé' : 'Pas encore sorti'}</span></p><h1>${esc(f.nom)}</h1>
+          <dl class="av-reperes"><div><dt>Sortie</dt><dd>${f.specs?.sortie ? esc(majuscule(moisLisible(f.specs.sortie))) : 'Inconnue'}</dd>${quand ? `<dd class="petit">${quand}</dd>` : ''}</div>${f.specs?.prix ? `<div><dt>Prix attendu</dt><dd>${euro(f.specs.prix)}</dd>${avant?.specs?.prix ? `<dd class="petit">${euro(avant.specs.prix)} pour ${esc(article(sansMarque(avant.nom)))}</dd>` : ''}</div>` : ''}</dl>
+          <div class="av-actions">${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, f.categorie, f.id) : ''}${avant ? `<a class="bouton" href="#/produit/${avant.categorie}/${encodeURIComponent(avant.id)}">Voir ${esc(article(sansMarque(avant.nom)))}</a>` : ''}<button type="button" class="bouton discret" id="pp-partager">Partager</button></div></div></header>
+      ${tri.length ? `<section class="section"><div class="tete-section"><h2>${annonce ? 'Ce qu’on en sait' : 'Ce qui se dit'}</h2></div><ul class="av-infos">${tri.slice(0, 12).map(x => `<li class="${x.sens}"><small>${esc(x.s.nom)}</small><b>${valeur(x.s, x.v)}</b>${x.change ? `<span>${x.sens ? `<i aria-hidden="true"></i>` : ''}Avant : ${valeur(x.s, x.w)}</span>` : x.egal ? '<span>Inchangé</span>' : ''}</li>`).join('')}</ul></section>` : f.resume ? `<section class="pp-bloc"><p class="pp-resume" style="margin:0">${esc(f.resume)}</p></section>` : ''}
+      ${l.length ? `<section class="section"><div class="tete-section"><h2>Les dernières nouvelles</h2></div><ul class="av-actus">${l.map(a => `<li><a class="lentille" href="${lienArticle(a)}">${a.image?.url || typeof a.image === 'string' ? imgPhoto(a.image?.url || a.image, 320, 'loading="lazy" decoding="async"') : ''}<span><b>${esc(a.titre)}</b><small>${dateRelative(a.date)}</small></span></a></li>`).join('')}</ul></section>` : ''}
+      ${autres.length ? `<section class="section"><div class="tete-section"><h2>Déjà en vente</h2><a class="lien-fleche" href="#/comparateur/${f.categorie}">Tous les ${esc(c.nom.toLowerCase())}</a></div><div class="rangee">${autres.map(carteProduit).join('')}</div></section>` : ''}
+      ${f.sources?.length ? `<details class="pp-bloc sources-produit av-sources"><summary>${R().pluriel(f.sources.length, 'source')}</summary><ul>${f.sources.map(s => `<li><a href="${esc(R().lienSur(s.url))}" target="_blank" rel="noopener">${esc(String(s.nom || '').replace(/^www\./, ''))}</a>${s.titre ? ` : ${esc(s.titre)}` : ''}</li>`).join('')}</ul>${f.image?.credit ? `<p class="avertissement">Photo : ${esc(f.image.credit)}.</p>` : ''}</details>` : ''}
+    </article>`;
+    document.getElementById('pp-partager').onclick = () => R().partagerLien(f.nom, location.href);
+    majBarre();
+  }
+
   /* ---------- #/produit/<cat>/<id> : fiche complète ---------- */
   async function pageProduit(param) {
     const { main, esc, note, texteIA } = R();
@@ -259,6 +317,9 @@
     let id = reste.join('/'); try { id = decodeURIComponent(id); } catch { /* garde tel quel */ }
     const [c, fiches, idx] = await Promise.all([catDe(catId), fichesDe(catId), index()]);
     const f = fiches.find(x => x.id === id);
+    const faux = (!f || f.aVenir && !f.specs?.sortie) && inexistant(f?.nom || nomPropre(id), idx);
+    if (faux) { const nom = f?.nom || nomPropre(id); document.title = `${nom} — Radar Futur`; pageInexistante(nom, faux); majBarre(); return; }
+    if (c && f?.aVenir) { pageAVenir(f, c, fiches, idx); return; }
     if (!c || !f) { main.innerHTML = `<div class="page-simple"><h1>Fiche introuvable</h1><p>Ce produit n’est pas (encore) dans le catalogue.</p><p><a class="bouton plein" href="#/labo/noter/${encodeURIComponent(id.replace(/-/g, ' '))}">L’analyser avec l’IA</a></p></div>`; return; }
     document.title = `${f.nom} : fiche, note et caractéristiques — Radar Futur`;
     const groupes = [...new Set(c.specs.map(s => s.groupe))];
@@ -479,5 +540,5 @@
       <a class="ac-tout" href="#/comparateur">Toutes les catégories</a></div>`;
   }
 
-  window.RFProduits = { pageComparateur, pageProduit, pageComparer, pageLabo, blocAccueil, majBarre, index, categories, fichesDe, carteProduit, iconeCat, photoRayon };
+  window.RFProduits = { article, inexistant, pageInexistante, nomPropre, pageComparateur, pageProduit, pageComparer, pageLabo, blocAccueil, majBarre, index, categories, fichesDe, carteProduit, iconeCat, photoRayon };
 })();

@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { CATEGORIES, categorie, devinerCategorie, categoriesPourSite } from '../../assistant/categories.mjs';
 import { ficheComplete, mesurer, identifiantProduit, correspondance, autreVersion, presse, sansAccents } from '../../assistant/enquete.mjs';
 import { appelerEtage } from './ia.mjs';
+import { classerSorties } from './sorties.mjs';
 import { lirePrix, appliquerPrix, lireFiches, appliquerFiches } from './prix-lancement.mjs';
 
 const lireJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
@@ -40,7 +41,7 @@ export async function majCatalogue({ racine, dossierDonnees, etat, reglages, jou
   const enFile = (nom, cat) => E.file.some(x => x.cat === cat && identifiantProduit(x.nom) === identifiantProduit(nom));
   const ajouter = (nom, cat, origine, prioritaire = false) => {
     nom = String(nom || '').replace(/\s+/g, ' ').trim();
-    if (!nom || nom.length < 3 || nom.split(' ').length < 2 || !categorie(cat) || existe(nom, cat) || enFile(nom, cat) || (E.echecs[identifiantProduit(nom)] || 0) >= 2) return false;
+    if (!nom || nom.length < 3 || nom.split(' ').length < 2 || !categorie(cat) || existe(nom, cat) || enFile(nom, cat) || (E.echecs[identifiantProduit(nom)] || 0) >= 2 || E.absents?.[identifiantProduit(nom)]) return false;
     const x = { nom, cat, origine, ajoute: new Date().toISOString() };
     if (prioritaire) E.file.unshift(x); else E.file.push(x);
     return true;
@@ -87,6 +88,10 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
   // une fiche remplie avec la page d'une autre version (Xiaomi 18 / Xiaomi 18 Fold) est refaite de zéro, sans garder ses anciennes valeurs
   const melangee = f => (f.sources || []).some(s => /^(Wikip|GSMArena)/i.test(s.nom || '') && autreVersion(f.nom, s.titre || ''));
   for (const c of CATEGORIES) for (const f of fiches[c.id]) if (melangee(f) && (E.echecs[f.id] || 0) < 2 && !enFile(f.nom, c.id)) E.file.unshift({ nom: f.nom, cat: c.id, origine: 'rafraichissement' });
+  // un produit à venir change vite : relu chaque semaine, et tout de suite si on ne sait pas encore s'il est annoncé par la marque ou seulement une rumeur
+  E.avenirVus = E.avenirVus || {};
+  const aRelire = CATEGORIES.flatMap(c => fiches[c.id].filter(f => f.aVenir && !enFile(f.nom, c.id) && Date.parse(E.avenirVus[f.id] || 0) < Date.now() - 7 * 864e5 && (typeof f.officiel !== 'boolean' || Date.parse(f.majLe || 0) < Date.now() - 7 * 864e5)).map(f => ({ f, cat: c.id })))[0];
+  if (aRelire) { E.avenirVus[aRelire.f.id] = new Date().toISOString(); E.file.unshift({ nom: aRelire.f.nom, cat: aRelire.cat, origine: 'rafraichissement' }); }
   while (faites < R.parPassage && E.n < R.maxParJour && tempsRestant()) {
     let x = E.file.shift();
     if (!x) {
@@ -135,16 +140,13 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
   const verifies = await lirePrix(racine), fichesVerifiees = await lireFiches(racine);
   for (const c of CATEGORIES) { appliquerFiches(c.id, fiches[c.id], fichesVerifiees); appliquerPrix(c.id, fiches[c.id], verifies); }
 
-  // Un produit pas encore sorti n'a pas de note ; un nom vague (« iPhone (gamme) ») ou un accessoire rangé avec les téléphones n'a pas sa place ici
-  const mois = new Date().toISOString().slice(0, 7), numero = n => { const m = String(n).match(/^(.*?[a-z])\s?(\d{1,2})\b/i); return m ? [m[1].toLowerCase().trim(), +m[2]] : null; };
+  // Un nom vague (« iPhone (gamme) ») ou un accessoire rangé avec les téléphones n'a pas sa place ici. Puis on sépare ce qui est sorti, à venir ou inexistant (sorties.mjs).
+  E.absents = Object.fromEntries(Object.entries(E.absents || {}).filter(([, d]) => Date.parse(d) > Date.now() - 60 * 864e5));
   for (const c of CATEGORIES) {
     fiches[c.id] = fiches[c.id].filter(f => !/\((gamme|s[ée]rie)\)/i.test(f.nom) && !/^(apple )?iphone$/i.test(f.nom.trim()) && !(c.id === 'smartphone' && /\b(enco|buds|earbuds|airpods|watch|band|pad)\b/i.test(f.nom)));
-    const max = {}; for (const f of fiches[c.id]) { const k = numero(f.nom), s = String(f.specs?.sortie || ''); if (k && s && s <= mois) max[k[0]] = Math.max(max[k[0]] || 0, k[1]); }
-    for (const f of fiches[c.id]) {
-      const s = String(f.specs?.sortie || ''), k = ['smartphone', 'tablette', 'montre', 'ecouteurs'].includes(c.id) && numero(f.nom), jamaisSorti = !s && !f.specs?.prix && !(f.notesPresse || []).length && k && max[k[0]] && k[1] > max[k[0]];
-      f.aVenir = (s && (s.length === 4 ? s > mois.slice(0, 4) : s.slice(0, 7) > mois)) || jamaisSorti || undefined;
-      if (f.aVenir && !(f.notesPresse || []).length) { f.noteAttendue = f.note ?? f.noteAttendue; f.note = null; } else if (f.note === null && f.noteAttendue) { f.note = f.noteAttendue; delete f.noteAttendue; }
-    }
+    const absents = classerSorties(c.id, fiches[c.id]); if (!absents.length) continue;
+    for (const id of absents) E.absents[id] = jour();
+    fiches[c.id] = fiches[c.id].filter(f => !absents.includes(f.id)); journal.push(`Catalogue : retiré, ces produits n'existent pas : ${absents.join(', ')}`);
   }
 
   // Une photo pour chaque produit : d'abord les rayons qui n'en ont aucune, puis les produits les plus récents. Le nom exact doit figurer sur la page de la photo.
