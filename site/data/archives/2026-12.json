@@ -173256,5 +173256,412 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "fd5e7d6c3c",
+  "titre": "Apple déploie iOS 27.3.1 : correctifs majeurs contre des failles réapparues",
+  "titreOriginal": "☕️ Apple corrige une faille de sécurité déjà corrigée en août",
+  "chapo": "Apple a publié la mise à jour 27.3.1 pour l’ensemble de ses systèmes d’exploitation, réparant notamment une faille iCloud+ ré‑apparue et une vulnérabilité zero‑day dans MobileBackup.",
+  "resume": "La version 27.3.1 corrige plusieurs CVE critiques, dont une fuite d’adresse IP via le relais privé d’iCloud+ et une exécution de code arbitraire via SQLite. Une faille zero‑day découverte par un chercheur reste toutefois non corrigée.",
+  "corps": [
+   "Apple a mis à disposition les correctifs 27.3.1 pour iOS, iPadOS, macOS (Golden Gate), tvOS, watchOS, visionOS ainsi que les logiciels HomePod et HomeView. Cette mise à jour intervient après la découverte que la vulnérabilité CVE‑2026‑145443, corrigée en août avec iOS 26.6.1, était revenue dans les versions 27.3, exposant l’adresse IP des utilisateurs via le relais privé d’iCloud+. Le correctif rétablit la protection du relais et empêche la fuite d’informations réseau.",
+   "Par ailleurs, iOS 27.3.1 et iPadOS 27.3.1 corrigent une faille zero‑day (CVE‑2026‑145459) exploitée dans MobileBackup, permettant l’exécution de code arbitraire grâce à une base de données SQLite malveillante. Apple a limité les répertoires accessibles lors du traitement des sauvegardes. Un autre correctif (CVE‑2026‑114015) renforce la validation des certificats pour bloquer les interceptions de trafic. La mise à jour ne résout pas la faille « hotd0 g », signalée par le chercheur Simon Münch, qui reste exploitable sur iOS 15 à iOS 27.3."
+  ],
+  "lexique": [
+   {
+    "terme": "Zero‑day",
+    "definition": "Vulnérabilité inconnue du fabricant et déjà exploitée par des attaquants avant d’être corrigée."
+   },
+   {
+    "terme": "Sandbox",
+    "definition": "Mécanisme d’isolation qui empêche une application d’accéder aux ressources système ou aux données d’autres applications."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Aerial_view_of_Apple_Park_dllu.jpg/1280px-Aerial_view_of_Apple_Park_dllu.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Daniel L. Lu (user:dllu) — CC BY-SA 4.0, via Wikimedia Commons",
+   "lien": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park_dllu.jpg",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les correctifs agissent au niveau du système d’exploitation : le relais privé d’iCloud+ voit son mécanisme de masquage d’adresse IP renforcé, tandis que le processus MobileBackup est limité aux dossiers autorisés, empêchant l’exécution de code via des bases SQLite corrompues. La validation des certificats a été durcie pour éviter les attaques de type man‑in‑the‑middle.",
+   "applications": "Ces mises à jour protègent les iPhone, iPad, Mac, Apple Watch, Apple TV et les appareils visionOS contre la fuite d’informations réseau, les compromissions via sauvegarde et les interceptions de trafic, renforçant la confidentialité des utilisateurs et la résilience des services cloud d’Apple."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Apple Inc.",
+  "lieu": {
+   "nom": "Cupertino, États‑Unis",
+   "lat": 37.323,
+   "lon": -122.032,
+   "sur": 1
+  },
+  "modeleIA": "openai/gpt-oss-120b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T07:02:14.592Z",
+  "dateOriginale": "2026-12-22T06:46:36.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Next",
+    "url": "https://next.ink/brief-article/apple-corrige-une-faille-de-securite-deja-corrigee-en-aout/",
+    "titre": "☕️ Apple corrige une faille de sécurité déjà corrigée en août",
+    "date": "2026-12-22T06:46:36.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/6HLF8LHbtEAjNiQcVzBtsR-2000-80.jpg",
+    "credit": "Photo : global.techradar.com",
+    "lien": "https://global.techradar.com/fr-fr/phones/iphone/apple-intelligence-les-acheteurs-americains-diphone-nont-plus-que-quelques-jours-pour-reclamer-leur-part-des-250-millions-de-dollars",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/c82f3c842476282/1600x900/smart/apple.jpg",
+    "credit": "Photo : clubic.com",
+    "lien": "https://www.clubic.com/actualite-644383-apple-prepare-quatre-nouveaux-produits-ia-pour-2027.html",
+    "ia": false
+   },
+   {
+    "url": "https://files.tradersunion.com/images/analytics-news/apple/small/apple_12_768.jpg",
+    "credit": "Photo : tradersunion.com",
+    "lien": "https://tradersunion.com/fr/news/stocks/show/4773206-apple-gains-0-36percent-today-to/",
+    "ia": false
+   },
+   {
+    "url": "https://img.generation-nt.com/apple-homeview_0298000001731563.jpg",
+    "credit": "Photo : generation-nt.com",
+    "lien": "https://www.generation-nt.com/actualites/apple-nouveaux-appareils-intelligence-artificielle-gamme-iphone-20-2086066",
+    "ia": false
+   },
+   {
+    "url": "https://img.generation-nt.com/apple_04B002A301715275.webp",
+    "credit": "Photo : generation-nt.com",
+    "lien": "https://www.generation-nt.com/actualites/apple-micron-memoire-lpddr5x-modem-2086306",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "2bf7e60daf",
+  "titre": "Voitures électriques : un tiers du marché européen en novembre",
+  "titreOriginal": "Marché européen : en novembre 2026, près d'un tiers des voitures neuves vendues étaient électriques",
+  "chapo": "En novembre 2026, les ventes de voitures 100 % électriques ont atteint un niveau historique dans l'Union européenne.",
+  "resume": "Selon les chiffres de l'ACEA, les immatriculations de voitures 100 % électriques ont représenté 31,9 % du marché européen en novembre 2026, devançant pour la première fois les ventes cumulées d'essence et de diesel. La France et l'Allemagne se distinguent par une forte croissance de ces motorisations.",
+  "corps": [
+   "Le marché automobile européen a connu un net basculement en novembre 2026. D'après les données publiées par l'Association des constructeurs européens d'automobiles (ACEA), les immatriculations totales de voitures neuves dans l'Union européenne ont atteint 956 606 unités, soit une hausse de 7,8 % par rapport à l'année précédente. Cette progression profite en grande majorité aux motorisations électrifiées.",
+   "Les véhicules 100 % électriques à batterie ont particulièrement brillé avec 305 625 immatriculations, en augmentation de 61,9 % sur un an. Ils captent ainsi 31,9 % de part de marché. Pour la première fois sur un mois, les ventes de voitures électriques ont dépassé le cumul des motorisations essence et diesel traditionnelles, qui s'effondrent respectivement de 25,1 % et de 27,7 %.",
+   "Malgré cette poussée fulgurante, les véhicules hybrides non rechargeables conservent de peu la tête des ventes mensuelles avec 311 647 unités, soit 32,6 % du marché. L'écart entre les modèles hybrides et 100 % électriques s'est toutefois réduit à seulement 6 022 véhicules. Sur l'ensemble des onze premiers mois de l'année 2026, l'électrique atteint une part de marché de 24,2 % dans l'Union européenne.",
+   "Plusieurs pays s'affirment comme les principaux moteurs de cette transition. L'Allemagne demeure le premier marché en volume avec 797 619 voitures électriques immatriculées sur onze mois. La France enregistre quant à elle une accélération remarquable, affichant une hausse de 82,7 % sur la même période et portant la part de l'électrique à 33,9 % de ses ventes nationales."
+  ],
+  "lexique": [
+   {
+    "terme": "BEV",
+    "definition": "Acronyme de Battery Electric Vehicle, désignant un véhicule 100 % électrique fonctionnant uniquement grâce à une batterie et un moteur électrique."
+   },
+   {
+    "terme": "ACEA",
+    "definition": "Association des constructeurs européens d'automobiles, l'organisation qui représente les principaux fabricants d'automobiles en Europe."
+   }
+  ],
+  "videos": [
+   "5z_oHWh3--c"
+  ],
+  "image": {
+   "url": "https://www.bevolt.com/media/2026/12/renault-5-e-tech-electrique-recharge-face-a8cf42e159c3.jpg",
+   "credit": "Photo : Automobile Propre",
+   "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/marche-et-statistiques/357964-marche-europeen-en-novembre-2026-pres-dun-tiers-des-voitures-neuves-vendues-etaient-electriques/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les véhicules 100 % électriques utilisent une motorisation alimentée exclusivement par une batterie rechargeable, sans moteur thermique d'appoint.",
+   "innovation": "L'accélération massive des immatriculations de véhicules électriques en Europe, qui dépassent désormais les ventes combinées des carburants fossiles classiques sur un mois.",
+   "applications": "Utilisation de véhicules particuliers 100 % électriques pour les déplacements quotidiens et les trajets routiers en Europe.",
+   "limites": "La persistance de disparités importantes entre les pays européens, certains marchés comme l'Italie restant très en retard sur l'adoption de l'électrique."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Electric vehicle",
+  "lieu": {
+   "nom": "Bruxelles, Belgique",
+   "lat": 50.85,
+   "lon": 4.349,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "automobile",
+  "verifieWeb": true,
+  "score": 59,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 4,
+  "date": "2026-12-22T06:46:30.186Z",
+  "dateOriginale": "2026-12-22T06:40:03.000Z",
+  "majLe": "2026-12-22T15:44:25.971Z",
+  "sources": [
+   {
+    "nom": "Automobile Propre",
+    "url": "https://www.bevolt.com/fr-fr/automobile/actualites/marche-et-statistiques/357964-marche-europeen-en-novembre-2026-pres-dun-tiers-des-voitures-neuves-vendues-etaient-electriques/",
+    "titre": "Marché européen : en novembre 2026, près d'un tiers des voitures neuves vendues étaient électriques",
+    "date": "2026-12-22T06:40:03.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "www.bevolt.com",
+    "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOR2VyZFdWN180OTZ6T0h2NkhqT1VjaFpyazRFQ3p1Xy00YlE0cUVsWTgxeS1nMk9peGFpNmhSY3g1LUhQS2lwVF9Bajdkd2FiT3lvTUpyVTB6ZzhLYXR0UXV4UjFxVUFEOW1lSDZnakpYanFSVU9FaWdxbzBUYWZ6VHpsTHJTd0V6YkVLa2w4RzN4TVdjZ0NlbXVVdURSWkZ5MUZ6RWhTcFJLdWN0U1JVQ09yeEtzcXByZDJKU2R4bk9FMEVrN2Y0X2NQamZPbmpYSllzQ2piOWhCMGh6NGtVa1Zrc01fX3hjRjB1blJpck9hQ3NKVHlwQVI1dFFRWmttQ1RVLXVMMG4?oc=5",
+    "titre": "Marché européen : 31,9 % de voitures électriques en novembre",
+    "date": "2026-12-22T06:40:03.000Z",
+    "langue": "fr",
+    "extrait": "Marché européen : 31,9 % de voitures électriques en novembre. Marché européen : 31,9 % de voitures électriques en novembre www.bevolt.com",
+    "verification": true
+   },
+   {
+    "nom": "Auto Plus",
+    "url": "https://www.autoplus.fr/actualite/ventes-voitures-electriques-novembre-2026-europe-1482474.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "En novembre, il s’est vendu plus de voitures électriques que de voitures essence et diesel réunies dans l’Union européenne",
+    "date": "2026-12-22T12:30:52.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/voiture-electrique/ventes-de-voitures-electriques-en-novembre-2026-la-barre-du-tiers-des-immatriculations-franchie-en-europe-tesla-domine-n269939.html",
+    "titre": "Ventes de voitures électriques en novembre 2026 : la barre du tiers des immatriculations franchie en Europe, Tesla domine",
+    "date": "2026-12-22T15:42:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 4,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pylon_Saab_factory_NEVS.JPG/1280px-Pylon_Saab_factory_NEVS.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Lukasz19930915 — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Pylon_Saab_factory_NEVS.JPG",
+    "ia": false
+   },
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fparts-marche-motorisations-ue-novembre-2026.webp&w=2048&h=1152&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/marche-et-statistiques/357964-marche-europeen-en-novembre-2026-pres-dun-tiers-des-voitures-neuves-vendues-etaient-electriques/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fprincipaux-marches-voiture-electrique-ue-2026.webp&w=2048&h=1152&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/marche-et-statistiques/357964-marche-europeen-en-novembre-2026-pres-dun-tiers-des-voitures-neuves-vendues-etaient-electriques/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fpart-voiture-electrique-france-novembre-2026.webp&w=2048&h=1152&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/marche-et-statistiques/357964-marche-europeen-en-novembre-2026-pres-dun-tiers-des-voitures-neuves-vendues-etaient-electriques/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bevolt.com/_image/?href=https%3A%2F%2Fwww.bevolt.com%2Fmedia%2F2026%2F12%2Fevolution-ventes-marques-chinoises-tesla-ue-2026.webp&w=2048&h=1152&q=60&f=avif&fit=cover",
+    "credit": "Photo : Automobile Propre",
+    "lien": "https://www.bevolt.com/fr-fr/automobile/actualites/marche-et-statistiques/357964-marche-europeen-en-novembre-2026-pres-dun-tiers-des-voitures-neuves-vendues-etaient-electriques/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "4ba7e301bd",
+  "titre": "Samsung prépare des lunettes connectées à écran ultra-lumineux pour 2027",
+  "titreOriginal": "Des lunettes connectées avec écran en vue chez Samsung pour octobre 2027",
+  "chapo": "Le géant coréen travaillerait sur un nouveau modèle de lunettes intelligentes, baptisé « Haean », qui intégrerait un affichage haute performance pour concurrencer Meta.",
+  "resume": "Samsung prévoit de lancer des lunettes connectées avec écran en octobre 2027. L'appareil miserait sur une luminosité record grâce à la technologie OLEDoS.",
+  "corps": [
+   "Après le lancement de ses premières lunettes intelligentes sans écran développées avec Google sous Android XR, Samsung souhaite franchir une nouvelle étape. Le constructeur préparerait un modèle haut de gamme, connu sous le nom de code « Haean » (référence SM-O500), dont l'objectif est de permettre aux utilisateurs de se passer plus souvent de leur smartphone grâce à l'intégration d'un affichage visuel.",
+   "L'innovation majeure porterait sur la luminosité de l'écran. Samsung Display a récemment présenté une dalle RGB OLEDoS (OLED sur silicium) capable d'atteindre un pic de 40 000 nits, une performance largement supérieure aux 5 000 nits des lunettes de Meta. Le constructeur pourrait proposer deux versions de l'appareil : l'une équipée de cette technologie OLEDoS et l'autre utilisant des microLED.",
+   "Pour le pilotage de l'interface, Samsung et Google comptent s'appuyer sur les accessoires connectés. Les futures versions des Galaxy Watch, Pixel Watch et du bracelet Fitbit Air devraient permettre de contrôler les lunettes via des gestes, évitant ainsi l'ajout d'un accessoire dédié au poignet."
+  ],
+  "lexique": [
+   {
+    "terme": "OLEDoS",
+    "definition": "Technologie d'écran OLED sur silicium qui permet d'obtenir une densité de pixels et une luminosité très élevées sur une surface minuscule."
+   },
+   {
+    "terme": "Nit",
+    "definition": "Unité de mesure de la luminance, utilisée pour quantifier la luminosité d'un écran."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.3hzX_0xeu40k3Nug5HpNjw&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Métropolitaine",
+   "lien": "https://www.metropolitaine.fr/geek/samsung-les-lunettes-connectees-android-xr-avec-ecran-attendues-en-octobre-2027/2026/12/23/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'appareil intègre un écran miniature (OLEDoS ou microLED) dans la monture pour projeter des informations visuelles, tandis que le contrôle s'effectue à distance via des capteurs de gestes intégrés à une montre connectée.",
+   "applications": "Affichage d'informations en temps réel et interface utilisateur visuelle, utilisable même en plein soleil grâce à une luminosité extrêmement élevée."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Samsung Electronics",
+  "lieu": {
+   "nom": "Suwon, Corée du Sud",
+   "lat": 37.278,
+   "lon": 127.032,
+   "sur": 1
+  },
+  "modeleIA": "gemma-4-31b-it",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T06:46:30.186Z",
+  "dateOriginale": "2026-12-22T06:29:43.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/22/des-lunettes-connectees-avec-ecran-en-vue-chez-samsung-pour-octobre-2027/",
+    "titre": "Des lunettes connectées avec écran en vue chez Samsung pour octobre 2027",
+    "date": "2026-12-22T06:29:43.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "rumeur": 1,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.Gm5L8xmeAySHRRfThENtPg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Fredzone",
+    "lien": "https://www.fredzone.org/des-lunettes-connectees-a-ecran-couleur-chez-samsung-en-2027/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "themeOK": true
+ },
+ {
+  "id": "403fbc47c5",
+  "titre": "OVH lance Olala et défie Microsoft avec sa suite souveraine",
+  "titreOriginal": "ZD Tech : OVH défie Microsoft 365 avec une suite bureautique souveraine et son IA Olala",
+  "chapo": "L'hébergeur français OVHcloud diversifie ses activités en dévoilant son premier modèle d'IA, Olala, et une suite bureautique alternative à Microsoft 365.",
+  "resume": "Le groupe français OVH entre sur le marché de l'intelligence artificielle et des logiciels de bureautique. Dirigé par Octave Klaba, l'hébergeur web a présenté un modèle d'IA local nommé Olala ainsi que la suite OVH AI Workspace. Cette offre souveraine vise à concurrencer les géants américains comme Microsoft et Google en ciblant prioritairement les PME.",
+  "corps": [
+   "Longtemps connu pour ses centres de données et ses serveurs, le groupe français fondé en 1999 change de stratégie pour couvrir l'ensemble de la chaîne de valeur numérique. L'entreprise roubaisienne cible en priorité ses 1,6 million de clients, principalement des PME qui ne disposent pas toujours d'ingénieurs spécialisés en intelligence artificielle à plein temps.",
+   "Pour répondre à ce besoin, OVH a conçu Olala, un modèle d'intelligence artificielle de petite taille, économique et capable de s'exécuter localement sur certains ordinateurs. Ce système doit permettre aux professionnels d'utiliser des agents conversationnels, de coder plus facilement ou encore d'améliorer leur cybersécurité sans externaliser leurs données sensibles hors d'Europe.",
+   "Plus ambitieuse encore, la suite OVH AI Workspace se positionne en alternative directe aux solutions dominantes du marché comme Microsoft 365 et Google Workspace. Elle intègre un assistant intelligent pour accompagner les utilisateurs au quotidien, répondant ainsi aux inquiétudes des DSI soucieux de protéger leurs documents internes face aux outils américains.",
+   "Ce virage stratégique représente toutefois un défi financier d'envergure pour l'entreprise. Contrairement aux jeunes pousses de la Silicon Valley soutenues par des levées de fonds colossales, OVH mise sur l'autofinancement pour soutenir sa croissance. Le groupe prévoit d'installer jusqu'à 40 000 puces Nvidia dans ses infrastructures pour alimenter ses ambitions dans l'IA.",
+   "Avec un chiffre d'affaires s'élevant à 1,15 milliard d'euros et une trésorerie redevenue positive, la marge de manœuvre reste étroite. L'objectif immédiat consiste à remplir les capacités disponibles dans les centres de données actuels avant d'envisager une expansion plus large, tout en s'imposant comme le champion européen de la tech face aux géants internationaux."
+  ],
+  "lexique": [
+   {
+    "terme": "Souveraineté numérique",
+    "definition": "Capacité d'un État ou d'une entreprise à maîtriser ses propres outils informatiques, ses données et ses infrastructures technologiques sans dépendre d'acteurs étrangers."
+   },
+   {
+    "terme": "Agent IA",
+    "definition": "Programme d'intelligence artificielle autonome capable d'exécuter des tâches complexes en prenant des initiatives pour atteindre un objectif précis."
+   }
+  ],
+  "videos": [
+   "6pGsHmX6S4Y"
+  ],
+  "image": {
+   "url": "https://corporate.ovhcloud.com/sites/default/files/styles/large_screens_1x/public/2021-05/2019_DEC_FR_PARIS_IMAGE_0014_BD.jpg",
+   "credit": "Photo : corporate.ovhcloud.com",
+   "lien": "https://corporate.ovhcloud.com/en/newsroom/assets/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle Olala s'exécute en local sur les ordinateurs des utilisateurs ou via l'infrastructure cloud d'OVH pour alimenter des agents logiciels, assister à la programmation ou renforcer la sécurité informatique.",
+   "innovation": "La proposition d'une suite bureautique européenne entièrement souveraine couplée à un modèle d'intelligence artificielle maison, conçue pour s'adresser aux PME sans dépendre des géants américains du cloud.",
+   "applications": "Bureautique d'entreprise, assistance à la programmation informatique, automatisation des tâches par agents conversationnels et protection des données sensibles.",
+   "limites": "La taille du modèle Olala reste modeste par rapport aux géants du secteur, et le financement de la transition nécessite l'installation de milliers de puces onéreuses dans un contexte d'autofinancement."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OVHcloud",
+  "lieu": {
+   "nom": "Roubaix, France",
+   "lat": 50.694,
+   "lon": 3.175,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 71,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-22T06:31:46.042Z",
+  "dateOriginale": "2026-12-22T06:30:06.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/zd-tech-ovh-defie-microsoft-365-avec-une-suite-bureautique-souveraine-et-son-ia-olala-509921.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "ZD Tech : OVH défie Microsoft 365 avec une suite bureautique souveraine et son IA Olala",
+    "date": "2026-12-22T06:30:06.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTU5jbDYyWUludGY0NmkwM1IxZG1SOExqSlRqRW9DVVFxMWpPd0s2SlBLZTU2dzduU0ZodFE5VTBJclRKV0F2cHdYbzh2QW5tRFhuSUpRMkQ0YWQ4NHJEcHpzMjQ2V3NwcnFVTFFNZUxWYklVeDF6T25sdUkwS2Z4YkVfTUZERTNMQ2lxdGJHaUtiWDdSYkFUZ0JlbjdWaGhibHVkYlY2UDFKLVBBcFFlemMxbVA3dVBWVVYxb3E3cVl0RVJTbDZv?oc=5",
+    "titre": "ZD Tech : OVH défie Microsoft 365 avec une suite bureautique souveraine et son IA Olala",
+    "date": "2026-12-22T06:30:06.000Z",
+    "langue": "fr",
+    "extrait": "ZD Tech : OVH défie Microsoft 365 avec une suite bureautique souveraine et son IA Olala. ZD Tech : OVH défie Microsoft 365 avec une suite bureautique souveraine et son IA Olala ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://edge9.hwupgrade.it/immagini/ovhcloudmilano1.png",
+    "credit": "Photo : edge9.hwupgrade.it",
+    "lien": "https://edge9.hwupgrade.it/news/cloud/ovhcloud-il-piu-piccolo-hyperscaler-al-mondo-ma-il-piu-grande-in-europa-ora-sfida-i-big-anche-con-i-suoi-llm_162864.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.ovhcloud.com/sites/default/files/styles/large_screens_1x/public/2024-11/rise-s_1200x800_transparent.png",
+    "credit": "Photo : ovhcloud.com",
+    "lien": "https://www.ovhcloud.com/en-ie/",
+    "ia": false
+   },
+   {
+    "url": "https://corporate.ovhcloud.com/sites/default/files/styles/large_screens_1x/public/2021-05/2019_DEC_FR_PARIS_IMAGE_0119_BD.jpg",
+    "credit": "Photo : corporate.ovhcloud.com",
+    "lien": "https://corporate.ovhcloud.com/fr/newsroom/assets/",
+    "ia": false
+   },
+   {
+    "url": "https://corporate.ovhcloud.com/sites/default/files/styles/large_screens_1x/public/2021-03/2019_DEC_FR_PARIS_IMAGE_0111_Web.png",
+    "credit": "Photo : corporate.ovhcloud.com",
+    "lien": "https://corporate.ovhcloud.com/es/company/history/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
  }
 ]
