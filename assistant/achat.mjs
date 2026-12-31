@@ -1,6 +1,6 @@
 // Quelle version acheter, à quel prix aujourd'hui, et est-ce le bon moment ?
 // Règle : un prix n'est montré que s'il est écrit, tel quel, dans une page qu'on a lue. Sinon la version reste sans prix.
-import { tavily, bingWeb, lirePageTexte, correspondance, autreVersion } from './enquete.mjs';
+import { tavily, bingWeb, bingActualites, lirePageTexte, correspondance, autreVersion } from './enquete.mjs';
 
 const coupe = (s, n) => String(s || '').slice(0, n);
 const texte = (s, n) => typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, n) : '';
@@ -13,23 +13,24 @@ export function prixEcrit(prix, t) {
   const e = Math.floor(prix), c = Math.round((prix - e) * 100), dec = c ? `[.,]${String(c).padStart(2, '0')}` : '(?:[.,]\\d{2})?';
   return new RegExp(`(?:^|[^\\d.,])${e}${dec}\\s*(?:€|euros?|eur\\b)|€\\s*${e}${dec}(?!\\d)`, 'i').test(chiffresColles(t));
 }
-// Les lignes d'une page qui parlent d'argent, avec celle d'avant (le nom de la version y est souvent).
-function lignesPrix(page, max = 1800) {
-  const l = String(page || '').split(/\n+|(?<=[.!?])\s+(?=[A-ZÉÈ])/).map(x => x.replace(/\s+/g, ' ').trim()).filter(x => x.length > 2), pris = []; let n = 0;
-  for (let i = 0; i < l.length && n < max; i++) if (/\d\s*(?:€|euros?\b)|€\s*\d/i.test(l[i])) { const x = coupe(`${l[i].length < 60 && i ? l[i - 1] + ' · ' : ''}${l[i]}`, 320); if (!pris.includes(x)) { pris.push(x); n += x.length; } }
-  return pris.join('\n');
+// Autour de chaque prix d'une page : ce qui est écrit juste avant (le nom de la version y est souvent) et juste après.
+export function passagesPrix(page, max = 1900) {
+  const t = chiffresColles(String(page || '').replace(/\s+/g, ' ')), zones = [];
+  for (const m of t.matchAll(/\d[\d.,]*\s*(?:€|euros?\b)|€\s*\d[\d.,]*/gi)) { const d = Math.max(0, m.index - 130), f = m.index + m[0].length + 45, z = zones.at(-1); if (z && d <= z[1]) z[1] = f; else zones.push([d, f]); }
+  let r = ''; for (const [d, f] of zones) { const x = t.slice(d, f).trim(); if (r.length + x.length > max) { if (!r) r = x.slice(0, max); break; } if (!r.includes(x)) r += (r ? '\n' : '') + x; }
+  return r;
 }
 
-export async function dossierAchat(nom, { tavilyCle = '', etape = () => {} } = {}) {
+/** Les pages où l'on peut lire un prix : recherche web, actualités (bons plans, tests), et les bons plans déjà relevés par le robot du site. */
+export async function dossierAchat(nom, { tavilyCle = '', etape = () => {}, releves = [] } = {}) {
   etape(`Recherche des versions et des prix de « ${nom} »…`);
   const requetes = [`${nom} prix de toutes les versions en France`, `${nom} prix actuel promo meilleur prix`];
-  let l = (await Promise.all(requetes.map(q => tavilyCle ? tavily(tavilyCle, q, 6, { pages: true }) : bingWeb(q)))).flat();
-  if (l.length < 3 && tavilyCle) l.push(...(await Promise.all(requetes.map(q => bingWeb(q)))).flat());
-  l = l.filter((x, i, t) => t.findIndex(y => y.url === x.url) === i).filter(x => correspondance(nom, `${x.titre} ${x.url.replace(/[-_/]+/g, ' ')}`) >= 0.6 && !autreVersion(nom, x.titre)).slice(0, 8);
-  await Promise.all(l.filter(x => !x.page).slice(0, 3).map(async x => { x.page = await lirePageTexte(x.url, 30000).catch(() => '') || ''; }));
-  const sources = l.map(x => ({ nom: hote(x.url), titre: texte(x.titre, 140), url: x.url, texte: `${x.contenu}\n${lignesPrix(x.page)}`, tout: `${x.titre}\n${x.contenu}\n${coupe(x.page, 60000)}` })).filter(x => /\d\s*(?:€|euros?\b)|€\s*\d/i.test(x.texte));
-  if (sources.length) etape(`Lecture de ${sources.slice(0, 3).map(s => s.nom).filter((x, i, t) => t.indexOf(x) === i).join(', ')}`);
-  return sources;
+  const lots = await Promise.all([...requetes.map(q => tavily(tavilyCle, q, 6, { pages: true })), bingWeb(`${nom} prix`), bingActualites(`${nom} prix`, { n: 8 }), bingActualites(`${nom} promo`, { n: 6 })]);
+  const l = lots.flat().filter((x, i, t) => x.url && t.findIndex(y => y.url === x.url) === i).filter(x => correspondance(nom, `${x.titre} ${x.url.replace(/[-_/]+/g, ' ')}`) >= 0.6 && !autreVersion(nom, x.titre)).slice(0, 9);
+  if (l.length) etape(`Lecture de ${[...new Set(l.map(x => hote(x.url)))].slice(0, 3).join(', ')}…`);
+  await Promise.all(l.filter(x => !x.page).slice(0, 5).map(async x => { x.page = await lirePageTexte(x.url, 40000).catch(() => '') || ''; }));
+  return [...releves.map(o => ({ nom: o.source, titre: o.titre, url: o.lien, texte: `${o.titre} : ${o.prix} €${o.marchand ? ` chez ${o.marchand}` : ''} (relevé le ${String(o.date).slice(0, 10)})`, tout: `${o.titre} ${String(o.prix).replace('.', ',')} €` })),
+    ...l.map(x => ({ nom: hote(x.url), titre: texte(x.titre, 140), url: x.url, texte: [/€|euro/i.test(x.contenu) ? x.contenu : '', passagesPrix(x.page)].filter(Boolean).join('\n'), tout: `${x.titre}\n${x.contenu}\n${coupe(x.page, 60000)}` }))].filter(x => /\d\s*(?:€|euros?\b)|€\s*\d/i.test(x.texte)).slice(0, 8);
 }
 
 export const consigneAchat = (cat, jour) => `Tu aides un lecteur français à acheter le bon ${cat.singulier}. Nous sommes le ${jour}.

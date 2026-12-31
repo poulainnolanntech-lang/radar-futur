@@ -24,6 +24,7 @@ jobs:
           ref: main
           sparse-checkout: |
             robot/essais
+            assistant
             site/data
             site/index.html
       - uses: actions/setup-node@v4

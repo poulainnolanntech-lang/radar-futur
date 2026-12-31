@@ -1,9 +1,10 @@
 // Essai : node robot/essais/achat.mjs — les prix montrés sont écrits dans les pages, et l'avis « fait pour vous » tient debout.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { prixEcrit, nettoyerAchat } from '../../assistant/achat.mjs';
+import { prixEcrit, nettoyerAchat, passagesPrix } from '../../assistant/achat.mjs';
 assert(prixEcrit(1469, 'Le modèle 256 Go est à 1 469 € chez Samsung')); assert(prixEcrit(1469, 'dès 1.469,00€')); assert(prixEcrit(24.99, 'à 24,99 €')); assert(prixEcrit(999, '€999'));
 assert(!prixEcrit(469, 'à 1 469 €')); assert(!prixEcrit(1469, 'à 14 690 €')); assert(!prixEcrit(24.99, 'à 24 €')); assert(!prixEcrit(1469, '1469 mAh')); assert(!prixEcrit(256, '256 Go à 999 €'));
+assert.equal(passagesPrix('Le Galaxy S26 Ultra 256 Go est vendu 1 469 € et le modèle 512 Go coûte 1 669 € chez Samsung. ' + 'x '.repeat(200)).includes('1669 €'), true); assert(passagesPrix('mot '.repeat(300) + 'version 1 To à 1 969 €').includes('1 To'));
 const s = [{ nom: 'a.fr', titre: 'A', url: 'https://a.fr/x', texte: '', tout: '256 Go : 1 469 €. 512 Go : 1 669 €. 41 € par mois.' }, { nom: 'b.fr', titre: 'B', url: 'https://b.fr/x', texte: '', tout: 'En promo à 1 199,90 € chez Boulanger' }];
 const x = nettoyerAchat({ versions: [{ nom: '512 Go', prix: 1669, page: 1, pour: 'filmer' }, { nom: '256 Go', prix: '1 469', page: 0 }, { nom: '1 To', prix: 1999, page: 0 }, { nom: '256 go', prix: 1 }], choix: { question: 'Vous filmez ?', reponses: [{ texte: 'Oui', version: 0 }, { texte: 'Non', version: 1 }] }, prise: { version: 1, pourquoi: 'suffit' }, maintenant: { prix: 1199.9, marchand: 'Boulanger', page: 0 }, moment: { avis: 'acheter', pourquoi: 'promo' } }, s, 1469);
 assert.deepEqual(x.versions.map(v => [v.nom, v.prix, v.source?.nom]), [['256 Go', 1469, 'a.fr'], ['512 Go', 1669, 'a.fr'], ['1 To', null, undefined]]);

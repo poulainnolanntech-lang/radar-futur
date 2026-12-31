@@ -52,6 +52,11 @@ if (!local) for (const f of [tel[0], index.find(p => p.categorie === 'casque' &&
   const p = await nav.newPage(); await p.goto(BASE);
   const x = await p.evaluate(async f => { try { const r = await fetch(window.RADAR_CONFIG.assistant, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'achat', produit: f.nom, categorie: f.categorie, id: f.id }) }); return await r.json(); } catch (e) { return { erreur: String(e) }; } }, f);
   console.log(`ACHAT ${f.nom} : ${x.erreur || x.versions.map(v => `${v.nom} ${v.prix ?? '?'} € (${v.source?.nom || 'sans source'})`).join(' ; ')}${x.maintenant ? ` | en ce moment ${x.maintenant.prix} € ${x.maintenant.marchand} (${x.maintenant.source.nom})` : ''}${x.moment ? ` | ${x.moment.avis} : ${x.moment.pourquoi}` : ''}${x.choix ? ` | ${x.choix.question} ${x.choix.reponses.map(r => `${r.texte}→${r.version}`).join(', ')}` : ''}`);
+  if (x.erreur) {   // que trouve la recherche sans clé, depuis ici ?
+    const { dossierAchat } = await import('../../assistant/achat.mjs'), { bingWeb, bingActualites } = await import('../../assistant/enquete.mjs');
+    console.log(`  web ${(await bingWeb(`${f.nom} prix`)).length}, actualités ${(await bingActualites(`${f.nom} prix`)).map(y => y.titre).join(' ;; ') || 0}`);
+    console.log(`  pages avec prix : ${(await dossierAchat(f.nom)).map(y => `${y.nom} [${y.texte.replace(/\s+/g, ' ').slice(0, 220)}]`).join(' ;; ') || 'aucune'}`);
+  }
   await p.close();
 }
 await nav.close();

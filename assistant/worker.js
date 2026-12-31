@@ -610,7 +610,9 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
     const cat = categorie(corps.categorie), nom = coupe(corps.produit, 90).trim(), id = identifiantProduit(corps.id || nom);
     if (!cat || nom.length < 2) throw new Error('Indiquez un produit');
     const garde = await achatGarde(env, id); if (garde.versions) return garde;
-    const fiche = await ficheCatalogue(env, corps.id || id, cat.id).catch(() => null), sources = await dossierAchat(nom, { tavilyCle: env.TAVILY_API_KEY, etape });
+    const fiche = await ficheCatalogue(env, corps.id || id, cat.id).catch(() => null);
+    const releves = await fetch(new URL('data/prix.json', env.SITE), { cf: { cacheTtl: 600 } }).then(r => r.ok ? r.json() : {}).then(p => (p[corps.id]?.obs || []).filter(o => Date.now() - Date.parse(o.date) < 21 * 864e5).slice(-3)).catch(() => []);
+    const sources = await dossierAchat(nom, { tavilyCle: env.TAVILY_API_KEY, etape, releves });
     if (!sources.length) throw new Error('Aucune page avec un prix fiable pour ce produit en ce moment.');
     etape('L’IA compare les versions et les prix…');
     const r = await demanderIA(env, [{ role: 'system', content: consigneAchat(cat, new Date().toISOString().slice(0, 10)) }, { role: 'user', content: texteAchat(nom, fiche, sources) }], { json: true, max: 2600, niveau: 'fort' });
