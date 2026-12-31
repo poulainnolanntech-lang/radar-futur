@@ -23,15 +23,16 @@
   // Le brief est écrit pour la voix (« le vingt-quatre décembre », « Gemini quatre ») : à l'écran, les nombres redeviennent des chiffres
   const NB = { zéro: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, cents: 100, mille: 1000 };
   const RE_NB = new RegExp(`(?<![\\p{L}\\d-])((?:${Object.keys(NB).join('|')})(?:(?:-et-|[ -]et[ -]|[ -])(?:${Object.keys(NB).join('|')}))*)(?![\\p{L}-])`, 'giu');
+  const MOIS = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre', RE_ENTRE = new RegExp(`^ (?:au|et le) \\p{L}+(?:-\\p{L}+)* (?:${MOIS})`, 'u'), RE_PREMIER = new RegExp(`(?<!\\p{L})premier (?=${MOIS})`, 'gu');   // « du six au neuf janvier », « le premier janvier »
   function enChiffres(s) {
-    return String(s || '').replace(RE_NB, (t, _g, i, tout) => {
+    return String(s || '').replace(RE_PREMIER, '1er ').replace(RE_NB, (t, _g, i, tout) => {
       let total = 0, n = 0;
       for (const m of t.toLowerCase().split(/[ -]+/)) { const v = NB[m]; if (v === undefined) continue; if (v === 1000) { total += (n || 1) * 1000; n = 0; } else if (v === 100) n = (n || 1) * 100; else if (v === 20 && n % 100 === 4) n += 76; else n += v; }
       total += n;
       const avant = tout.slice(0, i), apres = tout.slice(i + t.length);
       // un petit nombre reste en lettres dans une phrase (« trois entreprises »), sauf après un nom de produit ou devant une unité
       if (total === 1) return t;
-      if (total < 17 && !/\p{Lu}[\p{L}\d]*[ -]$/u.test(avant.replace(/(^|[.!?] )\p{Lu}\p{L}*[ ]$/u, '')) && !/^ (?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|heures?|euros?|dollars?|pour cent|millions?|milliards?|kilom|mètres?|pouces|gigaoctets|virgule)/.test(apres)) return t;
+      if (total < 17 && !/\p{Lu}[\p{L}\d]*[ -]$/u.test(avant.replace(/(^|[.!?] )\p{Lu}\p{L}*[ ]$/u, '')) && !/^ (?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|heures?|euros?|dollars?|pour cent|millions?|milliards?|kilom|mètres?|pouces|gigaoctets|virgule)/.test(apres) && !RE_ENTRE.test(apres)) return t;
       return total >= 10000 ? total.toLocaleString('fr-FR') : String(total);
     }).replace(/(\d) virgule (\d)/g, '$1,$2').replace(/(\d) pour (?:cent|100)(?!\d)/g, '$1 %').replace(/(\d) (?:euros)/g, '$1 €');
   }
@@ -490,7 +491,7 @@
       const tuile = zone.querySelector('.x-meteo');
       tuile.onclick = () => grandeMeteo(pos, j, ville);
       animerCiel(tuile, type, !!c.is_day, j, false, true);   // la scène large : la verticale était coupée au ras du personnage
-    } catch { zone.innerHTML = '<p class="aide">Météo indisponible pour le moment.</p>'; }
+    } catch { zone.innerHTML = '<div class="x-meteo-vide"><p class="aide">La météo ne répond pas.</p><button type="button" class="bouton">Réessayer</button></div>'; zone.querySelector('button').onclick = () => { zone.innerHTML = ''; meteo(zone); }; }
   }
   /* ---------- Carte météo de l'accueil : le ciel du moment, ce qui va changer, les prochaines heures et demain ---------- */
   function phraseMeteo(j) {

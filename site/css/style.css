@@ -1956,7 +1956,8 @@ main .lentille, main .carte, main .tuile, main .carte-test, main .carte-comp { b
 .x-meteo { grid-template-rows: auto auto auto auto auto; min-height: 190px; }
 .xm-mini { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .22); }
 .xm-mini > span { display: grid; justify-items: center; gap: 1px; }
-.xm-mini small { font-size: .7rem !important; opacity: .85; }
+.x-meteo .xm-mini > span > * { grid-column: 1; grid-row: auto; }   /* l'heure, le ciel, la température : l'un sous l'autre, jamais l'un sur l'autre */
+.xm-mini small { font-size: .78rem !important; opacity: .92; }
 .xm-mini b { font-size: .88rem !important; font-weight: 600 !important; letter-spacing: 0 !important; }
 /* fenêtre */
 .xm-ciel .xm-haut { position: absolute; z-index: 3; top: 0; left: 0; right: 0; padding: calc(14px + max(env(safe-area-inset-top, 0px), var(--marge-haut, 0px))) 16px 0; pointer-events: none; }
