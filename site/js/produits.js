@@ -306,6 +306,9 @@
       ${autres.length ? `<section class="section"><div class="tete-section"><h2>Déjà en vente</h2><a class="lien-fleche" href="#/comparateur/${f.categorie}">Tous les ${esc(c.nom.toLowerCase())}</a></div><div class="rangee">${autres.map(carteProduit).join('')}</div></section>` : ''}
       ${f.sources?.length ? `<details class="pp-bloc sources-produit av-sources"><summary>${R().pluriel(f.sources.length, 'source')}</summary><ul>${f.sources.map(s => `<li><a href="${esc(R().lienSur(s.url))}" target="_blank" rel="noopener">${esc(String(s.nom || '').replace(/^www\./, ''))}</a>${s.titre ? ` : ${esc(s.titre)}` : ''}</li>`).join('')}</ul>${f.image?.credit ? `<p class="avertissement">Photo : ${esc(f.image.credit)}.</p>` : ''}</details>` : ''}
     </article>`;
+    // une photo en hauteur se montre en entier, sur elle-même en flou
+    const im = main.querySelector('.av-photo img'), cadrer = () => { if (im.naturalWidth && im.naturalWidth / im.naturalHeight < 1.2) { const z = im.parentNode; z.classList.add('entiere'); z.style.setProperty('--photo', `url("${im.currentSrc || im.src}")`); } };
+    if (im) { if (im.complete) cadrer(); im.addEventListener('load', cadrer); }
     document.getElementById('pp-partager').onclick = () => R().partagerLien(f.nom, location.href);
     majBarre();
   }
