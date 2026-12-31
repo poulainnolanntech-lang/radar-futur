@@ -484,12 +484,12 @@
       const [j, ville] = await Promise.all([donneesMeteo(pos), nomVille(pos), carteIllus]);
       const c = j.current, d = j.daily, [txt, type] = ciel(c.weather_code, !!c.is_day);
       zone.innerHTML = `<button type="button" class="x-meteo" data-ciel="${type}" data-jour="${c.is_day ? 1 : 0}">
-        ${illu(type, !!c.is_day, j)}<span class="xm-ville">${R().esc(ville || 'Chez vous')}</span>${iconeMeteo(type, !!c.is_day, 52)}<b>${Math.round(c.temperature_2m)}°</b>
+        ${illu(type, !!c.is_day, j, true)}<span class="xm-ville">${R().esc(ville || 'Chez vous')}</span>${iconeMeteo(type, !!c.is_day, 52)}<b>${Math.round(c.temperature_2m)}°</b>
         <span class="xm-txt">${txt}</span><small>↑ ${Math.round(d.temperature_2m_max[0])}°  ↓ ${Math.round(d.temperature_2m_min[0])}°</small>
         <span class="xm-mini">${(() => { const h = j.hourly, i0 = Math.max(0, h.time.findIndex(t => Date.parse(t) >= Date.now() - 36e5)); return [1, 2, 3, 4].map(k => `<span><small>${new Date(h.time[i0 + k]).getHours()} h</small>${iconeMeteo(ciel(h.weather_code[i0 + k])[1], !!h.is_day?.[i0 + k], 20)}<b>${Math.round(h.temperature_2m[i0 + k])}°</b></span>`).join(''); })()}</span></button>`;
       const tuile = zone.querySelector('.x-meteo');
       tuile.onclick = () => grandeMeteo(pos, j, ville);
-      animerCiel(tuile, type, !!c.is_day, j);
+      animerCiel(tuile, type, !!c.is_day, j, false, true);   // la scène large : la verticale était coupée au ras du personnage
     } catch { zone.innerHTML = '<p class="aide">Météo indisponible pour le moment.</p>'; }
   }
   /* ---------- Carte météo de l'accueil : le ciel du moment, ce qui va changer, les prochaines heures et demain ---------- */

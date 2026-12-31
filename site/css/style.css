@@ -3500,3 +3500,5 @@ html.derriere body > *:not(.demarrage) { visibility: hidden; } html.derriere .au
 .lecteur-editions { display: flex; gap: 4px; margin: 5px 0 1px; } .lecteur-editions button { min-height: 26px; padding: 0 10px; border: 0; border-radius: 13px; background: transparent; color: var(--doux); font-size: .78rem; font-weight: 650; } .lecteur-editions button[aria-pressed="true"] { background: var(--surface-3); color: var(--texte); }
 .lecteur .icone-bouton.principal { flex: none; width: 42px; height: 42px; min-width: 0; min-height: 0; padding: 0; aspect-ratio: 1; }
 @media (max-width: 400px) { .lecteur { gap: 7px; padding: 9px 10px; } .lecteur .infos b { font-size: .82rem; } .lecteur-editions { gap: 0; } .lecteur-editions button { padding: 0 8px; } .lecteur-fichier select { width: 56px; padding: 0 20px 0 7px; background-position: right 6px center; } }
+.x-tuile-meteo .x-meteo .xm-paysage { object-position: 50% 50% !important; }
+.x-tuile-meteo .x-meteo.vivant::before { background: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .04) 38%, rgba(0, 0, 0, .62)) !important; }
