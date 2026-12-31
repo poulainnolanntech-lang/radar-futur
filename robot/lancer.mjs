@@ -22,7 +22,8 @@ import { corroborer } from './lib/verif.mjs';
 import { HORS_SUJET, testUtile, comparatifsUtiles, memeObjet, ficheProduit, comparatif, comparatifGroupe, cleProduit, reperesPresse } from './lib/produits.mjs';
 import { lirePage, lireHtml } from './lib/page.mjs';
 import { photosArticle, analyserPhoto, retirerPhotosHorsSujet, extraireImages, photosDeReserve } from './lib/photos.mjs';
-import { majBrief, notifier } from './lib/extras.mjs';
+import { majBrief, notifier, poids } from './lib/extras.mjs';
+import { majMot } from './lib/mot.mjs';
 import { majPrix } from './lib/prix.mjs';
 import { chercherVideo } from './lib/videos.mjs';
 import { majCatalogue } from './lib/catalogue.mjs';
@@ -691,10 +692,11 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     }
   }
   try { etat.villes = etat.villes || {}; await verifierLieux(garder, etat.villes, journal); } catch (e) { journal.push(`Villes : ${e.message}`); }
-  // 9 bis. Brief du matin et notifications des grosses annonces
+  // 9 bis. Les briefs, le mot du jour et les notifications des grosses annonces
   if (avecIA && tempsRestant()) {
     const appelerExtra = (etage, systeme, utilisateur, max) => appelerEtage(reglages, etage, systeme, utilisateur, max);
-    try { await majBrief({ dossier: DOSSIER, articles: garder, etat, appeler: appelerExtra, journal }); } catch (e) { journal.push(`Brief du matin : ${e.message}`); }
+    try { await majBrief({ dossier: DOSSIER, articles: garder, etat, appeler: appelerExtra, journal }); } catch (e) { journal.push(`Brief : ${e.message}`); }
+    try { await majMot({ dossier: DOSSIER, articles: garder, etat, appeler: appelerExtra, journal, poids }); } catch (e) { journal.push(`Mot du jour : ${e.message}`); }
   }
   try { const n = await notifier({ articles: garder, etat, reglages, journal, dossier: DOSSIER }); if (n) journal.push(`Notifications envoyées : ${n}`); } catch (e) { journal.push(`Notifications : ${e.message}`); }
   await nettoyerImages(dossierImages, new Set([...garder, ...attente].map(a => a.id)));
@@ -727,7 +729,7 @@ Réponds en JSON : {"choix": -1}`, JSON.stringify({ article: { titre: art.titre,
     photos: nbPhotos,
     articlesRattrapes: nbRattrapes
   });
-  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues, photosVues: etat.photosVues, photosLues: etat.photosLues, photosFlux: etat.photosFlux, attente: etat.attente || [], villes: etat.villes || {}, briefEssai: etat.briefEssai, notifs: etat.notifs, modelesMaj: etat.modelesMaj, quotasAppris });
+  await ecrireJSON(FICHIER_ETAT, { vus: Object.fromEntries(vus), sante, file, quotas: lireQuotas(), youtube: etat.youtube, dossiers: etat.dossiers, groupesVus: etat.groupesVus || {}, pagesPartage: etat.pagesPartage || {}, pairesPresse: (etat.pairesPresse || []).slice(-200), catalogue: etat.catalogue, chaines: etat.chaines, videosVues: etat.videosVues, photosVues: etat.photosVues, photosLues: etat.photosLues, photosFlux: etat.photosFlux, attente: etat.attente || [], villes: etat.villes || {}, briefEssai: etat.briefEssai, motEssai: etat.motEssai, notifs: etat.notifs, modelesMaj: etat.modelesMaj, quotasAppris });
 
   console.log(`Sources lues : ${actives.length - erreurs.length}/${actives.length}`);
   for (const e of erreurs) console.log(`  ! ${e.source} : ${e.erreur}`);

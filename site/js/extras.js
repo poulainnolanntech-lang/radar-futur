@@ -11,7 +11,7 @@
   const jour = (d = new Date()) => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(d);
   const lireJSON = async f => { try { const r = await fetch(`${f}?v=${Date.now() / 6e4 | 0}`); return r.ok ? await r.json() : null; } catch { return null; } };
   const donnees = { brief: null, briefs: [], chargees: false };
-  const charger = async () => { if (donnees.chargees) return; donnees.chargees = true; const [j, seul] = await Promise.all([lireJSON('data/briefs.json'), lireJSON('data/brief.json')]), vus = new Set();
+  const charger = async () => { if (donnees.chargees) return; donnees.chargees = true; const [j, seul, mot] = await Promise.all([lireJSON('data/briefs.json'), lireJSON('data/brief.json'), lireJSON('data/mot.json')]); donnees.mot = mot?.terme ? mot : null; const vus = new Set();
     // Trois éditions par jour : la dernière parue est celle qu'on montre, les autres du même jour restent à portée
     donnees.briefs = [...Object.values(j || {}).flatMap(x => Object.values(x || {})), seul].filter(b => Array.isArray(b?.sujets) && b.sujets.length && !vus.has(b.id) && vus.add(b.id)).sort((x, y) => String(y.le).localeCompare(String(x.le)));
     donnees.brief = donnees.briefs[0] || null; };
@@ -226,7 +226,9 @@
   }
 
   /* =================== Mot tech du jour =================== */
+  // Le mot choisi le matin par l'IA. Tant qu'elle n'en a donné aucun : un mot tiré des articles.
   function motDuJour() {
+    if (donnees.mot) return { ...donnees.mot, article: R().etat.articles.find(a => a.id === donnees.mot.id) || null };
     const termes = [];
     for (const a of R().etat.articles.slice(0, 200)) for (const l of a.lexique || []) if (l?.terme && l?.definition && !termes.some(t => sansAccents(t.terme) === sansAccents(l.terme))) termes.push({ ...l, article: a });
     if (!termes.length) return null;
@@ -238,7 +240,7 @@
     const m = motDuJour(), { esc, lienArticle } = R();
     const situes = R().etat.articles.filter(a => a.lieu && (Date.now() - Date.parse(a.date)) < 7 * 864e5).length;
     z.innerHTML = `<section class="section x-jeux">
-      ${m ? `<div class="x-mot"><span class="x-etiquette">Le mot tech du jour</span><h3>${esc(m.terme)}</h3><p>${esc(m.definition)}</p><a class="lien-fleche" href="${lienArticle(m.article)}">Dans l’article : ${esc(m.article.titre)}</a></div>` : ''}
+      ${m ? `<div class="x-mot"><span class="x-etiquette">Le mot tech du jour</span><h3>${esc(m.terme)}</h3><p>${esc(m.definition)}</p>${m.article ? `<a class="lien-fleche" href="${lienArticle(m.article)}">${esc(m.article.titre)}</a>` : ''}</div>` : ''}
       <a class="x-tuile-accueil x-tuile-carte" href="#/carte"><span class="x-etiquette">La carte des actus</span><h3>Le monde de la tech</h3><p>${situes ? `${situes} actus de la semaine placées sur la carte` : 'Où se passe l’actualité tech, sur une carte'}</p></a>
       <a class="x-tuile-accueil x-tuile-histoire" href="#/histoire"><span class="x-etiquette">Frise de l’histoire</span><h3>D’où vient cette techno ?</h3><p>L’IA retrace l’histoire de n’importe quelle technologie</p></a>
       <a class="x-tuile-accueil x-tuile-prix" href="#/prix"><span class="x-etiquette">Bons plans</span><h3>Les bons prix du moment</h3><p>Les meilleurs prix repérés pour les produits du comparateur</p></a>
@@ -768,7 +770,7 @@
       <div class="x-brief-grille">
         <div class="x-tuile lentille x-tuile-meteo" id="x-meteo"></div>
         ${n.length ? `<a class="x-tuile lentille" href="#/suivis"><span class="x-etiquette">Vos suivis</span><b>${R().pluriel(n.reduce((s, x) => s + x.nouveaux.length, 0), 'nouvelle')}</b><small>${esc(n.map(x => x.p.nom).slice(0, 3).join(', '))}</small></a>` : ''}
-        ${m ? `<a class="x-tuile lentille" href="${lienArticle(m.article)}"><span class="x-etiquette">Le mot du jour</span><b>${esc(m.terme)}</b><small>${esc(m.definition.length > 110 ? m.definition.slice(0, 108).replace(/[ ,;:]+\S*$/, '') + '…' : m.definition)}</small></a>` : ''}
+        ${m ? `<a class="x-tuile lentille" href="${m.article ? lienArticle(m.article) : '#/labo'}"><span class="x-etiquette">Le mot du jour</span><b>${esc(m.terme)}</b><small>${esc(m.definition)}</small></a>` : ''}
       </div>
       ${b ? `
       <ol class="x-brief-sujets">${b.sujets.map((s, i) => { const a = etat.articles.find(x => x.id === s.id); const img = a?.image && !a.image.texte ? a.image.url : a?.image?.texte ? '' : s.image; return `<li class="lentille${img ? '' : ' sans-img'}"><span class="x-num">${i + 1}</span>${img ? `<span class="x-sujet-img">${R().imgPhoto(img, 400, 'loading="lazy"')}</span>` : ''}<div><h2>${esc(enChiffres(s.titre))}</h2><p>${esc(enChiffres(s.texte))}</p>${a ? `<a class="lien-fleche" href="${lienArticle(a)}">Lire l’article</a>` : ''}</div></li>`; }).join('')}</ol>

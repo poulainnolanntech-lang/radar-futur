@@ -11,7 +11,7 @@ const ecrire = (f, d) => writeFile(f, JSON.stringify(d, null, 1));
 const SITE = 'https://poulainnolanntech-lang.github.io/radar-futur/';
 const heureParis = d => Math.floor(paris(d).minutes / 60);
 const jourParis = d => paris(d).jour;   // AAAA-MM-JJ
-const poids = a => (a.score || 30) + (a.niveau === 'exceptionnel' ? 30 : 0) + (a.nbSources || 1) * 4 + (a.image ? 4 : 0);
+export const poids = a => (a.score || 30) + (a.niveau === 'exceptionnel' ? 30 : 0) + (a.nbSources || 1) * 4 + (a.image ? 4 : 0);
 const texteCourt = a => `${a.titre}\n${a.chapo || ''}\n${a.resume || ''}\n${(a.corps || []).join(' ').slice(0, 900)}`;
 
 export async function majBrief({ dossier, articles, etat, appeler, journal, maintenant = Date.now() }) {
