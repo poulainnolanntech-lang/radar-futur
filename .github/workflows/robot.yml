@@ -74,7 +74,7 @@ jobs:
     needs: robot
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - name: Attendre puis relancer
         run: |
@@ -86,7 +86,10 @@ jobs:
             echo "Passage bloque annule : $id"; gh run cancel "$id" --repo "$GITHUB_REPOSITORY" || true
           done
           n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow robot.yml --limit 30 --json databaseId,status,createdAt --jq "$autres | map(select(.createdAt >= \"$limite\")) | length")
-          if [ "$n" -eq 0 ]; then gh workflow run robot.yml --repo "$GITHUB_REPOSITORY" --ref main; else echo "Un passage est deja prevu."; fi
+          if [ "$n" -ne 0 ]; then echo "Un passage est deja prevu."; exit 0; fi
+          # GitHub repond parfois une erreur 500 : sans nouvel essai, toute la chaine s'arretait (31/12, 5 h 57 a 6 h 55).
+          for i in $(seq 1 15); do gh workflow run robot.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0; echo "Relance refusee, essai $i"; sleep $((i < 6 ? 20 : 60)); done
+          exit 1
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MOI: ${{ github.run_id }}
