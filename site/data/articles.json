@@ -1,5 +1,73 @@
 [
  {
+  "id": "304655bf7e",
+  "titre": "Withings rétablit la compatibilité de son application avec GrapheneOS",
+  "titreOriginal": "« Ça n'a jamais été notre objectif » : Withings va débloquer son application sur GrapheneOS",
+  "chapo": "Après une mise à jour controversée qui bloquait les utilisateurs de systèmes d'exploitation Android alternatifs, Withings a annoncé le retour en arrière. La version 27.01 de l'application, attendue le 4 janvier, rétablira l'accès pour les utilisateurs de GrapheneOS et microG.",
+  "resume": "Withings a modifié sa politique logicielle en intégrant le contrôle Play Integrity de Google, ce qui a rendu son application incompatible avec GrapheneOS. Sous la pression des utilisateurs, la marque a annoncé un correctif pour le 4 janvier afin de rétablir la compatibilité.",
+  "corps": [
+   "Le 21 décembre, la mise à jour 26.50.1 de l'application Withings a introduit une exigence technique majeure : le contrôle Play Integrity de Google. Cet outil permet aux développeurs de vérifier qu'une application tourne sur un appareil certifié par Google, une mesure visant à lutter contre la fraude et les logiciels modifiés. Cependant, ce changement a eu pour effet direct d'exclure GrapheneOS, une distribution Android axée sur la sécurité et la vie privée, ainsi que microG, une alternative libre aux services de Google. Même l'installation du Play Store ne permettait plus de contourner cette restriction, forçant les utilisateurs à abandonner leur système d'exploitation alternatif pour accéder à leurs données de santé.",
+   "Face à la mobilisation des utilisateurs, notamment incités par l'équipe de GrapheneOS à demander des remboursements et à publier des avis négatifs, Withings a fait marche arrière. Le 30 décembre, la marque a reconnu sur son forum que son objectif n'avait jamais été d'empêcher l'utilisation de ses appareils et a présenté ses excuses. Un correctif, la version 27.01, est prévu pour le lundi 4 janvier afin de supprimer cette exigence et de rétablir le fonctionnement antérieur. Toutefois, cette décision ne modifie pas la politique commerciale de Withings+, qui reste indispensable pour la synchronisation automatique des mesures avec Apple Santé ou Health Connect pour les nouveaux clients."
+  ],
+  "lexique": [
+   {
+    "terme": "Play Integrity",
+    "definition": "Un outil de Google permettant aux développeurs de vérifier qu'une application s'exécute sur un appareil Android certifié, afin de détecter les modifications logicielles ou les fraudes."
+   },
+   {
+    "terme": "GrapheneOS",
+    "definition": "Une version alternative d'Android, développée par la communauté, qui se concentre sur la sécurité, la vie privée et la réduction des services de suivi de Google."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.numerama.com/www.numerama.com/wp-content/uploads/2023/12/20231223-113653.jpg?resize=1200,675&key=50bf12a9",
+   "credit": "Photo : Numerama",
+   "lien": "https://www.numerama.com/tech/2411133-ca-na-jamais-ete-notre-objectif-withings-va-debloquer-son-application-sur-grapheneos.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'application Withings utilisait l'API Play Integrity pour vérifier la certification de l'appareil. Cette vérification rejetait les systèmes d'exploitation non certifiés par Google, comme GrapheneOS. Le correctif prévu supprime cette vérification stricte pour rétablir la compatibilité.",
+   "applications": "Cette affaire illustre les tensions entre les exigences de sécurité des géants de la tech et la liberté des utilisateurs de choisir leur système d'exploitation, en particulier dans le domaine des objets connectés de santé."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Withings",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.853,
+   "lon": 2.349,
+   "siege": 1,
+   "sur": 1
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 52,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-31T11:44:06.709Z",
+  "dateOriginale": "2026-12-31T11:42:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Numerama",
+    "url": "https://www.numerama.com/tech/2411133-ca-na-jamais-ete-notre-objectif-withings-va-debloquer-son-application-sur-grapheneos.html",
+    "titre": "« Ça n'a jamais été notre objectif » : Withings va débloquer son application sur GrapheneOS",
+    "date": "2026-12-31T11:42:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "4d4115495c",
   "titre": "Parcoursup à nouveau piraté : 300 Mo de données techniques divulgués",
   "titreOriginal": "Parcoursup (encore) piraté : nous avons analysé les 300 Mo de données publiées",
@@ -85131,89 +85199,6 @@
     "date": "2026-12-22T07:38:56.000Z",
     "langue": "fr",
     "extrait": "Ce robot a écrasé le champion du monde de badminton, mais il avait un gros avantage. Ce robot a écrasé le champion du monde de badminton, mais il avait un gros avantage 01net.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "photosOK": 2
- },
- {
-  "id": "8a5cf06cc3",
-  "titre": "Nouveaux modèles d'IA chez Anthropic et OpenAI : entre progrès et restrictions",
-  "titreOriginal": "De nouveaux modèles d’IA chez Anthropic et OpenAI, avec toujours plus de restrictions",
-  "chapo": "Anthropic et OpenAI ont dévoilé de nouveaux modèles d'intelligence artificielle dotés de capacités accrues, mais accompagnés de restrictions renforcées en matière de sécurité.",
-  "resume": "Anthropic a lancé les modèles Claude Opus 5.6 et Sonnet 5.6, ainsi qu'un outil de conception 3D, tout en limitant certains usages liés à la cryptographie. De son côté, OpenAI a présenté GPT-6.2 Cyber, un modèle spécialisé en cybersécurité réservé au programme Daybreak, soumis lui aussi à des garde-fous stricts.",
-  "corps": [
-   "À l'approche des fêtes, les annonces se succèdent dans le secteur de l'intelligence artificielle. Anthropic a ouvert le bal en présentant Claude Opus 5.6 et Sonnet 5.6. Le premier, modèle haut de gamme de la marque, se montre plus rigoureux dans la vérification de ses sources et gagne en efficacité sur la programmation, l'analyse de documents complexes et le raisonnement visuel. Sonnet 5.6, positionné comme un intermédiaire plus économique, devient le modèle par défaut des utilisateurs gratuits de Claude.",
-   "En parallèle, Anthropic a introduit un nouveau service nommé Claude 3D Builds, qui permet de concevoir des modèles CAD à partir d'une simple requête textuelle en vue d'une impression 3D. Toutefois, l'entreprise a retardé la sortie d'Opus 5.6 afin d'intégrer des protections supplémentaires. Des restrictions ont été appliquées pour bloquer les requêtes susceptibles d'accélérer la découverte de faiblesses cryptographiques, touchant des domaines comme la théorie des nombres ou les algorithmes quantiques.",
-   "De son côté, OpenAI a dévoilé GPT-6.2 Cyber, une déclinaison de son modèle Astra spécialement entraînée pour la cybersécurité. Réservé aux membres du programme Daybreak, cet outil est capable d'analyser des logiciels compilés et des firmwares sans code source, d'identifier des vulnérabilités, de proposer des correctifs binaires et de les tester sur des émulateurs ou des appareils physiques.",
-   "À l'instar d'Anthropic, OpenAI a mis en place des garde-fous stricts pour empêcher ses technologies de cibler des algorithmes modernes et post-quantiques ou des protocoles de communication sécurisés. Si ces mesures visent à prévenir les usages malveillants, les deux entreprises reconnaissent qu'elles risquent également de ralentir certains travaux de recherche mathématique légitimes."
-  ],
-  "lexique": [
-   {
-    "terme": "LLM",
-    "definition": "Modèle de langage de grande taille (Large Language Model), un type d'intelligence artificielle entraîné sur un vastes volume de données textuelles pour comprendre et générer du langage naturel."
-   },
-   {
-    "terme": "Firmware",
-    "definition": "Logiciel embarqué dans un appareil matériel (comme un routeur ou un composant électronique) qui contrôle son fonctionnement de base."
-   },
-   {
-    "terme": "Modèle CAD",
-    "definition": "Modèle de conception assistée par ordinateur (CAO), utilisé pour représenter des objets en trois dimensions en vue de leur fabrication."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://images.macrumors.com/t/6DC22ecb_w5JzKN0gWgXXHZuCe0=/2000x/article-new/2026/12/claude-opus-5-6-model.jpg",
-   "credit": "Photo : MacRumors",
-   "lien": "https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/",
-   "ia": false,
-   "archive": true
-  },
-  "details": {
-   "fonctionnement": "Les nouveaux modèles s'appuient sur des architectures de type LLM optimisées pour le raisonnement visuel, l'analyse de code binaire ou la génération de structures géométriques, tout en intégrant des filtres de classification pour restreindre l'accès à certains domaines sensibles comme la cryptographie.",
-   "innovation": "L'intégration de capacités d'analyse directe de logiciels compilés sans code source par OpenAI et la génération de modèles CAD pour l'impression 3D par Anthropic marquent des avancées notables, combinées à une politique accrue de restriction préventive.",
-   "applications": "Développement de logiciels, correction de vulnérabilités informatiques, conception d'objets en 3D et analyse de données complexes.",
-   "limites": "Les restrictions imposées par les entreprises pour des raisons de sécurité peuvent entraver des recherches scientifiques légitimes en mathématiques et en cryptographie."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Anthropic",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 74,
-  "niveau": "exceptionnel",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-22T07:39:07.187Z",
-  "dateOriginale": "2026-12-22T07:34:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Next",
-    "url": "https://next.ink/275183/de-nouveaux-modeles-dia-chez-anthropic-et-openai-avec-toujours-plus-de-restrictions/",
-    "titre": "De nouveaux modèles d’IA chez Anthropic et OpenAI, avec toujours plus de restrictions",
-    "date": "2026-12-22T07:34:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Next.ink",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeUJfQXNZNDNfNndiMGxPNndpX3c3LXpIU3RoYWtuUVh2V2lSX2NubGdhSzRWQnhieWpyNzB4WVN2SXMtTTdfcnNRdGpwQ3JmNDZDYWpWRWxyYXRQZHMxTkQ4WlRLb0cycE5Gb3B1c0lDTnVhUF9pMldhS3A5OWVOU2FqRVp3UUpGbm1DM2k5Sm95UV9FeTZxaUtRelI3c0ViUGVGdDBYVmZqajZF?oc=5",
-    "titre": "De nouveaux modèles d’IA chez Anthropic et OpenAI, avec toujours plus de restrictions",
-    "date": "2026-12-22T07:34:00.000Z",
-    "langue": "fr",
-    "extrait": "De nouveaux modèles d’IA chez Anthropic et OpenAI, avec toujours plus de restrictions. De nouveaux modèles d’IA chez Anthropic et OpenAI, avec toujours plus de restrictions Next.ink",
     "verification": true
    }
   ],
