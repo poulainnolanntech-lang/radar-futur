@@ -1,40 +1,39 @@
 // Fonctions « en plus » du robot :
-//  - le Brief du matin : chaque jour vers 6 h (heure de Paris), l'IA écrit un point de 3 minutes sur les actus
-//    importantes des dernières 24 h (lu ensuite à voix haute par robot/voix.py) -> data/brief.json ;
+//  - les trois briefs de la journée (robot/lib/briefs.mjs), lus ensuite à voix haute par robot/voix.py -> data/briefs.json ;
 //  - les notifications sur le téléphone : les très grosses annonces sont envoyées par ntfy.sh (gratuit, sans compte),
 //    sur un « sujet » privé que l'on suit dans l'application ntfy (Android, iPhone) ou dans le navigateur.
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { paris, editionDue, choisir, consigne, ranger } from './briefs.mjs';
 
 const lire = async (f, def) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return def; } };
 const ecrire = (f, d) => writeFile(f, JSON.stringify(d, null, 1));
 const SITE = 'https://poulainnolanntech-lang.github.io/radar-futur/';
-const heureParis = d => Number(new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', hour12: false }).format(d));
-const jourParis = d => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(d);   // AAAA-MM-JJ
+const heureParis = d => Math.floor(paris(d).minutes / 60);
+const jourParis = d => paris(d).jour;   // AAAA-MM-JJ
 const poids = a => (a.score || 30) + (a.niveau === 'exceptionnel' ? 30 : 0) + (a.nbSources || 1) * 4 + (a.image ? 4 : 0);
 const texteCourt = a => `${a.titre}\n${a.chapo || ''}\n${a.resume || ''}\n${(a.corps || []).join(' ').slice(0, 900)}`;
 
 export async function majBrief({ dossier, articles, etat, appeler, journal, maintenant = Date.now() }) {
-  const d = new Date(maintenant), jour = jourParis(d);
-  const actuel = await lire(join(dossier, 'brief.json'), null);
-  if (actuel?.jour === jour || heureParis(d) < 6) return false;
-  if (etat.briefEssai === jour + heureParis(d)) return false;   // un essai par heure au plus
-  etat.briefEssai = jour + heureParis(d);
-  const recents = articles.filter(a => maintenant - Date.parse(a.date) < 26 * 36e5 && a.redaction === 'ia');
-  if (recents.length < 3) return false;
-  const choisis = [...recents].sort((a, b) => poids(b) - poids(a)).slice(0, 7);
-  const r = await appeler('fort', `Tu présentes « Le brief du matin » de Radar Futur, un média high-tech français : un point audio de 3 minutes environ, lu par une voix de synthèse.
-Ton chaleureux et vivant, phrases courtes faciles à écouter, sans liste à puces, sans emoji, sans lien, sans abréviation difficile à prononcer.
-N'invente rien : utilise seulement les articles fournis. Commence par « Bonjour, voici le brief du matin de Radar Futur » et la date en toutes lettres,
-puis 5 à 7 sujets (du plus important au moins important), chacun en 2 à 4 phrases, avec des transitions naturelles, puis une phrase de conclusion.
-Réponds en JSON : {"titre":"titre court du jour","intro":"","sujets":[{"id":"id de l'article","titre":"titre court","texte":""}],"conclusion":""}`,
-    JSON.stringify({ date: new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d), articles: choisis.map(a => ({ id: a.id, texte: texteCourt(a) })) }), 2600);
-  const sujets = (Array.isArray(r?.sujets) ? r.sujets : []).filter(s => s && s.texte && choisis.some(a => a.id === s.id)).slice(0, 8);
-  if (sujets.length < 3) { journal.push('Brief du matin : réponse de l’IA incomplète'); return false; }
-  const brief = { id: `brief-${jour}`, jour, le: d.toISOString(), titre: String(r.titre || 'Le brief du matin').slice(0, 90), intro: String(r.intro || ''), conclusion: String(r.conclusion || ''),
-    sujets: sujets.map(s => { const a = choisis.find(x => x.id === s.id); return { id: s.id, titre: String(s.titre || a.titre).slice(0, 110), texte: String(s.texte), image: a.image?.url || null, rubrique: a.rubrique }; }) };
+  const d = new Date(maintenant), { jour, minutes } = paris(d), edition = editionDue(minutes);
+  if (!edition) return false;
+  const briefs = await lire(join(dossier, 'briefs.json'), {});
+  if (briefs[jour]?.[edition.slot]) return false;
+  const essai = `${jour}-${edition.slot}-${Math.floor(minutes / 60)}`;
+  if (etat.briefEssai === essai) return false;   // un essai par heure au plus
+  etat.briefEssai = essai;
+  const choix = choisir({ edition, articles, briefs, maintenant, poids });
+  // Trop peu de neuf : on garde l'édition d'avant, et le site affiche son heure.
+  if (choix.articles.length < edition.mini) { journal.push(`${edition.titre} : ${choix.articles.length} sujet neuf, on garde l'édition précédente`); return false; }
+  const r = await appeler('fort', consigne(edition, choix),
+    JSON.stringify({ date: new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d), articles: choix.articles.map(a => ({ id: a.id, texte: texteCourt(a) })) }), choix.court ? 900 : 2600);
+  const vus = new Set(), sujets = (Array.isArray(r?.sujets) ? r.sujets : []).filter(s => s && s.texte && choix.articles.some(a => a.id === s.id) && !vus.has(s.id) && vus.add(s.id));
+  if (sujets.length < Math.min(edition.mini, choix.articles.length)) { journal.push(`${edition.titre} : réponse de l’IA incomplète`); return false; }
+  const brief = { id: `brief-${jour}-${edition.slot}`, jour, slot: edition.slot, edition: edition.titre, le: d.toISOString(), titre: edition.titre, accroche: String(r.titre || '').slice(0, 90), intro: String(r.intro || ''), conclusion: String(r.conclusion || ''),
+    sujets: sujets.map(s => { const a = choix.articles.find(x => x.id === s.id); return { id: s.id, titre: String(s.titre || a.titre).slice(0, 110), titreArticle: a.titre, ...(a.sujetWikipedia ? { page: a.sujetWikipedia } : {}), texte: String(s.texte), image: a.image?.url || null, rubrique: a.rubrique }; }) };
+  await ecrire(join(dossier, 'briefs.json'), ranger(briefs, jour, edition.slot, brief));
   await ecrire(join(dossier, 'brief.json'), brief);
-  journal.push(`Brief du matin écrit (${brief.sujets.length} sujets)`);
+  journal.push(`${edition.titre} écrit (${brief.sujets.length} sujets)`);
   return true;
 }
 

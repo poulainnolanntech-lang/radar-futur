@@ -386,7 +386,7 @@ def tournee_gemini(articles, index):
 
 
 def generer_gemini(texte, sortie):
-    """Le brief du matin : une ou deux demandes, sans découpe."""
+    """Un brief : une ou deux demandes, sans découpe."""
     import numpy as np
     if not os.environ.get("GEMINI_API_KEY"):
         return None
@@ -423,16 +423,22 @@ def principal():
     index = recuperer_branche()
     # on ne garde que les voix des articles récents encore sur le site
     gardes = {a["id"] for a in sorted(articles, key=lambda a: a.get("date", ""), reverse=True)[:GARDER]}
-    # le brief du matin est lu en priorité (texte complet : intro, sujets, conclusion)
-    brief_f = ARTICLES.parent / "brief.json"
-    if brief_f.exists():
+    # les briefs sont lus en priorité, le plus récent d'abord (texte complet : intro, sujets, conclusion)
+    briefs = []
+    for f in ("briefs.json", "brief.json"):
         try:
-            b = json.loads(brief_f.read_text("utf-8"))
-            corps = [b.get("intro", "")] + [s.get("texte", "") for s in b.get("sujets", [])] + [b.get("conclusion", "")]
-            articles = [{"id": b["id"], "titre": "", "corps": [c for c in corps if c], "niveau": "exceptionnel", "date": "9999"}] + articles
-            gardes.add(b["id"])
+            d = json.loads((ARTICLES.parent / f).read_text("utf-8"))
+            briefs += [b for j in d.values() for b in j.values()] if f == "briefs.json" else [d]
+        except FileNotFoundError:
+            pass
         except Exception as e:
-            print(f"! brief illisible : {e}")
+            print(f"! {f} illisible : {e}")
+    briefs = sorted({b["id"]: b for b in briefs if b.get("id")}.values(), key=lambda b: b.get("le", ""), reverse=True)
+    gardes |= {b["id"] for b in briefs}
+    # seules les éditions du jour sont à lire : les autres gardent leur voix, si elles en ont une
+    for b in reversed([b for b in briefs if b.get("jour") == briefs[0].get("jour")]):
+        corps = [b.get("intro", "")] + [s.get("texte", "") for s in b.get("sujets", [])] + [b.get("conclusion", "")]
+        articles = [{"id": b["id"], "titre": "", "corps": [c for c in corps if c], "niveau": "exceptionnel", "date": "9999" + b.get("le", "")}] + articles
     for ident in list(index):
         if ident not in gardes:
             index.pop(ident, None)

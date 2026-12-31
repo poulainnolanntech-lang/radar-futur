@@ -789,12 +789,13 @@
       audio.preload = 'auto'; audio.playbackRate = Number(memoire.lire('vitesse', '1')) || 1;
       barre = document.createElement('div'); barre.className = 'lecteur lecteur-fichier lentille'; barre.setAttribute('role', 'region'); barre.setAttribute('aria-label', 'Lecture de l’article');
       barre.innerHTML = `<button type="button" class="icone-bouton principal" data-l="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
-        <div class="infos"><b>${esc(a.titre)}</b><div class="ligne-temps"><label class="cache" for="l-position">Position dans l’article</label><input type="range" id="l-position" min="0" max="1000" value="0"><small class="temps">0:00</small></div></div>
+        <div class="infos"><b>${esc(a.titre)}</b>${a.editions?.length > 1 ? `<div class="lecteur-editions" role="group" aria-label="Les éditions du jour">${a.editions.map(x => `<button type="button" data-edition="${esc(x.id)}" aria-label="${esc(x.dit)}" aria-pressed="${x.id === a.id}">${esc(x.nom)}</button>`).join('')}</div>` : ''}<div class="ligne-temps"><label class="cache" for="l-position">Position dans l’article</label><input type="range" id="l-position" min="0" max="1000" value="0"><small class="temps">0:00</small></div></div>
         <button type="button" class="icone-bouton" data-l="moins" aria-label="Reculer de 15 secondes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7 6 12l5 5M18 7l-5 5 5 5"/></svg></button>
         <label class="cache" for="l-vitesse">Vitesse</label><select id="l-vitesse">${[['0.9', '0,9×'], ['1', '1×'], ['1.2', '1,2×'], ['1.4', '1,4×'], ['1.7', '1,7×']].map(([v, t]) => `<option value="${v}"${String(memoire.lire('vitesse', '1')) === v ? ' selected' : ''}>${t}</option>`).join('')}</select>
         <button type="button" class="icone-bouton" data-l="stop" aria-label="Arrêter la lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
       document.body.appendChild(barre);
       barre.addEventListener('click', e => {
+        const ed = e.target.closest('[data-edition]')?.dataset.edition; if (ed) { if (ed !== a.id) lecteur.basculer(a.editions.find(x => x.id === ed).article()); return; }
         const b = e.target.closest('[data-l]'); if (!b || !audio) return;
         if (b.dataset.l === 'stop') arreter();
         else if (b.dataset.l === 'moins') audio.currentTime = Math.max(0, audio.currentTime - 15);

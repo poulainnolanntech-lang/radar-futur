@@ -10,8 +10,15 @@
   const R = () => window.RF;
   const jour = (d = new Date()) => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(d);
   const lireJSON = async f => { try { const r = await fetch(`${f}?v=${Date.now() / 6e4 | 0}`); return r.ok ? await r.json() : null; } catch { return null; } };
-  const donnees = { brief: null, chargees: false };
-  const charger = async () => { if (donnees.chargees) return; donnees.chargees = true; const b = await lireJSON('data/brief.json'); donnees.brief = Array.isArray(b?.sujets) && b.sujets.length ? b : null; };
+  const donnees = { brief: null, briefs: [], chargees: false };
+  const charger = async () => { if (donnees.chargees) return; donnees.chargees = true; const [j, seul] = await Promise.all([lireJSON('data/briefs.json'), lireJSON('data/brief.json')]), vus = new Set();
+    // Trois éditions par jour : la dernière parue est celle qu'on montre, les autres du même jour restent à portée
+    donnees.briefs = [...Object.values(j || {}).flatMap(x => Object.values(x || {})), seul].filter(b => Array.isArray(b?.sujets) && b.sujets.length && !vus.has(b.id) && vus.add(b.id)).sort((x, y) => String(y.le).localeCompare(String(x.le)));
+    donnees.brief = donnees.briefs[0] || null; };
+  const COURTS = { morning: 'Matin', noon: 'Midi', evening: 'Soir' };
+  const nomEdition = b => b.edition || 'Le brief du matin';
+  const heureEdition = b => { const d = new Date(b.le); return isNaN(d) ? '' : new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).format(d).replace(':', 'h').replace(/^0(?=\d)/, ''); };
+  const memeJour = b => donnees.briefs.filter(x => x.jour === b.jour && x.slot).reverse();
   const age = a => (Date.now() - Date.parse(a.date)) / 36e5;
   // Le brief est écrit pour la voix (« le vingt-quatre décembre », « Gemini quatre ») : à l'écran, les nombres redeviennent des chiffres
   const NB = { zéro: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, cents: 100, mille: 1000 };
@@ -240,7 +247,7 @@
 
   /* =================== Brief du matin (façon « Now Brief ») =================== */
   const salut = () => { const h = new Date().getHours(); return h < 5 ? 'Bonsoir' : h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'; };
-  const pseudoArticle = b => ({ id: b.id, titre: b.titre, chapo: b.intro, resume: '', corps: [...b.sujets.map(s => s.texte), b.conclusion].filter(Boolean), rubrique: 'ia', date: b.le });
+  const pseudoArticle = b => ({ id: b.id, titre: `${nomEdition(b)} · ${heureEdition(b)}`, editions: memeJour(b).map(x => ({ id: x.id, nom: COURTS[x.slot], dit: `${nomEdition(x)}, ${heureEdition(x)}`, article: () => pseudoArticle(x) })), chapo: b.intro, resume: '', corps: [...b.sujets.map(s => s.texte), b.conclusion].filter(Boolean), rubrique: 'ia', date: b.le });
   function carteBrief(z) {
     if (!z) return;
     const b = donnees.brief; if (!b) { z.innerHTML = ''; return; }
@@ -254,7 +261,7 @@
     z.innerHTML = `<section class="ev${premiere ? ' ev-entre' : ''}" aria-label="Le brief">
       <div class="ev-mots"><p class="ev-date">${aujourdhui ? quand[0].toUpperCase() + quand.slice(1) : 'Le dernier brief'}<span class="ev-ciel" hidden></span></p><h2><a href="#/brief">${salut()},<br>voici l’essentiel</a></h2></div>
       <div class="ev-scene" role="group" aria-label="Les sujets du brief"><i class="ev-lueur" aria-hidden="true"></i>${sujets.map((s, i) => { const u = img(s), a = art(s), r = R().rubrique(s.rubrique); return `<a class="ev-carte" draggable="false" data-rub="${esc(s.rubrique || '')}" href="${a ? esc(lienArticle(a)) : '#/brief'}"><span class="ev-img">${u ? imgPhoto(u, 720, `draggable="false"${i < 3 ? '' : ' loading="lazy"'}`) : ''}</span><span class="ev-legende"><small>${esc(r?.court || r?.nom || 'À retenir')}</small><b>${esc(s.titre)}</b></span></a>`; }).join('')}</div>
-      <div class="ev-lecture"><button type="button" class="ev-play" data-voix="${esc(b.id)}" aria-label="Écouter le brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><svg class="ev-anneau" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="33" pathLength="100"/></svg><span><b>Écouter le brief</b><small>${b.sujets.length} sujets${duree ? `, ${Math.max(1, Math.round(duree / 60))} min` : ''}</small></span></div></section>`;
+      <div class="ev-lecture"><button type="button" class="ev-play" data-voix="${esc(b.id)}" aria-label="Écouter ${esc(nomEdition(b).toLowerCase())}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><svg class="ev-anneau" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="33" pathLength="100"/></svg><span><b>${esc(nomEdition(b))}</b><small>${aujourdhui ? `${heureEdition(b)}, ` : ''}${R().pluriel(b.sujets.length, 'sujet')}${duree ? `, ${Math.max(1, Math.round(duree / 60))} min` : ''}</small></span></div></section>`;
     const carte = z.firstElementChild, article = pseudoArticle(b);
     carte.querySelector('.ev-play').onclick = () => R().lecteur.basculer(article); R().lecteur.majEcouter?.();
     eventail(carte, b, sujets);
@@ -746,30 +753,32 @@
     fond.querySelector('.xm-changer').onclick = () => { fermer(); fenetreLieu(() => { meteo(document.getElementById('x-meteo')); meteoAccueil(document.getElementById('x-ciel-accueil')); }); };
     fond.querySelector('.xm-fermer').focus({ preventScroll: true });
   }
-  async function pageBrief() {
+  async function pageBrief(id) {
     const { main, esc, lienArticle, etat } = R();
-    document.title = 'Le brief du matin — Radar Futur';
+    document.title = 'Le brief — Radar Futur';
     main.innerHTML = '<div class="page-simple"><p>Chargement du brief…</p></div>';
     await charger();
-    const b = donnees.brief;
-    const date = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+    const b = donnees.briefs.find(x => x.id === id) || donnees.brief;
     const n = suivis.nouveautes().filter(x => x.nouveaux.length), m = motDuJour();
+    const quel = b && (b.jour === jour() ? '' : new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(b.le)) + ', '), duree = b && R().voix()[b.id]?.d, editions = b ? memeJour(b) : [];
     main.innerHTML = `<div class="x-brief">
-      <header class="x-brief-tete"><span class="x-etiquette">${esc(date)} · ${b && b.jour === jour() ? 'le brief du jour' : 'le dernier brief'}</span><h1>${salut()} !</h1><p>${b ? esc(b.titre === 'Le brief du matin' && new Date().getHours() >= 12 ? 'L’essentiel de la journée' : b.titre) : 'Le brief arrive chaque matin vers 6 h.'}</p></header>
+      <header class="x-brief-tete"><h1>${salut()}</h1><p>${b ? `${esc(nomEdition(b))} · ${esc(quel)}${heureEdition(b)}` : 'Trois rendez-vous par jour : 6 h, 12 h 30 et 19 h.'}</p></header>
+      ${b ? `<div class="x-ecoute"><button type="button" class="x-ecoute-play" id="x-ecouter" data-voix="${esc(b.id)}" aria-label="Écouter ${esc(nomEdition(b).toLowerCase())}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span>${duree ? `${Math.max(1, Math.round(duree / 60))} min` : R().pluriel(b.sujets.length, 'sujet')}</span>
+        ${editions.length > 1 ? `<div class="segments x-editions" role="group" aria-label="Les éditions du jour">${editions.map(x => `<button type="button" data-edition="${esc(x.id)}" aria-pressed="${x.id === b.id}">${COURTS[x.slot]}</button>`).join('')}</div>` : ''}</div>` : ''}
       <div class="x-brief-grille">
         <div class="x-tuile lentille x-tuile-meteo" id="x-meteo"></div>
-        ${b ? `<button type="button" class="x-tuile x-tuile-ecoute" id="x-ecouter" data-voix="${esc(pseudoArticle(b).id)}"><span class="x-brief-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Écouter le brief</b><small>${R().voix()[b.id]?.d ? `${Math.max(1, Math.round(R().voix()[b.id].d / 60))} min, voix du site` : 'Voix du site'}</small></button>` : ''}
         ${n.length ? `<a class="x-tuile lentille" href="#/suivis"><span class="x-etiquette">Vos suivis</span><b>${R().pluriel(n.reduce((s, x) => s + x.nouveaux.length, 0), 'nouvelle')}</b><small>${esc(n.map(x => x.p.nom).slice(0, 3).join(', '))}</small></a>` : ''}
         ${m ? `<a class="x-tuile lentille" href="${lienArticle(m.article)}"><span class="x-etiquette">Le mot du jour</span><b>${esc(m.terme)}</b><small>${esc(m.definition.length > 110 ? m.definition.slice(0, 108).replace(/[ ,;:]+\S*$/, '') + '…' : m.definition)}</small></a>` : ''}
       </div>
       ${b ? `
       <ol class="x-brief-sujets">${b.sujets.map((s, i) => { const a = etat.articles.find(x => x.id === s.id); const img = a?.image && !a.image.texte ? a.image.url : a?.image?.texte ? '' : s.image; return `<li class="lentille${img ? '' : ' sans-img'}"><span class="x-num">${i + 1}</span>${img ? `<span class="x-sujet-img">${R().imgPhoto(img, 400, 'loading="lazy"')}</span>` : ''}<div><h2>${esc(enChiffres(s.titre))}</h2><p>${esc(enChiffres(s.texte))}</p>${a ? `<a class="lien-fleche" href="${lienArticle(a)}">Lire l’article</a>` : ''}</div></li>`; }).join('')}</ol>
-      <p class="mention-ia">Brief écrit par l’IA à partir des articles du site, ${R().dateRelative(b.le)}.</p>` : ''}
+      <p class="mention-ia">Écrit par l’IA à partir des articles du site.</p>` : ''}
     </div>`;
     meteo(document.getElementById('x-meteo'));
+    main.querySelectorAll('[data-edition]').forEach(x => x.addEventListener('click', () => { if (x.dataset.edition !== b.id) pageBrief(x.dataset.edition); }));
     document.getElementById('x-ecouter')?.addEventListener('click', () => R().lecteur.basculer(pseudoArticle(b))); R().lecteur.majEcouter?.();
     // la voix du brief se prépare en arrière-plan : elle démarre tout de suite au clic
-    if (b && document.getElementById('x-ecouter') && !navigator.connection?.saveData) setTimeout(() => R().prechargerVoix?.(pseudoArticle(b)), 1500);
+    if (b && !navigator.connection?.saveData) setTimeout(() => R().prechargerVoix?.(pseudoArticle(b)), 1500);
   }
   function pageSuivis() {
     const { main, esc, lienArticle, dateRelative } = R();
