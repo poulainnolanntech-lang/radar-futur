@@ -1,5 +1,279 @@
 [
  {
+  "id": "e2bdbc2bc4",
+  "titre": "Faille glibc : un utilisateur local peut devenir root sur la plupart des Linux",
+  "titreOriginal": "Linux : une faille de glibc permet à un utilisateur local d'obtenir les privilèges root",
+  "chapo": "Une vulnérabilité critique dans la bibliothèque C de base, présente depuis 2020, permet à n'importe quel utilisateur local de s'emparer des droits d'administration sur des systèmes Linux majeurs.",
+  "resume": "Les chercheurs de Wakefield ont découvert une faille dans glibc (CVE-2026-136270) qui permet l'escalade de privilèges vers root. Elle exploite une anomalie dans la gestion de l'encodage des caractères lors de l'exécution de programmes sécurisés. Des correctifs sont attendus, mais l'exposition est massive sur les distributions récentes.",
+  "corps": [
+   "Les équipes de sécurité de l'entreprise Wakefield ont mis au jour une vulnérabilité critique dans glibc, la bibliothèque C de base utilisée par la quasi-totalité des systèmes Linux. Surnommée « glib*hit » et référencée sous l'identifiant CVE-2026-136270, cette faille permet à un utilisateur local non privilégié d'obtenir les droits d'administration (root) sur une machine. La découverte a été rendue publique le 29 décembre 2026, suivie le lendemain par la publication d'un code d'exploitation par l'un des chercheurs impliqués.",
+   "Le mécanisme de l'attaque repose sur une anomalie dans la gestion de la variable d'environnement OUTPUT_CHARSET, héritée du système d'internationalisation gettext. Bien que cette variable soit censée être filtrée lorsque le noyau signale au chargeur dynamique qu'un programme s'exécute en mode sécurisé (via l'indicateur AT_SECURE), elle a échappé aux contrôles de sécurité mis en place en 2000. En manipulant cette variable pour forcer une conversion d'encodage spécifique (notamment vers UTF-7), un attaquant peut provoquer une lecture hors limites de la mémoire, contournant ainsi les protections du système.",
+   "L'exposition est particulièrement large car la faille affecte les versions de glibc allant de 2.2 à 2.44, à condition qu'elles soient dépourvues du correctif. Des modifications apportées au code source en 2020, rétroportées dans de nombreuses branches, ont rendu cette exploitation possible. Wakefield a confirmé la vulnérabilité sur Debian 11, 12 et 13, Ubuntu (de 20.04 à 26.04), les distributions RHEL 8 et 9, Amazon Linux 2023, Fedora 45, Arch Linux et openSUSE Leap 15.6. Des utilitaires courants comme su, sudo, passwd ou encore umount sont concernés.",
+   "La facilité d'exploitation varie selon l'environnement. Sur Debian 12, les chercheurs rapportent une réussite moyenne d'une tentative sur deux. Sur les systèmes RHEL 9, le taux est plus faible (une sur 1 500 en machine virtuelle), mais la rapidité des tentatives (quelques millisecondes sur Ubuntu) rend l'attaque efficace même avec un taux de succès réduit. Le score CVSS 3.1 attribué à cette vulnérabilité est de 7,8, indiquant une complexité d'exploitation faible et des conséquences élevées sur la confidentialité, l'intégrité et la disponibilité du système.",
+   "Jusqu'au 30 décembre, Tenable n'avait pas connaissance d'attaques actives exploitant cette faille, mais la disponibilité publique du code d'exploitation augmente le risque. Les administrateurs systèmes sont invités à appliquer les correctifs dès leur disponibilité par les éditeurs de distributions. Cette incident souligne l'importance de surveiller les composants fondamentaux du système d'exploitation, souvent négligés au profit des applications de plus haut niveau.",
+   "La découverte a été facilitée par l'utilisation d'agents d'intelligence artificielle par Wakefield, qui ont permis d'identifier l'anomalie dans l'affichage des messages d'erreur en seulement deux heures d'investigation. Cette collaboration entre IA et chercheurs humains illustre la nouvelle dynamique de la cybersécurité, où l'automatisation accélère la détection des failles dans le code legacy."
+  ],
+  "lexique": [
+   {
+    "terme": "glibc",
+    "definition": "Bibliothèque C de base (GNU C Library) qui fournit les fonctions fondamentales pour les programmes exécutés sur Linux."
+   },
+   {
+    "terme": "Escalade de privilèges",
+    "definition": "Technique d'attaque permettant à un utilisateur de passer d'un niveau de permissions standard à un niveau supérieur, souvent root."
+   },
+   {
+    "terme": "Bit setuid",
+    "definition": "Attribut d'un fichier exécutable qui permet à ce dernier de s'exécuter avec les droits de son propriétaire plutôt que ceux de l'utilisateur qui le lance."
+   },
+   {
+    "terme": "CVSS",
+    "definition": "Common Vulnerability Scoring System, une norme pour évaluer la sévérité des vulnérabilités informatiques sur une échelle de 0 à 10."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/linux_faille_glibc_cve_2026_136270_ffee1d7402.jpg",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/linux-une-faille-de-glibc-permet-a-un-utilisateur-local-d-obtenir-les-privileges-root",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploite la variable OUTPUT_CHARSET non filtrée en mode sécurisé. En forçant une conversion d'encodage (ex: UTF-7), un octet nul est encodé, provoquant une lecture hors limites de la mémoire par la fonction d'affichage. Cela permet d'exploiter une vulnérabilité de chaîne de format dans un processus privilégié (setuid) pour escalader les privilèges.",
+   "innovation": "L'utilisation d'agents IA pour identifier rapidement une anomalie dans le code de glibc et la corrélation avec des modifications historiques de 2020 dans l'analyseur de caractères.",
+   "applications": "Sécurité des serveurs Linux, protection des postes de travail, durcissement des conteneurs et machines virtuelles exécutant des binaires setuid.",
+   "limites": "L'exploitation nécessite la présence de fichiers de traduction spécifiques et la variable OUTPUT_CHARSET doit être accessible. Le taux de réussite varie selon la distribution et la configuration (conteneur vs VM)."
+  },
+  "format": "complet",
+  "sujetWikipedia": "GNU C Library",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 63,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-31T08:16:02.916Z",
+  "dateOriginale": "2026-12-31T08:07:28.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/linux-une-faille-de-glibc-permet-a-un-utilisateur-local-d-obtenir-les-privileges-root",
+    "titre": "Linux : une faille de glibc permet à un utilisateur local d'obtenir les privilèges root",
+    "date": "2026-12-31T08:07:28.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "news.lavx.hu",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOUDhfc0RudF9tdEMzWVY0UnRSRllYcE1LanF4enM1ZGFQdk15NkhiaFRjRFpHQmJhaGJkMXBLOHl2eVlGbDUxWmhRbzdvbTRUZ3d0RGZqZkRnelItLXFnOThSUmxtb2lzSmx6dlhYczRSclByRWE1bVVnaHFEU3JYdGNiQk1qbF9SRzJMSDd0S3Z5Yzh0dk9VcmFiRlFVTEpMbGZtUEktRloyZlRiUE4zRk5CR2NSdVhVY3B2R2lURkhQT1hER1IwUDR2cTNfSUNzM0sw?oc=5",
+    "titre": "CVE-2026-136270 permet à tout utilisateur local d’obtenir les privilèges root via OUTPUT_CHARSET de glibc.",
+    "date": "2026-12-29T20:46:10.000Z",
+    "langue": "fr",
+    "extrait": "CVE-2026-136270 permet à tout utilisateur local d’obtenir les privilèges root via OUTPUT_CHARSET de glibc.. CVE-2026-136270 permet à tout utilisateur local d’obtenir les privilèges root via OUTPUT_CHARSET de glibc. news.lavx.hu",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.overlord.media/anthropic_claude_tentatives_intrusion_jpg_ded3ed0548.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/linux-une-faille-de-glibc-permet-a-un-utilisateur-local-d-obtenir-les-privileges-root",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/iphone_infectes_logiciel_malveillant_p7_903ae8f88a.jpg",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/linux-une-faille-de-glibc-permet-a-un-utilisateur-local-d-obtenir-les-privileges-root",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Wakefield, Royaume-Uni",
+   "lat": 53.683,
+   "lon": -1.498,
+   "sur": 1
+  }
+ },
+ {
+  "id": "7f9d03ea4b",
+  "titre": "Grok : l'IA d'Elon Musk accusée d'avoir copié son rival Claude",
+  "titreOriginal": "Elon Musk : Grok aurait copié en secret Claude, l'IA d'un rival qu'il jugeait “maléfique”",
+  "chapo": "Selon une enquête du New York Times, le chatbot Grok de xAI aurait été entraîné en secret en utilisant les données de Claude, l'intelligence artificielle d'Anthropic.",
+  "resume": "Une enquête journalistique révèle que des équipes de SpaceX et de Tesla ont utilisé les réponses de l'IA Claude pour entraîner le chatbot Grok. Elon Musk conteste l'ampleur de la manipulation tout en confirmant avoir coupé l'accès à son concurrent.",
+  "corps": [
+   "D'après des révélations du New York Times, le développement du chatbot Grok se serait appuyé sur les productions de Claude, l'intelligence artificielle conçue par la société Anthropic. Cette méthode, connue sous le nom de distillation, consiste à utiliser les réponses d'un modèle performant pour en entraîner un autre. Malgré les interdictions d'utilisation formulées par Anthropic, des employés auraient alimenté les systèmes de xAI avec des milliers d'exemples de code générés par le concurrent.",
+   "Interrogé sur le réseau social X, Elon Musk a balayé ces accusations en évoquant des \"demi-vérités\". S'il a confirmé avoir personnellement ordonné la désactivation des accès à Claude au sein de ses entreprises en novembre dernier, il minimise l'impact de ces données, affirmant qu'elles ne représentent qu'une infime fraction des 130 000 milliards de tokens utilisés pour l'entraînement global de Grok."
+  ],
+  "lexique": [
+   {
+    "terme": "Distillation",
+    "definition": "Technique d'apprentissage en intelligence artificielle où un modèle plus petit ou récent est entraîné à partir des résultats produits par un modèle plus avancé."
+   },
+   {
+    "terme": "Token",
+    "definition": "Fragment de texte (mot, partie de mot ou caractère) utilisé comme unité de base pour alimenter et mesurer le volume de données traitées par une IA."
+   }
+  ],
+  "videos": [
+   "aczykr6iOb4"
+  ],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/27/270205/08514aaa-elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique__1200_678__0-59-2576-1511.jpg",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique-n270205.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La distillation de modèle permet à une intelligence artificielle d'apprendre en analysant et en reproduisant les réponses textuelles ou les lignes de code produites par un autre système plus avancé.",
+   "applications": "Cette technique sert généralement à accélérer l'apprentissage d'un nouveau modèle de langage pour le rendre plus performant à moindre coût."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Grok (chatbot)",
+  "lieu": {
+   "nom": "Hawthorne, États-Unis",
+   "lat": 33.916,
+   "lon": -118.353,
+   "siege": 1,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 48,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-31T08:16:02.916Z",
+  "dateOriginale": "2026-12-31T08:00:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique-n270205.html",
+    "titre": "Elon Musk : Grok aurait copié en secret Claude, l'IA d'un rival qu'il jugeait “maléfique”",
+    "date": "2026-12-31T08:00:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270205/08514aaa-elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique-n270205.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270205/08514aaa-elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique__1200_678__0-0-2576-1352.webp",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique-n270205.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270205/08514aaa-elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique__1200_1200__394-0-2111-1717.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique-n270205.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270205/08514aaa-elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique__1200_900__0-59-2576-1511.jpg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-grok-aurait-copie-en-secret-claude-l-ia-d-un-rival-qu-il-jugeait-malefique-n270205.html",
+    "ia": false
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Grok_chatbot_example_screenshot.webp?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Software: xAI Screenshot: VulcanSphere — Public domain, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Grok_chatbot_example_screenshot.webp",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "36b535e556",
+  "titre": "iOS 28 et Siri Agent : Apple prépare un assistant capable d'agir",
+  "titreOriginal": "iOS 28 : Siri pourrait enfin agir à votre place, mais pas forcément en France",
+  "chapo": "Des offres d'emploi suggèrent qu'Apple développe un assistant capable de naviguer et d'exécuter des tâches, mais son déploiement en Europe reste incertain.",
+  "resume": "Apple prépare un agent intelligent pour ses appareils, capable de manipuler des applications et d'écrire du code. Toutefois, en raison des réglementations européennes, son arrivée sur les iPhone dans l'Union européenne pourrait être retardée.",
+  "corps": [
+   "Apple prépare l'avenir de son assistant virtuel à travers de nouvelles offres d'emploi visant à développer un agent intelligent capable d'interagir directement avec les applications et de naviguer sur le web. Alors que des concurrents comme OpenAI, Meta ou xAI proposent déjà des outils similaires accessibles en France, la firme de Cupertino cherche à combler son retard en intégrant ces capacités d'action autonome au cœur de son système.",
+   "Cependant, la question de sa disponibilité en Europe demeure épineuse. À l'instar d'autres fonctionnalités d'intelligence artificielle, l'application de ces nouveautés sur les iPhone et iPad dans l'Union européenne se heurte à des divergences réglementaires autour du Digital Markets Act. Un déblocage n'est pas attendu avant le printemps 2027 au plus tôt, laissant planer le doute sur les capacités des futurs iPhone sur le marché européen."
+  ],
+  "lexique": [
+   {
+    "terme": "Agent intelligent",
+    "definition": "Un programme autonome capable de percevoir son environnement, de planifier des étapes et d'agir de manière proactive pour atteindre un objectif précis."
+   },
+   {
+    "terme": "Digital Markets Act (DMA)",
+    "definition": "Une législation européenne visant à réguler les grandes entreprises du numérique pour garantir des marchés équitables et ouverts."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/06/jy175rhfcs.jpg?resize=1200,675&key=b4babdae",
+   "credit": "Photo : Frandroid",
+   "lien": "https://www.frandroid.com/os/ios/3381549_ios-28-siri-pourrait-enfin-agir-a-votre-place-mais-pas-forcement-en-france",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Un agent intelligent s'appuie sur de grands modèles de langage exécutés directement sur l'appareil pour comprendre le contexte visuel à l'écran, interpréter des requêtes complexes et enchaîner des actions de manière autonome dans les applications.",
+   "applications": "Navigation web automatisée, manipulation d'applications, exécution et correction de lignes de code informatique sans intervention humaine directe."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Apple",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.323,
+   "lon": -122.032,
+   "siege": 1,
+   "sur": 1
+  },
+  "rumeur": 1,
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "technologie",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": false,
+  "score": 47,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-31T08:16:02.916Z",
+  "dateOriginale": "2026-12-31T08:11:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/os/ios/3381549_ios-28-siri-pourrait-enfin-agir-a-votre-place-mais-pas-forcement-en-france",
+    "titre": "iOS 28 : Siri pourrait enfin agir à votre place, mais pas forcément en France",
+    "date": "2026-12-31T08:11:58.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "70bff7ce6c",
   "titre": "Stellantis cède ses parts dans les usines de batteries à Samsung",
   "titreOriginal": "Stellantis lâche ses usines de batteries américaines, Samsung reprend tout",
@@ -85361,353 +85635,5 @@
    "lon": -122.677,
    "sur": 1
   }
- },
- {
-  "id": "5c9f69a453",
-  "titre": "Proton lance un service de traduction axé sur la confidentialité",
-  "titreOriginal": "Proton takes on Google Translate with a privacy-focused translation service",
-  "chapo": "La société suisse Proton propose un nouvel outil de traduction en ligne qui fait de la protection des données sa priorité.",
-  "resume": "Proton a lancé Proton Translate, un service de traduction en ligne conçu pour concurrencer les acteurs majeurs comme Google Translate tout en garantissant la confidentialité des utilisateurs. Reposant sur l'intelligence artificielle Lumo, l'outil gère 75 langues et chiffre les données échangées. Aucune conservation de données pour l'entraînement des IA n'est effectuée.",
-  "corps": [
-   "La société suisse Proton, connue pour ses services en ligne sécurisés et contrôlée par une fondation à but non lucratif, a élargi son offre en lançant Proton Translate. Ce nouvel outil en ligne permet de traduire des textes, des images ainsi que des documents variés tels que des PDF, des fichiers Word ou des présentations PowerPoint. Il prend en charge 75 langues et propose différents modes, dont un mode rapide et un mode \"Careful\" plus précis, ainsi que plusieurs styles de traduction.",
-   "Pour garantir la confidentialité des informations, le service utilise Lumo, l'assistant d'intelligence artificielle de l'entreprise. Le navigateur de l'utilisateur chiffre les textes et les documents avant de les transmettre sur Internet. Bien que le serveur de Proton doive déchiffrer les éléments pour effectuer la traduction, les résultats sont immédiatement rechiffrés avant d'être renvoyés. De plus, l'entreprise affirme qu'elle ne conserve aucun journal de connexion côté serveur et qu'elle n'utilise pas les données des utilisateurs pour entraîner ses modèles d'intelligence artificielle.",
-   "Cette approche vise à rassurer les internautes et les professionnels qui hésitent à confier des documents sensibles, comme des dossiers médicaux ou des contrats financiers, à des traducteurs traditionnels. Proton indique avoir développé cet outil pour répondre à ses propres besoins internes, gérant des filiales dans de nombreux pays sans souhaiter exposer ses données d'entreprise.",
-   "Le service est d'ores et déjà accessible sur le web. Sans compte, il est possible de traduire gratuitement jusqu'à 2 000 caractères par requête, une limite qui passe à 5 000 caractères pour les utilisateurs enregistrés et jusqu'à 10 000 caractères pour les abonnés payants. Une API est également mise à disposition des développeurs. Si la demande est suffisante, Proton envisage de concevoir des applications mobiles dédiées à l'avenir."
-  ],
-  "lexique": [
-   {
-    "terme": "Chiffrement de bout en bout",
-    "definition": "Procédé cryptographique qui garantit que seules les personnes communiquant peuvent lire les messages ou les données échangées."
-   },
-   {
-    "terme": "API",
-    "definition": "Interface de programmation permettant à des logiciels tiers d'interagir avec un service ou une application."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.elsassur.fr/img/auto/proton.png",
-   "credit": "Photo : elsassur.fr",
-   "lien": "https://www.elsassur.fr/devis-assurance-auto/1/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le navigateur chiffre les données de l'utilisateur avant de les envoyer au serveur de traduction. Le serveur déchiffre les données pour les traduire via l'IA Lumo, puis les rechiffre pour le retour vers l'appareil de l'utilisateur.",
-   "innovation": "Un service de traduction par intelligence artificielle qui garantit un chiffrement des données de bout en bout et refuse l'utilisation des contenus pour l'entraînement des modèles.",
-   "applications": "Traduction sécurisée de documents professionnels, de contrats, de dossiers médicaux ou de textes du quotidien sans exposition des données personnelles.",
-   "limites": "Limitation du nombre de caractères par traduction selon le type de compte, absence d'application mobile dédiée au lancement."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Proton (entreprise)",
-  "lieu": {
-   "nom": "Genève, Suisse",
-   "lat": 46.202,
-   "lon": 6.146,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 69,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 4,
-  "date": "2026-12-21T17:49:44.257Z",
-  "dateOriginale": "2026-12-21T17:42:29.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "TechCrunch - AI",
-    "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
-    "titre": "Proton takes on Google Translate with a privacy-focused translation service",
-    "date": "2026-12-21T17:42:29.000Z",
-    "langue": "en"
-   },
-   {
-    "nom": "TechCrunch",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQYkZDNERUd2d4V3ZQcmFiT0stYnhyWGx3bjJmbG9pYmplNDFUMDFWcXl5MDh2QUFybFBGd3dfTnlqOTd2NWZTamM2SlQ1REVfY01QaVc3UW1ueWtIV2cteHZQVTlPU0Ytd2stdzRCZjFLcEZUcDBTZmJqQXRZdXRDRnpFZENlS2UxaWRwUHZXdTlPYVViVXlVWk5NcGY1M0Y5cU9jdDg0RnNncnBJaV9r?oc=5",
-    "titre": "Proton takes on Google Translate with a privacy-focused translation service",
-    "date": "2026-12-21T17:42:29.000Z",
-    "langue": "en",
-    "extrait": "Proton takes on Google Translate with a privacy-focused translation service. Proton takes on Google Translate with a privacy-focused translation service TechCrunch",
-    "verification": true
-   },
-   {
-    "nom": "The Verge",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPclVOTk9MUTFrTGR3eTlPR09ZUW5wVGdsM1IyQ3J0MGhnb21BN1lUUUpPQU1IMjNwdGUyLXZ3U2g5QXhPdVptamlpZmtNMnZUYURmbjV5RXdjdExzaVF6ajk2dnZ6aXJXZ0VBZTVCblNtdlo1d0tKMXRRN2VKM3g5bGV6WnZvbHY0MHFaSTBvVHlGdElraHkxSHFDTk1pZ0pMb0IyU1VxbHlNZ2s?oc=5",
-    "titre": "Proton built a privacy-focused translation tool.",
-    "date": "2026-12-21T12:00:00.000Z",
-    "langue": "en",
-    "extrait": "Proton built a privacy-focused translation tool.. Proton built a privacy-focused translation tool. The Verge",
-    "verification": true
-   },
-   {
-    "nom": "CyberInsider",
-    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0ycVRCb2gtSHlXaUswc0g0b1VrQUJZc21zOW8xMkI4U0pRWEtSazgxOVNnYWpVaDdZZGNEOFB0dFB6d0tzTnZBZTd2WGxyN0g2NHY5WXV5LUlVaERHVXBsYnQzUHhYOGttdW5xNG1MUzB3ZUtVVWhNbUQzd1M4UQ?oc=5",
-    "titre": "Proton launches privacy-focused translation service supporting 75 languages",
-    "date": "2026-12-21T16:53:38.000Z",
-    "langue": "en",
-    "extrait": "Proton launches privacy-focused translation service supporting 75 languages. Proton launches privacy-focused translation service supporting 75 languages CyberInsider",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 4,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.unitycms.io/images/6Zkout0iqVfBa0sgyDbGfN.jpg",
-    "credit": "Photo : 24heures.ch",
-    "lien": "https://www.24heures.ch/geneve-proton-annonce-investir-100-millions-hors-de-suisse-872894714558",
-    "ia": false
-   },
-   {
-    "url": "https://img.rts.ch/medias/2023/image/bgf17g-26894101.image?w=1280&h=720",
-    "credit": "Photo : rts.ch",
-    "lien": "https://www.rts.ch/info/sciences-tech/13681017-une-entreprise-genevoise-leader-de-la-messagerie-cryptee.html",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.unitycms.io/images/DIchqpviKIhAXyShoIUCVq.jpg",
-    "credit": "Photo : tdg.ch",
-    "lien": "https://www.tdg.ch/surveillance-le-geant-des-mails-cryptes-proton-pret-a-quitter-geneve-947402188210",
-    "ia": false
-   },
-   {
-    "url": "https://pmecdn.protonweb.com/image-transformation/?s=s&image=Zs7_Zdka_F0_Tc_G_Jd_AH_mail_for_business_thumbnail_18d579c4c3.png",
-    "credit": "Photo : proton.me",
-    "lien": "https://proton.me/fr/business/mail",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "0b466d41c7",
-  "titre": "Bluetooth 7.0 : le standard HDT prêt à doper les objets connectés",
-  "titreOriginal": "Bluetooth 7.0 : pourquoi Google a une longueur d’avance sur Apple et Samsung",
-  "chapo": "La nouvelle norme Bluetooth 7.0 introduit le protocole HDT, promettant un débit multiplié par quatre pour les futurs appareils.",
-  "resume": "Finalisée fin 2026, la spécification Bluetooth 7.0 intègre le mode High Data Throughput (HDT), capable d'atteindre 7,5 Mbps. Cette évolution technologique est conçue pour répondre aux besoins en données des futurs périphériques comme les lunettes IA et les écouteurs dotés de caméras.",
-  "corps": [
-   "Le Bluetooth Special Interest Group (SIG) a officiellement finalisé la spécification Bluetooth Core 7.0 en novembre 2026. L'innovation majeure de cette version est le mode « High Data Throughput » (HDT). Alors que les standards actuels plafonnent à 2 Mbps, cette nouvelle technologie permet d'atteindre un débit de 7,5 Mbps, soit une augmentation significative de la vitesse de transfert de données sans fil.",
-   "L'adoption de cette norme ne se limite pas à une simple mise à jour logicielle : elle nécessite une nouvelle architecture matérielle au niveau de la puce radiofréquence (RF) des appareils. Cette contrainte technique explique pourquoi l'intégration du Bluetooth 7.0 sera progressive et dépendra des cycles de renouvellement matériel des constructeurs de smartphones et de périphériques.",
-   "L'enjeu principal du Bluetooth 7.0 dépasse le cadre de l'audio haute fidélité sans perte. Le débit accru est spécifiquement taillé pour les besoins des nouvelles catégories d'appareils connectés attendues pour 2027, notamment les lunettes de réalité augmentée intégrant de l'intelligence artificielle et les écouteurs équipés de caméras, qui nécessitent une bande passante plus large pour transmettre des flux de données importants.",
-   "La stratégie d'adoption varie selon les acteurs majeurs du secteur. Si Google, grâce à son historique d'intégration rapide des nouvelles normes Bluetooth, semble bien positionné pour adopter cette technologie, Apple privilégie une approche plus mesurée. La firme à la pomme attend généralement de synchroniser l'intégration de nouvelles puces réseau avec le lancement de ses propres périphériques avancés, comme ses futurs projets de lunettes connectées."
-  ],
-  "lexique": [
-   {
-    "terme": "Bluetooth SIG",
-    "definition": "Le Bluetooth Special Interest Group est l'organisme qui supervise le développement des normes Bluetooth et l'octroi des licences aux fabricants."
-   },
-   {
-    "terme": "HDT (High Data Throughput)",
-    "definition": "Mode de transmission de données à haut débit introduit avec le Bluetooth 7.0, permettant d'atteindre 7,5 Mbps."
-   },
-   {
-    "terme": "Puce radiofréquence (RF)",
-    "definition": "Composant électronique essentiel à la communication sans fil, chargé de convertir les signaux numériques en ondes radio et inversement."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Bluetooth_headset.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "credit": "Ed g2s — CC BY-SA 3.0, via Wikimedia Commons",
-   "lien": "https://commons.wikimedia.org/wiki/File:Bluetooth_headset.jpg",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le Bluetooth 7.0 utilise le mode HDT (High Data Throughput) pour atteindre un débit de 7,5 Mbps, contre 2 Mbps pour les versions précédentes, nécessitant une nouvelle architecture de puce radiofréquence.",
-   "innovation": "Multiplication par près de quatre du débit de transmission de données sans fil, permettant des usages plus intensifs en données.",
-   "applications": "Lunettes IA, écouteurs équipés de caméras, transfert rapide de données, audio sans fil haute fidélité.",
-   "limites": "Nécessite une nouvelle architecture matérielle (puce radiofréquence) et dépend des cycles de lancement des constructeurs."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Bluetooth",
-  "lieu": {
-   "nom": "Kirkland, États-Unis",
-   "lat": 47.681,
-   "lon": -122.209,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": true,
-  "score": 61,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-21T17:39:59.614Z",
-  "dateOriginale": "2026-12-21T17:30:24.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/actualites/point-tech-quand-votre-telephone-sera-t-il-equipe-du-bluetooth-7-0-510678.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Bluetooth 7.0 : pourquoi Google a une longueur d’avance sur Apple et Samsung",
-    "date": "2026-12-21T17:30:24.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "ZDNET",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNeGRLNUNJQlJ6cVZLbTlWbHJHRkd5eU1jd2RWRTllem9TMDdnZ0t2bnRzNzNZMEo1eko4TGxMLTlIN0ZVWElhbHpPdHV5dDBoNmFCTGJ2U3pibG5uWVVOc0YyZUdOWmtQQUx5amc3T05YYTVpaDZFeXlVdTZGa2d3bGl6VjVoajBKUHZQNzNsaFhOakdZVTJwVXBETzZSYWk3VWwwaGRyWGJZRDRwdmc?oc=5",
-    "titre": "Bluetooth 7.0 : pourquoi Google a une longueur d’avance sur Apple et Samsung",
-    "date": "2026-12-21T17:30:24.000Z",
-    "langue": "fr",
-    "extrait": "Bluetooth 7.0 : pourquoi Google a une longueur d’avance sur Apple et Samsung. Bluetooth 7.0 : pourquoi Google a une longueur d’avance sur Apple et Samsung ZDNET",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/esupport/esupport-pages/windows-11-settings-bluetooth-devices.png",
-    "credit": "Photo : dell.com",
-    "lien": "https://www.dell.com/support/contents/fr-dj/article/product-support/self-support-knowledgebase/mouse-keyboard-touchpad/set-up-your-mouse",
-    "ia": false
-   },
-   {
-    "url": "https://www.pngarts.com/files/3/Bluetooth-PNG-Photo.png",
-    "credit": "Photo : pngarts.com",
-    "lien": "https://www.pngarts.com/explore/74560",
-    "ia": false
-   },
-   {
-    "url": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/esupport/esupport-pages/ubuntu-settings-bluetooth.png",
-    "credit": "Photo : dell.com",
-    "lien": "https://www.dell.com/support/contents/en-pk/article/product-support/self-support-knowledgebase/networking-wifi-and-bluetooth/pair-bluetooth-devices-windows-ubuntu",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/mJVFnqx9L9YUjv57EnnKag-2560-80.jpg",
-    "credit": "Photo : techradar.com",
-    "lien": "https://www.techradar.com/audio/hi-fi/aptx-unpacked-your-guide-to-using-qualcomms-bluetooth-codecs-and-the-devices-that-support-them",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "2c04664b54",
-  "titre": "OpenAI dévoile GPT-Ada, son nouveau modèle d'IA ultra-puissant réservé aux géants de la tech",
-  "titreOriginal": "Après Anthropic, OpenAI verrouille à son tour : GPT-Ada, son nouveau modèle, ne sera pas pour vous",
-  "chapo": "Réservé aux entreprises du programme Voyager, le modèle GPT-Ada d'OpenAI s'attaque à la conception de puces et à l'optimisation logicielle de haut niveau.",
-  "resume": "OpenAI a annoncé le lancement de Voyager, un programme très exclusif donnant accès à un nouveau modèle d'intelligence artificielle nommé GPT-Ada. Conçu pour des tâches complexes de recherche et développement comme la création de microprocesseurs ou l'optimisation de GPU, ce modèle ne sera pas disponible pour le grand public. Des partenaires comme AMD et Epic Games testent déjà ses capacités d'ingénierie avancées.",
-  "corps": [
-   "OpenAI franchit une nouvelle étape dans la segmentation de ses technologies en introduisant GPT-Ada, un modèle de frontière baptisé en hommage à la pionnière de l'informatique Ada Lovelace. Contrairement aux versions précédentes intégrées à ChatGPT, ce modèle n'est absolument pas destiné aux utilisateurs individuels ni aux abonnés classiques. Il est exclusivement déployé dans le cadre d'un nouveau programme baptisé Voyager, qui sélectionne scrupuleusement les entreprises et laboratoires autorisés à l'exploiter.",
-   "Pour accéder à GPT-Ada, les entreprises candidates doivent soumettre des projets de recherche et développement à fort impact. Le modèle s'illustre déjà dans des applications industrielles exigeantes, allant de la conception assistée de microprocesseurs à l'optimisation de code bas niveau pour processeurs graphiques. Des acteurs majeurs tels qu'AMD, Epic Games, Shopify, Diode Computers et Higgsfield figurent parmi les premiers partenaires à l'expérimenter.",
-   "Les performances rapportées par la société et validées par le cabinet d'analyse SemiAnalysis font état d'avancées spectaculaires. Lors de tests de conception matérielle, GPT-Ada a réussi à dessiner de zéro des cœurs de processeurs RISC-V 64 bits affichant un débit cinq fois supérieur aux cœurs de référence. Dans le domaine du calcul haute performance, l'optimisation du code GPU réalisée par l'IA permettrait de réduire la facture d'infrastructure matérielle de 100 à 28 millions de dollars pour un même volume de traitement.",
-   "Cette sélectivité s'explique à la fois par des motifs économiques et sécuritaires. D'une part, le coût d'inférence de GPT-Ada est particulièrement élevé, incitant OpenAI à négocier des contrats sur mesure ou des partenariats stratégiques d'envergure. D'autre part, selon la grille d'évaluation des risques de l'entreprise, le modèle atteint un niveau de capacité jugé « critique » en cybersécurité et « élevé » en biochimie ainsi qu'en auto-amélioration logicielle, imposant un contrôle strict de son déploiement."
-  ],
-  "lexique": [
-   {
-    "terme": "RISC-V",
-    "definition": "Une architecture de jeu d'instructions pour processeurs informatique open source et libre de droits, largement utilisée dans l'industrie des semi-conducteurs."
-   },
-   {
-    "terme": "Inférence",
-    "definition": "La phase durant laquelle un modèle d'intelligence artificielle entraîné exécute des calculs pour répondre à une requête utilisateur."
-   },
-   {
-    "terme": "GPU",
-    "definition": "Processeur graphique conçu pour exécuter en parallèle de grands volumes de calculs informatiques, essentiel à l'entraînement et à l'exécution de l'IA."
-   }
-  ],
-  "videos": [
-   "nYwRdmvpx8E"
-  ],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2488774/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-645424-apres-anthropic-openai-verrouille-a-son-tour-gpt-ada-son-nouveau-modele-ne-sera-pas-pour-vous.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "GPT-Ada fonctionne comme un modèle d'IA à fort effort de raisonnement, accessible via des API spécifiques, l'environnement Codex ou des partenariats directs d'ingénierie. Il traite des requêtes complexes nécessitant la génération et l'analyse de structures matérielles ou logicielles avancées.",
-   "innovation": "Le modèle démontre une capacité inédite à concevoir directement de l'architecture matérielle fonctionnelle (comme des cœurs de processeurs RISC-V) et à réécrire du code GPU bas niveau pour diviser par plus de trois les besoins en matériel informatique.",
-   "applications": "Conception de puces électroniques et de processeurs, optimisation d'infrastructures de calcul intensif, développement de moteurs logiciels, animation 3D, robotique et création de jeux vidéo.",
-   "limites": "Inaccessible au grand public et aux développeurs indépendants, coût d'exploitation très élevé, et restrictions d'usage liées à des risques élevés identifiés en cybersécurité."
-  },
-  "format": "complet",
-  "sujetWikipedia": "OpenAI",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.6-flash",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": true,
-  "score": 78,
-  "niveau": "exceptionnel",
-  "meconnue": false,
-  "nbSources": 3,
-  "date": "2026-12-21T17:30:52.524Z",
-  "dateOriginale": "2026-12-21T17:25:00.000Z",
-  "majLe": "2026-12-23T07:22:39.538Z",
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/actualite-645424-apres-anthropic-openai-verrouille-a-son-tour-gpt-ada-son-nouveau-modele-ne-sera-pas-pour-vous.html",
-    "titre": "Après Anthropic, OpenAI verrouille à son tour : GPT-Ada, son nouveau modèle, ne sera pas pour vous",
-    "date": "2026-12-21T17:25:00.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Clubic.com",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNdXM2MDJZYVJ1SFE1SXJTVDVFR1NYaXFJejNFZU1qRTVFWk9QZVYzYWJVNUNIay1uZlJmTGtDbjA0bERqaDR2elVsaVdXSHA2VENFT3doTm5XeUxJTjlxT0xFM0dybmZtdjNiZTRmRFpfVTlEVkhxRXQ2b1AxV3RKS084RDZ2emZQaGVfYUJOZzJQcnJ2S0h1VEVNcHFjU3dibHh6ZlJ6Z2pPRFNKaERqVHBwN01OeGtseGZwTmhfREx4WXlJMmlydU50LUtwY2lyazVfUQ?oc=5",
-    "titre": "Après Anthropic, OpenAI verrouille à son tour : GPT-Ada, son nouveau modèle, ne sera pas pour vous",
-    "date": "2026-12-21T17:25:00.000Z",
-    "langue": "fr",
-    "extrait": "Après Anthropic, OpenAI verrouille à son tour : GPT-Ada, son nouveau modèle, ne sera pas pour vous. Après Anthropic, OpenAI verrouille à son tour : GPT-Ada, son nouveau modèle, ne sera pas pour vous Clubic.com",
-    "verification": true
-   },
-   {
-    "nom": "Next",
-    "url": "https://next.ink/brief-article/gpt-ada-le-nouveau-modele-ia-dopenai-tres-vip/",
-    "titre": "☕️ GPT-Ada, le nouveau modèle IA d’OpenAI très VIP",
-    "date": "2026-12-23T07:18:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 3,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/dce7bf352488774/3344x1882/smart/openai-voyager-gpt-ada.png",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645424-apres-anthropic-openai-verrouille-a-son-tour-gpt-ada-son-nouveau-modele-ne-sera-pas-pour-vous.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/ea2d790e2485267/2500x1406/smart/openai-anthropic-claude.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645424-apres-anthropic-openai-verrouille-a-son-tour-gpt-ada-son-nouveau-modele-ne-sera-pas-pour-vous.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2488534/raw.webp?fit=smartCrop&width=720&height=300&hash=28d3f9b3694dbda88e7076e99ee51b1b3c91a538",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645424-apres-anthropic-openai-verrouille-a-son-tour-gpt-ada-son-nouveau-modele-ne-sera-pas-pour-vous.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2488564/raw.webp?fit=smartCrop&width=720&height=300&hash=e4d56f89c5c6a43c70d562a2becc2ef97a3eda9a",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/actualite-645424-apres-anthropic-openai-verrouille-a-son-tour-gpt-ada-son-nouveau-modele-ne-sera-pas-pour-vous.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
  }
 ]
