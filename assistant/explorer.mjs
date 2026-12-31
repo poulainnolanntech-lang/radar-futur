@@ -52,7 +52,7 @@ Règles : "evolution" (une grandeur suivie dans le temps : chiffre d'affaires, v
 }
 
 export function consigneDuel() {
-  return `Tu es le rédacteur en chef d'un magazine tech, en français. On te donne deux produits, souvent de deux époques différentes (ex. un téléphone de 2010 et un de 2026).
+  return `Tu es le rédacteur en chef d'un magazine tech, en français. On te donne deux produits, souvent de deux époques différentes (ex. un téléphone de 2010 et un d'aujourd'hui).
 Écris un VOYAGE DANS LE TEMPS qui les compare de façon vivante et précise, avec des chiffres exacts (fiches techniques réelles ; si tu ne sais pas, laisse vide).
 Réponds UNIQUEMENT en JSON strict, dans cet ordre :
 {
@@ -71,7 +71,7 @@ export async function dossierExploration(sujet, { tavilyCle = '', etape = () => 
   etape(`Lecture de Wikipédia et des sources sur « ${sujet} »…`);
   const [wiki, web] = await Promise.all([
     wikipedia(sujet).catch(() => null),
-    rechercheWeb([`${sujet} histoire chiffres clés`, `${sujet} actualité 2026`], { tavilyCle, n: 8 }).catch(() => [])
+    rechercheWeb([`${sujet} histoire chiffres clés`, `${sujet} actualité ${new Date().getFullYear()}`], { tavilyCle, n: 8 }).catch(() => [])
   ]);
   etape(`${[wiki && 'Wikipédia', web.length && `${web.length} page${web.length > 1 ? 's' : ''} web`].filter(Boolean).join(' et ') || 'Peu de sources'} : l’IA écrit la frise, les chapitres et les chiffres…`);
   return { wiki, web };
@@ -208,7 +208,7 @@ export function nettoyerQuestions(r, prefixe = 'q') {
 
 export function consigneResultat() {
   return `Tu es un conseiller d'achat expert et honnête, en français. À partir des réponses du lecteur et des sources (prix et modèles actuels), recommande les produits qui lui conviennent VRAIMENT.
-Uniquement des modèles qui existent et sont achetables aujourd'hui (fin 2026) ; prix réalistes en euros ; si les sources ne donnent pas de prix, indique une fourchette prudente.
+Uniquement des modèles qui existent et sont achetables aujourd'hui (${new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}) ; prix réalistes en euros ; si les sources ne donnent pas de prix, indique une fourchette prudente.
 Réponds en JSON strict :
 {"profil":"son profil en une phrase, en le tutoyant pas : vouvoiement","criteres":[{"nom":"","poids":0à100}],
  "recommandations":[ 3 { "nom":"modèle précis","prix":"≈ 899 €","score":0à100,"titre":"Le meilleur choix pour vous / Le plus économique / L'option premium","pourquoi":["3 raisons liées à SES réponses"],"compromis":"ce qu'il faut accepter","idealSi":"une phrase","notes":{"critère":0à10} } ],

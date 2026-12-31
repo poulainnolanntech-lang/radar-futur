@@ -168,7 +168,7 @@
     const h = historique.lire();
     main.innerHTML = `<div class="ex-accueil">
       <header class="ex-accueil-tete">
-        <div class="ex-annees" aria-hidden="true"><span>1938</span><span>1976</span><span>1998</span><span>2007</span><span>2026</span></div>
+        <div class="ex-annees" aria-hidden="true"><span>1938</span><span>1976</span><span>1998</span><span>2007</span><span>${new Date().getFullYear()}</span></div>
         <h1>Explorer</h1>
         <p>Une entreprise, un produit, une technologie : l’IA en fait un voyage visuel, de la première idée à aujourd’hui. Frise, chiffres, coulisses, anatomie.</p>
         <div class="segments ex-modes" role="group" aria-label="Type d’exploration"><button type="button" data-mode="sujet" aria-pressed="true">Explorer un sujet</button><button type="button" data-mode="duel" aria-pressed="false">Voyage dans le temps</button></div>

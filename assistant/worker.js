@@ -538,7 +538,7 @@ Réponds en JSON : {"titre":"","intro":"2 phrases","etapes":[{"date":"","titre":
     const produit = coupe(corps.produit, 80).trim(); if (produit.length < 2) throw new Error('Dites-nous ce que vous cherchez');
     etape('Recherche des modèles et des prix actuels…');
     const reponses = coupe(JSON.stringify(corps.reponses || {}), 4000);
-    const web = await rechercheWeb([`meilleur ${produit} 2026 comparatif`, `${produit} prix guide d'achat 2026`], { tavilyCle: env.TAVILY_API_KEY, n: 8 }).catch(() => []);
+    const web = await rechercheWeb([`meilleur ${produit} ${new Date(Date.now() - 45 * 864e5).getFullYear()} comparatif`, `${produit} prix guide d'achat ${new Date(Date.now() - 45 * 864e5).getFullYear()}`], { tavilyCle: env.TAVILY_API_KEY, n: 8 }).catch(() => []);
     etape(web.length ? `Je lis ${sitesLus(web)}, puis je choisis pour vous…` : 'Rien d’utile sur Internet : je choisis avec ce que je sais…');
     const t = await diffuserIA(env, [{ role: 'system', content: consigneResultat() }, { role: 'user', content: `Produit recherché : ${produit}\n\nRéponses du lecteur :\n${reponses}\n\nSources récentes :\n${web.map(w => `- ${w.titre} (${w.url}) : ${coupe(w.texte || w.contenu || '', 700)}`).join('\n') || '(aucune)'}` }], { max: 3200, niveau: 'fort' }, m => { if (m) etape({ morceau: 'r', t: m }); });
     const r = nettoyerResultat(jsonPartiel(t));

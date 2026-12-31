@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { CATEGORIES, categorie, devinerCategorie, categoriesPourSite } from '../../assistant/categories.mjs';
 import { ficheComplete, mesurer, identifiantProduit, correspondance, autreVersion, presse, sansAccents } from '../../assistant/enquete.mjs';
 import { appelerEtage } from './ia.mjs';
-import { classerSorties } from './sorties.mjs';
+import { classerSorties, mediasQuiOntTeste } from './sorties.mjs';
 import { lirePrix, appliquerPrix, lireFiches, appliquerFiches } from './prix-lancement.mjs';
 
 const lireJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
@@ -70,7 +70,7 @@ export async function majCatalogue({ racine, dossierDonnees, etat, reglages, jou
     const c = aRegarder[0];
     E.classements[c.id] = jour();
     try {
-      const titres = [...await presse(`meilleur ${c.singulier} 2026`), ...await presse(`test ${c.singulier}`)].map(t => t.titre).filter((t, i, l) => l.indexOf(t) === i).slice(0, 30);
+      const titres = [...await presse(`meilleur ${c.singulier} ${new Date(Date.now() - 45 * 864e5).getFullYear()}`), ...await presse(`test ${c.singulier}`)].map(t => t.titre).filter((t, i, l) => l.indexOf(t) === i).slice(0, 30);
       if (titres.length) {
         const r = await appelerEtage(reglages, 'outil', `On te donne des titres d'articles de la presse française sur les ${c.nom.toLowerCase()}.
 Extrais les modèles PRÉCIS de produits cités (nom commercial complet avec la marque, ex. « Samsung Galaxy S26 Ultra »), uniquement de la catégorie ${c.nom}, sortis depuis 2024 et DÉJÀ commercialisés en France (pas de rumeur ni de modèle seulement annoncé ou attendu).
@@ -90,8 +90,11 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
   for (const c of CATEGORIES) for (const f of fiches[c.id]) if (melangee(f) && (E.echecs[f.id] || 0) < 2 && !enFile(f.nom, c.id)) E.file.unshift({ nom: f.nom, cat: c.id, origine: 'rafraichissement' });
   // un produit à venir change vite : relu chaque semaine, et tout de suite si on ne sait pas encore s'il est annoncé par la marque ou seulement une rumeur
   E.avenirVus = E.avenirVus || {};
-  const aRelire = CATEGORIES.flatMap(c => fiches[c.id].filter(f => f.aVenir && !enFile(f.nom, c.id) && Date.parse(E.avenirVus[f.id] || 0) < Date.now() - 7 * 864e5 && (typeof f.officiel !== 'boolean' || Date.parse(f.majLe || 0) < Date.now() - 7 * 864e5)).map(f => ({ f, cat: c.id })))[0];
-  if (aRelire) { E.avenirVus[aRelire.f.id] = new Date().toISOString(); E.file.unshift({ nom: aRelire.f.nom, cat: aRelire.cat, origine: 'rafraichissement' }); }
+  const an = `${new Date().getFullYear()}`, perime = d => Date.parse(d || 0) < Date.now() - 7 * 864e5;
+  // « sorti en 2026 » sans mois, sans prix vérifié et sans test : on relit une fois, c'est souvent une rumeur mal datée
+  const douteux = f => !f.aVenir && f.specs?.sortie === an && !f.prixSource && f.note === null && mediasQuiOntTeste(f) < 3;
+  const aRelire = CATEGORIES.flatMap(c => fiches[c.id].filter(f => !enFile(f.nom, c.id) && (f.aVenir ? perime(E.avenirVus[f.id]) && (typeof f.officiel !== 'boolean' || perime(f.majLe)) : douteux(f) && perime(E.avenirVus[`date:${f.id}`]))).map(f => ({ f, cat: c.id })))[0];
+  if (aRelire) { E.avenirVus[aRelire.f.aVenir ? aRelire.f.id : `date:${aRelire.f.id}`] = new Date().toISOString(); E.file.unshift({ nom: aRelire.f.nom, cat: aRelire.cat, origine: 'rafraichissement' }); }
   while (faites < R.parPassage && E.n < R.maxParJour && tempsRestant()) {
     let x = E.file.shift();
     if (!x) {
@@ -119,7 +122,7 @@ Ignore les noms vagues (« iPhone », « un smartphone Xiaomi »). Réponds en J
       const i = liste.findIndex(f => f.id === fiche.id || f.id === identifiantProduit(x.nom));
       if (i >= 0) {
         // une mise à jour complète la fiche, elle ne lui retire jamais une information
-        const cf = categorie(x.cat), avant = liste[i]; if (!melangee(avant)) fiche.specs = { ...avant.specs, ...fiche.specs };
+        const cf = categorie(x.cat), avant = liste[i]; if (!melangee(avant)) { fiche.specs = { ...avant.specs, ...fiche.specs }; if (/^\d{4}$/.test(fiche.specs.sortie) && /^\d{4}-/.test(avant.specs?.sortie)) fiche.specs.sortie = avant.specs.sortie; if (avant.aVenir) fiche.aVenir = true; }   // une année seule ne remplace pas un mois précis
         Object.assign(fiche, mesurer(cf, fiche.specs), { id: avant.id, nom: avant.nom, manquants: cf.specs.filter(k => fiche.specs[k.cle] === undefined).map(k => k.nom), ajouteLe: avant.ajouteLe }); if (!fiche.image && avant.image) fiche.image = avant.image;
         liste[i] = fiche;
       } else { fiche.ajouteLe = fiche.majLe; liste.push(fiche); }

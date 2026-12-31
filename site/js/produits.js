@@ -271,7 +271,7 @@
     const k = numero(f.nom); if (!k) return null;
     return fiches.filter(x => !x.aVenir && x.id !== f.id).map(x => ({ x, k: numero(x.nom) })).filter(y => y.k && y.k.suite === k.suite && (y.k.famille === k.famille || y.k.famille.endsWith(' ' + k.famille) || k.famille.endsWith(' ' + y.k.famille)) && y.k.n < k.n && y.k.n >= k.n - 3).sort((a, b) => b.k.n - a.k.n)[0]?.x || null;
   }
-  const dansCombien = sortie => { const m = String(sortie || '').match(/^(\d{4})-(\d\d)$/); if (!m) return ''; const d = new Date(), n = (+m[1] - d.getFullYear()) * 12 + +m[2] - 1 - d.getMonth(); return n <= 0 ? 'ce mois-ci' : n === 1 ? 'le mois prochain' : `dans ${n} mois`; };
+  const dansCombien = sortie => { const m = String(sortie || '').match(/^(\d{4})-(\d\d)$/); if (!m) return ''; const d = new Date(), n = (+m[1] - d.getFullYear()) * 12 + +m[2] - 1 - d.getMonth(); return n < 0 ? '' : !n ? 'ce mois-ci' : n === 1 ? 'le mois prochain' : `dans ${n} mois`; };
   const article = nom => /^(i(phone|pad|mac)|[aeiouyéè])/i.test(nom) && !/^(one|ui)/i.test(nom) ? `l’${nom}` : `le ${nom}`, sansMarque = nom => court(nom).replace(/^(Samsung|Apple|Google|Xiaomi) /, '');
   // « 48 MP » et « 48 Mpx », « FHD+ » et « FHD+ (1080p) » : la même chose écrite autrement
   const pareil = (a, b) => { const [x, y] = [a, b].map(t => R().norm(String(t)).replace(/\bmp\b/g, 'mpx').replace(/[^a-z0-9.,+]+/g, ' ').trim()); return x === y || typeof a === 'string' && typeof b === 'string' && Math.min(x.length, y.length) > 2 && (x.includes(y) || y.includes(x)); };

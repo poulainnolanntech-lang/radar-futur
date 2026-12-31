@@ -22,10 +22,12 @@ export function classerSorties(cat, liste, mois = new Date().toISOString().slice
   for (const f of liste) { const s = String(f.specs?.sortie || ''); if (s && !/^20\d{2}(-(0[1-9]|1[0-2]))?$/.test(s)) delete f.specs.sortie; }
   for (const f of liste) { const k = numero(f.nom), s = String(f.specs?.sortie || ''); if (k && (s && s <= mois || mediasQuiOntTeste(f) >= 3)) max[k[0]] = Math.max(max[k[0]] || 0, k[1]); }
   for (const f of liste) {
-    const s = String(f.specs?.sortie || ''), k = numerote && numero(f.nom), teste = mediasQuiOntTeste(f) >= 3, futur = s && (s.length === 4 ? s > mois.slice(0, 4) : s > mois);
+    const s = String(f.specs?.sortie || ''), k = numerote && numero(f.nom), teste = mediasQuiOntTeste(f) >= 3, an = mois.slice(0, 4), flou = !s || s === an, futur = s && (s.length === 4 ? s > an : s > mois);
+    // le 1er janvier, « 2027 » ou « 2027-01 » ne veut pas encore dire « en vente » : il faut une date passée, une annonce ou des tests
+    const encore = f.aVenir && (flou || s === mois || f.officiel === false), rumeur = f.officiel === false && flou && !f.prixSource;
     const jamaisSorti = !s && !f.specs?.prix && !(f.notesPresse || []).length && k && max[k[0]] && k[1] > max[k[0]];
     if (teste && futur) delete f.specs.sortie;   // la date lue est fausse : elle sera cherchée à nouveau
-    f.aVenir = !teste && (futur || jamaisSorti) || undefined;
+    f.aVenir = !teste && !!(futur || encore || rumeur || jamaisSorti) || undefined;
     if (f.aVenir) { f.noteAttendue = f.note ?? f.noteAttendue; f.note = null; } else { delete f.officiel; if (f.note === null && f.noteAttendue) f.note = f.noteAttendue; delete f.noteAttendue; }
     if (f.aVenir && !s && !f.officiel && k && max[k[0]] && k[1] > max[k[0]] + 1) absents.push(f.id);
   }
