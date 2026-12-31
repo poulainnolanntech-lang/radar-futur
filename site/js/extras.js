@@ -1016,6 +1016,8 @@
     const baisse = e.lancement && meilleur ? Math.round((1 - meilleur.prix / e.lancement) * 100) : null;
     return { meilleur, plusBas, baisse, recent: recents.length > 0 };
   }
+  /** Le meilleur prix neuf relevé ces 14 jours, ou `null`. */
+  const prixDuJour = async id => { const e = (await chargerPrix())[id]; if (!e?.obs?.length) return null; const r = resumePrix(e); return r.recent ? r.meilleur.prix : null; };
   function courbe(e) {
     const pts = e.obs.map(o => [Date.parse(o.date), o.prix]); if (e.lancement) pts.unshift([pts[0][0] - 864e5 * 3, e.lancement]);
     if (pts.length < 2) return '';
@@ -1121,7 +1123,7 @@
     main.querySelector('.tt-rubs').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; rub = b.dataset.r; n = 80; dessinerRubs(); dessiner(); };
     plus.onclick = e => { if (e.target.closest('button')) { n += 100; dessiner(); } };
   }
-  window.RFExtras = { pages: { brief: pageBrief, actus: pageToutes, suivis: pageSuivis, carte: pageCarte, histoire: pageHistoire, prix: pagePrix, stories: () => { location.hash = '#/'; setTimeout(() => { const g = groupesStories(); if (g.length) ouvrirStories(g, 0); }, 300); } }, accueil, boutonSuivre, suivis, frise, blocPrix };
+  window.RFExtras = { prixDuJour, pages: { brief: pageBrief, actus: pageToutes, suivis: pageSuivis, carte: pageCarte, histoire: pageHistoire, prix: pagePrix, stories: () => { location.hash = '#/'; setTimeout(() => { const g = groupesStories(); if (g.length) ouvrirStories(g, 0); }, 300); } }, accueil, boutonSuivre, suivis, frise, blocPrix };
   const demarrer = () => { reglagesAlertes(); dictee(); document.getElementById('barre-tout')?.addEventListener('click', menuTout); setTimeout(entretenirAlertes, 4000); };
   new MutationObserver(() => { if (document.getElementById('assistant-form') && !document.querySelector('.x-micro')) dictee(); }).observe(document.body, { childList: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();

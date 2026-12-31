@@ -3536,3 +3536,40 @@ html.derriere body > *:not(.demarrage) { visibility: hidden; } html.derriere .au
   .av-infos { grid-template-columns: 1fr 1fr; gap: 10px; } .av-infos li { padding: 14px; } .av-actus { grid-template-columns: 1fr; }
   .av-dernier { gap: 14px; padding: 14px; } .av-dernier .vignette { --t: 92px !important; } .av-dernier b { font-size: 1.08rem; }
 }
+
+/* ---------- Fiche produit : « Est-il fait pour vous ? » et « Quelle version prendre ? » ---------- */
+.ach-ligne { margin-top: 14px; }
+.ach-ligne > span { display: block; margin-bottom: 8px; font-size: .88rem; font-weight: 600; color: var(--doux); }
+.ach-puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.ach-puces .puce { cursor: pointer; transition: transform .18s; }
+.ach-puces .puce:active { transform: scale(.95); }
+.ach-avis { --ton: var(--doux); margin-top: 18px; padding: 18px; border-radius: 18px; background: color-mix(in srgb, var(--ton) 10%, transparent); border: 1px solid color-mix(in srgb, var(--ton) 28%, transparent); }
+.ach-avis.e-oui { --ton: #21a366; } .ach-avis.e-moyen { --ton: #d58a16; } .ach-avis.e-non { --ton: #d9483b; }
+.ach-tete { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; line-height: 1.25; }
+.ach-tete i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--ton); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ton) 22%, transparent); margin: 0 4px 0 5px; }
+.ach-avis > p { margin-top: 8px; color: var(--doux); }
+.ach-avis ul { list-style: none; display: grid; gap: 10px; margin: 14px 0 0; padding: 0; }
+.ach-avis li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; padding-left: 14px; border-left: 3px solid var(--sens, #21a366); }
+.ach-avis li.moyen { --sens: #d58a16; } .ach-avis li.mal { --sens: #d9483b; }
+.ach-avis li span { font-weight: 700; } .ach-avis li small { font-weight: 500; color: var(--tres-doux); }
+.ach-avis li em { grid-column: 1 / -1; font-style: normal; font-size: .88rem; color: var(--doux); }
+.ach-mieux { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 14px 10px 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--ligne); color: var(--texte); }
+.ach-mieux > span:last-child { min-width: 0; display: grid; gap: 1px; } .ach-mieux small, .ach-mieux em { font-style: normal; font-size: .85rem; color: var(--doux); }
+.ach-tete-v { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .ach-tete-v h2 { margin: 0; }
+.ach-versions .erreur { margin-top: 12px; }
+.ach-moment { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.ach-moment > div { display: grid; align-content: start; gap: 3px; padding: 14px 16px; border-radius: 16px; background: var(--surface-2, var(--accent-voile)); }
+.ach-moment small { color: var(--doux); font-weight: 600; } .ach-moment b { font-size: 1.35rem; line-height: 1.2; } .ach-moment em { font-style: normal; font-size: .9rem; color: var(--doux); }
+.ach-moment .acheter b { color: #21a366; } .ach-moment .attendre b { color: #d58a16; }
+.ach-liste { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; }
+.ach-liste li { padding: 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--ligne); transition: opacity .25s, transform .25s; }
+.ach-liste li.bonne { border-color: #21a366; box-shadow: 0 0 0 3px color-mix(in srgb, #21a366 20%, transparent); }
+.ach-liste li:not(.bonne) { opacity: .82; }
+.ach-nom { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .ach-nom b { font-size: 1.1rem; } .ach-nom span { font-weight: 700; white-space: nowrap; }
+.ach-verdict { min-height: 1.3em; font-size: .88rem; font-weight: 700; color: var(--doux); } .bonne .ach-verdict { color: #21a366; } .cher:not(.bonne) .ach-verdict { color: #d9483b; }
+.ach-liste p:not(.ach-verdict) { position: relative; margin-top: 8px; padding-left: 24px; font-size: .92rem; }
+.ach-liste p i { position: absolute; left: 0; top: .28em; width: 14px; height: 14px; border-radius: 50%; background: #21a366; } .ach-liste p i.moins { background: #d9483b; }
+.ach-liste p i::before, .ach-liste p i.plus::after { content: ''; position: absolute; inset: 6px 3px; background: #fff; } .ach-liste p i.plus::after { inset: 3px 6px; }
+.ach-liste small { display: block; margin-top: 10px; color: var(--tres-doux); }
+.ach-pourquoi { margin-top: 14px; color: var(--doux); }
+.ach-versions .avertissement { margin-top: 14px; }

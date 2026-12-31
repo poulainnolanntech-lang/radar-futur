@@ -337,6 +337,7 @@
         <div class="pp-chiffres">${f.specs?.prix ? `<span><b>${euro(f.specs.prix)}</b> au lancement${sourcePrix(f) || doute(f, 'prix')}</span>` : ''}${f.specs?.sortie ? `<span>Sorti en <b>${esc(moisLisible(f.specs.sortie))}</b>${doute(f, 'sortie')}</span>` : ''}${confiance(f)}</div>
         <div class="pp-actions">${boutonComparer(f)}${window.RFExtras ? window.RFExtras.boutonSuivre(f.nom, catId, f.id) : ''}<a class="bouton pp-rival" href="#/comparer/${catId}/${encodeURIComponent(f.id)}${sim[0] ? ',' + encodeURIComponent(sim[0].id) : ''}">Comparer avec ${sim[0] ? esc(court(sim[0].nom)) : 'un autre'}</a><button type="button" class="bouton discret" id="pp-partager">Partager</button></div></div>
         <div class="pp-note">${note(f.note, 92) || `<span class="note-vide">${f.aVenir ? 'Pas encore sorti' : 'Note à venir'}</span>`}<small>${f.moyennePresse !== null && f.moyennePresse !== undefined ? `Presse ${String(f.moyennePresse).replace('.', ',')} · IA ${f.noteCriteres !== null && f.noteCriteres !== undefined ? String(f.noteCriteres).replace('.', ',') : '—'}` : 'Note de l’IA'}</small></div></header>
+      <div id="x-achat"></div>
       <div id="x-prix"></div>
       <div class="pp-grille">
         <section class="pp-bloc"><h2>Notes par critère</h2><ul class="notes-criteres">${c.criteres.filter(k => f.notes?.[k.cle] != null).map(k => `<li><span>${esc(k.nom)}</span>${barreNote(f.notes[k.cle])}</li>`).join('') || '<li class="nc">Pas encore assez de tests pour noter ce produit.</li>'}</ul>
@@ -356,6 +357,7 @@
     </article>`;
     document.getElementById('pp-partager').onclick = () => R().partagerLien(f.nom, location.href);
     window.RFExtras?.blocPrix(document.getElementById('x-prix'), f);
+    window.RFAchat?.brancher(document.getElementById('x-achat'), f, c, fiches);
     majBarre();
   }
 
@@ -543,5 +545,5 @@
       <a class="ac-tout" href="#/comparateur">Toutes les catégories</a></div>`;
   }
 
-  window.RFProduits = { article, inexistant, pageInexistante, nomPropre, pageComparateur, pageProduit, pageComparer, pageLabo, blocAccueil, majBarre, index, categories, fichesDe, carteProduit, iconeCat, photoRayon };
+  window.RFProduits = { vignette, article, inexistant, pageInexistante, nomPropre, pageComparateur, pageProduit, pageComparer, pageLabo, blocAccueil, majBarre, index, categories, fichesDe, carteProduit, iconeCat, photoRayon };
 })();

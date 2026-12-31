@@ -12,6 +12,7 @@
 //  - outil       : outils IA des articles (points cles, impact, pour/contre, quiz, contexte, FAQ, traduction, explication)
 import { categorie, CATEGORIES } from './categories.mjs';
 import { organiser, modelesParDefaut, estimer, hautDeGamme, coherence, PAS_TEXTE } from './ia-modeles.mjs';
+import { dossierAchat, consigneAchat, texteAchat, nettoyerAchat } from './achat.mjs';
 import { ficheComplete, mesurer, trouverCategorie, correspondance, identifiantProduit, tavily, wikipedia, rechercheWeb } from './enquete.mjs';
 import { consigneExploration, dossierExploration, texteExploration, nettoyerExploration, consigneDuel, nettoyerDuel, consigneQuestions, nettoyerQuestions, consigneResultat, nettoyerResultat, jsonPartiel, slugExploration } from './explorer.mjs';
 const MODELES = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
@@ -605,6 +606,19 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
     fiche.aLaDemande = true;
     return ecrireCache(cle, { fiche, depuisCatalogue: false, similaires: similaires(index, fiche) });
   }
+  if (action === 'achat') {
+    const cat = categorie(corps.categorie), nom = coupe(corps.produit, 90).trim(), id = identifiantProduit(corps.id || nom);
+    if (!cat || nom.length < 2) throw new Error('Indiquez un produit');
+    const garde = await achatGarde(env, id); if (garde.versions) return garde;
+    const fiche = await ficheCatalogue(env, corps.id || id, cat.id).catch(() => null), sources = await dossierAchat(nom, { tavilyCle: env.TAVILY_API_KEY, etape });
+    if (!sources.length) throw new Error('Aucune page avec un prix fiable pour ce produit en ce moment.');
+    etape('L’IA compare les versions et les prix…');
+    const r = await demanderIA(env, [{ role: 'system', content: consigneAchat(cat, new Date().toISOString().slice(0, 10)) }, { role: 'user', content: texteAchat(nom, fiche, sources) }], { json: true, max: 2600, niveau: 'fort' });
+    const x = nettoyerAchat(r, sources, fiche?.specs?.prix || null);
+    if (!x.versions.length && !x.maintenant) throw new Error('Rien d’assez sûr dans les pages lues. Réessayez dans quelques jours.');
+    await env.MEMOIRE?.put(`achat:${id}`, JSON.stringify(x), { expirationTtl: 259200 }).catch(() => {});
+    return x;
+  }
   if (action === 'verdict') {
     const cat = categorie(corps.categorie);
     const fiches = (Array.isArray(corps.fiches) ? corps.fiches : []).slice(0, 6);
@@ -736,6 +750,8 @@ async function voixDuSite(env, texte, h) {
   throw new Error('La voix du site est très demandée aujourd’hui : réessayez un peu plus tard');
 }
 
+const achatGarde = async (env, id) => { const t = await env.MEMOIRE?.get(`achat:${identifiantProduit(id)}`).catch(() => null); try { return t ? JSON.parse(t) : { vide: true }; } catch { return { vide: true }; } };
+
 export default {
   async fetch(request, env, ctx) {
     const h = entetes(env);
@@ -744,6 +760,8 @@ export default {
     try {
       const corps = await request.json();
       if (corps.action === 'voix') return await voixDuSite(env, corps.texte, h);
+      // Les versions d'un produit déjà cherchées ces trois derniers jours : montrées à l'ouverture de la fiche, sans IA et sans compter dans la limite
+      if (corps.action === 'achat' && corps.memo) return new Response(JSON.stringify(corps.flux ? { fin: await achatGarde(env, corps.id) } : await achatGarde(env, corps.id)) + '\n', { headers: corps.flux ? { ...h, 'Content-Type': 'application/x-ndjson', 'Cache-Control': 'no-store' } : h });
       if (await quotaDepasse(env)) return new Response(JSON.stringify({ erreur: 'Limite de questions atteinte pour aujourd’hui' }), { status: 429, headers: h });
       // Suivi en direct : le site affiche les vraies étapes du travail de l'IA (lignes JSON successives)
       if (corps.flux) {

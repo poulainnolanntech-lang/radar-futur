@@ -47,6 +47,13 @@ await Promise.all(TAILLES.flatMap(l => { const noms = Object.keys(PAGES).filter(
   }
   await ctx.close();
 }));
+// Sur le vrai site : « Quelle version prendre ? » répond-elle, avec des prix sourcés ? (gardé trois jours, donc une seule vraie recherche)
+if (!local) for (const f of [tel[0], index.find(p => p.categorie === 'casque' && p.note && p.prix && !p.aVenir)].filter(Boolean)) {
+  const p = await nav.newPage(); await p.goto(BASE);
+  const x = await p.evaluate(async f => { try { const r = await fetch(window.RADAR_CONFIG.assistant, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'achat', produit: f.nom, categorie: f.categorie, id: f.id }) }); return await r.json(); } catch (e) { return { erreur: String(e) }; } }, f);
+  console.log(`ACHAT ${f.nom} : ${x.erreur || x.versions.map(v => `${v.nom} ${v.prix ?? '?'} € (${v.source?.nom || 'sans source'})`).join(' ; ')}${x.maintenant ? ` | en ce moment ${x.maintenant.prix} € ${x.maintenant.marchand} (${x.maintenant.source.nom})` : ''}${x.moment ? ` | ${x.moment.avis} : ${x.moment.pourquoi}` : ''}${x.choix ? ` | ${x.choix.question} ${x.choix.reponses.map(r => `${r.texte}→${r.version}`).join(', ')}` : ''}`);
+  await p.close();
+}
 await nav.close();
 const ordre = Object.keys(PAGES); bilan.sort((a, b) => ordre.indexOf(a.n) - ordre.indexOf(b.n) || a.l - b.l);
 const texte = bilan.map(b => `${b.err.length ? '!' : ' '} ${String(b.l).padEnd(5)}${b.n.padEnd(12)}${String(b.h).padStart(6)}  ${b.err.join(' | ')}`).join('\n');
