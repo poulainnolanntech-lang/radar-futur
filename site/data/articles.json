@@ -1,5 +1,107 @@
 [
  {
+  "id": "773c2770e0",
+  "titre": "Caisse d'Épargne : une faille sur iPaidThat expose des IBAN d'entreprises",
+  "titreOriginal": "Raison sociale et IBAN exposés : pourquoi la fuite chez la Caisse d’Épargne intéresse les escrocs",
+  "chapo": "Un incident de sécurité sur la plateforme de facturation électronique iPaidThat a potentiellement exposé les numéros de compte de clients professionnels de la Caisse d'Épargne.",
+  "resume": "Le 25 décembre 2026, une faille de sécurité a touché la plateforme iPaidThat, utilisée par la Caisse d'Épargne pour la facturation électronique. Seules les raisons sociales et les IBAN des entreprises clientes sont concernés, sans compromission des mots de passe ou fonds. La banque et son prestataire ont porté plainte et corrigé l'anomalie.",
+  "corps": [
+   "Le 25 décembre 2026, un incident de sécurité a frappé la plateforme iPaidThat, un logiciel de gestion comptable racheté en 2024 par le groupe BPCE. Cette solution est utilisée par la Caisse d'Épargne pour permettre à ses clients professionnels de recevoir des factures électroniques, une obligation légale en vigueur depuis le 1er septembre 2026. L'alerte a été rendue publique le 30 décembre via le site spécialisé FrenchBreaches, cinq jours après les faits, suite à une notification envoyée par la banque à ses clients.",
+   "Selon les explications de la Caisse d'Épargne, la fuite concerne uniquement le nom de l'entreprise et l'IBAN de son compte bancaire. La banque exclut formellement la compromission des identifiants, mots de passe, données de cartes bancaires, soldes ou documents comptables. Elle précise qu'aucun fonds n'a été détourné et qu'aucune opération frauduleuse n'a été constatée à ce jour. Toutefois, le nombre exact d'entreprises touchées n'a pas été communiqué, et la banque parle d'une « exposition potentielle » plutôt que d'une copie avérée des données par un tiers.",
+   "La faille a été corrigée et les accès compromis suspendus par iPaidThat. La banque et son prestataire ont déposé une plainte. Bien que les Banques Populaires, autre réseau du groupe BPCE, utilisent également cette plateforme, rien n'indique à ce stade que leurs clients soient concernés par cette brèche spécifique. L'incident met en lumière les risques liés à la généralisation de la facturation électronique et à la centralisation des données bancaires professionnelles sur des plateformes tierces.",
+   "L'exposition d'un IBAN associé à une raison sociale constitue un risque majeur pour les entreprises. Ces informations permettent à des escrocs de créer de faux RIB « mis à jour » pour détourner les paiements de clients ou de se faire passer pour la banque. La fraude au virement a d'ailleurs atteint 485 millions d'euros en 2025, en hausse de 37 % selon l'Observatoire de la sécurité des moyens de paiement de la Banque de France. Les entreprises concernées sont invitées à vérifier toute demande de changement de coordonnées bancaires et à surveiller leurs relevés pour détecter d'éventuels prélèvements frauduleux.",
+   "Cet incident rappelle l'importance de la cybersécurité dans les chaînes logistiques numériques. Pour se protéger, les professionnels doivent activer la double authentification, utiliser des mots de passe uniques et rester vigilants face aux sollicitations suspectes. En cas de doute, il est recommandé de contacter son interlocuteur habituel via un canal de communication connu et non celui indiqué dans le message suspect, et de signaler tout incident à sa banque ou via la plateforme Perceval."
+  ],
+  "lexique": [
+   {
+    "terme": "IBAN",
+    "definition": "International Bank Account Number, numéro international de compte bancaire unique qui identifie un compte chez une banque spécifique."
+   },
+   {
+    "terme": "Facturation électronique",
+    "definition": "Processus de création, d'envoi et de réception de factures au format numérique structuré, obligatoire en France pour les entreprises depuis 2026."
+   },
+   {
+    "terme": "Fraude au faux RIB",
+    "definition": "Arnaque où un escroc envoie un faux relevé d'identité bancaire pour détourner les virements d'un client vers un compte frauduleux."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/caisse-epargne-pochoir.jpg?resize=1200,675&key=1275118c",
+   "credit": "Photo : Frandroid",
+   "lien": "https://www.frandroid.com/culture-tech/securite-applications/3381543_raison-sociale-et-iban-exposes-pourquoi-la-fuite-chez-la-caisse-depargne-interesse-les-escrocs",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La plateforme iPaidThat gère la réception de factures électroniques pour les TPE et PME. La faille a permis l'exposition des métadonnées bancaires (raison sociale et IBAN) stockées sur la plateforme, sans accès aux authentifiants.",
+   "innovation": "",
+   "applications": "Facturation électronique B2B, gestion comptable pour TPE/PME.",
+   "limites": "Exposition des données bancaires professionnelles permettant la fraude au faux RIB. Absence de données sur le nombre exact de victimes."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Caisse d'Épargne",
+  "lieu": {
+   "nom": "France",
+   "lat": 46.603,
+   "lon": 2.434,
+   "siege": 1,
+   "sur": 1
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 65,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-31T08:26:44.847Z",
+  "dateOriginale": "2026-12-31T08:17:32.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/securite-applications/3381543_raison-sociale-et-iban-exposes-pourquoi-la-fuite-chez-la-caisse-depargne-interesse-les-escrocs",
+    "titre": "Raison sociale et IBAN exposés : pourquoi la fuite chez la Caisse d’Épargne intéresse les escrocs",
+    "date": "2026-12-31T08:17:32.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "FrenchBreaches",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOMlJhUnV0bjNUWFF3QlhBTWU0SEZGbWFXQkpBOHlpT1dDU3dsNFVzRkJ0NGxJUnE4d2dZaWxLWXgwTjJZSkI4TDJkb0s3T3hSTWdrOFlvUGpwbmNQOFpadk91ekJjUHl5VWpQeTA0TTVCdVMzdm1iSUtJTjdVVlJ3dXRGMHpUaGt4X3I0TmxJOVE2TEJERmtISHljZGUxSDdCeXFZQXlXZk9SM3hyc0pudENPUXl4c21LaWNURm1ONA?oc=5",
+    "titre": "Caisse d’Épargne : des IBAN potentiellement exposés chez iPaidThat",
+    "date": "2026-12-30T16:15:00.000Z",
+    "langue": "fr",
+    "extrait": "Caisse d’Épargne : des IBAN potentiellement exposés chez iPaidThat. Caisse d’Épargne : des IBAN potentiellement exposés chez iPaidThat FrenchBreaches",
+    "verification": true
+   },
+   {
+    "nom": "dpo partage",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYzdlLU5KaVJUeGR5b3VjNC1QVkF5SlNKU1IxbDRMWW5mOE0ybkJGaHV2QTRsTzZUWjF5Y29jcFltZWI3T0VPcUNTQlB5bktMNjlVa2RWUzRNYlJWTWlNdzJoZFU1ZFlHWEJCVHpkc3R4MTRNaUszdGpneVgxM2ZHRzl3dC1Ua0hVOTN5T1VvdmZRVk5kSEVNUktySQ?oc=5",
+    "titre": "Caisse d'Épargne : IBAN potentiellement exposés (iPaidThat)",
+    "date": "2026-12-30T16:31:53.000Z",
+    "langue": "fr",
+    "extrait": "Caisse d'Épargne : IBAN potentiellement exposés (iPaidThat). Caisse d'Épargne : IBAN potentiellement exposés (iPaidThat) dpo partage",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bing.com/th?id=ONUT.oU71rULLQo02BvWiq3fNvw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Frandroid via MSN",
+    "lien": "https://www.msn.com/fr-fr/actualite/other/raison-sociale-et-iban-expos%C3%A9s-pourquoi-la-fuite-chez-la-caisse-d-%C3%A9pargne-int%C3%A9resse-les-escrocs/ar-AA2kEQNf",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "e2bdbc2bc4",
   "titre": "Faille glibc : un utilisateur local peut devenir root sur la plupart des Linux",
   "titreOriginal": "Linux : une faille de glibc permet à un utilisateur local d'obtenir les privilèges root",
@@ -85533,107 +85635,5 @@
   "themeOK": true,
   "photosOK": 2,
   "galerie": []
- },
- {
-  "id": "1f38864b9c",
-  "titre": "Linux 7.4 : Rust remplace le C pour un composant majeur et l'IA bat des records",
-  "titreOriginal": "Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs)",
-  "chapo": "La nouvelle version du noyau Linux marque un virage historique avec le remplacement complet d'Android Binder par du code Rust, sur fond d'afflux de contributions générées par l'IA.",
-  "resume": "Linus Torvalds a officialisé la sortie du noyau Linux 7.4 juste avant les fêtes de fin d'année. Cette mise à jour intègre pour la première fois la substitution intégrale d'un sous-système majeur écrit en C par sa version en Rust, le pilote Android Binder. Cette version bat également des records de participation, stimulée par l'émergence des outils d'assistance par intelligence artificielle.",
-  "corps": [
-   "La sortie de Linux 7.4 constitue une étape symbolique majeure dans l'évolution du système d'exploitation open source. Annoncée par Linus Torvalds le 20 décembre via la liste de diffusion du noyau, cette version respecte le calendrier habituel malgré une activité de développement particulièrement intense. Avec près de 19 800 commits enregistrés durant la seule fenêtre de fusion, le projet établit un nouveau record historique de participation.",
-   "L'évolution la plus marquante de cette mouture réside dans la transition du pilote Android Binder de Google. Jusqu'alors écrit en langage C, ce composant fondamental pour la communication entre applications sur Android a été entièrement supprimé au profit de son équivalent développé en Rust. C'est la toute première fois qu'un sous-système Linux d'une telle envergure abandonne définitivement le C, concrétisant les efforts de la communauté pour renforcer la sécurité mémoire du noyau.",
-   "L'intelligence artificielle s'impose également comme un moteur de développement à part entière. Linus Torvalds a souligné l'impact de ces outils, qui ont contribué à générer près de 24 000 ensembles de modifications soumis par environ 3 500 développeurs, dont plus d'un millier de nouveaux venus. De nombreux correctifs de dernière minute appliqués sur le noyau semblent découler directement d'alertes levées par des outils d'analyse automatisés basés sur l'IA.",
-   "Sur le plan matériel, Linux 7.4 amorce une prise en charge préliminaire des puces Apple M4 et A18 Pro. Fruit d'un travail de rétro-ingénierie mené par des développeurs indépendants sans le soutien d'Apple, cette compatibilité reste pour le moment cantonnée au mode console basique. La mise à jour apporte enfin diverses optimisations de la planification des tâches, de la gestion des machines virtuelles et du contrôle des programmes BPF."
-  ],
-  "lexique": [
-   {
-    "terme": "Android Binder",
-    "definition": "Composant logiciel du système Android qui permet aux différentes applications et services de communiquer entre eux de manière sécurisée."
-   },
-   {
-    "terme": "Rust",
-    "definition": "Langage de programmation conçu pour offrir des performances élevées tout en garantissant la sécurité de la mémoire pour éviter les failles logicielles."
-   },
-   {
-    "terme": "Commit",
-    "definition": "Action d'enregistrer une modification apportée au code source d'un logiciel dans son outil de gestion de versions."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://image1.slideserve.com/1945049/noyau-linux-l.jpg",
-   "credit": "Photo : slideserve.com",
-   "lien": "https://www.slideserve.com/faunia/pr-histoire-et-histoire-de-linux",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le noyau Linux fait le lien entre le matériel et les logiciels. Dans la version 7.4, le sous-système Android Binder, qui gère les échanges de données entre les applications, abandonne le C au profit du langage Rust. Ce dernier empêche nativement les erreurs de gestion de la mémoire à la compilation, réduisant drastiquement les risques de failles de sécurité.",
-   "innovation": "Il s'agit du tout premier remplacement intégral d'un sous-système majeur du noyau Linux écrit en C par une implémentation en Rust. De plus, le processus de développement franchit un cap dans l'automatisation grâce au rôle massif joué par les outils d'IA pour identifier et corriger les bugs.",
-   "applications": "Cette version améliore la stabilité et la sécurité des futurs appareils Android grâce au nouveau pilote Binder. Elle pose également les bases nécessaires pour pouvoir, à terme, exécuter Linux de manière fluide sur les ordinateurs et appareils dotés des puces Apple M4 et A18 Pro.",
-   "limites": "La prise en charge des processeurs Apple M4 et A18 Pro reste très incomplète : les circuits graphiques (GPU) et la majorité des fonctionnalités matérielles ne sont pas encore gérés. Par ailleurs, l'afflux massif de propositions de code générées par l'IA impose une charge de vérification accrue aux mainteneurs."
-  },
-  "format": "complet",
-  "sujetWikipedia": "Noyau Linux",
-  "modeleIA": "gemini-3.6-flash",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": true,
-  "score": 71,
-  "niveau": "exceptionnel",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-21T17:49:44.257Z",
-  "dateOriginale": "2026-12-21T17:45:26.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "ZDNet France",
-    "url": "https://www.zdnet.fr/actualites/linux-7-4-pour-la-premiere-fois-un-sous-systeme-majeur-abandonne-le-c-pour-rust-et-lia-bouscule-les-correctifs-510696.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
-    "titre": "Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs)",
-    "date": "2026-12-21T17:45:26.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "ZDNET",
-    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPamptSHRNLUNiRlg1TU5CbGltc0JtTWtxRDdhNGpDMnl1cVllQTlWOTZzNUQtc05BN0dBcHFVczBJRWVGcnVmRHFjSjYtUlpReUJKQjEtcHpKQk11SXh3NkhiZnpqOUdHTndQdUVGdm0zQUV2N1oxZHh0RDQzSGxCTnNSM3g2bVBtUWlTNEI0VzAyckstQjNQaWI3ZjhGRkRBcWRrYl9mZzhjc01Sb2REb2xQQ1Y0c0VjdzB1MENQUXNtcTZJNmdFOUt5TVBYY0prZmlwYmtQejhyTVJpdkpXQnpEeEdVbF9i?oc=5",
-    "titre": "Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs)",
-    "date": "2026-12-21T17:45:26.000Z",
-    "langue": "fr",
-    "extrait": "Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs). Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs) ZDNET",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://tuto.joliciel.org/assets/images/kernel_shell-ef8af2d83e24ee37c25ae02a4c942f1e.png",
-    "credit": "Photo : tuto.joliciel.org",
-    "lien": "https://tuto.joliciel.org/docs/OPS/Linux/Decouvrir_Linux/",
-    "ia": false
-   },
-   {
-    "url": "https://www.hostragons.com/images/blog/fr/personnalisation-du-noyau-compilation-du-noyau-linux.jpg",
-    "credit": "Photo : hostragons.com",
-    "lien": "https://www.hostragons.com/fr/blog/personnalisation-du-noyau-compilation-du-noyau-linux/",
-    "ia": false
-   },
-   {
-    "url": "https://imgv2-1-f.scribdassets.com/img/document/617130695/original/fd31dd4c62/1?v=1",
-    "credit": "Photo : fr.scribd.com",
-    "lien": "https://fr.scribd.com/document/617130695/Noyau-linux",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "lieu": {
-   "nom": "Portland, États‑Unis",
-   "lat": 45.523,
-   "lon": -122.677,
-   "sur": 1
-  }
  }
 ]

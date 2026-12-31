@@ -170570,5 +170570,107 @@
   ],
   "photosOK": 2,
   "videoFr": true
+ },
+ {
+  "id": "1f38864b9c",
+  "titre": "Linux 7.4 : Rust remplace le C pour un composant majeur et l'IA bat des records",
+  "titreOriginal": "Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs)",
+  "chapo": "La nouvelle version du noyau Linux marque un virage historique avec le remplacement complet d'Android Binder par du code Rust, sur fond d'afflux de contributions générées par l'IA.",
+  "resume": "Linus Torvalds a officialisé la sortie du noyau Linux 7.4 juste avant les fêtes de fin d'année. Cette mise à jour intègre pour la première fois la substitution intégrale d'un sous-système majeur écrit en C par sa version en Rust, le pilote Android Binder. Cette version bat également des records de participation, stimulée par l'émergence des outils d'assistance par intelligence artificielle.",
+  "corps": [
+   "La sortie de Linux 7.4 constitue une étape symbolique majeure dans l'évolution du système d'exploitation open source. Annoncée par Linus Torvalds le 20 décembre via la liste de diffusion du noyau, cette version respecte le calendrier habituel malgré une activité de développement particulièrement intense. Avec près de 19 800 commits enregistrés durant la seule fenêtre de fusion, le projet établit un nouveau record historique de participation.",
+   "L'évolution la plus marquante de cette mouture réside dans la transition du pilote Android Binder de Google. Jusqu'alors écrit en langage C, ce composant fondamental pour la communication entre applications sur Android a été entièrement supprimé au profit de son équivalent développé en Rust. C'est la toute première fois qu'un sous-système Linux d'une telle envergure abandonne définitivement le C, concrétisant les efforts de la communauté pour renforcer la sécurité mémoire du noyau.",
+   "L'intelligence artificielle s'impose également comme un moteur de développement à part entière. Linus Torvalds a souligné l'impact de ces outils, qui ont contribué à générer près de 24 000 ensembles de modifications soumis par environ 3 500 développeurs, dont plus d'un millier de nouveaux venus. De nombreux correctifs de dernière minute appliqués sur le noyau semblent découler directement d'alertes levées par des outils d'analyse automatisés basés sur l'IA.",
+   "Sur le plan matériel, Linux 7.4 amorce une prise en charge préliminaire des puces Apple M4 et A18 Pro. Fruit d'un travail de rétro-ingénierie mené par des développeurs indépendants sans le soutien d'Apple, cette compatibilité reste pour le moment cantonnée au mode console basique. La mise à jour apporte enfin diverses optimisations de la planification des tâches, de la gestion des machines virtuelles et du contrôle des programmes BPF."
+  ],
+  "lexique": [
+   {
+    "terme": "Android Binder",
+    "definition": "Composant logiciel du système Android qui permet aux différentes applications et services de communiquer entre eux de manière sécurisée."
+   },
+   {
+    "terme": "Rust",
+    "definition": "Langage de programmation conçu pour offrir des performances élevées tout en garantissant la sécurité de la mémoire pour éviter les failles logicielles."
+   },
+   {
+    "terme": "Commit",
+    "definition": "Action d'enregistrer une modification apportée au code source d'un logiciel dans son outil de gestion de versions."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image1.slideserve.com/1945049/noyau-linux-l.jpg",
+   "credit": "Photo : slideserve.com",
+   "lien": "https://www.slideserve.com/faunia/pr-histoire-et-histoire-de-linux",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le noyau Linux fait le lien entre le matériel et les logiciels. Dans la version 7.4, le sous-système Android Binder, qui gère les échanges de données entre les applications, abandonne le C au profit du langage Rust. Ce dernier empêche nativement les erreurs de gestion de la mémoire à la compilation, réduisant drastiquement les risques de failles de sécurité.",
+   "innovation": "Il s'agit du tout premier remplacement intégral d'un sous-système majeur du noyau Linux écrit en C par une implémentation en Rust. De plus, le processus de développement franchit un cap dans l'automatisation grâce au rôle massif joué par les outils d'IA pour identifier et corriger les bugs.",
+   "applications": "Cette version améliore la stabilité et la sécurité des futurs appareils Android grâce au nouveau pilote Binder. Elle pose également les bases nécessaires pour pouvoir, à terme, exécuter Linux de manière fluide sur les ordinateurs et appareils dotés des puces Apple M4 et A18 Pro.",
+   "limites": "La prise en charge des processeurs Apple M4 et A18 Pro reste très incomplète : les circuits graphiques (GPU) et la majorité des fonctionnalités matérielles ne sont pas encore gérés. Par ailleurs, l'afflux massif de propositions de code générées par l'IA impose une charge de vérification accrue aux mainteneurs."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Noyau Linux",
+  "modeleIA": "gemini-3.6-flash",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": true,
+  "score": 71,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2026-12-21T17:49:44.257Z",
+  "dateOriginale": "2026-12-21T17:45:26.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/linux-7-4-pour-la-premiere-fois-un-sous-systeme-majeur-abandonne-le-c-pour-rust-et-lia-bouscule-les-correctifs-510696.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs)",
+    "date": "2026-12-21T17:45:26.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPamptSHRNLUNiRlg1TU5CbGltc0JtTWtxRDdhNGpDMnl1cVllQTlWOTZzNUQtc05BN0dBcHFVczBJRWVGcnVmRHFjSjYtUlpReUJKQjEtcHpKQk11SXh3NkhiZnpqOUdHTndQdUVGdm0zQUV2N1oxZHh0RDQzSGxCTnNSM3g2bVBtUWlTNEI0VzAyckstQjNQaWI3ZjhGRkRBcWRrYl9mZzhjc01Sb2REb2xQQ1Y0c0VjdzB1MENQUXNtcTZJNmdFOUt5TVBYY0prZmlwYmtQejhyTVJpdkpXQnpEeEdVbF9i?oc=5",
+    "titre": "Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs)",
+    "date": "2026-12-21T17:45:26.000Z",
+    "langue": "fr",
+    "extrait": "Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs). Linux 7.4 : pour la première fois, un sous-système majeur abandonne le C pour Rust (et l'IA bouscule les correctifs) ZDNET",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://tuto.joliciel.org/assets/images/kernel_shell-ef8af2d83e24ee37c25ae02a4c942f1e.png",
+    "credit": "Photo : tuto.joliciel.org",
+    "lien": "https://tuto.joliciel.org/docs/OPS/Linux/Decouvrir_Linux/",
+    "ia": false
+   },
+   {
+    "url": "https://www.hostragons.com/images/blog/fr/personnalisation-du-noyau-compilation-du-noyau-linux.jpg",
+    "credit": "Photo : hostragons.com",
+    "lien": "https://www.hostragons.com/fr/blog/personnalisation-du-noyau-compilation-du-noyau-linux/",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/617130695/original/fd31dd4c62/1?v=1",
+    "credit": "Photo : fr.scribd.com",
+    "lien": "https://fr.scribd.com/document/617130695/Noyau-linux",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Portland, États‑Unis",
+   "lat": 45.523,
+   "lon": -122.677,
+   "sur": 1
+  }
  }
 ]
