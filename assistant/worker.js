@@ -618,7 +618,7 @@ Réponds en JSON : {"titre":"","intro":"","tableau":[{"critere":"","valeurs":[""
     const r = await demanderIA(env, [{ role: 'system', content: consigneAchat(cat, new Date().toISOString().slice(0, 10)) }, { role: 'user', content: texteAchat(nom, fiche, sources) }], { json: true, max: 2600, niveau: 'fort' });
     const x = nettoyerAchat(r, sources, fiche?.specs?.prix || null);
     if (!x.maintenant && !x.versions.some(v => v.prix)) throw new Error('Rien d’assez sûr dans les pages lues. Réessayez dans quelques jours.');
-    await env.MEMOIRE?.put(`achat:${id}`, JSON.stringify(x), { expirationTtl: 259200 }).catch(() => {});
+    await env.MEMOIRE?.put(`achat2:${id}`, JSON.stringify(x), { expirationTtl: 259200 }).catch(() => {});
     return x;
   }
   if (action === 'verdict') {
@@ -752,7 +752,7 @@ async function voixDuSite(env, texte, h) {
   throw new Error('La voix du site est très demandée aujourd’hui : réessayez un peu plus tard');
 }
 
-const achatGarde = async (env, id) => { const t = await env.MEMOIRE?.get(`achat:${identifiantProduit(id)}`).catch(() => null); try { return t ? JSON.parse(t) : { vide: true }; } catch { return { vide: true }; } };
+const achatGarde = async (env, id) => { const t = await env.MEMOIRE?.get(`achat2:${identifiantProduit(id)}`).catch(() => null); try { return t ? JSON.parse(t) : { vide: true }; } catch { return { vide: true }; } };
 
 export default {
   async fetch(request, env, ctx) {

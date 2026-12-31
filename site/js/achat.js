@@ -82,7 +82,7 @@
         ${plusieurs ? `<ul class="ach-liste">${v.versions.map((x, i) => { const cher = budget && x.prix && x.prix > budget * 1.03, bonne = i === choisie;
           return `<li class="${bonne ? 'bonne' : ''}${cher ? ' cher' : ''}"><div class="ach-nom"><b>${esc(x.nom)}</b><span>${x.prix ? euro(x.prix) : 'Prix non trouvé'}</span></div>
             <p class="ach-verdict">${bonne ? `${prise >= 0 ? 'Celle-là vous va' : 'Celle qu’il faut à la plupart des gens'}${cher ? ', mais elle dépasse votre budget' : ''}` : cher ? 'Au-dessus de votre budget' : prise >= 0 ? 'Pas celle-là' : ''}</p>
-            ${x.pour ? `<p><i class="plus" aria-label="Pour vous si"></i>${esc(x.pour)}</p>` : ''}${x.pasPour ? `<p><i class="moins" aria-label="Pas la peine si"></i>${esc(x.pasPour)}</p>` : ''}${x.source ? `<small>Prix lu sur ${lien(x.source)}</small>` : ''}</li>`; }).join('')}</ul>
+            ${x.pour ? `<p><i class="plus" aria-label="Pour vous si"></i>${esc(x.pour)}</p>` : ''}${x.pasPour ? `<p><i class="moins" aria-label="Pas la peine si"></i>${esc(x.pasPour)}</p>` : ''}${x.source ? `<small>Prix lu sur ${lien(x.source)}${x.source.date ? `, ${new Date(x.source.date).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}` : ''}</small>` : ''}</li>`; }).join('')}</ul>
           ${v.prise?.pourquoi && prise < 0 ? `<p class="ach-pourquoi">${esc(v.prise.pourquoi)}</p>` : ''}` : v.versions[0] ? `<p class="ach-pourquoi">Une seule version est vendue${v.versions[0].prix ? `, à ${euro(v.versions[0].prix)} (${lien(v.versions[0].source)})` : ''}.</p>` : ''}
         <p class="avertissement">Prix lus ${R().dateRelative(v.quand).replace(/^(?=\d)/, 'le ')} dans ${R().pluriel(v.sources.length, 'page')} : vérifiez chez le marchand avant de payer.</p>`;
     }
