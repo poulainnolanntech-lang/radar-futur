@@ -1,19 +1,25 @@
 {
- "derniereMiseAJour": "2026-12-31T11:04:35.337Z",
+ "derniereMiseAJour": "2026-12-31T11:11:42.265Z",
  "articles": 1000,
  "enAttente": 0,
  "archives": [
   "2026-12"
  ],
- "sourcesLues": 23,
- "sourcesEnErreur": [],
+ "sourcesLues": 22,
+ "sourcesEnErreur": [
+  {
+   "source": "Le Monde Informatique",
+   "erreur": "The operation was aborted due to timeout"
+  }
+ ],
  "iaUtilisee": true,
  "modelesIA": [
   "gemini-3.5-flash-lite",
-  "qwen/qwen3.8-27b"
+  "qwen/qwen3.8-27b",
+  "gemma-4-31b-it"
  ],
- "imagesAjoutees": 4,
+ "imagesAjoutees": 3,
  "imagesGenerees": 0,
- "photos": 12,
+ "photos": 7,
  "articlesRattrapes": 0
 }
