@@ -175561,5 +175561,183 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "d2fd3bc463",
+  "titre": "Intel séduit la Chine avec ses GPU Crescent Island face au blocage de NVIDIA",
+  "titreOriginal": "Lâchés par NVIDIA, les géants chinois de l'IA promettent jusqu'à 22 milliards de dollars à Intel pour 2 millions de puces",
+  "chapo": "Privés des cartes NVIDIA par les restrictions d'exportation, les géants chinois de l'IA se tournent vers Intel. Ils s'engagent à acheter plus de 2 millions de puces Crescent Island, une opportunité majeure pour le fondeur américain.",
+  "resume": "ByteDance, Alibaba et Tencent ont signé des engagements pour l'achat de plus de 2 millions de GPU Intel Crescent Island, représentant une valeur de 16 à 22 milliards de dollars. Cette bascule s'explique par l'annulation des livraisons de NVIDIA en Chine et par la capacité mémoire supérieure des cartes Intel, adaptées à l'inférence de grands modèles.",
+  "corps": [
+   "Sur le marché des semi-conducteurs pour l'intelligence artificielle, Intel a trouvé une brèche inattendue en Chine. Alors que NVIDIA a annulé l'envoi d'un premier lot de cartes RTX PRO 5500 commandé par les groupes chinois, malgré l'autorisation théorique de Washington, Intel a su capter cette demande orpheline. Selon Reuters, ByteDance, Alibaba et Tencent se sont engagés à acquérir plus de 2 millions de puces Crescent Island, les nouveaux GPU d'Intel dédiés à l'IA. Au prix unitaire estimé entre 8 000 et 11 000 dollars, cette commande représente une manne financière de 16 à 22 milliards de dollars pour le fondeur américain, qui n'était plus vraiment attendu sur ce segment stratégique.",
+   "L'attrait des Crescent Island ne repose pas uniquement sur un prix légèrement inférieur à celui de la rivale NVIDIA (environ 11 400 dollars). L'argument technique décisif est la capacité mémoire. La puce D270, première de la famille Crescent Island, peut accueillir jusqu'à 480 Go de mémoire LPDDR5X, contre seulement 84 Go de GDDR7 pour la RTX PRO 5500. Cette différence est cruciale pour l'inférence, l'étape où un modèle entraîné répond aux utilisateurs. Par exemple, le modèle Qwen3 d'Alibaba, quantifié en FP8, pèse environ 239 Go. Il nécessite au moins trois cartes NVIDIA pour être hébergé intégralement en mémoire, tandis qu'une seule carte Intel D270 (version intégrateur) suffit, offrant ainsi une meilleure efficacité et moins de transferts de données.",
+   "Il est important de noter que la version commercialisée directement par Intel est annoncée avec 160 Go de mémoire, ce qui nécessiterait au moins deux cartes pour héberger un modèle de cette envergure. Les restrictions d'exportation américaines jouent un rôle clé dans cette nouvelle donne : Washington surveille la puissance de calcul par millimètre carré de silicium. Le projet de NVIDIA de créer une baie de serveurs avec 256 cartes RTX PRO 5500 a été abandonné car sa puissance cumulée aurait dépassé les plafonds autorisés, poussant les acheteurs chinois vers des alternatives individuelles comme celles d'Intel."
+  ],
+  "lexique": [
+   {
+    "terme": "Inférence",
+    "definition": "Étape d'utilisation d'un modèle d'IA déjà entraîné pour générer des réponses ou des prédictions à partir de nouvelles données, contrairement à l'entraînement qui consiste à apprendre le modèle."
+   },
+   {
+    "terme": "LPDDR5X",
+    "definition": "Type de mémoire vive basse consommation (Low Power Double Data Rate) de dernière génération, offrant une grande capacité et une bande passante élevée, souvent utilisée dans les appareils mobiles et de plus en plus dans les serveurs d'IA."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://pic.clubic.com/v1/images/2488924/raw",
+   "credit": "Photo : Clubic",
+   "lien": "https://www.clubic.com/actualite-645484-laches-par-nvidia-les-geants-chinois-de-l-ia-tendent-une-bouee-de-22-milliards-de-dollars-a-intel-pour-2-millions-de-puces.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Les GPU Crescent Island sont optimisés pour l'inférence en conservant les paramètres du modèle dans la mémoire haute capacité (LPDDR5X), réduisant ainsi les latences liées aux transferts de données par rapport aux architectures précédentes.",
+   "applications": "Inférence de grands modèles de langage (LLM) dans les centres de données, notamment pour les services de chatbots et d'assistance IA des grands groupes technologiques chinois."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Intel",
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955,
+   "sur": 1
+  },
+  "produitsCites": [
+   {
+    "nom": "Crescent Island (D270)"
+   }
+  ],
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T08:58:28.004Z",
+  "dateOriginale": "2026-12-22T08:57:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-645484-laches-par-nvidia-les-geants-chinois-de-l-ia-tendent-une-bouee-de-22-milliards-de-dollars-a-intel-pour-2-millions-de-puces.html",
+    "titre": "Lâchés par NVIDIA, les géants chinois de l'IA promettent jusqu'à 22 milliards de dollars à Intel pour 2 millions de puces",
+    "date": "2026-12-22T08:57:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/nvidia_04B002A301722819.webp",
+    "credit": "Photo : GNT",
+    "lien": "https://www.generation-nt.com/actualites/nvidia-chine-puces-ia-bytedance-alibaba-tencent-2083119",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2200_Mission_College_Boulevard.jpg/1280px-2200_Mission_College_Boulevard.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Coolcaesar — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:2200_Mission_College_Boulevard.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/28bad92f2488924/1600x900/smart/intel-nvidia.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645484-laches-par-nvidia-les-geants-chinois-de-l-ia-tendent-une-bouee-de-22-milliards-de-dollars-a-intel-pour-2-millions-de-puces.html",
+    "ia": false
+   },
+   {
+    "url": "https://pic.clubic.com/306aed6f2335453/2370x1702/smart/selfie-intel-x-nvidia.jpg",
+    "credit": "Photo : Clubic",
+    "lien": "https://www.clubic.com/actualite-645484-laches-par-nvidia-les-geants-chinois-de-l-ia-tendent-une-bouee-de-22-milliards-de-dollars-a-intel-pour-2-millions-de-puces.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "8c53609cd8",
+  "titre": "Google Messages s'apprête à supprimer l'option SMS",
+  "titreOriginal": "Google Messages va bientôt imposer le RCS à tout le monde, faites vos adieux aux SMS",
+  "chapo": "Google prépare la fin des vénérables SMS sur son application Messages au profit du protocole RCS.",
+  "resume": "Google annonce la suppression prochaine de l'option permettant de forcer l'envoi de SMS et MMS sur son application Messages. L'entreprise pousse ainsi l'ensemble de ses utilisateurs à adopter définitivement le protocole RCS.",
+  "corps": [
+   "L'application Google Messages s'apprête à tourner définitivement la page des SMS traditionnels. Bien que le protocole RCS soit devenu le choix par défaut depuis 2023 pour offrir des fonctionnalités de messagerie moderne plus riches, il était encore possible de restreindre manuellement une conversation aux seuls SMS et MMS dans les réglages.",
+   "Cette possibilité de contournement va prochainement disparaître, comme en témoignent les alertes actuellement affichées par l'application auprès de certains utilisateurs. Google incite ces derniers à basculer dès à présent vers le RCS ou à laisser la mise à jour automatique s'appliquer, signant ainsi la fin de la transition pour ce format historique."
+  ],
+  "lexique": [
+   {
+    "terme": "RCS",
+    "definition": "Protocole de téléphonie mobile destiné à remplacer le SMS en apportant les fonctionnalités des applications de messagerie instantanée modernes."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.lifewire.com/thmb/C2zk8RRTFyLoz4RpUs9Jqe8tpk0=/1482x0/filters:no_upscale():max_bytes(150000):strip_icc()/001-use-android-messages-app-4177697-1b0720b924d247fab212edddc1b07feb.jpg",
+   "credit": "Photo : lifewire.com",
+   "lien": "https://www.lifewire.com/use-android-messages-app-4177697",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le protocole RCS (Rich Communication Services) remplace les SMS en s'appuyant sur Internet (données mobiles ou Wi-Fi) pour offrir des fonctionnalités avancées comme les indicateurs de frappe, les confirmations de lecture et le partage de fichiers lourds.",
+   "applications": "Utilisation quotidienne pour la messagerie instantanée sur les smartphones Android via l'application Google Messages."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Google Messages",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "telecom",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T08:58:28.004Z",
+  "dateOriginale": "2026-12-22T08:52:24.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Phonandroid",
+    "url": "https://www.phonandroid.com/google-messages-va-bientot-imposer-le-rcs-a-tout-le-monde-faites-vos-adieux-aux-sms.html",
+    "titre": "Google Messages va bientôt imposer le RCS à tout le monde, faites vos adieux aux SMS",
+    "date": "2026-12-22T08:52:24.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/ayM9Np2DkGsCrQ64CFAKLA.jpg",
+    "credit": "Photo : inkl.com",
+    "lien": "https://www.inkl.com/news/google-messages-new-update-makes-it-look-a-bit-like-the-iphone-s-messages-app",
+    "ia": false
+   },
+   {
+    "url": "https://f.hellowork.com/blogdumoderateur/2024/10/Archive-Google-Messages-768x551.jpg",
+    "credit": "Photo : blogdumoderateur.com",
+    "lien": "https://www.blogdumoderateur.com/google-messages-astuces/",
+    "ia": false
+   },
+   {
+    "url": "https://www.lifewire.com/thmb/82xQroymsQFqMcpO2xoe2bFjHnM=/2170x1280/filters:no_upscale():max_bytes(150000):strip_icc()/004-use-android-messages-app-4177697-9545eb32dde04c4da09a283565318944.jpg",
+    "credit": "Photo : lifewire.com",
+    "lien": "https://www.lifewire.com/use-android-messages-app-4177697",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
