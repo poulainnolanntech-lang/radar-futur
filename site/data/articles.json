@@ -1,5 +1,83 @@
 [
  {
+  "id": "2571f92f35",
+  "titre": "Faille critique chez Asus : 239 modèles de PC portables vulnérables",
+  "titreOriginal": "Votre PC fonctionne encore ? Asus vous recommande de ne plus l’utiliser",
+  "chapo": "Une vulnérabilité dans le pilote du pavé tactile d'anciens PC Asus permet une élévation de privilèges. Le constructeur propose un utilitaire de suppression pour corriger le tir.",
+  "resume": "Asus a identifié une faille de sécurité majeure dans le pilote 'Smart Gesture' équipant plus de 200 modèles de ses anciens ordinateurs portables. Le fabricant a publié un outil correctif pour supprimer le composant vulnérable, faute de mise à jour logicielle.",
+  "corps": [
+   "La vulnérabilité, référencée CVE-2026-137719 avec un score de sévérité de 7,3/10, touche le composant ASGCoInstaller du pilote Smart Gesture. Cette faille permet à un utilisateur disposant de droits limités sous Windows d'exécuter du code malveillant avec les privilèges 'SYSTEM', offrant ainsi un contrôle total sur la machine. Le problème concerne un large éventail de 239 références, incluant des modèles emblématiques comme le ROG GX700 ou la série Transformer Book T100, commercialisés il y a plus d'une décennie.",
+   "Face à l'obsolescence de ces pilotes, Asus ne propose pas de correctif logiciel, mais a mis en ligne un utilitaire léger, 'ASGCoInstallerRemediation', destiné à supprimer les fichiers incriminés. Si le constructeur avait initialement conseillé de cesser purement et simplement l'utilisation de ces ordinateurs, il a rectifié sa communication pour se concentrer sur la désinstallation du composant défectueux. Les utilisateurs sont invités à vérifier la référence de leur système via l'utilitaire 'msinfo32' de Windows pour confirmer leur éligibilité à cette procédure."
+  ],
+  "lexique": [
+   {
+    "terme": "Élévation de privilèges",
+    "definition": "Type d'attaque informatique où un utilisateur obtient des droits d'accès supérieurs à ceux qui lui ont été initialement accordés, souvent jusqu'au niveau administrateur ou système."
+   },
+   {
+    "terme": "CVSS",
+    "definition": "Common Vulnerability Scoring System : un standard industriel pour évaluer la gravité d'une faille de sécurité, noté de 0 à 10."
+   }
+  ],
+  "videos": [
+   "rlfZrJcAQMg"
+  ],
+  "image": {
+   "url": "https://www.journaldugeek.com/app/uploads/2026/12/Zenbook-UX305-asus.jpg",
+   "credit": "Photo : Journal du Geek",
+   "lien": "https://www.journaldugeek.com/2026/12/31/votre-pc-fonctionne-encore-asus-vous-recommande-de-ne-plus-lutiliser/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'outil 'ASGCoInstallerRemediation' agit comme un script de suppression ciblée qui retire les fichiers liés au composant ASGCoInstaller du pilote Smart Gesture, éliminant ainsi le vecteur d'attaque sans remplacer le pilote obsolète.",
+   "applications": "Sécurisation des systèmes informatiques legacy (anciens) en éliminant les composants logiciels non maintenus qui présentent des failles d'élévation de privilèges."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Asus",
+  "lieu": {
+   "nom": "Taipei, Taïwan",
+   "lat": 25.053,
+   "lon": 121.526,
+   "siege": 1,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-31T06:41:09.610Z",
+  "dateOriginale": "2026-12-31T06:28:23.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Journal du Geek",
+    "url": "https://www.journaldugeek.com/2026/12/31/votre-pc-fonctionne-encore-asus-vous-recommande-de-ne-plus-lutiliser/",
+    "titre": "Votre PC fonctionne encore ? Asus vous recommande de ne plus l’utiliser",
+    "date": "2026-12-31T06:28:23.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.journaldugeek.com/app/uploads/2026/12/Zenbook-UX305-asus-1280x853.jpg",
+    "credit": "Photo : Journal du Geek",
+    "lien": "https://www.journaldugeek.com/2026/12/31/votre-pc-fonctionne-encore-asus-vous-recommande-de-ne-plus-lutiliser/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
   "id": "7c26d7b561",
   "titre": "SK Hynix investit 6,5 milliards d'euros dans les machines de lithographie d'ASML",
   "titreOriginal": "ASML reçoit une commande gigantesque de 6,5 milliards d'euros de la part SK Hynix, pour des machines DUV",
