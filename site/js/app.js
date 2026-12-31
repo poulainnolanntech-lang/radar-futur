@@ -2459,6 +2459,8 @@
     installerAssistant();
     installerMenus();
     addEventListener('hashchange', () => router(false));
+    // Un lien direct (notification, partage) vers une page rangée dans extras.js ou explorer.js, lus après ce fichier : on les attend, sinon l'accueil s'affichait à la place.
+    if (document.readyState === 'loading' && pageDe(location.hash)) await new Promise(ok => document.addEventListener('DOMContentLoaded', ok, { once: true }));
     router(false);
     router.pret = true;
     finirDemarrage();
