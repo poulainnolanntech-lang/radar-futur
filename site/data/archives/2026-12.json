@@ -177948,5 +177948,149 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "2189fdc82d",
+  "titre": "OpenAI lance GPT-6.2 Cyber, son IA dédiée à la recherche de failles",
+  "titreOriginal": "OpenAI lance GPT-6.2 Cyber",
+  "chapo": "Le 21 décembre, OpenAI a dévoilé GPT-6.2 Cyber, un modèle d'intelligence artificielle à accès restreint conçu pour repérer et corriger des vulnérabilités complexes.",
+  "resume": "OpenAI enrichit son offre en cybersécurité avec GPT-6.2 Cyber, présenté comme son modèle le plus performant pour aider les chercheurs en sécurité. Capable d'analyser des logiciels compilés et des firmwares sans code source, il peut aussi concevoir et tester des correctifs. Ce modèle ne sera toutefois pas largement distribué et reste réservé à des partenaires approuvés, notamment via le programme Daybreak Red.",
+  "corps": [
+   "Le 21 décembre, OpenAI a présenté GPT-6.2 Cyber, un modèle d'intelligence artificielle spécialement conçu pour la recherche en cybersécurité. L'éditeur le décrit comme son outil le plus avancé pour aider les spécialistes à détecter des failles complexes, analyser des programmes et élaborer des correctifs. Selon les informations communiquées par l'entreprise, le modèle s'adresse en particulier aux travaux portant sur les systèmes d'exploitation, les équipements réseau et les dispositifs matériels.",
+   "Concrètement, GPT-6.2 Cyber est capable d'examiner des logiciels déjà compilés ainsi que des firmwares, même lorsqu'il ne dispose pas de leur code source. Il peut également repérer des chaînes de vulnérabilités à partir d'instructions générales, avec une intervention humaine limitée, puis proposer des corrections et vérifier leur efficacité dans des environnements de test.",
+   "OpenAI met en avant les résultats obtenus sur ExploitBench Plus, un benchmark qui mesure la capacité à exploiter certaines failles pour exécuter du code dans le navigateur Chrome. GPT-6.2 Cyber y atteint 82,7 % de réussite. L'éditeur affirme par ailleurs qu'il utilise plus de cinq fois moins de tokens en sortie que Gemini Titanium, le modèle concurrent de Google, sur cette même évaluation.",
+   "Cette annonce place directement OpenAI en concurrence avec Google sur le créneau des IA spécialisées en cybersécurité. Le groupe de Mountain View a en effet récemment dévoilé Gemini Titanium, orienté vers la recherche de vulnérabilités, les tests de sécurité et l'analyse de logiciels malveillants. De son côté, Google revendique 92,2 % de réussite sur SEC-bench Pro, un autre benchmark axé sur la découverte de failles complexes.",
+   "Face aux enjeux sensibles de ces capacités, OpenAI ne prévoit pas de diffusion large pour GPT-6.2 Cyber. Son accès est réservé à certains clients de son programme Daybreak Red, avec une disponibilité annoncée via Amazon Bedrock et l'obligation d'obtenir une approbation supplémentaire. Une approche similaire avait déjà été retenue pour GPT-Ada, également limité à des partenaires sélectionnés. En parallèle, l'éditeur élargit l'accès à d'autres modèles dans des cadres contrôlés : les clients de Daybreak Red peuvent utiliser GPT-6.3 Astra avec des restrictions allégées sur certaines tâches de sécurité, tandis que les membres de Daybreak Blue sont invités à tester d'autres modèles."
+  ],
+  "lexique": [
+   {
+    "terme": "Firmware",
+    "definition": "Programme informatique intégré directement dans un composant matériel (comme un routeur ou une puce) pour contrôler son fonctionnement de base."
+   },
+   {
+    "terme": "Benchmark",
+    "definition": "Test ou ensemble de tests standardisés permettant de mesurer et de comparer les performances de différents modèles ou logiciels."
+   },
+   {
+    "terme": "Token",
+    "definition": "Unité de texte (mot, morceau de mot ou symbole) traitée et générée par un modèle d'intelligence artificielle."
+   },
+   {
+    "terme": "Logiciel compilé",
+    "definition": "Programme traduit en langage machine compréhensible directement par un ordinateur, contrairement au code source lisible par un humain."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.overlord.media/Capture_d_ecran_2026_12_22_a_11_29_03_eb61bf61d1.png",
+   "credit": "Photo : Le Monde Informatique",
+   "lien": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le modèle analyse des logiciels compilés et des firmwares sans accès au code source afin d'y détecter des failles ou des chaînes de vulnérabilités à partir d'instructions générales. Il propose ensuite des correctifs et vérifie leur efficacité dans des environnements de test.",
+   "innovation": "GPT-6.2 Cyber atteint 82,7 % de réussite sur ExploitBench Plus tout en consommant plus de cinq fois moins de tokens en sortie que Gemini Titanium selon OpenAI, avec une intervention humaine limitée.",
+   "applications": "Identification de vulnérabilités complexes, analyse de sécurité et développement de correctifs pour les systèmes d'exploitation, les équipements réseau et les dispositifs matériels.",
+   "limites": "L'accès est strictement restreint à certains clients du programme Daybreak Red soumis à une approbation supplémentaire, sans distribution large prévue. De plus, les performances revendiquées par OpenAI et Google reposent sur des benchmarks différents (ExploitBench Plus contre SEC-bench Pro)."
+  },
+  "format": "complet",
+  "sujetWikipedia": "OpenAI",
+  "lieu": {
+   "nom": "San Francisco, États-Unis",
+   "lat": 37.775,
+   "lon": -122.419,
+   "sur": 1
+  },
+  "modeleIA": "gemini-4-helium",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 75,
+  "niveau": "exceptionnel",
+  "meconnue": false,
+  "nbSources": 5,
+  "date": "2026-12-22T10:42:23.527Z",
+  "dateOriginale": "2026-12-22T10:30:30.000Z",
+  "majLe": "2026-12-23T16:02:42.852Z",
+  "sources": [
+   {
+    "nom": "Le Monde Informatique",
+    "url": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber",
+    "titre": "OpenAI lance GPT-6.2 Cyber",
+    "date": "2026-12-22T10:30:30.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "KultureGeek",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdTBBSlFsclNGOHZXN3ZNLThzRC05YU9idGhORllPOUxTbGIzVWJzejdMTWNSeWVIN1F4UHN4d3NNdU5PUEZKS3drRGE4cjRrd0dEUS1nV1UxSkRzelcyOE5wT1ZXdnFsRWRMOVIxbTMzNXloMGNFZUFLU2pyNWdxR1F6TkNwQUNmV3V2RFB5dC04OGRT?oc=5",
+    "titre": "OpenAI lance GPT-6.2 Cyber, son IA spécialisée en cybersécurité",
+    "date": "2026-12-22T07:44:00.000Z",
+    "langue": "fr",
+    "extrait": "OpenAI lance GPT-6.2 Cyber, son IA spécialisée en cybersécurité. OpenAI lance GPT-6.2 Cyber, son IA spécialisée en cybersécurité KultureGeek",
+    "verification": true
+   },
+   {
+    "nom": "ITdaily.",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5sRW1SZHJVcTVFWUZ6V0RBRHZqSmdpV2dCTm1la24zRmt5RTBXUnZuVzE2Si15NkFTM09PNlNlMmN3bXMzNTdhZ1Y2SVRFOE03XzBOWFlweVR0MUJFU1g5a1ZnSWU3NS12Y1ZkRlBlYkRTaUJtSWFuUUhn?oc=5",
+    "titre": "OpenAI lance GPT-6.2 Cyber, qui trouve des exploits et corrige lui-même les failles",
+    "date": "2026-12-22T06:41:17.000Z",
+    "langue": "fr",
+    "extrait": "OpenAI lance GPT-6.2 Cyber, qui trouve des exploits et corrige lui-même les failles. OpenAI lance GPT-6.2 Cyber, qui trouve des exploits et corrige lui-même les failles ITdaily.",
+    "verification": true
+   },
+   {
+    "nom": "Unite.AI",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdUhZMHZncWxVVDhCQjNVVVhWejJTUndWcE1oZEUwN3hRMk4tUG1QY3l4Z0dmSmFFdEFDVmlDSW5VRFEyNTRtZEs2cHY4OHZfY3lpeWxqZ0hDYWlmcU4yWTZFV3g0ZFVDQ2FSNndzRjRZNFhicnMzZWxqODdxVG1FLVNWdm1tQ3c?oc=5",
+    "titre": "OpenAI lance GPT-6.2 Cyber pour les équipes de sécurité agréées",
+    "date": "2026-12-21T21:01:03.000Z",
+    "langue": "fr",
+    "extrait": "OpenAI lance GPT-6.2 Cyber pour les équipes de sécurité agréées. OpenAI lance GPT-6.2 Cyber pour les équipes de sécurité agréées Unite.AI",
+    "verification": true
+   },
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/openai-lance-une-nouvelle-ia-qui-traque-les-failles-de-securite-voici-ce-que-gpt-6-2-cyber-a-deja-decouvert-n269974.html",
+    "titre": "OpenAI lance une nouvelle IA qui traque les failles de sécurité : voici ce que GPT-6.2 Cyber a déjà découvert",
+    "date": "2026-12-23T15:53:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 5,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/gpt-6-2-cyber_04B002A301736065.webp",
+    "credit": "Photo : Génération NT",
+    "lien": "https://www.generation-nt.com/actualites/openai-gpt-6-2-cyber-correctif-binaire-2086543",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.ZEjXJwMwToTLCZtEuwL5bg&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : s2pmag",
+    "lien": "https://s2pmag.ch/actualite-high-tech-du-22-decembre-2026-openai-devoile-gpt-6-2-cyber-anthropic-lance-claude-5-6-et-linux-ameliore-son-potentiel-gaming/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.Nf7i3SiYbBGlhw8OIygVZA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Unite.AI",
+    "lien": "https://www.unite.ai/fr/openai-releases-gpt-6-2-cyber-for-vetted-security-teams/",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/mistral_ai_voxtral_3_1_agent_vocal_9728fb36df.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.overlord.media/claude_opus_5_6_sonnet_5_6_anthropic_649cc34579.png",
+    "credit": "Photo : Le Monde Informatique",
+    "lien": "https://www.lemondeinformatique.fr/donnees-ia/openai-lance-gpt-6-2-cyber",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
