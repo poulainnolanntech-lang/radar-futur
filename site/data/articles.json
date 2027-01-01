@@ -3806,25 +3806,26 @@
  },
  {
   "id": "bef2c5567b",
-  "titre": "Claude Desktop a fuité vos titres de chats à un tiers pendant deux ans",
+  "titre": "Anthropic a transmis par erreur des données de Claude à un prestataire",
   "titreOriginal": "Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain",
-  "chapo": "Un chercheur a révélé qu'Anthropic transmettait involontairement les titres de conversations privées à Sift, un service de lutte anti-fraude. La société a reconnu l'erreur et corrigé le tir en décembre 2026.",
-  "resume": "David Bellamy a découvert que Claude Desktop envoyait des métadonnées sensibles, dont les titres de chats, à Sift via un sous-domaine masqué. Anthropic a confirmé qu'il s'agissait d'une erreur de configuration survenue entre juin 2024 et décembre 2026.",
+  "chapo": "La société Anthropic admet avoir transmis par inadvertance des titres de conversations et des données d'utilisateurs à une entreprise spécialisée dans la lutte contre la fraude.",
+  "resume": "Entre juin 2024 et décembre 2026, des titres de discussions, des adresses de pages et des données de localisation de l'assistant Claude ont été partagés par erreur avec la société Sift. Anthropic présente ses excuses et affirme travailler à la suppression rapide de ces informations.",
   "corps": [
-   "Le chercheur en IA David Bellamy a mené une audit forensique de Claude Desktop sur macOS et Windows, révélant que l'application transmettait des données privées à Sift (anciennement Sift Science), un prestataire de services de prévention de la fraude. Parmi les informations envoyées figuraient les titres des conversations en clair, les URL des chats, les empreintes de dispositifs et les identifiants de compte. Bien que Sift soit listé comme sous-traitant par Anthropic, l'ampleur du partage de données et l'utilisation d'un mécanisme de masquage CNAME (CNAME cloaking) n'avaient pas été divulgués aux utilisateurs. Cette découverte intervient dans un contexte de tensions accrues concernant la vie privée, après les accusations de « spyware » liées au composant de suivi Umber Finch testé par la société en 2026.",
-   "Anthropic a reconnu les faits, qualifiant l'envoi de ces métadonnées d'involontaire. La société a indiqué que Sift n'avait pas besoin de ces données spécifiques et que le partage a été interrompu en décembre 2026, avant même que la controverse publique n'éclate. L'audit a confirmé que le suivi touchait les versions macOS et Windows de Claude Desktop, mais pas l'outil en ligne de commande Claude Code CLI. Les utilisateurs européens peuvent désormais demander à Anthropic une copie des données transmises et l'identité des destinataires, conformément au RGPD, en écrivant à privacy@anthropic.com. Sift a assuré ne pas utiliser ces titres pour entraîner ses propres modèles d'IA."
+   "Anthropic se retrouve au cœur d'une nouvelle polémique concernant la gestion des données de ses utilisateurs. L'entreprise a reconnu qu'un transfert d'informations personnelles avait eu lieu à l'insu de ses clients, impliquant Sift, un prestataire américain spécialisé dans la détection des fraudes. Selon la firme, ce partage, qualifié d'involontaire, a concerné diverses données collectées lors de l'utilisation de l'assistant intelligent Claude sous différentes formes.\n\nLes éléments transmis incluent notamment les titres des conversations, des projets et des artefacts, ainsi que des adresses de pages web et, dans des cas restreints sur mobile, des données de localisation géographique. Le chercheur en intelligence artificielle David Bellamy a mis en lumière cette faille en découvrant que l'application Claude Desktop envoyait ces détails, révélant parfois des informations sensibles comme des requêtes liées à la santé.\n\nBien que les messages complets des utilisateurs n'aient pas été communiqués, la nature des titres transmis pouvait refléter précisément le contenu des échanges. Anthropic a indiqué que Sift n'avait pas besoin de ces données et s'est engagée à collaborer avec son prestataire pour effacer rapidement les informations stockées. La société assure par ailleurs que ces éléments n'ont pas servi à entraîner des modèles d'intelligence artificielle.\n\nFace à cette situation, le directeur technique Rahul Patil a présenté ses excuses et annoncé un audit complet de l'ensemble des partenaires de l'entreprise. Les utilisateurs sont invités à mettre à jour leurs applications mobiles et à redémarrer leurs environnements de bureau pour s'assurer que les correctifs nécessaires sont bien appliqués."
   ],
   "lexique": [
    {
-    "terme": "CNAME cloaking",
-    "definition": "Technique qui utilise un enregistrement DNS CNAME pour masquer la destination réelle d'une requête réseau, rendant difficile l'identification du service final par l'utilisateur ou les outils de surveillance."
+    "terme": "Données de localisation",
+    "definition": "Informations géographiques transmises par un appareil mobile, autorisées ou non par l'utilisateur."
    },
    {
-    "terme": "Sous-traitant",
-    "definition": "Entité externe qui traite des données personnelles pour le compte d'un responsable de traitement (ici Anthropic), comme un service de sécurité ou de fraude."
+    "terme": "Prestataire tiers",
+    "definition": "Entreprise extérieure à laquelle un service fait appel pour réaliser des tâches spécifiques, comme la détection de fraudes."
    }
   ],
-  "videos": [],
+  "videos": [
+   "mp1vbs_M2Xg"
+  ],
   "image": {
    "url": "https://cdn.mos.cms.futurecdn.net/zyXAyc2V5GoqBmRjfWRAxk-1920-80.jpg",
    "credit": "Photo : Tom's Hardware",
@@ -3832,10 +3833,12 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "Claude Desktop intégrait un appel réseau vers un sous-domaine masqué qui redirigeait le trafic vers les serveurs de Sift. Ce mécanisme capturait des métadonnées locales, notamment les titres générés par l'IA ou saisis par l'utilisateur, ainsi que des identifiants de session, sans consentement explicite distinct pour ce partage spécifique.",
-   "applications": "Cette affaire souligne les risques liés à l'intégration de services tiers de sécurité dans les applications d'IA grand public. Elle met en lumière l'importance de la transparence sur les sous-traitants et les limites de la collecte de données, même pour la détection de la fraude, dans les outils de productivité et de génération de texte."
+   "fonctionnement": "L'application Claude transmettait des données de contexte et des titres de discussion via des connexions techniques vers les serveurs de l'entreprise Sift dans le cadre de processus de vérification.",
+   "innovation": "Mise en place d'un audit des prestataires tiers par une entreprise d'intelligence artificielle pour renforcer la conformité en matière de protection de la vie privée.",
+   "applications": "Amélioration des contrôles de sécurité et des procédures de filtrage des données transmises aux partenaires extérieurs par les acteurs technologiques.",
+   "limites": "Risque de fuite involontaire de données personnelles et de requêtes sensibles à travers des métadonnées mal filtrées."
   },
-  "format": "moyen",
+  "format": "complet",
   "sujetWikipedia": "Claude (AI)",
   "lieu": {
    "nom": "San Francisco, États-Unis",
@@ -3844,7 +3847,7 @@
    "siege": 1,
    "sur": 1
   },
-  "modeleIA": "qwen/qwen3.8-27b",
+  "modeleIA": "gemini-3.5-flash-lite",
   "sujet": "incident",
   "maturite": "non précisé",
   "redaction": "ia",
@@ -3854,10 +3857,10 @@
   "score": 52,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 2,
+  "nbSources": 3,
   "date": "2027-01-01T13:32:17.300Z",
   "dateOriginale": "2026-12-31T13:57:20.000Z",
-  "majLe": null,
+  "majLe": "2027-01-01T22:48:50.746Z",
   "sources": [
    {
     "nom": "Tom's Hardware",
@@ -3872,9 +3875,16 @@
     "titre": "Anthropic a transmis par erreur des titres de conversations Claude à une société antifraude pendant deux ans et demi",
     "date": "2027-01-01T13:13:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Engadget",
+    "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+    "titre": "Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor",
+    "date": "2027-01-01T22:36:00.000Z",
+    "langue": "en"
    }
   ],
-  "sourcesRedigees": 2,
+  "sourcesRedigees": 3,
   "themeOK": true,
   "galerie": [
    {
@@ -3914,7 +3924,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "videoFr": true
  },
  {
   "id": "4ad12fa002",
