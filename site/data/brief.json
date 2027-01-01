@@ -1,64 +1,74 @@
 {
- "id": "brief-2026-12-31-evening",
- "jour": "2026-12-31",
- "slot": "evening",
- "edition": "Le brief du soir",
- "le": "2026-12-31T18:08:45.607Z",
- "titre": "Le brief du soir",
- "accroche": "Le brief du soir",
- "intro": "Bonsoir, voici le brief du soir de Radar Futur, avec les grands jalons technologiques de 2027, SpaceX et l'IA de Musk.",
- "conclusion": "C'est tout pour ce soir, restez connectés sur Radar Futur pour suivre toute l'actualité tech.",
+ "id": "brief-2027-01-01-morning",
+ "jour": "2027-01-01",
+ "slot": "morning",
+ "edition": "Le brief du matin",
+ "le": "2027-01-01T05:02:44.784Z",
+ "titre": "Le brief du matin",
+ "accroche": "Faille Linux, IA audio et iPhone vingt",
+ "intro": "Bonjour, voici le brief du matin de Radar Futur pour ce vendredi 1 janvier 2027.",
+ "conclusion": "C'est tout pour ce matin, nous vous donnons rendez-vous à midi et demi pour le prochain flash.",
  "sujets": [
   {
-   "id": "96ba36172d",
-   "titre": "CES 2027",
-   "titreArticle": "CES 2027 : dates, enjeux et nouveautés tech attendues à Las Vegas",
-   "page": "Consumer Electronics Show",
-   "texte": "Le plus grand salon mondial des technologies grand public ouvre ses portes du six au neuf janvier deux mille vingt-sept à Las Vegas. L'intelligence artificielle, les ordinateurs et les puces seront en vedette de cette édition. Les annonces débuteront dès les journées dédiées à la presse.",
-   "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2026/12/ces-2027-se-preparer-actualite.jpg",
-   "rubrique": "electronique"
-  },
-  {
-   "id": "3f078e8f9f",
-   "titre": "Bornes rapides",
-   "titreArticle": "Bornes rapides : la carte bancaire obligatoire sur les grands axes dès le 1er janvier",
-   "page": "Borne de recharge",
-   "texte": "L'Union européenne impose le paiement par carte bancaire sur toutes les bornes rapides des grands axes dès le premier janvier. Le règlement européen oblige les exploitants à équiper d'un terminal les bornes publiques d'au moins cinquante kilowatts. Cette mesure vise à simplifier la recharge pour les automobilistes.",
-   "image": "https://www.autoplus.fr/wp-content/uploads/autoplus/2026/12/01-ionity-paiement.jpg",
-   "rubrique": "automobile"
-  },
-  {
-   "id": "be16851efe",
-   "titre": "LG OnSpire",
-   "titreArticle": "LG OnSpire : l'IA embarquée qui veut orchestrer toute la voiture au CES 2027",
-   "page": "LG Electronics",
-   "texte": "LG Electronics présente une plateforme destinée à faire passer l'automobile des logiciels isolés aux véhicules entièrement pensés autour de l'intelligence artificielle. Cette solution intègre un agent maître chargé de coordonner plusieurs intelligences artificielles. L'équipementier s'appuie sur des partenariats majeurs pour séduire les constructeurs.",
-   "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2026/12/lg-onspire-ces-2027-actu.jpg",
-   "rubrique": "automobile"
-  },
-  {
-   "id": "9f6f1fa74e",
-   "titre": "Spotify",
-   "titreArticle": "Spotify : les « artistes » IA perdent des millions d'auditeurs",
-   "page": "Spotify",
-   "texte": "En l'espace de six mois, les principaux projets musicaux générés par intelligence artificielle ont vu leur audience s'effondrer sur Spotify. L'audience des dix-huit plus grands artistes artificiels a chuté de soixante-six pour cent. Cette baisse s'explique par la lassitude du public et les mesures de la plateforme.",
-   "image": "https://next.ink/wp-content/uploads/2024/01/Pigeon.webp",
+   "id": "e2bdbc2bc4",
+   "titre": "Faille critique dans glibc sur Linux",
+   "titreArticle": "Faille glibc : un utilisateur local peut devenir root sur la plupart des Linux",
+   "page": "GNU C Library",
+   "texte": "Les équipes de sécurité de l'entreprise Wakefield ont mis au jour une vulnérabilité critique dans glibc, la bibliothèque C de base utilisée par la quasi-totalité des systèmes Linux. Surnommée glib*hit, cette faille permet à un utilisateur local non privilégié d'obtenir les droits d'administration root sur une machine. Les chercheurs ont publié un code d'exploitation et des correctifs sont attendus face à cette exposition massive.",
+   "image": "https://cdn.overlord.media/linux_faille_glibc_cve_2026_136270_ffee1d7402.jpg",
    "rubrique": "informatique"
   },
   {
-   "id": "ff0ae1180e",
-   "titre": "Voitures chinoises",
-   "titreArticle": "Voitures chinoises bannies des États-Unis jusqu'en 2042",
-   "texte": "Le président américain Donald Trump a signé le Connected Vehicle Security Act interdisant pour quinze ans les véhicules connectés d'origine chinoise. Les États-Unis ferment totalement leur marché en invoquant des motifs de sécurité nationale. Seules quelques dérogations ont été accordées sous conditions.",
-   "image": "https://www.bevolt.com/media/2023/09/trump-2024.jpeg",
-   "rubrique": "automobile"
+   "id": "034d58f63c",
+   "titre": "ChatGPT 6.3 Astra diagnostique les pannes",
+   "titreArticle": "ChatGPT 6.3 Astra : l'IA qui diagnostique vos pannes mécaniques à l'oreille",
+   "page": "OpenAI",
+   "texte": "OpenAI franchit une étape avec GPT-6.3 Astra, un modèle capable de traiter l'audio nativement sans transcription textuelle préalable. Cette avancée trouve une application concrète dans la maintenance automobile en identifiant des pièces défaillantes simplement en écoutant un enregistrement du moteur. Un service tiers permet déjà aux particuliers d'obtenir un diagnostic préliminaire avant de se rendre chez le garagiste.",
+   "image": "https://www.01net.com/app/uploads/2026/12/garage-garagiste-voiture.jpg",
+   "rubrique": "ia"
   },
   {
-   "id": "7c067ea90b",
-   "titre": "Ladybird",
-   "titreArticle": "Ladybird : le navigateur web indépendant arrive sur Windows",
-   "texte": "Le navigateur web alternatif Ladybird est désormais disponible en version alpha sur les ordinateurs sous Windows. Il se distingue par l'utilisation d'un moteur de rendu totalement inédit et écrit de zéro. Ce projet indépendant garantit une véritable indépendance technique.",
-   "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/ladybird-windows.jpg?resize=1200,675&key=ff0b0652",
+   "id": "3b84982eee",
+   "titre": "Des dimensions compactes pour l'iPhone 20 Pro",
+   "titreArticle": "iPhone 20 Pro : des dimensions plus compactes malgré de grands écrans ?",
+   "page": "iPhone",
+   "texte": "Pour célébrer les vingt ans de son smartphone emblématique, Apple pourrait passer directement à l'appellation iPhone 20 en septembre 2027. Selon de récentes indiscrétions, les modèles Pro pourraient afficher un encombrement global réduit malgré une diagonale d'écran agrandie. Pour concourir à cette compacité accrue, le fabricant miserait sur des bordures particulièrement fines.",
+   "image": "https://www.01net.com/app/uploads/2026/11/iphone-boite.jpg",
+   "rubrique": "electronique"
+  },
+  {
+   "id": "0fd6b0ee8b",
+   "titre": "iOS 28 préparerait un Siri agentique",
+   "titreArticle": "iOS 28 : Apple préparerait une refonte du multitâche et un Siri agentique",
+   "page": "iOS",
+   "texte": "Apple travaillerait sur iOS 28, attendu pour juin 2027, avec trois axes majeurs incluant une refonte du multitâche et une amélioration du centre de notifications. L'évolution la plus ambitieuse concerne l'assistant vocal Siri, qui pourrait se transformer en véritable agent autonome. Ces nouveautés visent à moderniser l'expérience utilisateur sur iPhone.",
+   "image": "https://www.tomsguide.fr/content/uploads/sites/2/2026/12/iphone-ios.jpg",
+   "rubrique": "informatique"
+  },
+  {
+   "id": "d190c9e380",
+   "titre": "Moore Threads dévoile la MTT S180",
+   "titreArticle": "Moore Threads dévoile la MTT S180 et mise sur l'IA",
+   "texte": "La société chinoise Moore Threads a officialisé lors d'une conférence à Pékin sa nouvelle carte graphique, la MTT S180, équipée de quatre-vingt-seize gigaoctets de mémoire. Tout en faisant tourner des titres exigeants pour marquer les esprits, l'entreprise réoriente massivement son activité vers l'intelligence artificielle. Les puces destinées aux centres de données concentrent désormais l'essentiel de ses ventes.",
+   "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/928482f8-6dc2-4e0a-b28e-bffbb76695c2.jpg?resize=1200,675&key=01932094",
+   "rubrique": "electronique"
+  },
+  {
+   "id": "51175a61a9",
+   "titre": "Asus rectifie le tir face à une faille",
+   "titreArticle": "Faille de sécurité chez Asus : le constructeur rectifie le tir",
+   "page": "ASUSTeK Computer",
+   "texte": "Une faille de sécurité affecte un composant d'installation du pavé tactile sur de nombreux ordinateurs portables Asus. Après avoir un temps conseillé de cesser l'utilisation des machines, le fabricant taïwanais propose désormais un utilitaire pour supprimer les fichiers à risque tout en conservant le fonctionnement normal du matériel. L'agence américaine de cybersécurité n'a recensé aucune exploitation active de cette vulnérabilité.",
+   "image": "https://cdn.overlord.media/asus_faille_pilote_pave_tactile_cve_2026_137719_1f4af939fb.jpg",
+   "rubrique": "informatique"
+  },
+  {
+   "id": "10150570d8",
+   "titre": "Faille critique et données exposées chez Apache",
+   "titreArticle": "Faille critique chez Apache : des données et identifiants exposés",
+   "page": "Apache Software Foundation",
+   "texte": "La Apache Software Foundation a révélé qu'une vulnérabilité dans son outil de gestion des identités Syncope a été exploitée pour s'introduire dans ses serveurs. L'attaque, rendue possible par une mauvaise isolation des composants d'un module de démonstration, a compromis des identifiants et des sauvegardes. La fondation a rapidement publié des correctifs et révoqué les accès concernés.",
+   "image": "https://www.infoworld.com/wp-content/uploads/2026/12/4262624-0-96037900-1797518726-shutterstock_1523564426.jpg?quality=50&strip=all",
    "rubrique": "informatique"
   }
  ]
