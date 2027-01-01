@@ -4,9 +4,10 @@ import { generateKeyPairSync, createSign, createHash, randomBytes } from 'node:c
 const ici = new URL('.', import.meta.url), code = randomBytes(32).toString('base64url'), perime = randomBytes(32).toString('base64url');
 const sha = x => createHash('sha256').update(x).digest('hex');
 const liste = [{ empreinte: sha(code), jusque: '2099-01-01', telephones: 2 }, { empreinte: sha(perime), jusque: '2020-01-01' }];
-writeFileSync(new URL('_essai.mjs', ici), readFileSync(new URL('worker.js', ici), 'utf8').replace("import INSCRIPTIONS from './inscriptions.json';", `const INSCRIPTIONS = ${JSON.stringify(liste)};`));
+const M = [randomBytes(2e6), randomBytes(1.2e6)], N = Buffer.from(JSON.stringify(['Un bouton pour se mettre à jour'])), fiche = { version: 9, taille: 3.2e6, empreinte: sha(Buffer.concat(M)), morceaux: M.map(sha), notes: sha(N) };
+writeFileSync(new URL('_essai.mjs', ici), readFileSync(new URL('worker.js', ici), 'utf8').replace("import INSCRIPTIONS from './inscriptions.json';", `const INSCRIPTIONS = ${JSON.stringify(liste)};`).replace("import FICHE from './version.json';", `const FICHE = ${JSON.stringify(fiche)};`));
 const w = await import(new URL('_essai.mjs', ici)); rmSync(new URL('_essai.mjs', ici));
-const kv = new Map(), env = { CLE_GOOGLE: 'CLE-SECRETE', TELEPHONES: { get: async k => kv.get(k)?.v ?? null, put: async (k, v, o) => void kv.set(k, { v, m: o?.metadata }), delete: async k => void kv.delete(k), list: async ({ prefix }) => ({ keys: [...kv].filter(([k]) => k.startsWith(prefix)).map(([name, x]) => ({ name, metadata: x.m })) }) } };
+const kv = new Map(), env = { CLE_GOOGLE: 'CLE-SECRETE', TELEPHONES: { get: async (k, t) => { const v = kv.get(k)?.v ?? null; return v && t !== 'arrayBuffer' && typeof v !== 'string' ? new TextDecoder().decode(v) : v; }, put: async (k, v, o) => void kv.set(k, { v, m: o?.metadata }), delete: async k => void kv.delete(k), list: async ({ prefix }) => ({ keys: [...kv].filter(([k]) => k.startsWith(prefix)).map(([name, x]) => ({ name, metadata: x.m })) }) } };
 let vers = null; globalThis.fetch = async (u, o) => { vers = { u, o }; return new Response('{"ok":true}', { status: 200, headers: { 'Content-Type': 'application/json' } }); };
 const B = 'https://cerveau.exemple'; let ko = 0; const juge = (n, oui) => { console.log(`${oui ? 'OK   ' : 'ÉCHEC'} ${n}`); if (!oui) ko++; };
 function telephone() {
@@ -32,6 +33,15 @@ juge('autre adresse que celle signée : refusée', (await a.demander('POST', P, 
 juge('vieille demande rejouée : refusée', (await a.demander('POST', P, '{}', { quand: Date.now() - 6 * 60e3 })).status === 401);
 for (const [m, ch] of [['POST', '/v1beta/files'], ['GET', '/v1beta/models?key=x'], ['POST', '/v1beta/models/gemini-x:batchGenerateContent'], ['DELETE', '/v1beta/models'], ['POST', '/v1beta/models/../../x:generateContent'], ['GET', '/v1beta/cachedContents']]) juge(`${m} ${ch} : fermé`, (await a.demander(m, ch, m === 'POST' ? '{}' : '')).status === 404);
 juge('deuxième téléphone', (await b.inscrire(code)).status === 200); juge('troisième avec le même code : refusé', (await c.inscrire(code)).status === 403);
+// mises à jour
+const poser = (e, x) => w.default.fetch(new Request(`${B}/depot/${e}`, { method: 'POST', body: x }), env); kv.set('apk:vieux', { v: new ArrayBuffer(3) });
+juge('version pas encore complète : rien', (await (await a.demander('GET', '/version')).json()).version === 0);
+juge('faux morceau : refusé', (await poser(fiche.morceaux[0], randomBytes(2e6))).status === 400 && (await poser(sha('x'), 'x')).status === 404 && ![...kv.keys()].some(k => k === `apk:${fiche.morceaux[0]}`));
+for (const [e, x] of [[fiche.morceaux[0], M[0]], [fiche.morceaux[1], M[1]], [fiche.notes, N]]) juge('dépôt', (await poser(e, x)).status === 200);
+juge('anciens morceaux effacés', !kv.has('apk:vieux') && [...kv.keys()].some(k => k.startsWith('tel:')));
+{ const v = await (await a.demander('GET', '/version')).json(); juge('version annoncée, avec ses nouveautés', v.version === 9 && v.notes[0].startsWith('Un bouton') && v.morceaux.length === 2); const t = []; for (const e of v.morceaux) t.push(Buffer.from(await (await a.demander('GET', `/morceau/${e}`)).arrayBuffer())); juge('fichier reconstitué', sha(Buffer.concat(t)) === v.empreinte); }
+juge('sans signature : ni version, ni morceau', (await w.default.fetch(new Request(`${B}/version`), env)).status === 401 && (await w.default.fetch(new Request(`${B}/morceau/${fiche.morceaux[0]}`), env)).status === 401);
+juge('les notes ne se lisent pas comme un morceau', (await a.demander('GET', `/morceau/${fiche.notes}`)).status === 404);
 let n = 0; for (let i = 0; i < 60; i++) if ((await b.demander('POST', P, '{}')).status === 429) n++; juge('emballement freiné', n >= 15);
 kv.delete(`tel:${b.id}`); juge('sans clé : le dit', (await w.default.fetch(new Request(B), { ...env, CLE_GOOGLE: '' }).then(x => x.json())).etat === 'cle absente');
 // signatures DER de toutes les longueurs

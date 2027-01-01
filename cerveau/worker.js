@@ -6,7 +6,11 @@
 //  2. Chaque demande est signée par cette puce : date, adresse et contenu. Sans signature d'un téléphone inscrit, rien ne passe.
 //
 // Rien n'est enregistré : ni question, ni réponse, ni journal.
+//
+//  3. Mises à jour : la nouvelle version de l'application attend ici, en morceaux. N'importe qui peut en déposer un, mais seul le bon passe :
+//     l'empreinte de chaque morceau est écrite d'avance dans cerveau/version.json. Seul un téléphone inscrit peut les lire.
 import INSCRIPTIONS from './inscriptions.json';
+import FICHE from './version.json';
 
 const GOOGLE = 'https://generativelanguage.googleapis.com';
 const ECART = 5 * 60e3, TAILLE = 6e6, PAR_MINUTE = 40, APPAREILS = 3, PAR_CODE = 2;
@@ -64,6 +68,27 @@ async function direct(env) {
   return Response.json({ jeton: j.name, jusque: t + 16 * 60e3 }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
+const MORCEAU = 2e6, cleDuMorceau = e => `apk:${e}`;
+const attendus = () => [...(FICHE.morceaux || []), ...(FICHE.notes ? [FICHE.notes] : [])];
+async function deposer(req, env, e) {
+  if (!attendus().includes(e)) return rep(404, 'Morceau inconnu');
+  const corps = await req.arrayBuffer(); if (corps.byteLength > MORCEAU || await empreinte(corps) !== e) return rep(400, 'Ce morceau ne correspond pas à son empreinte');
+  await env.TELEPHONES.put(cleDuMorceau(e), corps);
+  // les morceaux des versions d'avant s'en vont
+  const ici = (await env.TELEPHONES.list({ prefix: 'apk:' })).keys.map(k => k.name), bons = new Set(attendus().map(cleDuMorceau)); for (const k of ici) if (!bons.has(k)) await env.TELEPHONES.delete(k);
+  return Response.json({ recu: e, manque: attendus().filter(x => x !== e && !ici.includes(cleDuMorceau(x))).length });
+}
+/** La version qui attend, seulement quand tous ses morceaux sont arrivés. */
+async function version(env) {
+  const sans = { headers: { 'Cache-Control': 'no-store' } }, ici = new Set((await env.TELEPHONES.list({ prefix: 'apk:' })).keys.map(k => k.name));
+  if (!FICHE.version || attendus().some(e => !ici.has(cleDuMorceau(e)))) return Response.json({ version: 0 }, sans);
+  const notes = FICHE.notes ? JSON.parse(await env.TELEPHONES.get(cleDuMorceau(FICHE.notes)) || '[]') : []; return Response.json({ ...FICHE, notes }, sans);
+}
+async function morceau(env, e) {
+  const x = FICHE.morceaux?.includes(e) && await env.TELEPHONES.get(cleDuMorceau(e), 'arrayBuffer'); if (!x) return rep(404, 'Morceau absent');
+  return new Response(x, { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } });
+}
+
 const cles = new Map(), rythme = new Map();
 async function cleDe(id, env) {   // gardée quelques minutes : un téléphone retiré perd vite l'accès
   const x = cles.get(id); if (x && Date.now() - x.quand < 5 * 60e3) return x.cle;
@@ -79,10 +104,12 @@ async function etat(env) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (req.method === 'GET' && url.pathname === '/') return Response.json({ etat: await etat(env), telephones: (await env.TELEPHONES.list({ prefix: 'tel:' })).keys.length });
+    if (req.method === 'GET' && url.pathname === '/') return Response.json({ etat: await etat(env), telephones: (await env.TELEPHONES.list({ prefix: 'tel:' })).keys.length, version: FICHE.version || 0 });
     if (req.method === 'POST' && url.pathname === '/inscrire') return inscrire(req, env);
+    const pose = req.method === 'POST' && !url.search && url.pathname.match(/^\/depot\/([0-9a-f]{64})$/); if (pose) return Number(req.headers.get('Content-Length') || 0) > MORCEAU ? rep(413, 'Morceau trop gros') : deposer(req, env, pose[1]);
+    const maj = req.method === 'GET' && !url.search && url.pathname.match(/^\/(?:version|morceau\/([0-9a-f]{64}))$/);
     const endirect = req.method === 'POST' && url.pathname === '/direct' && !url.search;
-    if (!endirect && !permis(req.method, url)) return rep(404, 'Adresse inconnue');
+    if (!endirect && !maj && !permis(req.method, url)) return rep(404, 'Adresse inconnue');
     const id = req.headers.get('X-Telephone') || '', quand = req.headers.get('X-Quand') || '', signature = req.headers.get('X-Signature') || '';
     if (!/^[0-9a-f]{24}$/.test(id) || !/^\d{13}$/.test(quand) || signature.length < 80 || signature.length > 200) return rep(401, 'Téléphone non reconnu', { inscrire: true });
     if (Math.abs(Date.now() - Number(quand)) > ECART) return rep(401, "L'heure du téléphone n'est pas bonne.", { heure: Date.now() });
@@ -91,6 +118,7 @@ export default {
     const corps = req.method === 'POST' ? await req.arrayBuffer() : new ArrayBuffer(0); if (corps.byteLength > TAILLE) return rep(413, 'Demande trop longue');
     if (!await verifier(cle, aSigner(id, quand, req.method, url.pathname + url.search, await empreinte(corps)), signature).catch(() => false)) return rep(401, 'Signature refusée');
     const m = Math.floor(Date.now() / 6e4), r = rythme.get(id); if (r?.m === m) { if (++r.n > PAR_MINUTE) return rep(429, 'Trop de demandes en une minute'); } else rythme.set(id, { m, n: 1 });
+    if (maj) return maj[1] ? morceau(env, maj[1]) : version(env);
     if (!env.CLE_GOOGLE) return rep(503, "La clé n'a pas encore été déposée.");
     if (endirect) return direct(env);
     const g = await fetch(GOOGLE + url.pathname + url.search, { method: req.method, headers: { 'x-goog-api-key': env.CLE_GOOGLE, 'Content-Type': 'application/json; charset=utf-8' }, body: req.method === 'POST' ? corps : undefined });
