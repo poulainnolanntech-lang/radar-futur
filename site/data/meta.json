@@ -1,21 +1,36 @@
 {
- "derniereMiseAJour": "2027-01-01T16:18:55.762Z",
+ "derniereMiseAJour": "2027-01-01T16:30:01.897Z",
  "articles": 1000,
  "enAttente": 0,
  "archives": [
   "2026-12"
  ],
- "sourcesLues": 24,
- "sourcesEnErreur": [],
+ "sourcesLues": 20,
+ "sourcesEnErreur": [
+  {
+   "source": "01net",
+   "erreur": "HTTP 403"
+  },
+  {
+   "source": "Presse-citron",
+   "erreur": "HTTP 403"
+  },
+  {
+   "source": "Caradisiac",
+   "erreur": "HTTP 403"
+  },
+  {
+   "source": "Journal du Geek",
+   "erreur": "HTTP 403"
+  }
+ ],
  "iaUtilisee": true,
  "modelesIA": [
   "gemini-3.5-flash-lite",
-  "qwen/qwen3.8-27b",
-  "gemma-4-26b-a4b-it",
-  "gemma-4-31b-it"
+  "gemma-4-26b-a4b-it"
  ],
- "imagesAjoutees": 2,
+ "imagesAjoutees": 1,
  "imagesGenerees": 0,
- "photos": 4,
+ "photos": 7,
  "articlesRattrapes": 0
 }
