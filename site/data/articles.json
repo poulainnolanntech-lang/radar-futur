@@ -1,5 +1,217 @@
 [
  {
+  "id": "18926e278d",
+  "titre": "Une faille vieille de 26 ans dans la bibliothèque glibc de Linux découverte",
+  "titreOriginal": "26-year-old Linux glibc flaw gives hackers root on most distros",
+  "chapo": null,
+  "resume": "Des chercheurs en cybersécurité ont mis en évidence une vulnérabilité critique de type élévation de privilèges dans la bibliothèque GNU C Library (glibc). Surnommée « glib*hit », cette faille permet d'obtenir un accès root sur la plupart des distributions Linux majeures.",
+  "corps": [
+   "Référencée sous le nom de CVE-2026-136270, cette vulnérabilité sévit sur les systèmes Linux utilisant glibc en version 2.32 ou ultérieure ainsi que des traductions linguistiques. Des chercheurs de Wakefield l'ont identifiée en s'appuyant sur des agents intelligents pour analyser le traitement des jeux de caractères. Aucun exploit public n'a encore été diffusé, mais les tests ont permis de compromettre des distributions courantes telles que Debian, Ubuntu, Red Hat Enterprise Linux, Fedora ou Arch Linux."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://www.bleepstatic.com/content/hl-images/2025/10/31/Linux.jpg",
+   "credit": "Photo : BleepingComputer",
+   "lien": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "sujetWikipedia": "GNU C Library",
+  "lieu": {
+   "nom": "Wakefield, Royaume-Uni",
+   "lat": 53.683,
+   "lon": -1.498,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 33,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2027-01-01T14:29:57.074Z",
+  "dateOriginale": "2026-12-30T12:51:52.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+    "titre": "26-year-old Linux glibc flaw gives hackers root on most distros",
+    "date": "2026-12-30T12:51:52.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.bleepstatic.com/c/n/shadow-ai-agent-discovery-970.jpg",
+    "credit": "Photo : BleepingComputer",
+    "lien": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "6256ba2b3b",
+  "titre": "La Station spatiale internationale finalise la restauration de son circuit de refroidissement",
+  "titreOriginal": "International Space Station chills out during the holidays",
+  "chapo": null,
+  "resume": "L'équipage de la Station spatiale internationale a achevé une série de trois sorties extra-véhiculaires pour réparer et rétablir le fonctionnement d'une boucle de refroidissement.",
+  "corps": [
+   "Ces interventions dans l'espace ont permis de remettre en état un système thermique essentiel au bon fonctionnement des installations orbitales. Les astronautes ont mené à bien ces opérations complexes durant la période des fêtes."
+  ],
+  "lexique": null,
+  "videos": [],
+  "image": {
+   "url": "https://image.theregister.com/?imageId=1589584&width=800",
+   "credit": "Photo : The Register",
+   "lien": "https://www.theregister.com/science/2026/12/30/international-space-station-chills-out-during-the-holidays/5318603",
+   "ia": false
+  },
+  "details": null,
+  "format": "breve",
+  "sujetWikipedia": "Station spatiale internationale",
+  "lieu": {
+   "nom": "Station spatiale internationale",
+   "lat": 51.64,
+   "lon": 0,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "evenement",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "spatial",
+  "verifieWeb": false,
+  "score": 31,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2027-01-01T14:29:57.074Z",
+  "dateOriginale": "2026-12-30T14:36:40.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "The Register",
+    "url": "https://www.theregister.com/science/2026/12/30/international-space-station-chills-out-during-the-holidays/5318603",
+    "titre": "International Space Station chills out during the holidays",
+    "date": "2026-12-30T14:36:40.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
+  "id": "016dd6d528",
+  "titre": "LibreCodec apporte le décodage universel gratuit à Windows",
+  "titreOriginal": "LibreCodec adds free native Windows support for HEVC and AV1 along with hundreds of video, image, and audio formats — software can also act as a drop-in replacement for community codec packs",
+  "chapo": "Un nouveau logiciel gratuit permet à Windows de lire nativement des centaines de formats vidéo, audio et image sans passer par des codecs payants ou des packs tiers.",
+  "resume": "Le logiciel LibreCodec intègre un wrapper pour Windows Media Foundation et Windows Imaging Component, permettant au système d'exploiter les bibliothèques FFmpeg. Il offre ainsi un support natif pour des formats comme HEVC, HEIC et AV1 directement dans les applications de base.",
+  "corps": [
+   "Pour contourner les restrictions de licences et les frais liés à certains formats sur Windows, le logiciel LibreCodec propose d'ajouter un support natif pour de multiples formats de fichiers audio, vidéo et image. Il s'intègre directement aux applications intégrées de Windows comme le Lecteur multimédia et l'explorateur de fichiers, permettant ainsi d'afficher des miniatures ou de lire des médias sans recourir à des logiciels tiers.",
+   "Basé sur des bibliothèques reconnues telles que FFmpeg, dav1d ou mpg123, LibreCodec s'appuie sur les API modernes Windows Media Foundation et Windows Imaging Component. Cette approche lui permet d'assurer une prise en charge très large de formats contemporains et anciens, tout en gérant le décodage matériel lorsque cela est possible."
+  ],
+  "lexique": [
+   {
+    "terme": "Codec",
+    "definition": "Un dispositif ou un programme capable de coder et de décoder un flux de données numériques, notamment pour la compression audio et vidéo."
+   },
+   {
+    "terme": "API",
+    "definition": "Interface de programmation d'application qui permet à des logiciels de communiquer entre eux et d'utiliser les fonctionnalités d'un système d'exploitation."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.mos.cms.futurecdn.net/yQQcoGb3hEDzocnytNNPkW-1920-80.jpg",
+   "credit": "Photo : Tom's Hardware",
+   "lien": "https://www.tomshardware.com/software/windows/librecodec-adds-free-native-windows-support-for-hevc-and-av1-along-with-hundreds-of-video-image-and-audio-formats-software-can-also-act-as-a-drop-in-replacement-for-community-codec-packs",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "LibreCodec utilise un système de wrappers (interfaces de compatibilité) pour connecter les API modernes de Windows à des bibliothèques de décodage open source comme FFmpeg et dav1d.",
+   "applications": "Lecture de fichiers multimédias variés (HEVC, AV1, HEIC, etc.) directement dans les applications natives de Windows 10 et 11, sans installation de lecteurs dédiés."
+  },
+  "format": "moyen",
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "produit",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 46,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2027-01-01T14:29:57.074Z",
+  "dateOriginale": "2027-01-01T14:20:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/software/windows/librecodec-adds-free-native-windows-support-for-hevc-and-av1-along-with-hundreds-of-video-image-and-audio-formats-software-can-also-act-as-a-drop-in-replacement-for-community-codec-packs",
+    "titre": "LibreCodec adds free native Windows support for HEVC and AV1 along with hundreds of video, image, and audio formats — software can also act as a drop-in replacement for community codec packs",
+    "date": "2027-01-01T14:20:00.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/xA9NWenfFKVujAADLaAGPW-1920-80.png",
+    "credit": "Photo : Tom's Hardware",
+    "lien": "https://www.tomshardware.com/software/windows/librecodec-adds-free-native-windows-support-for-hevc-and-av1-along-with-hundreds-of-video-image-and-audio-formats-software-can-also-act-as-a-drop-in-replacement-for-community-codec-packs",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/yQQcoGb3hEDzocnytNNPkW-2291-80.jpg",
+    "credit": "Photo : Tom's Hardware",
+    "lien": "https://www.tomshardware.com/software/windows/librecodec-adds-free-native-windows-support-for-hevc-and-av1-along-with-hundreds-of-video-image-and-audio-formats-software-can-also-act-as-a-drop-in-replacement-for-community-codec-packs",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/yQQcoGb3hEDzocnytNNPkW-1200-80.jpg",
+    "credit": "Photo : Tom's Hardware",
+    "lien": "https://www.tomshardware.com/software/windows/librecodec-adds-free-native-windows-support-for-hevc-and-av1-along-with-hundreds-of-video-image-and-audio-formats-software-can-also-act-as-a-drop-in-replacement-for-community-codec-packs",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:491,cw:1309,ch:1309,q:80,w:1309/yQQcoGb3hEDzocnytNNPkW.jpg",
+    "credit": "Photo : Tom's Hardware",
+    "lien": "https://www.tomshardware.com/software/windows/librecodec-adds-free-native-windows-support-for-hevc-and-av1-along-with-hundreds-of-video-image-and-audio-formats-software-can-also-act-as-a-drop-in-replacement-for-community-codec-packs",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:273,cw:1745,ch:1309,q:80,w:1745/yQQcoGb3hEDzocnytNNPkW.jpg",
+    "credit": "Photo : Tom's Hardware",
+    "lien": "https://www.tomshardware.com/software/windows/librecodec-adds-free-native-windows-support-for-hevc-and-av1-along-with-hundreds-of-video-image-and-audio-formats-software-can-also-act-as-a-drop-in-replacement-for-community-codec-packs",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.mos.cms.futurecdn.net/v2/t:10,l:0,cw:2291,ch:1288,q:80,w:2291/yQQcoGb3hEDzocnytNNPkW.jpg",
+    "credit": "Photo : Tom's Hardware",
+    "lien": "https://www.tomshardware.com/software/windows/librecodec-adds-free-native-windows-support-for-hevc-and-av1-along-with-hundreds-of-video-image-and-audio-formats-software-can-also-act-as-a-drop-in-replacement-for-community-codec-packs",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "df14e50ac3",
   "titre": "Chine : les robots humanoïdes devront prouver qu'ils ne sont pas humains",
   "titreOriginal": "La Chine veut encadrer les relations affectives avec les robots humanoïdes",
@@ -437,7 +649,9 @@
    "À l'approche du salon CES 2027 qui ouvre ses portes le 6 janvier, les constructeurs de téléviseurs orientent leurs efforts vers la technologie Micro RGB, parfois appelée RGB Mini LED. Contrairement aux dalles traditionnelles, cette approche utilise des diodes rouges, vertes et bleues contrôlées individuellement pour améliorer le rendu visuel. Les fabricants comptent sur cette technologie ainsi que sur des fonctionnalités dopées à l'intelligence artificielle pour se démarquer cette année."
   ],
   "lexique": null,
-  "videos": [],
+  "videos": [
+   "dGJgn23qXEo"
+  ],
   "image": {
    "url": "https://www.engadget.com/img/gallery/the-tvs-from-ces-2027-that-have-been-announced-so-far/l-intro-1798671080.jpg",
    "credit": "Photo : Engadget",
@@ -497,7 +711,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "videoFr": true
  },
  {
   "id": "0a2e2c4e78",
@@ -664,7 +879,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "themeOK": true
  },
  {
   "id": "676a9f069f",
@@ -748,7 +964,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "themeOK": true
  },
  {
   "id": "658ae9fced",
@@ -831,7 +1048,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "themeOK": true
  },
  {
   "id": "c6ac6787d3",
@@ -927,7 +1145,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
+  "photosOK": 2,
+  "themeOK": true
  },
  {
   "id": "859d565dbc",
@@ -1011,152 +1230,8 @@
     "ia": false
    }
   ],
-  "photosOK": 2
- },
- {
-  "id": "6c77b9956e",
-  "titre": "Arnaque au faux colis UPS : attention au phishing",
-  "titreOriginal": "Attention si vous attendez un colis : des escrocs se font passer pour UPS",
-  "chapo": "Une vaste campagne de phishing usurpant l'identité d'UPS cible actuellement les internautes en France.",
-  "resume": "Des escrocs envoient de faux messages au nom d'UPS pour réclamer de prétendus frais de port. En tombant dans le piège, les victimes partagent leurs coordonnées bancaires et se retrouvent abonnées à leur insu à des services payants.",
-  "corps": [
-   "Une nouvelle campagne d'hameçonnage sévit en ce début d'année, visant à piéger les personnes en attente de livraison. Les messages frauduleux invitent les destinataires à récupérer un colis non réclamé en cliquant sur un lien vérolé. Une fois sur la page imitant l'entreprise de transport, il est demandé de régler de prétendus frais de port d'un montant de 2,95 euros en renseignant ses informations bancaires.",
-   "Le stratagème cache un piège redoutable puisque les données de la carte bleue sont dérobées, mais la victime est également engagée dans un abonnement payant dissimulé par de petits caractères. Pour éviter ces déconvenues, les autorités recommandent de ne jamais cliquer sur les liens reçus par SMS ou e-mail et de passer directement par le site officiel du transporteur muni d'un numéro de suivi."
-  ],
-  "lexique": [
-   {
-    "terme": "Phishing",
-    "definition": "Technique de fraude sur Internet consistant à se faire passer pour un organisme officiel pour dérober des données personnelles."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.tomsguide.fr/content/uploads/sites/2/2027/01/UPS-.jpg",
-   "credit": "Photo : Tom's Guide FR",
-   "lien": "https://www.tomsguide.fr/attention-si-vous-attendez-un-colis-des-escrocs-se-font-passer-pour-ups/",
-   "ia": false
-  },
-  "details": null,
-  "format": "moyen",
-  "lieu": {
-   "nom": "France",
-   "lat": 46.228,
-   "lon": 2.214,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "sujet": "incident",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 47,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2027-01-01T14:05:26.953Z",
-  "dateOriginale": "2027-01-01T13:56:40.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Tom's Guide FR",
-    "url": "https://www.tomsguide.fr/attention-si-vous-attendez-un-colis-des-escrocs-se-font-passer-pour-ups/",
-    "titre": "Attention si vous attendez un colis : des escrocs se font passer pour UPS",
-    "date": "2027-01-01T13:56:40.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [],
-  "photosOK": 2
- },
- {
-  "id": "1e0d0d9d6c",
-  "titre": "Les prix des SSD grand public en baisse au début de 2027",
-  "titreOriginal": "Consumer SSDs set to get cheaper in early 2027 as NAND flash faces oversupply — independent SSD makers slash prices to clear inventory as PC shipments lag",
-  "chapo": "Après des mois de hausse, le marché des SSD grand public devrait connaître une baisse des prix au premier trimestre 2027, portée par une surproduction de mémoire NAND flash et un ralentissement des ventes de PC.",
-  "resume": "Les prix des SSD pour particuliers s'apprêtent à baisser au premier trimestre 2027. Cette tendance fait suite à une surabondance de puces NAND flash et à une demande de PC plus faible que prévu.",
-  "corps": [
-   "D'après les dernières données de TrendForce, le marché de la mémoire flash NAND fait face à un excédent d'offre pour le début de l'année 2027. Les fabricants de puces ont fortement baissé leurs prix pour écouler leurs stocks, tandis que la demande des constructeurs de PC reste timide en raison de ventes en deçà des attentes.",
-   "Pour réduire leurs propres stocks, les fabricants indépendants de SSD cassent déjà les prix de leurs produits. En revanche, du côté des centres de données et des entreprises, les prix contractuels des SSD devraient stagner au premier trimestre 2027 malgré une demande soutenue des services cloud nord-américains."
-  ],
-  "lexique": [
-   {
-    "terme": "Mémoire NAND flash",
-    "definition": "Un type de mémoire non volatile utilisée dans les SSD pour stocker des données de manière permanente même sans alimentation électrique."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.mos.cms.futurecdn.net/z9Tr9cwLtbapB8rpe8ZWCk-1920-80.jpg",
-   "credit": "Photo : Tom's Hardware",
-   "lien": "https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les SSD (Solid State Drives) stockent les données sur de la mémoire flash NAND, dont les prix fluctuent selon l'équilibre entre l'offre de production et la demande des fabricants de matériel informatique.",
-   "applications": "Ces composants servent au stockage de données dans les ordinateurs personnels, les serveurs d'entreprise et les centres de données."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Solid-state drive",
-  "modeleIA": "gemini-3.5-flash-lite",
-  "sujet": "etude",
-  "maturite": "non précisé",
-  "redaction": "ia",
-  "langueOrigine": "en",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2027-01-01T14:05:26.953Z",
-  "dateOriginale": "2027-01-01T13:40:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Tom's Hardware",
-    "url": "https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens",
-    "titre": "Consumer SSDs set to get cheaper in early 2027 as NAND flash faces oversupply — independent SSD makers slash prices to clear inventory as PC shipments lag",
-    "date": "2027-01-01T13:40:00.000Z",
-    "langue": "en"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "galerie": [
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/z9Tr9cwLtbapB8rpe8ZWCk-1200-80.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:420,cw:1080,ch:1080,q:80,w:1080/z9Tr9cwLtbapB8rpe8ZWCk.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:240,cw:1440,ch:1080,q:80,w:1440/z9Tr9cwLtbapB8rpe8ZWCk.jpg",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/7cUTDmN2PHNRiNBVqbKf56-676-80.png",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.mos.cms.futurecdn.net/uMZ5kNphxA2Ut6whdLaSQV-140-80.png",
-    "credit": "Photo : Tom's Hardware",
-    "lien": "https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
+  "photosOK": 2,
+  "themeOK": true
  },
  {
   "id": "bef2c5567b",
@@ -84893,85 +84968,6 @@
     "url": "https://cdn.lesnumeriques.com/optim/news/26/269955/9f8d11d5-nvidia-se-lance-dans-la-bataille-de-l-ia-le-geant-des-puces-defie-chatgpt-et-claude-ses-propres-clients-avec-les-francais-de-mistral-a-ses-cotes__1200_900__0-0-6092-3435.jpg",
     "credit": "Photo : Les Numériques",
     "lien": "https://www.lesnumeriques.com/intelligence-artificielle/nvidia-se-lance-dans-la-bataille-de-l-ia-le-geant-des-puces-defie-chatgpt-et-claude-ses-propres-clients-avec-les-francais-de-mistral-a-ses-cotes-n269955.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "6898477a20",
-  "titre": "6G : l'UIT fixe les standards pour des débits jusqu'à 36 Gbit/s",
-  "titreOriginal": "La 6G devra atteindre 36 Gbit/s et détecter des objets non connectés",
-  "chapo": "L'Union internationale des télécommunications a dévoilé les exigences techniques de la future norme 6G, baptisée IMT-2030. Au programme : des débits en forte hausse et une capacité inédite de détection d'objets sans connexion.",
-  "resume": "La future norme 6G vise des débits de pointe théoriques atteignant 36 Gbit/s, marquant une progression de 80 % par rapport à la 5G. Cette technologie intégrera également des fonctions de détection d'objets non connectés et une gestion distribuée de l'intelligence artificielle.",
-  "corps": [
-   "L'Union internationale des télécommunications (UIT) a posé les jalons de la 6G, nommée IMT-2030, en définissant des objectifs de performance ambitieux. En conditions idéales, les débits de pointe théoriques devraient atteindre 36 Gbit/s en réception et 18 Gbit/s en émission. En milieu urbain dense, l'amélioration est notable : 95 % des utilisateurs devraient bénéficier d'un débit minimal de 300 Mbit/s, soit trois fois plus que les exigences actuelles de la 5G.",
-   "Au-delà de la vitesse, la 6G introduit la technologie ISAC (Integrated Sensing and Communication). Ce procédé utilise les ondes radio pour détecter la présence, la vitesse et la position d'objets non connectés, une innovation majeure pour l'industrie et la cartographie 3D en temps réel. Enfin, la norme prévoit une architecture hybride où les calculs d'intelligence artificielle seront répartis intelligemment entre les terminaux des utilisateurs et les serveurs du réseau."
-  ],
-  "lexique": [
-   {
-    "terme": "ISAC (Integrated Sensing and Communication)",
-    "definition": "Technologie permettant à un réseau mobile de combiner la transmission de données et la détection radar pour localiser des objets physiques via les ondes radio."
-   },
-   {
-    "terme": "IMT-2030",
-    "definition": "Désignation officielle utilisée par l'UIT pour définir les spécifications techniques et les standards de la future génération de réseaux mobiles, la 6G."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://cdn.overlord.media/6g_imt_2030_exigences_techniques_uit_ce28dc2b47.png",
-   "credit": "Photo : Le Monde Informatique",
-   "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/la-6g-devra-atteindre-36-gbit-s-et-detecter-des-objets-non-connectes",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La 6G repose sur une largeur de bande agrégée de 600 MHz. La fonction ISAC exploite les réflexions des ondes radio sur les objets environnants pour cartographier leur environnement sans nécessiter de puce de communication sur l'objet lui-même.",
-   "applications": "Industrie (suivi de véhicules autonomes en usine), cartographie 3D en temps réel, création de jumeaux numériques, optimisation des calculs d'IA pour les terminaux mobiles."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "6G",
-  "lieu": {
-   "nom": "Genève, Suisse",
-   "lat": 46.202,
-   "lon": 6.146,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "concept",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "telecom",
-  "verifieWeb": false,
-  "score": 50,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-23T07:16:00.424Z",
-  "dateOriginale": "2026-12-23T07:05:59.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/infrastructure-cloud/la-6g-devra-atteindre-36-gbit-s-et-detecter-des-objets-non-connectes",
-    "titre": "La 6G devra atteindre 36 Gbit/s et détecter des objets non connectés",
-    "date": "2026-12-23T07:05:59.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://cdn.overlord.media/ASML_c31b1bf36c.jpg",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/la-6g-devra-atteindre-36-gbit-s-et-detecter-des-objets-non-connectes",
-    "ia": false
-   },
-   {
-    "url": "https://cdn.overlord.media/financial_times_08afb4b451.avif",
-    "credit": "Photo : Le Monde Informatique",
-    "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/la-6g-devra-atteindre-36-gbit-s-et-detecter-des-objets-non-connectes",
     "ia": false
    }
   ],
