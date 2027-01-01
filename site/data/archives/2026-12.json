@@ -180229,5 +180229,83 @@
   "themeOK": true,
   "galerie": [],
   "photosOK": 2
+ },
+ {
+  "id": "5039cf1153",
+  "titre": "iOS 27.3.1 : Apple corrige une faille critique exploitée",
+  "titreOriginal": "Mettez vite à jour votre iPhone : Apple corrige une faille exploitée dans une attaque « extrêmement sophistiquée »",
+  "chapo": "Apple déploie en urgence une mise à jour de sécurité pour iOS et iPadOS afin de neutraliser une vulnérabilité activement exploitée par des attaquants ciblés.",
+  "resume": "La mise à jour iOS 27.3.1 colmate trois failles de sécurité, dont une permettant l'exécution de code arbitraire via le composant de sauvegarde MobileBackup. Cette correction fait suite à des rapports d'attaques sophistiquées visant des profils spécifiques.",
+  "corps": [
+   "Apple a publié ce lundi 21 décembre la mise à jour iOS 27.3.1, une version corrective destinée à renforcer la sécurité de ses terminaux. Cette intervention rapide fait suite à la découverte d'une vulnérabilité critique au sein de MobileBackup, le module responsable des sauvegardes système. En manipulant des fichiers de base de données au format SQLite, des attaquants pouvaient réussir à exécuter du code arbitraire, prenant potentiellement le contrôle total de l'appareil. Apple précise que cette faille a déjà été exploitée dans le cadre d'opérations ciblées, probablement menées par des acteurs étatiques contre des individus sensibles.",
+   "Outre cette brèche principale, le correctif résout deux autres failles de sécurité. La première concerne BoringSSL, une bibliothèque logicielle utilisée pour sécuriser les connexions réseau, qui présentait un défaut de vérification des certificats permettant l'interception de trafic sur un réseau Wi-Fi public. La seconde vulnérabilité touchait WebKit, le moteur de rendu de Safari, qui pouvait laisser fuiter l'adresse IP réelle de l'utilisateur, contournant ainsi la protection offerte par le Relais privé iCloud. Il est fortement recommandé d'installer cette mise à jour sans délai."
+  ],
+  "lexique": [
+   {
+    "terme": "Exécution de code arbitraire",
+    "definition": "Une vulnérabilité permettant à un attaquant d'exécuter n'importe quelle commande ou programme sur une machine cible, lui donnant souvent un contrôle total sur celle-ci."
+   },
+   {
+    "terme": "BoringSSL",
+    "definition": "Une bibliothèque logicielle open source, dérivée d'OpenSSL, utilisée pour implémenter les protocoles de chiffrement TLS et SSL afin de sécuriser les communications réseau."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.bing.com/th?id=ONUT.Tdw1KWBYG5iy-1LG_BjpaQ&w=1200&h=675&c=7&rs=1&pid=News",
+   "credit": "Photo : Le Mac enligne",
+   "lien": "https://lemacenligne.com/actualites-apple/ios-27-3-1-apple-corrige-une-faille-des-sauvegardes-peut-etre-deja-exploitee/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "La faille exploitée dans MobileBackup permettait à un attaquant d'injecter et d'exécuter des commandes malveillantes sur l'iPhone via la manipulation de fichiers de base de données SQLite, compromettant ainsi l'intégrité du système.",
+   "applications": "Sécurisation des données personnelles et professionnelles stockées sur les appareils Apple contre les cyberattaques ciblées."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "IOS",
+  "lieu": {
+   "nom": "Cupertino, États-Unis",
+   "lat": 37.323,
+   "lon": -122.032,
+   "sur": 1
+  },
+  "produitsCites": [
+   {
+    "nom": "iPhone"
+   }
+  ],
+  "modeleIA": "gemini-3.1-flash-lite-preview",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 44,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2026-12-22T13:03:24.403Z",
+  "dateOriginale": "2026-12-22T13:02:11.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/mettez-vite-jour-iphone-apple-corrige-faille-exploitee-attaque-extremement-sophistiquee.html",
+    "titre": "Mettez vite à jour votre iPhone : Apple corrige une faille exploitée dans une attaque « extrêmement sophistiquée »",
+    "date": "2026-12-22T13:02:11.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/IPhone_17_launch_at_Apple_TRX_Malaysia_80.jpg/1280px-IPhone_17_launch_at_Apple_TRX_Malaysia_80.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Ahmad Ali Karim — CC0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:IPhone_17_launch_at_Apple_TRX_Malaysia_80.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
