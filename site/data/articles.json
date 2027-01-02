@@ -3032,18 +3032,18 @@
  },
  {
   "id": "0ef09f0a69",
-  "titre": "Il réactive des cœurs cachés sur sa GeForce RTX 4080",
+  "titre": "Des utilisateurs parviennent à réactiver des cœurs masqués sur leurs cartes Nvidia",
   "titreOriginal": "Un propriétaire de GeForce RTX 4080 réactive gratuitement 256 cœurs que Nvidia avait désactivés dans sa carte graphique",
-  "chapo": "Un utilisateur a réussi à déverrouiller des unités de calcul désactivées par Nvidia sur sa carte graphique, offrant un petit gain de performance.",
-  "resume": "Un internaute a utilisé un outil expérimental pour réactiver des cœurs CUDA désactivés sur une carte graphique GeForce RTX 4080. Cette manipulation, qui ne nécessite pas de flasher le BIOS, a permis d'augmenter légèrement la puissance de calcul de la carte.",
+  "chapo": "Grâce à un outil logiciel encore expérimental, certains passionnés réussissent à déverrouiller des unités de calcul désactivées par Nvidia sur des cartes graphiques comme la GeForce RTX 4080.",
+  "resume": "Un outil logiciel permet de débloquer des cœurs CUDA désactivés par Nvidia sur certaines cartes graphiques. Cette manipulation offre un léger gain de performance, bien que les résultats varient selon les puces.",
   "corps": [
-   "Nvidia utilise souvent la même puce pour différents modèles de cartes graphiques en désactivant une partie des unités de calcul, parfois pour segmenter sa gamme ou pour utiliser des puces comportant des défauts. Un internaute baptisé backaround a toutefois réussi à contourner cette limitation sur une GeForce RTX 4080.",
-   "À l'aide de l'outil expérimental nv-uefi-unlocker s'exécutant via l'UEFI, il a pu réactiver deux multiprocesseurs qui ne présentaient aucun défaut matériel. Des tests sous Linux et Windows 11 ont confirmé que ces unités supplémentaires effectuaient de vrais calculs, entraînant une hausse de performance d'environ 2,6 % en simple précision et pour les cœurs Tensor."
+   "L'outil expérimental « nv-uefi-unlocker », disponible sur GitHub, permet d'intervenir sur le fonctionnement de certains GPU Nvidia. La technique s'exécute via une clé USB par l'UEFI avant le démarrage du système d'exploitation, sans modifier le micrologiciel de la carte. Selon les tests partagés par des utilisateurs, des unités de calcul (les multiprocesseurs SM) que Nvidia avait bloquées pour segmenter sa gamme ou pour masquer des défauts peuvent parfois être remises en service.",
+   "Sur une GeForce RTX 4080, cette manipulation a permis de réactiver des cœurs CUDA et d'obtenir une hausse mesurée des performances en calcul et dans les applications exploitant l'intelligence artificielle. Les tests confirment que les unités ainsi débloquées effectuent réellement des calculs et que la configuration d'origine est rétablie après une extinction complète de l'ordinateur."
   ],
   "lexique": [
    {
-    "terme": "Cœurs CUDA",
-    "definition": "Unités de traitement parallèle présentes dans les cartes graphiques Nvidia, spécialisées dans le calcul et l'affichage."
+    "terme": "Cœur CUDA",
+    "definition": "Processeur parallèle au sein des cartes graphiques Nvidia, conçu pour accélérer les calculs complexes."
    }
   ],
   "videos": [],
@@ -3054,8 +3054,8 @@
    "ia": false
   },
   "details": {
-   "fonctionnement": "L'outil nv-uefi-unlocker s'exécute depuis une clé USB via l'UEFI avant le chargement du système d'exploitation, tandis que des scripts modifient la configuration du GPU lors du chargement des pilotes Nvidia pour forcer l'activation d'unités de calcul saines mais bloquées.",
-   "applications": "Cette manipulation permet d'augmenter la puissance de calcul brute (FP32 et cœurs Tensor) d'une carte graphique sans modifier définitivement son micrologiciel d'origine."
+   "fonctionnement": "L'outil modifie la configuration du GPU lors du chargement du pilote Nvidia via l'UEFI, sans nécessiter de flashage du BIOS.",
+   "applications": "Amélioration de la puissance de calcul brute et des performances sur les applications gourmandes en cœurs CUDA pour les utilisateurs avancés."
   },
   "format": "moyen",
   "sujetWikipedia": "Nvidia",
@@ -3074,10 +3074,10 @@
   "score": 51,
   "niveau": "standard",
   "meconnue": false,
-  "nbSources": 1,
+  "nbSources": 2,
   "date": "2027-01-02T11:31:23.092Z",
   "dateOriginale": "2027-01-02T11:15:00.000Z",
-  "majLe": null,
+  "majLe": "2027-01-02T16:53:51.870Z",
   "sources": [
    {
     "nom": "Les Numériques",
@@ -3085,9 +3085,16 @@
     "titre": "Un propriétaire de GeForce RTX 4080 réactive gratuitement 256 cœurs que Nvidia avait désactivés dans sa carte graphique",
     "date": "2027-01-02T11:15:00.000Z",
     "langue": "fr"
+   },
+   {
+    "nom": "Clubic",
+    "url": "https://www.clubic.com/actualite-646474-rtx-2060-modifiee-jusqu-a-50-de-c-urs-cuda-debloques-les-joueurs-defient-nvidia.html",
+    "titre": "Le déblocage des cœurs CUDA : la technique à la mode pour booster sa carte NVIDIA",
+    "date": "2027-01-02T16:50:00.000Z",
+    "langue": "fr"
    }
   ],
-  "sourcesRedigees": 1,
+  "sourcesRedigees": 2,
   "themeOK": true,
   "galerie": [
    {
