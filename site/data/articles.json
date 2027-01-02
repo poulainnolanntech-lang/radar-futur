@@ -1,5 +1,111 @@
 [
  {
+  "id": "0ef09f0a69",
+  "titre": "Il réactive des cœurs cachés sur sa GeForce RTX 4080",
+  "titreOriginal": "Un propriétaire de GeForce RTX 4080 réactive gratuitement 256 cœurs que Nvidia avait désactivés dans sa carte graphique",
+  "chapo": "Un utilisateur a réussi à déverrouiller des unités de calcul désactivées par Nvidia sur sa carte graphique, offrant un petit gain de performance.",
+  "resume": "Un internaute a utilisé un outil expérimental pour réactiver des cœurs CUDA désactivés sur une carte graphique GeForce RTX 4080. Cette manipulation, qui ne nécessite pas de flasher le BIOS, a permis d'augmenter légèrement la puissance de calcul de la carte.",
+  "corps": [
+   "Nvidia utilise souvent la même puce pour différents modèles de cartes graphiques en désactivant une partie des unités de calcul, parfois pour segmenter sa gamme ou pour utiliser des puces comportant des défauts. Un internaute baptisé backaround a toutefois réussi à contourner cette limitation sur une GeForce RTX 4080.",
+   "À l'aide de l'outil expérimental nv-uefi-unlocker s'exécutant via l'UEFI, il a pu réactiver deux multiprocesseurs qui ne présentaient aucun défaut matériel. Des tests sous Linux et Windows 11 ont confirmé que ces unités supplémentaires effectuaient de vrais calculs, entraînant une hausse de performance d'environ 2,6 % en simple précision et pour les cœurs Tensor."
+  ],
+  "lexique": [
+   {
+    "terme": "Cœurs CUDA",
+    "definition": "Unités de traitement parallèle présentes dans les cartes graphiques Nvidia, spécialisées dans le calcul et l'affichage."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/27/270134/bbbd17e3-un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique__1200_678__0-0-3872-2183_wtmk.jpeg",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/carte-graphique/un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique-n270134.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "L'outil nv-uefi-unlocker s'exécute depuis une clé USB via l'UEFI avant le chargement du système d'exploitation, tandis que des scripts modifient la configuration du GPU lors du chargement des pilotes Nvidia pour forcer l'activation d'unités de calcul saines mais bloquées.",
+   "applications": "Cette manipulation permet d'augmenter la puissance de calcul brute (FP32 et cœurs Tensor) d'une carte graphique sans modifier définitivement son micrologiciel d'origine."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Nvidia",
+  "produitsCites": [
+   {
+    "nom": "GeForce RTX 4080"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "technologie",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2027-01-02T11:31:23.092Z",
+  "dateOriginale": "2027-01-02T11:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/carte-graphique/un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique-n270134.html",
+    "titre": "Un propriétaire de GeForce RTX 4080 réactive gratuitement 256 cœurs que Nvidia avait désactivés dans sa carte graphique",
+    "date": "2027-01-02T11:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270134/bbbd17e3-un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique.jpeg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/carte-graphique/un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique-n270134.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270134/bbbd17e3-un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique__1200_678__0-0-3872-2033_wtmk.webp",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/carte-graphique/un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique-n270134.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270134/bbbd17e3-un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique__1200_1200__670-0-3262-2592_wtmk.jpeg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/carte-graphique/un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique-n270134.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270134/bbbd17e3-un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique__1200_900__0-0-3872-2183_wtmk.jpeg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/carte-graphique/un-proprietaire-de-geforce-rtx-4080-reactive-gratuitement-256-coeurs-que-nvidia-avait-desactives-dans-sa-carte-graphique-n270134.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.6Wgb5cigUI3cLiHzaXhYUw&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : modding.fr",
+    "lien": "https://www.modding.fr/rtx-4080-un-mod-logiciel-reactive-256-coeurs-cuda/",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Leistungsanalyse_NVIDIA_GeForce_RTX_4090_%28Geekerwan%29_02_cropped.jpg/1280px-Leistungsanalyse_NVIDIA_GeForce_RTX_4090_%28Geekerwan%29_02_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "极客湾Geekerwan — CC BY 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Leistungsanalyse_NVIDIA_GeForce_RTX_4090_(Geekerwan)_02_cropped.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955,
+   "siege": 1,
+   "sur": 1
+  }
+ },
+ {
   "id": "99953d9895",
   "titre": "Samsung dévoile un écran OLED ultra-rapide à 1 100 Hz",
   "titreOriginal": "Samsung a-t-il perdu la tête avec son nouvel écran OLED ?",
@@ -85351,67 +85457,5 @@
   ],
   "photosOK": 2,
   "videoFr": true
- },
- {
-  "id": "863c7687d3",
-  "titre": "Nvidia réorganise sa gouvernance et sécurise ses puces IA",
-  "titreOriginal": "« Renverser par un bus » : Jensen Huang prépare Nvidia au pire",
-  "chapo": "Face aux crises récentes et aux tensions géopolitiques, Nvidia met en place un plan de succession pour sa direction et modifie son modèle de commercialisation pour ses puces.",
-  "resume": "Le PDG de Nvidia, Jensen Huang, a détaillé une refonte de la gouvernance du groupe incluant une équipe intérimaire prête à prendre le relais en cas de vacance du pouvoir. L'entreprise prévoit également de louer certains de ses systèmes d'intelligence artificielle plutôt que de les vendre afin de mieux tracer leurs flux.",
-  "corps": [
-   "Lors d'une intervention sur le podcast No Priors, Jensen Huang a révélé qu'un plan de succession formel avait été établi avec le conseil d'administration. Une équipe de direction intérimaire, associant notamment la directrice financière Colette Kress aux responsables des ventes et de la chaîne d'approvisionnement, est désormais désignée pour assurer la continuité des activités en cas de disparition brutale du dirigeant. Cette décision intervient après une période de turbulences marquée par une brève vacance du pouvoir en novembre et des retards dans la publication des résultats financiers.",
-   "Parallèlement, Nvidia renforce la sécurité de sa chaîne d'approvisionnement pour contrer les livraisons non autorisées de processeurs vers des zones sous embargo. Un directeur de la conformité rejoint le comité de direction, épaulé par des experts issus du renseignement. Surtout, l'entreprise opte pour la location de certains de ses systèmes d'intelligence artificielle à la place de la vente directe, ce qui lui permet de suivre physiquement et numériquement ses équipements."
-  ],
-  "lexique": [
-   {
-    "terme": "Chaîne d'approvisionnement",
-    "definition": "Ensemble des étapes de production, de logistique et de distribution d'un produit, depuis les matières premières jusqu'au client final."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2489077/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-645592-au-cas-ou-je-me-ferais-renverser-par-un-bus-jensen-huang-prepare-nvidia-a-vivre-sans-lui.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "La gestion des risques s'appuie sur une équipe dirigeante par intérim prête à réagir rapidement et sur un système de traçabilité numérique et physique des processeurs loués.",
-   "applications": "Sécurisation de la chaîne d'approvisionnement en semi-conducteurs et contrôle des exportations de puces dédiées à l'intelligence artificielle."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Nvidia",
-  "lieu": {
-   "nom": "Santa Clara, États-Unis",
-   "lat": 37.354,
-   "lon": -121.955,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 44,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-23T12:05:12.401Z",
-  "dateOriginale": "2026-12-23T12:01:27.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/renverser-par-un-bus-jensen-huang-prepare-nvidia-au-pire.html",
-    "titre": "« Renverser par un bus » : Jensen Huang prépare Nvidia au pire",
-    "date": "2026-12-23T12:01:27.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [],
-  "photosOK": 2
  }
 ]
