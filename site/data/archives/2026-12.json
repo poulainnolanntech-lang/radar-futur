@@ -191145,5 +191145,123 @@
    }
   ],
   "photosOK": 2
+ },
+ {
+  "id": "6424237821",
+  "titre": "Android 16 : vos écouteurs Bluetooth se connectent aux écrans d'avion sans adaptateur",
+  "titreOriginal": "Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion",
+  "chapo": "Une nouvelle fonctionnalité repérée dans les services Google Play permet de relier vos écouteurs personnels au système de divertissement de l'avion via votre smartphone.",
+  "resume": "Google intègre le « Transitive Pairing » dans Android pour connecter les écouteurs Bluetooth aux écrans d'avion. Cette méthode utilise le smartphone comme intermédiaire sécurisé via NFC ou QR code, éliminant le besoin d'adaptateurs physiques.",
+  "corps": [
+   "Une nouvelle fonctionnalité baptisée « Transitive Pairing » a été découverte dans la version 26.50 des services Google Play, publiée le 21 décembre 2026. Cette mise à jour, repérée par Android Authority, permettrait aux utilisateurs d'Android de connecter leurs écouteurs Bluetooth personnels directement au système d'infodivertissement des avions. L'objectif est de simplifier l'accès aux films et séries à bord sans avoir à utiliser un adaptateur Bluetooth dédié, souvent fourni par la compagnie aérienne.",
+   "Le fonctionnement repose sur une méthode de couplage Bluetooth existante depuis près de vingt ans, appelée « out of band » (OOB). Dans ce scénario, le smartphone Android agit comme un arbitre de confiance. Il détecte le système de l'avion, échange des informations cryptographiques et établit la connexion entre les écouteurs et l'écran du siège. Le terme « transitif » illustre le principe de confiance : si le téléphone fait confiance aux écouteurs et à l'avion, ces deux derniers peuvent se faire confiance mutuellement pour communiquer.",
+   "Pour initier cette connexion sécurisée, un canal de communication externe est nécessaire. L'utilisateur doit scanner un code QR ou utiliser la technologie NFC présente sur l'écran du siège. Ce processus permet au téléphone de confirmer l'identité des écouteurs (via Google Fast Pair) et de valider la connexion avec le système multimédia de l'appareil. Cette approche ajoute une couche de sécurité supplémentaire par rapport à un appairage Bluetooth direct, en évitant les connexions non autorisées.",
+   "L'adoption de cette technologie dépend toutefois de l'équipement des flottes aériennes. Actuellement, seul une partie des avions est dotée de la connectivité Bluetooth. En Europe, Air France et Lufthansa l'intègrent sur leurs cabines long-courriers les plus récentes, notamment celles équipées d'écrans 4K ou de la configuration Allegris. Aux États-Unis, United Airlines vise à équiper plus de 800 avions d'ici 2032, tandis que Delta ne propose cette fonctionnalité que sur certains modèles récents comme l'A350-1000.",
+   "À ce stade, Google n'a pas fait d'annonce officielle ni précisé de calendrier pour l'activation de cette fonctionnalité, qui reste désactivée par défaut. Il est encore incertain quels modèles d'écouteurs et quelles compagnies aériennes seront les premiers à bénéficier pleinement de cette intégration. Cette innovation s'inscrit dans la volonté de Google de rendre l'écosystème Android plus interopérable avec les environnements embarqués, réduisant la friction pour les voyageurs fréquents."
+  ],
+  "lexique": [
+   {
+    "terme": "Transitive Pairing",
+    "definition": "Méthode de couplage où un appareil intermédiaire (le smartphone) établit la confiance entre deux autres appareils (écouteurs et système d'avion) qui ne communiquent pas directement pour l'appairage."
+   },
+   {
+    "terme": "Out of band (OOB)",
+    "definition": "Technique de sécurité Bluetooth qui utilise un canal de communication distinct (comme le NFC ou un QR code) pour échanger les clés de connexion, augmentant la sécurité par rapport à l'appairage radio seul."
+   },
+   {
+    "terme": "Google Fast Pair",
+    "definition": "Fonctionnalité d'Android qui permet de connecter rapidement et en toute sécurité des périphériques Bluetooth compatibles en vérifiant leur identité via des clés chiffrées."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://f.hellowork.com/blogdumoderateur/2018/05/Android-P.png",
+   "credit": "Photo : blogdumoderateur.com",
+   "lien": "https://www.blogdumoderateur.com/android-p/",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le smartphone Android utilise la méthode « out of band » pour agir comme intermédiaire. Il établit une relation de confiance avec les écouteurs (via Google Fast Pair) et avec le système de l'avion (via NFC ou QR code), permettant ainsi la connexion directe entre les écouteurs et l'écran sans adaptateur.",
+   "innovation": "L'application novatrice de la méthode de couplage Bluetooth « out of band » pour créer une chaîne de confiance entre trois appareils (téléphone, écouteurs, système d'avion), éliminant le besoin de matériel intermédiaire physique.",
+   "applications": "Divertissement à bord des avions (films, séries), écoute de musique personnelle via le système audio du siège, simplification de l'expérience voyageur sur les vols long-courriers équipés de Bluetooth.",
+   "limites": "Nécessite un avion équipé de la connectivité Bluetooth (adoption encore lente dans les flottes), nécessite un smartphone Android compatible, fonctionnalité non encore activée officiellement par Google, dépend de la compatibilité des écouteurs avec Google Fast Pair."
+  },
+  "format": "complet",
+  "sujetWikipedia": "Android (système d'exploitation)",
+  "lieu": {
+   "nom": "Mountain View, États-Unis",
+   "lat": 37.386,
+   "lon": -122.084,
+   "sur": 1
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "maturite": "prototype",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 69,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 3,
+  "date": "2026-12-23T11:11:33.590Z",
+  "dateOriginale": "2026-12-23T11:05:05.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "ZDNet France",
+    "url": "https://www.zdnet.fr/actualites/comment-android-va-connecter-vos-ecouteurs-bluetooth-aux-ecrans-davion-510837.htm?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+    "titre": "Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion",
+    "date": "2026-12-23T11:05:05.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "ZDNET",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVkFOZk9PSHp3Nmo5cDV2VzRpUm5FSjlpakd3Z29aZ3VnRDFXMlFSZ2tMQTdMbUFzdGxfRl9QZ0dIWGJHMUNycDByTnVTYUNXRklDSVVydUdQdlc1NWdWczRWVTUxMDNwdlBGLV80aVhOVl9Ba3kxT2NNSVV3UmFiUGZtZEI0X1ZIcWQ0MUVYRmVNYnhqaGVzNlJnd3FiRFlxRmk5YXdRLWxwQ1FpUU9hZC1WWQ?oc=5",
+    "titre": "Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion",
+    "date": "2026-12-23T11:05:05.000Z",
+    "langue": "fr",
+    "extrait": "Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion. Comment Android va connecter vos écouteurs Bluetooth aux écrans d'avion ZDNET",
+    "verification": true
+   },
+   {
+    "nom": "BlogNT",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNzdERVdROGRPejF6dDJSNlVpWURrQU54THR5SFBfZXJtajBwYmdlNXF4UGg4QUN0WjUtdFhNUm1zdUtXTFl3Qk9EdnFqczh1QlVRVWMyb2xjdGhtMkdxNG9fSlpkWHJvVUtwWE51bDVEaVAtaTd1TXZDR2ZKR0RHamRSaUstU3dZMXYzREtrRW45NmZYdmY5bDV3QWNLX2xadmhVN1dB?oc=5",
+    "titre": "Transitive Pairing : vos écouteurs Bluetooth en avion",
+    "date": "2026-12-23T09:15:00.000Z",
+    "langue": "fr",
+    "extrait": "Transitive Pairing : vos écouteurs Bluetooth en avion. Transitive Pairing : vos écouteurs Bluetooth en avion BlogNT",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 3,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc3/Android_12.jpg",
+    "credit": "Photo : notebookcheck.biz",
+    "lien": "https://www.notebookcheck.biz/Android-12-Des-captures-d-ecran-defilantes-un-mode-jeu-et-un-mode-a-une-main-ne-seront-que-quelques-uns-des-points-forts-du-prochain-systeme-d-exploitation-de-Google.522625.0.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.geekit.fr/assets/images/article/670cb4222aaf8.jpg",
+    "credit": "Photo : geekit.fr",
+    "lien": "https://www.geekit.fr/guides-d-achat/smartphones/2946/ios-vs-android-quel-systeme-d-exploitation-mobile-choisir-en-2024",
+    "ia": false
+   },
+   {
+    "url": "https://imgv2-1-f.scribdassets.com/img/document/959772356/original/f6aceabb18/1?v=1",
+    "credit": "Photo : fr.scribd.com",
+    "lien": "https://fr.scribd.com/presentation/959772356/Chap-1-Android",
+    "ia": false
+   },
+   {
+    "url": "https://f.hellowork.com/bdmtools/2022/04/android-2-1200x628.jpg",
+    "credit": "Photo : blogdumoderateur.com",
+    "lien": "https://www.blogdumoderateur.com/tools/android/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
  }
 ]
