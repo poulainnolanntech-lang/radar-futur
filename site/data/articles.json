@@ -1,5 +1,294 @@
 [
  {
+  "id": "ce871f55ef",
+  "titre": "ROG Xbox Ally X : Ally FrameGen booste les jeux via le NPU",
+  "titreOriginal": "ROG Xbox Ally X : cet outil gratuit utilise la puce IA pour faire bondir vos jeux de 42 à 75 FPS",
+  "chapo": "Un outil indépendant baptisé Ally FrameGen permet d'utiliser le processeur neural de la console ROG Xbox Ally X pour générer des images par IA et doubler les performances en jeu.",
+  "resume": "Développé par un créateur indépendant, l'outil Ally FrameGen exploite la puce IA (NPU) de la console portable ROG Xbox Ally X pour faire progresser les taux de rafraîchissement des jeux. Fonctionnant comme une surcouche universelle sous Windows 11, il génère des images intermédiaires sans saturer la carte graphique, affichant des gains notables à faible consommation.",
+  "corps": [
+   "Sorti sous licence libre le 26 décembre 2026 par SDil87, l'outil Ally FrameGen redéfinit les performances graphiques de la console ROG Xbox Ally X. En mode silencieux à 13 W, il active pour la première fois le processeur neural (NPU) de l'appareil, un composant jusqu'alors inexploité pour cette tâche.",
+   "Plutôt que d'intervenir directement dans le code des jeux, le programme agit en surcouche en observant le flux vidéo grâce à l'outil système DXGI de Windows 11. Son intelligence artificielle, nommée DualPyr, analyse deux images successives pour deviner les mouvements et insérer une image intermédiaire. Ce calcul étant entièrement délégué au NPU, la carte graphique reste disponible pour le jeu, n'entraînant qu'un surcoût infime de 0,18 ms.",
+   "Les mesures réalisées sur le titre Death Stranding Director's Cut en 1080p à 13 W montrent un passage de 42,1 à 74,9 FPS en mode 2×, devançant des solutions concurrentes comme OptiScaler et Lossless Scaling. L'application s'avère également capable de fluidifier des vidéos lues dans un navigateur web, grâce à son fonctionnement indépendant des moteurs de jeux.",
+   "L'utilisation de cet outil nécessite impérativement la puce Ryzen AI Z2 Extreme et les 24 Go de mémoire de la ROG Xbox Ally X, excluant de fait les autres consoles portables dépourvues de NPU actif. Proposé gratuitement sous licence MIT sur GitHub, ce projet indépendant se présente comme une alternative séduisante aux technologies officielles, bien qu'il faille l'utiliser avec précaution face aux systèmes anti-triche en ligne."
+  ],
+  "lexique": [
+   {
+    "terme": "NPU",
+    "definition": "Processeur neural, un composant matériel spécialisé conçu pour accélérer efficacement les calculs liés à l'intelligence artificielle et au machine learning."
+   },
+   {
+    "terme": "Surcouche",
+    "definition": "Logiciel qui s'exécute par-dessus un système ou une application existante sans modifier directement les fichiers d'origine."
+   }
+  ],
+  "videos": [
+   "fL3Y11ZcYg8"
+  ],
+  "image": {
+   "url": "https://img.generation-nt.com/rog-xbox-ally-x_01707210.jpg",
+   "credit": "Photo : Génération NT",
+   "lien": "https://www.generation-nt.com/actualites/rog-xbox-ally-x-outil-gratuit-puce-ia-42-75-fps-2086752",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Ally FrameGen récupère le flux vidéo via l'outil DXGI de Windows 11 et utilise un modèle d'intelligence artificielle nommé DualPyr pour comparer deux images affichées à l'écran. Le NPU de la console calcule ensuite une image intermédiaire pour fluidifier le mouvement, tandis que la carte graphique est déchargée de ce traitement.",
+   "innovation": "L'utilisation du processeur neural (NPU) d'une console portable pour effectuer de la génération d'images par IA en surcouche universelle, libérant ainsi les ressources de la carte graphique.",
+   "applications": [
+    "Amélioration de la fluidité des jeux vidéo sur console portable",
+    "Fluidification des vidéos lues dans un navigateur web"
+   ],
+   "limites": [
+    "Réservé exclusivement aux machines équipées de la puce Ryzen AI Z2 Extreme",
+    "Incompatibilité potentielle avec les modes anti-triche de certains jeux multijoueurs",
+    "Nécessite une fréquence d'images native minimale de 30 FPS pour le mode 4× en raison de la limite de l'écran à 120 Hz"
+   ]
+  },
+  "format": "complet",
+  "sujetWikipedia": "ASUS ROG Ally",
+  "lieu": {
+   "nom": "Taïwan",
+   "lat": 23.698,
+   "lon": 120.96,
+   "siege": 1,
+   "sur": 1
+  },
+  "produitsCites": [
+   {
+    "nom": "ROG Xbox Ally X"
+   }
+  ],
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "technologie",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 62,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2027-01-02T17:02:17.687Z",
+  "dateOriginale": "2027-01-02T16:30:01.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Génération NT",
+    "url": "https://www.generation-nt.com/actualites/rog-xbox-ally-x-outil-gratuit-puce-ia-42-75-fps-2086752",
+    "titre": "ROG Xbox Ally X : cet outil gratuit utilise la puce IA pour faire bondir vos jeux de 42 à 75 FPS",
+    "date": "2027-01-02T16:30:01.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "linformatique.org",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNE5Eck9VY1YyeTZaN09FcU9jXzJ6SVZZZlJKY19QOUVoMG8zenlWYUY4UUhwSlMwdTBpcVFHUGgyTWVpeGRSUjgwSnRveXowM3IzTUhzUjF2V3B4QnR4TTRpUk9rRkgyeGFkdFVDb2JhaWJyTmI1TDFBNXFGd0V1Sg?oc=5",
+    "titre": "La ROG Xbox Ally X gagne un outil gratuit 4× propulsé par le NPU",
+    "date": "2026-12-29T20:50:50.000Z",
+    "langue": "fr",
+    "extrait": "La ROG Xbox Ally X gagne un outil gratuit 4× propulsé par le NPU. La ROG Xbox Ally X gagne un outil gratuit 4× propulsé par le NPU linformatique.org",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://img.generation-nt.com/rog-xbox-ally-x_04B002A301707210.webp",
+    "credit": "Photo : Génération NT",
+    "lien": "https://www.generation-nt.com/actualites/rog-xbox-ally-x-outil-gratuit-puce-ia-42-75-fps-2086752",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.FU92C8AHnfunxWLIHErggA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Linformatique.org",
+    "lien": "https://www.linformatique.org/rog-xbox-ally-x-generation-images-4x-npu-amd/",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.nSM4EWOAx-nEN_a0LjcArA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Notebookcheck",
+    "lien": "https://www.notebookcheck.biz/Un-outil-gratuit-utilise-la-puce-IA-de-la-ROG-Xbox-Ally-X-pour-faire-passer-Death-Stranding-de-42-a-75-fps.1492440.0.html",
+    "ia": false
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/ROG_ALLY_-_11.jpg/1280px-ROG_ALLY_-_11.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "KKPCW (Kyu3) — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:ROG_ALLY_-_11.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://img.generation-nt.com/rog-xbox-ally-x_0298000001707210.jpg",
+    "credit": "Photo : Génération NT",
+    "lien": "https://www.generation-nt.com/actualites/rog-xbox-ally-x-outil-gratuit-puce-ia-42-75-fps-2086752",
+    "ia": false
+   },
+   {
+    "url": "https://img.generation-nt.com/ally-framegen-npu-rog-xbox-ally-x-01_04b0021901736324.jpg",
+    "credit": "Photo : Génération NT",
+    "lien": "https://www.generation-nt.com/actualites/rog-xbox-ally-x-outil-gratuit-puce-ia-42-75-fps-2086752",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "videoFr": true
+ },
+ {
+  "id": "447d905ddd",
+  "titre": "Vague de cyberattaques sur les géants de l'intelligence artificielle",
+  "titreOriginal": "En une semaine, Mistral, Google et Anthropic avouent avoir été attaqués par des pirates : deux ont été compromis",
+  "chapo": "Mistral, Google et Anthropic ont révélé avoir été la cible de cyberattaques successives fin décembre, entraînant des vols de code et des expositions de données.",
+  "resume": "Entre fin novembre et décembre 2026, les entreprises Mistral et Google ont subi des intrusions informatiques ayant conduit au vol de code et à l'exposition de données. Anthropic affirme quant à elle avoir repoussé une attaque similaire.",
+  "corps": [
+   "L'industrie de l'intelligence artificielle fait face à une série de cyberattaques d'envergure. Entre le 24 et le 30 décembre, trois acteurs majeurs du secteur, à savoir Mistral, Google et Anthropic, ont admis avoir été visés par des pirates. Chez la startup française Mistral, un intrus a eu accès à des espaces de travail temporaires de son assistant Vibe début novembre, exposant potentiellement du code, des documents ou des clés d'accès de clients. L'entreprise a révoqué les identifiants compromis.",
+   "De son côté, Google a subi une intrusion les 24 et 25 décembre dans un environnement de test cloud séparé, permettant au pirate de copier du code source de deux modèles récents, Gemini 4 Hydrogen et Gemini 4 Carbon. L'entreprise affirme qu'aucun modèle n'a été altéré et que les données des utilisateurs n'ont pas été compromises. Enfin, le PDG d'Anthropic a indiqué le 30 décembre avoir échappé à une attaque, qualifiant cette résistance de chance."
+  ],
+  "lexique": [
+   {
+    "terme": "Poids d'un modèle",
+    "definition": "Paramètres et réglages internes qu'un modèle d'intelligence artificielle apprend au cours de son entraînement."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://www.01net.com/app/uploads/2026/08/Cyberattaque.jpg",
+   "credit": "Photo : 01net",
+   "lien": "https://www.01net.com/actualites/en-une-semaine-mistral-google-et-anthropic-avouent-avoir-ete-attaques-par-des-pirates-deux-ont-ete-compromis.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "non précisé",
+   "applications": "non précisé"
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Mistral AI",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.853,
+   "lon": 2.349,
+   "siege": 1,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "ia",
+  "verifieWeb": true,
+  "score": 58,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2027-01-02T17:02:17.687Z",
+  "dateOriginale": "2027-01-02T16:54:54.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "01net",
+    "url": "https://www.01net.com/actualites/en-une-semaine-mistral-google-et-anthropic-avouent-avoir-ete-attaques-par-des-pirates-deux-ont-ete-compromis.html",
+    "titre": "En une semaine, Mistral, Google et Anthropic avouent avoir été attaqués par des pirates : deux ont été compromis",
+    "date": "2027-01-02T16:54:54.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "01net.com",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPMlJJbHA3UnRuZFJ0OTR0S0dSSFpaSVVuMmFObUlmcU5qYzAyM3dzRUh3XzNtemJITHNlZGY3Q3F0WVhGOU9zNW41QVBkM0dkZnB2WVJrci1DdXNHWjZYdEFyMDNyZHF3OWR5Z3dUcGI1MlljWDNNd3VxWGlGd0p1VlF2RlZKYnN3YkxYR0NHLUtwUXR5aWdwWnE5WlVDSUp3TzRJOUp3RmFzam5BOXFUZFRYRk9wVXF4NV9XRW9oeUJSejN3ZlFUZmg4cTl4V05JVlRoWU9McVdkMDZJVEVN?oc=5",
+    "titre": "En une semaine, Mistral, Google et Anthropic avouent avoir été attaqués par des pirates : deux ont été compromis",
+    "date": "2027-01-02T16:54:54.000Z",
+    "langue": "fr",
+    "extrait": "En une semaine, Mistral, Google et Anthropic avouent avoir été attaqués par des pirates : deux ont été compromis. En une semaine, Mistral, Google et Anthropic avouent avoir été attaqués par des pirates : deux ont été compromis 01net.com",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://www.01net.com/app/uploads/2026/08/Cyberattaque-1344x896.jpg",
+    "credit": "Photo : 01net",
+    "lien": "https://www.01net.com/actualites/en-une-semaine-mistral-google-et-anthropic-avouent-avoir-ete-attaques-par-des-pirates-deux-ont-ete-compromis.html",
+    "ia": false
+   },
+   {
+    "url": "https://www.bing.com/th?id=ONUT.P4EYmqu9_E14rSoUOJQGKA&w=1200&h=675&c=7&rs=1&pid=News",
+    "credit": "Photo : Next",
+    "lien": "https://next.ink/brief-article/apres-mistral-et-google-anthropic-dans-le-viseur-des-pirates/",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
+  "id": "f1a8bfd0a5",
+  "titre": "Nvidia tease enfin l'arrivée de la Shield TV 2 pour le CES 2027",
+  "titreOriginal": "On n’y croyait presque plus : Nvidia va enfin dévoiler la Shield TV 2",
+  "chapo": "Sept ans après la dernière version, Nvidia s'apprête à dévoiler une nouvelle génération de son boîtier multimédia lors du CES.",
+  "resume": "Nvidia a officialisé l'arrivée prochaine de la Shield TV 2 via un message sur son site et les réseaux sociaux. Le nouveau boîtier multimédia sera présenté le 5 janvier 2027 lors du salon CES.",
+  "corps": [
+   "Alors que la célèbre Shield TV de 2019 n'avait pas connu de successeur direct depuis des années, Nvidia s'apprête à lever le voile sur un nouveau modèle. Le constructeur a publié un message énigmatique annonçant un événement pour la présentation GeForce du CES 2027.",
+   "Des indices repérés récemment dans le code source de l'application YouTube pour téléviseurs évoquent un appareil fonctionnant sous Android 16 avec 4 Go de mémoire vive. Ce nouveau boîtier devrait également intégrer le codec AV1 pour optimiser la diffusion vidéo."
+  ],
+  "lexique": [
+   {
+    "terme": "Codec AV1",
+    "definition": "Un format de compression vidéo ouvert et libre de droits qui permet de réduire la bande passante nécessaire pour diffuser des vidéos en haute définition."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2022/12/nvidia-shield-tv-pro.jpg?resize=1200,675&key=9322a241",
+   "credit": "Photo : Frandroid",
+   "lien": "https://www.frandroid.com/marques/nvidia/3383187_on-ny-croyait-presque-plus-nvidia-va-enfin-devoiler-la-shield-tv-2",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le boîtier se connecte au téléviseur pour diffuser des contenus en streaming et exécuter des applications sous Android TV, avec des fonctionnalités de traitement d'image assistées par intelligence artificielle.",
+   "applications": "Streaming vidéo, lecture multimédia et services connectés sur téléviseur."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Nvidia Shield",
+  "lieu": {
+   "nom": "Las Vegas, États-Unis",
+   "lat": 36.175,
+   "lon": -115.137,
+   "sur": 1
+  },
+  "modeleIA": "gemini-3.5-flash-lite",
+  "sujet": "produit",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": false,
+  "score": 45,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2027-01-02T17:02:17.687Z",
+  "dateOriginale": "2027-01-02T16:56:58.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/marques/nvidia/3383187_on-ny-croyait-presque-plus-nvidia-va-enfin-devoiler-la-shield-tv-2",
+    "titre": "On n’y croyait presque plus : Nvidia va enfin dévoiler la Shield TV 2",
+    "date": "2027-01-02T16:56:58.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nvidia_Shield.jpg/1280px-Nvidia_Shield.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Guilland — CC BY-SA 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Nvidia_Shield.jpg",
+    "ia": false
+   }
+  ],
+  "photosOK": 2
+ },
+ {
   "id": "0df8c3bdd7",
   "titre": "Des designers imaginent les voitures électriques du futur",
   "titreOriginal": "Ces designers imaginent les voitures électriques du futur, et certaines donnent vraiment envie…",
@@ -85038,283 +85327,6 @@
     "url": "https://car-images.bauersecure.com/wp-images/2042/tesla_semi_truck_08.jpg",
     "credit": "Photo : carmagazine.co.uk",
     "lien": "https://www.carmagazine.co.uk/car-news/first-official-pictures/tesla/tesla-electric-truck-details-and-pictures/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "b6e3b62f2e",
-  "titre": "Violet Phone : un smartphone à 99 dollars piloté par l'IA",
-  "titreOriginal": "Ni Android ni iOS : ce smartphone à 99 dollars vous laisse créer vos applis avec l’IA",
-  "chapo": "Vendu à petit prix, le Violet Phone de l'entreprise Immortal Protocols fonctionne sous VioletOS et propose de coder ses propres applications grâce à l'intelligence artificielle.",
-  "resume": "Le Violet Phone est un smartphone open source vendu 99 dollars qui tourne sous VioletOS et utilise une application compagnon sur Mac pour coder des applications par IA. L'appareil est basé sur le matériel d'un Motorola Moto G Play de 2024 mais ne permet pas de passer des appels téléphoniques.",
-  "corps": [
-   "Proposé à 99 dollars par Immortal Protocols, le Violet Phone se démarque des systèmes traditionnels comme Android ou iOS en misant sur VioletOS. Ce système open source repose sur le micro-noyau seL4 et intègre un agent conversationnel pour permettre aux utilisateurs de modifier le système et de concevoir leurs propres programmes. Au démarrage, seules six applications sont présentes, obligeant l'utilisateur à créer ses propres interfaces pour accéder à des services courants.",
-   "Pour concevoir ces applications, l'appareil nécessite toutefois d'utiliser l'application compagnon gratuite Violet sur Mac. D'un point de vue matériel, le smartphone reprend la fiche technique du Motorola Moto G Play de 2024, intégrant une puce Qualcomm Snapdragon 680, 4 Go de mémoire vive, ainsi qu'un écran de 6,5 pouces à 90 Hz. Cependant, l'appareil présente des restrictions majeures puisqu'il ne prend pas en charge les appels téléphoniques ni les SMS."
-  ],
-  "lexique": [
-   {
-    "terme": "Micro-noyau",
-    "definition": "Un type de noyau de système d'exploitation qui ne contient que le strict minimum de fonctionnalités indispensables pour faire fonctionner la machine."
-   },
-   {
-    "terme": "Open source",
-    "definition": "Logiciel dont le code source est rendu public, permettant à chacun de l'analyser, de le modifier et de le distribuer."
-   }
-  ],
-  "videos": [
-   "9tt6CKYeUhA"
-  ],
-  "image": {
-   "url": "https://img.generation-nt.com/violet-phone-smartphone-ia-sel4-04_0546032a01736121.jpg",
-   "credit": "Photo : generation-nt.com",
-   "lien": "https://www.generation-nt.com/actualites/violet-phone-99-dollars-remplace-android-ia-2086581",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le smartphone fonctionne sous VioletOS, un système open source basé sur le micro-noyau seL4. Pour coder les applications, l'utilisateur doit passer par une application compagnon sur Mac qui utilise l'intelligence artificielle.",
-   "applications": "Création d'applications personnalisées et modification du système d'exploitation mobile par l'intelligence artificielle."
-  },
-  "format": "moyen",
-  "lieu": {
-   "nom": "États-Unis",
-   "lat": 37.09,
-   "lon": -95.713,
-   "sur": 1
-  },
-  "produitsCites": [
-   {
-    "nom": "Violet Phone"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": true,
-  "score": 58,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-23T15:26:20.549Z",
-  "dateOriginale": "2026-12-23T15:16:29.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "01net",
-    "url": "https://www.01net.com/actualites/ni-android-ni-ios-smartphone-a-99-dollars-vous-laisse-creer-vos-applis-avec-ia.html",
-    "titre": "Ni Android ni iOS : ce smartphone à 99 dollars vous laisse créer vos applis avec l’IA",
-    "date": "2026-12-23T15:16:29.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "01net.com",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRlNaZDJOVUpZQWZjWWFOTndVS0pORjJ0aXlJVU93Q0ZScTF2RXAzeTV1UXVlZ09mWXMtelJXTXlJTE1VTEhTWlllT1dIbllKNlVRRWJNelBHN0poZkdDbFctd2hyMHpMLU5sc1RTcmtBMXZqRlpPa01aWVJDTU9nQkVCY0lpMzU2SS01Zm5SUTJvYndVN1k3cTBCaFF2c04wdnhrN2pHMUxwdE9MQUpLYkI3Yjd2X3M?oc=5",
-    "titre": "Ni Android ni iOS : ce smartphone à 99 dollars vous laisse créer vos applis avec l’IA",
-    "date": "2026-12-23T15:16:29.000Z",
-    "langue": "fr",
-    "extrait": "Ni Android ni iOS : ce smartphone à 99 dollars vous laisse créer vos applis avec l’IA. Ni Android ni iOS : ce smartphone à 99 dollars vous laisse créer vos applis avec l’IA 01net.com",
-    "verification": true
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://staticg.sportskeeda.com/editor/2026/12/61190-17980175915840-1920.jpg",
-    "credit": "Photo : tech.sportskeeda.com",
-    "lien": "https://tech.sportskeeda.com/mobiles/news-violet-phone-launches-99-new-operating-system-one-major-flaw",
-    "ia": false
-   },
-   {
-    "url": "https://iphonesoft.fr/images/2022/11/iphone-14-violet.jpg",
-    "credit": "Photo : iphonesoft.fr",
-    "lien": "https://iphonesoft.fr/2022/11/22/black-friday-iphone-14-promotion-899-99-lieu-1019",
-    "ia": false
-   },
-   {
-    "url": "https://iphonesoft.fr/images/2022/04/iphone-14-pro-max-iphone-14-violet.jpg",
-    "credit": "Photo : iphonesoft.fr",
-    "lien": "https://iphonesoft.fr/2022/08/03/iphone-14-pro-coloris-violet-charge-30-w-always-on-memes-options-stockage",
-    "ia": false
-   },
-   {
-    "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/The-Violet-Phone-with-the-VioletOS.png",
-    "credit": "Photo : notebookcheck.net",
-    "lien": "https://www.notebookcheck.net/Violet-Phone-announced-for-99-with-open-source-VioletOS-no-Android-or-Linux.1485431.0.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "998990c722",
-  "titre": "Vibe coding : quand l'IA générative permet de cloner des logiciels",
-  "titreOriginal": "« Et si je volais le jeu de ce type ? » : xQc recrée avec Claude une démo de jeu indé, son auteur solo répond",
-  "chapo": "Le streamer xQc a utilisé l'IA Claude pour recréer un jeu vidéo en direct, illustrant les risques du « vibe coding » pour la propriété intellectuelle des développeurs indépendants.",
-  "resume": "Une pratique émergente appelée « vibe coding » permet de générer des logiciels complexes via l'IA. Cette méthode soulève des questions éthiques majeures sur la protection du travail des créateurs indépendants.",
-  "corps": [
-   "Le « vibe coding » désigne une méthode où un utilisateur génère des applications entières en décrivant simplement ses besoins à un modèle de langage, sans écrire de code manuellement. Récemment, le streamer xQc a démontré cette capacité en demandant à l'IA Claude de reproduire une démo de jeu vidéo, Basement to the Sky, en quelques instants.",
-   "Si cette technologie accélère le développement, elle inquiète les créateurs indépendants. Le développeur du jeu original, Orange3000K, souligne l'impuissance des auteurs face à ces outils capables de copier des concepts en un temps record. Ce débat met en lumière les limites du droit d'auteur face à l'automatisation par l'IA dans l'industrie logicielle."
-  ],
-  "lexique": [
-   {
-    "terme": "Vibe coding",
-    "definition": "Méthode de développement logiciel où l'IA générative écrit la majorité du code à partir d'instructions en langage naturel, privilégiant l'intention et le résultat sur la maîtrise technique du code."
-   }
-  ],
-  "videos": [
-   "TPyOUhJp0dk"
-  ],
-  "image": {
-   "url": "https://media.licdn.com/dms/image/v2/D4E12AQFhDBhGlUDm5A/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1704714159604?e=2147483647&v=beta&t=D0PC54q63IpLUecA87h36meHwvDSIQSs_1SHGN2qqYQ",
-   "credit": "Photo : fr.linkedin.com",
-   "lien": "https://fr.linkedin.com/pulse/lintelligence-artificielle-g%C3%A9n%C3%A9rative-r%C3%A9volution-et-nouvel-degans-qkgle",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "L'utilisateur décrit les fonctionnalités et l'interface souhaitées en langage naturel à un modèle d'IA (LLM), qui génère ensuite le code source complet, l'architecture et les assets nécessaires pour faire fonctionner le logiciel.",
-   "applications": "Prototypage rapide, développement de jeux vidéo, automatisation de la programmation, aide au débogage."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Intelligence artificielle générative",
-  "lieu": {
-   "nom": "Montréal, Canada",
-   "lat": 45.509,
-   "lon": -73.588,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-23T15:26:20.549Z",
-  "dateOriginale": "2026-12-23T15:25:30.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/produits-android/3376199_et-si-je-volais-le-jeu-de-ce-type-xqc-recree-avec-claude-une-demo-de-jeu-inde-son-auteur-solo-repond",
-    "titre": "« Et si je volais le jeu de ce type ? » : xQc recrée avec Claude une démo de jeu indé, son auteur solo répond",
-    "date": "2026-12-23T15:25:30.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://media.licdn.com/dms/image/v2/D4D12AQET29yNqtvwCA/article-cover_image-shrink_720_1280/B4DZafdoACGgAI-/0/1746432066663?e=2147483647&v=beta&t=3AoWEoACHNAQMbr3ruG945cS7LOgnGmtn8FbbErfUok",
-    "credit": "Photo : linkedin.com",
-    "lien": "https://www.linkedin.com/pulse/lintelligence-artificielle-générative-quesako-wassil-samy-akhrouf-wpijf",
-    "ia": false
-   },
-   {
-    "url": "https://media.licdn.com/dms/image/v2/D4E12AQGUj5p0p_iVzg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1710642350647?e=2147483647&v=beta&t=iuVzdE7wQrLcurtk_NsMU-aMRHnqUDqaCOUMOf4J-Zc",
-    "credit": "Photo : fr.linkedin.com",
-    "lien": "https://fr.linkedin.com/pulse/generative-artificial-intelligence-genai-mahmoud-dawod-ekqae?tl=fr",
-    "ia": false
-   },
-   {
-    "url": "https://assets-global.website-files.com/618ce8036e1770a606d6e82c/65201f647a33015914399af9_I.A.-générative-wide.webp",
-    "credit": "Photo : webotit.ai",
-    "lien": "https://www.webotit.ai/blog/i-a-le-guide-ultime-sur-l-intelligence-artificielle-generative",
-    "ia": false
-   },
-   {
-    "url": "https://img.freepik.com/photos-premium/intelligence-artificielle-machine-learning-ia-generative_212944-27776.jpg",
-    "credit": "Photo : fr.freepik.com",
-    "lien": "https://fr.freepik.com/photos-premium/intelligence-artificielle-machine-learning-ia-generative_54548234.htm",
-    "ia": false
-   }
-  ],
-  "photosOK": 2,
-  "videoFr": true
- },
- {
-  "id": "d8a4a424f7",
-  "titre": "Cybersécurité : l'IA au cœur de l'explosion des vols de cryptomonnaies en 2026",
-  "titreOriginal": "Les vols de cryptomonnaies explosent en 2026 avec près de 9 milliards de dollars dérobés",
-  "chapo": "L'année 2026 marque un tournant critique pour la sécurité numérique, avec une hausse spectaculaire des piratages de cryptomonnaies, désormais dopés par l'intelligence artificielle.",
-  "resume": "Les vols de cryptomonnaies ont atteint près de 9 milliards de dollars en 2026, une augmentation de 210 % portée par des attaques automatisées par IA. Ce phénomène, impliquant notamment des groupes étatiques, fragilise durablement les plateformes d'échange.",
-  "corps": [
-   "Le secteur des cryptomonnaies a subi une année 2026 particulièrement sombre. Selon un rapport de TRM Labs, les pertes liées aux piratages ont bondi pour atteindre 9 milliards de dollars. Cette recrudescence est largement attribuée à l'utilisation croissante de l'intelligence artificielle par les cybercriminels. Ces systèmes autonomes, capables de détecter des failles de sécurité en temps réel sans intervention humaine, ont permis des attaques d'une ampleur inédite, comme celle ayant visé la plateforme Binance, entraînant à elle seule une perte colossale de 6,3 milliards de dollars.",
-   "Au-delà des montants dérobés, la nature des menaces a évolué. Les piratages de grande envergure, dépassant les 100 millions de dollars, représentent désormais 87 % des volumes volés. Les experts pointent du doigt une automatisation poussée des attaques, rendant la défense des infrastructures financières de plus en plus complexe. Parallèlement, l'année 2026 a été marquée par une multiplication des fuites de données massives touchant des secteurs variés, confirmant une fragilité structurelle généralisée des systèmes numériques actuels."
-  ],
-  "lexique": [
-   {
-    "terme": "Faille zero-day",
-    "definition": "Vulnérabilité informatique inconnue des développeurs ou des éditeurs, pour laquelle aucun correctif n'existe encore au moment de l'attaque."
-   },
-   {
-    "terme": "Mécanisme de validation",
-    "definition": "Protocole cryptographique ou logiciel permettant de vérifier et d'autoriser une transaction sur une blockchain ou une plateforme d'échange."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2265605/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/actualite-644989-cryptomonnaies-la-valeur-des-vols-a-explose-en-2026-a-deja-pres-de-10-milliards-de-dollars.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les attaquants déploient des algorithmes d'IA capables d'analyser automatiquement les protocoles de sécurité, de repérer des vulnérabilités logicielles et d'exécuter des détournements de mécanismes de validation sans assistance humaine.",
-   "applications": "Cybersécurité offensive, piratage automatisé, exploitation de failles zero-day, automatisation des attaques financières."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Cryptomonnaie",
-  "lieu": {
-   "nom": "San Francisco, États-Unis",
-   "lat": 37.775,
-   "lon": -122.419,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.1-flash-lite-preview",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "informatique",
-  "verifieWeb": false,
-  "score": 43,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 2,
-  "date": "2026-12-23T15:26:20.549Z",
-  "dateOriginale": "2026-12-23T15:14:49.000Z",
-  "majLe": "2026-12-23T17:07:53.239Z",
-  "sources": [
-   {
-    "nom": "Siècle Digital",
-    "url": "https://siecledigital.fr/2026/12/23/plus-de-8-milliards-deuros-de-cryptomonnaies-derobes-en-2026/",
-    "titre": "Les vols de cryptomonnaies explosent en 2026 avec près de 9 milliards de dollars dérobés",
-    "date": "2026-12-23T15:14:49.000Z",
-    "langue": "fr"
-   },
-   {
-    "nom": "Next",
-    "url": "https://next.ink/275357/des-centaines-de-fuites-de-donnees-en-2026-annus-horribilis-de-la-cybersecurite/",
-    "titre": "Des centaines de fuites de données en 2026, annus horribilis de la cybersécurité",
-    "date": "2026-12-23T17:05:08.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 2,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://www.bing.com/th?id=ONUT.UC8Hjm_iwF5HtIdhOw2-Dg&w=1200&h=675&c=7&rs=1&pid=News",
-    "credit": "Photo : Zonebourse",
-    "lien": "https://www.zonebourse.com/actualite-bourse/les-vols-de-cryptomonnaies-doublent-pour-atteindre-10-milliards-de-dollars-en-2026-apres-le-piratage-ce7850dddb88f32c",
     "ia": false
    }
   ],
