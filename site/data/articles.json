@@ -1,5 +1,110 @@
 [
  {
+  "id": "a079afa43e",
+  "titre": "Datacenters IA : le passage au 800 V DC pour alimenter les GPU",
+  "titreOriginal": "As AI cranks up datacenter voltage, solid-state transformers take the strain",
+  "chapo": "Face à la consommation électrique exponentielle des serveurs d'intelligence artificielle, les opérateurs de datacenters envisagent un changement radical de leur infrastructure électrique : le passage à une distribution en courant continu de 800 volts.",
+  "resume": "Les racks de GPU de nouvelle génération, comme ceux d'Nvidia, consomment jusqu'à 1 200 W par carte, poussant la densité de puissance des baies vers le mégawatt. Pour simplifier la distribution et réduire les pertes, l'industrie se tourne vers le 800 V DC, une évolution rendue possible par les transformateurs à semi-conducteurs.",
+  "corps": [
+   "L'essor de l'intelligence artificielle a transformé les datacenters en machines affamées d'électricité. Alors qu'une baie serveur classique tourne à moins de 10 kW, les nouvelles configurations destinées à l'IA visent des puissances de l'ordre du mégawatt. Cette explosion de la demande rend les systèmes de distribution électrique traditionnels, basés sur des tensions plus faibles, de plus en plus encombrants et inefficaces. Les pertes par effet Joule dans les câbles deviennent problématiques, et la multiplication des étapes de conversion de tension complexifie l'installation.",
+   "Pour répondre à ce défi, des acteurs majeurs comme Nvidia et Schneider Electric travaillent sur une distribution en courant continu (DC) à 800 volts. Cette approche permet de réduire l'intensité du courant nécessaire pour transporter la même puissance, ce qui diminue la section des conducteurs et les pertes thermiques. Elle simplifie également la chaîne d'alimentation en réduisant le nombre de conversions entre le réseau électrique et les processeurs. Une étape intermédiaire consiste à externaliser les blocs d'alimentation des serveurs pour les regrouper dans des baies dédiées, appelées « sidecars », qui distribuent ensuite l'énergie à haute tension directement aux GPU avant une dernière conversion en 12 V."
+  ],
+  "lexique": [
+   {
+    "terme": "Courant continu (DC)",
+    "definition": "Un flux d'électrons circulant dans un seul sens, contrairement au courant alternatif (AC) qui change de polarité périodiquement. Il est souvent préféré en informatique car il simplifie la conversion vers les tensions basses nécessaires aux composants électroniques."
+   },
+   {
+    "terme": "Densité de puissance",
+    "definition": "La quantité d'énergie électrique consommée par unité de surface ou de volume dans un datacenter. Elle augmente avec la puissance des serveurs, posant des défis en termes de refroidissement et de capacité des câbles électriques."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://image.theregister.com/?imageId=5317747&width=800",
+   "credit": "Photo : The Register",
+   "lien": "https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le système 800 V DC transporte l'énergie à haute tension pour minimiser les pertes en ligne. Des convertisseurs situés près des serveurs (ou dans des baies adjacentes) transforment ensuite cette tension en 12 V DC, la tension standard requise par les cartes graphiques et les processeurs, éliminant ainsi plusieurs étapes de conversion AC/DC présentes dans les architectures actuelles.",
+   "applications": "Cette technologie est principalement destinée aux datacenters hyperscalers hébergeant des clusters massifs de GPU pour l'entraînement et l'inférence de modèles d'IA. Elle est également applicable aux centres de calcul haute performance (HPC) où la densité de puissance par baie devient un facteur limitant majeur."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Schneider Electric",
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "technologie",
+  "maturite": "experimentation",
+  "redaction": "ia",
+  "langueOrigine": "en",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 50,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2027-01-02T10:15:48.173Z",
+  "dateOriginale": "2027-01-02T10:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "The Register",
+    "url": "https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741",
+    "titre": "As AI cranks up datacenter voltage, solid-state transformers take the strain",
+    "date": "2027-01-02T10:15:00.000Z",
+    "langue": "en"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://image.theregister.com/5317747.jpg?imageId=5317747&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+    "credit": "Photo : The Register",
+    "lien": "https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741",
+    "ia": false
+   },
+   {
+    "url": "https://image.theregister.com/?imageId=1684308&width=1200",
+    "credit": "Photo : The Register",
+    "lien": "https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741",
+    "ia": false
+   },
+   {
+    "url": "https://image.theregister.com/?imageId=5317747&width=1200",
+    "credit": "Photo : The Register",
+    "lien": "https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741",
+    "ia": false
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Head-office-Schneider_Electric.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Schneider Electric — CC BY-SA 3.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Head-office-Schneider_Electric.jpg",
+    "ia": false
+   },
+   {
+    "url": "https://image.theregister.com/1684308.webp?imageId=1684308&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=960&height=366&format=jpg",
+    "credit": "Photo : The Register",
+    "lien": "https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741",
+    "ia": false
+   },
+   {
+    "url": "https://image.theregister.com/5317747.webp?imageId=5317747&width=960&height=548&format=jpg",
+    "credit": "Photo : The Register",
+    "lien": "https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Santa Clara, États-Unis",
+   "lat": 37.354,
+   "lon": -121.955,
+   "siege": 1,
+   "sur": 1
+  }
+ },
+ {
   "id": "0d01a20d13",
   "titre": "Meta lance Muse Video 2 et Image 2 pour générer des vidéos IA sonores",
   "titreOriginal": "Muse Video 2 et Muse Image 2 pour créer des vidéos par IA",
@@ -85314,75 +85419,6 @@
     "url": "https://pic.clubic.com/v1/images/2489035/raw.webp?fit=smartCrop&width=720&height=300&hash=63fc95c213ba0b3201b679b8932d2c1654704b3c",
     "credit": "Photo : Clubic",
     "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "6bfbec4bd2",
-  "titre": "Mistral dévoile le modèle IA Nano : un compromis inattendu",
-  "titreOriginal": "Mistral nous avait promis une IA pour PC portable : pourquoi « 5 Nano » chamboule les plans",
-  "chapo": "La startup française Mistral a publié en préversion la famille Mistral 5, incluant les modèles Nano et Flash, tout en repoussant l'arrivée d'une version dédiée aux ordinateurs portables.",
-  "resume": "Mistral a lancé sa famille de modèles Mistral 5, dont Nano qui compte 95,2 milliards de paramètres pour un usage orienté vers les professionnels et les chercheurs. Son poids de plus de 60 Go et ses exigences matérielles rendent cependant son installation difficile sur un ordinateur portable standard.",
-  "corps": [
-   "Interrogé sur l'arrivée d'un modèle d'intelligence artificielle adapté aux ordinateurs portables, Pierre Stock, vice-président chargé de la science chez Mistral, a finalement revu son calendrier initial. Sept semaines après avoir promis un lancement rapide, il indique ne plus pouvoir s'engager sur une date précise, invoquant la charge de travail de l'équipe et un arbitrage constant entre la taille des modèles et leurs performances.",
-   "Doté de 95,2 milliards de paramètres au total et n'en sollicitant que 6,7 milliards par fragment de texte, le modèle Nano surprend par ses résultats en ligne, surpassant même des versions plus grandes selon les tests. Toutefois, avec un poids officiel de 63,3 Go, il nécessite des configurations matérielles robustes, telles qu'une carte graphique de serveur Nvidia H100, et ne peut donc pas tourner facilement sur la mémoire d'un PC portable classique."
-  ],
-  "lexique": [
-   {
-    "terme": "Paramètre",
-    "definition": "Valeur numérique ajustée lors de l'entraînement d'un modèle d'intelligence artificielle pour lui permettre de comprendre et de générer du texte."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://alternativeto.net/og/about/mistral-ai-studio.png",
-   "credit": "Photo : alternativeto.net",
-   "lien": "https://alternativeto.net/software/mistral-ai-studio/about/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Le modèle Mistral 5 Nano repose sur une architecture utilisant 95,2 milliards de paramètres au total, mais n'en active que 6,7 milliards pour chaque fragment de texte traité, optimisant ainsi ses performances et son efficacité.",
-   "applications": "Développement logiciel, recherche en intelligence artificielle et intégration par des entreprises pour divers services textuels."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Mistral AI",
-  "lieu": {
-   "nom": "Paris, France",
-   "lat": 48.853,
-   "lon": 2.349,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "experimentation",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 48,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-23T11:11:33.590Z",
-  "dateOriginale": "2026-12-23T11:10:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Frandroid",
-    "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/3374875_mistral-nous-avait-promis-une-ia-pour-pc-portable-pourquoi-5-nano-chamboule-les-plans",
-    "titre": "Mistral nous avait promis une IA pour PC portable : pourquoi « 5 Nano » chamboule les plans",
-    "date": "2026-12-23T11:10:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://mistral.ai/cms-media/api/media/file/Thumbnail-Partner.jpg",
-    "credit": "Photo : mistral.ai",
-    "lien": "https://mistral.ai/news/mistral-ai-and-nvidia-partner-to-accelerate-open-frontier-models/",
     "ia": false
    }
   ],
