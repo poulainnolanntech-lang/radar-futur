@@ -1,5 +1,118 @@
 [
  {
+  "id": "20198144f4",
+  "titre": "Xbox Series X et S transformées en serveurs IA locaux grâce à xllama",
+  "titreOriginal": "Un développeur transforme les Xbox Series X et S en serveurs d'intelligence artificielle pour exécuter des modèles directement sur les consoles de Microsoft",
+  "chapo": "Un développeur a adapté le moteur llama.cpp pour faire tourner des modèles de langage directement sur les consoles de Microsoft, sans passer par le cloud.",
+  "resume": "Le logiciel gratuit xllama permet d'exécuter des modèles d'IA quantifiés sur les Xbox Series X et S. Les performances varient selon le modèle et l'utilisation de la puce graphique, offrant une alternative locale aux services en ligne.",
+  "corps": [
+   "Gianluca Mazza a développé xllama, un logiciel gratuit qui adapte le moteur llama.cpp aux consoles Xbox Series X et S. Cette application permet aux utilisateurs de télécharger et d'exécuter localement des modèles de langage au format GGUF, notamment des modèles quantifiés sur 4 bits pour réduire la consommation mémoire. Une fois un modèle installé, la console ne se connecte à Internet que pour de nouvelles mises à jour, garantissant une confidentialité accrue par rapport aux solutions cloud.",
+   "Les tests révèlent des performances intéressantes : la Xbox Series S atteint 129,1 tokens par seconde avec le petit modèle LFM2.5-230M de Liquid AI, tandis que l'utilisation de la puce graphique AMD via Direct3D 12 double les débits sur des modèles plus lourds comme LFM2.5-1.2B. La Xbox Series X, dotée d'une mémoire plus importante, offre également des débits élevés sur le GPU. Le logiciel est disponible en mode développeur pour un accès complet au serveur local, ou en version simplifiée sur le Microsoft Store, bien que cette dernière soit limitée à de petits modèles exécutés sur le processeur."
+  ],
+  "lexique": [
+   {
+    "terme": "Quantification 4 bits",
+    "definition": "Technique de compression qui réduit la précision numérique des paramètres d'un modèle d'IA, diminuant ainsi sa taille et ses besoins en mémoire au détriment d'une légère perte de qualité."
+   },
+   {
+    "terme": "Tokens par seconde",
+    "definition": "Unité de mesure de la vitesse de génération du texte par un modèle de langage, indiquant combien de segments de texte sont produits chaque seconde."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://cdn.lesnumeriques.com/optim/news/27/270133/910905ff-un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft__1200_678__0-0-2993-1688_wtmk.jpeg",
+   "credit": "Photo : Les Numériques",
+   "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft-n270133.html",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "xllama utilise le moteur llama.cpp pour charger des modèles de langage quantifiés (GGUF) en mémoire. Il exploite le processeur AMD et, via Direct3D 12, la puce graphique de la console pour accélérer les calculs d'inférence. L'application expose une API locale compatible avec OpenAI et Ollama, permettant à d'autres logiciels (comme Open WebUI) d'interagir avec l'IA via le réseau local sans connexion internet.",
+   "applications": "Exécution locale de chatbots et assistants IA sur console, développement de projets d'IA sur plateforme de jeu, utilisation de la Xbox comme serveur d'inférence pour des applications tierces via API."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "Xbox Series X",
+  "produitsCites": [
+   {
+    "nom": "Xbox Series S"
+   },
+   {
+    "nom": "Xbox Series X"
+   }
+  ],
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "technologie",
+  "maturite": "commercialise",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "informatique",
+  "verifieWeb": false,
+  "score": 51,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 1,
+  "date": "2027-01-02T10:25:00.764Z",
+  "dateOriginale": "2027-01-02T10:15:00.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Les Numériques",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft-n270133.html",
+    "titre": "Un développeur transforme les Xbox Series X et S en serveurs d'intelligence artificielle pour exécuter des modèles directement sur les consoles de Microsoft",
+    "date": "2027-01-02T10:15:00.000Z",
+    "langue": "fr"
+   }
+  ],
+  "sourcesRedigees": 1,
+  "themeOK": true,
+  "galerie": [
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270133/910905ff-un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft.jpeg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft-n270133.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270133/910905ff-un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft__1200_678__0-18-3000-1593_wtmk.webp",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft-n270133.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270133/910905ff-un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft__1200_1200__655-0-2343-1688_wtmk.jpeg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft-n270133.html",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270133/910905ff-un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft__1200_900__0-0-2993-1688_wtmk.jpeg",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft-n270133.html",
+    "ia": false
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Xbox_Series_X_and_S_with_controllers_%28transparent_background%29.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Newfiebluejay — CC BY 4.0, via Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org/wiki/File:Xbox_Series_X_and_S_with_controllers_(transparent_background).png",
+    "ia": false
+   },
+   {
+    "url": "https://cdn.lesnumeriques.com/optim/news/27/270133/0fd83335-un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft.png",
+    "credit": "Photo : Les Numériques",
+    "lien": "https://www.lesnumeriques.com/intelligence-artificielle/un-developpeur-transforme-les-xbox-series-x-et-s-en-serveurs-d-intelligence-artificielle-pour-executer-des-modeles-directement-sur-les-consoles-de-microsoft-n270133.html",
+    "ia": false
+   }
+  ],
+  "photosOK": 2,
+  "lieu": {
+   "nom": "Redmond, États-Unis",
+   "lat": 47.674,
+   "lon": -122.122,
+   "siege": 1,
+   "sur": 1
+  }
+ },
+ {
   "id": "a079afa43e",
   "titre": "Datacenters IA : le passage au 800 V DC pour alimenter les GPU",
   "titreOriginal": "As AI cranks up datacenter voltage, solid-state transformers take the strain",
@@ -85315,110 +85428,6 @@
     "url": "https://f.hellowork.com/bdmtools/2022/04/android-2-1200x628.jpg",
     "credit": "Photo : blogdumoderateur.com",
     "lien": "https://www.blogdumoderateur.com/tools/android/",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "b7300d0f6b",
-  "titre": "Enceintes connectées : l'IA générative débarque dans les salons en 2026",
-  "titreOriginal": "Alexa+, Gemini, Siri AI : l'IA est entrée dans le salon en 2026, mais la France n'en a reçu qu'une partie",
-  "chapo": "En 2026, les assistants vocaux d'Amazon, Google et Apple adoptent l'intelligence artificielle générative pour mieux comprendre les utilisateurs, avec des déploiements inégaux selon les pays.",
-  "resume": "Les assistants domestiques intègrent l'IA générative pour des conversations plus fluides et naturelles. Toutefois, leur lancement s'accompagne de dysfonctionnements techniques et d'une accessibilité variable en France.",
-  "corps": [
-   "En 2026, les assistants vocaux Alexa, Gemini et Siri ont abandonné leurs réponses figées pour adopter l'intelligence artificielle générative. Désormais, les utilisateurs peuvent formuler des phrases complexes ou enchaîner plusieurs ordres d'une seule traite, transformant radicalement les interactions avec la maison connectée.",
-   "Cependant, cette transition s'est faite de manière fragmentée. Alors qu'Amazon a déployé Alexa+ en France dès le mois de mai avec l'intégration de technologies de Mistral AI, d'autres assistants ont connu des retards ou des limitations. Les utilisateurs rapportent également des bugs agaçants, allant de lampes récalcitrantes à des erreurs de planification."
-  ],
-  "lexique": [
-   {
-    "terme": "IA générative",
-    "definition": "Branche de l'intelligence artificielle capable de créer du contenu textuel, visuel ou audio inédit à partir de données d'apprentissage."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://pic.clubic.com/v1/images/2487583/raw",
-   "credit": "Photo : Clubic",
-   "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les assistants utilisent des modèles d'IA générative pour analyser le langage naturel, interpréter des requêtes complexes et gérer des routines domotiques de manière contextuelle.",
-   "applications": "Pilotage de la maison connectée, automatisation des tâches domestiques et recherche d'informations vocales au quotidien."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Amazon Alexa",
-  "lieu": {
-   "nom": "Seattle, États-Unis",
-   "lat": 47.606,
-   "lon": -122.332,
-   "sur": 1
-  },
-  "produitsCites": [
-   {
-    "nom": "Echo Dot"
-   }
-  ],
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "ia",
-  "verifieWeb": false,
-  "score": 49,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-23T11:11:33.590Z",
-  "dateOriginale": "2026-12-23T11:06:00.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Clubic",
-    "url": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
-    "titre": "Alexa+, Gemini, Siri AI : l'IA est entrée dans le salon en 2026, mais la France n'en a reçu qu'une partie",
-    "date": "2026-12-23T11:06:00.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://pic.clubic.com/0d59e8802487583/1600x900/smart/top-2026-ia-maison.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/a2b65a592425285/4032x3024/smart/test-alexa-screen.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/665fcff72339113/3840x2797/smart/google-home-speaker-gris.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/16a360202461885/3840x2560/smart/homeview.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/77ccfb3f2487586/1600x900/smart/top-2026-ia-maison.jpg",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
-    "ia": false
-   },
-   {
-    "url": "https://pic.clubic.com/v1/images/2489035/raw.webp?fit=smartCrop&width=720&height=300&hash=63fc95c213ba0b3201b679b8932d2c1654704b3c",
-    "credit": "Photo : Clubic",
-    "lien": "https://www.clubic.com/dossier-644737-alexa-gemini-siri-ai-l-ia-est-entree-dans-le-salon-en-2026-mais-la-france-n-en-a-recu-qu-une-partie.html",
     "ia": false
    }
   ],
