@@ -1,5 +1,82 @@
 [
  {
+  "id": "ee9e938fcb",
+  "titre": "Un téléphone jouet pour enfants dissimule un logiciel espion capable d'envoyer des SMS",
+  "titreOriginal": "Un téléphone jouet vendu sur Amazon cache un programme capable d’envoyer des SMS (surtaxés) à distance",
+  "chapo": "Un blogueur a découvert dans un téléphone dinosaure vendu sur Amazon un programme caché qui peut envoyer des SMS surtaxés à distance, une menace potentielle pour la sécurité des données mobiles.",
+  "resume": "L'analyse du logiciel d'un téléphone jouet KOKODI PH05 a révélé la présence d'un code malveillant dormant. Ce programme peut, sous conditions, envoyer des SMS surtaxés à la demande d'un serveur distant.",
+  "corps": [
+   "Le blogueur Aaddrick Williams a démonté un téléphone jouet de type dinosaure, le KOKODI PH05, vendu sur Amazon avec le badge « Amazon’s Choice ». En utilisant l'IA Claude pour inspecter le code interne, il a identifié un programme dissimulé qui reste inactif pendant 20 jours. Une fois ce délai écoulé, le logiciel cherche une carte SIM active ; s'il en trouve une, il contacte un serveur distant toutes les 10 heures pour transmettre l'IMSI (l'identifiant unique de l'abonné). Le serveur peut alors ordonner l'envoi de SMS vers n'importe quel numéro ou afficher de faux messages, un mécanisme typique de la fraude aux SMS surtaxés qui alourdit la facture de la victime.",
+   "Cette découverte soulève des questions sur la provenance du logiciel, qui semble avoir été réutilisé depuis d'autres modèles. Le même code a été retrouvé sur cinq autres téléphones portables bon marché, dont certains ont effectivement exécuté les ordres du serveur lors de tests en émulateur. En France, le risque immédiat est faible car le jouet ne possède pas de slot SIM et que le réseau 2G a été éteint, mais l'incident met en lumière les dangers liés aux appareils électroniques bon marché et à la réutilisation de code non audité."
+  ],
+  "lexique": [
+   {
+    "terme": "IMSI",
+    "definition": "International Mobile Subscriber Identity : numéro unique qui identifie un abonné mobile sur le réseau."
+   },
+   {
+    "terme": "SMS surtaxé",
+    "definition": "Message texte envoyé vers un numéro spécifique qui génère un coût supérieur au tarif standard, souvent utilisé pour la fraude."
+   }
+  ],
+  "videos": [],
+  "image": {
+   "url": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2027/01/jouet.png?resize=1200,675&key=e4e61168",
+   "credit": "Photo : Frandroid",
+   "lien": "https://www.frandroid.com/culture-tech/securite-applications/3382847_un-telephone-jouet-vendu-sur-amazon-cache-un-programme-capable-denvoyer-des-sms-surtaxes-a-distance",
+   "ia": false
+  },
+  "details": {
+   "fonctionnement": "Le programme attend 20 jours de fonctionnement, détecte une carte SIM, transmet l'IMSI à un serveur distant toutes les 10 heures et exécute les commandes reçues (envoi de SMS surtaxés ou affichage de faux messages).",
+   "applications": "Fraude aux SMS surtaxés, interception de données mobiles, risque de sécurité pour les appareils connectés bon marché."
+  },
+  "format": "moyen",
+  "sujetWikipedia": "KOKODI PH05",
+  "lieu": {
+   "nom": "Paris, France",
+   "lat": 48.853,
+   "lon": 2.349,
+   "siege": 1,
+   "sur": 1
+  },
+  "modeleIA": "qwen/qwen3.8-27b",
+  "sujet": "incident",
+  "maturite": "non précisé",
+  "redaction": "ia",
+  "langueOrigine": "fr",
+  "rubrique": "electronique",
+  "verifieWeb": true,
+  "score": 57,
+  "niveau": "standard",
+  "meconnue": false,
+  "nbSources": 2,
+  "date": "2027-01-02T09:31:34.163Z",
+  "dateOriginale": "2027-01-02T09:27:45.000Z",
+  "majLe": null,
+  "sources": [
+   {
+    "nom": "Frandroid",
+    "url": "https://www.frandroid.com/culture-tech/securite-applications/3382847_un-telephone-jouet-vendu-sur-amazon-cache-un-programme-capable-denvoyer-des-sms-surtaxes-a-distance",
+    "titre": "Un téléphone jouet vendu sur Amazon cache un programme capable d’envoyer des SMS (surtaxés) à distance",
+    "date": "2027-01-02T09:27:45.000Z",
+    "langue": "fr"
+   },
+   {
+    "nom": "Notebookcheck.fr",
+    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPZWhqVW5Hdk9mdVh0M2pSUExMNDNZWmVlWjNEVWZaYk5jWkVnVHF4b0ptNU1zZGJ3Xzg2bVBtaXdpaHExczg0X1lMZko4bkJOSUQyUl82R21KVUZwZUU2YWtJZ1pXSHdhNVhLcEg4ZkhMcjcxVUY2dTdPRWdRTWNueVhHQlpFZk53Zm1mc0RjZWFHelUtVHgxdGs2VFYzZXctaFhkOWtHZUdtSVFmbmgwcURpbXRMdTYwWWhFTXFQTHpHMDFjRHR6dndWR2NfbzZDZnFiODBEVkVLdXE4aVEtNXJ4bWhBYjRCYWkySkJITG9jRG8?oc=5",
+    "titre": "Un téléphone jouet pour enfants vendu sur Amazon contient un programme caché conçu pour envoyer des SMS sur commande",
+    "date": "2027-01-01T23:14:00.000Z",
+    "langue": "fr",
+    "extrait": "Un téléphone jouet pour enfants vendu sur Amazon contient un programme caché conçu pour envoyer des SMS sur commande. Un téléphone jouet pour enfants vendu sur Amazon contient un programme caché conçu pour envoyer des SMS sur commande Notebookcheck.fr",
+    "verification": true
+   }
+  ],
+  "sourcesRedigees": 2,
+  "themeOK": true,
+  "galerie": [],
+  "photosOK": 2
+ },
+ {
   "id": "d8efa6e3b4",
   "titre": "Samsung prépare des Galaxy Book sous Android pour 2027",
   "titreOriginal": "Samsung prépare ses Galaxy Book sans Windows : une quarantaine de guides animés montrent déjà l’interface",
@@ -85226,75 +85303,6 @@
     "url": "https://imgv2-1-f.scribdassets.com/img/document/831772869/original/1bc352b38c/1?v=1",
     "credit": "Photo : fr.scribd.com",
     "lien": "https://fr.scribd.com/document/831772869/D-veloppement-sous-Android",
-    "ia": false
-   }
-  ],
-  "photosOK": 2
- },
- {
-  "id": "3217c89f9d",
-  "titre": "Batteries amovibles en Europe : ce qui change en 2027",
-  "titreOriginal": "Les batteries des appareils devront être amovibles en Europe dès 2027, mais…",
-  "chapo": "À partir de février 2027, l'Union européenne exigera que la plupart des appareils électroniques intègrent des batteries facilement remplaçables par les utilisateurs.",
-  "resume": "L'Union européenne officialise une réglementation obligeant les fabricants à proposer des batteries facilement amovibles dans de nombreux appareils électroniques d'ici 2027. Cependant, des exceptions notables s'appliquent, notamment pour les smartphones et les tablettes qui dépendent d'un autre cadre réglementaire.",
-  "corps": [
-   "À compter du 18 février 2027, le règlement européen sur les batteries imposera que les appareils dotés d'une batterie portable intègrent un composant « facilement amovible ». L'utilisateur devra pouvoir effectuer le remplacement à l'aide d'outils du commerce ou d'un outil fourni gratuitement, sans avoir à recourir à des solvants ou à la chaleur pour décoller les composants.",
-   "Toutefois, de nombreux appareils échappent à cette règle générale. Les montres connectées et les bracelets d'activité en sont exclus. Plus surprenant, les smartphones et les tablettes relèvent d'un texte distinct sur l'écoconception, ce qui signifie que les fabricants pourront choisir de confier le remplacement de la batterie à des réparateurs professionnels tout en respectant des exigences strictes de durabilité."
-  ],
-  "lexique": [
-   {
-    "terme": "Cycle de recharge",
-    "definition": "Utilisation de 100 % de la capacité de la batterie, que ce soit en une seule fois ou en plusieurs charges partielles cumulées."
-   }
-  ],
-  "videos": [],
-  "image": {
-   "url": "https://www.bing.com/th?id=ONUT.vRKrstAaXhSe_XLP3j8GlA&w=1200&h=675&c=7&rs=1&pid=News",
-   "credit": "Photo : Green et Vert",
-   "lien": "https://www.greenetvert.fr/batteries-amovibles-dechets-electroniques-europe/",
-   "ia": false
-  },
-  "details": {
-   "fonctionnement": "Les appareils concernés devront être conçus de manière à ce que l'utilisateur puisse retirer et remplacer la batterie lui-même avec des outils standards ou fournis, sans manipulation thermique ou chimique.",
-   "applications": "Réduction des déchets électroniques et prolongation de la durée de vie des équipements électroniques grand public."
-  },
-  "format": "moyen",
-  "sujetWikipedia": "Directive européenne sur les batteries",
-  "lieu": {
-   "nom": "Bruxelles, Belgique",
-   "lat": 50.85,
-   "lon": 4.349,
-   "sur": 1
-  },
-  "modeleIA": "gemini-3.5-flash-lite",
-  "maturite": "commercialise",
-  "redaction": "ia",
-  "langueOrigine": "fr",
-  "rubrique": "electronique",
-  "verifieWeb": false,
-  "score": 45,
-  "niveau": "standard",
-  "meconnue": false,
-  "nbSources": 1,
-  "date": "2026-12-23T10:56:11.797Z",
-  "dateOriginale": "2026-12-23T10:39:52.000Z",
-  "majLe": null,
-  "sources": [
-   {
-    "nom": "Phonandroid",
-    "url": "https://www.phonandroid.com/les-batteries-des-appareils-devront-etre-amovibles-en-europe-des-2027-mais.html",
-    "titre": "Les batteries des appareils devront être amovibles en Europe dès 2027, mais…",
-    "date": "2026-12-23T10:39:52.000Z",
-    "langue": "fr"
-   }
-  ],
-  "sourcesRedigees": 1,
-  "themeOK": true,
-  "galerie": [
-   {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Granville%2C_le_port_et_Notre_Dame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "credit": "Soyrana — CC BY-SA 3.0, via Wikimedia Commons",
-    "lien": "https://commons.wikimedia.org/wiki/File:Granville,_le_port_et_Notre_Dame.jpg",
     "ia": false
    }
   ],
